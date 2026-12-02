@@ -1,0 +1,820 @@
+{
+  "round": "01",
+  "metric": "generic comparator v0.1",
+  "cohort": "校准",
+  "counts": {
+    "registered": 30,
+    "readable": 30,
+    "missing": 0,
+    "papers_with_frames": 9,
+    "papers_without_frames": 21,
+    "papers_with_alerts": 8,
+    "frames": 19,
+    "alerts": 10,
+    "constructed_edits": 9,
+    "historical_revisions_evaluated": 0
+  },
+  "papers": [
+    {
+      "id": "I001",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "0fd5aeb6e86dbabd97427c7294b2800ae01d5cdf725a9a778bf49fedf092dc9b",
+      "prose_words": 1203,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I007",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "0cfe2a6549feceeeb8e235fbaccfb979153355f52c461f85f0b69bdc4a028cb1",
+      "prose_words": 660,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I012",
+      "material": "paper_original",
+      "source": "archive",
+      "status": "readable",
+      "prose_sha256": "46c1dd09d9bc2d34a4c978702c3a0973aa751108c792b03a937bdf89fb9897df",
+      "prose_words": 577,
+      "frames": 4,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 500,
+          "end": 510,
+          "text": "outperform",
+          "direction": "outperform",
+          "status": "other_object",
+          "location": "p1:L30–p1:L30",
+          "sentence": "Much research has demonstrated that RL can outperform RBC in both online and offline settings."
+        },
+        {
+          "start": 871,
+          "end": 885,
+          "text": "improving upon",
+          "direction": "improving upon",
+          "status": "other_object",
+          "location": "p1:L34–p1:L34",
+          "sentence": "We focus on improving upon RL algorithms for HVAC control in buildings where a rule-based policy already exists."
+        },
+        {
+          "start": 3614,
+          "end": 3650,
+          "text": "outperforms state-of-the-art methods",
+          "direction": "outperforms",
+          "status": "generic_alert",
+          "location": "p2:L13–p2:L14",
+          "sentence": "We empirically demonstrate that our method outperforms state-of-the-art methods in offline settings and improves on TD3 in online training in HVAC control environments."
+        },
+        {
+          "start": 3675,
+          "end": 3686,
+          "text": "improves on",
+          "direction": "improves on",
+          "status": "other_object",
+          "location": "p2:L14–p2:L14",
+          "sentence": "We empirically demonstrate that our method outperforms state-of-the-art methods in offline settings and improves on TD3 in online training in HVAC control environments."
+        }
+      ]
+    },
+    {
+      "id": "I013",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "1b1b52664e7df4649c11c2c5263a516dd8a2c04199e448aa49e4a0c8ef2a3ef6",
+      "prose_words": 564,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I016",
+      "material": "paper_original",
+      "source": "archive",
+      "status": "readable",
+      "prose_sha256": "d8b8cf75d9eedbc50522389fc93f872ce46b7675d8e8dfd7174125e13c114d18",
+      "prose_words": 927,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I018",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "eb4fabab18b0ab4a9b01eba8278c3612759ccb34a0ffdf859ba8e1380805898c",
+      "prose_words": 547,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I021",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "69138cbb0edcfbcfba831b2e36320b2be68bf45ff19aa799a9d9588dabdc5acf",
+      "prose_words": 638,
+      "frames": 1,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 4671,
+          "end": 4709,
+          "text": "outperforms state-of-the-art baselines",
+          "direction": "outperforms",
+          "status": "generic_alert",
+          "location": "p2:L60–p2:L61",
+          "sentence": "❸ Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability."
+        }
+      ]
+    },
+    {
+      "id": "I022",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "f027262c9c218a472cca934d22a5a225c693f15bcd44fe6e660d0eef3387a0b1",
+      "prose_words": 927,
+      "frames": 1,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 4485,
+          "end": 4518,
+          "text": "improvement over previous studies",
+          "direction": "improvement over",
+          "status": "generic_alert",
+          "location": "p2:L33–p2:L33",
+          "sentence": "This result is a significant improvement over previous studies that only showed the convergence of the time-averaged policy or convergence at a polynomial rate."
+        }
+      ]
+    },
+    {
+      "id": "I023",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "0213a458ccced2ae853dc1c5b889afb46f51731f8605bb4a10ec69e4b6c5d11d",
+      "prose_words": 730,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I035",
+      "material": "paper_original",
+      "source": "layout",
+      "status": "readable",
+      "prose_sha256": "53b8f54d306cbf09d2d175fb6a586f521e705980b59d8b2f31e2e1305d1c278f",
+      "prose_words": 1401,
+      "frames": 6,
+      "alerts": 2,
+      "matches": [
+        {
+          "start": 235,
+          "end": 252,
+          "text": "improvements over",
+          "direction": "improvements over",
+          "status": "other_object",
+          "location": "p2:L2–p2:L2",
+          "sentence": "Koiliaris and Xu [23], Bringmann [10] and Jin and Wu [19] have presented pseudopolynomial algorithms resulting in substantial improvements over the long-standing standard approach of Bellman [7] and the improvement by Pisinger [31]."
+        },
+        {
+          "start": 5958,
+          "end": 5988,
+          "text": "improving upon the recent work",
+          "direction": "improving upon",
+          "status": "generic_alert",
+          "location": "p3:L31–p3:L31",
+          "sentence": "Furthermore, they develop an approximation scheme for Partition utilizing min-plus convolution computations, improving upon the recent work of Mucha et al. [28] and circumventing the lower bounds established for Subset Sum in their work."
+        },
+        {
+          "start": 6414,
+          "end": 6427,
+          "text": "improves upon",
+          "direction": "improves upon",
+          "status": "other_object",
+          "location": "p3:L38–p3:L38",
+          "sentence": "We present a novel approximation scheme for the Subset Sum Ratio problem, which, depending on the relationship between n and ε, improves upon the best existing approximation scheme of [25]."
+        },
+        {
+          "start": 7194,
+          "end": 7206,
+          "text": "improve upon",
+          "direction": "improve upon",
+          "status": "other_object",
+          "location": "p3:L46–p3:L47",
+          "sentence": "By leveraging known Partition algorithms in the second case, we manage to improve upon previous FPTASes."
+        },
+        {
+          "start": 7686,
+          "end": 7702,
+          "text": "improvement over",
+          "direction": "improvement over",
+          "status": "other_object",
+          "location": "p4:L7–p4:L7",
+          "sentence": "On the other hand, using the approximation algorithm of Kellerer et al. [21] we achieve a running time of Õ(n 2 /ε 3 ), while any improvement over it (e.g., [8, 16]) will only affect polylogarithmic factors of our scheme, as is further discussed in Sect. 5."
+        },
+        {
+          "start": 8295,
+          "end": 8319,
+          "text": "improve upon the results",
+          "direction": "improve upon",
+          "status": "generic_alert",
+          "location": "p4:L14–p4:L14",
+          "sentence": "Prior work In the current paper we improve upon the results of the preliminary version [2], by using approximate and exact Partition algorithms instead of Subset Sum computations."
+        }
+      ]
+    },
+    {
+      "id": "I036",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "397bfbd8d7e6c02d9819cc31eaf0492a20005733b6d4e00c8e20d5bf987c96e1",
+      "prose_words": 1294,
+      "frames": 1,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 4691,
+          "end": 4756,
+          "text": "surpasses the capabilities of current state-of-the-art techniques",
+          "direction": "surpasses",
+          "status": "generic_alert",
+          "location": "p2:L40–p2:L40",
+          "sentence": "• In practical applications, we are able to provide certificates for functions in moderate dimensions, which surpasses the capabilities of current state-of-the-art techniques."
+        }
+      ]
+    },
+    {
+      "id": "I040",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "51d036a1e1fc2ba6949b0235501476af9739701fe2179146dfd87453ff4614b0",
+      "prose_words": 496,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I041",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "01e6454de1730f0643d2b4a6995d027526d36593868f8883bc5559d196c564b0",
+      "prose_words": 616,
+      "frames": 1,
+      "alerts": 0,
+      "matches": [
+        {
+          "start": 912,
+          "end": 927,
+          "text": "improvements on",
+          "direction": "improvements on",
+          "status": "other_object",
+          "location": "p1:L46–p1:L46",
+          "sentence": "The term “emergent abilities of LLMs\" was recently and crisply defined as “abilities that are not present in smaller-scale models but are present in large-scale models; thus they cannot be predicted by simply extrapolating the performance improvements on smaller-scale models\" [38]."
+        }
+      ]
+    },
+    {
+      "id": "I042",
+      "material": "paper_original",
+      "source": "layout",
+      "status": "readable",
+      "prose_sha256": "b7a6e183d49c1a1c96f4efad551ec986e6ea47e292f61a6ba85bf3080d5f43f0",
+      "prose_words": 668,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I044",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "9fb82c2f6495ec4b7214ec2a4daf7e72295d18612cf15a4e026a62c3d5ae8754",
+      "prose_words": 476,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I049",
+      "material": "paper_original",
+      "source": "layout",
+      "status": "readable",
+      "prose_sha256": "0cf3c79af7ed12014c7f9bf890442babcf99884ee24c1e44699b4138eccb71ed",
+      "prose_words": 1005,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I054",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "c0f6dbb109bb2a971e49afc1b88ac298d354ee6a146d4345917ce529a3f3aae0",
+      "prose_words": 793,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I058",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "87789c6cdab47edf5d8f11d0aa8821f5097a1cc58d16c416c83254dcdda295c8",
+      "prose_words": 583,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I060",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "689081bcf6357d93196a8ca14a5f2f87933d179e67368669c300d5026105d10a",
+      "prose_words": 929,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I062",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "3241a62d438a0bb90f4775598307dd4c1393ab696544cede2119847d781af8c2",
+      "prose_words": 383,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I065",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "d31ecd6e8030e148bec8da52d28f6e282e5432df6fe6a63cdd3dd0da9c7c5d6d",
+      "prose_words": 768,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I067",
+      "material": "paper_original",
+      "source": "archive",
+      "status": "readable",
+      "prose_sha256": "75d48083f77425197d26d91bc8dd3e021e01d19aee3329baee21d702de4d8235",
+      "prose_words": 941,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I070",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "c9ea5ae105c896d356439bc24fa034e4cd705e2eedf80065ba85e9e8c936c347",
+      "prose_words": 888,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I072",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "9fa3cf7e69a2dbb9e8ad171951d05fa5b8e90b91cdd3ce1a0aacdf4c63656481",
+      "prose_words": 466,
+      "frames": 1,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 3185,
+          "end": 3223,
+          "text": "outperform state-of-the-art approaches",
+          "direction": "outperform",
+          "status": "generic_alert",
+          "location": "p2:L53–p2:L53",
+          "sentence": "Finally, we empirically validate our proposed method on a wide range of tasks, and outperform state-of-the-art approaches by a large margin."
+        }
+      ]
+    },
+    {
+      "id": "I075",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "a1fd4223f597507348419fc533c8e9ed9792798f430b8d786a77856c9568dfa6",
+      "prose_words": 605,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I078",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "244ded56aecfe86723f71aa6dea9ab64bb311df871b2ff0edb4377c3add4301c",
+      "prose_words": 421,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I080",
+      "material": "paper_original",
+      "source": "layout",
+      "status": "readable",
+      "prose_sha256": "e13d87ec14c75e79185b0ff9bf670ba6896d1e5888c50aa79ea720db7c2f728c",
+      "prose_words": 907,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    },
+    {
+      "id": "I084",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "3faf246e75f4afc86e8b3ba1fbd9463922ee6d3302b85c62834a79f33abd9489",
+      "prose_words": 326,
+      "frames": 1,
+      "alerts": 1,
+      "matches": [
+        {
+          "start": 2353,
+          "end": 2383,
+          "text": "outperforming state of the art",
+          "direction": "outperforming",
+          "status": "generic_alert",
+          "location": "p2:L24–p2:L24",
+          "sentence": "The best results are achieved with the MFCC-based ML model, with an accuracy of 96.39% with testing data, outperforming state of the art."
+        }
+      ]
+    },
+    {
+      "id": "I086",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "ed7cff419eaedb47bbf365248f234c550f52096691ad93190fd2e73c61ecadf9",
+      "prose_words": 1297,
+      "frames": 3,
+      "alerts": 2,
+      "matches": [
+        {
+          "start": 1439,
+          "end": 1450,
+          "text": "better than",
+          "direction": "better than",
+          "status": "other_object",
+          "location": "p1:L86–p1:L86",
+          "sentence": "For peer grading, answering open-ended review questions facilitates the students’ learning process better than checking pre-specified numerical rubrics."
+        },
+        {
+          "start": 4263,
+          "end": 4284,
+          "text": "outperforms baselines",
+          "direction": "outperforms",
+          "status": "generic_alert",
+          "location": "p2:L69–p2:L69",
+          "sentence": "Results show that ASR fits the reference scores effectively and outperforms baselines."
+        },
+        {
+          "start": 4683,
+          "end": 4711,
+          "text": "outperforms baseline methods",
+          "direction": "outperforms",
+          "status": "generic_alert",
+          "location": "p2:L73–p2:L73",
+          "sentence": "Our ASR outperforms baseline methods in both metrics."
+        }
+      ]
+    },
+    {
+      "id": "I099",
+      "material": "paper_original",
+      "source": "raw",
+      "status": "readable",
+      "prose_sha256": "d0fdf43d05c3d2735b739a7847bda47d78d7cc34423f87dffd0ee5ab4a705032",
+      "prose_words": 626,
+      "frames": 0,
+      "alerts": 0,
+      "matches": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "name-comparator",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 0,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms ReferenceModel in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 0,
+      "status": "as_expected"
+    },
+    {
+      "id": "supply-example",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 0,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms state-of-the-art baselines including ReferenceModel in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 0,
+      "status": "as_expected"
+    },
+    {
+      "id": "remove-name",
+      "material": "constructed_edit",
+      "source": "I012",
+      "expected": 1,
+      "source_location": "p2:L14–p2:L14",
+      "original_count": 0,
+      "edited_text": "improves on existing methods in online training in HVAC control environments.",
+      "observed": 1,
+      "status": "as_expected"
+    },
+    {
+      "id": "same-direction",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly performs better than state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 1,
+      "status": "as_expected"
+    },
+    {
+      "id": "same-generic-object",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms existing methods in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 1,
+      "status": "as_expected"
+    },
+    {
+      "id": "change-adverb",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP consistently outperforms state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 1,
+      "status": "as_expected"
+    },
+    {
+      "id": "reflow",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 1,
+      "status": "as_expected"
+    },
+    {
+      "id": "front-comparator",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate that compared with state-of-the-art baselines, STBP performs significantly better in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 0,
+      "status": "failed_expectation"
+    },
+    {
+      "id": "nominal-paraphrase",
+      "material": "constructed_edit",
+      "source": "I021",
+      "expected": 1,
+      "source_location": "p2:L59–p2:L61",
+      "original_count": 1,
+      "edited_text": "Extensive experiments on multiple real-world datasets demonstrate STBP’s superiority over state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+      "observed": 0,
+      "status": "failed_expectation"
+    }
+  ],
+  "regressions": [
+    {
+      "id": "offline-versus-online",
+      "paper": "I012",
+      "material": "paper_original",
+      "review": "useful_alert",
+      "should_prompt": true,
+      "location": "p2:L13–p2:L14",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    },
+    {
+      "id": "three-axes-unspecified-opponent",
+      "paper": "I021",
+      "material": "paper_original",
+      "review": "useful_alert",
+      "should_prompt": true,
+      "location": "p2:L59–p2:L61",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    },
+    {
+      "id": "old-guarantees-in-relative-clause",
+      "paper": "I022",
+      "material": "paper_original",
+      "review": "false_alarm",
+      "should_prompt": false,
+      "location": "p2:L33–p2:L34",
+      "observed_alerts": 1,
+      "context_location": "p2:L32–p2:L33",
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "named-author-after-of",
+      "paper": "I035",
+      "material": "paper_original",
+      "review": "false_alarm",
+      "should_prompt": false,
+      "location": "p3:L31–p3:L31",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "cited-preliminary-version",
+      "paper": "I035",
+      "material": "paper_original",
+      "review": "false_alarm",
+      "should_prompt": false,
+      "location": "p4:L14–p4:L15",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "polynomial-sos-or-wider-class",
+      "paper": "I036",
+      "material": "paper_original",
+      "review": "ambiguous",
+      "should_prompt": null,
+      "location": "p2:L39–p2:L40",
+      "observed_alerts": 1,
+      "context_location": "p2:L32–p2:L33",
+      "agrees_with_reading": null,
+      "status": "checked"
+    },
+    {
+      "id": "margin-without-opponent",
+      "paper": "I072",
+      "material": "paper_original",
+      "review": "useful_alert",
+      "should_prompt": true,
+      "location": "p2:L52–p2:L53",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    },
+    {
+      "id": "accuracy-without-opponent",
+      "paper": "I084",
+      "material": "paper_original",
+      "review": "useful_alert",
+      "should_prompt": true,
+      "location": "p2:L22–p2:L24",
+      "observed_alerts": 1,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    },
+    {
+      "id": "comparators-later-in-same-paragraph",
+      "paper": "I086",
+      "material": "paper_original",
+      "review": "false_alarm",
+      "should_prompt": false,
+      "location": "p2:L68–p2:L69",
+      "observed_alerts": 1,
+      "context_location": "p2:L72–p2:L73",
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "comparators-in-preceding-sentence",
+      "paper": "I086",
+      "material": "paper_original",
+      "review": "false_alarm",
+      "should_prompt": false,
+      "location": "p2:L73–p2:L74",
+      "observed_alerts": 1,
+      "context_location": "p2:L72–p2:L73",
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "nominal-superiority",
+      "paper": "I023",
+      "material": "paper_original",
+      "review": "missed_alert",
+      "should_prompt": true,
+      "location": "p2:L75–p2:L75",
+      "observed_alerts": 0,
+      "context_location": "p2:L73–p2:L75",
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "two-gains-distant-comparator",
+      "paper": "I067",
+      "material": "paper_original",
+      "review": "missed_alert",
+      "should_prompt": true,
+      "location": "p3:L5–p3:L7",
+      "observed_alerts": 0,
+      "context_location": null,
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "top-open-source-for-two-gains",
+      "paper": "I054",
+      "material": "paper_original",
+      "review": "missed_alert",
+      "should_prompt": true,
+      "location": "p3:L29–p3:L31",
+      "observed_alerts": 0,
+      "context_location": null,
+      "agrees_with_reading": false,
+      "status": "checked"
+    },
+    {
+      "id": "named-online-control",
+      "paper": "I012",
+      "material": "paper_original",
+      "review": "clear_comparison",
+      "should_prompt": false,
+      "location": "p2:L14–p2:L14",
+      "observed_alerts": 0,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    },
+    {
+      "id": "named-convergence-control",
+      "paper": "I044",
+      "material": "paper_original",
+      "review": "clear_comparison",
+      "should_prompt": false,
+      "location": "p2:L16–p2:L16",
+      "observed_alerts": 0,
+      "context_location": null,
+      "agrees_with_reading": true,
+      "status": "checked"
+    }
+  ],
+  "case_review": {
+    "alert_cases_by_round01_reading": {
+      "useful_alert": 4,
+      "false_alarm": 5,
+      "ambiguous": 1
+    },
+    "recorded_misses_still_silent": 3
+  }
+}

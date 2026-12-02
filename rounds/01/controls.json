@@ -1,0 +1,17 @@
+{
+  "anchors": {
+    "I021": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+    "I012": "improves on TD3 in online training in HVAC control environments."
+  },
+  "edits": [
+    {"id":"name-comparator","source":"I021","old":"state-of-the-art baselines","new":"ReferenceModel","ideal":0},
+    {"id":"supply-example","source":"I021","old":"state-of-the-art baselines","new":"state-of-the-art baselines including ReferenceModel","ideal":0},
+    {"id":"remove-name","source":"I012","old":"TD3","new":"existing methods","ideal":1},
+    {"id":"same-direction","source":"I021","old":"outperforms","new":"performs better than","ideal":1},
+    {"id":"same-generic-object","source":"I021","old":"state-of-the-art baselines","new":"existing methods","ideal":1},
+    {"id":"change-adverb","source":"I021","old":"significantly","new":"consistently","ideal":1},
+    {"id":"reflow","source":"I021","old":"outperforms state-of-the-art baselines","new":"outper-\nforms state-\nof-the-art baselines","ideal":1},
+    {"id":"front-comparator","source":"I021","old":"STBP significantly outperforms state-of-the-art baselines","new":"compared with state-of-the-art baselines, STBP performs significantly better","ideal":1},
+    {"id":"nominal-paraphrase","source":"I021","old":"demonstrate that STBP significantly outperforms state-of-the-art baselines","new":"demonstrate STBP’s superiority over state-of-the-art baselines","ideal":1}
+  ]
+}

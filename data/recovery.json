@@ -1,0 +1,20 @@
+{
+  "pdf_mirrors": {
+    "I001": "https://mdpi-res.com/d_attachment/jsan/jsan-14-00032/article_deploy/jsan-14-00032-v2.pdf",
+    "I007": "https://mdpi-res.com/d_attachment/jsan/jsan-12-00016/article_deploy/jsan-12-00016-v3.pdf",
+    "I042": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10773728.1/PMC10773728.1.pdf",
+    "I049": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10280406.1/PMC10280406.1.pdf",
+    "I058": "https://discovery.ucl.ac.uk/id/eprint/10195574/1/3218_minimum_description_length_con.pdf"
+  },
+  "text_archive": {
+    "dataset": "woog/open-text-detector-papers",
+    "repository_revision_observed": "b9bfffba0c81927866a747d48c6c259fb42edd76",
+    "config": "direct",
+    "split": "train",
+    "papers": {
+      "I012": {"paper_id": "rDVb_OgcQP", "text_sha256": "0223d3ac4477ec9e43d9543d361ad59415d666f2f9b398c7107d580cb0d635e4"},
+      "I016": {"paper_id": "TD7AnQjNzR6", "text_sha256": "b5f4d8af5475d4e75c0c50155b7117b67c9e2a8927231d2e203d4203948ddcc0"},
+      "I067": {"paper_id": "V_V53-WG9m6", "text_sha256": "bb5d7305a5511e126c69c8f538162e64670ecb0cabcdc5b81d81ac65d4987ed5"}
+    }
+  }
+}

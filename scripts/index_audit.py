@@ -24,6 +24,10 @@ def build(audit):
             if table == "known_originals":
                 paper["boundary"] = source["boundary"]
             else:
+                version_field = "versions" if table == "new_paired_papers" else "answers"
+                roles = source[version_field]
+                if set(roles) != {"original", "edited"}:
+                    raise ValueError(f"Incomplete historical pair: {source['id']}")
                 paper["intro_start_page"] = source["intro_start_page"]
                 paper["next_heading_page"] = source["next_heading_page"]
                 paper["versions"] = ["original", "edited"]
