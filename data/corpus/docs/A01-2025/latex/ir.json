@@ -7,7 +7,7 @@
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
   "content_sha256": "2e5dc92d1d74c9cc68002f1c735434e770d80f21701c55ca36009e2483f93043",
-  "bundle_sha256": "1a8b0ccf37fe94d68a9b3d723d07bd65fb8a6ed294bf35c2e1e51d2450f7d3d2"
+  "bundle_sha256": "35b04bb7c7675ef7448b02e069b79a628e5b1b1e86f7f2fc6770037033826fde"
  },
  "layer1_structure": {
   "blocks": [
@@ -1345,15 +1345,15 @@
     "sid": "s028",
     "block_id": "b09",
     "text": "30 FPS",
-    "char_start": 85,
-    "char_end": 91
+    "char_start": 372,
+    "char_end": 378
    },
    {
     "sid": "s028",
     "block_id": "b09",
     "text": "5 W",
-    "char_start": 197,
-    "char_end": 200
+    "char_start": 484,
+    "char_end": 487
    }
   ],
   "acronym_defs": [],
@@ -3945,10 +3945,10 @@
      ],
      "extended_token_span": [
       26,
-      38
+      37
      ],
      "base_text": "real - time speeds",
-     "extended_text": "real - time speeds of over 30 frames per second ( FPS )",
+     "extended_text": "real - time speeds of over 30 frames per second ( FPS",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -16915,13 +16915,23 @@
      ],
      "extended_token_span": [
       21,
-      32
+      27
      ],
      "base_text": "a set",
-     "extended_text": "a set of common micro - operators shared by varied rendering pipelines",
+     "extended_text": "a set of common micro - operators",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 28,
+       "token_span": [
+        28,
+        32
+       ],
+       "text": "shared by varied rendering pipelines"
+      }
+     ]
     },
     {
      "head_token": 25,
@@ -21733,6 +21743,30 @@
    },
    {
     "type": "SHARES_CITATION",
+    "src": "s005",
+    "dst": "s027",
+    "meta": {
+     "citation_key": "mildenhall2020nerf"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s010",
+    "dst": "s028",
+    "meta": {
+     "citation_key": "qualcomm-8g2"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s002",
+    "dst": "s004",
+    "meta": {
+     "citation_key": "tewari2020state"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
     "src": "s002",
     "dst": "s004",
     "meta": {
@@ -21753,22 +21787,6 @@
     "dst": "s012",
     "meta": {
      "citation_key": "tewari2022advances"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s005",
-    "dst": "s027",
-    "meta": {
-     "citation_key": "mildenhall2020nerf"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s010",
-    "dst": "s028",
-    "meta": {
-     "citation_key": "qualcomm-8g2"
     }
    },
    {

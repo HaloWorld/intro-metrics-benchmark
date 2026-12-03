@@ -451,7 +451,7 @@
         },
         {
           "t": "text",
-          "v": "; others frame the problem in terms of learning theory, where the goal is to choose a high-performing mechanism from some class given access to samples from the type distribution (Roughgarden & Schrijvers, 2016; Morgenstern & Roughgarden, 2016; 2015; Balcan et al., 2008; Feldman et al., 2014; Hsu et al., 2016; Balcan et al., 2016; 2018b;a). A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in singleagent "
+          "v": "; others frame the problem in terms of learning theory, where the goal is to choose a high-performing mechanism from some class given access to samples from the type distribution (Roughgarden & Schrijvers, 2016; Morgenstern & Roughgarden, 2016; 2015; Balcan et al., 2008; Feldman et al., 2014; Hsu et al., 2016; Balcan et al., 2016; 2018b;a). A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in single-agent "
         },
         {
           "t": "node",

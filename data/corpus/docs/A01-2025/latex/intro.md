@@ -28,10 +28,10 @@ To echo the aforementioned need for a unified neural rendering accelerator, we p
 
 | Dominant Scene Representation | Rendering Technique | Rendering Speed | Rendering Quality | Storage Efficiency | CG Toolchain Compatibility | Representative Works |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mesh | Rasterization | Very High ($\leq$ 20 FPS on [76]) | Low ($\leq$ 28 PSNR) | Medium ($\leq$ 700 MB) | Very High (✔Unity ✔Blender ✔UE ✔Maya) | [17], [54], [100], [113] |
-| MLP | Volume Rendering | Low ($\leq$ 0.2 FPS on [76]) | Very High ($\leq$ 33 PSNR) | Very High ($\leq$ 40 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [67], [99], [104], [105] |
-| Low-Rank Decomposed Grid | Volume Rendering | High ($\leq$ 10 FPS on [76]) | Medium ($\leq$ 29 PSNR) | High ($\leq$ 160 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [14], [15], [88], [107] |
-| Hash Grid | Volume Rendering | Medium ($\leq$ 1 FPS on [76]) | Medium ($\leq$ 30 PSNR) | High ($\leq$ 110 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [9], [43], [72], [78] |
-| 3D Gaussian | Splat-Based Rasterization | High ($\leq$ 5 FPS on [76]) | Very High ($\leq$ 32 PSNR) | Medium ($\leq$ 600 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [40], [41], [59], [112] |
+| Mesh | Rasterization | Very High ($\leq$ 20 FPS on [76]) | Low ($\leq$ 28 PSNR) | Medium ($\leq$ 700 MB) | Very High (✔Unity ✔Blender ✔UE ✔Maya) | [17, 113, 100, 54] |
+| MLP | Volume Rendering | Low ($\leq$ 0.2 FPS on [76]) | Very High ($\leq$ 33 PSNR) | Very High ($\leq$ 40 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [67, 105, 99, 104] |
+| Low-Rank Decomposed Grid | Volume Rendering | High ($\leq$ 10 FPS on [76]) | Medium ($\leq$ 29 PSNR) | High ($\leq$ 160 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [14, 88, 15, 107] |
+| Hash Grid | Volume Rendering | Medium ($\leq$ 1 FPS on [76]) | Medium ($\leq$ 30 PSNR) | High ($\leq$ 110 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [72, 9, 43, 78] |
+| 3D Gaussian | Splat-Based Rasterization | High ($\leq$ 5 FPS on [76]) | Very High ($\leq$ 32 PSNR) | Medium ($\leq$ 600 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [40, 59, 112, 41] |
 
 *(Visual crop: [table_I](tables/table_I.png))*

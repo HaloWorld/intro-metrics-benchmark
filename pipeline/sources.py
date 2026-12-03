@@ -8,6 +8,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 import shutil
 
 from scripts import corpus as historical
@@ -143,6 +144,26 @@ def benchmark(row):
     )
 
 
+def historical_version_role(row):
+    if row.get("version_role"):
+        return row["version_role"]
+    location = urlsplit(row["pdf_url"])
+    path = location.path.lower()
+    proceedings = location.hostname in {"proceedings.neurips.cc", "proceedings.iclr.cc"}
+    if proceedings and path.endswith(("-paper.pdf", "-paper-conference.pdf")):
+        return "published"
+    if (
+        location.hostname == "link.springer.com"
+        and path.startswith("/content/pdf/10.")
+        and path.endswith(".pdf")
+    ):
+        return "published"
+    return "unspecified"
+
+
+OPENREVIEW_SERIES = {"ICLR": "conf/iclr", "NeurIPS": "conf/nips", "ICML": "conf/icml"}
+
+
 def historical_spec(row, sections, recovery, stats):
     key = row["id"]
     archive = recovery["text_archive"]["papers"].get(key)
@@ -185,8 +206,7 @@ def historical_spec(row, sections, recovery, stats):
         pdf_sha256=row["pdf_sha256"],
         url=row["pdf_url"],
         archive_source=recovery["text_archive"].get("dataset") if archive else None,
-        version_role="published" if key in {"I022", "I035"} else "unspecified",
-        source_role=row["group"],
+        version_role=historical_version_role(row),
         intro_pages=pages,
         heading=heading.group() if heading else "Introduction",
         next_heading=next_heading or row.get("next_heading"),
@@ -207,7 +227,7 @@ def markdown_spec():
             authors=[],
             year=m["year"],
             venue=m["venue"],
-            venue_series="ICLR",
+            venue_series=OPENREVIEW_SERIES.get(m["venue"]),
             area=None,
             rank=None,
             external_ids={"openreview_forum": key},
@@ -257,7 +277,7 @@ def review_archive(ids, group):
             year=row["year"],
             authors=[],
             venue=row["venue"],
-            venue_series=row["venue"],
+            venue_series=OPENREVIEW_SERIES.get(row["venue"]),
             area=None,
             rank=None,
             external_ids={"openreview_forum": key},

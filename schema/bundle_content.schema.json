@@ -98,32 +98,19 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "kind": {
-                      "enum": [
-                        "citation",
-                        "equation",
-                        "crossref",
-                        "footnote_ref",
-                        "url"
-                      ]
-                    },
-                    "role": {
-                      "enum": [
-                        "paren",
-                        "integral",
-                        "term",
-                        "clause",
-                        "standalone",
-                        "asset_ref",
-                        "section_ref",
-                        "footnote",
-                        "url"
-                      ]
-                    },
+                    "kind": {"type": "string"},
+                    "role": {"type": "string"},
                     "surface": {
                       "type": "string"
                     }
                   },
+                  "oneOf": [
+                    {"properties": {"kind": {"const": "citation"}, "role": {"enum": ["paren", "integral"]}}},
+                    {"properties": {"kind": {"const": "equation"}, "role": {"enum": ["term", "clause", "standalone"]}}},
+                    {"properties": {"kind": {"const": "crossref"}, "role": {"enum": ["asset_ref", "section_ref"]}}},
+                    {"properties": {"kind": {"const": "footnote_ref"}, "role": {"const": "footnote"}}},
+                    {"properties": {"kind": {"const": "url"}, "role": {"const": "url"}}}
+                  ],
                   "additionalProperties": false
                 }
               ]

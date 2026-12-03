@@ -41,6 +41,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -49,7 +50,7 @@
     }
   },
   "content_sha256": "be79db1eb8b0b90c4986f52b5e4a121fe974d12b34971bfe6c4aac76de9f39c5",
-  "intro_md_sha256": "db3ab94d6cd64cbca1bb4cf7bd6407d9ce768f77a452a049d02f903bb2220e54",
+  "intro_md_sha256": "51e0abb59c0ab2a21b689c918e9477074fc8dc8b5942cafde45baaa986bd200b",
   "work": {
     "title": "Scoped Buffered Persistency Model for GPUs.",
     "authors": [
@@ -76,12 +77,12 @@
   "registered_mentions": [],
   "file_sha256": {
     "content.json": "f7f863266a2dc48f7955977a8ca75efe112ceed10b9eb4ff19ad6b1de718c72b",
-    "intro.md": "db3ab94d6cd64cbca1bb4cf7bd6407d9ce768f77a452a049d02f903bb2220e54",
+    "intro.md": "51e0abb59c0ab2a21b689c918e9477074fc8dc8b5942cafde45baaa986bd200b",
     "nodes/citations.json": "350655553f138c4c57002c7f30ad5b78b53c52dd023d56e60a47e8cf6a228b1e",
     "nodes/crossrefs.json": "9fd9162438d1dd3964ec31abb5012e4ddfd3a8a2443a0446c6a7332f137147f9",
     "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "nodes/footnotes.json": "a2c8c7970c0d354ffd5b015bcfdd7c24c7d2ccb068b2d5b2dfb75e6c838fdb17",
     "prose_lines.txt": "6decb7d6215605c1b86656dd6edab58a9ed3497ed82c2fea667c06931a0218dd"
   },
-  "ir_sha256": "60f926dde836adb40bdb3e57571f0ef4f47a27a3ed741620c6ace3fdd41e5915"
+  "ir_sha256": "cfbb3eeac217563bc214b378f82b5fb1642d71acaa382cc5664620b5fff93530"
 }

@@ -6,28 +6,22 @@ from bisect import bisect_right
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
 
 from metrics.comparator import comparisons
+from metrics.sentences import sentence_boundaries
 from scripts.corpus import ROOT, extract, join_lines, json_file, sections, sha
 
 
 ROUND = ROOT / "rounds/01"
 RESULT = ROUND / "results.json"
-STOPS = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(“‘\"•❶-❿])|\s+(?=[•❶-❿])")
-ABBREVIATION = re.compile(r"(?:\bet al|\b[A-Z]|\b(?:Fig|Figs|Eq|Sec|Sect|Tab|Theor|alg)|e\.g|i\.e)\.$")
 
 
 def annotated_matches(passage):
     text = passage.text
-    boundaries = [0]
-    for sep in STOPS.finditer(text):
-        if not ABBREVIATION.search(text[max(0, sep.start() - 12):sep.start()]):
-            boundaries.append(sep.end())
-    boundaries.append(len(text))
+    boundaries = sentence_boundaries(text)
     matches = []
     for match in comparisons(text):
         start, end = match["start"], match["end"]

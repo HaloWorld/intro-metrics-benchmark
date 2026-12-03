@@ -293,7 +293,8 @@ def block_markdown_line(
         return f"{'#' * min(max(lvl, 1), 6)} {text}"
     if btype == "list_item":
         marker = block.get("list_marker") or "-"
-        return f"{marker} {text}"
+        markdown_marker = "-" if marker in {"·", "•", "●", "▪", "◦"} else marker
+        return f"{markdown_marker} {text}"
     return text
 
 
@@ -414,15 +415,31 @@ def run_bundle_qa(
                 f"word_count_drift: clean={clean_words} vs baseline={baseline_words} (ratio={word_ratio})"
             )
 
-    # Check dangling sentence starts / ends across paragraphs
     broken_starts = []
-    for b in content["blocks"]:
-        if b["type"] == "paragraph":
-            txt = block_plain_text(b)
-            if txt and txt[0].islower():
-                broken_starts.append({"block_id": b["block_id"], "preview": txt[:60]})
+    broken_ends = []
+    for i, b in enumerate(content["blocks"]):
+        if b["type"] not in ("paragraph", "list_item"):
+            continue
+        txt = block_plain_text(b)
+        if (
+            b["type"] == "paragraph"
+            and txt
+            and (
+                txt[0].islower()
+                or txt[0] in ",;，；"
+                or re.match(r"^\[\s*\d[\d,;\s–—-]*\]\s*[,;]", txt)
+            )
+        ):
+            broken_starts.append({"block_id": b["block_id"], "preview": txt[:60]})
+        following = content["blocks"][i + 1 : i + 2]
+        if txt.endswith((",", ";", "，", "；")) and (
+            not following or following[0]["type"] == "paragraph"
+        ):
+            broken_ends.append({"block_id": b["block_id"], "preview": txt[-60:]})
     if broken_starts:
-        warnings.append(f"lowercase_paragraph_starts: {len(broken_starts)}")
+        warnings.append(f"suspect_paragraph_starts: {len(broken_starts)}")
+    if broken_ends:
+        warnings.append(f"dangling_block_ends: {len(broken_ends)}")
 
     # Check crossref asset closure
     table_ids = {t["id"] for t in tables}
@@ -459,6 +476,7 @@ def run_bundle_qa(
         "node_counts": {k: len(v) for k, v in nodes.items()},
         "asset_counts": {"tables": len(tables), "figures": len(figures)},
         "broken_starts": broken_starts,
+        "broken_ends": broken_ends,
     }
 
 

@@ -3603,14 +3603,11 @@
      ],
      "extended_token_span": [
       0,
-      14
+      3
      ],
      "base_text": "The formulation",
-     "extended_text": "The formulation of MFGs using Markov decision processes ( MDPs ) in Bertsekas and Shreve (1978) and Puterman (1994)",
-     "citations": [
-      "c4",
-      "c5"
-     ],
+     "extended_text": "The formulation of MFGs",
+     "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": [
       {
@@ -13941,13 +13938,23 @@
      ],
      "extended_token_span": [
       7,
-      24
+      16
      ],
      "base_text": "the development",
-     "extended_text": "the development of a Proximal Point ( PP ) method using Kullback - Leibler ( KL ) divergence",
+     "extended_text": "the development of a Proximal Point ( PP ) method",
      "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 17,
+       "token_span": [
+        17,
+        24
+       ],
+       "text": "using Kullback - Leibler ( KL ) divergence"
+      }
+     ]
     },
     {
      "head_token": 14,
@@ -15149,13 +15156,23 @@
      ],
      "extended_token_span": [
       11,
-      30
+      18
      ],
      "base_text": "the difficulty",
-     "extended_text": "the difficulty of controlling the mean field μ , which changes along with the iterative updates of the policy π",
+     "extended_text": "the difficulty of controlling the mean field μ",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 21,
+       "token_span": [
+        20,
+        29
+       ],
+       "text": "which changes along with the iterative updates of the policy"
+      }
+     ]
     },
     {
      "head_token": 17,
@@ -16852,13 +16869,23 @@
      ],
      "extended_token_span": [
       14,
-      22
+      18
      ],
      "base_text": "an equilibrium",
-     "extended_text": "an equilibrium of the MFG regularized by KL divergence",
+     "extended_text": "an equilibrium of the MFG",
      "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 19,
+       "token_span": [
+        19,
+        22
+       ],
+       "text": "regularized by KL divergence"
+      }
+     ]
     },
     {
      "head_token": 18,
@@ -17397,15 +17424,23 @@
      ],
      "extended_token_span": [
       4,
-      22
+      17
      ],
      "base_text": "the idea",
-     "extended_text": "the idea of approximating the iteration of PP by regularized Mirror Descent ( RMD ) introduced by F. Zhang et al. (2023)",
-     "citations": [
-      "c22"
-     ],
+     "extended_text": "the idea of approximating the iteration of PP by regularized Mirror Descent ( RMD",
+     "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 19,
+       "token_span": [
+        19,
+        22
+       ],
+       "text": "introduced by F. Zhang et al. (2023)"
+      }
+     ]
     },
     {
      "head_token": 9,
@@ -22557,10 +22592,10 @@
      ],
      "extended_token_span": [
       13,
-      22
+      21
      ],
      "base_text": "an efficient approximation",
-     "extended_text": "an efficient approximation of the PP method ( Algorithm 1 )",
+     "extended_text": "an efficient approximation of the PP method ( Algorithm 1",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []

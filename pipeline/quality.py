@@ -13,7 +13,8 @@ def normalized(text):
 def assess(directory, manifest, spec):
     content, nodes, tables, figures = corpus.pieces(directory)
     checks = read(DATA / "pilot/page-checks.json").get(spec["doc_id"])
-    text = normalized(" ".join(block_plain_text(b) for b in content["blocks"]))
+    block_texts = [normalized(block_plain_text(b)) for b in content["blocks"]]
+    text = "".join(block_texts)
     qa = manifest["qa"]
     observations = {}
     warnings = qa["warnings"]
@@ -32,6 +33,14 @@ def assess(directory, manifest, spec):
             else:
                 cursor = index + len(needle)
         observations["missing_or_out_of_order"] = missing
+        if checks.get("same_block"):
+            observations["split_passages"] = [
+                phrases
+                for phrases in checks["same_block"]
+                if not any(
+                    all(normalized(p) in body for p in phrases) for body in block_texts
+                )
+            ]
         unexpected = [p for p in checks.get("exclude", []) if normalized(p) in text]
         observations["unexpected_prose"] = unexpected
         got = {a["id"] for a in tables + figures}
@@ -72,11 +81,7 @@ def assess(directory, manifest, spec):
             observations["table_cells_mismatch"] = grid["id"]
         if any(observations.values()):
             warnings.append("source_page_checks_need_review")
-    if any(
-        "adjacent_original" in c
-        for t in tables
-        for c in t.get("printed_cell_corrections", [])
-    ):
+    if any(t.get("printed_cell_corrections") for t in tables):
         warnings.append("native_cells_reassigned_from_reviewed_pdf_region")
     required = {
         k.replace("figure:", "fig_").replace("table:", "table_")

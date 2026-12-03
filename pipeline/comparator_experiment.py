@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 COMP_VERBS = {"outperform", "surpass", "exceed", "beat", "improve"}
@@ -24,6 +25,39 @@ GENERIC_HEADS = {
     "pipeline",
     "device",
 }
+PROCEDURE_HEADS = {
+    "finetuning",
+    "tuning",
+    "training",
+    "retraining",
+    "interpolation",
+    "sampling",
+    "search",
+    "regression",
+    "pooling",
+    "averaging",
+}
+GENERIC_MODIFIERS = {
+    "other",
+    "current",
+    "existing",
+    "previous",
+    "recent",
+    "prior",
+    "standard",
+    "traditional",
+    "conventional",
+    "baseline",
+    "popular",
+    "alternative",
+    "generic",
+    "strong",
+    "good",
+    "best",
+    "new",
+    "different",
+    "various",
+}
 
 
 def _subtree_tokens(tokens: list[dict[str, Any]], root_i: int) -> list[dict[str, Any]]:
@@ -45,56 +79,59 @@ def _find_comparator_np(
     tokens: list[dict[str, Any]], pred: dict[str, Any]
 ) -> tuple[dict[str, Any] | None, str]:
     """Traverse UD edges from a comparative predicate to find the comparator head token."""
-    # Direct object: outperform <baselines>, surpass <capabilities>
-    for ci in pred.get("children", []):
-        c = tokens[ci]
-        if c["dep"] in ("dobj", "obj"):
-            # Unwrap "capabilities/performance of X"
-            if c["lemma"].lower() in (
-                "performance",
-                "capability",
-                "efficiency",
-                "accuracy",
-            ):
-                for gci in c.get("children", []):
-                    gc = tokens[gci]
-                    if gc["dep"] == "prep" and gc["lemma"].lower() == "of":
-                        for ggci in gc.get("children", []):
-                            if tokens[ggci]["dep"] == "pobj":
-                                return tokens[ggci], "dobj_of"
-            return c, "dobj"
 
-    # Prepositional comparator: improve on/upon/over X, better than X, gain ... over X
-    for ci in pred.get("children", []):
-        c = tokens[ci]
-        if c["dep"] == "prep" and c["lemma"].lower() in (
-            "over",
-            "upon",
-            "on",
-            "than",
-            "against",
-            "to",
-        ):
-            for gci in c.get("children", []):
-                if tokens[gci]["dep"] == "pobj":
-                    return tokens[gci], f"prep_{c['lemma'].lower()}"
-        # Trailing "compared to/with X" adverbial clause
-        if c["dep"] in ("advcl", "prep") and c["lemma"].lower() in (
-            "compare",
-            "compared",
-        ):
-            for gci in c.get("children", []):
-                gc = tokens[gci]
-                if gc["dep"] == "prep" and gc["lemma"].lower() in ("to", "with"):
-                    for ggci in gc.get("children", []):
-                        if tokens[ggci]["dep"] == "pobj":
-                            return tokens[ggci], "advcl_compared_to"
+    def children(token):
+        return [tokens[i] for i in token["children"]]
+
+    def prep_object(governor, prepositions):
+        for prep in children(governor):
+            lemma = prep["lemma"].lower()
+            if prep["dep"] == "prep" and lemma in prepositions:
+                for child in children(prep):
+                    if child["dep"] == "pobj":
+                        return child, lemma
+        return None, None
+
+    direct = next((c for c in children(pred) if c["dep"] in ("dobj", "obj")), None)
+    # In "outperforms TD3 over three epochs", the opponent is the direct object.
+    if direct and pred["lemma"].lower() in COMP_VERBS - {"improve"}:
+        if direct["lemma"].lower() in {
+            "performance",
+            "capability",
+            "efficiency",
+            "accuracy",
+        }:
+            opponent, _ = prep_object(direct, {"of"})
+            if opponent:
+                return opponent, "dobj_of"
+        return direct, "dobj"
+    governors = [pred, direct] if direct else [pred]
+    # A trailing comparison can modify the predicate or its measured quantity.
+    for governor in governors:
+        for modifier in children(governor):
+            if modifier["dep"] in ("advcl", "prep", "acl") and modifier[
+                "lemma"
+            ].lower() in ("compare", "compared"):
+                opponent, prep = prep_object(modifier, {"to", "with"})
+                if opponent:
+                    return opponent, "compared_" + prep
+
+    prepositions = {"over", "upon", "than", "against"}
+    if direct is None:
+        prepositions.add("on")
+    for governor in governors:
+        opponent, prep = prep_object(governor, prepositions)
+        if opponent:
+            return opponent, "prep_" + prep
+    if direct:
+        return direct, "dobj"
 
     return None, "missing_comparator"
 
 
 def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
+    block_text = {b["block_id"]: b["text"] for b in ir["layer1_structure"]["blocks"]}
     # Pre-index method terms & citations per paragraph (block_id) for same-paragraph resolution (I086)
     para_sentences: dict[str, list[dict[str, Any]]] = {}
     for s in ir["layer3_syntax"]:
@@ -131,18 +168,12 @@ def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
 
             # Check if verb is actually a comparative frame (for 'improve', require on/upon/over or compared-to)
             comp_head, rel_kind = _find_comparator_np(tokens, tok)
-            if lemma == "improve" and rel_kind == "dobj":
-                # "improve the throughput" is not a comparative opponent frame unless there's also a prep over/than/compared-to
-                has_prep = False
-                for ci in tok.get("children", []):
-                    c = tokens[ci]
-                    if (
-                        c["dep"] == "prep"
-                        and c["lemma"].lower() in ("over", "upon", "on", "than")
-                    ) or c["lemma"].lower() in ("compare", "compared"):
-                        has_prep = True
-                if not has_prep:
-                    continue
+            if lemma == "improve" and rel_kind in {
+                "dobj",
+                "dobj_of",
+                "missing_comparator",
+            }:
+                continue
             if (
                 lemma in ("improvement", "gain", "speedup", "advantage")
                 and comp_head is None
@@ -174,7 +205,7 @@ def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
                     )
 
             if comp_head is None:
-                # e.g., I023 "analysisnstrated the superiority of our approach"
+                # e.g., I023 "demonstrated the superiority of our approach"
                 findings.append(
                     {
                         "sid": sid,
@@ -193,7 +224,12 @@ def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
             # Inspect full extended NP subtree at comp_head
             nc = nc_by_head.get(comp_head["i"])
             sub = _subtree_tokens(tokens, comp_head["i"])
-            ext_text = nc["extended_text"] if nc else " ".join(t["text"] for t in sub)
+            phrase = (
+                tokens[nc["extended_token_span"][0] : nc["extended_token_span"][1] + 1]
+                if nc
+                else sub
+            )
+            ext_text = block_text[bid][phrase[0]["char_start"] : phrase[-1]["char_end"]]
             has_cite = (
                 bool(nc["citations"])
                 if nc
@@ -201,26 +237,46 @@ def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
                     t["kind"] == "citation" or t.get("attached_citations") for t in sub
                 )
             )
-            has_relcl = (
-                bool(nc["attached_clauses"])
-                if nc
-                else any(
-                    tokens[c]["dep"] in ("relcl", "acl:relcl")
-                    for c in comp_head.get("children", [])
+            modifiers = nc["attached_clauses"] if nc else []
+            has_cited_modifier = any(
+                tokens[clause["head_token"]]["head"] == comp_head["i"]
+                and tokens[clause["head_token"]]["lemma"].lower()
+                in {"base", "introduce", "propose", "describe"}
+                and any(
+                    t["kind"] == "citation" or t.get("attached_citations")
+                    for t in tokens[
+                        clause["token_span"][0] : clause["token_span"][1] + 1
+                    ]
                 )
+                for clause in modifiers
+            )
+            has_relcl = any(
+                c["dep"] in {"relcl", "acl:relcl"}
+                and tokens[c["head_token"]]["lemma"].lower()
+                in {
+                    "show",
+                    "guarantee",
+                    "prove",
+                    "establish",
+                    "achieve",
+                    "converge",
+                    "bound",
+                }
+                for c in modifiers
             )
             has_named_propn = any(
                 t["pos"] == "PROPN"
                 and t["text"].lower() not in ("state", "art", "sota")
-                for t in (
-                    tokens[
-                        nc["extended_token_span"][0] : nc["extended_token_span"][1] + 1
-                    ]
-                    if nc
-                    else sub
-                )
+                and not re.fullmatch(r"[A-Z][A-Z0-9]+s", t["text"])
+                for t in phrase
             )
             is_generic_head = comp_head["lemma"].lower() in GENERIC_HEADS
+            specific_procedure = comp_head["lemma"].lower() in PROCEDURE_HEADS and any(
+                t["head"] == comp_head["i"]
+                and t["dep"] in {"amod", "compound"}
+                and t["lemma"].lower() not in GENERIC_MODIFIERS
+                for t in phrase
+            )
 
             # Check same-paragraph explicit comparator citations / baseline lists (I086)
             same_para_cites = []
@@ -244,6 +300,10 @@ def analyze_comparative_claims(ir: dict[str, Any]) -> list[dict[str, Any]]:
                 resolution, prompt = "named_opponent_in_np", False
             elif has_cite:
                 resolution, prompt = "cited_in_extended_np", False
+            elif has_cited_modifier:
+                resolution, prompt = "cited_comparator_modifier", False
+            elif specific_procedure:
+                resolution, prompt = "specified_procedure", False
             elif has_named_propn:
                 resolution, prompt = "named_entity_in_extended_np", False
             elif has_relcl:

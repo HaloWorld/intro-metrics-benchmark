@@ -21,6 +21,14 @@ from .models import (
     write_bundle,
 )
 from .route_markdown import tokenize_inline_nodes
+from .pdf_layout import (
+    LayoutItem,
+    NUMBERED_CAPTION,
+    adjacent_panel_label,
+    panel_regions,
+    restore_compounds,
+    wrapped_compounds,
+)
 
 
 def _norm_heading(s: str) -> str:
@@ -104,6 +112,11 @@ def _should_stitch_paragraph(prev_block: dict[str, Any] | None, next_text: str) 
     ).rstrip()
     if not prev_txt or not next_text:
         return False
+    if (
+        prev_txt.endswith((",", ";", "，", "；"))
+        or re.search(r"\b(?:and|or|but)$", prev_txt, re.I)
+    ) and (next_text[0].islower() or next_text[0] in "[(（"):
+        return True
     if prev_txt[-1] not in '.!?:;"”’)]' and (
         next_text[0].islower() or next_text[0] in ",);:"
     ):
@@ -303,7 +316,7 @@ def ingest_pdf_intro(
 
     intro_pages = metadata["intro_pages"]
     caption_pages = metadata.get("caption_pages", {})
-    regions = metadata.get("regions", [])
+    regions = [dict(r) for r in metadata.get("regions", [])]
     wanted_pages = set(intro_pages)
     wanted_pages.update(p for pages in caption_pages.values() for p in pages)
     wanted_pages.update(r["page"] for r in regions)
@@ -323,16 +336,49 @@ def ingest_pdf_intro(
     copyright_box = None
     front_matter_column = None
     captions = caption_locations(pdf_path, caption_pages)
-
+    compounds = wrapped_compounds(pdf_path, intro_pages)
+    items = []
+    layout = {}
     for item, _ in doc.iterate_items():
-        label = item.label
         spans = source_spans(item, doc)
         if not spans:
             continue
+        page, box = spans[0]["page"], spans[0]["bbox"]
+        text = join_wrapped_lines((getattr(item, "text", "") or "").splitlines())
+        text = restore_compounds(text, box, compounds.get(page, []))
+        cap = (
+            clean_ws(item.caption_text(doc) or "").strip()
+            if item.label == DocItemLabel.PICTURE
+            else ""
+        )
+        layout.setdefault(page, []).append(
+            LayoutItem(item.label.value, tuple(box), text, cap)
+        )
+        items.append((item, spans, text))
+    candidates = []
+    for page, page_items in layout.items():
+        for group_region in panel_regions(page, page_items):
+            known = next(
+                (
+                    r
+                    for r in regions
+                    if r["page"] == page and r["id"] == group_region["id"]
+                ),
+                None,
+            )
+            if known:
+                known.update(
+                    component_bboxes=group_region["component_bboxes"],
+                    subcaptions=group_region["subcaptions"],
+                )
+            else:
+                candidates.append(group_region)
+    all_regions = regions + candidates
+    for item, spans, text in items:
+        label = item.label
         page = spans[0]["page"]
         box = spans[0]["bbox"]
-        region = within_region(page, box, regions)
-        text = join_wrapped_lines((getattr(item, "text", "") or "").splitlines())
+        region = within_region(page, box, all_regions)
         if (
             started
             and page == min(intro_pages)
@@ -374,6 +420,35 @@ def ingest_pdf_intro(
             key = f"{kind}:{number}"
             fullpage = page in intro_pages
             if region:
+                if (
+                    region.get("origin") == "docling_caption_cluster"
+                    and region not in regions
+                ):
+                    registered = page in caption_pages.get(
+                        "figure:" + region["id"][4:], []
+                    )
+                    if kind != "figure" or not (
+                        registered or (fullpage and started and not finished)
+                    ):
+                        continue
+                    region["placement"] = (
+                        "referenced_by_intro"
+                        if finished or not fullpage
+                        else "in_intro_pages"
+                        if started
+                        else "teaser_before_intro"
+                    )
+                    regions.append(region)
+                    positions.append(
+                        dict(
+                            asset_id=region["id"],
+                            kind=kind,
+                            page=page,
+                            in_intro_pages=fullpage,
+                            placement=region["placement"],
+                            after_block=blocks[-1]["block_id"] if blocks else None,
+                        )
+                    )
                 native.append(
                     dict(
                         observed=kind, page=page, bbox=box, matched_region=region["id"]
@@ -438,6 +513,14 @@ def ingest_pdf_intro(
             continue
         if page not in intro_pages or finished:
             continue
+        if label == DocItemLabel.TEXT and (
+            region
+            or NUMBERED_CAPTION.match(text)
+            or adjacent_panel_label(text, box, layout[page])
+        ):
+            if started:
+                noise.append(dict(kind="artifact", text=text, **spans[0]))
+            continue
         if not started:
             if label not in (
                 DocItemLabel.SECTION_HEADER,
@@ -478,7 +561,7 @@ def ingest_pdf_intro(
             )
             continue
         block = dict(block_id=f"b{len(blocks) + 1:02d}", source_spans=spans)
-        lm = re.match(r"^([•●▪◦*]|\d+\.|\([0-9ivx]+\)|[❶-❿])\s+(.+)$", text)
+        lm = re.match(r"^([·•●▪◦*]|\d+\.|\([0-9ivx]+\)|[❶-❿])\s+(.+)$", text)
         if label == DocItemLabel.SECTION_HEADER:
             block.update(
                 type="heading",
@@ -553,7 +636,14 @@ def ingest_pdf_intro(
     if len(blocks) < 2:
         raise ValueError(f"{doc_id}: no introduction body at the registered boundary")
     add_page_crops(
-        pdf_path, bundle_dir, tables, figures, positions, regions, intro_pages
+        pdf_path,
+        bundle_dir,
+        tables,
+        figures,
+        positions,
+        regions,
+        intro_pages,
+        correct_pdf_cells=True,
     )
     content = dict(
         schema_version="bundle-v1",

@@ -18852,18 +18852,18 @@
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s008",
-    "dst": "s026",
-    "meta": {
-     "citation_key": "wang2021sceneformer"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
     "src": "s011",
     "dst": "s026",
     "meta": {
      "citation_key": "Paschalidou2021NEURIPS"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s008",
+    "dst": "s026",
+    "meta": {
+     "citation_key": "wang2021sceneformer"
     }
    }
   ]

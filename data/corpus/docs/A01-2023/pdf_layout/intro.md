@@ -36,11 +36,11 @@ We quantitatively demonstrate the benefits of SBRP with six PM-aware GPU applica
 
 In summary, we make the following contributions.
 
-· We demonstrate how CPU-centric persistency models fall short for GPUs and make a case for scopes and buffering for GPU persistency models.
+- We demonstrate how CPU-centric persistency models fall short for GPUs and make a case for scopes and buffering for GPU persistency models.
 
-· We specify a GPU persistency model, SBRP, that supports scopes and buffers and leverages acquire/release.
+- We specify a GPU persistency model, SBRP, that supports scopes and buffers and leverages acquire/release.
 
-· We detail a GPU architecture to support such a model and quantitatively show its benefits.
+- We detail a GPU architecture to support such a model and quantitatively show its benefits.
 
 ---
 

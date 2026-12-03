@@ -6,8 +6,8 @@
   "model_version": "3.8.0",
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
-  "content_sha256": "bf1f5783ee61b171cf3ed9c4b5b280c756d2098cee60c441b60e0214af646794",
-  "bundle_sha256": "319f5ac52dd5a18ab5022273c4b9e93ddfc4ebc884993d3d89f58c48a414be7f"
+  "content_sha256": "01b9154e2dbc1c13cdedd0c9c0fd649cf2722e0e14b26aa77dac1a8b159faac1",
+  "bundle_sha256": "bda0112f6c908c59e5f5b33deca0f4deb39cbff5db8f7c171ab802d02d9d44d6"
  },
  "layer1_structure": {
   "blocks": [
@@ -226,7 +226,7 @@
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
-    "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meetin-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
+    "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meet-in-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
     "source_spans": [
      {
       "page": 3,
@@ -945,12 +945,12 @@
    {
     "sid": "s024",
     "block_id": "b11",
-    "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meetin-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
+    "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meet-in-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
     "char_span": [
      0,
-     259
+     260
     ],
-    "token_count": 56,
+    "token_count": 58,
     "source_spans": [
      {
       "page": 3,
@@ -2234,8 +2234,8 @@
     "sid": "s041",
     "block_id": "b15",
     "text": "1+",
-    "char_start": 167,
-    "char_end": 169
+    "char_start": 1106,
+    "char_end": 1108
    }
   ],
   "acronym_defs": [],
@@ -8377,17 +8377,23 @@
      ],
      "extended_token_span": [
       2,
-      23
+      6
      ],
      "base_text": "applications",
-     "extended_text": "applications in multiple different fields , ranging from computational biology and computational social choice , to cryptography , to name a few",
-     "citations": [
-      "c11",
-      "c12",
-      "c13"
-     ],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
+     "extended_text": "applications in multiple different fields",
+     "citations": [],
+     "has_proper_or_cite": false,
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 8,
+       "token_span": [
+        8,
+        23
+       ],
+       "text": "ranging from computational biology and computational social choice , to cryptography , to name a few"
+      }
+     ]
     },
     {
      "head_token": 6,
@@ -11618,10 +11624,10 @@
      ],
      "extended_token_span": [
       7,
-      14
+      13
      ],
      "base_text": "a running time",
-     "extended_text": "a running time of O(n 4 /ε )",
+     "extended_text": "a running time of O(n 4 /ε",
      "citations": [],
      "has_proper_or_cite": false,
      "attached_clauses": []
@@ -12484,13 +12490,23 @@
      ],
      "extended_token_span": [
       3,
-      37
+      24
      ],
      "base_text": "the natural question",
-     "extended_text": "the natural question of whether we can improve this performance and achieve an FPTAS with a running time O(n c1 /ε c2 ) , where either c1 < 4 or c1 + c2 < 5",
+     "extended_text": "the natural question of whether we can improve this performance and achieve an FPTAS with a running time O(n c1 /ε c2",
      "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 30,
+       "token_span": [
+        27,
+        37
+       ],
+       "text": "where either c1 < 4 or c1 + c2 < 5"
+      }
+     ]
     },
     {
      "head_token": 8,
@@ -17087,15 +17103,25 @@
      ],
      "extended_token_span": [
       25,
-      52
+      38
      ],
      "base_text": "a subclass",
-     "extended_text": "a subclass of the complexity class TFNP , namely in PPP , a class consisting of search problems that always have a solution due to some pigeonhole argument",
+     "extended_text": "a subclass of the complexity class TFNP , namely in PPP , a class",
      "citations": [
       "c22"
      ],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 39,
+       "token_span": [
+        39,
+        52
+       ],
+       "text": "consisting of search problems that always have a solution due to some pigeonhole argument"
+      }
+     ]
     },
     {
      "head_token": 30,
@@ -19506,7 +19532,7 @@
   {
    "sid": "s024",
    "block_id": "b11",
-   "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meetin-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
+   "text": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time [27], faster than a standard \"meet-in-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm.",
    "tokens": [
     {
      "i": 0,
@@ -19711,7 +19737,7 @@
       9,
       10,
       18,
-      55
+      57
      ],
      "char_start": 62,
      "char_end": 67,
@@ -20027,7 +20053,7 @@
      "dep": "prep",
      "head": 28,
      "children": [
-      39
+      41
      ],
      "char_start": 158,
      "char_end": 162,
@@ -20043,7 +20069,7 @@
      "pos": "DET",
      "tag": "DT",
      "dep": "det",
-     "head": 39,
+     "head": 41,
      "children": [],
      "char_start": 163,
      "char_end": 164,
@@ -20059,7 +20085,7 @@
      "pos": "ADJ",
      "tag": "JJ",
      "dep": "amod",
-     "head": 39,
+     "head": 41,
      "children": [],
      "char_start": 165,
      "char_end": 173,
@@ -20075,7 +20101,7 @@
      "pos": "PUNCT",
      "tag": "``",
      "dep": "punct",
-     "head": 39,
+     "head": 41,
      "children": [],
      "char_start": 174,
      "char_end": 175,
@@ -20086,18 +20112,18 @@
      "i": 33,
      "kind": "word",
      "node_ref": null,
-     "text": "meetin",
-     "lemma": "meetin",
-     "pos": "ADP",
-     "tag": "IN",
+     "text": "meet",
+     "lemma": "meet",
+     "pos": "VERB",
+     "tag": "VB",
      "dep": "nmod",
-     "head": 39,
+     "head": 41,
      "children": [
       34,
-      37
+      35
      ],
      "char_start": 175,
-     "char_end": 181,
+     "char_end": 179,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20112,8 +20138,8 @@
      "dep": "punct",
      "head": 33,
      "children": [],
-     "char_start": 181,
-     "char_end": 182,
+     "char_start": 179,
+     "char_end": 180,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20121,15 +20147,18 @@
      "i": 35,
      "kind": "word",
      "node_ref": null,
-     "text": "the",
-     "lemma": "the",
-     "pos": "DET",
-     "tag": "DT",
-     "dep": "det",
-     "head": 37,
-     "children": [],
-     "char_start": 182,
-     "char_end": 185,
+     "text": "in",
+     "lemma": "in",
+     "pos": "ADP",
+     "tag": "IN",
+     "dep": "prep",
+     "head": 33,
+     "children": [
+      36,
+      39
+     ],
+     "char_start": 180,
+     "char_end": 182,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20142,10 +20171,10 @@
      "pos": "PUNCT",
      "tag": "HYPH",
      "dep": "punct",
-     "head": 37,
+     "head": 35,
      "children": [],
-     "char_start": 185,
-     "char_end": 186,
+     "char_start": 182,
+     "char_end": 183,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20153,18 +20182,15 @@
      "i": 37,
      "kind": "word",
      "node_ref": null,
-     "text": "middle",
-     "lemma": "middle",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "pobj",
-     "head": 33,
-     "children": [
-      35,
-      36
-     ],
-     "char_start": 186,
-     "char_end": 192,
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "tag": "DT",
+     "dep": "det",
+     "head": 39,
+     "children": [],
+     "char_start": 183,
+     "char_end": 186,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20172,20 +20198,55 @@
      "i": 38,
      "kind": "word",
      "node_ref": null,
-     "text": "\"",
-     "lemma": "\"",
+     "text": "-",
+     "lemma": "-",
      "pos": "PUNCT",
-     "tag": "''",
+     "tag": "HYPH",
      "dep": "punct",
      "head": 39,
      "children": [],
-     "char_start": 192,
-     "char_end": 193,
+     "char_start": 186,
+     "char_end": 187,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 39,
+     "kind": "word",
+     "node_ref": null,
+     "text": "middle",
+     "lemma": "middle",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "pobj",
+     "head": 35,
+     "children": [
+      37,
+      38
+     ],
+     "char_start": 187,
+     "char_end": 193,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 40,
+     "kind": "word",
+     "node_ref": null,
+     "text": "\"",
+     "lemma": "\"",
+     "pos": "PUNCT",
+     "tag": "''",
+     "dep": "punct",
+     "head": 41,
+     "children": [],
+     "char_start": 193,
+     "char_end": 194,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 41,
      "kind": "word",
      "node_ref": null,
      "text": "approach",
@@ -20199,45 +20260,11 @@
       31,
       32,
       33,
-      38,
-      40
+      40,
+      42
      ],
-     "char_start": 194,
-     "char_end": 202,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 40,
-     "kind": "word",
-     "node_ref": null,
-     "text": "yielding",
-     "lemma": "yield",
-     "pos": "VERB",
-     "tag": "VBG",
-     "dep": "acl",
-     "head": 39,
-     "children": [
-      54
-     ],
-     "char_start": 203,
-     "char_end": 211,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 41,
-     "kind": "word",
-     "node_ref": null,
-     "text": "an",
-     "lemma": "an",
-     "pos": "DET",
-     "tag": "DT",
-     "dep": "det",
-     "head": 54,
-     "children": [],
-     "char_start": 212,
-     "char_end": 214,
+     "char_start": 195,
+     "char_end": 203,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20245,18 +20272,17 @@
      "i": 42,
      "kind": "word",
      "node_ref": null,
-     "text": "O⋆",
-     "lemma": "o⋆",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "nmod",
-     "head": 54,
+     "text": "yielding",
+     "lemma": "yield",
+     "pos": "VERB",
+     "tag": "VBG",
+     "dep": "acl",
+     "head": 41,
      "children": [
-      43,
-      45
+      56
      ],
-     "char_start": 215,
-     "char_end": 217,
+     "char_start": 204,
+     "char_end": 212,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20264,15 +20290,15 @@
      "i": 43,
      "kind": "word",
      "node_ref": null,
-     "text": "(",
-     "lemma": "(",
-     "pos": "PUNCT",
-     "tag": "-LRB-",
-     "dep": "punct",
-     "head": 42,
+     "text": "an",
+     "lemma": "an",
+     "pos": "DET",
+     "tag": "DT",
+     "dep": "det",
+     "head": 56,
      "children": [],
-     "char_start": 218,
-     "char_end": 219,
+     "char_start": 213,
+     "char_end": 215,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20280,15 +20306,18 @@
      "i": 44,
      "kind": "word",
      "node_ref": null,
-     "text": "3",
-     "lemma": "3",
-     "pos": "NUM",
-     "tag": "CD",
-     "dep": "nummod",
-     "head": 45,
-     "children": [],
-     "char_start": 219,
-     "char_end": 220,
+     "text": "O⋆",
+     "lemma": "o⋆",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "nmod",
+     "head": 56,
+     "children": [
+      45,
+      47
+     ],
+     "char_start": 216,
+     "char_end": 218,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20296,18 +20325,15 @@
      "i": 45,
      "kind": "word",
      "node_ref": null,
-     "text": "n/2",
-     "lemma": "n/2",
-     "pos": "NUM",
-     "tag": "CD",
-     "dep": "appos",
-     "head": 42,
-     "children": [
-      44,
-      46
-     ],
-     "char_start": 221,
-     "char_end": 224,
+     "text": "(",
+     "lemma": "(",
+     "pos": "PUNCT",
+     "tag": "-LRB-",
+     "dep": "punct",
+     "head": 44,
+     "children": [],
+     "char_start": 219,
+     "char_end": 220,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20315,15 +20341,15 @@
      "i": 46,
      "kind": "word",
      "node_ref": null,
-     "text": ")",
-     "lemma": ")",
-     "pos": "PUNCT",
-     "tag": "-RRB-",
-     "dep": "punct",
-     "head": 45,
+     "text": "3",
+     "lemma": "3",
+     "pos": "NUM",
+     "tag": "CD",
+     "dep": "nummod",
+     "head": 47,
      "children": [],
-     "char_start": 225,
-     "char_end": 226,
+     "char_start": 220,
+     "char_end": 221,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20331,15 +20357,18 @@
      "i": 47,
      "kind": "word",
      "node_ref": null,
-     "text": "≤",
-     "lemma": "≤",
-     "pos": "SYM",
-     "tag": "SYM",
-     "dep": "punct",
-     "head": 53,
-     "children": [],
-     "char_start": 227,
-     "char_end": 228,
+     "text": "n/2",
+     "lemma": "n/2",
+     "pos": "NUM",
+     "tag": "CD",
+     "dep": "appos",
+     "head": 44,
+     "children": [
+      46,
+      48
+     ],
+     "char_start": 222,
+     "char_end": 225,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20347,18 +20376,15 @@
      "i": 48,
      "kind": "word",
      "node_ref": null,
-     "text": "O⋆",
-     "lemma": "o⋆",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "nmod",
-     "head": 53,
-     "children": [
-      49,
-      51
-     ],
-     "char_start": 229,
-     "char_end": 231,
+     "text": ")",
+     "lemma": ")",
+     "pos": "PUNCT",
+     "tag": "-RRB-",
+     "dep": "punct",
+     "head": 47,
+     "children": [],
+     "char_start": 226,
+     "char_end": 227,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20366,15 +20392,15 @@
      "i": 49,
      "kind": "word",
      "node_ref": null,
-     "text": "(",
-     "lemma": "(",
-     "pos": "PUNCT",
-     "tag": "-LRB-",
+     "text": "≤",
+     "lemma": "≤",
+     "pos": "SYM",
+     "tag": "SYM",
      "dep": "punct",
-     "head": 48,
+     "head": 55,
      "children": [],
-     "char_start": 232,
-     "char_end": 233,
+     "char_start": 228,
+     "char_end": 229,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20382,15 +20408,18 @@
      "i": 50,
      "kind": "word",
      "node_ref": null,
-     "text": "1.7321",
-     "lemma": "1.7321",
-     "pos": "NUM",
-     "tag": "CD",
-     "dep": "nummod",
-     "head": 51,
-     "children": [],
-     "char_start": 233,
-     "char_end": 239,
+     "text": "O⋆",
+     "lemma": "o⋆",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "nmod",
+     "head": 55,
+     "children": [
+      51,
+      53
+     ],
+     "char_start": 230,
+     "char_end": 232,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20398,18 +20427,15 @@
      "i": 51,
      "kind": "word",
      "node_ref": null,
-     "text": "n",
-     "lemma": "n",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "appos",
-     "head": 48,
-     "children": [
-      50,
-      52
-     ],
-     "char_start": 240,
-     "char_end": 241,
+     "text": "(",
+     "lemma": "(",
+     "pos": "PUNCT",
+     "tag": "-LRB-",
+     "dep": "punct",
+     "head": 50,
+     "children": [],
+     "char_start": 233,
+     "char_end": 234,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20417,15 +20443,15 @@
      "i": 52,
      "kind": "word",
      "node_ref": null,
-     "text": ")",
-     "lemma": ")",
-     "pos": "PUNCT",
-     "tag": "-RRB-",
-     "dep": "punct",
-     "head": 51,
+     "text": "1.7321",
+     "lemma": "1.7321",
+     "pos": "NUM",
+     "tag": "CD",
+     "dep": "nummod",
+     "head": 53,
      "children": [],
-     "char_start": 242,
-     "char_end": 243,
+     "char_start": 234,
+     "char_end": 240,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20433,18 +20459,18 @@
      "i": 53,
      "kind": "word",
      "node_ref": null,
-     "text": "time",
-     "lemma": "time",
+     "text": "n",
+     "lemma": "n",
      "pos": "NOUN",
      "tag": "NN",
-     "dep": "compound",
-     "head": 54,
+     "dep": "appos",
+     "head": 50,
      "children": [
-      47,
-      48
+      52,
+      54
      ],
-     "char_start": 244,
-     "char_end": 248,
+     "char_start": 241,
+     "char_end": 242,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -20452,24 +20478,59 @@
      "i": 54,
      "kind": "word",
      "node_ref": null,
-     "text": "algorithm",
-     "lemma": "algorithm",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "dobj",
-     "head": 40,
-     "children": [
-      41,
-      42,
-      53
-     ],
-     "char_start": 249,
-     "char_end": 258,
+     "text": ")",
+     "lemma": ")",
+     "pos": "PUNCT",
+     "tag": "-RRB-",
+     "dep": "punct",
+     "head": 53,
+     "children": [],
+     "char_start": 243,
+     "char_end": 244,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 55,
+     "kind": "word",
+     "node_ref": null,
+     "text": "time",
+     "lemma": "time",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 56,
+     "children": [
+      49,
+      50
+     ],
+     "char_start": 245,
+     "char_end": 249,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 56,
+     "kind": "word",
+     "node_ref": null,
+     "text": "algorithm",
+     "lemma": "algorithm",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "dobj",
+     "head": 42,
+     "children": [
+      43,
+      44,
+      55
+     ],
+     "char_start": 250,
+     "char_end": 259,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 57,
      "kind": "word",
      "node_ref": null,
      "text": ".",
@@ -20479,8 +20540,8 @@
      "dep": "punct",
      "head": 11,
      "children": [],
-     "char_start": 258,
-     "char_end": 259,
+     "char_start": 259,
+     "char_end": 260,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -20555,15 +20616,15 @@
      "attached_clauses": []
     },
     {
-     "head_token": 37,
+     "head_token": 39,
      "head_lemma": "middle",
      "base_token_span": [
-      35,
-      37
+      37,
+      39
      ],
      "extended_token_span": [
-      35,
-      37
+      37,
+      39
      ],
      "base_text": "the - middle",
      "extended_text": "the - middle",
@@ -20572,15 +20633,15 @@
      "attached_clauses": []
     },
     {
-     "head_token": 51,
+     "head_token": 53,
      "head_lemma": "n",
      "base_token_span": [
-      50,
-      51
+      52,
+      53
      ],
      "extended_token_span": [
-      50,
-      51
+      52,
+      53
      ],
      "base_text": "1.7321 n",
      "extended_text": "1.7321 n",
@@ -20610,9 +20671,9 @@
      "subject_text": "recent progress",
      "token_span": [
       0,
-      55
+      57
      ],
-     "text": "As far as exact algorithms are concerned , recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ ( 1.7088 n ) time , faster than a standard \" meetin - the - middle \" approach yielding an O⋆ ( 3 n/2 ) ≤ O⋆ ( 1.7321 n ) time algorithm ."
+     "text": "As far as exact algorithms are concerned , recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ ( 1.7088 n ) time , faster than a standard \" meet - in - the - middle \" approach yielding an O⋆ ( 3 n/2 ) ≤ O⋆ ( 1.7321 n ) time algorithm ."
     },
     {
      "clause_type": "ccomp",
@@ -20622,19 +20683,19 @@
      "subject_text": "Equal Subset Sum",
      "token_span": [
       12,
-      54
+      56
      ],
-     "text": "that Equal Subset Sum can be solved probabilistically in O⋆ ( 1.7088 n ) time , faster than a standard \" meetin - the - middle \" approach yielding an O⋆ ( 3 n/2 ) ≤ O⋆ ( 1.7321 n ) time algorithm"
+     "text": "that Equal Subset Sum can be solved probabilistically in O⋆ ( 1.7088 n ) time , faster than a standard \" meet - in - the - middle \" approach yielding an O⋆ ( 3 n/2 ) ≤ O⋆ ( 1.7321 n ) time algorithm"
     },
     {
      "clause_type": "acl",
-     "predicate_token": 40,
+     "predicate_token": 42,
      "predicate_lemma": "yield",
-     "parent_head_token": 39,
+     "parent_head_token": 41,
      "subject_text": null,
      "token_span": [
-      40,
-      54
+      42,
+      56
      ],
      "text": "yielding an O⋆ ( 3 n/2 ) ≤ O⋆ ( 1.7321 n ) time algorithm"
     }
@@ -24138,13 +24199,23 @@
      ],
      "extended_token_span": [
       26,
-      41
+      36
      ],
      "base_text": "the set",
-     "extended_text": "the set of all subset sums of the input set Z that are smaller than t",
+     "extended_text": "the set of all subset sums of the input set Z",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 38,
+       "token_span": [
+        37,
+        41
+       ],
+       "text": "that are smaller than t"
+      }
+     ]
     },
     {
      "head_token": 31,
@@ -32284,10 +32355,10 @@
      ],
      "extended_token_span": [
       33,
-      42
+      41
      ],
      "base_text": "each",
-     "extended_text": "each of size at most log(n / ε 2 )",
+     "extended_text": "each of size at most log(n / ε 2",
      "citations": [],
      "has_proper_or_cite": false,
      "attached_clauses": []
@@ -33738,10 +33809,10 @@
      ],
      "extended_token_span": [
       12,
-      22
+      21
      ],
      "base_text": "such a Partition algorithm",
-     "extended_text": "such a Partition algorithm of complexity O⋆ ( 2 αn )",
+     "extended_text": "such a Partition algorithm of complexity O⋆ ( 2 αn",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -35454,10 +35525,10 @@
      ],
      "extended_token_span": [
       16,
-      24
+      23
      ],
      "base_text": "a running time",
-     "extended_text": "a running time of ̃O(n 2 /ε 3 )",
+     "extended_text": "a running time of ̃O(n 2 /ε 3",
      "citations": [],
      "has_proper_or_cite": false,
      "attached_clauses": []
@@ -38701,16 +38772,24 @@
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s003",
+    "src": "s004",
     "dst": "s025",
     "meta": {
-     "citation_key": "23"
+     "citation_key": "1"
     }
    },
    {
     "type": "SHARES_CITATION",
     "src": "s003",
     "dst": "s004",
+    "meta": {
+     "citation_key": "10"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s003",
+    "dst": "s025",
     "meta": {
      "citation_key": "10"
     }
@@ -38745,6 +38824,222 @@
     "dst": "s027",
     "meta": {
      "citation_key": "10"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s010",
+    "dst": "s020",
+    "meta": {
+     "citation_key": "12"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s010",
+    "dst": "s020",
+    "meta": {
+     "citation_key": "13"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s007",
+    "dst": "s034",
+    "meta": {
+     "citation_key": "16"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s007",
+    "dst": "s043",
+    "meta": {
+     "citation_key": "16"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s034",
+    "dst": "s043",
+    "meta": {
+     "citation_key": "16"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s029",
+    "dst": "s042",
+    "meta": {
+     "citation_key": "18"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s003",
+    "dst": "s004",
+    "meta": {
+     "citation_key": "19"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s003",
+    "dst": "s027",
+    "meta": {
+     "citation_key": "19"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s027",
+    "meta": {
+     "citation_key": "19"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s031",
+    "dst": "s043",
+    "meta": {
+     "citation_key": "21"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s003",
+    "dst": "s025",
+    "meta": {
+     "citation_key": "23"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s010",
+    "dst": "s020",
+    "meta": {
+     "citation_key": "24"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s014",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s036",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s014",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s014",
+    "dst": "s036",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s023",
+    "dst": "s036",
+    "meta": {
+     "citation_key": "25"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s022",
+    "dst": "s024",
+    "meta": {
+     "citation_key": "27"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s007",
+    "dst": "s033",
+    "meta": {
+     "citation_key": "28"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "29"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s011",
+    "dst": "s021",
+    "meta": {
+     "citation_key": "30"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s010",
+    "dst": "s020",
+    "meta": {
+     "citation_key": "32"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s022",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "33"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s019",
+    "meta": {
+     "citation_key": "6"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s013",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "6"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s019",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "6"
     }
    },
    {
@@ -38793,134 +39088,6 @@
     "dst": "s043",
     "meta": {
      "citation_key": "8"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s007",
-    "dst": "s034",
-    "meta": {
-     "citation_key": "16"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s034",
-    "dst": "s043",
-    "meta": {
-     "citation_key": "16"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s007",
-    "dst": "s033",
-    "meta": {
-     "citation_key": "28"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s010",
-    "dst": "s020",
-    "meta": {
-     "citation_key": "12"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s011",
-    "dst": "s021",
-    "meta": {
-     "citation_key": "30"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s013",
-    "dst": "s019",
-    "meta": {
-     "citation_key": "6"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s013",
-    "dst": "s023",
-    "meta": {
-     "citation_key": "6"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s019",
-    "dst": "s023",
-    "meta": {
-     "citation_key": "6"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s013",
-    "dst": "s014",
-    "meta": {
-     "citation_key": "25"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s013",
-    "dst": "s036",
-    "meta": {
-     "citation_key": "25"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s014",
-    "dst": "s023",
-    "meta": {
-     "citation_key": "25"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s014",
-    "dst": "s036",
-    "meta": {
-     "citation_key": "25"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s023",
-    "dst": "s036",
-    "meta": {
-     "citation_key": "25"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s022",
-    "dst": "s023",
-    "meta": {
-     "citation_key": "33"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s022",
-    "dst": "s024",
-    "meta": {
-     "citation_key": "27"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s029",
-    "dst": "s042",
-    "meta": {
-     "citation_key": "18"
     }
    }
   ]

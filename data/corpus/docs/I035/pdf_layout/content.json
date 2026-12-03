@@ -625,7 +625,7 @@
         },
         {
           "t": "text",
-          "v": ", faster than a standard \"meetin-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm."
+          "v": ", faster than a standard \"meet-in-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm."
         }
       ]
     },

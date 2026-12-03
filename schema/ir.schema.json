@@ -100,7 +100,23 @@
         "quant_values",
         "acronym_defs",
         "method_terms"
-      ]
+      ],
+      "properties": {
+        "quant_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sid", "block_id", "text", "char_start", "char_end"],
+            "properties": {
+              "sid": {"type": "string"},
+              "block_id": {"type": "string"},
+              "text": {"type": "string"},
+              "char_start": {"type": "integer", "minimum": 0},
+              "char_end": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
     },
     "layer3_syntax": {
       "type": "array",

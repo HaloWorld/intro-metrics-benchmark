@@ -6759,13 +6759,23 @@
      ],
      "extended_token_span": [
       2,
-      24
+      12
      ],
      "base_text": "the complexity",
-     "extended_text": "the complexity of the OpenMP specifications in combination with the necessity to reason about data flow across multiple memory spaces for each variable",
+     "extended_text": "the complexity of the OpenMP specifications in combination with the necessity",
      "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 14,
+       "token_span": [
+        13,
+        24
+       ],
+       "text": "to reason about data flow across multiple memory spaces for each variable"
+      }
+     ]
     },
     {
      "head_token": 7,
@@ -8391,13 +8401,23 @@
      ],
      "extended_token_span": [
       4,
-      39
+      10
      ],
      "base_text": "a static analysis tool",
-     "extended_text": "a static analysis tool for OpenMP programs designed to automate the data mapping process by modeling data dependencies between host and device regions and inserting data - mapping constructs in the source code to resolve them",
+     "extended_text": "a static analysis tool for OpenMP programs",
      "citations": [],
      "has_proper_or_cite": true,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 11,
+       "token_span": [
+        11,
+        39
+       ],
+       "text": "designed to automate the data mapping process by modeling data dependencies between host and device regions and inserting data - mapping constructs in the source code to resolve them"
+      }
+     ]
     },
     {
      "head_token": 10,

@@ -159,6 +159,8 @@ def identity(work):
 def reconcile_work(work, registered):
     ids, title = identity(work)
     candidates = set()
+    ambiguous_title = False
+    authors, year = work.get("authors"), work.get("year")
     for candidate in registered:
         other, other_title = identity(candidate)
         shared = ids.keys() & other.keys()
@@ -166,13 +168,23 @@ def reconcile_work(work, registered):
         disagree = any(ids[k] != other[k] for k in shared)
         if disagree and (candidate["work_id"] == work["work_id"] or agree):
             raise ValueError("conflicting external IDs for " + work["work_id"])
-        authors = work.get("authors")
         by_title = (
             title == other_title
             and authors
             and authors == candidate.get("authors")
-            and work.get("year") == candidate.get("year")
+            and year is not None
+            and year == candidate.get("year")
         )
+        if (
+            candidate["work_id"] != work["work_id"]
+            and title == other_title
+            and not (by_title or agree or disagree)
+            and not (
+                authors and candidate.get("authors") and authors != candidate["authors"]
+            )
+            and not (year and candidate.get("year") and year != candidate["year"])
+        ):
+            ambiguous_title = True
         if (
             candidate["work_id"] == work["work_id"]
             or agree
@@ -181,6 +193,8 @@ def reconcile_work(work, registered):
             candidates.add(candidate["work_id"])
     if len(candidates) > 1:
         raise ValueError("ambiguous work identity: " + work["title"])
+    if ambiguous_title and not candidates:
+        raise ValueError("ambiguous normalized title across work IDs: " + work["title"])
     return {**work, "work_id": next(iter(candidates), work["work_id"])}
 
 
@@ -190,8 +204,9 @@ def indexes(root):
         m = read(path)
         wid, key = m["work_id"], m["doc_id"]
         work = m["work"]
+        if reconcile_work(work, works.values())["work_id"] != wid:
+            raise ValueError(f"duplicate work identity under different work IDs: {wid}")
         if wid in works:
-            reconcile_work(work, [works[wid]])
             works[wid]["external_ids"].update(
                 {k: v for k, v in work["external_ids"].items() if v}
             )
@@ -433,8 +448,22 @@ def verify(root):
                 for edge in ir["layer4_graph"]["edges"]:
                     if edge["type"] == "REFERS_TO_ASSET" and edge["dst"] not in assets:
                         raise ValueError(f"{directory}: unresolved IR asset edge")
-                for sen in ir["layer1_structure"]["sentences"]:
+                sentences = {s["sid"]: s for s in ir["layer1_structure"]["sentences"]}
+                for sen in sentences.values():
                     lo, hi = sen["char_span"]
                     if source[sen["block_id"]][lo:hi] != sen["text"]:
                         raise ValueError(f"{directory}: sentence offset mismatch")
+                for quantity in ir["layer2_entities"]["quant_values"]:
+                    sentence = sentences.get(quantity["sid"])
+                    a, b = quantity["char_start"], quantity["char_end"]
+                    if (
+                        not sentence
+                        or sentence["block_id"] != quantity["block_id"]
+                        or not sentence["char_span"][0]
+                        <= a
+                        < b
+                        <= sentence["char_span"][1]
+                        or source[quantity["block_id"]][a:b] != quantity["text"]
+                    ):
+                        raise ValueError(f"{directory}: quantity offset mismatch")
     return len(docs), sum(len(r["extractions"]) for r in docs)

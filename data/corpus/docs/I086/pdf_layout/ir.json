@@ -6,8 +6,8 @@
   "model_version": "3.8.0",
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
-  "content_sha256": "378eb5ba364e2393592c678ea26c6a199099a2a8d0f4b97c057b879f241455a5",
-  "bundle_sha256": "ea20b6ac3e1c4490a3507914491bd4bab689411c5553efc94392f1bc1474a707"
+  "content_sha256": "c5c257d4266298bbebb308c495d70cc738e860d8f992b0332b61d321b5c2d4b2",
+  "bundle_sha256": "5beeb172cce4f857262e2ccd1dfbcd8bd571625fa7fb681569e688497d713530"
  },
  "layer1_structure": {
   "blocks": [
@@ -225,7 +225,7 @@
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
-    "text": "Automated Mechanism Design and Differentiable Economics Automated mechanism design (AMD) is the use of computational techniques to search for good mechanisms on specific problem instances. The earliest works in this area use linear programming (Conitzer & Sandholm, 2003a;b; Sandholm et al., 2007; Conitzer & Sandholm, 2004); others frame the problem in terms of learning theory, where the goal is to choose a high-performing mechanism from some class given access to samples from the type distribution (Roughgarden & Schrijvers, 2016; Morgenstern & Roughgarden, 2016; 2015; Balcan et al., 2008; Feldman et al., 2014; Hsu et al., 2016; Balcan et al., 2016; 2018b;a). A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in singleagent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024). Like early work on AMD, we solve a convex optimization to minimize expected loss from few samples. With more training data, applying differentiable economics' flexible function approximators is a promising future work.",
+    "text": "Automated Mechanism Design and Differentiable Economics Automated mechanism design (AMD) is the use of computational techniques to search for good mechanisms on specific problem instances. The earliest works in this area use linear programming (Conitzer & Sandholm, 2003a;b; Sandholm et al., 2007; Conitzer & Sandholm, 2004); others frame the problem in terms of learning theory, where the goal is to choose a high-performing mechanism from some class given access to samples from the type distribution (Roughgarden & Schrijvers, 2016; Morgenstern & Roughgarden, 2016; 2015; Balcan et al., 2008; Feldman et al., 2014; Hsu et al., 2016; Balcan et al., 2016; 2018b;a). A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in single-agent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024). Like early work on AMD, we solve a convex optimization to minimize expected loss from few samples. With more training data, applying differentiable economics' flexible function approximators is a promising future work.",
     "source_spans": [
      {
       "page": 2,
@@ -1429,12 +1429,12 @@
    {
     "sid": "s054",
     "block_id": "b12",
-    "text": "A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in singleagent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024).",
+    "text": "A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in single-agent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024).",
     "char_span": [
      667,
-     1122
+     1123
     ],
-    "token_count": 57,
+    "token_count": 59,
     "source_spans": [
      {
       "page": 2,
@@ -1453,8 +1453,8 @@
     "block_id": "b12",
     "text": "Like early work on AMD, we solve a convex optimization to minimize expected loss from few samples.",
     "char_span": [
-     1123,
-     1221
+     1124,
+     1222
     ],
     "token_count": 19,
     "source_spans": [
@@ -1475,8 +1475,8 @@
     "block_id": "b12",
     "text": "With more training data, applying differentiable economics' flexible function approximators is a promising future work.",
     "char_span": [
-     1222,
-     1341
+     1223,
+     1342
     ],
     "token_count": 18,
     "source_spans": [
@@ -6699,10 +6699,10 @@
      ],
      "extended_token_span": [
       0,
-      9
+      8
      ],
      "base_text": "The recent development",
-     "extended_text": "The recent development of large language models ( LLM )",
+     "extended_text": "The recent development of large language models ( LLM",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -16629,13 +16629,23 @@
      ],
      "extended_token_span": [
       3,
-      28
+      8
      ],
      "base_text": "the space",
-     "extended_text": "the space of separate scoring rules , which applies a single - dimensional scoring rule to each summary point and averages across single - dimensional scores",
+     "extended_text": "the space of separate scoring rules",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 11,
+       "token_span": [
+        10,
+        28
+       ],
+       "text": "which applies a single - dimensional scoring rule to each summary point and averages across single - dimensional scores"
+      }
+     ]
     },
     {
      "head_token": 8,
@@ -18695,13 +18705,23 @@
      ],
      "extended_token_span": [
       3,
-      15
+      8
      ],
      "base_text": "the result",
-     "extended_text": "the result of a linear regression that predicts the reference scores from ASR",
+     "extended_text": "the result of a linear regression",
      "citations": [],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
+     "has_proper_or_cite": false,
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 10,
+       "token_span": [
+        9,
+        15
+       ],
+       "text": "that predicts the reference scores from ASR"
+      }
+     ]
     },
     {
      "head_token": 8,
@@ -29457,13 +29477,23 @@
      ],
      "extended_token_span": [
       15,
-      86
+      18
      ],
      "base_text": "terms",
-     "extended_text": "terms of learning theory , where the goal is to choose a high - performing mechanism from some class given access to samples from the type distribution ( Roughgarden & Schrijvers , 2016 ; Morgenstern & Roughgarden , 2016 ; 2015 ; Balcan et al . , 2008 ; Feldman et al . , 2014 ; Hsu et al . , 2016 ; Balcan et al . , 2016 ; 2018b;a )",
+     "extended_text": "terms of learning theory",
      "citations": [],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
+     "has_proper_or_cite": false,
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 23,
+       "token_span": [
+        20,
+        41
+       ],
+       "text": "where the goal is to choose a high - performing mechanism from some class given access to samples from the type distribution"
+      }
+     ]
     },
     {
      "head_token": 18,
@@ -29853,7 +29883,7 @@
   {
    "sid": "s054",
    "block_id": "b12",
-   "text": "A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in singleagent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024).",
+   "text": "A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in single-agent (Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024) and multi-agent settings (Curry et al., 2022; Duan et al., 2023; Wang et al., 2024).",
    "tokens": [
     {
      "i": 0,
@@ -30044,7 +30074,7 @@
       18,
       21,
       23,
-      56
+      58
      ],
      "char_start": 726,
      "char_end": 733,
@@ -30722,7 +30752,7 @@
      "dep": "prep",
      "head": 47,
      "children": [
-      55
+      57
      ],
      "char_start": 959,
      "char_end": 961,
@@ -30733,38 +30763,31 @@
      "i": 50,
      "kind": "word",
      "node_ref": null,
-     "text": "singleagent",
-     "lemma": "singleagent",
+     "text": "single",
+     "lemma": "single",
      "pos": "ADJ",
      "tag": "JJ",
      "dep": "amod",
-     "head": 55,
-     "children": [
-      51,
-      52,
-      53,
-      54
-     ],
+     "head": 52,
+     "children": [],
      "char_start": 962,
-     "char_end": 973,
-     "attached_citations": [
-      "c18"
-     ],
+     "char_end": 968,
+     "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 51,
      "kind": "word",
      "node_ref": null,
-     "text": "and",
-     "lemma": "and",
-     "pos": "CCONJ",
-     "tag": "CC",
-     "dep": "cc",
-     "head": 50,
+     "text": "-",
+     "lemma": "-",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 52,
      "children": [],
-     "char_start": 1038,
-     "char_end": 1041,
+     "char_start": 968,
+     "char_end": 969,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -30772,31 +30795,40 @@
      "i": 52,
      "kind": "word",
      "node_ref": null,
-     "text": "multi",
-     "lemma": "multi",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "conj",
-     "head": 50,
-     "children": [],
-     "char_start": 1042,
-     "char_end": 1047,
-     "attached_citations": [],
+     "text": "agent",
+     "lemma": "agent",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "nmod",
+     "head": 57,
+     "children": [
+      50,
+      51,
+      53,
+      54,
+      55,
+      56
+     ],
+     "char_start": 969,
+     "char_end": 974,
+     "attached_citations": [
+      "c18"
+     ],
      "attached_footnotes": []
     },
     {
      "i": 53,
      "kind": "word",
      "node_ref": null,
-     "text": "-",
-     "lemma": "-",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "conj",
-     "head": 50,
+     "text": "and",
+     "lemma": "and",
+     "pos": "CCONJ",
+     "tag": "CC",
+     "dep": "cc",
+     "head": 52,
      "children": [],
-     "char_start": 1047,
-     "char_end": 1048,
+     "char_start": 1039,
+     "char_end": 1042,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -30804,20 +30836,52 @@
      "i": 54,
      "kind": "word",
      "node_ref": null,
-     "text": "agent",
-     "lemma": "agent",
+     "text": "multi",
+     "lemma": "multi",
      "pos": "ADJ",
      "tag": "JJ",
      "dep": "conj",
-     "head": 50,
+     "head": 52,
      "children": [],
-     "char_start": 1048,
-     "char_end": 1053,
+     "char_start": 1043,
+     "char_end": 1048,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 55,
+     "kind": "word",
+     "node_ref": null,
+     "text": "-",
+     "lemma": "-",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "conj",
+     "head": 52,
+     "children": [],
+     "char_start": 1048,
+     "char_end": 1049,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 56,
+     "kind": "word",
+     "node_ref": null,
+     "text": "agent",
+     "lemma": "agent",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "conj",
+     "head": 52,
+     "children": [],
+     "char_start": 1049,
+     "char_end": 1054,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 57,
      "kind": "word",
      "node_ref": null,
      "text": "settings",
@@ -30827,17 +30891,17 @@
      "dep": "pobj",
      "head": 49,
      "children": [
-      50
+      52
      ],
-     "char_start": 1054,
-     "char_end": 1062,
+     "char_start": 1055,
+     "char_end": 1063,
      "attached_citations": [
       "c19"
      ],
      "attached_footnotes": []
     },
     {
-     "i": 56,
+     "i": 58,
      "kind": "word",
      "node_ref": null,
      "text": ".",
@@ -30847,8 +30911,8 @@
      "dep": "punct",
      "head": 10,
      "children": [],
-     "char_start": 1121,
-     "char_end": 1122,
+     "char_start": 1122,
+     "char_end": 1123,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -31038,9 +31102,9 @@
        "head_token": 47,
        "token_span": [
         46,
-        55
+        57
        ],
-       "text": "which guarantee strategyproofness in singleagent and multi - agent settings"
+       "text": "which guarantee strategyproofness in single - agent and multi - agent settings"
       }
      ]
     },
@@ -31079,18 +31143,18 @@
      "attached_clauses": []
     },
     {
-     "head_token": 55,
+     "head_token": 57,
      "head_lemma": "setting",
      "base_token_span": [
       50,
-      55
+      57
      ],
      "extended_token_span": [
       50,
-      55
+      57
      ],
-     "base_text": "singleagent and multi - agent settings",
-     "extended_text": "singleagent and multi - agent settings",
+     "base_text": "single - agent and multi - agent settings",
+     "extended_text": "single - agent and multi - agent settings",
      "citations": [
       "c18",
       "c19"
@@ -31120,9 +31184,9 @@
      "subject_text": "A body of work sometimes called \" differentiable economics \"",
      "token_span": [
       0,
-      56
+      58
      ],
-     "text": "A body of work sometimes called \" differentiable economics \" applies the tools of modern deep learning to learn good mechanisms , either using neural networks as general function approximators ( D ̈utting et al . , 2024 ) , or using specially - designed architectures which guarantee strategyproofness in singleagent and multi - agent settings ."
+     "text": "A body of work sometimes called \" differentiable economics \" applies the tools of modern deep learning to learn good mechanisms , either using neural networks as general function approximators ( D ̈utting et al . , 2024 ) , or using specially - designed architectures which guarantee strategyproofness in single - agent and multi - agent settings ."
     },
     {
      "clause_type": "advcl",
@@ -31144,9 +31208,9 @@
      "subject_text": null,
      "token_span": [
       22,
-      55
+      57
      ],
-     "text": "either using neural networks as general function approximators ( D ̈utting et al . , 2024 ) , or using specially - designed architectures which guarantee strategyproofness in singleagent and multi - agent settings"
+     "text": "either using neural networks as general function approximators ( D ̈utting et al . , 2024 ) , or using specially - designed architectures which guarantee strategyproofness in single - agent and multi - agent settings"
     },
     {
      "clause_type": "conj",
@@ -31156,9 +31220,9 @@
      "subject_text": null,
      "token_span": [
       41,
-      55
+      57
      ],
-     "text": "using specially - designed architectures which guarantee strategyproofness in singleagent and multi - agent settings"
+     "text": "using specially - designed architectures which guarantee strategyproofness in single - agent and multi - agent settings"
     },
     {
      "clause_type": "relcl",
@@ -31168,43 +31232,43 @@
      "subject_text": "which",
      "token_span": [
       46,
-      55
+      57
      ],
-     "text": "which guarantee strategyproofness in singleagent and multi - agent settings"
+     "text": "which guarantee strategyproofness in single - agent and multi - agent settings"
     },
     {
      "clause_type": "conj",
-     "predicate_token": 52,
+     "predicate_token": 54,
      "predicate_lemma": "multi",
-     "parent_head_token": 50,
+     "parent_head_token": 52,
      "subject_text": null,
      "token_span": [
-      52,
-      52
+      54,
+      54
      ],
      "text": "multi"
     },
     {
      "clause_type": "conj",
-     "predicate_token": 53,
+     "predicate_token": 55,
      "predicate_lemma": "-",
-     "parent_head_token": 50,
+     "parent_head_token": 52,
      "subject_text": null,
      "token_span": [
-      53,
-      53
+      55,
+      55
      ],
      "text": "-"
     },
     {
      "clause_type": "conj",
-     "predicate_token": 54,
+     "predicate_token": 56,
      "predicate_lemma": "agent",
-     "parent_head_token": 50,
+     "parent_head_token": 52,
      "subject_text": null,
      "token_span": [
-      54,
-      54
+      56,
+      56
      ],
      "text": "agent"
     }
@@ -31228,8 +31292,8 @@
      "children": [
       2
      ],
-     "char_start": 1123,
-     "char_end": 1127,
+     "char_start": 1124,
+     "char_end": 1128,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31244,8 +31308,8 @@
      "dep": "amod",
      "head": 2,
      "children": [],
-     "char_start": 1128,
-     "char_end": 1133,
+     "char_start": 1129,
+     "char_end": 1134,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31263,8 +31327,8 @@
       1,
       3
      ],
-     "char_start": 1134,
-     "char_end": 1138,
+     "char_start": 1135,
+     "char_end": 1139,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31281,8 +31345,8 @@
      "children": [
       4
      ],
-     "char_start": 1139,
-     "char_end": 1141,
+     "char_start": 1140,
+     "char_end": 1142,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31297,8 +31361,8 @@
      "dep": "pobj",
      "head": 3,
      "children": [],
-     "char_start": 1142,
-     "char_end": 1145,
+     "char_start": 1143,
+     "char_end": 1146,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31313,8 +31377,8 @@
      "dep": "punct",
      "head": 7,
      "children": [],
-     "char_start": 1145,
-     "char_end": 1146,
+     "char_start": 1146,
+     "char_end": 1147,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31329,8 +31393,8 @@
      "dep": "nsubj",
      "head": 7,
      "children": [],
-     "char_start": 1147,
-     "char_end": 1149,
+     "char_start": 1148,
+     "char_end": 1150,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31352,8 +31416,8 @@
       12,
       18
      ],
-     "char_start": 1150,
-     "char_end": 1155,
+     "char_start": 1151,
+     "char_end": 1156,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31368,8 +31432,8 @@
      "dep": "det",
      "head": 10,
      "children": [],
-     "char_start": 1156,
-     "char_end": 1157,
+     "char_start": 1157,
+     "char_end": 1158,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31384,8 +31448,8 @@
      "dep": "amod",
      "head": 10,
      "children": [],
-     "char_start": 1158,
-     "char_end": 1164,
+     "char_start": 1159,
+     "char_end": 1165,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31403,8 +31467,8 @@
       8,
       9
      ],
-     "char_start": 1165,
-     "char_end": 1177,
+     "char_start": 1166,
+     "char_end": 1178,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31419,8 +31483,8 @@
      "dep": "aux",
      "head": 12,
      "children": [],
-     "char_start": 1178,
-     "char_end": 1180,
+     "char_start": 1179,
+     "char_end": 1181,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31438,8 +31502,8 @@
       11,
       14
      ],
-     "char_start": 1181,
-     "char_end": 1189,
+     "char_start": 1182,
+     "char_end": 1190,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31454,8 +31518,8 @@
      "dep": "amod",
      "head": 14,
      "children": [],
-     "char_start": 1190,
-     "char_end": 1198,
+     "char_start": 1191,
+     "char_end": 1199,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31473,8 +31537,8 @@
       13,
       15
      ],
-     "char_start": 1199,
-     "char_end": 1203,
+     "char_start": 1200,
+     "char_end": 1204,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31491,8 +31555,8 @@
      "children": [
       17
      ],
-     "char_start": 1204,
-     "char_end": 1208,
+     "char_start": 1205,
+     "char_end": 1209,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31507,8 +31571,8 @@
      "dep": "amod",
      "head": 17,
      "children": [],
-     "char_start": 1209,
-     "char_end": 1212,
+     "char_start": 1210,
+     "char_end": 1213,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31525,8 +31589,8 @@
      "children": [
       16
      ],
-     "char_start": 1213,
-     "char_end": 1220,
+     "char_start": 1214,
+     "char_end": 1221,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31541,8 +31605,8 @@
      "dep": "punct",
      "head": 7,
      "children": [],
-     "char_start": 1220,
-     "char_end": 1221,
+     "char_start": 1221,
+     "char_end": 1222,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -31696,8 +31760,8 @@
      "children": [
       3
      ],
-     "char_start": 1222,
-     "char_end": 1226,
+     "char_start": 1223,
+     "char_end": 1227,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31712,8 +31776,8 @@
      "dep": "amod",
      "head": 3,
      "children": [],
-     "char_start": 1227,
-     "char_end": 1231,
+     "char_start": 1228,
+     "char_end": 1232,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31728,8 +31792,8 @@
      "dep": "compound",
      "head": 3,
      "children": [],
-     "char_start": 1232,
-     "char_end": 1240,
+     "char_start": 1233,
+     "char_end": 1241,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31747,8 +31811,8 @@
       1,
       2
      ],
-     "char_start": 1241,
-     "char_end": 1245,
+     "char_start": 1242,
+     "char_end": 1246,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31763,8 +31827,8 @@
      "dep": "punct",
      "head": 12,
      "children": [],
-     "char_start": 1245,
-     "char_end": 1246,
+     "char_start": 1246,
+     "char_end": 1247,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31781,8 +31845,8 @@
      "children": [
       11
      ],
-     "char_start": 1247,
-     "char_end": 1255,
+     "char_start": 1248,
+     "char_end": 1256,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31792,13 +31856,13 @@
      "node_ref": null,
      "text": "differentiable",
      "lemma": "differentiable",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "amod",
+     "pos": "PROPN",
+     "tag": "NNP",
+     "dep": "compound",
      "head": 7,
      "children": [],
-     "char_start": 1256,
-     "char_end": 1270,
+     "char_start": 1257,
+     "char_end": 1271,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31816,8 +31880,8 @@
       6,
       8
      ],
-     "char_start": 1271,
-     "char_end": 1280,
+     "char_start": 1272,
+     "char_end": 1281,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31832,8 +31896,8 @@
      "dep": "case",
      "head": 7,
      "children": [],
-     "char_start": 1280,
-     "char_end": 1281,
+     "char_start": 1281,
+     "char_end": 1282,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31848,8 +31912,8 @@
      "dep": "amod",
      "head": 10,
      "children": [],
-     "char_start": 1282,
-     "char_end": 1290,
+     "char_start": 1283,
+     "char_end": 1291,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31866,8 +31930,8 @@
      "children": [
       9
      ],
-     "char_start": 1291,
-     "char_end": 1299,
+     "char_start": 1292,
+     "char_end": 1300,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31885,8 +31949,8 @@
       7,
       10
      ],
-     "char_start": 1300,
-     "char_end": 1313,
+     "char_start": 1301,
+     "char_end": 1314,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31907,8 +31971,8 @@
       16,
       17
      ],
-     "char_start": 1314,
-     "char_end": 1316,
+     "char_start": 1315,
+     "char_end": 1317,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31923,8 +31987,8 @@
      "dep": "det",
      "head": 16,
      "children": [],
-     "char_start": 1317,
-     "char_end": 1318,
+     "char_start": 1318,
+     "char_end": 1319,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31939,8 +32003,8 @@
      "dep": "amod",
      "head": 16,
      "children": [],
-     "char_start": 1319,
-     "char_end": 1328,
+     "char_start": 1320,
+     "char_end": 1329,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31955,8 +32019,8 @@
      "dep": "amod",
      "head": 16,
      "children": [],
-     "char_start": 1329,
-     "char_end": 1335,
+     "char_start": 1330,
+     "char_end": 1336,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31975,8 +32039,8 @@
       14,
       15
      ],
-     "char_start": 1336,
-     "char_end": 1340,
+     "char_start": 1337,
+     "char_end": 1341,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -31991,8 +32055,8 @@
      "dep": "punct",
      "head": 12,
      "children": [],
-     "char_start": 1340,
-     "char_end": 1341,
+     "char_start": 1341,
+     "char_end": 1342,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -32029,7 +32093,7 @@
      "base_text": "differentiable economics ' flexible function approximators",
      "extended_text": "differentiable economics ' flexible function approximators",
      "citations": [],
-     "has_proper_or_cite": false,
+     "has_proper_or_cite": true,
      "attached_clauses": []
     },
     {
@@ -35921,7 +35985,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s054:t50",
+    "src": "s054:t52",
     "dst": "c18",
     "meta": {
      "surface": "(Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024)",
@@ -35930,7 +35994,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s054:t55",
+    "src": "s054:t57",
     "dst": "c19",
     "meta": {
      "surface": "(Curry et al., 2022; Duan et al., 2023; Wang et al., 2024)",
@@ -35965,10 +36029,34 @@
    },
    {
     "type": "SHARES_CITATION",
+    "src": "s060",
+    "dst": "s062",
+    "meta": {
+     "citation_key": "Li et al. (2022)"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s043",
+    "dst": "s045",
+    "meta": {
+     "citation_key": "Lu et al. (2024)"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
     "src": "s002",
     "dst": "s058",
     "meta": {
      "citation_key": "McCarthy, 1956"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s002",
+    "dst": "s058",
+    "meta": {
+     "citation_key": "Savage, 1971"
     }
    },
    {
@@ -36089,22 +36177,6 @@
     "dst": "s045",
     "meta": {
      "citation_key": "Wu & Hartline (2024)"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s043",
-    "dst": "s045",
-    "meta": {
-     "citation_key": "Lu et al. (2024)"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s060",
-    "dst": "s062",
-    "meta": {
-     "citation_key": "Li et al. (2022)"
     }
    }
   ]

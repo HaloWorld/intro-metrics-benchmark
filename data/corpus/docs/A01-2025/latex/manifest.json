@@ -40,15 +40,17 @@
       "figures": 1
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
+      "split_passages": [],
       "unexpected_prose": [],
       "missing_assets": [],
       "unexpected_assets": []
     }
   },
   "content_sha256": "2e5dc92d1d74c9cc68002f1c735434e770d80f21701c55ca36009e2483f93043",
-  "intro_md_sha256": "aade6eefabc13d49f53606c52e5e43f3ef9dba5cf21b3ba6dcf75a19abf778b4",
+  "intro_md_sha256": "ef3af21720db477e36d21108716c884442233c6c5446a4d1a2635baf17362a69",
   "work": {
     "title": "Uni-Render: A Unified Accelerator for Real-Time Rendering Across Diverse Neural Renderers.",
     "authors": [
@@ -81,15 +83,15 @@
     "content.json": "50cd7ad4bf084098990dcb49f0dbc31b2e3e7963808a6caf1f3fb08f2bb16d2f",
     "figures/fig_1.json": "f5ae54fd0242ebc1494fa8ba478eb5711e3bed36b2fd2057f7a357e190fb84be",
     "figures/fig_1.png": "a875ff8c66d8578b014818ccfcffdfc6a14a07a5cb9349f28914444ba4c28b77",
-    "intro.md": "aade6eefabc13d49f53606c52e5e43f3ef9dba5cf21b3ba6dcf75a19abf778b4",
+    "intro.md": "ef3af21720db477e36d21108716c884442233c6c5446a4d1a2635baf17362a69",
     "nodes/citations.json": "a90866058a881b11eed45906a97854824d1fd857bef069119dd6939780100f84",
     "nodes/crossrefs.json": "df60dedf3582380e5c3b97224d81c293df430534db37b48c7bb3f9a050309fd8",
     "nodes/equations.json": "75274725003bf1aba29785a6b604e95acc57bc4f5e9cfb870ee9f59e876bbc66",
     "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "prose_lines.txt": "d09df5038ddbc8135220e97164ee253e1511771b341002f2320a60efa232c9b5",
-    "tables/table_I.json": "84e1fff76b31dbed1b5a72b4a06b87a20c0ba6b19d8128fc03aa1018e47b0d06",
-    "tables/table_I.md": "87825ba54c38cafdc18ef7d39e6f4defe747a2b04d4a71c6318be19f919a64a9",
+    "tables/table_I.json": "d30a63df10b7c3718caf902141f862e791fc072fe98846c1e03e8b5f2e5cf43d",
+    "tables/table_I.md": "66dbd4a99206dcd5befa488d4cfee40454f25744eb68d6cacbc290e0932b7754",
     "tables/table_I.png": "c1799b39f204e7ecf67c3cfef3e52c8e0006f73eb7b300de2dc94e4505a833c9"
   },
-  "ir_sha256": "397afa81bfc7788c68adc8bcbc46c2399fcc9d754940b9bb4cf4e260e4a96708"
+  "ir_sha256": "d5831427b2f3c694b9ac51ecd41da03ab62eaa3decb0e14998608dd48d44b2d9"
 }

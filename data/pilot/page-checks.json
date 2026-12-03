@@ -66,6 +66,9 @@
     }
   },
   "A01-2025": {
+    "same_block": [
+      ["AR/VR avatar generation", "autonomous driving", "video generation"]
+    ],
     "in_order": [
       "The rapid advancements",
       "Despite the excitement",

@@ -8,6 +8,7 @@ citations, math equations, and figure/table cross-references without breaking.
 from __future__ import annotations
 
 from importlib.metadata import version
+from itertools import combinations
 import json
 import re
 from pathlib import Path
@@ -248,32 +249,45 @@ def _extract_full_np_chunks(
         # Extend rightward over tightly bound `prep -> pobj` (e.g., "work of Mucha et al. [28]", "results of the preliminary version [2]")
         ext_end = base_end
         relcl_spans: list[dict[str, Any]] = []
+        modifiers = []
         for child in head.children:
-            if child.dep_ == "prep" and child.lemma_.lower() in (
-                "of",
-                "in",
-                "by",
-                "from",
-                "on",
-                "for",
-            ):
-                _, sub_max = _subtree_bounds(child)
-                # Stop extension before any attached relative clause inside child
-                if sub_max - sent_start_i > ext_end:
-                    ext_end = sub_max - sent_start_i
-            elif child.dep_ in ("relcl", "acl:relcl", "acl"):
-                c_min, c_max = _subtree_bounds(child)
-                r_s, r_e = c_min - sent_start_i, c_max - sent_start_i
-                relcl_spans.append(
-                    {
-                        "dep": child.dep_,
-                        "head_token": child.i - sent_start_i,
-                        "token_span": [r_s, r_e],
-                        "text": " ".join(
-                            token_records[j]["text"] for j in range(r_s, r_e + 1)
-                        ),
-                    }
+            if (
+                child.i > head.i
+                and child.dep_ == "prep"
+                and child.lemma_.lower()
+                in (
+                    "of",
+                    "in",
+                    "by",
+                    "from",
+                    "on",
+                    "for",
                 )
+            ):
+                ext_end = max(ext_end, _subtree_bounds(child)[1] - sent_start_i)
+                modifiers.extend(child.children)
+            elif child.dep_ in ("relcl", "acl:relcl", "acl"):
+                modifiers.append(child)
+        while modifiers:
+            modifier = modifiers.pop()
+            if modifier.dep_ not in ("relcl", "acl:relcl", "acl"):
+                modifiers.extend(modifier.children)
+                continue
+            first, last = _subtree_bounds(modifier)
+            start, end = first - sent_start_i, last - sent_start_i
+            if start > base_end:
+                ext_end = min(ext_end, start - 1)
+            relcl_spans.append(
+                {
+                    "dep": modifier.dep_,
+                    "head_token": modifier.i - sent_start_i,
+                    "token_span": [start, end],
+                    "text": " ".join(t["text"] for t in token_records[start : end + 1]),
+                }
+            )
+        relcl_spans.sort(key=lambda clause: clause["token_span"])
+        while ext_end > base_end and token_records[ext_end]["pos"] == "PUNCT":
+            ext_end -= 1
 
         # Collect any citations/crossrefs/entities inside the extended NP span
         sub_tokens = token_records[base_start : ext_end + 1]
@@ -569,8 +583,8 @@ def build_intro_ir(bundle_dir: Path, nlp: Any, spacy_model_name: str) -> dict[st
                         "sid": sid,
                         "block_id": bid,
                         "text": m.group(0),
-                        "char_start": m.start(),
-                        "char_end": m.end(),
+                        "char_start": low + m.start(),
+                        "char_end": low + m.end(),
                     }
                 )
             for m in ACRONYM_DEF_RE.finditer(sent_restored):
@@ -638,22 +652,16 @@ def build_intro_ir(bundle_dir: Path, nlp: Any, spacy_model_name: str) -> dict[st
             prev_sid_in_doc = sid
 
     # Finalize Layer 4: SHARES_CITATION & LIST_PARALLEL edges
-    seen_cite_pairs: set[tuple[str, str]] = set()
-    for key, sids in cite_key_to_sents.items():
-        uniq = sorted(set(sids))
-        for i in range(len(uniq)):
-            for j in range(i + 1, len(uniq)):
-                pair = (uniq[i], uniq[j])
-                if pair not in seen_cite_pairs:
-                    seen_cite_pairs.add(pair)
-                    l4_edges.append(
-                        {
-                            "type": "SHARES_CITATION",
-                            "src": pair[0],
-                            "dst": pair[1],
-                            "meta": {"citation_key": key},
-                        }
-                    )
+    for key, sids in sorted(cite_key_to_sents.items()):
+        for src, dst in combinations(sorted(set(sids)), 2):
+            l4_edges.append(
+                {
+                    "type": "SHARES_CITATION",
+                    "src": src,
+                    "dst": dst,
+                    "meta": {"citation_key": key},
+                }
+            )
 
     for lg_id, bids in list_groups.items():
         for i in range(len(bids) - 1):

@@ -14,7 +14,7 @@
     ],
     "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/1a4936b6b5220755e35392db29a9f6d6-Paper-Conference.pdf",
     "input_sha256": "8487087b9414237542da59cb321e2958999c5e849a756f38aa860f53a547a86f",
-    "source_role": "校准"
+    "source_role": "published"
   },
   "native_detections_in_reviewed_regions": [],
   "qa": {
@@ -41,6 +41,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -78,5 +79,5 @@
     "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "prose_lines.txt": "129439a1f68fd794e985b323d2a227e9576d4a46610d0d5b997384e21f0c46f1"
   },
-  "ir_sha256": "d67b47df00b6df5f36fb956ea46d891e0aba153d9162e2b9123caf832a1ce852"
+  "ir_sha256": "2759440eb96c0f5f3eefddb96a7ee31b0d42315ee9c9ea23b552ac0837ac2bfd"
 }

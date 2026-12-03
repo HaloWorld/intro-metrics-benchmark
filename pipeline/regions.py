@@ -93,7 +93,15 @@ def read_reference_column(page, region, asset):
 
 
 def add_page_crops(
-    pdf_path, directory, tables, figures, positions, regions, intro_pages
+    pdf_path,
+    directory,
+    tables,
+    figures,
+    positions,
+    regions,
+    intro_pages,
+    *,
+    correct_pdf_cells=False,
 ):
     import pymupdf
 
@@ -104,22 +112,31 @@ def add_page_crops(
             records = figures if kind == "figure" else tables
             asset = next((a for a in records if a["id"] == aid), None)
             if asset is None:
-                caption = clean_ws(
-                    page.get_text("text", clip=pymupdf.Rect(r["caption_bbox"]))
-                ).strip()
+                caption = (
+                    r.get("caption")
+                    or clean_ws(
+                        page.get_text("text", clip=pymupdf.Rect(r["caption_bbox"]))
+                    ).strip()
+                )
                 asset = dict(
                     id=aid,
                     number=aid.split("_", 1)[1],
                     caption=caption,
                     placement=r["placement"],
-                    extraction="reviewed_crop_only",
+                    extraction="panel_group"
+                    if r.get("origin") == "docling_caption_cluster"
+                    else "reviewed_crop_only",
                 )
                 if kind == "table":
                     asset.update(headers=[], rows=[], markdown="")
                 else:
                     asset["subcaptions"] = []
                 records.append(asset)
-            if kind == "table" and r.get("printed_reference_column"):
+            if (
+                correct_pdf_cells
+                and kind == "table"
+                and r.get("printed_reference_column")
+            ):
                 read_reference_column(page, r, asset)
             path = Path(kind + "s") / (aid + ".png")
             (directory / path).parent.mkdir(exist_ok=True, parents=True)
@@ -132,8 +149,12 @@ def add_page_crops(
                 coord_origin="top-left",
                 png_relpath=path.as_posix(),
                 png_sha256=sha256_bytes((directory / path).read_bytes()),
-                origin="reviewed_same_version_pdf_crop",
+                origin=r.get("origin", "reviewed_same_version_pdf_crop"),
             )
+            if r.get("component_bboxes"):
+                asset.update(
+                    component_bboxes=r["component_bboxes"], subcaptions=r["subcaptions"]
+                )
             pos = next((p for p in positions if p["asset_id"] == aid), None)
             if pos is None:
                 pos = dict(

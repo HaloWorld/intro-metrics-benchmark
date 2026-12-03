@@ -15,7 +15,7 @@
     ],
     "url": "https://huggingface.co/datasets/weathon/iclr_2026/resolve/7a02654128d0ecb559ae5ef9b670dcaa564ad199/pdfs/HwyYpLxY0G.pdf",
     "input_sha256": "c1ae0a1240eb42319cc92d69ba037bb7264faf73b742449540c40eaff18146d5",
-    "source_role": "校准"
+    "source_role": "unspecified"
   },
   "native_detections_in_reviewed_regions": [],
   "qa": {
@@ -42,6 +42,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -49,8 +50,8 @@
       "unexpected_assets": []
     }
   },
-  "content_sha256": "378eb5ba364e2393592c678ea26c6a199099a2a8d0f4b97c057b879f241455a5",
-  "intro_md_sha256": "bbd743df74a77b78be3f4af434b3dd3bfd0e8d061e77a77992ea082f092a64c0",
+  "content_sha256": "c5c257d4266298bbebb308c495d70cc738e860d8f992b0332b61d321b5c2d4b2",
+  "intro_md_sha256": "048dea9e72947b9573b69e4c07a9a171a5a3fc31fc84ce04bee52aa643b9bb6d",
   "work": {
     "work_id": "work:historical/I086",
     "title": "Aligned Textual Scoring Rule",
@@ -71,13 +72,13 @@
   "parent_doc_id": null,
   "registered_mentions": [],
   "file_sha256": {
-    "content.json": "9819c756cacfbee64410abb31d1b40018a7d0c76049a062ef1a46bbda5aab407",
-    "intro.md": "bbd743df74a77b78be3f4af434b3dd3bfd0e8d061e77a77992ea082f092a64c0",
+    "content.json": "5f6c54e66ee3c8ae7c3e15c48b434977af33758618448bd9c3bd2d12edca7bc8",
+    "intro.md": "048dea9e72947b9573b69e4c07a9a171a5a3fc31fc84ce04bee52aa643b9bb6d",
     "nodes/citations.json": "ea98d2ea031acca6e5a60b8e23ac089caeaac3e923827f80c9edaac8e40ac7ce",
     "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "aeaac04c7bb287ced097d3be4b8af920c8da8851e822778b0dffb17bd860206a"
+    "prose_lines.txt": "af2bf54455ac2bd0686d11a77eae7e7353577418677b9ea9d151fbb3f36a2aa7"
   },
-  "ir_sha256": "f14b1d6f5b42573e9aaa700a3792450fdcd5a1ff13869be33e2974ed861df0a2"
+  "ir_sha256": "401bf529d78844b649c64287beb5770f6a44ed78909d219751a3551a480334b7"
 }

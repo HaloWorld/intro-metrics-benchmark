@@ -37,6 +37,16 @@
             718.51
           ],
           "coord_origin": "top-left"
+        },
+        {
+          "page": 1,
+          "bbox": [
+            311.98,
+            470.12,
+            563.04,
+            490.63
+          ],
+          "coord_origin": "top-left"
         }
       ],
       "type": "paragraph",
@@ -253,25 +263,11 @@
         {
           "t": "text",
           "v": ","
-        }
-      ]
-    },
-    {
-      "block_id": "b03",
-      "source_spans": [
+        },
         {
-          "page": 1,
-          "bbox": [
-            311.98,
-            470.12,
-            563.04,
-            490.63
-          ],
-          "coord_origin": "top-left"
-        }
-      ],
-      "type": "paragraph",
-      "segments": [
+          "t": "text",
+          "v": " "
+        },
         {
           "t": "node",
           "ref": "c19",
@@ -336,7 +332,7 @@
         },
         {
           "t": "text",
-          "v": ", and freeviewpoint video generation "
+          "v": ", and free-viewpoint video generation "
         },
         {
           "t": "node",
@@ -374,7 +370,7 @@
       ]
     },
     {
-      "block_id": "b04",
+      "block_id": "b03",
       "source_spans": [
         {
           "page": 1,
@@ -495,7 +491,7 @@
       ]
     },
     {
-      "block_id": "b05",
+      "block_id": "b04",
       "source_spans": [
         {
           "page": 2,
@@ -594,7 +590,7 @@
       ]
     },
     {
-      "block_id": "b06",
+      "block_id": "b05",
       "source_spans": [
         {
           "page": 2,
@@ -611,12 +607,12 @@
       "segments": [
         {
           "t": "text",
-          "v": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called UniRender, which is dedicated to the common micro-operators shared by varied neural rendering pipelines. This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads. Our contributions can be summarized as follows:"
+          "v": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called Uni-Render, which is dedicated to the common micro-operators shared by varied neural rendering pipelines. This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads. Our contributions can be summarized as follows:"
         }
       ]
     },
     {
-      "block_id": "b07",
+      "block_id": "b06",
       "source_spans": [
         {
           "page": 2,
@@ -640,7 +636,7 @@
       ]
     },
     {
-      "block_id": "b08",
+      "block_id": "b07",
       "source_spans": [
         {
           "page": 2,
@@ -664,7 +660,7 @@
       ]
     },
     {
-      "block_id": "b09",
+      "block_id": "b08",
       "source_spans": [
         {
           "page": 2,
@@ -688,7 +684,7 @@
       ]
     },
     {
-      "block_id": "b10",
+      "block_id": "b09",
       "source_spans": [
         {
           "page": 2,
@@ -778,7 +774,7 @@
     {
       "asset_id": "table_I",
       "kind": "table",
-      "after_block": "b10",
+      "after_block": "b09",
       "page": 3,
       "in_intro_pages": false,
       "placement": "in_intro_source"

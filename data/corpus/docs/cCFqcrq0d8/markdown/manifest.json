@@ -40,6 +40,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -55,7 +56,7 @@
     "authors": [],
     "year": 2023,
     "venue": "ICLR",
-    "venue_series": "ICLR",
+    "venue_series": "conf/iclr",
     "area": null,
     "rank": null,
     "external_ids": {
@@ -76,5 +77,5 @@
     "nodes/footnotes.json": "750e22fc6ea1d61aaab8505bb5d000005ae0c21294b5954d615043b5b3b01cac",
     "prose_lines.txt": "500f741e475b1ea8bf819745e9a25a8ad4867760553545613d2c5fbdf36e301d"
   },
-  "ir_sha256": "f03899651f10179c8de09d6950245025d2c99b355d4df8468ace0d63acb789d1"
+  "ir_sha256": "0d2374e8de5fc9e985a7acec6ad7cc641533cb83142d65b8ef3072feba14231a"
 }

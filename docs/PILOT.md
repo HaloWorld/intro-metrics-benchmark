@@ -22,9 +22,11 @@
 
 **A07-2023** 的两条路线逐词比对得到相同的 662 个有序词、26 句和 764 个句法词元。整张表的 7 个表头和 4 行数据逐格相同。正文中可以连续读出 “size of an object at the given location”。[LaTeX 视图](../data/corpus/docs/A07-2023/latex/intro.md) · [PDF 视图](../data/corpus/docs/A07-2023/pdf_layout/intro.md) · [表 1 原页裁图](../data/corpus/docs/A07-2023/pdf_layout/tables/table_1.png)
 
-**A01-2025** 的两条路线均为 28 句。有序词序列的匹配率为 0.940，按 `difflib.SequenceMatcher(autojunk=False)` 计算。源码把成组引文保存为 21 个节点，PDF 保存为 45 个。源码中的 3 个乘号和 1 个大于号有数学节点，PDF 正文中仍能读到四个符号，但无法按数学节点检索。完整图 1 和表 I 的位置经过同版原页核对。[LaTeX 视图](../data/corpus/docs/A01-2025/latex/intro.md) · [PDF 视图](../data/corpus/docs/A01-2025/pdf_layout/intro.md) · [图 1](../data/corpus/docs/A01-2025/pdf_layout/figures/fig_1.png)
+**A01-2025** 的 PDF 把跨栏的引文列表接回了同一句，并按本版其他页的完整拼写恢复了 `free-viewpoint` 和 `Uni-Render`。两条路线均得到 9 个正文块。句法模型在 LaTeX 视图切出 28 句，在 PDF 视图切出 27 句。有序词序列的匹配率为 0.942，按 `difflib.SequenceMatcher(autojunk=False)` 计算。源码把成组引文保存为 21 个节点，PDF 保存为 45 个。源码中的 3 个乘号和 1 个大于号有数学节点，PDF 只保留了四个符号的文字。[LaTeX 视图](../data/corpus/docs/A01-2025/latex/intro.md) · [PDF 视图](../data/corpus/docs/A01-2025/pdf_layout/intro.md)
 
-表 I 有 7 列、5 行数据。PDF 自动解析把 Mesh 行最后一列的 `[17], [54], [100]` 放进左边一列，只留下 `[113]`。样板按原页列界读回这四项，保留原单元格、校正值和坐标，QA 继续标记这一处曾发生错列。LaTeX 表保留跨行、跨列结构，并按同版纸面次序记录参考编号。[表 I 原页](../data/corpus/docs/A01-2025/pdf_layout/tables/table_I.png) · [PDF 单元格与校正记录](../data/corpus/docs/A01-2025/pdf_layout/tables/table_I.json)
+单独移除所有人工框再跑这份原 PDF，程序依靠同页的图题、子图标签与 4 个图块合成了完整的图 1，正文中也没有混入图注。提交的样板另保留了对照原页的裁图、4 个原始图块坐标和两条子图说明。这一检查覆盖图和正文，表格的逐列校正仍使用复核过的原页列界。[图 1](../data/corpus/docs/A01-2025/pdf_layout/figures/fig_1.png) · [组件和图注](../data/corpus/docs/A01-2025/pdf_layout/figures/fig_1.json)
+
+表 I 有 7 列、5 行数据。PDF 自动解析把 Mesh 行最后一列的 `[17], [54], [100]` 放进左边一列，只留下 `[113]`。样板按原页读回 `[17], [54], [100], [113]`，保留原单元格、校正值和坐标，QA 继续标记错列。LaTeX 表保留源码的跨行、跨列结构和引用顺序 `[17, 113, 100, 54]`。两者包含相同的四项。[表 I 原页](../data/corpus/docs/A01-2025/pdf_layout/tables/table_I.png) · [PDF 校正记录](../data/corpus/docs/A01-2025/pdf_layout/tables/table_I.json) · [LaTeX 单元格](../data/corpus/docs/A01-2025/latex/tables/table_I.json)
 
 **I035 的公式**含有上下排列的求和与分式。PDF 文本读取顺序不足以恢复算式，直接将它用于数学分析会混淆分子和分母。阅读视图使用原页裁图，公式节点另存原始提取值和位置。[公式原页](../data/corpus/docs/I035/pdf_layout/equations/e3.png) · [公式节点](../data/corpus/docs/I035/pdf_layout/nodes/equations.json)
 
@@ -37,11 +39,11 @@
 | 与回读判断一致的例数 | 原规则 | 句法规则 |
 |---|---:|---:|
 | 历史 15 例中有明确判断的 14 例 | 6/14 | 13/14 |
-| 新增研发片段 3 例 | 3/3 | 2/3 |
+| 已用于修复的研发片段 3 例 | 3/3 | 3/3 |
 
 历史 5 个误报全部消失，原有 4 个有效提示均保留，3 个漏报找回 2 个。I067 写了两项增益，句法规则仍漏掉了含糊的对手。I036 的原始判断为待定，两种方法的输出都保留在逐例结果里，计分分母为 14。
 
-新增的误报出现在 A08-2023。原文明确说性能超过 “full finetuning”，读者可以认出对手。句法规则提取出了这两个词，却仍要求作者补充说明。B08-2024 的提示结论符合回读，但命中的规则把原因归于从句，回读依据则是各类对手附有引文。现有证据支持把句法规则作为实验保留。600 篇测试集未用于本次分析。
+审查前，句法规则在这 3 个研发片段上符合 2 个。A08-2023 的 “full finetuning” 已说清基线，现在能正确免于提示。B08-2024 免于提示的依据也能追到对手描述所附的引文。历史片段 I054 仍应提示，修复后能准确指出泛称 “the top-performing open-source LVLMs”，此前提取的是被度量的分数。3 个研发片段都已参与本轮修复，表中结果可用于检查回归。对未见原稿的效果仍待验证，600 篇继续冻结。
 
 重跑片段实验需要与第一轮相同的校准原文、Poppler 的 `pdftotext` 以及完整 Python 依赖。输入齐备后可逐条比对结果。
 

@@ -6,8 +6,8 @@
   "model_version": "3.8.0",
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
-  "content_sha256": "8fb0f493ca7941c232a12a99cbffcf1aa7ff883c1630159fd55f01665d66d16b",
-  "bundle_sha256": "bba0637a1b69a936cae57289cc816b3f6245ab00c7f20afa0e17dcd7e8597622"
+  "content_sha256": "9b2e4a640a4717878e8473e90de847bcba3264650206c111de29705e26e62936",
+  "bundle_sha256": "7e5438a7a02d0e71a68d24ed8d3c0a92fd25a10c9cb41aa8e921bc7090171e44"
  },
  "layer1_structure": {
   "blocks": [
@@ -35,7 +35,7 @@
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
-    "text": "The rapid advancements in neural rendering [102], [103], alongside their supporting devices [6], [66], have promised an exciting era where 3D realistic experiences become the key interface between humans and intelligent devices, particularly in applications like social metaverse [11] and industrial design workflows [90], as depicted in Fig. 1. Despite the excitement and transformative potential of these developments, a notable challenge in fully realizing this potential is accommodating applications with diverse workloads [45]. Each often requires a unique set of rendering metrics [102], [103], such as rendering quality, efficiency, storage size, and compatibility, while still maintaining real-time speeds of over 30 frames per second (FPS). This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28],",
+    "text": "The rapid advancements in neural rendering [102], [103], alongside their supporting devices [6], [66], have promised an exciting era where 3D realistic experiences become the key interface between humans and intelligent devices, particularly in applications like social metaverse [11] and industrial design workflows [90], as depicted in Fig. 1. Despite the excitement and transformative potential of these developments, a notable challenge in fully realizing this potential is accommodating applications with diverse workloads [45]. Each often requires a unique set of rendering metrics [102], [103], such as rendering quality, efficiency, storage size, and compatibility, while still maintaining real-time speeds of over 30 frames per second (FPS). This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28], [57], [60], [116], autonomous driving [55], [61], [94], and free-viewpoint video generation [56], [62], [77].",
     "source_spans": [
      {
       "page": 1,
@@ -46,16 +46,7 @@
        718.51
       ],
       "coord_origin": "top-left"
-     }
-    ]
-   },
-   {
-    "block_id": "b03",
-    "type": "paragraph",
-    "level": null,
-    "list_group_id": null,
-    "text": "[57], [60], [116], autonomous driving [55], [61], [94], and freeviewpoint video generation [56], [62], [77].",
-    "source_spans": [
+     },
      {
       "page": 1,
       "bbox": [
@@ -69,7 +60,7 @@
     ]
    },
    {
-    "block_id": "b04",
+    "block_id": "b03",
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
@@ -88,7 +79,7 @@
     ]
    },
    {
-    "block_id": "b05",
+    "block_id": "b04",
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
@@ -107,11 +98,11 @@
     ]
    },
    {
-    "block_id": "b06",
+    "block_id": "b05",
     "type": "paragraph",
     "level": null,
     "list_group_id": null,
-    "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called UniRender, which is dedicated to the common micro-operators shared by varied neural rendering pipelines. This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads. Our contributions can be summarized as follows:",
+    "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called Uni-Render, which is dedicated to the common micro-operators shared by varied neural rendering pipelines. This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads. Our contributions can be summarized as follows:",
     "source_spans": [
      {
       "page": 2,
@@ -126,7 +117,7 @@
     ]
    },
    {
-    "block_id": "b07",
+    "block_id": "b06",
     "type": "list_item",
     "level": null,
     "list_group_id": "lg1",
@@ -145,7 +136,7 @@
     ]
    },
    {
-    "block_id": "b08",
+    "block_id": "b07",
     "type": "list_item",
     "level": null,
     "list_group_id": "lg1",
@@ -164,7 +155,7 @@
     ]
    },
    {
-    "block_id": "b09",
+    "block_id": "b08",
     "type": "list_item",
     "level": null,
     "list_group_id": "lg1",
@@ -183,7 +174,7 @@
     ]
    },
    {
-    "block_id": "b10",
+    "block_id": "b09",
     "type": "list_item",
     "level": null,
     "list_group_id": "lg1",
@@ -254,6 +245,16 @@
        718.51
       ],
       "coord_origin": "top-left"
+     },
+     {
+      "page": 1,
+      "bbox": [
+       311.98,
+       470.12,
+       563.04,
+       490.63
+      ],
+      "coord_origin": "top-left"
      }
     ]
    },
@@ -274,6 +275,16 @@
        530.63,
        300.02,
        718.51
+      ],
+      "coord_origin": "top-left"
+     },
+     {
+      "page": 1,
+      "bbox": [
+       311.98,
+       470.12,
+       563.04,
+       490.63
       ],
       "coord_origin": "top-left"
      }
@@ -298,41 +309,7 @@
        718.51
       ],
       "coord_origin": "top-left"
-     }
-    ]
-   },
-   {
-    "sid": "s005",
-    "block_id": "b02",
-    "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28],",
-    "char_span": [
-     751,
-     987
-    ],
-    "token_count": 37,
-    "source_spans": [
-     {
-      "page": 1,
-      "bbox": [
-       48.96,
-       530.63,
-       300.02,
-       718.51
-      ],
-      "coord_origin": "top-left"
-     }
-    ]
-   },
-   {
-    "sid": "s006",
-    "block_id": "b03",
-    "text": "[57], [60], [116], autonomous driving [55], [61], [94], and freeviewpoint video generation [56], [62], [77].",
-    "char_span": [
-     0,
-     108
-    ],
-    "token_count": 15,
-    "source_spans": [
+     },
      {
       "page": 1,
       "bbox": [
@@ -346,8 +323,40 @@
     ]
    },
    {
-    "sid": "s007",
-    "block_id": "b04",
+    "sid": "s005",
+    "block_id": "b02",
+    "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28], [57], [60], [116], autonomous driving [55], [61], [94], and free-viewpoint video generation [56], [62], [77].",
+    "char_span": [
+     751,
+     1097
+    ],
+    "token_count": 54,
+    "source_spans": [
+     {
+      "page": 1,
+      "bbox": [
+       48.96,
+       530.63,
+       300.02,
+       718.51
+      ],
+      "coord_origin": "top-left"
+     },
+     {
+      "page": 1,
+      "bbox": [
+       311.98,
+       470.12,
+       563.04,
+       490.63
+      ],
+      "coord_origin": "top-left"
+     }
+    ]
+   },
+   {
+    "sid": "s006",
+    "block_id": "b03",
     "text": "The challenge of achieving desired real-time rendering speeds across diverse applications stems from two major barriers: (1) Despite active algorithmic research efforts, it is unlikely that a single neural rendering pipeline capable of excelling across all crucial metrics required by diverse applications will emerge in the near future.",
     "char_span": [
      0,
@@ -368,8 +377,8 @@
     ]
    },
    {
-    "sid": "s008",
-    "block_id": "b04",
+    "sid": "s007",
+    "block_id": "b03",
     "text": "As detailed in Sec. II, no existing neural rendering pipeline currently surpasses others in every key metric simultaneously.",
     "char_span": [
      338,
@@ -390,8 +399,8 @@
     ]
    },
    {
-    "sid": "s009",
-    "block_id": "b04",
+    "sid": "s008",
+    "block_id": "b03",
     "text": "(2) No current neural rendering accelerator or device can effectively accelerate all representative neural rendering pipelines.",
     "char_span": [
      463,
@@ -412,8 +421,8 @@
     ]
    },
    {
-    "sid": "s010",
-    "block_id": "b04",
+    "sid": "s009",
+    "block_id": "b03",
     "text": "This limitation prevents meeting the diverse requirements of different rendering metrics across various applications on individual devices.",
     "char_span": [
      591,
@@ -434,8 +443,8 @@
     ]
    },
    {
-    "sid": "s011",
-    "block_id": "b04",
+    "sid": "s010",
+    "block_id": "b03",
     "text": "For example, as shown in Sec. III, Qualcomm 8Gen2 mobile development kits [83] achieve a 2.4× speedup over the Xavier NX edge GPU [75] for mesh-based pipelines [17], but are even 1.75× slower for low-rank-decomposed-grid-based pipelines [88].",
     "char_span": [
      731,
@@ -456,8 +465,8 @@
     ]
    },
    {
-    "sid": "s012",
-    "block_id": "b04",
+    "sid": "s011",
+    "block_id": "b03",
     "text": "Additionally, dedicated accelerators [32], [50], [52] currently ensure real-time rendering speeds only for their targeted neural rendering pipelines.",
     "char_span": [
      974,
@@ -478,8 +487,8 @@
     ]
    },
    {
-    "sid": "s013",
-    "block_id": "b05",
+    "sid": "s012",
+    "block_id": "b04",
     "text": "The aforementioned barriers also resonate with the computer graphics (CG) community's recent call for the development of neural rendering hardware accelerators, as emphasized: \"modern hardware accelerators are designed for classical computer graphics and could in the future be similarly tailored to neural representations\" [103].",
     "char_span": [
      0,
@@ -500,8 +509,8 @@
     ]
    },
    {
-    "sid": "s014",
-    "block_id": "b05",
+    "sid": "s013",
+    "block_id": "b04",
     "text": "Therefore, the motivation for designing a unified neural rendering accelerator can be justified from the following two perspectives: (1) On the necessity: In the rapidly evolving neural graphics field, it is even more crucial for the hardware architecture community to engage and contribute early.",
     "char_span": [
      331,
@@ -522,8 +531,8 @@
     ]
    },
    {
-    "sid": "s015",
-    "block_id": "b05",
+    "sid": "s014",
+    "block_id": "b04",
     "text": "This enables offering hardware insights to inspire and motivate the algorithm community towards hardware-aware rendering pipelines.",
     "char_span": [
      629,
@@ -544,8 +553,8 @@
     ]
    },
    {
-    "sid": "s016",
-    "block_id": "b05",
+    "sid": "s015",
+    "block_id": "b04",
     "text": "(2) On the feasibility: An increasing number of rendering pipelines combine existing neural components [5], [25], [47], [51], [68], [108]. This trend not only opens up opportunities but also strengthens the motivation to support diverse pipelines by accelerating the underlying common micro-operators.",
     "char_span": [
      761,
@@ -566,14 +575,14 @@
     ]
    },
    {
-    "sid": "s017",
-    "block_id": "b06",
-    "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called UniRender, which is dedicated to the common micro-operators shared by varied neural rendering pipelines.",
+    "sid": "s016",
+    "block_id": "b05",
+    "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called Uni-Render, which is dedicated to the common micro-operators shared by varied neural rendering pipelines.",
     "char_span": [
      0,
-     213
+     214
     ],
-    "token_count": 35,
+    "token_count": 37,
     "source_spans": [
      {
       "page": 2,
@@ -588,12 +597,12 @@
     ]
    },
    {
-    "sid": "s018",
-    "block_id": "b06",
+    "sid": "s017",
+    "block_id": "b05",
     "text": "This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads.",
     "char_span": [
-     214,
-     332
+     215,
+     333
     ],
     "token_count": 19,
     "source_spans": [
@@ -610,12 +619,12 @@
     ]
    },
    {
-    "sid": "s019",
-    "block_id": "b06",
+    "sid": "s018",
+    "block_id": "b05",
     "text": "Our contributions can be summarized as follows:",
     "char_span": [
-     333,
-     380
+     334,
+     381
     ],
     "token_count": 8,
     "source_spans": [
@@ -632,8 +641,8 @@
     ]
    },
    {
-    "sid": "s020",
-    "block_id": "b07",
+    "sid": "s019",
+    "block_id": "b06",
     "text": "To identify the gap between current neural rendering hardware capabilities and the required real-time rendering speeds for diverse applications, we conducted extensive benchmarks and analyses on various edge devices and accelerators.",
     "char_span": [
      0,
@@ -654,8 +663,8 @@
     ]
    },
    {
-    "sid": "s021",
-    "block_id": "b07",
+    "sid": "s020",
+    "block_id": "b06",
     "text": "Our key abstracted observations include: (1) Although supporting varied rendering pipelines is important for enabling diverse applications, not all rendering pipelines can achieve the desired real-time speeds on existing neural rendering hardware; (2) This inefficiency is due to the dedication of current devices and accelerators to specific pipelines rather than a broad spectrum of typical pipelines.",
     "char_span": [
      234,
@@ -676,8 +685,8 @@
     ]
    },
    {
-    "sid": "s022",
-    "block_id": "b08",
+    "sid": "s021",
+    "block_id": "b07",
     "text": "Motivated by the aforementioned gap, we identified that both typical and the latest hybrid rendering pipelines can be decomposed into a set of common micro-operators shared by varied rendering pipelines.",
     "char_span": [
      0,
@@ -698,8 +707,8 @@
     ]
    },
    {
-    "sid": "s023",
-    "block_id": "b08",
+    "sid": "s022",
+    "block_id": "b07",
     "text": "Specifically, these common micro-operators execute similar workloads involving indexing tensor elements followed by reduction operations.",
     "char_span": [
      204,
@@ -720,8 +729,8 @@
     ]
    },
    {
-    "sid": "s024",
-    "block_id": "b08",
+    "sid": "s023",
+    "block_id": "b07",
     "text": "The insight of this consistency presents an opportunity to develop a unified accelerator for varying rendering pipelines.",
     "char_span": [
      342,
@@ -742,8 +751,8 @@
     ]
    },
    {
-    "sid": "s025",
-    "block_id": "b09",
+    "sid": "s024",
+    "block_id": "b08",
     "text": "Building upon our findings, we propose a reconfigurable hardware architecture that can adapt to varied neural rendering pipelines by dynamically adjusting the dataflow of different micro-operators to meet specific rendering metric requirements.",
     "char_span": [
      0,
@@ -764,8 +773,8 @@
     ]
    },
    {
-    "sid": "s026",
-    "block_id": "b09",
+    "sid": "s025",
+    "block_id": "b08",
     "text": "Furthermore, such an architecture, designed for common micro-operators rather than specific rendering pipelines, ensures compatibility with the latest hybrid neural rendering pipelines.",
     "char_span": [
      245,
@@ -786,8 +795,8 @@
     ]
    },
    {
-    "sid": "s027",
-    "block_id": "b10",
+    "sid": "s026",
+    "block_id": "b09",
     "text": "Benchmarking experiments and ablation studies on both synthetic [67] and real-world [8] scenes validate the efficiency of our proposed unified accelerator, demonstrating up to 119× speedups over state-of-the-art neural rendering hardware, across five typical rendering pipelines.",
     "char_span": [
      0,
@@ -818,8 +827,8 @@
     ]
    },
    {
-    "sid": "s028",
-    "block_id": "b10",
+    "sid": "s027",
+    "block_id": "b09",
     "text": "To the best of our knowledge, this is the first accelerator to enable real-time (> 30 FPS) on-device neural rendering across varied rendering pipelines while maintaining power consumption around 5 W, typical for edge devices [83], [86].",
     "char_span": [
      280,
@@ -1356,18 +1365,18 @@
   ],
   "quant_values": [
    {
-    "sid": "s028",
-    "block_id": "b10",
+    "sid": "s027",
+    "block_id": "b09",
     "text": "> 30 FPS",
-    "char_start": 81,
-    "char_end": 89
+    "char_start": 361,
+    "char_end": 369
    },
    {
-    "sid": "s028",
-    "block_id": "b10",
+    "sid": "s027",
+    "block_id": "b09",
     "text": "5 W",
-    "char_start": 195,
-    "char_end": 198
+    "char_start": 475,
+    "char_end": 478
    }
   ],
   "acronym_defs": [],
@@ -1376,16 +1385,9 @@
     "term": "FPS",
     "sids": [
      "s004",
-     "s028"
+     "s027"
     ],
     "count": 2
-   },
-   {
-    "term": "UniRender",
-    "sids": [
-     "s017"
-    ],
-    "count": 1
    }
   ]
  },
@@ -4025,10 +4027,10 @@
      ],
      "extended_token_span": [
       27,
-      39
+      38
      ],
      "base_text": "real - time speeds",
-     "extended_text": "real - time speeds of over 30 frames per second ( FPS )",
+     "extended_text": "real - time speeds of over 30 frames per second ( FPS",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -4115,7 +4117,7 @@
   {
    "sid": "s005",
    "block_id": "b02",
-   "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28],",
+   "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications, including novel view synthesis [3], [33], [67], [93], image relighting [64], [79], [96], [115], AR/VR avatar generation [28], [57], [60], [116], autonomous driving [55], [61], [94], and free-viewpoint video generation [56], [62], [77].",
    "tokens": [
     {
      "i": 0,
@@ -4181,7 +4183,7 @@
      "children": [
       2,
       4,
-      36
+      53
      ],
      "char_start": 767,
      "char_end": 769,
@@ -4483,7 +4485,8 @@
       22,
       23,
       24,
-      26
+      26,
+      52
      ],
      "char_start": 883,
      "char_end": 892,
@@ -4583,7 +4586,7 @@
      "lemma": "relighting",
      "pos": "NOUN",
      "tag": "NN",
-     "dep": "appos",
+     "dep": "conj",
      "head": 20,
      "children": [
       25,
@@ -4689,9 +4692,9 @@
      "node_ref": null,
      "text": "/",
      "lemma": "/",
-     "pos": "SYM",
-     "tag": "SYM",
-     "dep": "punct",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
      "head": 35,
      "children": [],
      "char_start": 960,
@@ -4704,9 +4707,9 @@
      "kind": "word",
      "node_ref": null,
      "text": "VR",
-     "lemma": "VR",
-     "pos": "PROPN",
-     "tag": "NNP",
+     "lemma": "vr",
+     "pos": "NOUN",
+     "tag": "NN",
      "dep": "compound",
      "head": 35,
      "children": [],
@@ -4739,18 +4742,26 @@
      "lemma": "generation",
      "pos": "NOUN",
      "tag": "NN",
-     "dep": "appos",
+     "dep": "conj",
      "head": 26,
      "children": [
       31,
       32,
       33,
-      34
+      34,
+      36,
+      37,
+      38,
+      39,
+      41
      ],
      "char_start": 971,
      "char_end": 981,
      "attached_citations": [
-      "c18"
+      "c18",
+      "c19",
+      "c20",
+      "c21"
      ],
      "attached_footnotes": []
     },
@@ -4763,10 +4774,303 @@
      "pos": "PUNCT",
      "tag": ",",
      "dep": "punct",
-     "head": 3,
+     "head": 35,
      "children": [],
      "char_start": 986,
      "char_end": 987,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 37,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 35,
+     "children": [],
+     "char_start": 992,
+     "char_end": 993,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 38,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 35,
+     "children": [],
+     "char_start": 998,
+     "char_end": 999,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 39,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 35,
+     "children": [],
+     "char_start": 1005,
+     "char_end": 1006,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 40,
+     "kind": "word",
+     "node_ref": null,
+     "text": "autonomous",
+     "lemma": "autonomous",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 41,
+     "children": [],
+     "char_start": 1007,
+     "char_end": 1017,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 41,
+     "kind": "word",
+     "node_ref": null,
+     "text": "driving",
+     "lemma": "driving",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "conj",
+     "head": 35,
+     "children": [
+      40,
+      42,
+      43,
+      44,
+      45,
+      50
+     ],
+     "char_start": 1018,
+     "char_end": 1025,
+     "attached_citations": [
+      "c22",
+      "c23",
+      "c24"
+     ],
+     "attached_footnotes": []
+    },
+    {
+     "i": 42,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 41,
+     "children": [],
+     "char_start": 1030,
+     "char_end": 1031,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 43,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 41,
+     "children": [],
+     "char_start": 1036,
+     "char_end": 1037,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 44,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 41,
+     "children": [],
+     "char_start": 1042,
+     "char_end": 1043,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 45,
+     "kind": "word",
+     "node_ref": null,
+     "text": "and",
+     "lemma": "and",
+     "pos": "CCONJ",
+     "tag": "CC",
+     "dep": "cc",
+     "head": 41,
+     "children": [],
+     "char_start": 1044,
+     "char_end": 1047,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 46,
+     "kind": "word",
+     "node_ref": null,
+     "text": "free",
+     "lemma": "free",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 50,
+     "children": [],
+     "char_start": 1048,
+     "char_end": 1052,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 47,
+     "kind": "word",
+     "node_ref": null,
+     "text": "-",
+     "lemma": "-",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 50,
+     "children": [],
+     "char_start": 1052,
+     "char_end": 1053,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 48,
+     "kind": "word",
+     "node_ref": null,
+     "text": "viewpoint",
+     "lemma": "viewpoint",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 50,
+     "children": [],
+     "char_start": 1053,
+     "char_end": 1062,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 49,
+     "kind": "word",
+     "node_ref": null,
+     "text": "video",
+     "lemma": "video",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 50,
+     "children": [],
+     "char_start": 1063,
+     "char_end": 1068,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 50,
+     "kind": "word",
+     "node_ref": null,
+     "text": "generation",
+     "lemma": "generation",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "conj",
+     "head": 41,
+     "children": [
+      46,
+      47,
+      48,
+      49,
+      51
+     ],
+     "char_start": 1069,
+     "char_end": 1079,
+     "attached_citations": [
+      "c25",
+      "c26",
+      "c27"
+     ],
+     "attached_footnotes": []
+    },
+    {
+     "i": 51,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 50,
+     "children": [],
+     "char_start": 1084,
+     "char_end": 1085,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 52,
+     "kind": "word",
+     "node_ref": null,
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 20,
+     "children": [],
+     "char_start": 1090,
+     "char_end": 1091,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 53,
+     "kind": "word",
+     "node_ref": null,
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "tag": ".",
+     "dep": "punct",
+     "head": 3,
+     "children": [],
+     "char_start": 1096,
+     "char_end": 1097,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -4815,10 +5119,10 @@
      ],
      "extended_token_span": [
       10,
-      35
+      50
      ],
      "base_text": "a variety",
-     "extended_text": "a variety of emerging graphics applications , including novel view synthesis , , , , image relighting , , , , AR / VR avatar generation",
+     "extended_text": "a variety of emerging graphics applications , including novel view synthesis , , , , image relighting , , , , AR / VR avatar generation , , , , autonomous driving , , , and free - viewpoint video generation",
      "citations": [
       "c10",
       "c11",
@@ -4828,7 +5132,16 @@
       "c15",
       "c16",
       "c17",
-      "c18"
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27"
      ],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -4908,7 +5221,52 @@
      "base_text": "AR / VR avatar generation",
      "extended_text": "AR / VR avatar generation",
      "citations": [
-      "c18"
+      "c18",
+      "c19",
+      "c20",
+      "c21"
+     ],
+     "has_proper_or_cite": true,
+     "attached_clauses": []
+    },
+    {
+     "head_token": 41,
+     "head_lemma": "driving",
+     "base_token_span": [
+      40,
+      41
+     ],
+     "extended_token_span": [
+      40,
+      41
+     ],
+     "base_text": "autonomous driving",
+     "extended_text": "autonomous driving",
+     "citations": [
+      "c22",
+      "c23",
+      "c24"
+     ],
+     "has_proper_or_cite": true,
+     "attached_clauses": []
+    },
+    {
+     "head_token": 50,
+     "head_lemma": "generation",
+     "base_token_span": [
+      46,
+      50
+     ],
+     "extended_token_span": [
+      46,
+      50
+     ],
+     "base_text": "free - viewpoint video generation",
+     "extended_text": "free - viewpoint video generation",
+     "citations": [
+      "c25",
+      "c26",
+      "c27"
      ],
      "has_proper_or_cite": true,
      "attached_clauses": []
@@ -4923,338 +5281,15 @@
      "subject_text": "This frame rate",
      "token_span": [
       0,
-      36
+      53
      ],
-     "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications , including novel view synthesis , , , , image relighting , , , , AR / VR avatar generation ,"
+     "text": "This frame rate is crucial for immersive user interactions across a variety of emerging graphics applications , including novel view synthesis , , , , image relighting , , , , AR / VR avatar generation , , , , autonomous driving , , , and free - viewpoint video generation , , ."
     }
    ]
   },
   {
    "sid": "s006",
    "block_id": "b03",
-   "text": "[57], [60], [116], autonomous driving [55], [61], [94], and freeviewpoint video generation [56], [62], [77].",
-   "tokens": [
-    {
-     "i": 0,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 4,
-     "char_end": 5,
-     "attached_citations": [
-      "c19",
-      "c20",
-      "c21"
-     ],
-     "attached_footnotes": []
-    },
-    {
-     "i": 1,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 10,
-     "char_end": 11,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 2,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 17,
-     "char_end": 18,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 3,
-     "kind": "word",
-     "node_ref": null,
-     "text": "autonomous",
-     "lemma": "autonomous",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "amod",
-     "head": 4,
-     "children": [],
-     "char_start": 19,
-     "char_end": 29,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 4,
-     "kind": "word",
-     "node_ref": null,
-     "text": "driving",
-     "lemma": "driving",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "ROOT",
-     "head": -1,
-     "children": [
-      0,
-      1,
-      2,
-      3,
-      5,
-      6,
-      7,
-      8,
-      11
-     ],
-     "char_start": 30,
-     "char_end": 37,
-     "attached_citations": [
-      "c22",
-      "c23",
-      "c24"
-     ],
-     "attached_footnotes": []
-    },
-    {
-     "i": 5,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 42,
-     "char_end": 43,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 6,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 48,
-     "char_end": 49,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 7,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 4,
-     "children": [],
-     "char_start": 54,
-     "char_end": 55,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 8,
-     "kind": "word",
-     "node_ref": null,
-     "text": "and",
-     "lemma": "and",
-     "pos": "CCONJ",
-     "tag": "CC",
-     "dep": "cc",
-     "head": 4,
-     "children": [],
-     "char_start": 56,
-     "char_end": 59,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 9,
-     "kind": "word",
-     "node_ref": null,
-     "text": "freeviewpoint",
-     "lemma": "freeviewpoint",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "compound",
-     "head": 11,
-     "children": [],
-     "char_start": 60,
-     "char_end": 73,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 10,
-     "kind": "word",
-     "node_ref": null,
-     "text": "video",
-     "lemma": "video",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "compound",
-     "head": 11,
-     "children": [],
-     "char_start": 74,
-     "char_end": 79,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 11,
-     "kind": "word",
-     "node_ref": null,
-     "text": "generation",
-     "lemma": "generation",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "conj",
-     "head": 4,
-     "children": [
-      9,
-      10,
-      12,
-      13,
-      14
-     ],
-     "char_start": 80,
-     "char_end": 90,
-     "attached_citations": [
-      "c25",
-      "c26",
-      "c27"
-     ],
-     "attached_footnotes": []
-    },
-    {
-     "i": 12,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ",",
-     "dep": "punct",
-     "head": 11,
-     "children": [],
-     "char_start": 95,
-     "char_end": 96,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 13,
-     "kind": "word",
-     "node_ref": null,
-     "text": ",",
-     "lemma": ",",
-     "pos": "PUNCT",
-     "tag": ".",
-     "dep": "punct",
-     "head": 11,
-     "children": [],
-     "char_start": 101,
-     "char_end": 102,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 14,
-     "kind": "word",
-     "node_ref": null,
-     "text": ".",
-     "lemma": ".",
-     "pos": "PUNCT",
-     "tag": ".",
-     "dep": "punct",
-     "head": 11,
-     "children": [],
-     "char_start": 107,
-     "char_end": 108,
-     "attached_citations": [],
-     "attached_footnotes": []
-    }
-   ],
-   "noun_chunks": [
-    {
-     "head_token": 4,
-     "head_lemma": "driving",
-     "base_token_span": [
-      0,
-      4
-     ],
-     "extended_token_span": [
-      0,
-      4
-     ],
-     "base_text": ", , , autonomous driving",
-     "extended_text": ", , , autonomous driving",
-     "citations": [
-      "c19",
-      "c20",
-      "c21",
-      "c22",
-      "c23",
-      "c24"
-     ],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
-    },
-    {
-     "head_token": 11,
-     "head_lemma": "generation",
-     "base_token_span": [
-      9,
-      11
-     ],
-     "extended_token_span": [
-      9,
-      11
-     ],
-     "base_text": "freeviewpoint video generation",
-     "extended_text": "freeviewpoint video generation",
-     "citations": [
-      "c25",
-      "c26",
-      "c27"
-     ],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
-    }
-   ],
-   "clauses": []
-  },
-  {
-   "sid": "s007",
-   "block_id": "b04",
    "text": "The challenge of achieving desired real-time rendering speeds across diverse applications stems from two major barriers: (1) Despite active algorithmic research efforts, it is unlikely that a single neural rendering pipeline capable of excelling across all crucial metrics required by diverse applications will emerge in the near future.",
    "tokens": [
     {
@@ -6463,8 +6498,8 @@
    ]
   },
   {
-   "sid": "s008",
-   "block_id": "b04",
+   "sid": "s007",
+   "block_id": "b03",
    "text": "As detailed in Sec. II, no existing neural rendering pipeline currently surpasses others in every key metric simultaneously.",
    "tokens": [
     {
@@ -6895,8 +6930,8 @@
    ]
   },
   {
-   "sid": "s009",
-   "block_id": "b04",
+   "sid": "s008",
+   "block_id": "b03",
    "text": "(2) No current neural rendering accelerator or device can effectively accelerate all representative neural rendering pipelines.",
    "tokens": [
     {
@@ -7297,8 +7332,8 @@
    ]
   },
   {
-   "sid": "s010",
-   "block_id": "b04",
+   "sid": "s009",
+   "block_id": "b03",
    "text": "This limitation prevents meeting the diverse requirements of different rendering metrics across various applications on individual devices.",
    "tokens": [
     {
@@ -7732,8 +7767,8 @@
    ]
   },
   {
-   "sid": "s011",
-   "block_id": "b04",
+   "sid": "s010",
+   "block_id": "b03",
    "text": "For example, as shown in Sec. III, Qualcomm 8Gen2 mobile development kits [83] achieve a 2.4× speedup over the Xavier NX edge GPU [75] for mesh-based pipelines [17], but are even 1.75× slower for low-rank-decomposed-grid-based pipelines [88].",
    "tokens": [
     {
@@ -8717,8 +8752,8 @@
    ]
   },
   {
-   "sid": "s012",
-   "block_id": "b04",
+   "sid": "s011",
+   "block_id": "b03",
    "text": "Additionally, dedicated accelerators [32], [50], [52] currently ensure real-time rendering speeds only for their targeted neural rendering pipelines.",
    "tokens": [
     {
@@ -9162,8 +9197,8 @@
    ]
   },
   {
-   "sid": "s013",
-   "block_id": "b05",
+   "sid": "s012",
+   "block_id": "b04",
    "text": "The aforementioned barriers also resonate with the computer graphics (CG) community's recent call for the development of neural rendering hardware accelerators, as emphasized: \"modern hardware accelerators are designed for classical computer graphics and could in the future be similarly tailored to neural representations\" [103].",
    "tokens": [
     {
@@ -10249,8 +10284,8 @@
    ]
   },
   {
-   "sid": "s014",
-   "block_id": "b05",
+   "sid": "s013",
+   "block_id": "b04",
    "text": "Therefore, the motivation for designing a unified neural rendering accelerator can be justified from the following two perspectives: (1) On the necessity: In the rapidly evolving neural graphics field, it is even more crucial for the hardware architecture community to engage and contribute early.",
    "tokens": [
     {
@@ -11315,8 +11350,8 @@
    ]
   },
   {
-   "sid": "s015",
-   "block_id": "b05",
+   "sid": "s014",
+   "block_id": "b04",
    "text": "This enables offering hardware insights to inspire and motivate the algorithm community towards hardware-aware rendering pipelines.",
    "tokens": [
     {
@@ -11783,8 +11818,8 @@
    ]
   },
   {
-   "sid": "s016",
-   "block_id": "b05",
+   "sid": "s015",
+   "block_id": "b04",
    "text": "(2) On the feasibility: An increasing number of rendering pipelines combine existing neural components [5], [25], [47], [51], [68], [108]. This trend not only opens up opportunities but also strengthens the motivation to support diverse pipelines by accelerating the underlying common micro-operators.",
    "tokens": [
     {
@@ -12887,9 +12922,9 @@
    ]
   },
   {
-   "sid": "s017",
-   "block_id": "b06",
-   "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called UniRender, which is dedicated to the common micro-operators shared by varied neural rendering pipelines.",
+   "sid": "s016",
+   "block_id": "b05",
+   "text": "To echo the aforementioned need for a unified neural rendering accelerator, we propose an accelerator called Uni-Render, which is dedicated to the common micro-operators shared by varied neural rendering pipelines.",
    "tokens": [
     {
      "i": 0,
@@ -13129,7 +13164,7 @@
       11,
       12,
       15,
-      34
+      36
      ],
      "char_start": 79,
      "char_end": 86,
@@ -13165,8 +13200,8 @@
      "children": [
       14,
       16,
-      18,
-      21
+      20,
+      23
      ],
      "char_start": 90,
      "char_end": 101,
@@ -13184,7 +13219,7 @@
      "dep": "acl",
      "head": 15,
      "children": [
-      17
+      19
      ],
      "char_start": 102,
      "char_end": 108,
@@ -13195,20 +13230,55 @@
      "i": 17,
      "kind": "word",
      "node_ref": null,
-     "text": "UniRender",
-     "lemma": "UniRender",
+     "text": "Uni",
+     "lemma": "Uni",
      "pos": "PROPN",
      "tag": "NNP",
-     "dep": "oprd",
-     "head": 16,
+     "dep": "compound",
+     "head": 19,
      "children": [],
      "char_start": 109,
-     "char_end": 118,
+     "char_end": 112,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 18,
+     "kind": "word",
+     "node_ref": null,
+     "text": "-",
+     "lemma": "-",
+     "pos": "PUNCT",
+     "tag": "HYPH",
+     "dep": "punct",
+     "head": 19,
+     "children": [],
+     "char_start": 112,
+     "char_end": 113,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 19,
+     "kind": "word",
+     "node_ref": null,
+     "text": "Render",
+     "lemma": "Render",
+     "pos": "PROPN",
+     "tag": "NNP",
+     "dep": "oprd",
+     "head": 16,
+     "children": [
+      17,
+      18
+     ],
+     "char_start": 113,
+     "char_end": 119,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 20,
      "kind": "word",
      "node_ref": null,
      "text": ",",
@@ -13218,13 +13288,13 @@
      "dep": "punct",
      "head": 15,
      "children": [],
-     "char_start": 118,
-     "char_end": 119,
+     "char_start": 119,
+     "char_end": 120,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
-     "i": 19,
+     "i": 21,
      "kind": "word",
      "node_ref": null,
      "text": "which",
@@ -13232,15 +13302,15 @@
      "pos": "PRON",
      "tag": "WDT",
      "dep": "nsubjpass",
-     "head": 21,
+     "head": 23,
      "children": [],
-     "char_start": 120,
-     "char_end": 125,
+     "char_start": 121,
+     "char_end": 126,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
-     "i": 20,
+     "i": 22,
      "kind": "word",
      "node_ref": null,
      "text": "is",
@@ -13248,15 +13318,15 @@
      "pos": "AUX",
      "tag": "VBZ",
      "dep": "auxpass",
-     "head": 21,
+     "head": 23,
      "children": [],
-     "char_start": 126,
-     "char_end": 128,
+     "char_start": 127,
+     "char_end": 129,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
-     "i": 21,
+     "i": 23,
      "kind": "word",
      "node_ref": null,
      "text": "dedicated",
@@ -13266,48 +13336,12 @@
      "dep": "relcl",
      "head": 15,
      "children": [
-      19,
-      20,
-      22
+      21,
+      22,
+      24
      ],
-     "char_start": 129,
-     "char_end": 138,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 22,
-     "kind": "word",
-     "node_ref": null,
-     "text": "to",
-     "lemma": "to",
-     "pos": "ADP",
-     "tag": "IN",
-     "dep": "prep",
-     "head": 21,
-     "children": [
-      25,
-      26,
-      27
-     ],
-     "char_start": 139,
-     "char_end": 141,
-     "attached_citations": [],
-     "attached_footnotes": []
-    },
-    {
-     "i": 23,
-     "kind": "word",
-     "node_ref": null,
-     "text": "the",
-     "lemma": "the",
-     "pos": "DET",
-     "tag": "DT",
-     "dep": "det",
-     "head": 25,
-     "children": [],
-     "char_start": 142,
-     "char_end": 145,
+     "char_start": 130,
+     "char_end": 139,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13315,15 +13349,19 @@
      "i": 24,
      "kind": "word",
      "node_ref": null,
-     "text": "common",
-     "lemma": "common",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "amod",
-     "head": 25,
-     "children": [],
-     "char_start": 146,
-     "char_end": 152,
+     "text": "to",
+     "lemma": "to",
+     "pos": "ADP",
+     "tag": "IN",
+     "dep": "prep",
+     "head": 23,
+     "children": [
+      27,
+      28,
+      29
+     ],
+     "char_start": 140,
+     "char_end": 142,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13331,18 +13369,15 @@
      "i": 25,
      "kind": "word",
      "node_ref": null,
-     "text": "micro",
-     "lemma": "micro",
-     "pos": "NOUN",
-     "tag": "NNS",
-     "dep": "pobj",
-     "head": 22,
-     "children": [
-      23,
-      24
-     ],
-     "char_start": 153,
-     "char_end": 158,
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "tag": "DT",
+     "dep": "det",
+     "head": 27,
+     "children": [],
+     "char_start": 143,
+     "char_end": 146,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13350,15 +13385,15 @@
      "i": 26,
      "kind": "word",
      "node_ref": null,
-     "text": "-",
-     "lemma": "-",
-     "pos": "NOUN",
-     "tag": "NNS",
-     "dep": "pobj",
-     "head": 22,
+     "text": "common",
+     "lemma": "common",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 27,
      "children": [],
-     "char_start": 158,
-     "char_end": 159,
+     "char_start": 147,
+     "char_end": 153,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13366,17 +13401,18 @@
      "i": 27,
      "kind": "word",
      "node_ref": null,
-     "text": "operators",
-     "lemma": "operator",
+     "text": "micro",
+     "lemma": "micro",
      "pos": "NOUN",
      "tag": "NNS",
      "dep": "pobj",
-     "head": 22,
+     "head": 24,
      "children": [
-      28
+      25,
+      26
      ],
-     "char_start": 159,
-     "char_end": 168,
+     "char_start": 154,
+     "char_end": 159,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13384,17 +13420,15 @@
      "i": 28,
      "kind": "word",
      "node_ref": null,
-     "text": "shared",
-     "lemma": "share",
-     "pos": "VERB",
-     "tag": "VBN",
-     "dep": "acl",
-     "head": 27,
-     "children": [
-      29
-     ],
-     "char_start": 169,
-     "char_end": 175,
+     "text": "-",
+     "lemma": "-",
+     "pos": "NOUN",
+     "tag": "NNS",
+     "dep": "pobj",
+     "head": 24,
+     "children": [],
+     "char_start": 159,
+     "char_end": 160,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13402,17 +13436,17 @@
      "i": 29,
      "kind": "word",
      "node_ref": null,
-     "text": "by",
-     "lemma": "by",
-     "pos": "ADP",
-     "tag": "IN",
-     "dep": "agent",
-     "head": 28,
+     "text": "operators",
+     "lemma": "operator",
+     "pos": "NOUN",
+     "tag": "NNS",
+     "dep": "pobj",
+     "head": 24,
      "children": [
-      33
+      30
      ],
-     "char_start": 176,
-     "char_end": 178,
+     "char_start": 160,
+     "char_end": 169,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13420,15 +13454,17 @@
      "i": 30,
      "kind": "word",
      "node_ref": null,
-     "text": "varied",
-     "lemma": "varied",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "amod",
-     "head": 33,
-     "children": [],
-     "char_start": 179,
-     "char_end": 185,
+     "text": "shared",
+     "lemma": "share",
+     "pos": "VERB",
+     "tag": "VBN",
+     "dep": "acl",
+     "head": 29,
+     "children": [
+      31
+     ],
+     "char_start": 170,
+     "char_end": 176,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13436,15 +13472,17 @@
      "i": 31,
      "kind": "word",
      "node_ref": null,
-     "text": "neural",
-     "lemma": "neural",
-     "pos": "ADJ",
-     "tag": "JJ",
-     "dep": "amod",
-     "head": 32,
-     "children": [],
-     "char_start": 186,
-     "char_end": 192,
+     "text": "by",
+     "lemma": "by",
+     "pos": "ADP",
+     "tag": "IN",
+     "dep": "agent",
+     "head": 30,
+     "children": [
+      35
+     ],
+     "char_start": 177,
+     "char_end": 179,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13452,17 +13490,15 @@
      "i": 32,
      "kind": "word",
      "node_ref": null,
-     "text": "rendering",
-     "lemma": "rendering",
-     "pos": "NOUN",
-     "tag": "NN",
-     "dep": "compound",
-     "head": 33,
-     "children": [
-      31
-     ],
-     "char_start": 193,
-     "char_end": 202,
+     "text": "varied",
+     "lemma": "varied",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 35,
+     "children": [],
+     "char_start": 180,
+     "char_end": 186,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13470,23 +13506,57 @@
      "i": 33,
      "kind": "word",
      "node_ref": null,
-     "text": "pipelines",
-     "lemma": "pipeline",
-     "pos": "NOUN",
-     "tag": "NNS",
-     "dep": "pobj",
-     "head": 29,
-     "children": [
-      30,
-      32
-     ],
-     "char_start": 203,
-     "char_end": 212,
+     "text": "neural",
+     "lemma": "neural",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 34,
+     "children": [],
+     "char_start": 187,
+     "char_end": 193,
      "attached_citations": [],
      "attached_footnotes": []
     },
     {
      "i": 34,
+     "kind": "word",
+     "node_ref": null,
+     "text": "rendering",
+     "lemma": "rendering",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "compound",
+     "head": 35,
+     "children": [
+      33
+     ],
+     "char_start": 194,
+     "char_end": 203,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 35,
+     "kind": "word",
+     "node_ref": null,
+     "text": "pipelines",
+     "lemma": "pipeline",
+     "pos": "NOUN",
+     "tag": "NNS",
+     "dep": "pobj",
+     "head": 31,
+     "children": [
+      32,
+      34
+     ],
+     "char_start": 204,
+     "char_end": 213,
+     "attached_citations": [],
+     "attached_footnotes": []
+    },
+    {
+     "i": 36,
      "kind": "word",
      "node_ref": null,
      "text": ".",
@@ -13496,8 +13566,8 @@
      "dep": "punct",
      "head": 13,
      "children": [],
-     "char_start": 212,
-     "char_end": 213,
+     "char_start": 213,
+     "char_end": 214,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -13575,48 +13645,48 @@
        "head_token": 16,
        "token_span": [
         16,
-        17
+        19
        ],
-       "text": "called UniRender"
+       "text": "called Uni - Render"
       },
       {
        "dep": "relcl",
-       "head_token": 21,
+       "head_token": 23,
        "token_span": [
-        19,
-        33
+        21,
+        35
        ],
        "text": "which is dedicated to the common micro - operators shared by varied neural rendering pipelines"
       }
      ]
     },
     {
-     "head_token": 17,
-     "head_lemma": "UniRender",
+     "head_token": 19,
+     "head_lemma": "Render",
      "base_token_span": [
       17,
-      17
+      19
      ],
      "extended_token_span": [
       17,
-      17
+      19
      ],
-     "base_text": "UniRender",
-     "extended_text": "UniRender",
+     "base_text": "Uni - Render",
+     "extended_text": "Uni - Render",
      "citations": [],
      "has_proper_or_cite": true,
      "attached_clauses": []
     },
     {
-     "head_token": 19,
+     "head_token": 21,
      "head_lemma": "which",
      "base_token_span": [
-      19,
-      19
+      21,
+      21
      ],
      "extended_token_span": [
-      19,
-      19
+      21,
+      21
      ],
      "base_text": "which",
      "extended_text": "which",
@@ -13625,15 +13695,15 @@
      "attached_clauses": []
     },
     {
-     "head_token": 25,
+     "head_token": 27,
      "head_lemma": "micro",
      "base_token_span": [
-      23,
-      25
+      25,
+      27
      ],
      "extended_token_span": [
-      23,
-      25
+      25,
+      27
      ],
      "base_text": "the common micro",
      "extended_text": "the common micro",
@@ -13642,15 +13712,15 @@
      "attached_clauses": []
     },
     {
-     "head_token": 26,
+     "head_token": 28,
      "head_lemma": "-",
      "base_token_span": [
-      26,
-      26
+      28,
+      28
      ],
      "extended_token_span": [
-      26,
-      26
+      28,
+      28
      ],
      "base_text": "-",
      "extended_text": "-",
@@ -13659,15 +13729,15 @@
      "attached_clauses": []
     },
     {
-     "head_token": 27,
+     "head_token": 29,
      "head_lemma": "operator",
      "base_token_span": [
-      27,
-      27
+      29,
+      29
      ],
      "extended_token_span": [
-      27,
-      27
+      29,
+      29
      ],
      "base_text": "operators",
      "extended_text": "operators",
@@ -13676,25 +13746,25 @@
      "attached_clauses": [
       {
        "dep": "acl",
-       "head_token": 28,
+       "head_token": 30,
        "token_span": [
-        28,
-        33
+        30,
+        35
        ],
        "text": "shared by varied neural rendering pipelines"
       }
      ]
     },
     {
-     "head_token": 33,
+     "head_token": 35,
      "head_lemma": "pipeline",
      "base_token_span": [
-      30,
-      33
+      32,
+      35
      ],
      "extended_token_span": [
-      30,
-      33
+      32,
+      35
      ],
      "base_text": "varied neural rendering pipelines",
      "extended_text": "varied neural rendering pipelines",
@@ -13724,9 +13794,9 @@
      "subject_text": "we",
      "token_span": [
       0,
-      34
+      36
      ],
-     "text": "To echo the aforementioned need for a unified neural rendering accelerator , we propose an accelerator called UniRender , which is dedicated to the common micro - operators shared by varied neural rendering pipelines ."
+     "text": "To echo the aforementioned need for a unified neural rendering accelerator , we propose an accelerator called Uni - Render , which is dedicated to the common micro - operators shared by varied neural rendering pipelines ."
     },
     {
      "clause_type": "acl",
@@ -13736,39 +13806,39 @@
      "subject_text": null,
      "token_span": [
       16,
-      17
+      19
      ],
-     "text": "called UniRender"
+     "text": "called Uni - Render"
     },
     {
      "clause_type": "relcl",
-     "predicate_token": 21,
+     "predicate_token": 23,
      "predicate_lemma": "dedicate",
      "parent_head_token": 15,
      "subject_text": "which",
      "token_span": [
-      19,
-      33
+      21,
+      35
      ],
      "text": "which is dedicated to the common micro - operators shared by varied neural rendering pipelines"
     },
     {
      "clause_type": "acl",
-     "predicate_token": 28,
+     "predicate_token": 30,
      "predicate_lemma": "share",
-     "parent_head_token": 27,
+     "parent_head_token": 29,
      "subject_text": null,
      "token_span": [
-      28,
-      33
+      30,
+      35
      ],
      "text": "shared by varied neural rendering pipelines"
     }
    ]
   },
   {
-   "sid": "s018",
-   "block_id": "b06",
+   "sid": "s017",
+   "block_id": "b05",
    "text": "This approach enables real-time on-device neural rendering, facilitating diverse rendering applications and workloads.",
    "tokens": [
     {
@@ -13782,8 +13852,8 @@
      "dep": "det",
      "head": 1,
      "children": [],
-     "char_start": 214,
-     "char_end": 218,
+     "char_start": 215,
+     "char_end": 219,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13800,8 +13870,8 @@
      "children": [
       0
      ],
-     "char_start": 219,
-     "char_end": 227,
+     "char_start": 220,
+     "char_end": 228,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13822,8 +13892,8 @@
       12,
       18
      ],
-     "char_start": 228,
-     "char_end": 235,
+     "char_start": 229,
+     "char_end": 236,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13838,8 +13908,8 @@
      "dep": "amod",
      "head": 5,
      "children": [],
-     "char_start": 236,
-     "char_end": 240,
+     "char_start": 237,
+     "char_end": 241,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13854,8 +13924,8 @@
      "dep": "punct",
      "head": 5,
      "children": [],
-     "char_start": 240,
-     "char_end": 241,
+     "char_start": 241,
+     "char_end": 242,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13873,8 +13943,8 @@
       3,
       4
      ],
-     "char_start": 241,
-     "char_end": 245,
+     "char_start": 242,
+     "char_end": 246,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13892,8 +13962,8 @@
       7,
       8
      ],
-     "char_start": 246,
-     "char_end": 248,
+     "char_start": 247,
+     "char_end": 249,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13908,8 +13978,8 @@
      "dep": "punct",
      "head": 6,
      "children": [],
-     "char_start": 248,
-     "char_end": 249,
+     "char_start": 249,
+     "char_end": 250,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13924,8 +13994,8 @@
      "dep": "pobj",
      "head": 6,
      "children": [],
-     "char_start": 249,
-     "char_end": 255,
+     "char_start": 250,
+     "char_end": 256,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13940,8 +14010,8 @@
      "dep": "amod",
      "head": 10,
      "children": [],
-     "char_start": 256,
-     "char_end": 262,
+     "char_start": 257,
+     "char_end": 263,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13960,8 +14030,8 @@
       6,
       9
      ],
-     "char_start": 263,
-     "char_end": 272,
+     "char_start": 264,
+     "char_end": 273,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13976,8 +14046,8 @@
      "dep": "punct",
      "head": 2,
      "children": [],
-     "char_start": 272,
-     "char_end": 273,
+     "char_start": 273,
+     "char_end": 274,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -13994,8 +14064,8 @@
      "children": [
       15
      ],
-     "char_start": 274,
-     "char_end": 286,
+     "char_start": 275,
+     "char_end": 287,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14010,8 +14080,8 @@
      "dep": "amod",
      "head": 15,
      "children": [],
-     "char_start": 287,
-     "char_end": 294,
+     "char_start": 288,
+     "char_end": 295,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14026,8 +14096,8 @@
      "dep": "compound",
      "head": 15,
      "children": [],
-     "char_start": 295,
-     "char_end": 304,
+     "char_start": 296,
+     "char_end": 305,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14047,8 +14117,8 @@
       16,
       17
      ],
-     "char_start": 305,
-     "char_end": 317,
+     "char_start": 306,
+     "char_end": 318,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14063,8 +14133,8 @@
      "dep": "cc",
      "head": 15,
      "children": [],
-     "char_start": 318,
-     "char_end": 321,
+     "char_start": 319,
+     "char_end": 322,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14079,8 +14149,8 @@
      "dep": "conj",
      "head": 15,
      "children": [],
-     "char_start": 322,
-     "char_end": 331,
+     "char_start": 323,
+     "char_end": 332,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14095,8 +14165,8 @@
      "dep": "punct",
      "head": 2,
      "children": [],
-     "char_start": 331,
-     "char_end": 332,
+     "char_start": 332,
+     "char_end": 333,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -14199,8 +14269,8 @@
    ]
   },
   {
-   "sid": "s019",
-   "block_id": "b06",
+   "sid": "s018",
+   "block_id": "b05",
    "text": "Our contributions can be summarized as follows:",
    "tokens": [
     {
@@ -14214,8 +14284,8 @@
      "dep": "poss",
      "head": 1,
      "children": [],
-     "char_start": 333,
-     "char_end": 336,
+     "char_start": 334,
+     "char_end": 337,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14232,8 +14302,8 @@
      "children": [
       0
      ],
-     "char_start": 337,
-     "char_end": 350,
+     "char_start": 338,
+     "char_end": 351,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14248,8 +14318,8 @@
      "dep": "aux",
      "head": 4,
      "children": [],
-     "char_start": 351,
-     "char_end": 354,
+     "char_start": 352,
+     "char_end": 355,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14264,8 +14334,8 @@
      "dep": "auxpass",
      "head": 4,
      "children": [],
-     "char_start": 355,
-     "char_end": 357,
+     "char_start": 356,
+     "char_end": 358,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14286,8 +14356,8 @@
       6,
       7
      ],
-     "char_start": 358,
-     "char_end": 368,
+     "char_start": 359,
+     "char_end": 369,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14302,8 +14372,8 @@
      "dep": "mark",
      "head": 6,
      "children": [],
-     "char_start": 369,
-     "char_end": 371,
+     "char_start": 370,
+     "char_end": 372,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14320,8 +14390,8 @@
      "children": [
       5
      ],
-     "char_start": 372,
-     "char_end": 379,
+     "char_start": 373,
+     "char_end": 380,
      "attached_citations": [],
      "attached_footnotes": []
     },
@@ -14336,8 +14406,8 @@
      "dep": "punct",
      "head": 4,
      "children": [],
-     "char_start": 379,
-     "char_end": 380,
+     "char_start": 380,
+     "char_end": 381,
      "attached_citations": [],
      "attached_footnotes": []
     }
@@ -14389,8 +14459,8 @@
    ]
   },
   {
-   "sid": "s020",
-   "block_id": "b07",
+   "sid": "s019",
+   "block_id": "b06",
    "text": "To identify the gap between current neural rendering hardware capabilities and the required real-time rendering speeds for diverse applications, we conducted extensive benchmarks and analyses on various edge devices and accelerators.",
    "tokens": [
     {
@@ -15185,8 +15255,8 @@
    ]
   },
   {
-   "sid": "s021",
-   "block_id": "b07",
+   "sid": "s020",
+   "block_id": "b06",
    "text": "Our key abstracted observations include: (1) Although supporting varied rendering pipelines is important for enabling diverse applications, not all rendering pipelines can achieve the desired real-time speeds on existing neural rendering hardware; (2) This inefficiency is due to the dedication of current devices and accelerators to specific pipelines rather than a broad spectrum of typical pipelines.",
    "tokens": [
     {
@@ -16617,8 +16687,8 @@
    ]
   },
   {
-   "sid": "s022",
-   "block_id": "b08",
+   "sid": "s021",
+   "block_id": "b07",
    "text": "Motivated by the aforementioned gap, we identified that both typical and the latest hybrid rendering pipelines can be decomposed into a set of common micro-operators shared by varied rendering pipelines.",
    "tokens": [
     {
@@ -17275,13 +17345,23 @@
      ],
      "extended_token_span": [
       21,
-      32
+      27
      ],
      "base_text": "a set",
-     "extended_text": "a set of common micro - operators shared by varied rendering pipelines",
+     "extended_text": "a set of common micro - operators",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "acl",
+       "head_token": 28,
+       "token_span": [
+        28,
+        32
+       ],
+       "text": "shared by varied rendering pipelines"
+      }
+     ]
     },
     {
      "head_token": 25,
@@ -17414,8 +17494,8 @@
    ]
   },
   {
-   "sid": "s023",
-   "block_id": "b08",
+   "sid": "s022",
+   "block_id": "b07",
    "text": "Specifically, these common micro-operators execute similar workloads involving indexing tensor elements followed by reduction operations.",
    "tokens": [
     {
@@ -17913,8 +17993,8 @@
    ]
   },
   {
-   "sid": "s024",
-   "block_id": "b08",
+   "sid": "s023",
+   "block_id": "b07",
    "text": "The insight of this consistency presents an opportunity to develop a unified accelerator for varying rendering pipelines.",
    "tokens": [
     {
@@ -18357,8 +18437,8 @@
    ]
   },
   {
-   "sid": "s025",
-   "block_id": "b09",
+   "sid": "s024",
+   "block_id": "b08",
    "text": "Building upon our findings, we propose a reconfigurable hardware architecture that can adapt to varied neural rendering pipelines by dynamically adjusting the dataflow of different micro-operators to meet specific rendering metric requirements.",
    "tokens": [
     {
@@ -19224,8 +19304,8 @@
    ]
   },
   {
-   "sid": "s026",
-   "block_id": "b09",
+   "sid": "s025",
+   "block_id": "b08",
    "text": "Furthermore, such an architecture, designed for common micro-operators rather than specific rendering pipelines, ensures compatibility with the latest hybrid neural rendering pipelines.",
    "tokens": [
     {
@@ -19875,8 +19955,8 @@
    ]
   },
   {
-   "sid": "s027",
-   "block_id": "b10",
+   "sid": "s026",
+   "block_id": "b09",
    "text": "Benchmarking experiments and ablation studies on both synthetic [67] and real-world [8] scenes validate the efficiency of our proposed unified accelerator, demonstrating up to 119× speedups over state-of-the-art neural rendering hardware, across five typical rendering pipelines.",
    "tokens": [
     {
@@ -20839,8 +20919,8 @@
    ]
   },
   {
-   "sid": "s028",
-   "block_id": "b10",
+   "sid": "s027",
+   "block_id": "b09",
    "text": "To the best of our knowledge, this is the first accelerator to enable real-time (> 30 FPS) on-device neural rendering across varied rendering pipelines while maintaining power consumption around 5 W, typical for edge devices [83], [86].",
    "tokens": [
     {
@@ -22024,7 +22104,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t0",
+    "src": "s005:t35",
     "dst": "c19",
     "meta": {
      "surface": "[57]",
@@ -22033,7 +22113,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t0",
+    "src": "s005:t35",
     "dst": "c20",
     "meta": {
      "surface": "[60]",
@@ -22042,7 +22122,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t0",
+    "src": "s005:t35",
     "dst": "c21",
     "meta": {
      "surface": "[116]",
@@ -22051,7 +22131,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t4",
+    "src": "s005:t41",
     "dst": "c22",
     "meta": {
      "surface": "[55]",
@@ -22060,7 +22140,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t4",
+    "src": "s005:t41",
     "dst": "c23",
     "meta": {
      "surface": "[61]",
@@ -22069,7 +22149,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t4",
+    "src": "s005:t41",
     "dst": "c24",
     "meta": {
      "surface": "[94]",
@@ -22078,7 +22158,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t11",
+    "src": "s005:t50",
     "dst": "c25",
     "meta": {
      "surface": "[56]",
@@ -22087,7 +22167,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t11",
+    "src": "s005:t50",
     "dst": "c26",
     "meta": {
      "surface": "[62]",
@@ -22096,7 +22176,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s006:t11",
+    "src": "s005:t50",
     "dst": "c27",
     "meta": {
      "surface": "[77]",
@@ -22105,7 +22185,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s011:t12",
+    "src": "s010:t12",
     "dst": "c28",
     "meta": {
      "surface": "[83]",
@@ -22114,7 +22194,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s011:t22",
+    "src": "s010:t22",
     "dst": "c29",
     "meta": {
      "surface": "[75]",
@@ -22123,7 +22203,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s011:t27",
+    "src": "s010:t27",
     "dst": "c30",
     "meta": {
      "surface": "[17]",
@@ -22132,7 +22212,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s011:t44",
+    "src": "s010:t44",
     "dst": "c31",
     "meta": {
      "surface": "[88]",
@@ -22141,8 +22221,8 @@
    },
    {
     "type": "DISCOURSE_CUE",
-    "src": "s010",
-    "dst": "s011",
+    "src": "s009",
+    "dst": "s010",
     "meta": {
      "cue": "For example",
      "relation": "elaboration"
@@ -22150,7 +22230,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s012:t3",
+    "src": "s011:t3",
     "dst": "c32",
     "meta": {
      "surface": "[32]",
@@ -22159,7 +22239,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s012:t3",
+    "src": "s011:t3",
     "dst": "c33",
     "meta": {
      "surface": "[50]",
@@ -22168,7 +22248,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s012:t3",
+    "src": "s011:t3",
     "dst": "c34",
     "meta": {
      "surface": "[52]",
@@ -22177,8 +22257,8 @@
    },
    {
     "type": "DISCOURSE_CUE",
-    "src": "s011",
-    "dst": "s012",
+    "src": "s010",
+    "dst": "s011",
     "meta": {
      "cue": "Additionally",
      "relation": "additive"
@@ -22186,7 +22266,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s013:t48",
+    "src": "s012:t48",
     "dst": "c35",
     "meta": {
      "surface": "[103]",
@@ -22195,8 +22275,8 @@
    },
    {
     "type": "DISCOURSE_CUE",
-    "src": "s013",
-    "dst": "s014",
+    "src": "s012",
+    "dst": "s013",
     "meta": {
      "cue": "Therefore",
      "relation": "causal_or_solution"
@@ -22204,7 +22284,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c36",
     "meta": {
      "surface": "[5]",
@@ -22213,7 +22293,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c37",
     "meta": {
      "surface": "[25]",
@@ -22222,7 +22302,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c38",
     "meta": {
      "surface": "[47]",
@@ -22231,7 +22311,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c39",
     "meta": {
      "surface": "[51]",
@@ -22240,7 +22320,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c40",
     "meta": {
      "surface": "[68]",
@@ -22249,7 +22329,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s016:t16",
+    "src": "s015:t16",
     "dst": "c41",
     "meta": {
      "surface": "[108]",
@@ -22258,8 +22338,8 @@
    },
    {
     "type": "DISCOURSE_CUE",
-    "src": "s022",
-    "dst": "s023",
+    "src": "s021",
+    "dst": "s022",
     "meta": {
      "cue": "Specifically",
      "relation": "elaboration"
@@ -22267,8 +22347,8 @@
    },
    {
     "type": "DISCOURSE_CUE",
-    "src": "s025",
-    "dst": "s026",
+    "src": "s024",
+    "dst": "s025",
     "meta": {
      "cue": "Furthermore",
      "relation": "additive"
@@ -22276,7 +22356,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s027:t7",
+    "src": "s026:t7",
     "dst": "c42",
     "meta": {
      "surface": "[67]",
@@ -22285,7 +22365,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s027:t11",
+    "src": "s026:t11",
     "dst": "c43",
     "meta": {
      "surface": "[8]",
@@ -22294,7 +22374,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s028:t42",
+    "src": "s027:t42",
     "dst": "c44",
     "meta": {
      "surface": "[83]",
@@ -22303,7 +22383,7 @@
    },
    {
     "type": "CITE_MOD",
-    "src": "s028:t42",
+    "src": "s027:t42",
     "dst": "c45",
     "meta": {
      "surface": "[86]",
@@ -22321,7 +22401,15 @@
    {
     "type": "SHARES_CITATION",
     "src": "s002",
-    "dst": "s013",
+    "dst": "s004",
+    "meta": {
+     "citation_key": "103"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s002",
+    "dst": "s012",
     "meta": {
      "citation_key": "103"
     }
@@ -22329,7 +22417,7 @@
    {
     "type": "SHARES_CITATION",
     "src": "s004",
-    "dst": "s013",
+    "dst": "s012",
     "meta": {
      "citation_key": "103"
     }
@@ -22337,17 +22425,25 @@
    {
     "type": "SHARES_CITATION",
     "src": "s005",
-    "dst": "s027",
+    "dst": "s026",
     "meta": {
      "citation_key": "67"
     }
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s011",
-    "dst": "s028",
+    "src": "s010",
+    "dst": "s027",
     "meta": {
      "citation_key": "83"
+    }
+   },
+   {
+    "type": "LIST_PARALLEL",
+    "src": "b06",
+    "dst": "b07",
+    "meta": {
+     "list_group_id": "lg1"
     }
    },
    {
@@ -22362,14 +22458,6 @@
     "type": "LIST_PARALLEL",
     "src": "b08",
     "dst": "b09",
-    "meta": {
-     "list_group_id": "lg1"
-    }
-   },
-   {
-    "type": "LIST_PARALLEL",
-    "src": "b09",
-    "dst": "b10",
     "meta": {
      "list_group_id": "lg1"
     }

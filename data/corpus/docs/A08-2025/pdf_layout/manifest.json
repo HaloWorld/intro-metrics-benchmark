@@ -40,6 +40,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -84,5 +85,5 @@
     "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "prose_lines.txt": "afd0ece541e3cca583a16f3a748f1a76d9b8d0dd9faab549c3c8ac309be3d4a1"
   },
-  "ir_sha256": "019c7f72ebed4ed3c564abb92c450cfbd9c0ef5a267c1795435aac6dcf1b8c39"
+  "ir_sha256": "12dc5e9dddc3ccf8a8f376ff81b2f4b87a128cfc3d2195df5ca7311a353eede9"
 }

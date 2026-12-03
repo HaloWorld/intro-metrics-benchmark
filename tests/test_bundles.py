@@ -77,9 +77,14 @@ class PilotTests(unittest.TestCase):
         for d in (latex, pdf):
             t = sources.read(d / "tables/table_I.json")
             self.assertEqual((t["page"], len(t["headers"]), len(t["rows"])), (3, 7, 5))
-            self.assertEqual(t["rows"][0][-1], "[17], [54], [100], [113]")
             self.assertNotIn("[17]", t["rows"][0][-2])
         t = sources.read(latex / "tables/table_I.json")
+        self.assertEqual(t["rows"][0][-1], "[17, 113, 100, 54]")
+        self.assertNotIn("printed_cell_corrections", t)
+        self.assertEqual(
+            sources.read(pdf / "tables/table_I.json")["rows"][0][-1],
+            "[17], [54], [100], [113]",
+        )
         self.assertTrue(any(c["rowspan"] > 1 for row in t["source_cells"] for c in row))
         self.assertTrue(
             any(

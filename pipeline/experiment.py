@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 
 from metrics.comparator import comparisons
-from run import ABBREVIATION, STOPS
+from metrics.sentences import sentence_boundaries
 from scripts import corpus as historical
 from . import corpus, sources
 from .comparator_experiment import analyze_comparative_claims
@@ -36,17 +36,7 @@ def experiment_inputs(root):
         else:
             passage = historical.extract(papers[key], sections[key], archive)
             start = passage.text.index(quote)
-            boundaries = (
-                [0]
-                + [
-                    m.end()
-                    for m in STOPS.finditer(passage.text)
-                    if not ABBREVIATION.search(
-                        passage.text[max(0, m.start() - 12) : m.start()]
-                    )
-                ]
-                + [len(passage.text)]
-            )
+            boundaries = sentence_boundaries(passage.text)
             ix = bisect_right(boundaries, start) - 1
             last = bisect_right(boundaries, start + len(quote) - 1)
             # Preserve the full sentence. No paragraph relationship is inferred from archived line runs.

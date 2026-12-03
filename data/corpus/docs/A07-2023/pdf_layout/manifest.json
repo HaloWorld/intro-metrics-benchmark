@@ -53,6 +53,7 @@
       "figures": 0
     },
     "broken_starts": [],
+    "broken_ends": [],
     "source_page_checks": {
       "missing_or_out_of_order": [],
       "unexpected_prose": [],
@@ -101,5 +102,5 @@
     "tables/table_1.md": "dc7928f6baaea723694e64b44ec69b6aa6642121b1740042ad5ec0e2ff18b50e",
     "tables/table_1.png": "df364601ae025910fe02e37a29924dc30ed939e3b04de0c3eac52189b6826e5b"
   },
-  "ir_sha256": "cbd3f89df08e33217fb4e16ec7afad4f9caddba7fa98fabfe29cf668d4f7668e"
+  "ir_sha256": "76d8053747ba87a48725c5ce32e9a8db1ee0b88f6e979382c88b68d20b68d229"
 }

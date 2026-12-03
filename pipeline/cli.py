@@ -340,7 +340,11 @@ def main(argv=None):
 
     def command(name):
         p = sub.add_parser(name)
-        p.add_argument("--corpus", type=Path, default=sources.DATA / "corpus")
+        p.add_argument(
+            "--corpus",
+            type=Path,
+            default=None if name == "ingest" else sources.DATA / "corpus",
+        )
         return p
 
     p = command("ingest")
@@ -387,6 +391,11 @@ def main(argv=None):
     p.add_argument("--route")
     args = parser.parse_args(argv)
     if args.cmd == "ingest":
+        if args.corpus is None:
+            args.corpus = sources.DATA / "corpus"
+            if args.group and args.group != "pilot":
+                args.corpus = sources.LOCAL / ("corpus-" + args.group)
+                print("Corpus:", args.corpus)
         specs = sources.select(args.id, args.group, args.input)
         if not specs:
             raise ValueError("empty selection")

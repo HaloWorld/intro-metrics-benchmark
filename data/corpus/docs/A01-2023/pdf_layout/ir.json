@@ -7,7 +7,7 @@
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
   "content_sha256": "be79db1eb8b0b90c4986f52b5e4a121fe974d12b34971bfe6c4aac76de9f39c5",
-  "bundle_sha256": "aac287d9cb3ad215670e4e3c16df7b9d1c5112405f213d5e2063d9319aa1d2fe"
+  "bundle_sha256": "f9b5d2594dc91877f9719c1f0486b386f6e73bbad85584184f2c94e7d86ec8d3"
  },
  "layer1_structure": {
   "blocks": [
@@ -2500,8 +2500,8 @@
     "sid": "s071",
     "block_id": "b18",
     "text": "3.45x",
-    "char_start": 44,
-    "char_end": 49
+    "char_start": 131,
+    "char_end": 136
    }
   ],
   "acronym_defs": [
@@ -4984,13 +4984,23 @@
      ],
      "extended_token_span": [
       9,
-      27
+      12
      ],
      "base_text": "several classes",
-     "extended_text": "several classes of applications that can benefit from both GPU 's parallelism and PM 's fine - grain persistence",
+     "extended_text": "several classes of applications",
      "citations": [],
-     "has_proper_or_cite": true,
-     "attached_clauses": []
+     "has_proper_or_cite": false,
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 15,
+       "token_span": [
+        13,
+        27
+       ],
+       "text": "that can benefit from both GPU 's parallelism and PM 's fine - grain persistence"
+      }
+     ]
     },
     {
      "head_token": 12,
@@ -21376,13 +21386,23 @@
      ],
      "extended_token_span": [
       2,
-      9
+      4
      ],
      "base_text": "buffering",
-     "extended_text": "buffering of persists that rely on coherence messages",
+     "extended_text": "buffering of persists",
      "citations": [],
      "has_proper_or_cite": false,
-     "attached_clauses": []
+     "attached_clauses": [
+      {
+       "dep": "relcl",
+       "head_token": 6,
+       "token_span": [
+        5,
+        9
+       ],
+       "text": "that rely on coherence messages"
+      }
+     ]
     },
     {
      "head_token": 4,
@@ -38243,6 +38263,14 @@
    },
    {
     "type": "SHARES_CITATION",
+    "src": "s032",
+    "dst": "s044",
+    "meta": {
+     "citation_key": "22"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
     "src": "s004",
     "dst": "s023",
     "meta": {
@@ -38268,7 +38296,71 @@
    {
     "type": "SHARES_CITATION",
     "src": "s004",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "36"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "37"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s037",
+    "meta": {
+     "citation_key": "37"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s023",
+    "dst": "s037",
+    "meta": {
+     "citation_key": "37"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s032",
+    "dst": "s044",
+    "meta": {
+     "citation_key": "43"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "45"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s037",
+    "meta": {
+     "citation_key": "45"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
     "dst": "s056",
+    "meta": {
+     "citation_key": "45"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s023",
+    "dst": "s037",
     "meta": {
      "citation_key": "45"
     }
@@ -38291,42 +38383,26 @@
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s004",
-    "dst": "s019",
+    "src": "s032",
+    "dst": "s040",
     "meta": {
-     "citation_key": "54"
+     "citation_key": "49"
     }
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s004",
-    "dst": "s062",
+    "src": "s032",
+    "dst": "s044",
     "meta": {
-     "citation_key": "54"
+     "citation_key": "49"
     }
    },
    {
     "type": "SHARES_CITATION",
-    "src": "s019",
-    "dst": "s023",
+    "src": "s040",
+    "dst": "s044",
     "meta": {
-     "citation_key": "54"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s019",
-    "dst": "s062",
-    "meta": {
-     "citation_key": "54"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s023",
-    "dst": "s062",
-    "meta": {
-     "citation_key": "54"
+     "citation_key": "49"
     }
    },
    {
@@ -38379,34 +38455,58 @@
    },
    {
     "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s019",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s004",
+    "dst": "s062",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s019",
+    "dst": "s023",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s019",
+    "dst": "s062",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
+    "src": "s023",
+    "dst": "s062",
+    "meta": {
+     "citation_key": "54"
+    }
+   },
+   {
+    "type": "SHARES_CITATION",
     "src": "s006",
     "dst": "s007",
     "meta": {
      "citation_key": "56"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s032",
-    "dst": "s044",
-    "meta": {
-     "citation_key": "22"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s032",
-    "dst": "s040",
-    "meta": {
-     "citation_key": "49"
-    }
-   },
-   {
-    "type": "SHARES_CITATION",
-    "src": "s040",
-    "dst": "s044",
-    "meta": {
-     "citation_key": "49"
     }
    },
    {
