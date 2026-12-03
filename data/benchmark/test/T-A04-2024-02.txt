@@ -1,0 +1,48 @@
+Introduction
+The interactive theorem prover Isabelle of the LCF tradition [14] is based on
+a small, well-established and trusted mathematical inference kernel written in
+Standard ML. All higher-level tools and proofs, such as those included in the
+most commonly-used logic Isabelle/HOL, have to work through this kernel.
+Many of the tools available to users in Isabelle/HOL feel immediately familiar
+to anyone with experience in functional programming languages: it is possible
+to deﬁne data types, functions, and Haskell-style type classes and instances.
+Isabelle’s nature as a theorem prover further makes it easy to formalise and
+prove propositions about such programs. To allow use of such programs outside
+of the proof assistant’s environment, Isabelle comes equipped with a Code Gen-
+erator, allowing users to extract source code in Haskell, Standard ML, Scala,
+or OCaml, which can then be compiled and executed. This translation of code
+works by ﬁrst translating into an intermediate language called Thingol, shared
+between all targets; from this language, code is then transformed into the in-
+dividual target languages via the principle of shallow embedding, that is, by
+representing constructs of the source language using only a well-deﬁned subset
+of the target language, thus side-stepping the issue of ﬁnding a complete formal
+description of a target language’s behaviour [6,7].
+Go is a programming language introduced by Google in 2009. It is a general-
+purpose, garbage-collected, and statically typed language [4]. In contrast to the
+existing targets of Isabelle’s Code Generator, it is not a functional language, and
+encourages programming in an imperative style. However, it is a very popular
+language, and many large existing code bases have been written in it.
+Contributions This paper extends Isabelle’s Code Generation facility with sup-
+port for Go. For that, we demonstrate a translation scheme from programs in
+Thingol to programs in Go (§4). We provide this facility as a stand-alone theory
+ﬁle that can easily be imported into existing developments. We provide our de-
+velopment as an entry in the Archive of Formal Proofs (AFP)—a repository of
+Isabelle proof libraries—, making it immediately usable in other contexts [18].
+The motivation for this work stems from the internal use of both ecosystems
+at Giesecke+Devrient: Isabelle for formalisation purposes, and Go for the real-
+world implementation. This naturally lead to a formalisation gap, which this
+project sought to close (§5).
+Related work This paper describes the ﬁrst attempt at translating Isabelle for-
+malisations into a non-functional programming language. Prior work in lever-
+aging imperative features in the Code Generator [2] has targeted the existing,
+functional programming languages, and thereby could reuse much of the existing
+infrastructure. There is also unpublished work on adding support for F# to the
+Code Generator [1], another functional language.
+Shallow embeddings of C in proof assistant are already well known; for ex-
+ample in F* [15], Isabelle [17], and Why3 [16]. Those tools are not designed to
+export arbitrary code, but require developers to use a restricted subset of the
+host language. Instead, they are mainly geared towards low-level programming;
+with some providing C-style memory management. Our work focuses instead on
+translating the full functional host language into a high-level imperative lan-
+guage, therefore avoiding the need to (re)write host language code speciﬁcally
+for the purpose.

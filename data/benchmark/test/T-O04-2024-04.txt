@@ -1,0 +1,101 @@
+INTRODUCTION
+The use of artificial intelligence (AI)-based technolo-
+gies has rapidly expanded in recent years (Makri-
+dakis, 2017). Where AI was previously a useful but
+relatively niche technology used for extracting infor-
+mation from large datasets, it has recently been more
+broadly incorporated into a variety of existing tech-
+nologies, from self-driving cars (Badue et al., 2021) to
+healthcare (Hamet and Tremblay, 2017). The technol-
+ogy is also easier for non-specialist software develop-
+ers to access, with companies such as Google offering
+pre-trained models via Google Cloud Platform (GCP)
+which allow the incorporation of AI-driven technolo-
+gies without requiring specific knowledge of model
+internals or training methodologies.
+In particular, the incorporation of AI systems into
+standard web app development is becoming increas-
+ingly universal. For example, many companies in-
+corporate chatbot technologies pioneered by services
+such as ChatGPT1 into their websites in order to as-
+sist users interactively (Adamopoulou and Moussi-
+ades, 2020).
+Recent rapid developments in Large
+Langauge Model (LLM) technology have allowed
+AI-driven chatbots to communicate more naturally
+and become useful components of app development
+(Brown et al., 2020). Methods of communication in-
+volving customer service representatives are typically
+1https://chat.openai.com/
+frustrating for users (Parasuraman et al., 1991), either
+often requiring long waiting periods on the phone or
+for an email response. Chatbots trained in specific do-
+main knowledge can help reduce the volume of com-
+munication with human customer service representa-
+tives by providing more specific advice than an FAQ
+page in a format tailored to the user’s own knowl-
+edge, communication style and language (Nicolescu
+and Tudorache, 2022).
+Traditional software frameworks are not usually
+equipped to facilitate development of AI-driven web
+apps.
+Since the advent and popularity of Ruby
+on Rails2, many frameworks in different languages
+have followed its example in adopting Model-View-
+Controller (MVC) paradigm of software development
+as the base of the framework (Laaziri et al., 2019),
+with the assumption that models are classes that form
+a 1-to-1 relationship with relational database tables;
+controllers orchestrate data retrieval of objects de-
+rived from one or more models; and views display
+this data to users. This paradigm has been an effec-
+tive method of software development for many years,
+being both flexible enough to support a wide variety
+of software apps, and rigid enough that it is easy for
+developers to quickly understand, edit and test code.
+Unfortunately, this paradigm is often not well suited
+to developing AI-driven web apps. These usually de-
+pend on faster read/write operations from data sources
+2https://rubyonrails.org/
+such as NoSQL databases (Han et al., 2011) or even
+data warehouses such as BigQuery3, which are not al-
+ways easy to conform to the MVC convention of ex-
+act correspondence between a model and a relational
+database table. AI-driven apps also often depend on
+cloud infrastructure, communicating with hosted ma-
+chine learning resources. Third party libraries can al-
+leviate some of these frustrations, but after a certain
+point considering alternative paradigms becomes ap-
+propriate.
+In this paper, we present a novel lightweight Type-
+script4 framework called Skeet5, which solves these
+problems.
+Skeet is based on development accord-
+ing to Domain-Driven Design (Evans, 2004) philoso-
+phies: it encourages developers to split their code
+into domains which are independent in terms of busi-
+ness logic, and provides them with facilities for cloud
+deployment with support for multiple datasources,
+including relational and NoSQL database reads and
+writes. It also incorporates a command-line interface
+(CLI) suite which helps developers include popular
+pre-trained models such as those from Vertex AI6 in
+their apps without requiring specific domain knowl-
+edge. As of January 2024, the framework is increas-
+ing in popularity, with 562 Stars on Github and having
+been used in a number of small projects.
+The novel contributions made by this paper are as
+follows:
+1. We present design goals for a modern framework
+that represent the needs of people whose devel-
+opment goals are misaligned with current popular
+frameworks, which natively facilitates the incor-
+poration of AI and cloud services.
+2. We present the architecture of a novel app frame-
+work, Skeet, including user-friendly documenta-
+tion, which aims to solve these design goals.
+3. An initial implementation of this software frame-
+work is evaluated using survey data collected
+from users who are experienced in traditional soft-
+ware frameworks, and have attempted app devel-
+opment with Skeet.

@@ -1,0 +1,78 @@
+I. INTRODUCTION
+Auditory, haptic, and visual stimuli are commonly used
+to provide alerts and notifications in daily life. Response
+times to these stimuli have been used to characterize hu-
+man sensorimotor systems [1], quantify sleep quality [2],
+and design collision avoidance systems [3]. When designing
+human interfaces, understanding response times to auditory,
+haptic, and visual stimuli is vital. In some situations, engineers
+focus on minimizing response time to provide fast alerts for
+vehicle operators [3]–[5]. In other situations, engineers focus
+on combining stimuli to elicit responses to constraints in
+teleoperation or surgical robotic systems [6].
+Prior work on quantifying response times was specific to
+a particular system and examined only one or two types of
+stimuli. Peon and Prattichizzo compared response times to
+audio, visual, and haptic stimuli with a kinesthetic haptic
+device and found that response time is faster for haptic stimuli,
+This work was supported in part by a grant from the Precision Health and
+Integrated Diagnostics Center at Stanford and the National Science Foundation
+Graduate Fellowship Program.
+⋆These authors contributed equally to this work.
+Cara M. Nunez
+Sibley School of Mechanical and
+Aerospace Engineering, Cornell University
+Ithaca, NY, USA
+cmn97@cornell.edu
+A
+B
+High
+Low
+C
+D
+Fig. 1. Smartphone app and stimuli characteristics. We used a custom iOS
+app (A) to measure response times to 26 combinations of audio, haptic, and
+visual stimuli at three different intensity levels – high, low, and off. The
+visual stimulus was a shape of varying transparency (B), the haptic stimulus
+was a vibration of varying intensity (C), and the audio stimulus was a tone
+of varying volume (D).
+followed by auditory and visual stimuli [7]. Scott and Gray
+also found that subjects responded fastest to haptic stimuli,
+followed by auditory and visual stimuli, in a driving collision
+avoidance context [5]. In a similar trucking collision avoidance
+system, Belz et al. found that a combination of visual and
+auditory stimuli decreased mean response time, compared to
+standalone visual or auditory stimuli [3]. Jia et al. found
+similar results: a combination of visual and auditory stimuli
+decreases response time and increases accuracy [8]. When a
+subject is distracted, Petermeijer et al. found that auditory
+and haptic stimuli elicit the fastest response times [4]. Instead
+Fig. 2. Table of stimuli combinations. Each stimulus is paired with any of the
+other possible stimuli in the other rows, with the exception of the no audio/no
+haptic/no visual stimulus condition.
+of focusing on response times, Hecht et al. [9] focused on
+human perception of combinations of stimuli. They found that
+when multiple stimuli are played together, subjects mainly
+perceive visual stimuli, and are less likely to realize that
+they also received a haptic or auditory stimulus. While most
+studies applied haptic stimuli to subjects’ hands, Chan and Ng
+discovered that haptic stimulus location while seated does not
+affect response times [10].
+Prior work mainly focuses on response speeds of standalone
+stimuli. Peon and Prattichizzo [7], Chan and Ng [10], and
+Scott and Gray [5] quantified the response times of standalone
+auditory, visual, or haptic stimuli, but not their combinations.
+Peon and Prattichizzo [7] also examined how high and low
+levels of auditory and vibrotactile stimuli impacted response
+time. Jia and Shi [8] and Belz et al. [3] investigated how
+the presentation of both visual and auditory stimuli impact
+response time. Hecht et al. [9] did not measure response times,
+but they did find that visual stimuli are the most likely to be
+identified when played in combination with other stimuli.
+In this work, we aim to understand and quantify the effect
+that the interactions between auditory, haptic and visual stimuli
+have on response time. We present our methods using a phone-
+based system in Section II. In Section III, we discuss our
+results. In Section IV, we discuss implications of the results,
+followed by our conclusion and directions for future work in
+Section V.

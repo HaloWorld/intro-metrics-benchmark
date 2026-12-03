@@ -1,0 +1,67 @@
+Introduction
+Cyber-physical systems (CPS) are usually designed using a model-based design (MBD) paradigm.
+Here, the designer models the physical parts and the operating environment of the system and then
+designs the software used for perception, planning, and low-level control. Such closed-loop systems
+are then rigorously tested against various operating conditions, where the quality of the designed
+software is evaluated against model properties such as formal design specifications (or other kinds of
+quantitative objectives). Examples of such property-based analysis techniques include requirement
+falsification [1–5], nondeterministic and statistical verification [6–13], and risk analysis [14,15].
+MBD is a fundamentally iterative process in which the designer continuously modifies the soft-
+ware to tune performance or increase safety margins, or change plant models to perform design
+space exploration [16], e.g., using model abstraction or simplification [17–19], or to incorporate
+new data [20]. Any change to the system model, however, requires repeating the property-based
+analyses as many times as the number of system properties. The fundamental problem that we
+consider in this paper is that of conformance [21–25]. The notion of conformance is defined w.r.t.
+the input-output behavior of a model. Typically, model inputs include exogenous disturbances or
+user-inputs to the model, user-controllable design parameters, and initial operating conditions. For
+a given input u, let y = S(u) denote the observable behavior of the model S. Furthermore, let
+d(y1, y2) be a metric defined over the space of the model behaviors. For deterministic models, two
+models S1, S2 are said to be δ-conformant if for all inputs u it holds that d(y1, y2) < δ where
+y1 = S1(u) and y2 = S2(u) [22,23,25]. This notion of deterministic conformance is useful to reason
+about worst-case differences between models. However, most CPS applications use components that
+exhibit stochastic behavior; for example, sensors have measurement noise, actuators can have man-
+ufacturing variations, and most physical phenomena are inherently stochastic. The central question
+that this paper considers is: What is the notion of conformance between two stochastic CPS models?
+There are some challenges in comparing stochastic CPS models; even if two models are repeat-
+edly excited by the same input, the pair of model behaviors that are observed may be different for
+every such simulation. Thus, the observable behavior of a stochastic model is more accurately char-
+acterized by a distribution over the space of trajectories. A possible way to compare two stochastic
+models is to use measure-theoretic techniques to compare the distance between the trajectory dis-
+tributions. A number of divergence measures such as the f-divergences, e.g., the Kullback-Leibler
+divergence and the total variation distance, or the Wasserstein distance may look like candidate
+tools to compare the trajectory distributions. However, we argue in this paper that a divergence is
+not the right notion to use to compare stochastic CPS models. There can be two stochastic models
+whose output trajectories are very close using any trajectory space metric, but the divergence be-
+tween their trajectory distributions can be infinite. On the other hand, there can be two trajectory
+distributions with zero divergence for which the distance between trajectories can be arbitrarily far
+apart.
+This raises an interesting question: how do we then compare two stochastic models? In this
+paper, we argue that probabilistic bounds derived from the distribution of the distances between
+model trajectories (excited by the same input) gives us a general definition of conformance that
+has several advantages, as outlined below. We complement this probabilistic viewpoint further and
+capture the risk that the distribution of the distancs between model trajectories is large leveraging
+risk measures [26].
+First, we show that two stochastic systems that are conformant under our definition inherit the
+property of transference [22]. In simple terms, transference is the property that if the first model has
+certain logical or quantitative properties, then the second model also satisfies the same (or nearly
+same) properties. This property brings several benefits. Consider the scenario where probabilistic
+guarantees that a model has certain quantitative properties have been established after an exten-
+sive and large number of simulations. Ordinarily, if there were any changes made to the model,
+establishing such probabilistic guarantees would require repeating the extensive simulation-based
+procedure. However, transference allows us to potentially sample from existing simulations for the
+first model and sample a small number of simulations from the modified model to establish stochas-
+tic conformance between the models, thereby allowing us to establish probabilistic guarantees on the
+second model. We demonstrate examples of such transference w.r.t. quantitative properties arising
+from quantitative semantics of temporal logic specifications and control-theoretic cost functions.
+Next, we show how we can efficiently compute these probabilistic bounds using the notion of
+conformal prediction [27,28] from statistical learning theory. At a high-level, conformal prediction
+involves computing quantiles of the empirical distribution of non-conformity scores over a validation
+dataset to obtain prediction intervals at a given confidence threshold.
+The contributions of this paper are summarized as follows:
+• We define stochastic conformance as a probabilistic bound over the distribution of distances
+between model trajectories. We also define the non-conformance risk to detect systems that
+are at risk of not being conformant.
+• We show that both notions have the desirable transference property, meaning that conformant
+systems satisfy similar system specifications.
+• We show how stochastic conformance and the non-conformance risk can be estimated using
+statistical tools from risk theory and conformal prediction.

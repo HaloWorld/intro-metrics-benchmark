@@ -1,0 +1,83 @@
+Introduction
+Byzantine-Fault-Tolerant distributed systems, such as cryp-
+tocurrencies [27] and smart contract platforms [2], can resist
+attacks from malicious participants (called Byzantine nodes),
+making it extremely difficult for an attacker to mislead honest
+participants. Guaranteeing this property in large networks is,
+however, particularly challenging due to the limited knowl-
+edge that each node can have of the rest of the system.
+To address this challenge, epidemic Byzantine-Fault-
+Tolerant algorithms [18, 19, 30] exploit stochastic peer-to-
+peer exchanges [16, 23] to sample small sets of random peers
+repeatedly. They then use these samples to estimate the overall
+system state and ensure coordination and agreement between
+correct (i.e., non-Byzantine) nodes with high probability, de-
+spite malicious attacks by Byzantine nodes.
+Epidemic BFT approaches critically depend on the avail-
+ability of good network samples that contain as few Byzantine
+nodes as possible. Providing such samples is the role of a so-
+called Byzantine-tolerant, or secure, random peer sampling
+(RPS) service. When such a service is available, these algo-
+rithms have the potential to yield much higher throughput
+than PoW systems at a fraction of the cost [30].
+Unfortunately, classical RPS algorithms [5, 21, 28, 33, 34]
+are not resilient to malicious behavior: Byzantine nodes
+can easily disrupt their execution by flooding honest nodes
+with the Byzantine identifiers present in the system. Left
+unchecked, this strategy has the potential to isolate honest
+nodes in a so-called Eclipse attack [20, 31] (i.e., an attack
+in which attackers completely isolate an honest node from
+other honest nodes by monopolizing all its in- and out-coming
+connections), or, even worse, to partition the system.
+Current deployments of epidemic BFT algorithms, such
+as the AVA cryptocurrency platform [1], therefore rely on
+a Proof-of-Stake mechanism [17] to ensure that nodes are
+sampled in a secure way, i.e., that the cost for an attacker of
+biasing samples in their favor is very high. Proof-of-Stake has,
+however, several known limitations [36]. In essence, Proof-of-
+Stake couples system membership with the economic invest-
+ments of participants (in the form of token staking). We argue
+that such an abstraction is too restrictive and, in fact, not re-
+quired. Particularly in the case of epidemic BFT algorithms,
+we show that the required Byzantine-tolerant random peer
+sampling service can be implemented more directly without
+resorting to Proof-of-Stake to ensure security.
+In this paper, we revisit the problem of secure peer
+sampling in large-scale decentralized systems and propose
+BASALT, a novel Byzantine-tolerant random peer sampling
+algorithm. BASALT is specifically designed to resist Eclipse
+attacks and exhibits a significant improvement over state-of-
+the-art solutions such as Brahms [11] and SPS [22].
+Similarly to Brahms [11], BASALT exploits what we have
+termed a stubborn chaotic search, a greedy epidemic proce-
+dure [35] towards random nodes that are implicitly defined
+using min-wise independent permutations [13] in a way that
+makes it extremely hard for malicious nodes to manipulate
+the decisions of correct ones. A stubborn chaotic search needs
+to be fed a regular stream of candidate nodes and produces
+a uniform sampling of the nodes seen so far. To produce
+these candidates, Brahms maintains a separate dynamic view
+that is periodically updated using epidemic push and pull
+exchanges with other nodes. Crucially, however, in Brahms
+this separate view receives only limited feedback from the
+chaotic search: node IDs flow primarily from the candidate
+view to the chaotic search (whose result is stored in entities
+called samplers in Brahms). Surprisingly, this apparently an-
+odyne separation turns out to weaken substantially Brahms’
+robustness.
+Building on this insight, BASALT eliminates this separate
+view and uses the current state of the chaotic search (i.e.,
+the nodes seen so far whose IDs best match the current ran-
+dom hash functions) to drive the epidemic dissemination of
+node IDs. This design choice has a far-reaching impact on
+BASALT’s performance and robustness, as our theoretical
+analysis and experimental evaluation show.
+In the following, we comprehensively analyze BASALT
+and show that BASALT provides samples in which the pro-
+portion of malicious nodes is getting closer to its theoretical
+optimum. We complement our theoretical model with Monte
+Carlo simulations that confirm our analysis and demonstrate
+BASALT’s advantage over the state-of-the art. Finally, we
+demonstrate the feasibility and concrete benefits of our tech-
+nique by deploying a random peer sampling service derived
+from BASALT within a live cryptocurrency network [1, 30].

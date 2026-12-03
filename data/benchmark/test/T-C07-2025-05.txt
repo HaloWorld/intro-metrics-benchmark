@@ -1,0 +1,75 @@
+Introduction
+Food recognition is a fundamental task to automate dietary assessment. Daily
+food logging helps to monitor our dietary habits and make informed decisions
+about nutrition balance. However, food recognition is challenged by the intricate
+nature of real-world food datasets. Fig. 1 shows a real-world dataset (FoodAI-
+HPB), where the images in the source domain are crawled from the Internet while
+the images in the target domain are captured in the free-living environment and
+uploaded by residents through a mobile app. Fig. 1a highlights the discrepancy
+between the source and target images (domain shift) while the uneven distribu-
+tions of images across food categories can be observed from Fig. 1b (long-tailed
+distribution). Furthermore, there exist visually and semantically similar classes
+in the dataset as shown in Fig. 1c, challenging fine-grained food categorization.
+To address these open issues in the real-world datasets, an increasing num-
+ber of works have been proposed for domain gaps [4, 32, 33], data imbalance [7,
+(a) Domain shifts
+(b) Distribution imbalance
+(c) Fine-grained
+Fig. 1: The FoodAI-HPB dataset highlights the challenges in real-world food
+datasets. (a) Domain shifts: a noticeable disparity exists between the source and
+target domains concerning factors such as background, lighting, food shapes,
+and serving styles. (b) Distribution imbalance: both domains exhibit an imbal-
+anced nature with distinct categorical distributions. For example, some classes
+(e.g., chicken pongteh and makhani dal shown in the plot) suffer from being
+under-represented in both the source and target domains. (c) Fine-grained cat-
+egorization: food classes that are highly similar but differ in their ingredient
+compositions. The chicken rice in the source domain is visually similar to the
+boiled kampung chicken in the target domain. Similarly, the curry puff and tuna
+puffresemble each other despite belonging to different categories.
+29], and fine-grained recognition [9, 14, 19]. Recently, there are also research at-
+tempts [5, 30] to tackle long-tailed recognition under domain shifts. In [30], sam-
+ples from the same category but different domains are treated as positive, while
+cross-class samples are considered negative. The domain shift is overcome by
+pulling positive features closer and pushing negative features further apart. To
+address class imbalance, the loss function is weighted according to both domain
+size and class size. In [5], the semantic embeddings extracted from class names
+are utilized to align the visual representations to overcome domain shifts. Fur-
+thermore, a domain-specific distribution calibrated loss is introduced to address
+the class imbalance. However, these methods overlook the fine-grained nature of
+the datasets. Due to the presence of visually similar categories, aligning visual
+features of the same classes across domains increases the risk of pulling these
+food categories (e.g., chicken rice and boiled kampung chicken in Fig. 1c) even
+closer in the feature space, thereby deteriorating fine-grained recognition.
+In this paper, we exploit the rich knowledge of LLMs to address challenges
+in food recognition. First, we leverage LLMs to generate food titles and ingre-
+dients. The food titles generally include major ingredients and cooking meth-
+ods. For example, despite the milk images in Fig.1a being sampled from differ-
+ent domains, LLMs can generate the same text, “milk”, for both images. With
+LLMs-generated texts as the “bridge” between domains, cross-modal alignment
+can effectively bring the cross-domain visual features closer by aligning them
+with the textual counterparts to overcome the domain gap. The generated in-
+gredients also include minor components, helping to differentiate fine-grained
+categories with discriminative details. For instance, as shown in Fig. 1c, a dis-
+criminative region in the “chicken rice” image is rice. By supplementing visual
+embeddings with the LLMs-generated ingredients, such as rice, cucumber and
+chicken, “chicken rice” can be distinguished from other chicken-related dishes,
+thereby improving fine-grained recognition. Finally, we augment the visual fea-
+tures with textual embeddings for recognition. The textual modality alleviates
+the under-representation of embeddings caused by insufficient image samples,
+especially in the tail classes.
+We conduct experiments on two food datasets to compare with the existing
+approaches in domain adaptation [17, 32, 33], imbalance learning [15, 29, 3], fine-
+grained recognition [10, 14, 9], long-tailed domain adaptation [5, 30]. Our findings
+include:
+– LLMs are capable of generating generic food titles that capture major in-
+gredients in the images. By aligning the visual and textual features in a
+shared space, a domain-invariant feature space can be effectively learned
+to alleviate the domain gap. Generating food ingredients is advantageous
+because they contain unique components specific to each category, which
+helps produce more separable representations for distinguishing fine-grained
+categories. Textual modality can supplement visual content more effectively
+compared to image-mixing augmentation [15].
+– Our augmentation scheme, when applied to standard networks like ResNet,
+outperforms well-established methods such as new loss designs [29], mixtures
+of experts [10], and other complex modules [3, 33] in terms of accuracy on
+two imbalanced domain-shift food datasets.

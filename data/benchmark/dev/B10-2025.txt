@@ -1,0 +1,46 @@
+Introduction
+T lymphocytes (T-Cells) are a key components of the adaptive immune response, surveying cells
+for the presence of foreign peptides within and responding to foreign epitopes displayed by antigen-
+presenting cells. This process is mediated by specific interactions between T-cell receptors (TCRs)
+and foreign peptides presented via the major histocompatibility complexes (pMHCs) [1]. Each TCR
+is a hetero-dimer composed of an α and β TCR chain, with three complementarity determining
+regions (CDR 1, 2, and 3) per chain. These CDRs have hypervariable sequences and determine the
+antigen specificity of the TCR. CDR1 and CDR2 interact primarily with the MHC, while CDR3,
+which interacts mostly with the peptide epitopes, dictates antigen specificity [2, 3]. Accurately
+predicting TCR-pMHC binding has significant implications for immunotherapy and understanding
+immune responses but remains challenging due to the high variability in TCR and epitope sequences.
+Machine learning has advanced TCR-pMHC interaction prediction, using models based on Gaus-
+sian processes [4], random forests [5], nearest-neighbors using various distance metrics [6], and deep
+learning [7, 8, 9, 10, 11]. Early deep learning approaches incorporated biological priors into protein
+sequences using Atchley factors [12] and employed convolutional, long short-term memory (LSTM)
+networks (e.g. pMTnet) or transformer architectures (e.g. Pan-Pep). Models that incorporate
+TCR and pMHC structure have further improved predictions [13, 14], but the scarcity of reliable
+structural data has limited the broad applicability of these approaches. More recently, token-based
+language modeling methods using sequence alone have also shown great promise. For example,
+STAPLER employs masked language model pre-training on randomly paired TCR α, β CDR3
+regions and epitope sequences before fine-tuning on full-length TCRs and their known binders
+[10]. TULIP constructs separate encoder-decoder blocks for the α CDR3, β CDR3, and epitope
+sequences and trains each decoder to predict its respective component given encodings from the
+other two blocks [11]. While these methods have achieved the state-of-the-art in predictive power,
+the paucity of TCR/epitope binding data is still a significant bottleneck and room for improvement
+remains.
+Representations learned by self-supervised protein language models (PLMs) pre-trained on vast
+compendia of protein sequences have proven valuable for several downstream prediction tasks, es-
+pecially in settings with limited labeled data. For example, embeddings from the ESM-2 PLM have
+resulted in improvements in protein structure prediction and coding variant effect prediction [15].
+PLMs focused on antibody sequences, such as IgLM and AntiBERTa, as well as TCR sequences,
+such as TCR-BERT and TCRLang-Paired, have demonstrated their ability to encode features rele-
+vant for predicting immune interactions [16, 17, 18, 19]. Fine-tuning these PLMs on smaller labeled
+datasets for specific tasks has become a widely adopted effective strategy [20]. Notably, multi-modal
+contrastive learning methods such as Contrastive Language-Image Pre-training (CLIP), originally
+developed for aligning images with natural language text descriptions [21], have been success-
+fully adapted for several multi-modal molecular interaction prediction tasks, as demonstrated by
+CLIPZyme for mapping enzymes to reactions and EAGLE for antibody-antigen interaction predic-
+tion [22, 23].
+In this work, we introduce ImmuneCLIP, a scalable approach for contrastively fine-tuning PLMs
+to predict TCR/epitope binding. Our method aligns TCR and peptide embeddings in a shared
+latent space, capturing the diverse interactions within the human immune system. ImmuneCLIP
+outperforms sequence distance-based methods like tcrdist3 and surpasses current TCR-pMHC inter-
+action prediction models. This sequence-based approach offers a powerful solution for multi-epitope
+binding prediction, which could in the future facilitate advancements in immunotherapy, vaccine
+design, and personalized medicine.

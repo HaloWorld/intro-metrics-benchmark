@@ -1,0 +1,91 @@
+I. INTRODUCTION
+The recent developments in image processing focus on AI-
+based image enhancement and such methods are able to re-
+place traditional signal-based approaches. In general, AI-based
+methods are used for several image enhancement problems,
+for example, de-noising [27], up-scaling [46, 9, 7, 48], image
+in-painting [32], or re-colorization [38]. The used models to
+perform the tasks are typically based on deep neural networks
+(DNNs), e.g., GANs [45] (generative adversarial networks),
+U-net [36], or Autoencoders [4]. The published models are
+usually evaluated using objective metrics, such as PSNR, or
+SSIM. Instead of such objective metrics, which may have
+also their limitations, we focus in the following on subjective
+evaluation of up-scaling algorithms. Because DNNs do not
+use traditional approaches for up-scaling, it can happen that
+the used method introduces completely new image parts or
+new types of distortions. To properly evaluate such generated
+images and estimate which algorithm performs best or is most
+suitable for an application, human annotations are essential
+and required. Therefore, it is needed to evaluate the appeal
+and quality of such generated images. In general, it can be
+observed that there is a strong link between image appeal and
+image quality, especially when there are no explicit encoding
+distortions considered [11]. Furthermore, as shown in [10]
+AI-generated content may be harder to analyze with current
+models and features for image appeal. These are the reasons
+why we focus in our evaluation on image appeal.
+It has been shown that AI-based image processing, gener-
+ation, or enhancement introduces new types of artifacts [10,
+11], e.g., as it is also highlighted in Figure 1. In this example,
+it is visible that a kind of synthetic look (c.f. BSRGAN x4) of
+the resulting images or different types of noises or blurriness
+(compare KXNet x4) are introduced. Such new distortions
+require specifically trained and optimized image appeal and
+quality models. To train and develop such models, an ex-
+plicitly annotated dataset is required for a proper evaluation.
+In the context of quality assessment and appeal of images,
+several approaches are possible to gather the required human
+annotations. For example, crowd-sourcing has been widely
+used in various studies before, where it shows promising
+results [18, 34, 16, 11, 10], e.g., for the evaluation of images
+and AI-generated content considering appeal or quality. It is
+also shown, that such crowd-sourcing tests can be used to
+gather highly reliable results, which are similar as compared
+to traditionally conducted lab tests. Furthermore, it is also
+possible, with some adjustments, to evaluate high-resolution
+images or videos with remote testing [18], where in contrast,
+for example, some up-scaling methods are only evaluated
+using a few low-resolution images (e.g. BSRDM [47]).
+In the following paper, we focus on five up-scaling meth-
+ods and design an online study for the evaluation. We
+selected recently published DNN-based up-scaling methods
+namely BSRGAN [48], KXNet [9], Real-ESRGAN [46], and
+waifu2x [30], and we also included a Lanczos filter up-scaling
+approach. Overall for all of the methods included, we consider
+two up-scaling factors, namely times two and four, in our
+evaluation. Our resulting dataset consists of 1496 images with
+human appeal ratings, it covers all up-scaling methods with
+the two settings and all original images. The used source
+images originate from our own image subset (“own”) of the
+published AVT-ImageAppeal-Dataset [16]. We re-scaled them
+to a common height of 1080p, the reason for this is that the
+display devices in crowd settings are usually restricted and
+also because 1080p is a commonly used resolution for various
+devices, such as smartphones, TVs, and computer monitors.
+In addition to the evaluation of the visual quality of these
+newer up-scaling algorithms, it may also be required to un-
+derstand which method is best for which scenario considering
+image appeal and which algorithm has been used to upscale an
+image. We demonstrated that DNNs can detect which methods
+Fig. 1. AI-based up-scaling examples; left: full image, then 270x270 pixels center crops are shown of the source image, BSRGAN x4 [48], and KXNet x4 [9].
+have been used for up-scaling. Furthermore, we propose a
+model using DNNs to predict the image appeal rating of the
+generated images. Our trained model can predict the appeal
+of the images with a Pearson Correlation of ≈ 0.84 and
+can be used to evaluate such AI-based up-scaling algorithms.
+In addition, we evaluate state-of-the-art image features and
+quality models, where we figure out that none of the features
+or models, or combination of features are able to outperform
+our transfer-learned DNN model. The data, trained models,
+and evaluation code are publicly shared for reproducibility in
+the context of open science1.
+The remainder of the paper is organized as follows. In
+the following Section II we describe the state-of-the-art for
+image up-scaling. Subsequently, in Section III the dataset,
+and how it has been compiled is described. In Section IV
+the conducted online study is evaluated and the results are
+then used in Section VI for an automatic approach to predict
+which up-scaling method is best for a given image. The paper
+is summarized in Section VII with open points and possible
+future work.

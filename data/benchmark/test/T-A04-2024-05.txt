@@ -1,0 +1,112 @@
+Introduction
+Memory disaggregation allows servers to access external
+memory provided by a set of memory nodes connected to
+a low-latency high-throughput fabric, using technologies
+such as RDMA [30] and, more recently, CXL [10]. Memory
+disaggregation improves utilization of memory and hence
+decreases its relative cost [21, 39, 52]. However, failures of
+the memory nodes can severely disrupt users and decrease
+overall system reliability. To tolerate failures, traditional
+systems replicate data so that it remains accessible even if
+some of the replicas fail. Unfortunately, current replication
+schemes are ill-suited for disaggregated memory, because
+of two issues. First, they require several network roundtrips
+to the memory nodes, which at least doubles the latency
+of disaggregated memory (§2.3). Second, they often require
+running code next to the data for concurrency control (e.g.,
+∗These authors contributed equally to this work.
+rachid.guerraoui@epfl.ch
+École Polytechnique Fédérale de
+Lausanne (EPFL)
+Switzerland
+to track timestamps, filter messages with old timestamps,
+issue a vote, etc.), which may be impossible or undesirable:
+the disaggregated memory may have no compute capability
+(e.g., with CXL), or it may impose additional overhead to run
+code (e.g., RDMA requires costly two-sided operations [31,
+32]). These issues are particularly problematic for systems
+requiring low latency, such as data stores in trading systems,
+control systems, and microsecond-scale microservices.
+We propose SWARM (Swift WAit-free Replication in dis-
+aggregated Memory), a new replication protocol for shared
+data in disaggregated memory. SWARM provides several im-
+portant features for our setting: it can read or write shared
+objects in one network roundtrip in the common case, when
+there are no failures or contention, and clocks are nearly syn-
+chronized; it can replicate both small and big objects; it pro-
+vides (a) strong consistency in the form of linearizability [26],
+and (b) strong liveness in the form of wait-freedom [25].
+Designing SWARM required overcoming multiple chal-
+lenges. First, the protocol must handle concurrent reads and
+writes on the same object, while ensuring strong consis-
+tency, with little communication in the common case. Sec-
+ond, the protocol cannot run computation in the memory
+nodes. Third, the protocol must atomically handle reads
+and writes of objects that are larger than the largest atomic
+updates supported by the disaggregated memory.
+We address these challenges through a two-step modular
+design. First, we design Safe-Guess, a protocol that provides
+most of the properties we desire (single-roundtrip operations,
+linearizability, wait-freedom), but requires memory nodes to
+support a max register object that tracks the maximum value
+written to it out of large values (larger than the word size).
+Internally, Safe-Guess’ writes guess ordering timestamps
+speculatively to save a roundtrip; commonly, guesses are
+proven correct and writes finish in one roundtrip; otherwise,
+Safe-Guess uses a novel wait-free locking mechanism called
+timestamp locks to resolve conflicts with potential readers,
+so that writes can safely re-execute with better timestamps
+if needed.
+Second, we introduce a novel technique, called In-n-Out,
+that allows us to implement, on memory nodes with no
+compute, a max register for large values that takes a single
+roundtrip in the common case. Doing so requires provid-
+ing conditional updates on large values, but existing tech-
+niques take multiple roundtrips as they incur locking or
+pointer-chasing overheads to perform updates in-place or
+out-of-place, respectively. Our In-n-Out scheme achieves one
+roundtrip by simultaneously doing in-place and out-of-place
+updates: it uses in-place updates without locks to execute
+quickly when there is no contention, and it falls back to
+out-of-place updates when an in-place read finds corrupted
+data. Furthermore, In-n-Out optimizes out-of-place writes
+to run in one roundtrip using hardware ordering guarantees.
+We combine Safe-Guess and In-n-Out to obtain SWARM.
+To demonstrate the utility of SWARM, we build SWARM-
+KV, a strongly consistent and highly available disaggregated
+key-value store with ultra-low latency where clients directly
+access data on memory nodes. SWARM-KV can serve in-
+serts, updates, gets and deletes in a single roundtrip and
+continue operating despite the failure of clients and memory
+nodes. We evaluate SWARM-KV against two main baselines:
+(1) a raw disaggregated key-value store that is unreplicated
+and has no concurrency control but establishes how fast a
+key-value store can be; and (2) FUSEE [47], the state-of-the-
+art for disaggregated key-value stores, which is replicated
+and supports concurrency. Through YCSB benchmarks, we
+observe that SWARM-KV has sub-RTT latency overhead
+compared to the raw baseline (0.5 µs for gets and 1.5 µs for
+updates), and has significantly lower latency than FUSEE
+(up to 2× faster gets and 3.4× faster updates), as well as bet-
+ter availability (no downtime). The cost of using SWARM-KV
+is higher disaggregated-memory consumption (2× FUSEE’s).
+In summary, our contributions are the following:
+• SWARM: the first replication protocol for disaggre-
+gated memory to offer strong consistency (lineariz-
+ability), strong liveness (wait-freedom), and reads and
+writes that complete in one roundtrip in the common
+case. SWARM need not run code at the memory nodes.
+• Safe-Guess: a new protocol that directly provides the
+above features if memory nodes can provide atomic
+conditional updates to large objects in one roundtrip.
+• In-n-Out: a novel technique for the atomic and condi-
+tional update of large disaggregated memory objects
+in one roundtrip with no compute at memory nodes.
+• SWARM-KV: a low-latency, strongly consistent and
+highly available disaggregated key-value store.
+• A thorough evaluation of SWARM-KV using YCSB,
+which finds much improved latency and availability
+against the state of the art.
+SWARM-KV is open-source, available at https://github.
+com/LPD-EPFL/swarm-kv. The appendix has detailed cor-
+rectness proofs and roundtrip complexity analyses.

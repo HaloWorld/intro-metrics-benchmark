@@ -1,0 +1,97 @@
+Introduction
+In this paper we study the reverse shortest path problem (RSP for short) on graphs defined
+by disks in the plane.
+In the simplest variant of this problem, we are given a set P of n points in the plane,
+two designated points s, t ∈ P, a real parameter r > 0 and an integer k < n. Define Gr to
+be the graph (P, Er), where the edges of Er are all the pairs (p, q) such that ∥p − q∥≤ 2r.
+This is also the intersection graph of the disks of radius r centered at the points of P. In the
+decision version of the RSP problem we want to determine whether Gr contains a path from
+s to t with at most k edges. In the optimization version, which is the reverse shortest path
+problem itself, we wish to find the smallest value r∗ for which Gr∗ has this property. Both
+versions (decision and optimization) of this problem have received considerable attention
+during the past decade [5,7,15].
+We give an algorithm for this problem that runs in O∗(n6/5)
+Our contributions:
+randomized expected time (where the O∗(·) notation hides subpolynomial factors). This
+improves the recent O∗(n5/4)-time solution of Wang and Zhao [15]. In fact we study the RSP
+problem in a much more general context that involves a variety of intersection or proximity
+graphs on a finite set of arbitrary disks in the plane, for which nontrivial bounds were not
+known prior to this work.
+We first consider unweighted disk graphs in Section 3. In this setup, we have a set D
+of n disks in the plane of arbitrary radii. Each disk D ∈D is specified by its center cD and
+radius ρD. For a given parameter r ≥ 0 we define the proximity graph Gr by adding an edge
+between disks D and D′ if the distance between them, dist(D, D′) = ∥cD −cD′∥−ρD −ρD′, is
+at most r. The case r = 0 is of special interest and gives the intersection graph of the disks.2
+For the decision version of this RSP problem we obtain an algorithm that runs in
+O(n log4 n) time, and for the optimization version an algorithm that runs in O∗(n5/4)
+randomized expected time. Our technique generalizes to other versions of the optimization
+problem. For example, we can consider the intersection graph of the disks (r = 0) and ask
+for the smallest scaling factor of the radii of all disks, either by a common additive term or
+by a common multiplicative factor, that would make the graph contain a path of at most k
+edges between a designated pair of source and target disks Ds and Dt.
+In Section 4 we generalize our results further to weighted versions of the proximity graph
+Gr. We consider two natural weight functions for the edges. The first sets the weight of an
+edge (D, D′) to be the distance ∥cD − cD′∥ between the centers of the disks, and the second
+sets the weight to be the distance dist(D, D′) = ∥cD − cD′∥− ρD − ρD′ between the disks.
+We solve the decision problem on such weighted disk graphs, in which we want to determine
+whether the shortest path in Gr from Ds to Dt is of length at most w, for some specified real
+threshold w, by a careful implementation of Dijkstra’s algorithm, following idas introduced
+by Cabello and Jejˇciˇc [5] (using a dynamic bichromatic closest pair structure, see below) in
+O(n log4 n) or O(n log6 n) time, depending on the type of edge weights. The optimization
+RSP problem is then solved in O∗(n5/4) randomized expected time. For weighted unit disk
+graphs we still get the better bound of O∗(n6/5) time for the optimization problem.
+2One technical difference is that when considering proximity graphs, it is customary, although not
+obligatory, to assume that the disks are pairwise disjoint, which is certainly not an assumption that one
+would make for intersection graphs.
+Our decision algorithms rely on rather complex dynamic data structures (see below),
+which should be avoided, if possible, from a practical point of view. Indeed, for unit disk
+graphs, there exist simpler and slightly more efficient implementations of BFS and Dijkstra’s
+algorithm, in the unweighted and weighted cases, respectively [5,7,14]. However, as explained
+in the remarks following Theorems 2 and 4, we cannot use them in conjunction with our
+optimization technique, for certain technical reasons. We thus present in Section 5 alternative
+implementations, based on the known grid-based techniques, which satisfy our requirements
+and are arguably somewhat simpler.
+Our techniques: We achieve our results by carefully combining three main technical
+ingredients. The first is an efficient “serial” implementation of parametric search, using
+what we call interval shrinking and bifurcation procedures. This technique was first used by
+Ben Avraham et al. [4] for solving problems involving the discrete and semi-discrete Fr´echet
+distance with shortcuts. Here we apply a somewhat modified variant of it in the rather
+different context of our RSP problem, exposing its potential of being useful for a wide range
+of other problems as well.
+We remark that using this technique requires that the decision procedure access the
+parameter r to be optimized via comparisons only, whose outcome depends on the relation
+between the optimal r∗ and certain critical values (which in our case turn out to be additively
+weighted inter-point distances between the centers of the disks), on which we can apply the
+interval shrinking procedure in an efficient manner. We review this technique in Section 2.
+The second ingredient is a dynamic nearest neighbor and a dynamic bichromatic closest
+pair data structures for additively weighted Euclidean distances. Such structures with
+polylogarithmic time per update and access were recently developed by Kaplan et al. [9]
+and further improved by Liu [12].
+The third ingredient that we use for the weighted versions of the problem is a technique
+that combines nearest neighbor data structures for two different distance functions. Specifi-
+cally, given a (dynamic) nearest neighbor data structure for a distance function d1, and a
+(dynamic) nearest neighbor data structure for a distance function d2, we show how we can
+get a (dynamic) data structure that can answer constrained nearest neighbor queries of the
+form: find the closest point to a query q according to the distance function d1 among all
+points whose distance to q according to d2 is at most some threshold r (which is part of the
+query).
+Previous work: The decision problem in the unweighted variants can be solved by running
+a BFS from s (or from Ds) in the underlying graph. Similarly, the decision problem in
+the weighted variants can be solved by running Dijkstra’s shortest-path algorithm in the
+graph. However, the challenge is to do it efficiently, since the graph might have up to
+a quadratic number of edges. For unit-disk graphs, Cabello and Jejˇciˇc [5] presented an
+O(n log n) implementation of BFS, and subsequently Chan and Skrepetos [7] presented an
+alternative O(n) implementation (after pre-sorting the points by their x- and y-coordinates).
+Moreover, Cabello and Jejˇciˇc [5] also described an O(n1+ε) implementation of Dijkstra’s
+algorithm for weighted unit-disk graphs, which was followed by a more efficient O(n log2 n)
+implementation described by Wang and Xue [14]; see also [9].
+The RSP problem in the context of unweighted unit-disk graphs was posed by Cabello
+and Jejˇciˇc [5], who observed that it can be solved conceptually easily in O∗(n4/3) time,
+by running a binary search through the O(n2) inter-point distances (using an efficient
+distance selection algorithm). Recently, Wang and Zhao [15] managed to improve this bound,
+obtaining an algorithm that solves the problem in O∗(n5/4) time. In the context of weighted
+unit-disk graphs, the situation is similar. The RSP problem can be solved easily in O∗(n4/3)
+time, but Wang and Zhao [16] were able to obtain an improved O∗(n5/4)-time solution for
+that version too.3
+As far as we know, both the decision and optimization problems have not been studied
+in the context of general disk graphs.

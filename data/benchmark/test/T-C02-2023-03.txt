@@ -1,0 +1,65 @@
+I. INTRODUCTION
+In times of global warming and rising energy costs, reducing
+the energy consumption in various aspects of our lives has
+become a major objective across various branches of research.
+Even though the Internet plays a crucial role in our everyday
+lives, it is often overlooked when it comes to identifying
+candidates that offer an energy saving potential.
+Especially Internet Service Provider (ISP) networks which
+basically are the backbone of the Internet offer quite some
+room for improvement when it comes to energy efficiency.
+In order to ensure reliable service even under severe traffic
+load and/or failures, these networks are often highly over-
+provisioned in terms of capacity. As a result, links are rarely
+utilized to their full capacity. Especially during times with
+lower traffic volume (e.g., at night), the average link utilization
+can drop to 10 % or lower [14]. While such a design is a
+straightforward approach to ensure network reliability, it is
+not very efficient in terms of energy consumption and offers
+quite some room for improvement.
+With the difference between the maximum and minimum
+traffic volume per day being expected to increase to a factor
+of six [8], shutting down parts of the hardware during these
+low-traffic periods is a promising approach for reducing the
+overall energy consumption in ISP networks. During such time
+periods, a substantial part of the network and the underlying
+hardware is actually not needed for operation and could be
+switched off in order to save energy. However, in order to
+be able to seamlessly switch off network components without
+•Deutsche Telekom Technik GmbH
+Gartenstraße 217, 48147 M¨unster, Germany
+Email: timmy.schueller@telekom.de
+impacting the network’s performance, traffic first needs to
+be routed away from those components. The required traffic
+steering can be realized with various Traffic Engineering
+(TE) approaches. Over the recent years, multiple approaches
+have been proposed that leverage this idea of using TE to
+reduce the energy consumption in backbone networks (e.g.,
+[6], [7], [23]). However, many of these approaches tend to
+have specific shortcomings that potentially prevent an effective
+practical deployment. For example, some of them continuously
+switch components on and off to dynamically react to traffic
+changes. While this works well in theory, operators are often
+hesitant to continuously alter or reconfigure their networks
+during normal operation. Instead, they prefer to have a stable
+configuration that is altered only a couple of times a day,
+at most. Furthermore, many approaches rely on older TE
+technologies like Multiprotocol Label Switching (MPLS) with
+RSVP-TE [3], which induce unnecessarily high overhead into
+the network. Hence, network operators are switching to newer,
+light-weight technologies like Segment Routing (SR) [10].
+To address these issues, we propose a new SR-based op-
+timization algorithm for increasing the energy efficiency of
+backbone networks. For a given network and traffic matrix,
+it finds SR configurations that maximize the number of
+components that can be switched off while ensuring that a
+certain utilization threshold is not surpassed in the network.
+These configurations are static and can be used for multiple
+hours during the daily low-traffic period without any dynamic
+adaptions. Based on real-world data from a globally operating
+Tier-1 ISP, we show that with the configurations computed
+by our algorithm, around 70 % of linecards can be switched
+off for up to eight hours a day while still obtaining Maximum
+Link Utilization (MLU) values of less than 70 %. This roughly
+translates to 50 % reduction of the overall energy consumption
+in the network.

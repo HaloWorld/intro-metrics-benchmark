@@ -1,0 +1,401 @@
+Introduction
+Deep neural networks (DNNs) have surpassed human predic-
+tive performance on a spectrum of tasks, including computer
+vision [18], natural language progressing [14], game play-
+ing [44], and content generation [46]. The success of DNNs is
+♠ Contributed equally. Work done during internships at CMU.
+Microsoft⋄
+associated with progressively increasing energy and financial
+costs. For example, a single training run of GPT-3 [12], a
+language model with 175 billion parameters, requires more
+than 1.5 million GPU hours and costs $4.6 million to train
+on AWS even with the lowest priced GPUs [37]. While pre-
+trained models are publicly available and can be fine-tuned
+for different downstream tasks, training new models is often
+required for emerging applications and datasets.
+Modern cloud platforms provide a variety of cheap pre-
+emptible instances, which can be leveraged to minimize the
+monetary cost of DNN training. First, spot GPU instances
+allow users to take advantage of unused GPU capacity at a
+price up to 90% lower than on-demand counterparts [1]. Sec-
+ond, modern data centers generally reserve additional GPU
+capacity for urgent jobs, which can be allocated by other jobs
+in a preemptible manner [35]. Third, some ML systems [51]
+support opportunistically running training jobs on inference-
+dedicated GPUs to maximize resource utilization and preempt
+these training jobs when inference requests arrive. While this
+paper focuses on spot GPUs, our techniques can easily gener-
+alize to other preemptible resources.
+Existing systems that support DNN training on spot in-
+stances use a reactive approach to handling instance preemp-
+tion and allocation, and can be categorized into two classes:
+checkpoint- and redundancy-based systems. We introduce the
+two categories and identify the limitations of these reactive
+approaches in performance and scalability when applied to
+DNN training on preemptible instances.
+The first line of work uses checkpoints to maintain model
+states during training. For example, Varuna [8] periodically
+saves model states to persistent storage and loads the latest
+checkpoint back after a preemption, as shown in Figure 1c.
+Although Varuna offers promising training throughput when
+spot instances have low preemption rates, it struggles to make
+progress when preemptions are frequent. This is due to two
+reasons: (1) saving and loading checkpoints incur significant
+IO overhead, particularly as model size increases, making
+frequent checkpointing costly, and (2) high preemption rates
+cause training to frequently roll back to the last saved check-
+(a) Regular Training with On-demand Instance
+(b) Redundancy-based Training with Spot Instance (e.g., Bamboo)
+!!
+!$
+!!
+!"
+!%
+!"
+. . .
+!#
+!&
+1
+2
+3
+4
+1
+2
+3
+4
+!#
+Iteration ( = 1
+( = 2
+Iteration ( = 1
+(c) Checkpoint-based Training with Spot Instance (e.g., Varuna)
+!!
+1
+2
+3
+4
+!$
+1
+2
+3
+4
+!$
+1
+2
+3
+4
+5
+!"
+1
+2
+3
+4
+!%
+1
+2
+3
+4
+!%
+1
+2
+3
+4
+5
+!#
+!&
+1
+2
+3
+4
+1
+2
+3
+4
+Iteration ( = 1
+( = 2
+( = 3
+(d) Liveput-based Training with Spot Instance (e.g., Parcae)
+( = 2
+( = 3
+!!
+1
+2
+3
+4
+!$
+1
+2
+3
+4
+!&
+1
+2
+3
+4
+!"
+1
+2
+3
+4
+!%
+!'
+1
+2
+3
+4
+1
+2
+3
+4
+!#
+1
+2
+3
+4
+Iteration ( = 1
+( = 2
+( = 3
+!!
+!$
+!$
+!"
+!%
+!%
+. . .
+!#
+!&
+!&
+1
+2
+2
+3
+3
+4
+4
+1
+1
+2
+2
+3
+3
+4
+4
+1
+( = 2
+Device
+Preemption
+!$
+!$
+1
+2
+3
+4
+1
+2
+3
+4
+. . .
+!%
+!%
+1
+2
+3
+4
+1
+2
+3
+4
+Pipeline Stage
+( = 4
+( = 5
+Model Update
+Redundant Stage
+( = 4
+( = 5
+Uncommitted Mini-batch
+!)
+!(
+1
+2
+3
+4
+1
+2
+3
+4
+. . .
+Unutilized Instance
+!&
+1
+2
+3
+4
+!)
+1
+2
+3
+4
+( = 5
+( = 4
+Prediction Result
+Figure 1: Illustration of pipelined data parallelism training over on-demand and spot instance respectively. Preempted spot
+instances are marked with red markers. Xj represents the j-th mini-batch of input data.
+point, resulting in wasted computation as model updates made
+since the last checkpoint are lost.
+The second line of work uses redundant computation to
+provide resilience in the presence of preemptions. For ex-
+ample, as shown in Figure 1b, Bamboo [47] replicates DNN
+computations across spot instances by letting each instance in
+a pipeline perform normal computations over assigned DNN
+layers (dark boxes) and redundant computations over its suc-
+cessor’s layers (striped boxes). Upon an instance preemption,
+its predecessor has all the information (e.g., layers and activa-
+tions) to continue DNN training. Although Bamboo achieves
+higher training throughput than pure checkpointing-based
+methods when preemption rates are high, its computation effi-
+ciency can still be limited. This is because it is difficult to com-
+pletely hide the overhead of redundant computation through
+pipeline bubbles, especially for large-scale models (§10.2).
+Additionally, storing redundant model states increases per-
+GPU memory consumption. Existing redundancy-based meth-
+ods such as Bamboo address this challenge by increasing
+pipeline depth, but this can lead to reduced computation effi-
+ciency and increased vulnerability to preemptions.
+To address the performance and scalability limitations of
+existing approaches, this paper presents Parcae, a proactive,
+liveput-optimized system for DNN training on spot instances.
+Parcae combines data and pipeline parallelism for DNN train-
+ing on spot instances, and maintains identical semantics as
+on-demand training. A key insight behind Parcae is that dif-
+ferent strategies to parallelize DNN training exhibit diverse
+robustness under preemptions. For example, a strategy with
+long pipelines achieves higher throughput but is more vulner-
+able to preemptions than a strategy with shorter pipelines.
+Parcae is designed to maximize preemption-aware through-
+put in a proactive way. We purpose a formulation of liveput for
+DNN training on preemptible instances, which is the expected
+training throughput of a DNN job under different preemp-
+tion scenarios. A key advantage of liveput is that it considers
+both the throughput of a parallel configuration and its ro-
+bustness under preemptions. Figure 1d illustrates how Parcae
+optimizes liveput. After observing two preemptions (i = 2
+in the figure), Parcae anticipates that the cloud has reached
+its capacity limit and expects additional preemptions in the
+near future. Therefore, instead of maintaining two pipelines
+each with five instances, which maximizes throughput, Parcae
+keeps four instances on each pipeline, which is more robust
+under additional preemptions and maximizes liveput. This
+allows Parcae to cheaply handle future preemptions using
+lightweight live migrations (i = 3,4 in the figure).
+There are three key challenges Parcae must address to
+optimize liveput: (1) predicting liveput, (2) handling preemp-
+tions, and (3) discovering parallel configurations to maximize
+liveput. We elaborate these challenges and the main ideas
+Parcae uses to overcome them.
+First, spot instances can be preempted and reallocated
+due to many reasons (e.g., market price changes, resource
+constraints) at any time. It is challenging to know ahead
+of time when and which specific instances will be pre-
+empted/allocated by the cloud provider; nor does the cloud
+provider provides any hints or auxiliary information on how
+instance preemption and addition decisions are made. How-
+ever, estimating the liveput of a parallel configuration requires
+considering a variety of preemption scenarios.
+Instead of predicting preemptions and allocations for in-
+dividual instances, Parcae uses a two-level approach to fore-
+casting the availability of instances at a coarse granularity.
+First, the availability predictor takes the instance preemption
+and allocation history as input and only predicts the num-
+ber of available instances in the near future. Second, the
+Monte Carlo preemption sampler uses the predicted instance
+availability to sample preemptions. This two-level approach
+allows Parcae to employ a lightweight predictor to forecast
+spot-instance availability and quickly estimate the liveput of
+different parallel configurations.
+Second, existing checkpoint- and redundancy-based ap-
+proaches to handling preemptions introduce significant mem-
+ory and computation overheads. Checkpoint-based systems
+(e.g., Varuna [8]) omit all model updates since the last check-
+point after each preemption, and periodically saving and load-
+ing checkpoints introduce additional overheads. These over-
+heads are substantial even by adopting fine-grained check-
+pointing mechanisms [32] for better overlapping (see §10.2).
+Meanwhile, redundancy-based systems (e.g., Bamboo [47])
+require redundant computation on each instance even in the
+absence of preemptions, which decreases training throughput
+and increases monetary cost due to redundant computations.
+To
+effectively handle
+preemptions, Parcae
+uses
+a
+lightweight live migration mechanism that allows DNN train-
+ing to proceed despite losing instances and without introduc-
+ing redundant computation as done by prior work. To achieve
+this goal, Parcae’s live migration mechanism always uses the
+same number of samples to update model’s parameters in
+each training iteration and opportunistically reorder samples
+to avoid redundant computation or restarting training. This ap-
+proach preserves model accuracy by leveraging the stochastic
+nature of DNN training — all training samples are drawn in-
+dependently from an intrinsic data distribution and reordering
+samples does not affect model accuracy [10].
+Third, optimizing liveput requires reasoning about instance
+preemptions and allocations and quickly adapting to new
+resources allocations while minimizing transition cost. Recent
+work (e.g., PipeDream [34] and Alpa [55]) has proposed a
+variety of techniques to automatically discover throughput-
+optimized parallel configurations for DNN training. However,
+all these approaches assume a fixed set of GPUs and do not
+apply to spot-instance training.
+To address this challenge, Parcae’s liveput optimizer formu-
+lates the problem of maximizing liveput as an optimization
+task and uses a novel dynamic programming algorithm to ex-
+plore the search space of parallel configurations that combine
+data and pipeline parallelism and discover an optimal parallel
+configuration in the search space.
+The above techniques allow Parcae to significantly outper-
+form prior work. Figure 2 compares Parcae against Bamboo
+Bamboo
+2.38x
+600
+400
+200
+0
+0
+500
+1000
+1500
+2000
+2500
+3000
+3500
+Time (Seconds)
+Figure 2: Comparing Parcae and prior work for training GPT-
+2 [38] on 32 spot GPU instances. Note that Parcae, Bamboo,
+and Varuna use an identical preemption trace.
+and Varuna for training GPT-2 on 32 spot V100 GPU in-
+stances on AWS using a collected preemption trace. Parcae
+outperforms Bamboo and Varuna by 2.4× under the same pre-
+emptions. The grey curve shows an ideal case, where Parcae
+knows all future preemptions and allocations and maximizes
+liveput accordingly. Parcae achieves 89% efficiency of the
+ideal case. We have evaluated Parcae on a variety of DNN
+models and preemption traces and shown that Parcae outper-
+forms Varuna by up to 9.9× and Bamboo by up to 10.8×.
+Moreover, our evaluation shows that Bamboo and Varuna can-
+not scale to large models — for certain spot-instance traces,
+both of them cannot make any progress for training GPT-
+3 [12] with 6.7 billion parameters, while Parcae can achieve
+almost identical performance as its ideal case (i.e., knowing
+all future preemptions and allocations).
+This paper makes the following contributions:
+• We propose liveput, a novel metric that simultaneously
+consider the performance and robustness of a paralleliza-
+tion strategy for DNN training on spot instances.
+• We build Parcae, a liveput-optimized system for spot-
+instance training that accurately predicts instance avail-
+ability, cheaply handles preemptions, and efficiently op-
+timizes training performance under preemptions.
+• We evaluate Parcae and show that it outperforms Varuna
+and Bamboo by up to 9.9× and 10.8×, and supports
+training large-scale models on spot instances.

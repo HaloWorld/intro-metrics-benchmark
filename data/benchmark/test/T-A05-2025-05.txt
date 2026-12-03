@@ -1,0 +1,187 @@
+I. INTRODUCTION
+Recommender systems have emerged as indispensable tools
+for personalized information retrieval by providing users with
+suitable items [20] [37] [29]. Despite their widespread adop-
+tion in the industry, recommender systems suffer from the
+limitations of data sparsity and cold starts [42], e.g., some
+items are purchased or viewed by only a few users or none at
+all. In this regard, researchers have equipped recommender
+systems with the capability to leverage knowledge graphs
+(KGs), aiming to effectively integrate diverse structural knowl-
+edge to alleviate the limitations [45]. The uniqueness of KG-
+based recommender systems lies in mapping users, items,
+and attributes (e.g., brand or feature) as entities and utilizing
+semantic relations (e.g., also viewed or purchased) to link var-
+ious types of entities [16]. By integrating these structural data
+into the recommendation process, KG-based recommendation
+* Corresponding Author.
+‡tong.chen@uq.edu.au
+††ppzhao@suda.edu.cn
+methods not only improve the recommendation accuracy but
+also establish a foundation for the traceability of results [18].
+In the literature, there has been a long line of studies in KG-
+based recommendation methods, such as embedding-based
+methods [9] [24] and neural network-based techniques [23]
+[12]. While these recommendation methods leverage structural
+information to achieve notable progress, they act as black-
+box systems that lack explainability [51] [61]. To enhance the
+explainability, path-based recommendation methods [1] [32]
+first traverse entities and relations over KGs and then capture
+the connection patterns in user-item pairs, which can explicitly
+model user preferences for items [62] [2] [36]. However, these
+traditional path-based methods cannot explore all paths for
+each user-item pair due to the lack of dynamic decision-
+making ability [58].
+Recent advancements in KG-based recommender systems
+reveal that reinforcement learning (RL)-based recommenda-
+tion methods achieve promising and explainable results over
+KGs [46]. Unlike traditional path-based methods, existing RL-
+based methods transform the recommendation task into a
+multi-hop reasoning process where the target is to train an
+agent to make optimal decisions (i.e., optimal selection of
+paths) and maximize the accumulated rewards (e.g., finding
+suitable items). Representatively, PGPR [51] trains an agent
+guided by a multi-hop scoring function to derive dynamic
+decisions from a given user to appropriate items. ADAC [61]
+builds upon the technical framework of PGPR, further inte-
+grating the generative adversarial imitation learning to enhance
+its convergence rate. Furthermore, subsequent work primarily
+focuses on carefully designed RL frameworks [41] [58] and
+convincing explanations [3] [46]. However, the performance of
+these methods is still limited by the following two challenges.
+Challenge I. The inability to capture contextual dependen-
+cies from neighboring information reduces the effectiveness of
+the item representation in the aforementioned RL-based meth-
+ods. In fact, items with supplementary descriptions emerge
+as the most important entity type in KG-based recommender
+systems by virtue of their direct impact on recommendation
+results [20]. It is essential to capture valuable representations
+User 1
+User 4
+User 3
+BULLS Clothing
+purchase
+described_by
+purchase
+also_bought
+also_viewed
+AJ III
+BULLS Shorts
+BULLS T-shirt
+also_viewed
+AJ I
+produced_by
+Michael  Jordan's Jersey
+purchase
+AJ Pants
+Air Jordan (AJ)
+bought_together
+produced_by
+produced_by
+also_viewed
+also_bought
+User 2
+AJ Socks
+AJ Headband
+AJ Basketball
+Fig. 1.
+A small fragment of a knowledge graph formed by the interactions of
+multiple users with the same shopping preferences. The red arrow is a 5-hop
+recommendation path starting from User 2 to a recommended item. To easily
+follow our work, we exemplify this fragment throughout the paper.
+of items during the recommendation process. Specifically,
+(1) contextual dependencies from neighboring entities provide
+high-order semantic information to the current item’s repre-
+sentations. On the one hand, the contextual dependencies from
+neighboring entities of the item type can capture the connec-
+tion patterns and contextual semantics. By way of illustration,
+the item “BULLS Shorts” enhances the potential relevance
+of basketball and sports in the semantics by receiving the
+contextual information from the neighboring entities of the
+item type “AJ III” and “Michael Jordan’s Jersey” in Fig.1.
+On the other hand, neighboring entities of the attribute type
+provide more supplementary information for the semantics of
+the current item. As shown in Fig. 1, the connection between
+“BULLS Shorts” and the attribute entity “BULLS Clothing”
+indicates that the Shorts are a piece of clothing associated
+with BULLS. (2) Contextual dependencies from neighboring
+item-categories contain the inherent meta-data of neighboring
+items, reflecting the transfer pattern of neighboring items.
+For example, “BULLS Shorts” are closely linked to the
+neighboring category of basketball equipment in the KG,
+which highlights cross-selling opportunities or complementary
+relationships. Obviously, capturing contextual dependencies
+from neighboring entities and item-categories simultaneously
+enhance the effectiveness of item representation.
+Challenge II. The second challenge is that the existing RL-
+based methods rely heavily on short recommendation chains
+(i.e., the maximum length of a recommendation path is com-
+monly limited to 3) due to efficiency concerns. This limitation
+undermines the effectiveness of the recommendation policies
+and fails to satisfy the demand for long-sequence recommen-
+dations [62]. Specifically, (1) short path lengths can slightly
+alleviate the issue of inefficient recommendations by reducing
+the combination of semantic relations over KGs [51], but they
+limit the optimization of recommendation policies. First, the
+stability of the recommendation policy diminishes when these
+methods are unable to infer potential items beyond three-hop
+paths [66]. For instance, the target item “Michael Jordan’s
+Jersey” is inferred via a 5-hop path, while the 3-hop item “AJ
+Headband” is not the answer for “User 2”. Second, short paths
+involving only a few entities and relations are inadequate to
+precisely capture users’ interests and preferences, which leads
+to false results [30] and misleads recommendation policies
+[45]. (2) In reality, users frequently browse and purchase
+products across multiple item-categories [5]. This practical
+demand necessitates recommender systems to adopt long rec-
+ommendation paths to capture users’ evolving interests across
+categories. However, it is non-trivial to directly extend the
+above single-agent RL-based recommendation methods [51]
+[61] [41] [58] [36] [46] [3] to scenarios involving recommen-
+dation long paths. This is because they tend to generate large
+action spaces as the path lengths increase, thereby impairing
+recommendation efficiency [21]. To make matters worse, these
+methods struggle to rapidly acquire sufficient reward signals
+over long recommendation paths, exacerbating the negative
+impact of the sparse reward dilemma on the RL framework
+[39]. Consequently, it is crucial to efficiently use long paths
+and improve the accuracy of explainable recommendations.
+In light of the aforementioned challenges, we propose a
+novel model entitled CADRL (Category-aware Dual-Agent
+Reinforcement Learning). It draws inspiration from two key
+insights: (1) high-order entity representations can be derived
+from neighboring entities and categories in KGs [26]; (2)
+multi-agent RL with collaborative decision-making capabili-
+ties excels at efficiently finding targets over long paths [7]
+[56]. A notable distinction of our model from existing KG-
+based recommendation methods is that CADRL elegantly
+captures high-order representations of items from neighboring
+information as well as conducts explainable recommenda-
+tions via a novel dual-agent RL framework. Specifically,
+CADRL contains two components. (1) To solve Challenge
+I, a category-aware gated graph neural network (CGGNN) is
+designed to generate context-aware item representations by
+jointly capturing contextual dependencies from neighboring
+entities and item-categories. Its gated graph neural network
+module adeptly extracts semantic information with low noise
+from the entity level. Then, a category-aware graph attention
+network module obtains shared features from the neighboring
+item-category level to form the final item representation. (2)
+To solve Challenge II, we propose a dual-agent reinforcement
+learning (DARL) framework to conduct explainable recom-
+mendations and efficiently discover suitable items through the
+collaborative reward mechanism and shared policy networks.
+In conclusion, this paper presents the following contributions:
+• To the best of our knowledge, we are the first to point
+out the necessity of exploiting contextual dependencies
+from neighboring information and the need for designing
+dual-agent RL to efficiently conduct explainable recom-
+mendations without relying solely on short paths.
+• We propose CADRL which consists of components
+named CGGNN and DARL. The former generates high-
+order context-aware representations for items, while the
+latter efficiently performs explainable recommendations
+via long paths over KGs.
+• We conduct extensive experiments on several real-world
+benchmark datasets. The results showcase the superiority
+of CADRL compared to state-of-the-art baselines.

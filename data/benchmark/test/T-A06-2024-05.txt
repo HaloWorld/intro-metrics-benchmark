@@ -1,0 +1,165 @@
+Introduction
+In this paper, we study the following problem: Given a drawing δ of a graph G on a (compact,
+connected, orientable) surface S, possibly with boundary, decide whether it is possible to untangle δ,
+that is, to make δ crossing-free by a continuous motion; more formally, whether δ is homotopic to
+an embedding, where the homotopy may move vertices and edges. See Figure 1.1.
+We first remark that, in the case where the surface is topologically trivial (the sphere or the
+disk), this problem boils down to planarity testing, and is thus solvable in linear time (see Hopcroft
+and Tarjan [36]). Before stating our results in detail and presenting the main techniques, we survey
+related works, on curves and graphs on surfaces.
+∗All three authors are supported by the grant ANR-17-CE40-0033 (SoS), and the first and last authors are sup-
+ported by the grant ANR-19-CE40-0014 (MIN-MAX), of the French National Research Agency ANR. The conference
+version of this paper was published in SODA 2024.
+†LIGM, CNRS, Univ Gustave Eiffel, F-77454 Marne-la-Vallée, France
+‡Université de Lorraine, CNRS, Inria, LORIA, F-54000 Nancy, France
+§LIGM, CNRS, Univ Gustave Eiffel, F-77454 Marne-la-Vallée, France
+Figure 1.1: A drawing of a graph that cannot be untangled, on an orientable surface of genus three
+without boundary.
+Related work on curves on surfaces.
+Topological questions on curves on surfaces have been an
+important field of study in the mathematical community for more than one hundred years. Dehn [23]
+gave combinatorial characterizations of whether a closed curve on a surface is contractible (can be
+continuously moved to a point) or whether two such closed curves are freely homotopic (can be
+continuously deformed into each other). Poincaré [45] provided similar characterizations to decide
+whether a closed curve on a surface is homotopic to a simple closed curve (in our language, can be
+untangled). Although Dehn and Poincaré did not provide detailed analyses of their constructions,
+it is clear that they can be transformed into effective algorithms; see, e.g., Stillwell [50, Chapter 6]
+for an overview.
+Generally, surfaces of genus at least two without boundary turn out to be the most difficult case.
+For such a surface S, a key insight, already present in these early works but reused in many other
+ones mentioned below, is the following: S can be endowed with a hyperbolic metric (in the same
+way as the torus can be endowed with a Euclidean metric); under this metric, every closed curve
+is homotopic to a unique geodesic; moreover, any family of geodesic curves crosses minimally (has
+the least number of crossings among all curves in their respective homotopy classes).
+The problem of determining whether a closed curve can be untangled has been extensively
+considered by the mathematical community in a long series of papers since the early 1960s; see
+Reinhart [46], Chillingworth [13,14], and Birman and Series [5]. Later Cohen and Lustig [15] and
+Lustig [43] (see also Hass and Scott [35]) built upon these works to determine the geometric self-
+intersection number of a closed curve and the geometric intersection number of two closed curves
+(the number of crossings of homotopic curves crossing minimally). De Graaf and Schrijver [22]
+proved that it is possible to make curves cross minimally using homotopy (a.k.a. Reidemeister)
+moves that never increase the number of (self-)crossings.
+These problems have been revisited under a more algorithmic lens by computational topologists
+since the 1990s. Contractibility and homotopy can be tested in linear time, as proved by Lazarus
+and Rivaud [42] and Erickson and Whittlesey [30], building upon earlier work by Dey and Guha [26].
+One can decide whether a closed curve of length n, lying on a graph of size m itself embedded on S,
+can be untangled in O(m + n log n) time, as proved by Despré and Lazarus [25], who also proved
+that the geometric self-intersection number can be computed in O(m + n2) time. Related works,
+by Chang and Erickson [11] and Chang and de Mesmay [10], focus on computing the number of
+non-increasing homotopy moves needed to make a set of closed curves cross minimally. Although
+all these algorithms are purely combinatorial, in many cases their proofs of correctness involve tools
+from hyperbolic geometry, suitably discretized, or at least rely on some intuition from hyperbolic
+geometry.
+Related to deciding whether a curve can be untangled, the following problem has been studied
+recently: Decide whether a given closed curve drawn in a graph is weakly simple, namely, whether it
+can be untangled in a neighborhood of the graph by an arbitrarily small perturbation. Chang, Erick-
+son, and Xu [12], building upon earlier work by Cortese, Di Battista, Patrignani, and Pizzonia [19],
+provided a near-linear algorithm.
+Related work on graphs on surfaces.
+Many of the above questions can be extended from
+curves to graphs on surfaces. Surprisingly, the literature studying them for graphs is rather scarce,
+in stark contrast with the central importance of graphs in theoretical computer science.
+In the mathematical community, the only work that we are aware of, due to Ladegaillerie [40],
+is a reduction from the test of existence of an isotopy (a continuous family of embeddings) between
+two embeddings of a graph on a surface, to a test of isomorphism between combinatorial maps and
+an infinite number of homotopy tests between closed curves. This characterization has been refined
+by Colin de Verdière and de Mesmay [16], leading to a polynomial time algorithm.
+The well studied embeddability problem is to decide whether an input graph G can be embedded
+on an input surface S. Our problem adds some homotopy constraints to the embeddability problem.
+The latter is NP-complete when S is part of the input, as proved by Thomassen [51]; however,
+Mohar [44] has given a linear time algorithm when S is fixed, later simplified and improved by
+Kawarabayashi, Mohar, and Reed [38]. Our result indicates that adding these homotopy constraints
+makes the problem solvable in polynomial time, even if S is part of the input.
+There is a vast interest in crossing numbers for graphs drawn in the plane or in surfaces (for a
+survey, see Schaefer [47]), including constraints on the parity of the number of crossings between
+edges, related to the Hanani-Tutte theorem (see Schaefer [48]). However, the constraint that we
+study, namely, fixing the homotopy of the drawing, appears to be entirely new. A geometric variant
+has been studied by Goaoc, Kratochvíl, Okamoto, Shin, Spillner, and Wolff [33]. Given a straight-
+line drawing of a graph in the plane, they proved that the minimum number of vertices that have
+to be moved in order to untangle the drawing (the edges remaining drawn as line segments) is NP-
+hard to compute and to approximate; they also provided upper and lower bounds on the number
+of required moves.
+More directly related to our work, in a recent paper, Atikaya, Fulek, and Tóth [3] extended
+the weak simplicity problem to graphs: Given a drawing δ of a graph G in another graph H, itself
+embedded on a surface S, is it possible to make δ simple with an arbitrarily small perturbation?
+They solved this problem in near-linear time. We will heavily rely on their algorithm, and postpone
+a detailed description to Section 2.2. More recently, Fulek [32] gave a polynomial time algorithm to
+decide whether a graph drawn in the plane (without obstacles) can be perturbed by an arbitrarily
+small perturbation to turn it into an embedding in a pre-specified isotopy class.
+Our results.
+The input to our problem is a fixed cellular embedding H of a graph on a surface S,
+together with a drawing δ of a graph G on H, in the sense that δ maps vertices of G to vertices
+of H and edges of G to walks in H. We obtain the following result:
+Theorem 1.1. Let H be a graph of size m cellularly embedded on an orientable surface S of genus
+g ≥ 0 with b ≥ 0 boundary components. Let G be a graph and let δ : G → H be a drawing of size n.
+We can decide whether there is an embedding of G on S homotopic to δ in O(m + (g + b)2n log((g +
+b)n)) time. If so, we can construct in O((g + b)2(mn2 + n log((g + b)n))) time a weak embedding
+δ′ : G → H, homotopic to δ, such that δ′ maps each edge of G to a walk of length O(g2mn) in H if
+b = 0, and of length O((g + b)mn) otherwise.
+(Again, the cases of the sphere and the disk boil down to planarity testing so we omit these
+from now on.)
+As in some previous papers in the area, e.g., [30, 42], we use the RAM model,
+in which pointers and integers bounded by a polynomial in the input size can be manipulated in
+constant time (see Aho, Hopcroft, and Ullman. [2] or Agarwal [1, Section 40.1]). If the drawing δ
+can be untangled, it is clear from our proofs that one can compute an embedding homotopic to δ
+in polynomial time; details are omitted from this version.
+We also consider an alternative framework in the case where S is the plane minus a finite set of
+obstacle points, and δ is a piecewise linear drawing of G avoiding the obstacles. In this framework,
+we prove (here we use the real RAM model):
+Theorem 1.2. Let P be a set of p points of R2. Let G be a graph, and let δ : G → R2 \ P be
+a piecewise linear drawing of size n. In time O(p5/2n log(pn)), we can decide whether there is an
+embedding homotopic to δ in R2 \ P. If so, we can construct in additional O(p5n2 log(pn)) time a
+piecewise-linear embedding homotopic to δ in R2 \ P.
+As is typical, the most difficult case is when the input
+A new tool: reducing triangulations.
+surface S has genus at least two and no boundary, so we focus on this case. For this purpose, we
+introduce the concept of reducing triangulation of S, a triangulation T of S with all vertex degrees
+at least eight and whose dual graph is bipartite. Reducing triangulations form a new discrete analog
+of hyperbolic surfaces, and we define the notion of reduced walk in T, which behave similarly as
+geodesics in the continuous case. A (possibly closed) walk W in T is reduced if no “local” reduction
+rule can be applied to W. We prove that W is (possibly freely) homotopic to a unique (strongly)
+reduced walk, which we can compute in linear time, and that (strongly) reduced walks are stable
+upon reversal. Systems of quads, introduced by Lazarus and Rivaud [42], refined by Erickson and
+Whittlesey [30], and reused by Despré and Lazarus [25], have the same objective; in systems of
+quads, one can ensure either uniqueness in a given homotopy class or stability upon reversal, but
+(presumably) not both at the same time, which induces substantial technicalities in the previous
+papers [25,30,42]. Reducing triangulations are thus likely to be of independent interest. Incidentally,
+the definition of reduced walks depends on the choice of an orientation of the surface, which is the
+main reason why we state our results for orientable surfaces only.
+Since the conference publication of this paper, reducing triangulations have been reused to give
+more efficient untangling algorithms for the specific case of multicurves [27], and to provide a discrete
+version of Tutte’s barycentric theorem for graphs on surfaces [17].
+Overview of the paper.
+After some preliminaries (Section 2), Sections 3 to 6 are devoted to a
+proof of Theorem 1.1 in the case where H is a reducing triangulation on a surface of genus at least
+two without boundary; more precisely:
+Theorem 1.3. Let T be a reducing triangulation of an orientable surface S of genus g ≥ 2 without
+boundary. Let G be a graph and let δ : G → T be a drawing of size n. We can determine whether
+there is an embedding of G on S homotopic to δ in O(gn log(gn)) time. If so, then we can construct
+in O(n2 + gn log(gn)) time a weak embedding δ′ : G → T, homotopic to δ, such that δ′ maps each
+edge of G to a walk of length O(n) in T.
+In detail, we introduce reducing triangulations, reduced walks and their properties, and reduction
+algorithms in Section 3. We then prove Theorem 1.3 in a special case where G is a (sparse) loop
+graph—each connected component of G contains a single vertex (Proposition 4.1, in Section 4).
+The main idea, in the same spirit as Despré and Lazarus [25], is to use the fact that geodesics
+in hyperbolic surfaces cross minimally, and to prove that this remains true to some extent in our
+discrete analog. In our case, roughly but not exactly, reducing all loops of a loop graph makes it
+weakly simple unless it cannot be untangled, so our algorithm eventually applies the weak simplicity
+test by Akitaya, Fulek, and Tóth [3]; but the proof of correctness involves putting a particular
+hyperbolic metric on the surface obtained by puncturing S and requires delicate arguments in the
+compactification of the universal cover of S. Then, to solve the problem for an arbitrary graph G,
+at a high level we contract a spanning forest of G and apply Proposition 4.1 to the resulting loop
+graph, after removing the contractible loops and identifying the homotopic loops. If the loop graph
+cannot be untangled, neither can the original graph. Otherwise, it turns out that the graph can be
+untangled in S if and only if it is a weak embedding in (a neighborhood of) the loop graph, but
+proving this fact is rather subtle; we formalize this using the notion of factorization (informally, the
+contraction of the graph, and the removals and identifications of loops in the resulting loop graph),
+and conclude the proof of Theorem 1.3 by invoking once more the weak simplicity algorithm [3],
+all this in Section 5. A more efficient algorithm to compute a factorization, requiring tailored data
+structures to achieve certain homotopy tests efficiently, is deferred to Section 6.
+After proving Theorem 1.3, we prove Theorem 1.1 for the case g ≥ 2, b = 0 in Section 7,
+essentially by converting our input embedded graph H into a reducing triangulation. In Section 8,
+we prove our result for the remaining orientable surfaces, namely, the torus and the surfaces with
+non-empty boundary; while the overall strategy is the same, reducing triangulations are not needed
+anymore, which dramatically simplifies the algorithm. Finally, in Section 9, we prove our result on
+the plane with obstacles (Theorem 1.2).

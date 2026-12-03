@@ -1,0 +1,123 @@
+Introduction and results
+Graph connectivity is a fundamental topic in graph theory and combinatorial
+optimization. In the last years, a number of colored versions of graph connec-
+tivity have been introduced and investigated, such as rainbow, monochromatic,
+proper connection and conﬂict-free connection, both in edge-colored and vertex-
+colored graphs. We refer to, e.g., [5,15,16,17,18,19] for more details. Besides of
+theoretical motivations, the colored constraints make the new versions of graph
+connectivity applicable to practical problems such as security and accessibility
+in communication networks ([4]); see also [1] for a meta-concept of graph con-
+nectivity with practical application scenarios.
+Motivated by conﬂict-free graph and hypergraph colorings which are use-
+ful models to solve, e.g., the problem of assigning frequencies to diﬀerent base
+stations in cellular networks [9,25] (see also [3]), the concepts of conﬂict-free
+(edge-)connection and conﬂict-free vertex-connection have been introduced in [5]
+and [19], respectively. Since then, many research papers have focused on this
+topic; see, e.g., [3,7,8,14,20,21,22] and the recent survey [2].
+An edge-colored (vertex-colored) graph is conﬂict-free (vertex-)connected if
+any two distinct vertices are connected by a conﬂict-free path, a path that is
+such that there is some color that occurs on exactly one edge (vertex) on the
+path. The conﬂict-free connection (vertex-connection) number of a graph G,
+written cfc(G) (vcfc(G)), is the smallest color number that makes G conﬂict-
+free (vertex-)connected. It turned out that, while computing these parameters is
+easy for graphs with at most one cut-vertex, the authors of [5,19] noted that it is
+very hard to determine cfc(T ) and vcfc(T ) for trees T ; for paths P, cfc(P) and
+vcfc(P) are known. Also, the strong version of conﬂict-free connection has been
+investigated [13,14]: an edge-colored graph is said to be strongly conﬂict-free
+connected if any two distinct vertices are connected by a conﬂict-free shortest
+path. Among others, strongly conﬂict-free connection 2-colorable cubic graphs
+have been characterized in [13]. It is shown in [14] that computing the strong
+conﬂict-free connection number is NP-hard. The complexity of computing the
+conﬂict-free (vertex-)connection number is still open.
+In this paper, we address the strong version of conﬂict-free vertex-connection:
+we require that any two distinct vertices in a vertex-colored graph are connected
+by a conﬂict-free shortest path. To the best of our knowledge, this strong vertex-
+version has not been considered before.
+Deﬁnition 1 (Strong conﬂict-free vertex-connection coloring). Let G
+be a graph and k ≥ 1 be an integer. A function f : V (G) → [k] = {1, 2, . . ., k}
+is a strong conﬂict-free vertex-connection k-coloring of G if any two distinct
+vertices u and v of G are connected by a strong conﬂict-free u, v-path, a shortest
+u, v-path that is such that there is a color c ∈ [k] that occurs on exactly one vertex
+of the path.
+The strong conﬂict-free vertex-connection number of G, denoted svcfc(G), is
+the smallest integer k such that G has a strong conﬂict-free vertex-connection
+k-coloring.
+It is interesting to note that, in contrast to conﬂict-free vertex-connection color-
+ings, strong conﬂict-free vertex-connection colorings are proper vertex-colorings;
+a proper vertex-coloring, or just a coloring, of a graph is an assignment of colors
+in [k] to the vertices with no monochromatic edges. Graph coloring is another
+fundamental topic in graph theory and combinatorial optimization, with wide-
+ranging applications and many interesting open questions. For this reasons, many
+variants of graph coloring have been introduced and intensively studied. To the
+2
+best of our knowledge, the concept of strong conﬂict-free vertex-connection col-
+oring has not been considered before as a variant of the ordinary graph coloring,
+and our study on strong conﬂict-free vertex-connection colorings is also moti-
+vated by this fact.
+This paper focuses on the computational complexity of deciding, for a given
+graph G and an integer k, whether G has a strong conﬂict-free vertex-connection
+k-coloring. Below, we formally describe the problems as new variants of the
+classical chromatic number and k-coloring problems.
+strong conflict-free vertex-connection number (svcfc)
+Instance: A connected graph G and an integer k.
+Question: svcfc(G) ≤ k, i.e., does G have a strong conﬂict-free
+vertex-connection k-coloring ?
+When k is a given constant, i.e., k is not part of the input, we write k-svcfc
+instead of svcfc:
+k-svcfc
+Instance: A connected graph G.
+Question: svcfc(G) ≤ k, i.e., does G have a strong conﬂict-free
+vertex-connection k-coloring ?
+Note that, unlike graph colorings, strong conﬂict-free vertex-connection colorings
+are not monotone: deleting vertices may turn the instance from yes to no. This
+fact indicates that determining the complexity of svcfc and k-svcfc may be
+harder than that of chromatic number and k-coloring, respectively.
+Our results. The contributions of this paper may be described as follows. Our
+ﬁrst basic result is that it can be veriﬁed in polynomial time whether a given
+coloring is a strong conﬂict-free vertex-connection coloring, that is, svcfc and
+k-svcfc are in NP. Note that this task is not obvious because the number of
+shortest paths between two vertices may be exponential in the vertex number of
+the input graph. We then prove the following hardness results, where item (2)
+is the most interesting one.
+(1) k-svcfc is NP-complete for diameter-d graphs for all pairs (k, d) with k ≥ 3
+and d ≥ 2 except when (k, d) = (3, 2).
+It turns out that the only open case (k, d) = (3, 2) is in fact the famous long-
+standing open problem of determining the computational complexity of the clas-
+sical 3-coloring for diameter-2 graphs.
+(2) 3-svcfc remains NP-complete even when restricted to 3-colorable graphs
+with diameter 3, radius 2 and domination number 3, and cannot be solved
+in 2o(n) time on 3-colorable n-vertex graphs with diameter 3, radius 2 and
+domination number 3, unless the Exponential Time Hypothesis fails.
+Note that, in item (2), the restriction on graphs with domination number 3
+is quite strong when compared to the 3-coloring problem. In fact, deciding
+3
+whether a graph with bounded domination number is 3-colorable can be done
+in polynomial time ([12, Theorem 5]). Note that also the ETH-lower bound in
+(2) is stronger than the known one for 3-coloring graphs with diameter 3 and
+radius 2: assuming ETH, 3-coloring cannot be solved on n-vertex graphs with
+diameter 3 and radius 2 in 2o(√n) time ([24]). We also provide two polynomially
+solvable cases:
+(3) svcfc is solvable in polynomial time when restricted to split graphs and to
+co-bipartite graphs (complements of bipartite graphs).
+In fact, we point out that an optimal strong conﬂict-free vertex-connection col-
+oring, one with minimum color number, of a given split graph or a co-bipartite
+graph can be computed in linear time.
+Related work. Since paths in trees are unique, the concepts of conﬂict-free vertex-
+connection colorings and strong conﬂict-free vertex-connection colorings in trees
+coincide. Thus, strong conﬂict-free vertex-connection colorings in trees have been
+investigated implicitly in [19,20]. In [19], Li et al. realized that determining the
+strong conﬂict-free vertex-connection number of trees is “very diﬃcult.” For n-
+vertex paths Pn, they proved that svcfc(Pn) = ⌈log2(n + 1)⌉. Several upper
+bounds for the (strong) conﬂict-free vertex-connection number of trees are given
+in [19] and the exact value of svcfc(T ) for trees T of diameter at most 4 has
+been determined in [20]. It follows from [21] that svcfc(T ) is upper bounded by
+⌈log2(n + 1)⌉ for n-vertex trees T .
+Organization. We provide preliminaries with some basic facts on strong conﬂict-
+free vertex-connection colorings and introduce some notation in section 2. In
+section 3 we give a polynomial-time algorithm that veriﬁes whether a given col-
+oring is a strong conﬂict-free vertex-connection coloring. In section 4 we address
+the complexity of k-svcfc for k ≥ 4, and in section 5 the complexity of 3-svcfc.
+In section 6 we describe polynomial-time algorithms for computing an optimal
+strong conﬂict-free vertex-connection coloring in split graphs and in co-bipartite
+graphs. Section 7 concludes the paper with some open questions for further re-
+search.

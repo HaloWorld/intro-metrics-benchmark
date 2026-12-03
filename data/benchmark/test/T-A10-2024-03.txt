@@ -1,0 +1,72 @@
+INTRODUCTION
+Click-through rate (CTR) prediction holds significant importance
+in the realm of online advertising and marketing [57, 58, 78]. CTR
+provides insights into the effectiveness of advertising campaigns
+by measuring the ratio of users who click on a specific link or
+advertisement to the total number of users exposed to it. Accu-
+rate CTR prediction is crucial for advertisers as it enables them to
+assess the performance of their campaigns, allocate budgets effec-
+tively, and optimize ad creatives to maximize return on investment
+(ROI) [41, 57, 78]. For companies with extremely large user bases
+like Facebook and Google, even a slight improvement in AUC can
+result in a significant increase in revenue [38, 65, 79].
+The pursuit of accurate CTR prediction has garnered substantial
+attention from various stakeholders since the early 2000s [41, 46, 55].
+Efforts to develop sophisticated models to improve CTR prediction
+accuracy have been persistent in both academic and industrial
+communities [7, 12, 20, 37, 65, 66, 77, 78]. However, as depicted
+by Figure 1, despite the surge of new CTR prediction models and
+architectures, they continue to encounter challenges in improving
+the performance on benchmark settings.
+Besides model structure, the choice of optimization algorithms
+also has a significant impact on model performance [54, 72]. Adap-
+tive learning rate techniques adpoted by Adam [32] and AdamW [44]
+have consistently outperformed classic methods such as SGD [56]
+and its variants [48, 52] over various machine learning tasks and
+reigned over the field of optimization for the past decade.
+Yet, recent attention has been directed towards the customization
+of optimization algorithms to suit specific tasks and new models,
+shining a vibrant spotlight on the possibility of inventing new
+optimizers to further improve model performance. For example,
+Lion [10] is developed through automated program search and
+empirically showcased to perform well in diverse computer vision
+tasks, and Sophia [40] demonstrates distinctive expertise in training
+large language models (LLM) by employing a lightweight estimate
+of the diagonal Hessian. Notably, Sharpness-Aware Minimization
+(SAM) [19] demonstrates that decreasing the sharpness of the loss
+function will increase models’ ability to generalize.
+Amidst this rise in recognition of task-tailored optimization
+methodologies, the field of optimization in CTR prediction has
+received relatively limited attention. Diverging from many other
+machine learning tasks, CTR prediction stands out due to its high-
+dimensional, skewed distribution of categorical features. Crafting a
+customized optimization approach for this task necessitates special
+attention to these characteristics.
+This paper presents a thorough exploration of how feature fre-
+quency influences the optimization process of CTR prediction mod-
+els. Our investigation reveals a noteworthy correlation: embeddings
+of more frequently occurring features tend to converge towards
+sharper local minima, as evidenced by a larger top eigenvalue of the
+Hessian matrix. In response to these findings, we introduce Helen,
+a specialized optimizer designed for CTR prediction models. He-
+len incorporates frequency-wise Hessian eigenvalue regularization,
+drawing inspiration from SAM, which introduces perturbations to
+the updating gradient. Our contributions can be summarized as
+follows:
+• We are the first to unveil a robust positive correlation between
+feature frequency and the top eigenvalue of feature embeddings.
+This correlation highlights an imbalanced distribution of loss
+sharpness across the parameter space, making it challenging for
+the optimizer to discover flat minima that generalize effectively.
+• We introduce a specialized optimizer for CTR prediction models,
+known as Helen. Drawing inspiration from SAM, which has been
+proven to possess the ability to regularize Hessian eigenvalues,
+Helen leverages frequency information to estimate the sharpness
+of feature embeddings and adjusts the regularization strength
+accordingly.
+• With thorough testing under an open-source benchmark setup,
+we provide empirical evidence across three public datasets and
+seven established CTR prediction models. The results consistently
+demonstrate Helen’s effectiveness in regularizing the sharpness
+of the loss function, thereby significantly enhancing the perfor-
+mance of CTR prediction models.

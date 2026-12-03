@@ -1,0 +1,86 @@
+Introduction
+Existing benchmark problems for SAT modulo ODE [8, 11] do not exhibit complex
+discrete state space. In this paper, we develop a benchmark problem that combines
+a non-trivial propositional part with diﬀerential equations. Moreover, we apply and
+improve a corresponding algorithm [14] that tightly integrates SAT and numeric sim-
+ulations of diﬀerential equations. The resulting tool is available online [16].
+Scheduling is a native satisﬁability problem, where a plan that meets all criteria
+is sought. It starts to be challenging when plans should also cover complex dynamic
+phenomena, usually in the form of diﬀerential equations. Such dynamic models, typi-
+cally of cyber-physical systems, can be simulated using numerical solvers, such as Xcos,
+Simulink, or SpaceEx [10]. However, automatic veriﬁcation tasks, or planning tasks,
+are diﬃcult with such complex models, especially if discrete state space is huge and
+complicated, which is typical for SAT. In the area of railway transport, precise schedul-
+ing can become to play an important role within upcoming autonomous traﬃc control
+systems.
+Our benchmark problem comes from the domain of railway scheduling, and is in-
+spired by an approach to railway design capacity analysis [18], that combines a SAT
+∗Czech Technical University in Prague, Faculty of Information Technology.
+ORCID: 0000-0002-
+7207-5197.
+†Institute of Computer Science of the Czech Academy of Sciences. ORCID: 0000-0003-1710-1513.
+solver with a railway simulator. The authors of that approach, referring to SAT mod-
+ulo non-linear real arithmetic, “found these solvers insuﬃciently scalable for real-world
+problem sizes.” Our experiments show that it indeed is possible to realistically handle
+continuous dynamics in the railway domain directly by SAT modulo theory solvers.
+A major diﬃculty lies in modeling the fact that trains sometimes have to switch to
+a deceleration phase to obey velocity limits. Here, it is non-trivial to predict when such
+a switch must happen when modeling dynamics based on diﬀerential equations.
+We show that it is possible to solve speciﬁc tasks eﬃciently even with a general pur-
+pose algorithm. The only parts that are dedicated to the particular railway scheduling
+problem are an appropriate decision heuristic, and the way how a formula is formed.
+Related work.
+We are not aware of any other approach to railway scheduling based
+on SAT modulo theories with realistic modeling of continuous dynamics. The men-
+tioned approach [18] solves the problem of design capacity analysis, a diﬀerent, but
+related problem. The main diﬀerences are:
+• Instead of an ad-hoc combination of SAT and a simulator, we model the problem
+in a precisely deﬁned Satisﬁability Modulo Theories language [14]. As a result,
+numeric (e.g. timing) constraints can appear throughout a formula. They are
+analyzed in tight integration of the simulator and the SAT solver.
+• Our model allows rich timing constraints. Boolean combinations of both rela-
+tive and absolute timing constraints, with upper or lower bounds, are possible.
+Consequently, trains are allowed to keep waiting in stations, or before entering
+the network, even in cases when their routes do not collide with the other trains.
+Hence, our model may exhibit more nondeterminism which makes the scheduling
+problem more diﬃcult.
+• The dynamics of trains is an integral, but modiﬁable part of the model, instead
+of being hidden in a simulator.
+Both approaches have diﬀerent strong and weak aspects of the run-time performance.
+As in the case of any formal model of real-world problems, also here, we abstract
+from certain aspects of the problem domain. Our model does not take into account
+railway policies or such, and our approach may be more generic than it is actually
+necessary in practice. For example, we do not model objects like signaling principles,
+train detectors, switches, and the like, as Luteberget et. al. [18] do. Especially we do
+not claim ETCS (European Train Control System) compatibility of our model, meaning
+that it may be less suitable for railway systems based on signal interlocking. However,
+not all railways use such a mechanism, for example urban railways may leave the
+responsibility to the driver. More speciﬁc comparison of particular diﬀerences follows
+in related sections.
+Railway route planning can also be viewed as a multi-agent path ﬁnding prob-
+lem [21], where trains are viewed as agents. However, in this area, usually much simpler
+models of continuous behavior are used [3]. On the other hand, the resulting plans are
+often minimized wrt. a given parameter, for example, sum of lengths of the agents’
+paths, while we do not optimize at all.
+Of course, many other approaches dedicated to railway scheduling exist. Some sup-
+port only limited precision, or work only under certain assumptions, for example, ﬁxed
+routes, or not taking into account limited track capacity. Some use networks that were
+transformed from a microscopic level1 to an aggregated, macroscopic level [22]. Some
+use an approximation where both microscopic and macroscopic models are included [2].
+Also, probabilistic methods exist [23, 13].
+There are approaches [24, 12] that are quite accurate, but still ignore some con-
+straints that we take into account, for example:
+• Not all combinations of possible train paths are considered [24].
+• They are based on an already existing time table, which can even be assumed to
+be ﬁxed [12]. No such prerequisites are necessary in our case.
+• They still over-approximate the available capacity [12], by replacing bi-directional
+tracks by pairs of one-directional tracks. In our case, the topology of an infras-
+tructure can correspond to the reality accurately.
+• Simpler train dynamics is used [12].
+On the other hand, most of the approaches that were mentioned so far are optimization
+algorithms, while we present a decision procedure.
+The paper is structured as follows. We start with an explanation of the problem
+area in Section 2. We brieﬂy describe the used theory in Section 3, and present encoding
+of the problem as a formula of that theory in Section 4. The algorithm we use to solve
+the problem follows in Section 5. Finally, in Section 6, we analyze the behavior of our
+approach and of [18] on selected case studies.

@@ -1,0 +1,30 @@
+Introduction
+Electronic health records (EHR) are integral to modern healthcare systems, providing patient care management using
+digital versions of patients’ medical history [1]. Many retrospective medical studies have been designed using EHR
+medical history data, including vital signs, laboratory results, diagnostic codes, prescribed medications, and quanti-
+tative measurements of anatomical and physiological features [2, 3]. Advanced machine learning has significantly
+improved personalized and patient-specific diagnosis and treatment planning [34]. In addition to patient risk strati-
+fication, machine learning models can provide scores to explain the importance of individual variables in predictive
+modeling [4]. In contrast, medical studies that are highly dependent on statistical correlation are often challenged
+by the well-known saying that ’correlation does not imply causation.’ Likewise, machine learning models discover
+relationships between predictor variables and outcomes, which may not imply a causal relationship. It is unknown
+whether the variables important for machine learning are causally responsible for the outcomes.
+The cause-and-effect relationship can be discovered in causal structures using directed acyclic graphs (DAG). Causal
+structure discovery (CSD) methods usually treat cause and effect variables of the same type. That is, all variables
+could be continuous or discrete. Although CSD for continuous features has been extensively studied, similar methods
+for discrete data remain limited, as reported in [5] and [6]. Such models fail on binary or discrete variables, such
+as smoking status, and in identifying the causal structure for binary disease outcomes. Most health science studies
+investigate the cause-and-effect relationship between a pair of continuous variables [7, 8, 9], without considering
+causal variables for a binary diagnosis of disease. Specifically, the causal relationship between a binary outcome of
+a disease and continuous clinical variables is crucial for discovering disease-specific causal markers and identifying
+variables important for disease classification. This paper proposes a computational framework that bridges the gap
+between machine learning modeling and causal discovery, providing an explainable analysis of cause and effect in
+binary disease classification. The explainable analysis introduces a means to score the causal strength and rank order
+causal features accordingly. Our proposed approach investigates whether the most important features for machine
+learning predictions are those with the highest causal strengths. The concordance between feature importance and
+causal strengths may reveal a novel approach to explaining decisions made by opaque machine learning models.
+The remainder of the paper is organized as follows. Section 2 presents the state-of-the-art causal discovery methods
+and their applications to health science and electronic health records. Section 3 provides a general framework for
+causal discovery, the proposed method for relating machine learning to causal discovery, and experimental scenarios.
+Section 4 presents the results of the experimental scenarios. Section 5 summarizes the results with a discussion. We
+conclude the paper in Section 6.

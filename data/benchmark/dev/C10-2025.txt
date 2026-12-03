@@ -1,0 +1,91 @@
+I. INTRODUCTION
+Digital electrical layout plans are central to construction
+and facilities management workflows, representing the de-
+sign and placement of electrical and heating, ventilation, and
+air conditioning (HVAC) components within construction en-
+vironments [1]. These plans encode spatial and architectural
+information using standardised graphical symbols, referred as
+service keys, to represent components like sockets, switches,
+outlets, fixtures, etc. Generated via Computer-Aided Design
+(CAD) software, these diagrams are used to estimate costs,
+plan installations, coordinate maintenance and assess compli-
+ance. However, in practice, CAD files are often inaccessible
+to many stakeholders, particularly small and medium-sized
+enterprises (SMEs) in the construction industry, who instead
+rely on scanned floor plans or PDFs. The high cost and
+technical complexity of tools like AutoCAD 1 further limit
+their adoption in such contexts, creating a significant gap in
+accessible, automated annotation solutions.
+Manual detection and annotation of symbols in scanned
+plans remain the prevailing method but are slow, error-prone,
+1AutoCAD Floor Plan Software
+and require domain expertise [1]. The task is further com-
+plicated by densely cluttered diagrams, visual occlusions,
+and subtle inter-class variations in symbol shapes, sizes, and
+orientations. These challenges motivate the need for robust,
+scalable, and easy-to-use automation tools that do not depend
+on proprietary design software.
+Symbol spotting in architectural diagrams has been an
+open research topic over the past decade, especially in the
+context of scanned or rasterised floor plans [1]. To the best of
+our knowledge, there have not been significant contributions
+toward symbol detection and its real-time deployment for
+electrical layout plans. To address automatic symbol detec-
+tion, prior non-deep learning approaches for symbol spotting
+have primarily relied on two methodological paradigms:
+pixel-based and vector-based techniques. For instance, [2]
+proposes a two-phase approach using low-level descriptors
+and template matching. Pixel-based methods such as F-
+signature [3], Blurred Shape Model (BSM) [4], and Circular
+BSM (CBSM) [5] operate on raster data, while vector-based
+approaches like SCIP and ESCIP [6] exploit vectorial rep-
+resentations. Structural methods leveraging graphs—such as
+Attributed Relational Graphs [7], Region Adjacency Graphs
+[8], graph serialization [9], graph embedding [10], and
+relational indexing [11], attempt to capture the topological
+structure of symbols. Other works have used connected
+components, constituent primitives, and contour maps [12].
+Despite their algorithmic sophistication, these approaches
+remain sensitive to noise, symbol distortion, and layout
+heterogeneity. Further, there are multiple symbols that are
+very similar in color and shape, that are not efficiently
+classified by rule-based methods [13]. In recent years, deep
+learning-based methods have shown notable progress in
+digital document analysis. Dey et al. [14] employ a simple
+LeNet for handwritten symbol recognition, while Riba et al.
+[15] utilize message-passing neural networks to operate on
+structural graphs. Semantic segmentation models have been
+applied to architectural diagrams for wall and door detection
+[16], [17]. GAN-based methods have also been explored for
+symbol spotting [18]. However, many of these approaches are
+tested on simplified datasets and are not designed for real-
+time deployment in high-clutter environments. Notably, [19],
+[20] utilize public datasets of about 1300 images, but these
+lack the symbol diversity and visual complexity encountered
+in practical settings. Additionally, previous works [21], [22]
+also focus on piping and instrumentation diagrams using
+Faster R-CNN, which involves slower inference and is not
+optimised for deployment. Rezvanifar et al. [23] address
+only 12 architectural symbols and do not generalize to more
+Fig. 1: Proposed SkeySpot pipeline, outlining the workflow from dataset preparation and annotation to training, benchmarking,
+and deployment using Streamlit, an open-source Python framework
+complex electrical layouts.
+By combining dataset creation, model evaluation, and de-
+ployment in an accessible toolkit, this work fills a significant
+gap in automated symbol spotting for scanned electrical
+layouts and offers a robust baseline for further research in the
+automatic symbol spotting domain. The main contributions
+of this work are summarised as follows:
+1) Introduced a novel dataset of 45 annotated floorplans,
+covering 34 unique service key classes and a total of
+2450 instances across the service keys.
+2) Benchmarked Faster R-CNN and YOLOv8 models
+fine-tuned for the service key detection and classifica-
+tion, offering a comprehensive performance evaluation
+of their strengths and limitations.
+3) Developed the SkeySpot Interactive Interface Toolkit,
+a real-time web-based tool for small and medium-sized
+enterprises in the construction industry, automating
+service key spotting, detection summaries, and analysis
+to enhance decision-making and operational efficiency
+with an end-to-end scalable solution.

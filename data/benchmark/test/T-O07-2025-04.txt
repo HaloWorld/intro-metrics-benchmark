@@ -1,0 +1,86 @@
+Introduction
+Graph string matching and approximate matching have been widely investigated due to their
+application in the context of pattern matching of hypertexts [1, 2, 20, 17] and panegenome
+analysis [19, 25, 5]. The problems consider a query string s and a directed graph D, whose
+nodes are labeled with symbols or strings. A path or a walk in D is associated with a string
+that is obtained by concatenating the symbols or the strings on the path (or walk) nodes.
+The problems ask whether there exists a path or a walk that matches, or approximately
+matches, the query string. In exact matching the two strings have to be identical, while
+in approximated matching edit operations may be applied on the query string or on the
+node labels, in order to obtain two identical strings, and such edit operations have to be
+minimized.
+Both matching and approximate matching can be solved in polynomial time if the input
+graph is a Directed Acyclic Graph (DAG) [17]. When the input digraph admits cycles
+the exact matching is solvable in polynomial time [1, 2, 20, 18, 13] and conditional lower
+bounds [8] show that improving the algorithms known in the literature is unlikely. The
+© Riccardo Dondi and Alexandru Popa;
+licensed under Creative Commons License CC-BY 4.0
+36th Annual Symposium on Combinatorial Pattern Matching (CPM 2025).
+Editors: Paola Bonizzoni and Veli Mäkinen; Article No. 1; pp. 1:1–1:15
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+approximate matching is solvable in polynomial time when edit operations are applied only
+in the query string [13] and it is instead NP-hard when the edit operations may be applied
+on node labels [2], also for binary alphabet [13, 6].
+A second research direction that has been recently investigated in sequence analysis, in
+the context of computational genomics, is the quest for subsequences of a given string that
+contain all symbols of the alphabet (and that have other specific properties) [21, 7, 15, 3, 16].
+The property that each symbol of the alphabet is contained in a subsequence of a given
+string s is applied in [21] looking for a run subsequence of maximum length, where a run
+subsequence contains at least one substring for each symbol of the alphabet. Another
+approach is considered in [15, 16] and it looks whether there exists a subsequence of s
+that consists of substrings of repeated symbols that have length at least two, with the
+constraint that the subsequence contains each symbol of the alphabet. Both problems are
+NP-hard [21, 16] and results on their tractability have been given [21, 7, 3, 15, 16].
+In this contribution, we introduce new problems that aim to integrate the two aforemen-
+tioned approaches. On the one hand we consider a DAG having nodes labeled by symbols
+over an alphabet Σ, since this allows us to represent variants of a sequence as in graph string
+matching. On the other hand we look for a path that contains all (or the maximum number
+of) symbols of Σ, in a similar way to the second approach. If there exists a path in the
+DAG that contains all the symbols of the alphabet, we call this a representing path. We
+introduce a decision problem, called Σ-Representing Path, where we ask whether there
+exists a representing path in a DAG D. Since in some cases a representing path may not
+exist, we consider an optimization variant, called Maximum Representing Path, where
+we look for a path in D that represents the maximum number of symbols in Σ, that is the
+string associated with the path contains the maximum number of symbols of Σ. Next, we
+summarize our results.
+We start in Section 2 by presenting some concepts and by formally defining the two prob-
+lems, Σ-Representing Path and Maximum Representing Path. Then we investigate
+the complexity of the problems and we prove in Section 3 that Σ-Representing Path is
+NP-complete even when each symbol labels at most three nodes of the input DAG, and
+Maximum Representing Path is APX-hard when each symbol labels at most two nodes
+of the DAG. Moreover, in both aforementioned cases, the input DAG has also the maximum
+degree bounded by three. In Section 3 we prove also a lower bound on the approximation:
+Maximum Representing Path cannot be approximated with factor
+e
+e−1 − α, for any
+constant α > 0, unless NP ⊆ DTIME(|V |O(log log |V |)), where V is the set of nodes of
+the input DAG. We complement the first hardness result by showing in Section 4 that
+Σ-Representing Path can be solved in polynomial time when each symbol labels at most
+two nodes of D.
+Then we study in Section 5 how the complexity of the two problems is influenced by the
+structure of D. Observe that if D consists of a set of disjoint paths (except for the source
+and the target nodes of D), then the two problems are easy to solve by inspecting each path
+independently. We show that Σ-Representing Path and Maximum Representing Path
+are W[1]-hard for parameter distance to disjoint paths. Finally, in Section 6 we present an
+√
+approximation algorithm for the Maximum Representing Path problem of factor
+OPT,
+where OPT is the value of an optimal solution of Maximum Representing Path. We
+conclude the paper in Section 7 pointing out some future directions. Some of the proofs are
+not included due to page limit (marked with (∗)).
+v1
+v3
+c
+b
+a
+g
+s
+t
+b
+f
+v2
+v4
+Figure 1 A DAG having labeled nodes (labels are inside each node, node names outside). If all
+the arcs (including the dashed arc between v3 and v4) are in D there exists an s − t path that is
+Σ-representing: sv1v3v4t. If the dashed arc is not in the graph, there is no Σ-representing path in D.

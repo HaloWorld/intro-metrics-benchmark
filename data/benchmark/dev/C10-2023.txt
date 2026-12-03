@@ -1,0 +1,239 @@
+Introduction
+If I want to check how much money I have on Ethereum, the most secure way is to run my
+own full node. Sadly, this requires downloading more than 500 GB of data and can take
+up to 5 days to sync. Because of this, most Ethereum users today outsource the task of
+maintaining the latest state to a third-party provider such as Infura or Alchemy. This allows
+the user to run a lightweight wallet, such as MetaMask1, on their browser or smartphone.
+What can go wrong if Infura is compromised or turns malicious? As per the current wallet
+design, the wallet will blindly trust the provider and therefore show incorrect data. This is
+enough to perform a double spend. For example, imagine Bob wants to sell his car to Eve.
+Regrettably, Eve has compromised Infura. Eve claims that she has paid Bob. Bob checks his
+MetaMask wallet and sees an incoming and confirmed transaction from Eve. Unfortunately,
+even though the wallet is non-custodial, this transaction never happened, but is fraudulently
+reported by Infura to Bob. Since Bob trusts his wallet, and his wallet trusts Infura, he hands
+over the car keys to Eve. By the time Bob realizes he cannot use this money, Eve has long
+disappeared with his car in Venice. From the point of view of Infura, this is a huge liability.
+If Infura is compromised, then all of its users are immediately compromised.
+This creates a dilemma between good performance and security for the users. This
+problem is not unique to Ethereum and appears in all proof-of-stake (PoS) systems. In this
+paper, we resolve this dilemma by constructing a PoS blockchain client which is both efficient
+and secure. We solve this problem by constructing a protocol that allows efficiently verifying
+the proof-of-stake blockchain without downloading the whole PoS. We call such constructions
+succinct proofs of proof-of-stake. These allow us to build superlight clients, clients whose
+communication complexity grows sublinearly with the lifetime of the system.
+Contributions.
+1. We give the first formal definition for succinct proof of proof-of-stake (PoPoS) protocols.
+2. We put forth a solution to the long-standing problem of efficient PoS bootstrapping. Our
+solution is exponentially better than previous work.
+3. We report on our implementation of a fully functional and highly performant superlight
+client for mainnet Ethereum. It is the first such construction for Ethereum. We measure
+and contrast the performance of our client against the currently proposed design for
+Ethereum.
+4. We theoretically show our construction is secure for Ethereum and other PoS blockchains.
+1.1
+Construction Overview
+Let us discuss the intuition about how our construction works. We start with the existing
+full node design and iteratively make it more lightweight.
+Full nodes.
+A full node client boots holding only the genesis block and connects to other full
+nodes (known as provers) in order to synchronize to the latest tip. The full node downloads
+the entire chain block-by-block verifying each transaction in the process. This incurs high
+communication and computational complexity. Once the client verifies the latest tip, it has
+1 MetaMask has 21,000,000 monthly active users as of July 2022 [48] and is the most popular non-custodial
+wallet [16].
+calculated the latest state and can answer user queries such as “what is my balance?”. In
+order for the full node to get to the correct tip, at least one connection to an honest peer is
+required (this is known as the existential honesty assumption [26, 25, 27, 44]).
+Sync committees.
+Let’s try to improve on the efficiency of the full node to make it a light
+client. PoS protocols typically proceed in epochs during which the validator set is fixed. In
+each epoch, a subset of validators is elected by the protocol as the epoch committee. This is
+a set of public keys. The security of the protocol assumes that the majority [17, 39, 19, 3] or
+super-majority [9, 13, 5, 51] of the committee members are honest during the epoch. The
+current committee signs the latest state. Therefore, the client does not need to download all
+the blocks, but instead only needs to download the latest state and verify the committee
+signatures on it. However, the stake changes hands in every epoch. Hence, to perform the
+verification at some later epoch, the client needs to keep track of the current committee. To
+help the client in this endeavor, the committee members of each epoch, while active, sign a
+handover message inaugurating the members of the new committee [28]. This enables the
+light client to discover the latest committee by processing a sequence of such handovers.
+Optimistic light client construction.
+Light clients like these already exist. Regrettably,
+they still need to download all committees of the past to verify the current state. In this
+paper we propose better solutions. The first idea, which we call the optimistic light client
+construction, is for the prover to work as follows: For each committee, take its members,
+concatenate them all together, and hash them into one hash. The prover then sends this
+sequence of hashes (one for each committee) to the client. Since the client is connected to
+at least one honest prover, at least one of these provers will answer truthfully. If multiple
+provers give conflicting claims to the client, all it needs to do is to find which one is truthful.
+To do this, it compares the claims of all provers pairwise. If two provers disagree, the client
+focuses on the first point of disagreement in their hash sequences, and asks each prover to
+provide the respective handover signatures to substantiate their claim. Each prover reveals
+the committee attested by the hash at that point, the previous committee and the associated
+handover messages. Upon validating these messages, which can be done locally and efficiently,
+the client identifies the truthful party, and accepts its state. A lying prover will not be able
+to provide such a handover for an invalid committee. Once the client rejects the invalid
+committee claims, it will have calculated the latest committee, and can proceed from there
+as usual.
+Superlight clients.
+Even though the complexity is concretely improved, the sequence of
+committee hashes still grows linearly with the lifetime of the protocol. To achieve sublinear
+complexity, we improve the procedure to find the first point of disagreement. To this end,
+our final PoPoS protocol requires each prover to organize its claimed sequence of committees
+– one per epoch – into a Merkle tree [43]. The roots of those trees are then sent over to the
+client, who compares them. Upon detecting disagreement at the roots, the client asks the
+provers to reveal the children of their respective roots. By repeating this process recursively
+on the mismatching children, it arrives at the first point of disagreement between the claimed
+committee sequences, in logarithmic number of steps. After the first point of disagreement
+is found, the client works similarly to the optimistic light client construction. This process
+achieves logarithmic communication.
+Bridges.
+Our PoPoS construction has two main applications: Superlight proof-of-stake
+clients that can bootstrap very efficiently, and trustless bridges that allow the passing of
+information from one proof-of-stake chain to another. For bridging, we note that a trustless
+bridge is nothing more than an on-chain superlight client. It connects a source PoS blockchain
+to any other destination blockchain. To do this, a smart contract on the destination chain,
+which runs an implementation of our superlight client code (e.g., in Solidity), is deployed.
+Whenever some information of interest appears on the source chain, any helpful but untrusted
+relayer can submit this information, together with the PoPoS proof to the smart contract. If
+the information is inaccurate, another relayer challenges the first one by participating in our
+interactive bisection game within a dispute period [40], submitting one transaction for every
+round of interaction of the PoPoS protocol. If both chains are PoS, the bridge can be made
+bidirectional by running PoPoS superlight clients on both chains. To incentivize on-chain
+participation, relayers who submit accurate information are rewarded, whereas relayers who
+submit inaccurate information need to put up a collateral which is slashed and is used to
+reward the challenger.
+1.2
+Implementation Overview
+In addition to our theoretical contributions, we report on our open source implementation
+(spanning about 8,200 lines of TypeScript code and 2,300 downloads from the community) of
+our protocol for the Ethereum mainnet. Our implementation is fully functional and supports
+all RPC queries used by typical wallets, from simple payments to complex smart contract
+calls. It takes the form of a modular daemon that augments any existing Ethereum wallet’s
+functionality (such as MetaMask’s) to be trustless, without changing any user experience.
+We perform measurements using the light client protocol currently proposed for Ethereum.
+We find that this protocol, while much more efficient than a full node, is likely insufficient to
+support communication-, computation-, and battery-constrained devices such as browsers and
+mobile phones. Next, we measure the performance of our implementation of an optimistic
+light client for Ethereum that achieves significant gains over the traditional light client.
+We demonstrate this implementation is already feasible for resource-constrained devices.
+Lastly, our implementation includes a series of experiments introducing a superlight client for
+Ethereum that achieves exponential asymptotic gains over the optimistic light client. These
+gains constitute concrete improvements over the optimistic light client when the blockchain
+system is long-lived and has an execution history of a few years. We compare all three clients
+in terms of communication (bandwidth and latency), computation, and energy consumption.
+1.3
+Related Work
+Table 1 compares the current paper with related work. Proof-of-work superlight clients
+have been explored in the interactive [35] and non-interactive [37] setting using various
+constructions [36, 32, 6]. Such constructions are backwards compatible [53, 38] and have been
+deployed in practice [18]. They have also been used in the context of bridges [33, 2, 40, 52].
+Several proof-of-stake-specific clients [28, 14, 22] improve the efficiency of full nodes, but
+require linear communication. Chatzigiannis et al. [15] provide a survey of light clients.
+Our construction is based on refereed proofs [12, 30, 31, 46]. PoPoS constructions can also
+be built via (recursive) SNARKs/STARKs [4, 24], some achieving constant communication.
+However, these are clients for chains that were designed from the start to be proof-friendly.
+Current attempts [50, 45] to retrofit popular PoS protocols (e.g., Ethereum and Cosmos)
+with SNARK-based proofs are expensive (annual prover operating-cost of six to seven figures
+Table 1 Comparison with previous works in terms of asymptotic eΘ communication complexity,
+interactivity, and cryptographic model. Interactivity is the number of rounds, ignoring constants.
+Low communication and rounds of interactivity are preferable. N: number of epochs. L: number of
+blocks per epoch. Common prefix parameter k is constant.
+SPV
+Full
+KLS
+FlyClient
+Superblocks
+Mithril
+Coda
+PoPoS
+PoW
+PoS
+[35]
+[6]
+[37, 36]
+[14]
+[4]
+(this work)
+[26]
+[39]
+Communication
+NL
+log(NL) poly log(NL)
+log(NL)
+NL
+N + L
+1
+log(N)
+Interactivity
+1
+log(NL)
+1
+1
+1
+1
+1
+log(N)
+Work/stake
+work
+work
+work
+work
+stake
+stake
+both
+stake
+Model
+RO
+RO
+RO
+RO
+standard
+RO
+CRS
+standard
+Primitives
+hash
+hash
+hash
+hash
+hash, sig
+hash,
+hash,
+hash, sig
+sig, ZK
+sig, ZK
+USD).2 Additionally, since [50, 45] do not include recursive proving/verification, they require
+the validator to remain online (to avoid linear overhead), which may be a suitable assumption
+for bridges, but not for bootstrapping light clients (e.g., intermittently online mobile wallets).
+Unlike proof-based approaches, our protocol does not require changes in the PoS protocol,
+and relies on simple primitives such as hashes and signatures. Our prover is stateless and
+adds only a few milliseconds of computation time to an existing full node. Our light client
+allows for bootstrapping from genesis with sublinear overhead.
+Some clients obtain a checkpoint [41, 8] on a recent block from a trusted source, after
+which they download only a constant number of block headers to identify the tip. Our
+construction allows augmenting these clients so that they can succinctly verify the veracity
+of a checkpoint without relying on a trusted third party.
+1.4
+Outline
+We present our theoretical protocol in a generic PoS framework, which typical proof-of-stake
+systems fit into. We prove our protocol is secure if the underlying blockchain protocol satisfies
+certain simple and straightforward axioms. Many popular PoS blockchains can be made to fit
+within our axiomatic framework. We define our desired primitive, the proof of proof-of-stake
+(PoPoS), together with the axioms required from the underlying PoS protocol in Sec. 3. We
+iteratively build and present our construction in Secs. 4 and 5. We present the security claims
+in Sec. 8. For concreteness, and because it is the most prominent PoS protocol, we give a
+concrete construction of our protocol for Ethereum in Sec. 6. Ethereum is the most widely
+adopted PoS protocol. Interestingly, Ethereum directly satisfies our axiomatic framework
+and does not require any changes on the consensus layer at all. The applicability of our
+framework to other PoS chains such as Ouroboros (Cardano), Algorand, and Snow White
+are discussed in the full version of this paper [1].
+The description of our implementation and the relevant experimental measurements
+showcasing the advantages of our implementation are presented in Sec. 7.
+2 For example, according to [50, Section 6], proving consensus (of 128 validators) on one Cosmos block
+takes 18 seconds on 32 instances of Amazon AWS c5.24xlarge. (We are unable to independently
+reproduce this finding because the authors of zkBridge have not disclosed their code.) At Cosmos’
+block rate of 1 block per second, that would require 18 × 32 continuously operating c5.24xlarge
+instances, costing annually $12,967,488 on Amazon AWS (annual pricing, us-east-1 region, June 2023),
+or $1,749,600 on Hetzner’s equivalents. Scaling this proportionally for Ethereum (×4 for sync committee
+size 512, /12 for block rate 1 block per 12 seconds) yields an estimate of $583,333 annually.

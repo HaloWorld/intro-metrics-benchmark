@@ -1,0 +1,124 @@
+I. INTRODUCTION
+The development of deep neural networks (DNNs) has
+driven numerous breakthroughs in AI-assisted applications [1],
+[2] while intensifying demands for compute efficiency due to
+increasing network complexity and memory requirements. As
+DNN applications grow in size [3], [4], larger data volumes
+generated between operations strain hardware resources dur-
+ing deployment. Consequently, a key challenge in designing
+DNN accelerators is: Given resource constraints imposed by
+physical hardware limitations or power considerations, how
+can execution scheduling be improved to minimize end-to-end
+latency while accounting for hardware overhead?
+A common strategy of DNN accelerator designs is grouping
+computations belonging to the same matrix/vector operation
+into a task and scheduling computations at the task level.
+For example, self-attention [5] of transformer models involves
+two tasks: QKT and softmax operation. Previous acceler-
+ators focus on two types of fixed task execution patterns:
+dataflow (also called spatial) [6], [7] or sequential (also called
+1https://github.com/OswaldHe/InTAR
+temporal) executions [8]–[11]. For dataflow executions, each
+processing element (PE) specializes in a single task. Data is
+streamed through FIFOs connecting PEs for dependent compu-
+tations with minimal on-chip buffer for data reuse. Depending
+on the dataflow graph, it includes both task-pipeline and
+task-parallel executions. Task-pipeline streams data between
+dependent tasks, and task-parallel executes independent tasks
+in parallel. For sequential executions, a versatile PE processes
+tasks serially and parallelizes the computations inside each
+task. Resources are reused across operators. Although both
+execution patterns exhibit strong performance, each of them
+faces a major challenge for large DNN applications [12], [13]:
+• Dataflow: reduced computation resource efficiency. Due
+to the coarse and fine-grained pipeline stalls from the data
+dependencies, some PEs in dataflow execution may remain
+idle, leading to low computation resource efficiency and high
+end-to-end latency.
+• Sequential: high off-chip memory access overhead. Out-
+put data from previous tasks will be stored and reused by
+the next tasks in sequential execution. Moreover, data may
+be cached and remain unused until the consumer tasks start
+executions. Due to the limited on-chip resources, it is often
+difficult to store all output data in SRAM. If storing data in the
+off-chip memory, the accelerator will suffer from high latency
+and energy consumption of off-chip memory access.
+TABLE I
+MINIMUM AND MAXIMUM INTERMEDIATE DATA SIZE OF SAMPLE DNNS
+Model
+Type
+Min Data Size
+Max Data Size
+GPT 2 [14]
+Transformer
+64L
+max(4096L, L2)
+max(22016L, L2)
+Llama 2 7B [3]
+Transformer
+128L
+ResNet-50 [15]
+CNN
+151K
+802K
+ResNet-152
+CNN
+151K
+802K
+ResNext-101 [16]
+CNN
+151K
+1.04M
+To address both challenges simultaneously, we observe
+another commonly neglected feature of DNNs to exploit:
+high data-volume variation (HDV). Table I lists a set of
+DNN applications and the minimum/maximum input/output
+data size between operations. L is the sequence length for
+transformer models. These models offer both a large maximum
+data size (up to 88 MB with L = 2048) and a significant data
+size variation (5.3× ∼ 172× from minimum to maximum data
+size). A potential solution to improve computation resource
+efficiency while circumventing off-chip memory access for
+intermediate data is to execute sequentially for tasks that
+produce small data within on-chip memory capacity, and
+stream data for tasks that produce large data.
+Therefore, we propose a novel accelerator design paradigm
+on
+FPGAs:
+inter-task
+auto-reconfigurable
+accelerator
+(INTAR). INTAR can switch execution patterns automatically
+based on on-chip memory and computation resources. When
+a task produces large intermediate data, INTAR pipelines
+multiple tasks to avoid accessing off-chip memory for this
+data. Otherwise, INTAR will process tasks sequentially to
+maximize computational efficiency by eliminating pipeline
+stalls. Compared with other reconfigurable accelerators [17]–
+[21], INTAR allows model-specific circuit optimization that
+keeps only necessary control logics and interconnects for
+reconfiguration. Hence, InTAR requires fewer reconfiguration
+resources, achieves a high clock frequency, and has a low
+reconfiguration overhead (10 to 20 ns) (Section III). Moreover,
+since computations are reconfigured at the task level, INTAR
+is one of the first works regarding FPGA-based reconfigurable
+accelerators that support high-level hardware generation tools
+such as High-Level Synthesis (HLS) [22] for fast accelerator
+design. Specifically, our contributions include:
+• We present INTAR, a novel accelerator design paradigm on
+FPGAs that balances the memory access and computational
+efficiency tradeoff for HDV applications (Section III).
+• We illustrate the techniques to design INTAR with HLS
+and important considerations in placement and routing for
+hardware implementation of INTAR on FPGAs (Section IV).
+• Evaluations. We implement INTAR for five multi-task ker-
+nels that broadly exist in DNN applications (Self-Attention,
+Multi-layer CNN, FFN layer, VAE, and Gating Network)
+to show its advantages. InTAR exhibits 1.8× and 7.1×
+speedup compared with the corresponding dataflow and se-
+quential accelerator. We further present InTAR on the GPT-2
+medium model for a complete DNN example, which achieves
+a speedup of 3.65 ∼ 39.14× and a 1.72 ∼ 10.44× improve-
+ment in DSP efficiency compared to the SoTA accelerators
+(Allo [6] and DFX [23]). Moreover, INTAR demonstrated
+1.66 ∼ 7.17× better power efficiency compared to GPUs.

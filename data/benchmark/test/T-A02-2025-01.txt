@@ -1,0 +1,69 @@
+Introduction
+Traditional representations of 3D content include meshes
+and point clouds. Recently, new technologies to model 3D
+scenes have emerged that outperform traditional represen-
+tations in terms of realism and modeling capability, such as
+neural radiance fields (NeRF [22]) and 3D Gaussian splats
+(3DGS [15]). NeRF requires substantial training of machine
+learning models to represent the 3D scene and relies on
+slow volumetric rendering techniques. 3D Gaussian splats,
+introduced in 2023, can be seen as a generalization of point
+clouds, where each 3D “splat” has position, volume, and color
+features. They have gained prominence for their real-time
+rendering capabilities and excellent visual quality.
+Typically, these 3D scenes are created and stored on a
+server, due to the substantial amount of computation needed
+to create the 3D scenes. Clients seeking to view the 3D
+scenes can download these scene models and render them
+locally for viewing. This creates several network delivery
+challenges for viewers of 3DGS scenes: (1) The 3DGS scenes
+can be very large (e.g., 1.52 GB for the bicycle scene from
+Mip-NeRF360 [3]), and downloading the entire scene before
+viewing will create a long startup delay for the viewer. (2)
+3DGS scenes are comprised of a large number of splats (700k
+to 1M splats in standard datasets), which are of varying im-
+portance to the visual quality. It’s not clear which splats
+should be prioritized for delivery to the client. (3) 3DGS
+scenes immersively surround the user. Users have the full 6
+degrees of freedom (6DoF) to walk around and view different
+layers and parts of the scene from different angles, making
+it difficult to determine what parts to deliver to users.
+In this work, we design an efficient and high-fidelity de-
+livery framework for 3D scenes, L3GS, using 3DGS as the
+underlying data representation. Our framework addresses
+the above challenges as follows. (1) Leveraging the unique
+structure of the Gaussian splats, we design a custom train-
+ing scheme that produces layered 3DGS. This representation
+enables a “base layer” of splats to be displayed first, followed
+by additional “enhancement layers” on top. This enables pro-
+gressive download of different parts of the scene based on
+network bandwidth, while re-using previously downloaded
+layers. (2) To enable fine-grained, scalable selection of vi-
+sually important splats for downloading, instead of making
+individual decisions for each splat, we segment the 3D scene
+into objects, where each object is a set of splats. This group-
+ing also enables interactive editing of the 3D scene, so the
+user can interact with semantic objects instead of individual
+splats. (3) We collected traces of users wearing virtual reality
+headsets and moving around standard 3DGS scenes. This
+powers an a user prediction module that determines which
+splats are likely to be relevant and important to the user’s
+viewport, and hence require priority delivery.
+Overall, the contributions of the paper are:
+• Custom training to create layered 3D Gaussian splats that
+represent 3D scenes. Objects are segmented in the scene to
+provide fine-grained control for downloading and editing.
+• Scheduling algorithms to choose the right sets of splats to
+download maximize visual quality, based on predictions
+of the user’s future viewport and network bandwidth. The
+scheduler accommodates other compressed 3DGS repre-
+sentations too.
+• Experiments to measure visual quality and latency, driven
+by traces that we collected of users exploring 3DGS scenes
+using VR headsets (Meta Quest 3).
+The paper is organized as follows. Section 2 discusses the
+background and related work. Section 3 describes the overall
+system design and the individual modules. Section 4 shows
+the experimental results and we conclude in Section 6. The
+code and technical report are available at https://github.com/
+mavens-lab/layered_3d_gaussian_splats.

@@ -1,0 +1,59 @@
+I. INTRODUCTION
+In recent years, web platforms and virtual communities have
+become ideal spaces for users to discuss a variety of topics,
+including health, well-being, and medical issues. Prominent
+platforms such as Reddit’s r/health 1, Quora 2, and Doctissimo
+3 are among the most popular communities where users can en-
+gage in discussions, share personal experiences, and exchange
+information about health. These platforms allow users to post,
+comment, share, and search for health-related information,
+offering detailed descriptions of health conditions, symptoms,
+1www.https://reddit.com/r/Health/
+2https://www.quora.com/
+3https://www.doctissimo.fr/
+and experiences. Additionally, medical platforms such as Pa-
+tientsLikeMe 4 , Doctissimo 5 and PLOS 6 Articles provide
+trusted, official information on diseases, epidemics, and health
+problems, further emphasizing the value and significance of
+these online health communities. A recent study and statistics
+[1] [2] have shown that popular platforms like Reddit, Quora,
+and health boards receive approximately 1.9 billion visits and
+host up to 3 million communities, representing a vast and
+valuable data source with around 300 million active users.
+The interactions among users on these platforms take various
+forms. Users typically inquire about different situations, offer
+advice, share information, or seek further clarifications. As
+a result, a vast array of medical concepts and health-related
+information is generated in multiple languages, within special-
+ized communities. These valuable knowledge resources can
+be utilized for various tasks, including knowledge extraction,
+information dissemination, diagnosing users’ conditions based
+on their input, analyzing diseases based on symptoms, and
+evaluating individuals’ health literacy levels.
+With the advancement of machine learning techniques,
+particularly in content analysis, these data sources are now
+being leveraged to support a wide range of applications. The
+use of machine learning, Natural Language Processing (NLP),
+and automated data processing techniques holds significant
+potential in biomedical and public health contexts, showing
+promising results.
+One fundamental task in automatic healthcare and medical
+information analysis is evaluating the health literacy levels of
+users and extracting characteristics from texts that can help
+classify users based on their health literacy. This evaluation
+can later serve various purposes, such as simplifying complex
+4https://www.patientslikeme.com/
+5https://www.doctissimo.fr/
+6https://plos.org/
+terms for users with lower health literacy, adding contextual
+information to clarify domain-specific terms, and offering
+solutions to support users’ literacy levels.
+This paper aims to:
+• Explore the various definitions of health literacy,
+• Explain the different types and criteria used to character-
+ize health literacy levels,
+• Identify the data sources that can be used for health
+literacy and healthcare-related data,
+• Highlight the challenges and opportunities contributing
+to the global advancement of multilingual healthcare
+information systems.

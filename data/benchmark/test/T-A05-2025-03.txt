@@ -1,0 +1,129 @@
+I. INTRODUCTION
+Feature Transformation (FT) plays a pivotal role in enhancing
+the performance of downstream machine learning models [1],
+[2], [3] by generating high-quality datasets rich in information
+with mathematical transformations and integrating features
+from a data-centric approach [4], [5]. Those generated features
+can significantly improve the precision of downstream tasks
+such as classification, regression, and detection tasks [6] for
+machine learning models [7], [8]. Traditionally, feature trans-
+formation has relied heavily on the extensive knowledge and
+∗Corresponding authors: Meng Xiao (shaow@cnic.cn) and Ziyue Qiao
+(zyqiao@gbu.edu.cn). §Tianqi He and Xiaohan Huang contributed equally
+to this work. This work is partially supported by the National Natural
+Science Foundation of China (No.92470204, No.62406056), Beijing Natural
+Science Foundation (No.4254089), and China Postdoctoral Science Foundation
+(No.2023M743565, No.GZC20232736).
+1The code and data are publicly accessible via Github.
+Fig. 1: The illustration of our motivation. The left figure shows
+the challenges of existing feature transformation approaches.
+The right figure explains our framework can speed up the
+iteration and improve the training stability.
+significant manpower of domain experts [9], [10], making the
+process both time-consuming and inefficient. To address these
+issues, current research primarily focuses on automating this
+pipeline through advanced technologies such as evolutionary
+algorithms [11], [12], [13], reinforcement learning [14], and
+generative models [15]. Although existing automated methods
+have decoupled the dataset generation pipeline from expert
+evaluations, they still rely on automated assessment approaches
+(such as evaluating the performance of the generated datasets
+on downstream tasks) to gauge the quality of the datasets
+produced [16]. Consequently, the time consumption of these
+partially automated approaches remains dependent on the scale
+of the dataset [17]. The work [18] highlights that evaluations
+of downstream tasks account for up to 80% of the total
+runtime. This scalability limitation poses a significant runtime
+bottleneck in feature transformation tasks, severely impact-
+ing their efficiency and practical applicability. Furthermore,
+meaningful feature-crossing is rare within the infinite search
+space. Some studies [19], [20] initially enhance the diversity of
+feature transformations explored using random search methods.
+However, as trained strategies begin to dominate the entire
+framework, most transformations do not produce significant
+effects. This results in highly sparse rewards within the training
+framework, making the model’s training unstable and prone to
+converging on local optima.
+From the discussion above, we summarize three signifi-
+cant challenges in the reinforcement FT task (as depicted
+in the left panel of Figure 1): (C1: Runtime Bottleneck)
+Evaluation of the evolving transformation strategy is based on
+the time-consuming feedback from downstream tasks.
+This
+excessive reliance on performance metrics from downstream
+tasks not only extends the time required to validate trans-
+formations but also reduces the process’s agility [21], poten-
+tially delaying insights that could lead to more immediate
+improvements in model performance. (C2: Local Optimal)
+The diversity of feature cross will hardly be guaranteed after
+random exploration ends. As the exploration phase transitions
+to more strategy-driven approaches, there is a significant risk
+that the automated systems will converge prematurely on
+a limited set of feature combinations [22], [23], potentially
+overlooking novel or unconventional interactions that could
+offer substantial benefits to the model’s performance [24]. (C3:
+Rare Significance) Meaningful and impactful transformations
+infrequently occur. Faced with the expansive search space for
+feature transformations, our systems frequently encounter a
+scarcity of impactful outcomes, leading to a slow training
+process characterized by sparse rewards that challenge the
+efficacy of learning.
+Our Perspectives and Insights: As illustrated in the right
+panel of Figure 1, we delve into the limitations of current
+feature transformation frameworks and introduce our innovative
+perspectives to address these challenges. (1) Replace poor-
+scalable feedback with an adaptive adopted empirical
+evaluation. We employ an empirical evaluation method that
+provides faster and more detailed feedback on the efficiency
+of each transformation step, thus significantly alleviating the
+dependence on the feedback of poorly scalable and time-
+intensive downstream tasks. (2) Encourage Novel Feature
+Combination as Reward to Overcome Sparse Reward Issue.
+We introduce a novelty estimation technique. This method
+assigns rewards based on the novelty and potential utility of
+the transformations, encouraging the exploration of new and
+potentially more effective feature transformations. This strategy
+ensures a more stable and continuous learning process by
+providing frequent and meaningful feedback. (3) Replay Crit-
+ical Transformation for an Effective Optimization Pipeline.
+Recognizing the importance of meaningful transformations,
+our framework incorporates a mechanism to replay critical
+transformations. By prioritizing and revisiting transformative
+steps that have previously shown significant impact, we can
+effectively tune the feature transformation process and achieve
+superior results.
+Summary of Framework: An Efficient Reinforced Fea-
+ture Transformation Framework. To capitalize on the benefits
+of the aforementioned perspectives, we introduce the Fast
+Feature Transformation Framework (FASTFT). The FASTFT
+framework is designed to address the intrinsic challenges of
+feature transformation by incorporating advanced exploration
+strategies. Our framework can be divided into four stages.
+Specifically, during the initial exploration stage, we explore
+feature-feature crossing strategies and assess the generated
+dataset based on the performance of downstream tasks. Once
+a diverse set of transformation-score pairs has been collected,
+the framework transitions to the evaluation component training
+stage. In this stage, we train two components with collected data
+for reward estimation. The Performance Predictor is designed to
+assess the transformation sequence, and the Novelty Estimator
+aims to measure the distinction between the generated sequence
+and the collected sequence. These components will replace the
+feedback from the downstream task by estimating the reward.
+The framework then moves to the effective exploration stage.
+In this stage, downstream task feedback will complementarily
+assess only the transformation sequences that exhibit a high
+effect on downstream tasks and high novelty, thus reducing
+the whole system run-time bottleneck. These memories will
+also be preserved in a prioritized memory buffer and then
+used to optimize cascading agents. As the model explores
+more unencountered transformations, the framework repeatedly
+progresses between the fine-tuning stage and the effective
+exploration stage. In this stage, all collected high-quality
+transformations in the memory buffer are used to fine-tune the
+two evaluation components.
+We conduct extensive experiments and case studies to
+validate the effectiveness of each technical component. The
+qualitative and quantitative analysis results show a significant
+improvement in learning efficiency, performance, traceability,
+quality of the generated features, and time consumption.

@@ -1,0 +1,112 @@
+Introduction
+Although first-order logic and relational algebra form a beautiful theoretical basis for query
+languages, most real-life queries go beyond their scope. For example, none of the TPC-H and
+TPC-DS benchmark queries, designed to represent real-life workloads, is a pure relational
+algebra query. One of the key differences is that real-life query languages allow the use of
+externally defined predicates, which can conceptually correspond to infinite relations and
+which queries can only access in a restricted way, for example, using access patterns, either
+explicitly specified or implicit and syntactically enforced.
+A very basic example of an external predicate is the addition on integers: Add “
+tpa, b, cq P Z3 | a ` b “ cu. Indeed, SQL allows writing SELECT R.a + S.b FROM R,S, which
+implicitly gives access to Add. This use of addition is restricted, however, by providing
+an access pattern to Add that requires the first two arguments in order to produce the
+third.
+Several modern query languages such as Rel [28], Soufflé [19], and .QL [5] are
+less restrictive and allow much more general access, and even explicit handling of infinite
+predicates. For example, it is possible in Rel to write the aforementioned SQL query as
+def qpzq
+:
+existsp px, yq | Rpxq and Spyq and Addpx, y, zq q.
+Here, Add is treated just like any database relation, which means that we could also have
+returned all y such that existsp px, zq | Rpxq and Spzq and Addpx, y, zq q, which would not
+have been possible in SQL. This more flexible use of external (potentially infinite) predicates in
+modern languages brings new challenges. For example, we need to be able to detect cases like
+def q1px, yq
+:
+existsp pzq | Rpzq and Addpx, y, zq q
+or
+def q2pzq
+:
+existsp px, yq | Rpxq and Spyq and not Addpx, y, zq q
+which would return infinite results. Notice that q and q1 are very close syntactically (they
+both are conjunctive queries without self-joins); this indicates that syntactic restrictions
+alone will not suffice.
+In practice, the questions we described using Add occur for user-defined functions (UDFs),
+which can provide arbitrary, externally programmed code that can be invoked when query-
+ing a database. The exact details vary depending on the concrete DBMSs, but in gen-
+eral such extensions of basic querying facilities provide the interface CREATE FUNCTION
+<name>(<parameter-list>) RETURNS <return-type>. The return type could be a scalar or
+a table. Queries can then use subexpressions of the form name(...). Upon execution, when
+provided with concrete parameters, the code for the UDF is inlined in the query execution
+code. A naive example of a UDF is Add(x,y) which simply returns x + y; another example
+is CountOccurrences(word,text) that returns the number of occurrences of word in text.
+A more complex example is PathLen(u,v,l) that returns true iffthere is a path from node
+u to node v of length l in a graph stored in the database (see Example 4).
+In this paper, we model UDFs as external predicates with access patterns [12, 13, 14, 22,
+23, 26]. Access patterns provide information about parameters that need to be specified in
+order to retrieve tuples from a relation corresponding to the predicate. We focus on automatic
+detection of queries with external predicates that are computable, aiming at syntactic criteria
+for termination. Based on these, a DBMS can immediately discard non-computable queries
+rather than letting the user wait for a timeout.
+Our contribution is twofold. First, we formalize abstract (language-agnostic) queries
+with external predicates and define what it means for such a query to be computable. We
+propose a model of computation that is uniform with respect to external predicates: the
+evaluation algorithm accesses them via oracles. This reflects how UDFs are handled in
+execution engines – as black boxes. Indeed, while the result of a query depends on the
+semantics of the UDFs it uses, the evaluation algorithm does not: all the execution engine
+does is call some procedures at some points during query evaluation and continue with
+their results. Next, in preparation for the second part, we characterize computability in
+terms of an effective variant of the well-known notion of safety [8, 11, 21, 27, 29, 30] and a
+complementary notion we call testability. Effective safety ensures not only that the output of
+the query is finite, but also that a finite superset of the output can be effectively produced;
+testability amounts to the decidability of the membership problem associated with the query,
+meaning that we can decide if a given tuple is in the output.
+Second, we look at concrete query languages. Relational query languages are often
+presented in a dichotomic way: there are declarative languages (such as relational calculus)
+that are translated into procedural languages (such as relational algebra) that in turn are
+evaluated by a query engine. The reality is more complicated: languages like SQL have
+a declarative component (basic SELECT-FROM-WHERE statements) and a procedural one (set
+operations UNION, INTERSECT, EXCEPT, explicit JOIN . . . ON in FROM). Another such language is
+Rel [28], where the user can turn formulas into relations using comprehension and, conversely,
+check membership of tuples with variables in complex relational expressions. To reflect this,
+we use a formalism called FO/RA, obtained by combining first order logic (FO) and relational
+algebra (RA) by means of comprehension and membership tests to go between the two.
+In the presence of external predicates, even simple relational algebra expressions are not
+necessarily computable. In fact, safety, effective safety, and testability are all undecidable for
+FO, RA, and FO/RA. Still, it is desirable to be able to identify a large class of computable
+queries. To this end we develop an effective rule system for deriving computability of queries
+with external predicates, which works by independently propagating effective safety and
+testability through the syntactic representation of queries. Compared to a heuristic algorithm,
+an effective inference system offers enhanced explainability, transparency, and extensibility:
+computability of a query can be witnessed by a derivation;
+the execution engine can guarantee to handle all derivably computable queries and the
+class of handled queries can be precisely described to users in terms of inference rules;
+new language constructs can be handled by including additional rules, as illustrated in
+our inference system for FO/RA, which essentially combines inference systems for FO
+and RA, with additional rules handling comprehension and membership tests.
+Our system is incomplete (which is the case for every effective inference system for deriving
+an undecidable property), but we provide some basic relative completeness results, showing
+that our system can capture computability (up to query equivalence) in some restricted cases.
+While our actual target is FO/RA, we begin by looking at RA and FO separately, which
+allows introducing necessary ingredients gradually. Why consider both FO and RA, if they are
+well known to be equivalent? The classical equivalence of RA and FO [2, Chapter 6] relies on
+the active domain semantics of FO. In the presence of external predicates, however, we can no
+longer assume it, since external predicates can have infinite domains. Moreover, translation-
+based approaches to safety are generally problematic. One reason is that safety can get
+“lost in translation” due to the inherent incompleteness of safety inference systems, which
+manifests itself as strong syntax-dependence. Another reason why relying on translations
+is a bad idea, is that, in a practical scenario, (un)safety errors would lead to cryptic error
+messages, referring to translated queries, not the originals. Safety rules should therefore
+cover all constructs of the real language.
+Our work has both immediate and long term practical relevance. Newly developed
+languages whose syntax allows unsafe queries currently attempt to rule them out using
+bespoke solutions that change with every new compiler release. We provide them with a
+systematic approach that can be used for base-line guarantees of safety and computability.
+In longer term, our results could be used to relax the strict syntactic rules regulating the
+use of UDFs in SQL. We envision users specifying access patterns for UDFs and the system
+detecting unsafe usage of UDFs in queries.
+Organization.
+Computability theory for queries with external predicates is developed in
+Section 2. In Sections 3 and 4 we develop inference systems for RA and FO, and in Section 5
+we combine them into an inference system for FO/RA. We describe related work in Section 6
+and conclude in Section 7.

@@ -1,0 +1,361 @@
+1. Introduction
+As the use of machine learning (ML) models in industry and society has grown dramatically in
+recent years, so too have concerns about the privacy of personal data that is used in training
+such models. It is well-documented that ML models may leak training data, e.g., via model
+inversion attacks and membership-inference attacks (Fredrikson et al., 2015; Shokri et al.,
+2017; Faizullabhoy and Korolova, 2018; Nasr et al., 2019; Carlini et al., 2021). Differential
+privacy (DP) (Dwork et al., 2006) ensures that data cannot be leaked, and a plethora of work
+has been devoted to differentially private machine learning and optimization (Chaudhuri and
+Monteleoni, 2008; Duchi et al., 2013; Bassily et al., 2014; Ullman, 2015; Wang et al., 2017;
+Bassily et al., 2019; Feldman et al., 2020a; Lowy and Razaviyayn, 2021b; Cheu et al., 2021;
+Asi et al., 2021b). Of particular importance is the fundamental problem of DP stochastic
+(convex) optimization (S(C)O): given n i.i.d. samples X “ px1, . . . , xnq P X n from an
+unknown distribution D, we aim to privately solve
+␣
+(
+Fpwq :“ Ex„Drfpw, xqs
+min
+,
+(1)
+wPW
+where f : W ˆX Ñ R is the loss function and W Ă Rd is the parameter domain. Since finding
+the exact solution to (1) is not generally possible, we measure the quality of the obtained
+solution via excess risk (a.k.a. excess population loss): The excess risk of a (randomized)
+algorithm A for solving (1) is defined as EFpApXqq ´ minwPW Fpwq, where the expectation
+is taken over both the random draw of the data X and the algorithm A.
+A large body of literature is devoted to characterizing the optimal achievable differentially
+private excess risk of (1) when the function fp¨, xq is uniformly Lf -Lipschitz for all x P X—see
+e.g., (Bassily et al., 2019; Feldman et al., 2020a; Asi et al., 2021b; Bassily et al., 2021b;
+Lowy and Razaviyayn, 2021b). In these works, the gradient of f is assumed to be uniformly
+bounded with supwPW,xPX }∇wfpw, xq} ď Lf , and excess risk bounds scale with Lf . While
+this assumption is convenient for bounding the sensitivity (Dwork et al., 2006) of the steps
+of the algorithm, it is often unrealistic in practice or leads to pessimistic excess risk bounds.
+In many practical applications, data contains outliers, is unbounded or heavy-tailed (see
+e.g. (Crovella et al., 1998; Markovich, 2008; Woolson and Clarke, 2011) and references therein
+for such applications). Consequently, Lf may be prohibitively large. For example, even
+2pxw, xp1qy ´ xp2qq2 with compact W and data from
+the linear regression loss fpw, xq “ 1
+X “ X p1q ˆ X p2q, leads to Lf ě diameterpX p1qq2, which could be huge or even infinite.
+Similar observations can be made for other useful ML models such as deep neural nets (Lei
+and Ying, 2021), and the situation becomes even grimmer in the presence of heavy-tailed
+data. In these cases, existing excess risk bounds, which scale with Lf , becomes vacuous.
+While Lf can be very large in practice (due to outliers), the k-th moment of the stochastic
+gradients is often reasonably small for some k ě 2 (see, e.g., Example 1). This is because
+“
+‰1{k depends on the average behavior of
+the k-th moment rk :“ E
+supwPW }∇wfpw, xq}k
+2
+the stochastic gradients, while Lf depends on the worst-case behavior over all data points.
+Motivated by this observation and building on the prior results (Wang et al., 2020; Kamath
+et al., 2022), this work characterizes the optimal differentially private excess risk bounds for
+the class of problems with a given parameter rk. Specifically, for the class of problems with
+parameter rk, we answer the following questions (up to a logarithmic factor):
+• Question I: What are the minimax optimal rates for (strongly) convex DP SO?
+• Question II: What utility guarantees are achievable for non-convex DP SO?
+Prior works have made progress in addressing the first question above:1 The work
+of (Wang et al., 2020) provided the first excess risk upper bounds for smooth DP (strongly)
+1. (Wang et al., 2020; Kamath et al., 2022) consider a slightly different problem class than the class rk, which
+we consider: see Appendix B. However, our results imply asymptotically optimal rates for the problem
+class considered in (Wang et al., 2020; Kamath et al., 2022) under mild assumptions: see Appendix E.4.
+convex SO. (Kamath et al., 2022) gave improved, yet suboptimal, upper bounds for smooth
+(strongly) convex fp¨, xq, and lower bounds for (strongly) convex SO. In this work, we
+provide optimal algorithms for convex and strongly convex losses, resolving Question I up to
+logarithmic factors. Our bounds hold even for non-differentiable/non-smooth F. Regarding
+Question II, we give the first algorithm for DP SO with non-convex loss functions satisfying
+the Proximal Polyak-Łojasiewicz (PL) condition (Polyak, 1963; Karimi et al., 2016). We
+provide a summary of our results for the case k “ 2 in Figure 1, and a thorough discussion
+of related work in Appendix A.
+1.1. Preliminaries
+Let }¨} be the ℓ2 norm. Let W be a convex, compact set of ℓ2 diameter D. Function g : W Ñ R
+is µ-strongly convex if gpαw ` p1 ´ αqw1q ď αgpwq ` p1 ´ αqgpw1q ´ αp1´αqµ
+}w ´ w1}2
+2
+for all α P r0, 1s and all w, w1 P W. If µ “ 0, we say g is convex. For convex fp¨, xq,
+denote any subgradient of fpw, xq w.r.t.
+w by ∇fpw, xq P Bwfpw, xq: i.e.
+fpw1, xq ě
+fpw, xq ` x∇fpw, xq, w1 ´ wy for all w1 P W. Function g is β-smooth if it is differentiable
+and its derivative ∇g is β-Lipschitz. For β-smooth, µ-strongly convex g, denote its condition
+number by κ “ β{µ. For functions a and b of input parameters, write a À b if there is an
+absolute constant A such that a ď Ab for all feasible values of input parameters. Write
+a “ r
+Opbq if a À ℓb for a logarithmic function ℓ of input parameters. We assume that the
+stochastic gradient distributions have bounded k-th moment for some k ě 2:
+“
+‰
+There exists k ě 2 and rpkq ą 0 such that E
+supwPW }∇fpw, xq}k
+ď rpkq
+Assumption 1
+2
+for all ∇fpw, xiq P Bwfpw, xiq. Denote rk :“ prpkqq1{k.
+Clearly, rk ď Lf “ supt∇fpw,xqPBwfpw,xqu supw,x }∇fpw, xq}, but this inequality is often very
+loose:
+For linear regression on a unit ball W with 1-dimensional data xp1q, xp2q P
+Example 1
+r´1010, 1010s having Truncated Normal distributions and Varpxp1qq “ Varpxp2qq ď 1, we have
+Lf ě 1020. On the other hand, rk is much smaller than Lf for k ă 8: e.g., r2 ď 5, r4 ď 8,
+and r8 ď 14.
+Differential Privacy: Differential privacy (Dwork et al., 2006) ensures that no adversary—
+even one with enormous resources—can infer much more about any person who contributes
+training data than if that person’s data were absent. If two data sets X and X1 differ in a
+single entry (i.e. dhammingpX, X1q “ 1), then we say that X and X1 are adjacent.
+Definition 1 (Differential Privacy)
+Let ϵ ě 0, δ P r0, 1q. A randomized algorithm
+A : X n Ñ W is pϵ, δq-differentially private (DP) if for all pairs of adjacent data sets
+X, X1 P X n and all measurable subsets S Ď W, we have PpApXq P Sq ď eϵPpApX1q P Sq ` δ.
+In this work, we focus on zero-concentrated differential privacy (Bun and Steinke, 2016):
+Definition 2 (Zero-Concentrated Differential Privacy (zCDP)) A randomized algo-
+rithm A : X n Ñ W satisfies ρ-zero-concentrated differential privacy (ρ-zCDP) if for all pairs
+of adjacent data sets X, X1 P X n and all α P p1, 8q, we have DαpApXq||ApX1qq ď ρα, where
+DαpApXq||ApX1qq is the α-Rényi divergence2 between the distributions of ApXq and ApX1q.
+2. For distributions P
+and Q with probability density/mass functions p and q,
+DαpP||Qq
+:“
+`ş
+˘
+1
+ppxqαqpxq1´αdx
+α´1 ln
+(Rényi, 1961, Eq. 3.3).
+zCDP is weaker than pϵ, 0q-DP, but stronger than pϵ, δq-DP (δ ą 0) in the following sense:
+Proposition 3 (Bun and Steinke, 2016, Proposition 1.3)
+If A is ρ-zCDP, then A is
+a
+pρ ` 2
+ρ logp1{δq, δq for any δ ą 0.
+a
+a
+logp1{δq, then any ϵ2
+Thus, if ϵ ď
+2 -zCDP algorithm is p2ϵ
+logp1{δq, δq-DP. Appendix D
+contains more background on differential privacy.
+1.2. Contributions and Related Work
+We discuss our contributions in the context of related work. See Figure 1 for a summary of
+our results when k “ 2, and Appendix A for a more thorough discussion of related work.
+Optimal Rates for Non-Smooth (Strongly) Convex Losses (Section 3): We estab-
+lish asymptotically optimal (up to logarithms) excess risk bounds for DP SCO under As-
+sumption 1, without requiring differentiability of fp¨, xq:
+Theorem 4 (Informal, see Theorem 6, Theorem 12, Theorem 13, Theorem 14) Let
+fp¨, xq be convex and Lf ă 8. Grant Assumption 1. Then, there is a polynomial-time ϵ2
+2 -
+ˆ
+ˆ
+¯pk´1q{k˙˙
+´ ?
+zCDP algorithm A such that EFpApXqq ´ F ˚ “ r
+r2kD
+1
+d
+. If fp¨, xq is
+O
+?n `
+ϵn
+ˆ
+ˆ
+¯p2k´2q{k˙˙
+´ ?
+µ-strongly convex, then EFpApXqq´F ˚ “ r
+r2
+1
+d
+O
+. Further, these bounds
+2k
+n `
+µ
+ϵn
+are minimax optimal up to factors of r
+Opr2k{rkq and r
+Opr2
+2k{r2
+kq respectively.
+As k Ñ 8, rk, r2k Ñ Lf and Theorem 4 recovers the known rates for uniformly Lf -
+Lipschitz DP SCO (Bassily et al., 2019; Feldman et al., 2020a). However, when k ă 8 and
+r2k ! Lf , the excess risk bounds in Theorem 4 may be much smaller than the uniformly
+Lipschitz excess risk bounds, which increase with Lf .
+The works (Wang et al., 2020; Kamath et al., 2022) make a slightly different assumption
+than Assumption 1: they instead assume that the k-th order central moment of each coordinate
+∇jfpw, xq is bounded by γ1{k for all j P rds, w P W. We also provide asymptotically optimal
+excess risk bounds for the class of problems satisfying the coordinate-wise moment assumption
+of (Wang et al., 2020; Kamath et al., 2022) and having subexponential stochastic subgradients:
+see Appendix E.4.
+´
+b
+¯
+rkD
+The previous state-of-the-art convex upper bound was suboptimal: O
+d
+for
+n
+ϵ « 1 (Kamath et al., 2022, Theorem 5.4).3 Their result also required fp¨, xq to be βf -smooth
+for all x P X with βf ď 10, which can be restrictive with outlier data: e.g. this implies
+that fp¨, xq is uniformly Lf -Lipschitz with Lf ď βf D ď 10D if ∇fpw˚pxq, xq “ 0 for some
+w˚pxq P W. By comparison, our near-optimal bounds hold even for non-differentiable f with
+Lf " 1.
+Our optimal µ-strongly convex bound also improves over the best previous upper bound
+of (Kamath et al., 2022, Theorem 5.6), which required uniform βf -smoothness of fp¨, xq.
+3. We write the bound in (Kamath et al., 2022, Theorem 5.4) in terms of Assumption 1, replacing their
+?
+γ1{kd by r
+d.
+Function
+Linear-Time
+Lower bound
+Upper bound
+Prior state-of-the-art
+Class
+Upper bound
++ (
+1/2
++ (
+1/2
+1
+1
+Nonsmooth
+ϵn )
+d
+ϵn )
+d
+d
+d
+Convex
+None
+None
+n
+n
+ζ (1 + (
+1/18
+(Kamath et al., 2022, Thm. 5.4) (not linear time):
+Smooth
+ζ
+ζ
+d3/2)
+ϵn
+)
+min {
+, ζ + d5/4
+(Theorem 13)
+(Thm.
+d
+n }
+if  is uniformly smooth
+f
+Convex
+(Theorems 6 and 35)
++ (Kamath et al., 2022,
+15)
+∇F(w*) = 0
+ϵn
+&
+Thm. 6.4)
+Nonsmooth
+d (
+1
+None
+None
+Strongly Convex
+ϵn )
+d
+n +
+d (
+1
+ϵn )
+d
+n +
+d (
+1
+(Kamath et al., 2022,
+κ3
+κ3/2
+f
+Smooth
+ϵn )
+d
+if  is uniformly
+dκ
+n +
+n +
+(Theorem
+Thm. 5.6)
+f
+f
+(Theorems 12 and 35)
+d
+smooth &
+Strongly Convex
+17)
++ Appendix C:
+ϵn
+∇F(w*) = 0
+(Theorem 14) +
+(Kamath et al., 2022,
+dκ (
+1
+ϵn )
+d
+Theorem 6.1)
+n +
+(Theorem
+Proximal PL
+None
+19)
+?
+Figure 1: Excess risk for k “ 2, r “
+d; we omit logarithms. κ “ β{µ is the condition number of F;
+κf “ βf {µ is the worst-case condition number of fp¨, xq.
+In fact, (Kamath et al., 2022, Theorem 5.6) was incorrect, as we explain in Appendix C.4
+After communicating with the authors of (Kamath et al., 2022), they updated and corrected
+the result and proof in the arXiv version of their paper. The arXiv version of (Kamath
+et al., 2022, Theorem 5.6)—which we derive in Appendix C for completeness—is suboptimal
+by a factor of rΩppβf {µq3q. In practice, the worst-case condition number βf {µ can be very
+large, especially in the presence of outliers or heavy-tailed data. Our near-optimal excess
+risk bound removes this dependence on βf {µ and holds even for non-differentiable f.
+Our Algorithm 3 combines the iterative localization technique of (Feldman et al., 2020a;
+Asi et al., 2021b) with a noisy clipped subgradient method. With clipped (hence biased)
+stochastic subgradients and non-Lipschitz/non-smooth fp¨, xq, the excess risk analysis of our
+algorithm is harder than in the uniformly Lipschitz setting. Instead of the uniform convergence
+analysis used in (Wang et al., 2020; Kamath et al., 2022), we derive new results about the
+stability (Kearns and Ron, 1999; Bousquet and Elisseeff, 2002) and generalization error of
+learning with loss functions that are not uniformly Lipschitz or differentiable; prior results
+(e.g. (Shalev-Shwartz et al., 2009; Lei and Ying, 2020)) were limited to βf -smooth and/or
+Lf -Lipschitz fp¨, xq. Specifically, we show the following for non-Lipschitz/non-smooth fp¨, xq:
+a) On-average model stability (Lei and Ying, 2020) implies generalization (Proposition 9);
+and b) regularized empirical risk minimization is on-average model stable, hence it generalizes
+(Proposition 10). We combine these results with an empirical error bound for biased, noisy
+subgradient method to bound the excess risk of our algorithm (Theorem 6). We obtain our
+strongly convex bound (Theorem 12) by a reduction to the convex case, ala (Hazan and Kale,
+2014; Feldman et al., 2020a).
+We also refine (to describe the dependence on rk, D, µ), extend (to k " 1), and tighten
+(for µ “ 0) the lower bounds of (Kamath et al., 2022): see Theorems 13 and 14.
+Linear-Time Algorithms for Smooth (Strongly) Convex Losses (Section 4): For
+convex, β-smooth F, we provide a novel accelerated DP algorithm (Algorithm 4), building
+4. In short, the mistake is that Jensen’s inequality is used in the wrong direction to claim that the T-th
+iterate of their algorithm wT satisfies Er}wT ´ w˚}2s ď pE}wT ´ w˚}q2, which is false.
+on the work of (Ghadimi and Lan, 2012).5 Our algorithm is linear time and attains excess
+risk that improves over the previous state-of-the-art (not linear time) algorithm (Kamath
+et al., 2022, Theorem 5.4) in practical parameter regimes (e.g. d Á n1{6). The excess risk
+of our algorithm is tight in certain cases: e.g., d Á pϵnq2{3 or “sufficiently smooth” F (see
+Remark 16). Our excess risk bound holds even if Lf “ 8, which is the case, for instance, for
+linear regression with unbounded (e.g. Gaussian) data. To prove our bound, we give the
+first analysis of accelerated SGD with biased stochastic gradients.
+For µ-strongly convex, β-smooth losses, acceleration results in excessive bias accumula-
+tion, so we propose a simple noisy clipped SGD. Our algorithm builds on (Kamath et al.,
+2022), but uses a lower-bias clipping mechanism from (Barber and Duchi, 2014) and a new,
+tighter analysis. We attain excess risk that is near-optimal up to a r
+Oppβ{µqpk´1q{kq factor:
+see Theorem 17. Our bound strictly improves over the best previous bound of (Kamath
+et al., 2022). Further, our bound does not require Lf ă 8.
+First Algorithm for Non-Convex (Proximal-PL) Losses (Section 5): We consider
+losses satisfying the Proximal Polyak-Łojasiewicz (PPL) inequality (Polyak, 1963; Karimi
+et al., 2016) (Definition 18), an extension of the classical PL inequality to the proximal
+setting. This covers important models like (some) neural nets, linear/logistic regression, and
+LASSO (Karimi et al., 2016; Lei and Ying, 2021). We propose a DP proximal clipped SGD to
+attain near-optimal excess risk that almost matches the strongly convex rate: see Theorem 19.
+We also provide (in Appendix I) the first shuffle differentially private (SDP) (Bittau
+et al., 2017; Cheu et al., 2019) algorithms for SO with large worst-case Lipschitz
+parameter. Our SDP algorithms achieve the same risk bounds as their zCDP counterparts
+without requiring a trusted curator.

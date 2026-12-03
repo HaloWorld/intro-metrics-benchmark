@@ -1,0 +1,101 @@
+INTRODUCTION
+Scheduling production operations in complex manu-
+facturing environments is one of the most challeng-
+ing resource allocation tasks. The dynamic nature of
+real-world operations, subject to unpredictable pro-
+cess and demand fluctuations, supply chain delays,
+machine breakdowns, etc., further amplifies the com-
+plexity. Therefore, production scheduling needs not
+only be (near-)optimal, but also robust and flexible to
+adapt to frequent problem changes. To handle these
+phenomena, a scheduling method should be efficient
+enough to provide and update solutions in short time.
+In the scheduling literature, the Job Shop Schedul-
+ing Problem (JSSP) (Xiong et al., 2022) and the Flexi-
+a
+https://orcid.org/0000-0002-4794-6560
+b
+https://orcid.org/0000-0001-6183-7638
+c
+https://orcid.org/0000-0002-1088-2081
+d
+https://orcid.org/0009-0007-4198-392X
+e
+https://orcid.org/0000-0002-8010-4752
+f
+https://orcid.org/0000-0001-6790-4651
+g
+https://orcid.org/0000-0002-1992-4049
+ble Job Shop Scheduling Problem (FJSSP) (Xie et al.,
+2019) stand out as popular and general scheduling
+models. Both JSSP and FJSSP are NP-hard combina-
+torial optimization problems, where the latter extends
+JSSP by introducing flexibility in assigning opera-
+tions to machines. This flexibility is crucial in mod-
+ern manufacturing environments, as the capability to
+respond to changing demands and utilize resources ef-
+ficiently impacts the overall production performance.
+In this paper, we address a large-scale Semicon-
+ductor Manufacturing Scheduling Problem (SMSP)
+(Kopp et al., 2020), which can also be understood as
+FJSSP on instances that represent the diverse opera-
+tions and high throughputs of semiconductor produc-
+tion. A semiconductor manufacturing facility, called
+fab for short, is a complex production environment
+characterized by customized job flows and high-tech
+machines. Particular challenges of SMSP include:
+• Long Production Routes: Hundreds of opera-
+tions to be performed on a lot can span over sev-
+eral months, which necessitates detailed schedul-
+ing to realize an efficient process flow.
+• Product-Specific Machine Setups: Production
+operations may require specific machine setups,
+which increases the complexity of operation se-
+quencing and machine allocation.
+• Maintenance and Stochastic Events: Preven-
+tive maintenance procedures and unpredictable
+yet frequent events, such as machine breakdowns
+or process deviations, demand for a highly adap-
+tive and responsive scheduling system.
+To meet the growing demands for semiconductors
+and manage the complexity of modern semiconduc-
+tor production, manufacturers are increasingly striv-
+ing for automated production scheduling and control
+systems. Such systems are conceived to optimize the
+resource utilization, regulate sophisticated sequences
+of manufacturing steps, and adjust to process devia-
+tions in real time. The overall goal is to minimize
+the production times and costs, while maximizing fab
+throughput and product quality.
+In contrast to classical FJSSP benchmarks, where
+small to medium-scale instances include up to 500 op-
+erations and 60 machines (Behnke and Geiger, 2012),
+modern semiconductor fabs process tens of thousands
+of operations per day using more than 1000 machines
+(Kopp et al., 2020). These machines are organized in
+tool groups with specific functionalities, e.g., diffu-
+sion, etching, or metrology, and each manufacturing
+step can be flexibly allocated to a machine providing
+the required functionality. Hence, the scheduling of
+semiconductor production operations consists of the
+sub-tasks of assigning operations to machines and se-
+quencing the operations on each machine. However,
+in case of machine breakdowns or process deviations,
+a schedule must be revised to adapt to the changed en-
+vironment. To this end, we propose a Greedy Search
+based Ant Colony Optimization (GSACO) algorithm
+for (re-)scheduling semiconductor production oper-
+ations.
+Our algorithm harnesses Ant Colony Opti-
+mization (ACO) (Dorigo and St¨utzle, 2019) for ex-
+ploration, while Greedy Search (GS) (Papadimitriou
+and Steiglitz, 1982) enables responses in short time.
+In this way, GSACO overcomes limitations of a state-
+of-the-art Constraint Programming approach (Perron
+et al., 2023) on large-scale SMSP instances.
+The paper is organized as follows. Section 2 pro-
+vides literature reviews on FJSSP and ACO. In Sec-
+tion 3, we formulate SMSP in terms of the well-
+known FJSSP. Our GSACO algorithm is presented in
+Section 4. Section 5 provides and discusses experi-
+mental results. Finally, Section 6 concludes the paper.

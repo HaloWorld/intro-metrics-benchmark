@@ -1,0 +1,124 @@
+I. INTRODUCTION
+When Bitcoin [1] was introduced in 2009, it created a
+big sensation in the world as it was ﬁrst of its kind. Since
+then, a lot of different cryptocurrencies were proposed. Today,
+cryptocurrencies can be used to pay for goods and services
+similar to using cash or credit cards. However, none of
+them could replace or supersede Bitcoin in usage or market
+capitalization. Current market conditions still implie that it will
+stay the same way [2].
+However, Bitcoin suffers from very low transaction per
+second (TPS) which limits its usability on large scale. There
+have been numerous proposals to increase its scalability such
+as block size increase, Schnorr signatures, side chains and
+layer-2 networks [3]. Among all, layer-2 networks is by far
+the most promising solution as shown with the success of the
+Lightning Network (LN) [4] which grew exponentially over
+the years reaching 16,000 public nodes worldwide.
+LN was implemented in 2017 with the aim of decreasing the
+load on the Bitcoin blockchain by facilitating the transactions
+on its decentralized network which enables almost free and
+instant Bitcoin payments. It works by processing the payments
+off-chain meaning payments are not recorded on the Bitcoin
+blockchain. In order to transact on LN, users need to open
+at least one LN channel to one of the nodes in the network
+in advance and put some funds in the channel. With the help
+of these technologies, now we have Bitcoin even on IoT and
+mobile devices [5].
+These developments along with the decentralized nature of
+Bitcoin offer opportunities to explore whether digital payments
+can be realized when there is no Internet connection. This
+is particularly crucial for the cases when there are natural
+disasters such as hurricanes or earthquakes causing power
+and Internet outages while people in communities still need
+to interact and make payments. Indeed, this was a particular
+issue after Hurricane Irma in 2017 when people in South
+Florida did not have Internet for weeks1 while they still
+needed to make payments for gas, groceries, repairs and other
+basic needs. In such cases, a method to enable LN payments
+without needing an active Internet connection (i.e., ofﬂine
+LN payments) among people as well as business owners will
+greatly beneﬁt the community.
+Thus, in this paper, we propose using LN on top of commu-
+nity wireless mesh networks to enable sending/receiving of-
+ﬂine LN payments between the members of the mesh network
+without needing any Internet connection. In this way, until
+users get back online, they can transact using their existing
+LN channels. LN protocol allows such ofﬂine payments to
+settle since the payments are off-chain and not recorded to the
+Bitcoin blockchain. Thus, as long as nodes can communicate
+with each other through wireless technologies such as WiFi
+or Bluetooth, they can perform ofﬂine LN payments.
+To realize ofﬂine LN payments, we ﬁrst conducted a feasi-
+bility study where we implemented a proof of concept using 8
+Raspberry Pi devices. The setup involves 1) creating a wireless
+mesh network among the Pis, 2) forming an LN topology on
+top of the mesh, 3) cutting nodes’ Internet connection, and 4)
+1https://mashable.com/article/hurricane-irma-power-outage-florida
+performing ofﬂine LN payments. For wireless technologies,
+we chose Bluetooth Low Energy (BLE) and WiFi. Initially, we
+created an IP-over-BLE Star Network to test the feasibility of
+the concept. For the WiFi, we created a full mesh topology by
+placing the Pis around our university campus building. On top
+of this mesh topology, we created 3 different LN topologies to
+test the performance of ofﬂine LN payments. Our conclusion
+from these experiments is that, having an established wireless
+mesh network, ofﬂine LN payments are indeed possible with
+reasonable success rates and delays.
+However, scaling this concept to a large-scale community
+mesh network creates many challenges to tackle, such as
+opening the LN channels among the members of the mesh
+network. For example, it is not realistic to expect every user
+of the mesh network to open channels to every other user in the
+mesh. Even though that would result in a very well connected
+LN topology, 1) it would require a lot of monetary investment
+from the users, and 2) some channels would be redundant
+as users can utilize multi-hop links without needing direct
+channels to every other user in the network. Additionally,
+users of the mesh network are expected to be moving around
+(i.e., mobile). Thus, channels need to be opened strategically
+and this boils down to the LN channel assignment problem
+in mobile wireless mesh networks with minimized investment
+costs. To the best of our knowledge, this problem is not studied
+in the literature yet.
+Before deciding how to open the channels, we ﬁrst capture
+the mobility patterns of the users in the mesh network.
+Basically, we observe the movements of the users in a given
+area for a while, and record their positions at different times
+essentially getting their mobility traces. If any two nodes seem
+to be around each other for a signiﬁcant amount of time,
+we include them in the mobility-aware mesh topology. This
+new topology represents a probabilistic virtual topology taking
+into account the users’ mobility patterns. Here, we propose
+two different approaches to assign the channels. Both of the
+approaches are focused on reducing the number of links in
+the mobility-aware mesh topology and forming a spanning tree.
+Our ﬁrst approach is based on connected dominating set (CDS)
+concept. CDS creates dominator and dominatee nodes where
+dominators form the network backbone. Knowing which nodes
+are inside and outside of the network backbone, we can assign
+one LN channel from each dominatee to one of the dominators
+and one channel among the dominators themselves. Second
+approach calculates a uniform spanning tree instead of a CDS
+to assign one channel for each edge of the tree.
+To assess the effectiveness of our channel assignment ap-
+proaches, we implemented a simulator in Python and per-
+formed various experiments. We utilized real mobility scenar-
+ios created with the BonnMotion tool [6] using a real map of
+our university campus building and its surroundings. Using
+the simulator, we can change the total investment amount
+in the network, number of users in the network, number of
+transactions at each time frame, wireless coverage of the users
+and more. Our results show that with enough liquidity on the
+channels and using our channel assignment approaches, we can
+reach up to %95 success rate on all payments performed during
+a day. We also report the success rates for more challenging
+cases with a lot users and very low total investment.
+The rest of the paper is organized as follows. In Section II,
+we provide the related work. Section III describes our proof
+of concept implementation for realizing ofﬂine LN payments
+in wireless mesh network. The proposed channel assignment
+approaches are explained in Section IV. In Section V, we
+present detailed performance analysis of the proposed channel
+assignment approaches using the simulator we implemented.
+Finally, we conclude the paper in Section VI.

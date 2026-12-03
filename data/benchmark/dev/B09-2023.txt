@@ -1,0 +1,68 @@
+Introduction
+Despite the better understanding of cooperative work offered by CSCW
+findings, designing applications that support cooperative work embedded into the
+work practice and usable by the different actors remains a significant challenge
+(Lewkowicz & Liron, 2019; Ludwig et al., 2018). We hypothesize that a
+significant contributing factor to this issue is the difficulty in incorporating these
+complex and intricate insights into the daily processes and toolkits of software
+engineers and Information System (IS) managers.
+Many essential findings and design recommendations in CSCW still need to be
+translated into operational solutions (Christensen, Lars Rune et al., 2020;
+Hartswood et al., 2003). Indeed, cooperation is a dynamic process that requires
+ongoing support, and the systems that support collaboration must evolve and
+adapt over time (Bødker et al., 2016; Pipek et al., 2009). In addition, introducing a
+new application that supports cooperation becomes more arduous as the space of
+any intervention is already full of systems that might be difficult to replace or
+ignore (Korsgaard et al., 2022; Monteiro et al., 2013; Pollock & Williams, 2010).
+Thus, many CSCW researchers have shifted their focus to ‘large scale’ with
+concepts like artifact ecologies to describe the phenomena and identify challenges
+(Bødker & Klokmose, 2012; Lyle et al., 2020).
+Considering the artifact ecologies suggests studying the relationships between
+technology artifacts (such as computers, software, and other digital media) and
+the social, organizational, and cultural contexts in which they are used. This
+approach emphasizes these relationships' dynamic, interconnected, and evolving
+nature and seeks to understand how technology and society co-evolve over time.
+Focusing on the artifact ecologies provides insights into how new technologies
+are adopted, used, and transformed in various settings and how they shape and are
+shaped by the people, organizations, and communities that use them.
+Such an approach poses a fundamental challenge for the design of technology
+that supports cooperation. Thus, new systems that support cooperation often must
+integrate with various existing systems, devices, and platforms. This can create
+challenges with interoperability and increase the number of tasks humans need to
+perform, such as collecting, analyzing, and interpreting data from multiple
+artifacts. Bonde et al. (2019) refer to these activities related to data management
+as  data work. Data work can require collaboration and coordination among
+individuals with different backgrounds and expertise and are essential for
+decision-making, problem-solving, and sense-making in various domains (Grisot
+et al., 2019; Islind et al., 2019). However, data work is sometimes perceived as a
+burden due to its magnitude, redundancy, and invisibility (Bjørnstad & Ellingsen,
+2019; Cabitza, Ellingsen, et al., 2019; Vallo Hult et al., 2019).
+In order to effectively support cooperative practices in complex domains like
+healthcare, it is essential to make the ecologies of artifacts and data work visible
+to software engineers and IS managers. One way to achieve this is through
+modeling, which plays a critical role in software design and development.
+Enriching modeling with insights about artifact ecology and data from CSCW
+research can help software engineers and IS managers better consider the
+complexity of cooperative practices. Modeling is often used in software
+development to analyze how a system is used (Kramer, 2007). Models provide a
+shared understanding of the system and can be used to identify design flaws and
+catch errors early on, improving the efficiency and quality of the software (Kautz
+et al., 2018). Furthermore, modeling can improve communication and
+collaboration between stakeholders with different technical backgrounds.
+We propose MADRAE (Modeling for Analysis and Design in Regulated
+Artifacts Ecologies) as an extension of the UML component diagram based on a
+telemedicine case study. MADRAE allows for modeling practice-based artifact
+ecology, emphasizing the data work needed in the system. Although there is no
+specific UML diagram for representing artifact ecologies, the component diagram
+is a good candidate for the job. This diagram shows the structure of a set of
+systems or subsystems and can represent the components and artifacts that make
+up an artifact ecology. However, the diagram notation still needs to be extended
+to fully capture the social and cultural aspects of the artifact ecology. MADARE
+extends the diagram to represent the complex and dynamic relationships between
+artifacts, tools, people, and social and cultural norms in collaborative work
+environments.
+Based on a case study in telemedicine, we present the use of MADRAE to
+enable the modeling of practice-based artifact ecology that emphasizes the data
+work required in the system. We present the results of a formative evaluation with
+the head of a general hospital IS department and discuss the benefits and limits of
+our approach and future work for MADRAE.

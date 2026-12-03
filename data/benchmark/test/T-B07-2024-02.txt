@@ -1,0 +1,49 @@
+1. INTRODUCTION
+Graph representation learning has demonstrated tremendous promise
+due to its powerful capability of mining graph structure information
+and data relationships [1].
+Graph convolutional network (GCN),
+a concrete and popular implementation in graph representation
+learning, has been widely used since it fully considers the relation-
+ships between target nodes and neighboring nodes to learn efficient
+node representations. For example, Compact-GCN [2] constructs
+a lightweight GCN architecture, which can perform accurate graph
+convolution for speech emotion recognition (SER). To model dy-
+namic data, L-GrIN [3] proposes a learnable graph structure, which
+is designed to adapt across modalities.
+Despite great progress made in graph representation learning for
+SER, they primarily focused on a static graph constructed on an en-
+tire utterance. This may fail to capture the trivial variation of emo-
+tion in a small region. Moreover, for most previous methods, the
+dominant paradigm to update the node representations is by averag-
+ing the information of neighboring nodes, without considering the
+importance of different neighboring nodes. Although some efforts
+⋆ Corresponding authors: H. Zhao and Z. Zhang (email: {hzhao, zix-
+ingzhang}@hnu.edu.cn).
+The work was funded by the National Science
+Foundation of China under Grant Number 62076092.
+have been made to explore a weighted average approach by con-
+sidering the attention mechanism [4, 5], the calculation process is
+time-consuming and highly computationally complex.
+To address these shortcomings, this paper proposes an adaptive
+graph representation learning model based on dynamically evolved
+graphs. Specifically, we consecutively construct the graphs on a set
+of subsequences segmented by a sliding window, where each node
+of the graph corresponds to a frame (frame-to-node), and extract the
+feature vector of the frame as its node representation. Then, the
+node representation is updated by our proposed matrix calculation
+method. Finally, we construct a learnable graph convolutional layer
+to optimize the graph structure. The contributions of this paper are
+summarized as follows:
+• We introduce a weighted method to update the node repre-
+sentations rather than the traditional methods of averaging
+the information of neighboring nodes, where the weights are
+calculated by the proposed matrix computation based on the
+degree of neighboring nodes.
+• We construct a learnable graph convolutional layer that com-
+bines the graph structure loss and classification loss to jointly
+optimize the graph structure during the training.
+• Experimental results show that our SER model has better per-
+formance than the state-of-the-art (SOTA) graph-based net-
+works and several widely used non-graph-based models on
+the IEMOCAP and RAVDESS datasets.

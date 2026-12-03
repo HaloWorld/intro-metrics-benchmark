@@ -1,0 +1,67 @@
+Introduction
+Persona-aware dialogue systems can improve the
+consistency of the system’s responses (Li et al.,
+2016), users’ trust in the system (Higashinaka et al.,
+2018), and user enjoyment (Miyazaki et al., 2016).
+In constructing persona-aware dialogue systems,
+automatic estimation of persona characteristics’ in-
+tensity is important in two ways. First, if we can
+detect low-intensity utterances of persona char-
+acteristics, inappropriate system responses can
+be prevented.
+Second, the automatic measure
+helps construct the persona’s sample utterance set.
+Two methods for constructing persona-aware dia-
+logue systems include the following: (1) using per-
+sona descriptions (Zhang et al., 2018; Song et al.,
+2019; Majumder et al., 2020; Kim et al., 2020;
+Tang et al., 2023) and (2) sample utterances (Hi-
+gashinaka et al., 2018; Mitsuda et al., 2022; Han
+et al., 2022). In the method using samples, if we
+can ﬁlter out samples not matching the persona,
+the system’s performance will improve. This paper
+presents an evaluation model for Persona charac-
+teristics via Contrastive learning of Linguistic style
+Representation (PersonaCLR), which can measure
+a given utterance’s intensity of the target persona’s
+characteristics. In this paper, the term persona indi-
+cates both real-life individuals and ﬁctional charac-
+ters. PersonaCLR receives the evaluation target’s
+utterance and a target persona’s set of sample utter-
+ances and then returns a score indicating the target
+persona characteristics’ intensity. The model is
+trained by contrastive learning based on the same-
+ness of the utterances’ speaker. Contrastive learn-
+ing enables PersonaCLR to evaluate the persona
+characteristics of a given utterance, even if the tar-
+get persona is not included in training data.
+To the best of our knowledge, there are no public
+datasets for the training and evaluation of mod-
+els to assess the intensity of persona characteris-
+tics in utterances. We constructed and published
+two datasets: the Naro Utterance dataset (NaroU),
+containing 2,155 characters’ utterances from 100
+Japanese online novels, and an evaluation dataset
+based on dialogue scenarios between a user and a
+character in NaroU. We use the dataset to train and
+evaluate PersonaCLR in the experiments. The cre-
+ation of these datasets contributes to the advance-
+ment of research on dialogue systems that mimic
+ﬁctional characters. Additionally, this dataset can
+be utilized for speaker identiﬁcation tasks (He et al.,
+2013; Muzny et al., 2017; Yu et al., 2022) and
+for building persona-aware dialogue systems using
+sample utterances (Han et al., 2022). The evalua-
+tion dataset for this task was also constructed and
+published.
+This study contributes the following: (1) a new
+model for assessing the intensity of target persona
+characteristics in a given utterance that does not
+require retraining or ﬁne-tuning, even if the per-
+sona is not included in the training data; (2) a new
+open dataset including over 2000 character utter-
+ances from 100 Japanese online novels and anno-
+tated human-character dialogue scenarios; and (3)
+a demonstration of the effectiveness of our model
+using a comparison with existing methods and a
+strong baseline involving ChatGPT.

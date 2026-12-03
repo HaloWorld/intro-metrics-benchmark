@@ -1,0 +1,104 @@
+INTRODUCTION
+The availability of commodity mmWave radars in recent years
+has sparked significant research interest [51] into mmWave-based
+Table 1: Review of mmWave Microgesture Recognition
+contact-less gesture recognition for a range of applications in-
+cluding hand hygiene monitoring [14], smartphone control [21,
+41], sign-language detection [32], and so on. A key advantage of
+mmWave technology over cameras is its ability to operate effec-
+tively in challenging environmental conditions such as smoke,
+fog, and darkness, all while preserving user privacy—especially
+in healthcare settings. Compared to other radio technologies like
+WiFi [27, 28], mmWave radars offer higher spatial resolution and
+more precise gesture recognition due to their wider bandwidth and
+co-located Tx-Rx antennas.
+While the proposed system demonstrates comparable perfor-
+mance to RFWash [14] in hand sanitization applications, its primary
+advantages lie in enhanced sensing precision and privacy benefits
+though alternative technologies like acoustic (ultrasonic) sensors
+may provide a more cost-effective solution.
+However, current mmWave gesture recognition works have only
+explored scenarios with high signal-to-noise-ratios (SNR), which
+are typically exemplified by larger Radar Cross Section (RCS) ges-
+tures involving whole arm or leg movements [29] (Macro gestures)
+in longer distances, or with very short radar-subject distances [41]
+that minimize signal path loss. Thus, the gesture recognition ca-
+pabilities of mmWave radars for detecting much smaller gestures
+(smaller RCS/Micro gestures) at longer distances, constituting Low
+SNR Scenarios, have yet to be explored (see Table 1).
+Recognizing gestures from extended distances significantly en-
+hances the scalability and versatility of mmWave radars. This ad-
+vancement allows a single radar unit to serve a larger user base
+while expanding the range of feasible installation sites. It is espe-
+cially advantageous in spacious environments, such as large rooms,
+where close proximity between users and devices is impractical, as
+illustrated in Figure 1. Furthermore, minimizing dependence on a
+dense sensor network not only lowers infrastructure costs but also
+simplifies the integration of gesture recognition technology across
+diverse settings.
+This study examines the use of beamforming
+as a means to enhance gesture recognition in Low SNR Scenar-
+ios. Beamforming enables a radar with a linear antenna array to
+concentrate its radiation in a specific direction by adjusting the
+phases of individual antenna transmitting signals. By concentrating
+the transmitted power towards the gesture performer, beamform-
+ing can improve the SNR compared to non-beamforming scenarios,
+resulting in improved gesture detection performance.
+Figure 1: Environmental and application considerations can
+prohibit a user-facing deployment setup (red) assumed by
+most RF sensing systems. Above is an example of RF-based
+hand hygiene compliance monitoring. We propose BMX that
+uses special processing relying on Tx beamforming) to ad-
+dress a more practical yet challenging deployment setup
+(green).
+Although beamforming is a well-known technique to increase
+SNR in a specific direction and thereby improve gesture sensing
+performance, applying it to mmWave radars can be challenging
+due to the antenna designs used in most commodity devices. These
+radars typically separate their transmit antennas by one wavelength
+(𝜆) to achieve time division multiplexing (TDM) multiple-input-
+multiple-output (MIMO) with independent Tx-Rx channels [10].
+However, when Tx beamforming is used with these devices, this
+large separation (> 𝜆/2) and the limited number of Tx antennas (< 3)
+create side lobes that radiate significant energy towards directions
+other than the target of interest [47]. As a result, the SNR for the
+main beam pointing towards the gesture may decrease, and if the
+energy of the side lobes is not fully utilized, the expected gains
+from beamforming may not be realized.
+BMX introduces Beam Steering and Combining (BSC) to lever-
+age side lobes for enhanced mmWave sensing. By steering multiple
+beams in different directions, even those not directly pointed at the
+gesture performer contribute to useful multipath structures [45].
+This allows the radar to capture gestures from multiple angles, en-
+riching the sensing data. However, combining these beams is com-
+plex due to both constructive and destructive interference. To ad-
+dress this, BMX employs deep learning to intelligently fuse echoed
+signals, outperforming traditional signal processing methods. As
+demonstrated in our evaluation in Section 5, BSC significantly en-
+hances gesture detection accuracy compared to using a single beam.
+The contributions of this paper are summarized below:
+• We propose a novel beamforming-based gesture detection
+system, BMX, suitable for micro gesture detection in Low
+SNR Scenarios using commodity mmWave radars. To the
+best of our knowledge, micro-gesture sensing with mmWave
+radar—particularly with data-driven optimization have not
+been previously investigated, hence BMX represents a hum-
+ble step in this important research direction.
+• We introduce a self-attention based deep neural network to
+intelligently fuse the information from multiple beams to
+further enhance gesture detection accuracy beyond those
+achieved with a single beam pointed to the gesture performer.
+Our model features a novel data augmentation algorithm
+that takes the Doppler shift and multipath into account to
+improve the generalization of the model.
+• We develop a BMX prototype using a Commercial-Off-The-
+Shelf (COTS) mmWave radar and evaluate it with a dataset
+of 12.4 billion analog-to-digital samples representing 7,200
+hand rubbing (using a hand sanitizer) gestures performed by
+ten subjects following the World Health Organization (WHO)
+recommendations for maintaining hand hygiene. Our dataset
+was collected over a long-range, 5x longer than prior works.
+BMX outperforms state-of-the-art approaches by 30-43%
+by combining only two beams. We will release the dataset
+to encourage further research in mmWave gesture sensing
+with beam steering.

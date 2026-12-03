@@ -1,0 +1,93 @@
+INTRODUCTION
+Optimizing graph neural networks (GNNs) performance is a vital
+task of great interest to both academia and industry. As GNNs
+have demonstrated success in extending deep learning to graph
+structures and features, research in this area has advanced rapidly
+in recent years. Various variants of GNN models have been designed
+and explored, leading to significant breakthroughs in fields such
+as chemistry [21], neurology [6], anomaly detection [15, 47], and
+social networks or recommendations [17, 52]. As graph-structured
+data continues to grow, it is becoming increasingly imperative
+to optimize GNN performance to enable real-time analysis and
+decision-making [69, 70].
+One of the important factors in optimizing the performance of
+GNNs is to understand and utilize the density/sparsity nature of
+their input graphs [1, 23]. Real-world graphs commonly exhibit
+community-based structures [19, 44, 54], which can be identified
+using existing community-based ordering tools by grouping sim-
+ilar vertices together in ordinal order [3, 4, 7, 35]. This can result
+in variability in density distribution within the adjacency matrix
+of a single graph, with higher density on the diagonal reflecting
+the edge connectivity within a community, and lower density in
+other locations reflecting the edge connections between communi-
+ties. Additionally, different input graph datasets can have distinct
+density characteristics, with the difference in density between dif-
+ferent graphs potentially reaching several orders of magnitude [30].
+Hence, it is imperative to consider these density characteristics
+while optimizing the performance of GNNs to ensure efficiency in
+training and deployment.
+Previous studies on exploiting the graph sparsity (i.e., low den-
+sity) on the modern parallel GPU platform can be divided into two
+categories based on the granularity of kernel mapping. The first
+category, referred to as full-graph-level kernel mapping, employs a
+single optimized kernel for the entire graph [32, 50, 66]. The second
+category is referred to as block-level kernel mapping. The input
+graph’s adjacency matrix is divided into blocks during preprocess-
+ing. The optimal execution mode for each block is determined based
+on its density. After computation for each block is finished, the re-
+sults are combined for blocks that correspond to the same set of
+vertices [63]. However, these approaches are insufficient to fully
+utilize the graph sparsity for accelerating GNNs. Specifically, the
+full-graph-level kernel mapping disregards the intra-graph density
+distribution. The block-level kernel mapping incurs additional over-
+head in runtime due to the kernel launch and result combination
+processes.
+In this paper, we introduce 𝐴𝑑𝑎𝑝𝑡𝐺𝑒𝑎𝑟, a novel system that ad-
+dresses the challenge of optimizing the performance of GNNs by
+leveraging the unique characteristics of graph density distribution
+with minimal runtime overhead. The system starts by decomposing
+the input graph into subgraphs corresponding to intra-community
+and inter-community based on graph community features in a
+preprocessing stage. We then employ two key components for
+computational optimization. The first component, subgraph-level
+customized kernels, offers diverse kernel formats tailored to the
+specific characteristics with varying densities of individual sub-
+graphs, resulting in more efficient utilization of computational
+resources and a more efficient training process. The second com-
+ponent, the adaptive selector, selects the appropriate kernel based
+on a feedback-driven approach during runtime. This ensures that
+the optimal kernel is used for each specific input graph, further
+improving computational performance and avoiding runtime over-
+head. Based on the innovative design, 𝐴𝑑𝑎𝑝𝑡𝐺𝑒𝑎𝑟 offers a novel
+and effective approach to optimize the performance of GNNs by
+utilizing the unique characteristics of graph density distribution.
+Overall, our work makes the following contributions:
+• We conduct a detailed analysis of the density distribution of both
+intra- and inter-graphs in order to understand their impact on
+the sparsity-based GNN execution approaches.
+• We propose a set of subgraph-level customized kernels, which
+are tailored to the density characteristics of specific subgraphs
+to improve GNNs’ computational efficiency.
+• We introduce an adaptive selector that can determine the best-
+performing kernel based on a feedback-driven approach. This
+GNN Layer 0
+More Layers
+Out
+Aggregate Operator
+Update Operator
+GeMM
+Graph
+Vertex
+Conv
+Topo.
+Features
+ReLU
+...
+Figure 1: GNN general computation flow.
+ensures that the optimal kernel is used for each specific graph,
+further improving performance and reducing runtime overhead.
+• We propose 𝐴𝑑𝑎𝑝𝑡𝐺𝑒𝑎𝑟 to integrate the above optimizations and
+evaluate it against state-of-the-art techniques to demonstrate
+its effectiveness in optimizing GNN performance. Our results
+show that 𝐴𝑑𝑎𝑝𝑡𝐺𝑒𝑎𝑟 significantly improves performance, with
+an average improvement of 1.87× compared to existing methods.

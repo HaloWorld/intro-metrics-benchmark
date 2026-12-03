@@ -1,0 +1,90 @@
+INTRODUCTION
+Deep reinforcement learning (DRL) has emerged as a promising
+technique for building intelligent agents due to its ability to learn
+from and interact with high-dimensional input data. Following
+the work of Mnih et al. [26], which shows that DRL has exceeded
+human-level performance in Atari games, it has been successfully
+used in many real-world applications, including green data cen-
+ters [17], autonomous driving [15] and robotic manipulation [14].
+The commercial success and continuous improvement of DRL
+methods attract adversaries, leading them to look for and exploit vul-
+nerabilities in DRL agents. DRL agents leverage the power of deep
+neural networks (DNNs) to improve agents’ decision-making strat-
+egy, i.e., policy. Therefore, known vulnerabilities of DNNs might
+also be valid for agents’ policies. For example, considerable re-
+search has been devoted to evasion attacks against DRL policies
+using adversarial examples [9, 12, 13, 30, 36], which are generally
+computed for input states that are representations of the environ-
+ment received by the agent. Unlike evasion attacks and related
+defenses [18, 29, 44], few studies investigated the ownership of
+DRL models [3, 6, 21] against model piracy attacks. The high train-
+ing costs of DRLs and their business advantage lead adversaries to
+steal models and redistribute them unauthorized ways. To deter
+adversaries, it is crucial to have the technical means to identify the
+true ownership of illegitimate copies of DRL agents.
+Recently, DNN fingerprinting has been proposed as an own-
+ership verification method [23, 31]. DNN fingerprinting aims to
+identify the inherent properties of the victim (original) model and
+use this information during verification. Current DNN fingerprint-
+ing methods leverage conferrable adversarial examples (CAE) [23]
+or universal adversarial perturbations (UAP fingerprinting) [31], as
+adversarial examples can characterize the DNN decision boundary.
+Conferrable adversarial examples [23] are a subclass of transfer-
+able adversarial examples that can successfully force the victim
+DNN model and its modified versions to make the same wrong
+predictions, but are not transferable to other independently trained
+models. Unlike CAE, UAP [31] obtains universal adversarial per-
+turbations from both victim and suspected models, and produces a
+similarity score using contrastive learning. Both methods are shown
+to be effective and robust ownership verification approaches, but
+adapting them in DRL has challenges. First, both methods query
+suspected DNN models with adversarial version of input samples
+with different labels that are selected from the training set. How-
+ever, this is not possible in DRL due to dynamic environments
+and continuous agent-environment interaction. Therefore, these
+methods require constructing a special verification setup that has
+unconventional environment dynamics and completely changes
+the trajectory of the agent regardless of the task. Second, there is no
+one-to-one mapping between the input states and the correspond-
+ing actions in DRL. This makes fingerprint generation challenging,
+since there is no single optimal action for any clean state and no
+desired incorrect action for any adversarial state either.
+In this paper, we propose FLARE, the first DRL fingerprinting
+scheme designed for discrete reinforcement learning tasks and com-
+bines the idea behind CAE and UAP. The effectiveness of adversarial
+perturbations decreases as they transfer from one DRL policy or
+algorithm to another [12]. This implies that it would be possible
+to find adversarial examples that are not transferable across DRL
+agents. However, using individual non-transferable adversarial ex-
+amples for ownership verification might be impractical due to the
+problems mentioned above. Therefore, FLARE aims to generate
+non-transferable universal masks as fingerprints, which are indepen-
+dent of input states, source actions, or target actions. Fingerprints
+computed by FLARE are instances of weaknesses that are inherent
+in the victim’s DRL policy. FLARE leverages these weak points to
+verify the true ownership of suspected policies. During verification,
+suspected agents receive states modified by applying a universal
+mask from the victim’s fingerprint in a small time window while
+trying to complete their task. FLARE verifies the true ownership
+if the similarity between the actions of the suspected agent and
+the victim agent in the same fingerprinted states is greater than a
+threshold value. FLARE does not change the training procedure,
+and verification can be implemented at any time during deployment.
+Our main contributions are as follows:
+(1) We propose FLARE, the first fingerprinting method to ver-
+ify the ownership of DRL agents used in discrete tasks by
+leveraging non-transferable universal adversarial masks (Sec-
+tion 3). We show that FLARE is an effective ownership veri-
+fication method with no false positives (Section 4.2).1
+(2) We verify the robustness of FLARE against model modifi-
+cation attacks (e.g., fine-tuning and pruning) on 6 different
+DRL agents trained using two different games of the Arcade
+Learning Environment [4]. We also show that well-informed
+adversaries cannot easily evade verification without sacri-
+ficing agent performance, and FLARE is robust against false
+claims made by malicious accusers. (Section 4.3).
+(3) We empirically demonstrate that universal adversarial per-
+turbations generated by minimum-distance methods [27, 31]
+are not good candidates for DRL fingerprinting. These pertur-
+bations are not unique weaknesses of DRL policies by design
+and fail against model modification attacks (Section 5).

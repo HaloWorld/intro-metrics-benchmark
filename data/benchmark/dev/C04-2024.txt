@@ -1,0 +1,29 @@
+Introduction
+Railway scheduling consists in ensuring that a set of trains evolve in a shared
+rail network without collisions, while meeting local or global, absolute or relative
+timing constraints. This problem is notoriously diﬃcult, and even more in the
+case of uncertain or even unknown train speeds, for which the solution needs
+to exhibit (or synthesize) speeds for which the schedule constraints are met
+without collisions. This becomes even more tricky when the schedule constraints
+(specifying, e.g., the time diﬀerence between two events in the network) become
+themselves uncertain or unknown.
+Contributions In this paper, we oﬀer a modeling and veriﬁcation framework
+for railway scheduling in the presence of uncertain speeds, modeled using un-
+certain segment durations. Our railway model is close to that of [KR23] with
+some diﬀerences and simpliﬁcations: we consider a set of trains evolving in a
+shared network made of a double-vertex graph modeling segments and stations.
+Segments have a length and a maximum speed (which can be reﬁned using
+the maximum speed of trains); such lengths and speeds are here encoded using
+traversal durations. Compared to [KR23], we notably extend the model with the
+ability to express uncertain or unknown speeds (and therefore durations). As
+target formalism for speciﬁcation and veriﬁcation, we choose parametric timed
+automata (PTAs) [AHV93], an extension of timed automata (TAs) [AD94] with
+unknown timing constants, allowing to model variability and uncertainty. Our
+contributions are three-fold:
+1. a formal modeling of the train trajectory problem under uncertain speeds;
+2. a translation scheme from our formal model into PTAs; and
+3. a set of experiments to show the applicability of our approach.
+Outline We review related works in Section 2. We recall necessary preliminaries
+in Section 3. We formalize our railway model (and the main problem) in Sec-
+tion 4. Our translation to PTAs is described in Section 5. As a proof of concept,
+we apply our translation to benchmarks in Section 6. We conclude in Section 7.

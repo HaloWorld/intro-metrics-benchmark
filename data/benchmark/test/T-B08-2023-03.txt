@@ -1,0 +1,115 @@
+Introduction
+Multi-label image classification (MLIC) aims to assigning multiple
+labels to objects or attributes present in a natural image. As a funda-
+mental task in computer vision, it is an essential component in many
+applications, such as attribute recognition [32], weakly supervised
+semantic segmentation [22] and automatic image annotation [13].
+In general, distinct from single-label classification, the MLIC task
+faces two main challenges: i) complex intra- and inter-category rela-
+tionships which are hard to be modeled, and ii) various object scales,
+appearances, and layouts which make it challenging to extract image
+semantic information effectively.
+For the first challenge, most existing works model the inter-
+category relationships based on the label co-occurrence dependency.
+∗ Corresponding Author. Email: senith@163.com.
+cls
+cls
+GCN
+(a): baseline
+(b): GCN-base
+The unified embedding space
+Proj(·)
+Proj(·)
+Proj(·)
+Proj(·)
+category prototype
+(c): dual contrastive learning
+active label-embeding
+unactivate label-embeding
+unprojected label-level category prototype
+label-level category prototype
+fork
+person
+chair
+bottle
+wine glass
+Figure 1: Motivation of the proposed dual contrastive learning. (a)
+The baseline methods obtain a feature representation of multiple-
+category blends. (b) GCN-based methods can easily cause overfit-
+ting. (c) With the intervention of category prototypes and contrastive
+learning, our method can obtain discriminative features.
+One popular way [25, 26] adopts Recurrent Neural Networks (RNN)
+or Long Short-Term Memory (LSTM) to model this relationship in a
+joint image-label embedding space, and then the co-occurred labels
+can be predicted sequentially. Another mainstream research [6, 33]
+focuses on utilizing Graph Convolutional Network (GCN) to cap-
+ture label-wise relationships in semantic graphs statically or dynami-
+cally. Although promising results have been obtained, modeling label
+dependency is still difficult due to unreliable co-occurrence statis-
+tics [37].
+For the second challenge, region- and attention-based methods
+show their ability to discover objects with various scales and discon-
+tinuous regions. However, region-based approaches still have some
+drawbacks, e.g., high computational overhead [29] and a large num-
+ber of noisy region proposals [27]. Attention-based methods, such as
+You et al. design cross-modal attention modules with cosine sim-
+ilarity to learning category-related regional features [34]. Zhao et
+al. develop a CAM-based module to generate category-specific ac-
+tivation maps which are further leveraged to convert cross-scale se-
+mantic feature maps into semantic-aware features [35]. Nevertheless,
+the aforementioned methods have the following limitations: i) only
+inter-category relationships (intra-image) are considered, and intra-
+category relationships (cross-image) are ignored; ii) the localized se-
+mantic region or object region lacks discrimination.
+To effectively address these limitations as well as the major chal-
+lenges in multi-label image classification, we propose semantic-
+aware dual contrastive learning (SADCL) strategy, which is be-
+yond image-level contrastive learning [14] in building inter-category
+and intra-category discriminative correlation jointly. To address the
+first challenge, our SADCL constructs contrastive representation
+learning from two aspects, i.e., sample-to-sample and prototype-to-
+sample, as shown in Figure 1 (c). For the former, the semantic-
+aware representations, or label-level visual representations, from
+both intra- and cross-images are contrasted. Since multiple cate-
+gories may occur concurrently in a multi-label image, conventional
+contrastive learning, which only considers intra-category contrastive
+representations from cross-image, is insufficient. Hence, we also add
+inter-category representations from multiple images for sample-to-
+sample contrastive learning, where modeling label correlations is in-
+volved. For the latter, we introduce visual prototypes and produce
+sample pairs from label-level visual representations and their cor-
+responding prototypes. The visual prototype of one category pre-
+serves representative information of this category and can be viewed
+as a faithful category agent. The prototype-to-sample contrastive
+learning contributes to enlarging/decreasing the similarity between
+positive/negative label-level visual representations and their proto-
+types for each image. Note that we use the same project head for
+both contrastive learning, so the learned representations are in a
+unified embedding space. In addition, to handle the second chal-
+lenge, we model the context relationship among multiple objects
+and scenes at the front end of the framework, and generate an ini-
+tial label-level visual representation with abundant semantic infor-
+mation through transformer autoencoder with multi-head attention
+mechanism. Then, the above dual contrastive learning is integrated
+to further optimize the label-level features in the unified embedding
+space, so as to obtain the more discriminative semantic-aware repre-
+sentations of an image.
+Overall, in our method, discriminative label-level visual represen-
+tations have the following characteristics: i) they are derived from
+local discriminative regions of objects, ii) in the unified embedding
+space, negative label-level visual representations are more discrim-
+inative against associated category prototypes than positive ones,
+and iii) label-level visual representations are largely distinct between
+each category-pair with low co-occurrence, while similar between
+that with high co-occurrence.
+Our contributions can be summarized in three-fold:
+• We propose a novel Semantic-Aware Dual Contrastive Learn-
+ing framework named SADCL for multi-label image classification,
+effectively learning more discriminative feature representation.
+• Compared with class activation mapping (CAM), we leverage
+Semantic-Aware Representation Learning to accurately and easily
+locate the label-related image regions.
+• Experiments on five challenging large-scale public datasets
+(MS-COCO, PASCAL VOC 2007&2012, NUS-WIDE, and Visual
+Genome) show that our proposed method is effective and outper-
+forms the state-of-the-art methods.

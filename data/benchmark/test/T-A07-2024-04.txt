@@ -1,0 +1,118 @@
+Introduction
+The importance of video compression techniques is driven by the
+need to efficiently store and transmit an ever-growing variety of
+video content. However, conventional video compression standards
+(e.g., H.266/VVC [7]) rely on manually designed modules that may
+no longer suffice for contemporary requirements. In recent times,
+Neural Video Compression (NVC) techniques [30] that are opti-
+mized end-to-end with advanced neural modules have reached
+performance levels comparable to those of traditional codecs.
+Despite achieving significant success, there are still some limi-
+tations to NVC in practical coding applications. The primary chal-
+lenge is generalization, as most existing NVC models struggle to
+perform adaptively across different coding contents. This issue
+arises because most pre-trained NVC models are often optimized
+for a specific expected rate-distortion (RD) cost within a certain
+domain (e.g., online video resource [53]), leading to a notable do-
+main gap when applied to cases outside the training domain (e.g.,
+medical volumetric images). To mitigate the issue of such domain
+gaps, several content-adaptive methodologies [8, 15, 25, 27, 40, 43,
+47, 48, 50, 52, 55, 57, 60] have been introduced in the field of neural
+image compression (NIC). Many approaches involve updating the
+parameters of the encoder neural modules (i.e., online-updating
+strategy) to generate quantized compressed features with improved
+rate-distortion values. Such enhancement significantly boosts com-
+pression performance across various testing scenarios.
+Conversely, adopting the direct migration of update strategies
+from NIC to NVC frameworks still seems impractical. A primary
+obstacle lies in the evolution of NVC architectures, which now
+incorporate extensively complex modules [12, 28–30] with mil-
+lions of parameters on the encoding side. Some early studies [36]
+have explored online-updating all parameters on the encoding side
+mirroring strategies used in content-adaptive NICs. Though it ini-
+tially yielded performance gains in early light-weight NVC frame-
+works [37], applying such updates to the intricate architectures
+of contemporary NVCs will result in immense computational de-
+mands for encoding. Recent investigations [46] have also explored
+updating solely the encoding components of motion to circumvent
+the necessity of optimizing all encoding-side parameters. However,
+given that motion usually represents just a minor portion of the
+total bit-rates, confining updates to merely motion components
+substantially limits the scope for performance enhancements.
+Another challenge limiting the effectiveness of content-adaptive
+NVC is error accumulation. Video compression heavily relies on
+temporal redundancy. i.e., the compression performance of the cur-
+rent frame is greatly dependent on the reconstruction quality of
+the previously compressed frame. However, the online updating
+† Zhenghao Chen and Dong Xu are corresponding authors.
+Email: zhenghao.chen@newcastle.edu.au, dongxu@hku.hk
+strategy, which aims to optimize the rate-distortion value, could
+simultaneously minimize both bit-rate and reconstruction quality
+for current coding frames. This might negatively impact subsequent
+coding frames through increased error accumulation. Such a dy-
+namic underlines the difficulty of achieving both high compression
+performance and maintaining quality across frames.
+To tackle the aforementioned challenges, we propose a novel
+content-adaptive NVC method, termed Group-aware Parameter-
+efficient Updating (GPU). First, leveraging the breakthroughs in
+Parameter-Efficient Transfer Learning (PETL) [13, 18, 20] across var-
+ious vision and language tasks, which demonstrates the efficiency
+of adapting a pre-trained model to new domains by fine-tuning a
+minimal set of parameters, our approach incorporates a low-rank
+adaptation style [21] module, namely encoding-side adapters. These
+adapters are ingeniously crafted to stimulate specific components
+within the comprehensive encoding modules. By focusing opti-
+mization efforts on these adapters, which constitute a significantly
+smaller portion of the encoding modules’ parameters, we can then
+streamline optimization and reduce costs dramatically. Moreover,
+we delve into innovative ways to integrate these adapters into the
+NVC framework, exploring both serial and parallel configurations.
+The serial adapter is strategically placed immediately after a module,
+enhancing its processing, while the parallel adapter is woven into
+the module through a skip-connection layout, offering a blend of
+original and adapted processing pathways. Combining such strate-
+gic placements of adapters allows for the modification of less than
+8% of the parameters in our encoding module, markedly boosting
+compression efficiency with minimal modification.
+Second, to mitigate error accumulation, we introduce a group-
+aware optimization strategy. This method diverges from previous
+methods [4, 36, 46, 48], which concentrated on updating a narrow
+sequence of consecutive frames. Instead, our approach considers
+the entire Group of Pictures (GoP) during the updating process.
+Specifically, when compressing an individual frame, we optimize
+the entire GoP, which it belongs, to minimize the errors in individual
+reconstructed frames. Furthermore, to circumvent the significant
+computational demand that group-based updating could impose
+on the processing of high-resolution videos, we implement a patch-
+based GoP updating strategy. It spatially segments each GoP into
+multiple patch-based GoPs, which will be updated sequentially.
+In general, this approach ensures that the updates made to this
+framework do not adversely impact the predictive coding process
+of other frames within the GoP, thus maintaining the integrity and
+efficiency of the compression across the entire group.
+By integrating two above strategies, we incorporate our GPU
+into the latest NVC framework [30], significantly improving its
+coding performance across six most representative standard video
+compression benchmarks, UVG [2], MCL-JCV [51] and HEVC [45]
+Class B, C, D and E datasets. Moreover, to validate the adaptability
+of our content-adaptive method in various contents, we also test it
+on compressing a medical volumetric image benchmark, ACDC [6],
+which serves the most important cardiac diagnostics dataset with
+sequential MRI slices. Our framework not only outperforms tra-
+ditional video codecs, such as H.266/VVC [7], but also surpasses
+previous content-adaptive NVC methods [36, 46] in performance
+on video benchmarks and adaptability on medical benchmark. Our
+contributions can be summarized as follows:
+• Introduction of encoding-side adapters inspired by Parameter-
+Efficient Transfer Learning, optimizing a minimal set of pa-
+rameters by using low-rank adaptation strategy to adapt
+pre-trained models to new domains efficiently.
+• Implementation of a group-aware optimization strategy to
+mitigate error accumulation by considering an entire GoP
+during online updating, ensuring consistent and improved
+predictive coding performance across frames.
+• Integration of our approach to enhance the coding perfor-
+mance of the latest NVC methods, demonstrating superior re-
+sults over both traditional video codecs and existing content-
+adaptive NVC methods across six key video and one medical
+volumetric image compression benchmarks.

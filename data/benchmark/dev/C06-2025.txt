@@ -1,0 +1,65 @@
+Introduction
+There are many models for formalizing multiple software components interacting with each
+other. E.g. in [11], smart contracts are modeled using interface automata [5]. The classic
+question for interface automata is to check if there exists a mediator (that can buffer method
+calls among the participants) such that there are no unanswered method calls [5, 10]. In [1],
+smart contracts are modeled in the Behavior Interaction Priority (BIP) framework, which
+are finite state machines (FSMs) interacting via ports. The smart contracts in [1] are part
+of a supply chain for crude oil, and the goal is to model check properties such as “once the
+point-of-sale receives the oil batches from a vendor, the payment must be triggered”. This is
+a typical temporal property saying one event must be followed by another.
+FSMs in the BIP framework can exchange data in the form of arguments passed to
+method calls. We work with a model that also allows exchange of data (for example, an
+integer indicating the amount to be paid), but using synchronized transitions as in interface
+automata. In [1], control flow can be influenced by conditions such as “if the production at a
+vendor site is more than a specified limit, send an alert”. We model these using guards on
+transitions, which comprise of linear order constraints on the data exchanged. The value
+that is exchanged thus influences which branches can be taken by the control flow. The
+interoperability problem is to check if the values can be generated in such a way that the
+control flow remains within a specified set. The set is specified by Constraint Linear Temporal
+Logic (CLTL), an extension of LTL that can check linear order constraints on data values. In
+the above supply chain example, this can check if there exists a value for the daily production
+limit such that vendor and point-of-sale work together ensuring that there is always enough
+inventory.
+We benefit from game theoretic foundations of interface automata. To tackle the interop-
+erability problem, we design a game between two players, system and spoiler. system
+tries to choose values of the exchanged data (restricted to integers here) so that branches
+of control flow that can potentially violate the specification are disabled. spoiler tries
+to pick out branches in the enabled part of control flow that can potentially violate the
+specification. If system has a winning strategy, it provides integer values that will ensure
+that the specification is always met in all enabled branches of the control flow.
+One difficulty that needs to be overcome is that branches in which the game can proceed
+depends on choices system makes from an infinite domain (integers). We handle this by
+designing an abstraction that reduces the game to a finite one, while still maintaining enough
+information about existence of winning strategies. The high level idea of using abstraction
+to reduce infinite domains to finite ones is a known technique [7, 3, 2, 8]. But designing the
+abstraction must be done carefully so that peculiarities of the original model are correctly
+reflected in the resulting finite symbolic model. Our first contribution is coming up with a
+model that is expressive enough to specify interesting properties. An example is given in
+Section 4. Our second contribution is designing an abstraction [definition 19] such that the
+resulting finite symbolic model meets two goals. First, it is equivalent to the original model
+wrt the existence of winning strategies [Lemma 24]. Second, it can be solved by adapting
+known techniques [[3], Lemma 23].
+Suppose the participants do not know each other’s configurations and we need to check
+if they can still generate values based on the imperfect information they have. It turns
+out that if each participant sends integer values regularly, they can communicate their
+configuration information by encoding it in the integers they generate, thus communicating
+their configuration information to other participants and reducing it to the perfect information
+case. This trick will fail in other cases. It would be interesting to identify interesting fragments
+of the other cases where the interoperability problem makes sense.
+Related work.
+In [10, 14], interface automata are extended with registers to handle data like
+we do here. But there, data values can be compared only for equality and its negation while
+we have linear order. Also, [10, 14] only consider specific safety properties; we allow properties
+expressible in CLTL. In [8], synthesis problem for specifications given as register automata
+over linearly ordered data domains (including Z) are studied. They prove decidability for
+the existence of a winning strategy for one-sided games, where one of the players operates
+over a finite alphabet and the other manipulates data. The concrete game which we use to
+model the interoperability problem here is similar to such a one-sided game as even over
+there, one of the players can only choose from a domain while the other can choose integer
+values. Also, we use techniques similar to theirs in order to deal with abstraction of the
+register values by tracking constraints between them and checking for the feasibility of such
+constraint sequences. However, synchronization between register automata is the central
+theme of our model and specification is based on a logic. In [8], register automata are used
+as specification mechanisms. Our techniques involve a combination of qualititative and
+quantitative specifications. Energy games [6, 4] provide a foundation for many such models.

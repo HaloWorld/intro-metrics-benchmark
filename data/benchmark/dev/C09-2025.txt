@@ -1,0 +1,125 @@
+INTRODUCTION
+Text editing on smartphones is extremely challenging for blind
+users, often accounting for more than 50% of the difficulties they
+encounter while using mobile devices [26, 43]. Although screen
+readers (e.g., TalkBack for Android and VoiceOver for iOS ) are
+valuable accessibility tools that are often used for smartphone inter-
+actions, they are limited to reading text aloud. Editing text, which
+involves navigating to and modifying the text, is laborious and slow,
+especially because of the lack of visual cues [5, 9].
+The difficulties in text editing are further exacerbated in the mo-
+bile context. A blind person often needs to use both hands to edit
+text since it requires touchscreen interactions. This is extremely
+challenging to perform when walking, when traveling in public
+transport, or while holding a dog or a cane with one hand. Of
+course, many blind people use voice for text input—voice input is
+hands-free and does not need any contact with the phone. How-
+ever, voice input introduces numerous errors, and correcting these
+errors still requires touchscreen interactions. While voice-only text
+correction is possible, it presents significant challenges on mobile
+devices, particularly for precise cursor positioning and efficient
+error correction [19, 24, 38]. Simply re-dictating sections is also
+inefficient and can introduce new mistakes.
+Instead, we introduce GestureVoice, a multimodal assistive tech-
+nology that enables a smartphone screen-free text editing experience
+by combining hand gestures with voice commands (see Figure 1). A
+blind person using GestureVoice can edit a text message on-the-go
+even without removing their phones from their pockets and with-
+out any contact with their smartphone (hence the term screen-free).
+The enabling technology is a smartwatch-based gesture recognition
+algorithm that can accurately detect hand gestures using sensors
+captured from a smartwatch. Smartwatches are becoming increas-
+ingly popular [14, 28, 29] and many blind people own smartwatches,
+which means the user does not have to carry any additional custom
+device for gesture recognition. Khanna et al. [28] found that over
+70% of their user study participants owned a wearable device. Other
+studies [1, 25, 54] have corroborated this trend, reporting that blind
+users favor wearable devices for everyday interactions. In our own
+user study with 8 blind participants (§3) we found that 6/8 users
+own a smartwatch and regularly use it for quick interactions.
+As a first step, we conducted a preliminary user study with eight
+blind people to understand how participants input and edit text.
+Seven out of the eight participants primarily used voice for text
+input, with 6 participants also supplementing voice with keyboard-
+based text entry. However, all participants used touchscreen-based
+I will come at
+11 am.
+When are
+you coming?
+I come
+at 11
+am.
+Watch gestures to navigate
+Voice
+to the error location
+GestureVoice enables
+recognition error
+Smartphone Screen-free Text Editing
+GestureVoice
+Insert will
+I will
+I come
+come
+at 11
+at 11
+am.
+am.
+Voice command to
+Corrected
+make the edits
+Text
+Figure 1: GestureVoice enables screen-free text editing for blind users.
+text editing and found text editing and correction to be extremely
+challenging. Participants required an average of 4.5 minutes to
+correct textual errors in a single sentence.
+The key challenge in text editing for blind users is in navigat-
+ing the cursor to the error location, especially in the absence of
+visual cues. These steps involved (i) choosing the right navigation
+granularity and (ii) positioning the cursor at the error location,
+which were both challenging. Many blind participants, particularly
+those using Apple devices, rely on the rotor [3] to choose the gran-
+ularity. The rotor is a context-dependent wheel of commands that
+helps choose the navigation granularity— sentence-by-sentence,
+word-by-word, or character-by-character. While the rotor function-
+ality is useful for text editing, interacting with the rotor requires a
+non-standard two-finger twisting gesture on the screen (Figure 2),
+which is cumbersome. Participants found rotor interaction to be an
+average of 3.38 difficulty on the Single Ease Question (SEQ) rating
+scale of 1 to 7, where 1 is difficult and 7 is easy (see § 3.2). Our study
+shows that navigation alone accounts for 3.28 minutes of the total
+4.5 minutes editing time for a single sentence, making rotor a major
+bottleneck in the text correction process for blind users.
+GestureVoice introduces two gesture-based techniques to effi-
+ciently navigate the cursor at the error location. First, GestureVoice
+decouples the rotor functionality from its interaction modality. Ges-
+tureVoice uses a simple, intuitive mid-air hand gestures (e.g., circle
+gesture) performed with the watch-wearing hand to allow the user
+to easily switch navigation granularity (character, word, sentence),
+replacing the awkward two-finger twist gesture used by rotors. Our
+evaluation shows we can detect this mid-air circular gesture with a
+high accuracy of 97.5%, enabling robust contactless interaction.
+Second, GestureVoice introduces an adaptive cursor navigation
+so that the user can modulate the movement towards the error
+location, instead of moving to the error location step-by-step. Users
+rotate the crown of the watch (physical dial on the side of a watch)
+with desired speed that determines how quickly they move through
+the content. A fast spin jumps quickly across multiple steps, while
+a slow turn allows for precise, fine-grained control—ideal when the
+error is nearby. This dynamic interaction makes navigating to the
+error location faster and smoother.
+GestureVoice combines the gesture-based navigation with voice
+commands for text editing. The user can use simple voice com-
+mands issued via the watch microphone (e.g., "delete," "insert [text],"
+"replace [text]," "spell," "bold") to execute the desired edit, leverag-
+ing the speed of voice for the action itself. Figure 1 illustrates the
+approach of screen-free text editing for blind users.
+We present the design, implementation, and rigorous evaluation
+of the GestureVoice system. Our evaluation shows that GestureVoice
+screen-free text editing approach reduced the task completion time
+for blind users by 53.80% when compared to the screen reader-
+based editing. For context, editing a document with 10 errors would
+require approximately 17 minutes with traditional screen readers
+but only about 6.5 minutes when edited with GestureVoice. Sub-
+jective evaluation shows that GestureVoice significantly enhanced
+editing efficiency while reducing cognitive load and improving
+intuitiveness among the users.

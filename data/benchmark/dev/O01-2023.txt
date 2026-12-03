@@ -1,0 +1,51 @@
+I. INTRODUCTION
+I
+NTERNET of things (IoT) systems are often employed to remotely monitor the evolution of a processes of interest. An
+example is provided by wireless sensor networks, deploying a large number of battery-powered, low-complexity devices
+that report acquired measurements to a collecting unit for tracking, control or actuation. Applications are broad, including
+environmental and industrial monitoring, asset tracking, smart city and cyber-physical systems. In these settings, maintaining an
+accurate perception at the monitoring end is not trivial, as often devices transmit information relying on uncoordinated (random)
+access protocols over a shared channels. This is the case, for instance, of LoRa [1] or Sigfox [2] networks, implementing simple
+variation of the ALOHA scheme [3] that render communications prone to packet losses due to collisions.
+In order to properly capture the performance of remote monitoring systems, a number of novel metrics have been introduced
+in the past few years. In this respect, a pioneering role has been played by the age of information (AoI) [4], [5], which
+evaluates how old is the latest information available at the receiver regarding a process of interest. AoI has proven to be
+an excellent proxy to characterize some fundamental design trade-offs [6], jointly depending on both the frequency at which
+sources generate updates and on the time it takes for such messages to cross the network and reach the final destination. On
+the other hand, the metric solely focuses on timeliness, and is oblivious on the actual state of a process. To overcome this
+gap, alternative indicators that capture the reliability of the estimate at the monitor can be considered. Among them, the age
+of incorrect information (AoII) [7] introduces a penalty which grows over time only if the knowledge at the receiver is not
+deemed accurate, and can be complemented by tackling different flavors of reconstruction errors [8]–[10]. Along a similar
+line, information theory-inspired metrics have also been considered [11]–[13], focusing on the uncertainty at the receiver side
+through the notion of entropy. Notably, while a good level of understanding has been reached leaning on these concepts for
+point-to-point links and coordinated multi-access networks, somewhat less attention has been devoted to the practically relevant
+setup of uncoordinated access channel contention. Early results have been obtained for AoI [14]–[23], and have recently been
+extended to AoII [24], [25] and to the notion of state-estimation entropy [13].
+Taking the lead from this, we further explore in this paper the design of random access protocols for remote source monitoring,
+considering a set of devices that sense independent processes, modelled as two-state Markov chains, and report to a common
+receiver via a slotted ALOHA channel. In particular, we focus on the case in which one of the two states is a critical one and
+is visited sporadically. In practice, knowing when the system is in such state might be of paramount importance and possibly
+require some action in response. Accordingly, we consider as system performance the probability of false alarm events, in
+which the monitor erroneously assumes a critical condition for a source, and detection events, i.e., a visit to the critical state
+is correctly identified. For this setup, we study a family of access policies in which the probability that a terminal transmits an
+update at a given slot depends on the past and current state of the observed source. Moreover, at the receiver side we consider
+two different approaches to estimate the state of remote sources based on the channel output. On the one hand, we consider a
+simple approach, dubbed decode and hold, in which the current estimate is only updated upon reception of a new status update
+from the source of interest. On the other hand, a maximum a posteriori solution is considered, which leverages the knowledge
+of source statistics, channel access policy and network cardinality to perform an estimation based on past and present channel
+q01
+1 − βq01
+0
+1
+βq01
+Fig. 1. Two-state Markov chain describing the evolution of a source.
+outputs. In both cases, we provide an analytical characterization of false alarm and detection probabilities, and optimize the
+channel access policies’ parameters. The study reveals interesting and non-trivial insights, clarifying how tying the channel
+access policy to source evolution can significantly enhance the performance of remote monitoring systems, and thus providing
+design criteria that depart from the ones well-known for throughput and AoI optimization.
+Notation:
+We denote discrete random variables (r.v.s) and their realizations with capital and lowercase letters, respectively, e.g., X,
+x. The probability mass function of a r.v. is indicated as P(x), and the probability of an event as P[X = x]. For a discrete-
+time, finite state Markov chain, we denote the one-step transition probability between state i and j as qij, and the stationary
+probability of state i as πi. Moreover, for a discrete-time stochastic process Yn, n ∈ N, the random vector [Y1Y2 ...Yn] is
+indicated as Y n, and its realization as yn.

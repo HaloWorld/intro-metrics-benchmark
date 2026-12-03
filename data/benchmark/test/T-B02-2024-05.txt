@@ -1,0 +1,108 @@
+INTRODUCTION
+Federated learning (FL) was first introduced in [15] as a new ma-
+chine learning paradigm where the task of model training is car-
+ried out in a decentralized structure so as to maintain data pri-
+vacy among the participating entities. Since its emergence, it has
+been extensively used in a variety of real world applications such
+as banking applications, healthcare applications, human mobility
+predication and recommendation systems where data privacy is
+critical [7, 12]. As such, FL is also increasingly becoming popular in
+mobile/IoT networks and mobile edge computing as a private and
+secure method of leveraging data produced by mobile/IoT devices.
+A typical FL model consists of a parameter sever (PS) along with
+several clients each with a local dataset and their collective goal is
+to train the global model at the PS without explicitly revealing their
+local data to the PS. This is achieved through multiple communica-
+tion/training rounds between the PS and the clients where at the
+beginning of each round, the PS broadcasts its model weights to
+the clients and then each client computes a local gradient based on
+the broadcasted global model. These local gradients are then sent
+back to the PS where they are aggregated and used to update the
+ulukus@umd.edu
+global model. This process is repeated until the global model at the
+PS has converged. This technique is often referred to as federated
+averaging (FedAvg) which was proposed in [9, 15] and shown to
+converge under the assumptions that the client participation is
+uniform and data is uniformly distributed among all the clients
+(i.i.d. data distribution across clients).
+However, in many practical applications, the client datasets are
+non i.i.d., computation resources of clients are not uniform and
+network connectivity is unreliable, leading to non-uniform client
+participation. To this end, there have been many iterations of Fe-
+dAvg in recent years. The convergence of the FedAvg algorithm
+under non i.i.d. data distributions was explicitly studied in [13]
+under the settings of full and partial client participation where the
+authors show that even under data heterogeneity FedAvg achieves
+convergence with an appropriately chosen decaying learning rate.
+In addition to data heterogeneity among clients, another key
+challenge that arises in the FL models, is the presence of stragglers
+among clients. If the FL model waits for all clients before updating
+the model, then the round duration would be dominated by the
+stragglers. One way to mitigate the straggler issue is to update
+the global model in an asynchronous manner [19, 20]. However,
+in this case, the aggregation of delayed gradients must be handled
+appropriately [11]. Another simple but effective technique is to
+terminate the training rounds based on a reporting deadline [4, 25].
+As a result of many iterations and variants proposed over the
+years, it has become a significant challenge to configure a FL system
+to attain optimal performance with minimum resource wastage
+under a heterogeneous environment. It is common to select a por-
+tion of clients as learners for each round, and a reporting deadline
+to improve the efficiency of the system [2]. System developers of-
+ten rely on trial and error experimental strategies to determine
+appropriate values for these hyper-parameters. However, inaccu-
+rate hyper-parameters can lead to significant resource wastage and
+lower model performance [24]. For example, if clients are not able
+to complete a local training round before the reporting deadline
+due to low computation resources of clients and/or network de-
+lays, scarce resources will be wasted at client devices. Especially
+in mobile/IoT networks, where every bit of resources at devices is
+paramount, such inefficiencies must be avoided.
+In this paper, we deduce fundamental relationships among model
+performance and resource heterogeneity with the aim of minimiz-
+ing the resource wastage and communication cost, while maintain-
+ing an acceptable level of performance which often is determined
+by the convergence of model and the time for convergence. In order
+to quantify the performance of the FL framework, we propose to
+utilize the average age of clients (AoC) at PS.
+The average age of information (AoI) was introduced in [8]
+as a metric to measure the timeliness of communication systems
+[1, 17, 23]. The importance of timeliness in FL was addressed in [3]
+where they consider exponential waiting times between client avail-
+ability windows. This was later extended by [16] to an asynchro-
+nous hierarchical FL system. In this work, we show that through
+convergence analysis, for the FL model considered, AoC is in fact
+a direct quantifier for model performance. In particular, we show
+that the average AoC of users appears explicitly in the theo-
+retical convergence bound, and therefore, can be used as a metric
+to quantify the convergence of the global model. That is, we show
+that lower average AoC leads to faster convergence. Therefore, the
+aim of our work is to find a good FL scheme that achieves timely
+communication with the clients and at the same time minimizes
+the resource wastage and communication costs incurred.
+To summarize our contributions:
+• We introduce age of clients (AoC) as a metric to quantify the
+model performance and show that when the total number
+clients is comparably larger than the number of learners in
+each training round, the average AoC at PS is directly related
+to the model performance in terms of the deviation from the
+optimal point (optimality gap) and time for convergence. In
+particular, we prove through theoretical convergence analy-
+sis and numerical validation, that lower AoC leads to better
+model performance.
+• We propose metrics to quantify resource wastage and com-
+munication costs and provide analytical expressions to com-
+pute them for a given FL model. These cost metrics along
+with the age metric are used to find optimal hyper-parameters
+𝑀 and 𝑇 that are required to attain the desired levels of re-
+source efficiency and model performance.
+• We develop two resource efficient schemes: (i) age weighted
+update, and (ii) aggregated gradient update; that can be im-
+plemented in the presence of heterogeneous clients distri-
+butions. Through numerical results, we show that the in-
+troduced schemes help mitigate issues arising from biased
+or adversarial clients. Numerical results show that there is
+a significant performance gain when using age weighted
+updates compared to a conventional FedAvg update when
+the number of clients with biased datasets is high for the
+considered FL model.

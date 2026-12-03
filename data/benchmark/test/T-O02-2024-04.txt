@@ -1,0 +1,61 @@
+I. INTRODUCTION
+In recent years, Federated Learning (FL) [1] has emerged as
+a promising privacy-preserving learning paradigm that enables
+multiple clients to collaboratively train Machine Learning
+(ML) models without sharing their data. FL is particularly
+advantageous in scenarios where data privacy is a significant
+concern, such as in healthcare [2], [3] and finance [4], [5]. As
+a result, it has been widely applied in various applications due
+to its efficiency and privacy-preserving properties. Despite its
+advantages, FL faces challenges in accurately evaluating the
+system’s robustness. This difficulty arises primarily from the
+vulnerability of ML models used by the global server and
+clients in FL to adversarial attacks. This issue stems from
+that ML models can produce vastly different predictions for
+††Corresponding author.
+§The first and second authors contributed equally to this research.
+inputs that the human eye can not distinguish due to small
+adversarial perturbations [6]. To ensure the robustness of ML
+models, certified accuracy [7], [8] is a concept used to measure
+their robustness. Certified accuracy guarantees that a certain
+percentage of the model’s predictions will remain correct even
+if the input data is perturbed within a specified radius.
+For FL systems, the Volume-based Weighted-sum (VW)
+method [9] is a potential approach for evaluating the certi-
+fied accuracy of a global model. This method combines the
+certified accuracy of individual clients, weighted by the size of
+their respective test datasets. While this approach effectively
+preserves the privacy of each client’s data, it faces significant
+challenges in generalizability. Specifically, VW struggles to
+maintain accuracy and reliability when client data is highly
+heterogeneous, a scenario frequently encountered in real-
+world FL applications. In such situations, VW leads to less
+reliable evaluations of the global model’s performance. To
+address these limitations, we propose FedCert, which more
+accurately evaluates the global model’s certified accuracy by
+solving convex optimization problems. The proposed method
+considers each client’s certified accuracy and class distri-
+bution to provide a comprehensive and reliable assessment.
+Additionally, to address the Non-IID nature of data in real-
+world scenarios, we introduce a client grouping algorithm that
+mitigates variability in client data and enhances the reliability
+of the evaluation process. By addressing these challenges, we
+aim to improve the robustness and reliability of FL systems
+against adversarial threats, providing a foundation for more
+secure and trustworthy FL applications.
+In this study, we take the first step towards evaluating
+certified accuracy in FL. We make contributions on both
+theoretical and experimental fronts, as follows:
+• We perform a theoretical analysis of the current limita-
+tions in evaluating certified accuracy in FL and provide
+proof for our motivation.
+• We propose a method named FedCert to evaluate the
+certified accuracy of FL systems. The proposed method
+approximates the certified accuracy of a global model
+based on the certified accuracy and class distribution of
+each client. Additionally, we introduce a client grouping
+method to ensure reliable certified accuracy during the
+aggregation step of the approximation algorithm.
+• We conduct comprehensive experiments on the well-
+known CIFAR-10 and CIFAR-100 datasets across various
+scenarios to evaluate the effectiveness of FedCert.

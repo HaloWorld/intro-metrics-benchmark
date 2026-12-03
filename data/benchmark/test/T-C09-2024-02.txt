@@ -1,0 +1,96 @@
+INTRODUCTION
+Robots are increasingly being designed to aid end users in com-
+pleting day-to-day tasks. These robots arrive with autonomous
+∗Both authors contributed equally to this research.
+Yuna Hwang∗
+University of Wisconsin–Madison
+Madison, Wisconsin, United States
+yunahwang@cs.wisc.edu
+Bilge Mutlu
+University of Wisconsin–Madison
+Madison, Wisconsin, United States
+bilge@cs.wisc.edu
+␖␕␔␓␕␒␑␎␕␝␞␕␝␐␝␙␗␒␗␚␔␙
+␔␏␎␜␛␝␐␗
+␛␚␙␘␝␗␙␖␕␛␚␔␕␚␓␛
+␒␑␐␏␛␏␞␝␛␏␙␕␚␛␔␎␔␕
+␎␞␘␖␝␐␐␏
+␓
+␓
+␛
+␚␙␞␘␗
+␙␗␛
+␎␛␍␝␐␐␏
+␈
+␗␜␛
+␇
+␚␙␞␘␗
+␚␙␘␗␖␛␕
+␔␙␓␙␕␜␒␑␐␐␏
+␖␕␔␓␕␒␑
+␐␏␙␗␛␝␐␚␐
+␛
+Figure 1: We investigate end-user experience with on-the-fly
+robot end-user programming using Tabula, a state-of-the-art
+open-source research prototype. Right: An experimenter us-
+ing speech and touch input to program a robot to put toys
+away in a toy chest. Left: A visual representation of the gen-
+erated program by a study participant (P5).
+capabilities, yet they still require input from end users about which
+tasks must be completed and any contextual details surrounding the
+task. End users could include residents with robots in their private
+homes [45], shopkeepers with robot assistants to aid customers
+[60], caregivers with robots to assist in providing care to residents
+[63], and many more examples. In each of these scenarios, the end
+user may need to communicate to the robot a task for it to complete
+on the fly, i.e., spontaneously, easily, and rapidly. To address this
+need, researchers have created various end-user programming (EUP)
+tools to allow end users to create interactions with robotic systems
+without extensive technical knowledge [1]. Specifically, EUP tools
+produce robot programs, which traditionally consist of sequences
+of actions for the robot to perform in order to complete a task.
+Methods, techniques, and tools that facilitate rapid and intu-
+itive robot EUP are rapidly proliferating (see Ajaykumar et al. [1]
+for a detailed review of robot end-user programming), including
+tools that better capture user intent [e.g., 16], automatically syn-
+thesize programs given high-level user input [50], or contextualize
+programs within the user’s environment [32]. EUP tools that incor-
+porate multimodal inputs [e.g., 24, 52, 53, 64] often combine various
+methods and techniques in an effort to create a more intuitive and
+natural on-the-fly EUP experience.
+Despite recent advances in EUP tools for robot programming,
+their full potential and impact remain unknown. A rich understand-
+ing of user experience with state-of-the-art EUP tools is missing, as
+these advanced EUP systems have yet to find real-world use and the
+research literature lacks deep understanding of use patterns, user
+experience, and limitations of these systems. As a result, very little
+is known about how these tools might be used by end users. In-
+creasingly sophisticated methods and techniques that deviate from
+traditional programming paradigms require further exploratory
+user studies to contextualize the technical advances within end
+user needs and experiences.
+Therefore, to help close this gap, we conducted an in-depth
+exploratory evaluation using a state-of-the-art on-the-fly EUP pro-
+totype called Tabula [52]. Tabula is an open-source EUP prototype
+tool that we developed previously (see Porfirio et al. [52]). It facili-
+tates on-the-fly robot programming by combining multimodal input
+that enables end users to express task intent with a program syn-
+thesis technique that automatically completes missing elements of
+a program. Using Tabula as a medium for creating robot programs,
+we investigate the following research question.
+• RQ: What are end users’ experiences with on-the-fly robot
+programming?
+To answer this question, we trained 21 participants to use Tab-
+ula and instructed each participant to create robot programs for
+three structured robot scenarios and one open-ended robot scenario.
+Specifically, we consider how end users approach the on-the-fly
+robot programming process through an in-depth exploratory eval-
+uation of Tabula’s key features, the multimodal inputs, and the
+program synthesizer. Therefore, we have the opportunity to probe
+usability aspects specific to Tabula’s implementation, but also glean
+more widely applicable design insights.
+This paper contributes to understanding how end users approach
+robot EUP through (1) a user study that evaluates a multimodal,
+on-the-fly EUP tool; (2) five themes that relate to both the usability
+and design of on-the-fly robot programming tools; and (3) a set of
+design guidelines that can inform future on-the-fly EUP tool design.

@@ -1,0 +1,222 @@
+I. INTRODUCTION
+We are in an era of rising computing hardware heterogeneity
+where many new CPU and GPU components are introduced in
+rapid succession [1], and are fueling performance advances in
+Ang Li
+Bo Fang
+Pacific Northwest National
+Laboratory
+Laboratory
+USA
+USA
+ang.li@pnnl.gov
+bo.fang@pnnl.gov
+Ignacio Laguna
+Ganesh Gopalakrishnan
+Kahlert School of Computing
+Laboratory
+University of Utah
+USA
+USA
+ilaguna@llnl.gov
+ganesh@cs.utah.edu
+HPC and ML: from drug discovery to climate simulations and
+beyond. While no scientist aims to achieve higher performance
+at the expense of correctness, ensuring correctness has become
+a serious challenge given the sheer number of hardware units
+and the rapidity of their adoption. Specifically in the realm of
+GPU-based accelerators, programmers are interested in testing
+codes developed for NVIDIA GPUs on AMD GPUs that
+are becoming available: MI100 at first, MI250X now and
+soon MI300 that will be used in the upcoming El Capitan
+Exascale machine1, with earlier AMD models already in use
+in Oakridge OLCF Frontier2. Unfortunately, documentation
+about many aspects of these GPUs is found seriously lacking
+in terms of numerical aspects. Unanswered questions not
+only pertain to particular behaviors such as precision loss
+for a specific operator but also important features such as
+the rounding modes supported, fused-multiply-addition (FMA)
+details, the number of extra precision bits held inside, the gran-
+ularity of their block fused-multiply-add, etc. The presence
+or absence of these features significantly influences numerous
+high-stakes algorithms in fields like HPC and ML. At present,
+programmers resort to running many applications and moni-
+toring the results; this process is not rigorous or scalable, and a
+new program might one day cause a serious result difference.
+It is highly desirable to have a set of straightforward tests that
+can quickly pick up salient feature differences between GPUs,
+but these do not exist. Our primary contribution in this paper
+is a rigorous methodology that has enabled us to create such
+discriminatory tests for NVIDIA and AMD GPUs, with the
+methodology generalizable and applicable to future GPUs.
+a) Matrix Accelerators
+While the general lack of information that affects reli-
+able code porting across GPUs is well-acknowledged, ma-
+1https://www.llnl.gov/article/49131/llnl-scientists-eagerly-anticipate-el-
+capitans-potential-impact
+2https://www.olcf.ornl.gov/olcf-resources/compute-systems/frontier/
+trix accelerators pose an even higher degree of difficulty
+because of their growing importance and even more dearth
+of information—hence forming the central focus of this
+paper. We use the term “Matrix Accelerator” as a generic term
+to refer to what NVIDIA calls “Tensor Cores [2]” and AMD
+calls “Matrix Cores [3].” Matrix Accelerators are indispensable
+for achieving today’s performance levels in ML. It is safe
+to say that language-level models (e.g. ChatGPT) will not
+have happened without Tensor Cores (ML training will take
+at least 10 times longer without the acceleration of Tensor
+Cores [4]). Naturally, matrix accelerators have caught the eye
+of HPC designers who see its 4× speedup with 80% less
+energy consumption [5] a real avenue toward much faster and
+energy-efficient codes as promoted in prominent articles [6].
+The work in this paper is designed to help programmers port
+code across matrix accelerators more reliably, based on the
+commonality of features that our tests help confirm.
+Unfortunately, matrix accelerators are described in the lit-
+erature mainly with respect to their usage and not numerical
+properties. With the growing number of these units in upcom-
+ing GPUs [7], this situation poses a serious impediment to
+those wanting to use them for HPC or port code across two
+different models. Additionally, designers have to keep in mind
+the variety of number formats supported by them, and variety
+of hardware features.
+What makes this variety troubling is that many of these
+details (barring a few basic aspects of floating-point arithmetic
+supported) are not documented anywhere in a manner that
+is easily accessible to the general public. We show in this
+work that the undocumented feature differences can affect
+computational result portability in an extreme manner.
+In today’s HPC software development approaches, not being
+able to use a new GPU or its matrix accelerator as soon
+as they become available is a serious handicap: one cannot
+plan code migration, evaluate previous applications on new
+machines, or provide timely feedback to vendors. Going “eye-
+ball result agreements” on test codes (often today’s approach)
+runs the risk of the unexamined cases. The community ur-
+gently needs approaches that can reveal the differences in
+terms of critical numerical features that are bound to affect
+some (future) program, thus serving as early warning. Such an
+approach applicable to CPUs or GPUs in general, and matrix
+accelerators in particular is the key goal of this paper.
+To provide some more evidence, recall that if one uses
+32-bit floating-point format (FP32), one can expect a result-
+difference in the 8th decimal fraction position; this is because
+FP32’s round-to-nearest rounding can guarantee 7 (fractional)
+digits of accuracy. The corresponding number for the 16-bit
+format (FP16, used internally by matrix accelerators) is three
+fractional digits being guaranteed. However, if one ports an
+FP16 implementation of an HPC routine across platforms and
+obtains a difference in the third decimal fraction position,
+then it is perhaps worth investigating what caused the error
+to exceed what precision arguments imply.
+In fact, we could create a focused test that went much
+further! This test performed matrix multiplication based on
+our understanding of feature differences across matrix ac-
+celerators, obtaining the following answers: V100, A100,
+and MI250X produced 0; MI100 produced 255.875; and
+Hopper H100 produced 191.875. This error is clearly far
+more serious: not merely the fourth fractional digit but the
+hundredth digit has been affected—an error that is six orders of
+magnitude higher. Such results have never been demonstrated
+before, thus making the work in this paper—specifically our
+straightforward tests—important to put in the hands of today’s
+programmers (we will release all our tests upon acceptance).
+b) Problem Addressed
+The problem addressed is the design of a simple and
+practical approach to check whether critical feature differences
+lurk in execution units. The tests ought to be based on
+straightforward logic pertaining to basic floating-point facts,
+allowing them to be easily extended to newer model GPUs and
+Matrix Accelerators being developed by multiple companies
+(e.g., Google TPUs [7] models; such accelerators may be
+of interest to HPC designers for their power/performance
+advantages). Running larger test programs such as actual large-
+scale numerical solvers does not meet this need, as there is
+significant overhead associated with making programs run—
+especially on new hardware where libraries and compiler
+features might be missing.
+Our feature-directed testing approach goes to a considerable
+distance in meeting these idealized goals. By showing the
+presence/absence of a feature, it helps answer how whole
+classes of programs can be affected, as will be shown (§V).
+A. Related Work and Improvements Over Them
+Correctness of GPU numerical behavior is a vast topic;
+given space restrictions, we study only those that target matrix
+accelerators or contrast different GPUs. In [8], [9], the concept
+of monotonicity (applicable to vector reductions) was studied
+using a testing-guided approach (the mention of monotonicity
+as a desired property appears even earlier [10]). Monotonicity
+is true with respect to two vectors A and B of equal length if
+the result of adding all elements of A must not exceeding that
+produced by all the elements of B provided A is position-wise
+less than or equal to B (i.e., A[i] ≤ B[i]). Monotonicity can be
+violated if (1) the reduction order is not externally controllable,
+and (2) there aren’t enough extra precision bits (specifically,
+3 bits) provided within the arithmetic unit [8]. In this sense,
+their work set the stage for focusing on feature differences;
+we advance this direction significantly in this paper.
+The question of numerical portability between various GPUs
+including AMD GPUs has been studied in [11]. They target
+math function results produced by earlier generation GPUs
+and libraries, with no coverage of matrix accelerators. The
+paper [12] targets performance portability across NVIDIA and
+AMD MI-100 GPUs The paper [13] tests and reports the extent
+to which numercial errors exhibited by standard library math
+functions vary across platforms.
+Summary of Contributions:
+TABLE I: Floating-Point Format Comparison (TF32 is a proprietary format and can be implementation-dependent). The more
+the mantissa bits, the lesser the ulp. Notice how BF16 sacrifices mantissae for higher dynamic range (larger exponent size)
+Format
+Sign Bit (S)
+Exponent Bits (E)
+Mantissa Bits (F)
+FP16
+FP32
+1
+8
+23
+FP64
+1
+11
+52
+BF16
+1
+8
+7
+TF32
+1
+8
+10
+• We offer a novel set of feature-targeted tests, with clear
+evidence that if such features are not preserved across
+the source and target platform, execution results may
+seriously differ.
+• Our tests form a pipeline with earlier tests confirming/-
+denying certain features and later feature tests taking
+advantage of it to unambiguously confirm/deny a second
+feature, and so on.
+• Our tests are simple enough to be run on early access
+machines that may not have full-fledged libraries or
+runtimes, yet powerful enough to confirm (or refute) the
+status of higher level features supported in hardware.
+• With the availability of AMD machines, our work meets
+a critical need of moving code from NVIDIA to AMD
+for full comparisons. We also point out the dangers of
+doing porting in reverse, when subnormal support is
+missing (this relates to support for hardware trapping of
+exceptions).
+• This is the most extensive testing of matrix accelerators
+to date that we are aware of, including the first results on
+H100 about its numeric features.
+• Our tests indicate that AMD MI250X is closer to CPU
+behavior, thus perhaps requiring fewer changes during
+CPU-to-GPU porting.
+Roadmap: We provide self-contained background crucial to
+understand the testing approaches in this paper (§II). The
+main technical part of this paper is higher-level feature test-
+ing as applied to matrix accelerators (§III). The extent to
+which feature differences caused the results of a basic matrix
+multiplication routine to jump across three values on five
+GPUs is then presented (§V). How our tests characterized
+three GPUs across five precision formats is summarized in a
+comprehensive results table (§IV). Conclusions follow (§VI).

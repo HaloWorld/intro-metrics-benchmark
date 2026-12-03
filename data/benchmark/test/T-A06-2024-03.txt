@@ -1,0 +1,147 @@
+Introduction
+Stochastic processes describe phenomena, systems and computations whose be-
+haviour is probabilistic. They are ubiquitous in science and engineering and, in
+particular, are employed in artiﬁcial intelligence and control theory to charac-
+terize dynamical models subject to stochastic disturbances, whose correctness
+is crucial when modelling systems that are deployed to safety-critical environ-
+ments. Ensuring their correctness with mathematical certainty is an important
+yet challenging question, in particular for processes with inﬁnite and possibly
+continuous state spaces. Systems of this kind include sequential decision and
+planning problems in stochastic environments, auto-regressive time series as well
+as probabilistic programs, cryptographic protocols, randomised algorithms and
+much more. Speciﬁcations of correctness for complex systems entail complex
+temporal behaviour, which can be described using linear temporal logic (LTL)
+or, more generally, ω-regular properties.
+Probabilistic veriﬁcation algorithms for ﬁnite state systems based on explicit-
+state techniques or symbolic algorithms based on multi-terminal decision dia-
+grams are inapplicable to systems with enumerably inﬁnite or continuous (i.e.
+uncountably inﬁnite) state spaces [41,37]. For stochastic processes with inﬁnite
+state space, existing methods usually build upon ﬁnite abstractions or proof
+rules based on martingale theory. Finite abstractions ﬁrst partition the state
+space into a grid that forms an equivalent (or an approximately equivalent)
+ﬁnite state process, which is then checked using a ﬁnite-state veriﬁcation algo-
+rithm [5,68,4]. Instead, proof rules directly reduce the veriﬁcation problem to
+that of computing proof certiﬁcates—known as supermartingale certiﬁcates—
+which are synthesised using constraint solving, guess-and-check procedures, or
+are learned from data [15,19,3]. Proof rules based on supermartingale certiﬁcates
+enable eﬀective veriﬁcation for inﬁnite-state systems without the intermediate
+step of computing an abstraction, and have been employed with success in the
+termination and correctness analysis of probabilistic programs as well as the
+veriﬁcation of stochastic dynamical models.
+1
+1
+1
+0
+1
+0
+1
+0.5
+0.5
+-5
+-3
+-1
+0
+1
+2
+3
+0-inc
+0-inc
+0-inc
+M-inc
+ǫ-dec
+M-inc
+ǫ-dec
+Fig. 1. A simple inﬁnite-state stochastic process over variable x ∈ Z. Above, the value
+of a Streett supermartingale for the reactivity property GF(x is even) ∨ FG(x < 0).
+Supermartingale certiﬁcates for stochastic models have been developed in the
+past for speciﬁc classes of properties. Previous results introduced proof rules for
+the almost-sure and the quantitative questions of whether a process eventually
+hits a target condition (guarantee) [6,15,21,23], always avoids an undesirable
+condition (safety) [16,20], and for Boolean combinations of them (obligation),
+such as reach-avoid speciﬁcations [22]. Supermartingale certiﬁcates were further
+generalised to the properties for which the system eventually satisﬁes a condi-
+tion permanently (persistence) [17,8], or hits it inﬁnitely often (recurrence) [17].
+Yet, arbitrary Boolean combinations of the latter two, which deﬁne the ω-regular
+properties (reactivity) and include LTL [45], are beyond reach for existing tech-
+niques. This includes the example of Fig. 1, which exhibits a process over one
+integer variable x that, when initialised at x = 0, chooses with 0.5 probability to
+either enumerate the positive numbers or the odd negative numbers. This pro-
+cess satisﬁes almost surely the property requiring that either x is even inﬁnitely
+often or that x stays strictly negative from some time onwards; however, as we
+illustrate in Sect. 6, previous proof rules cannot verify this property.
+Notably, reducing ω-regular veriﬁcation to B¨uchi acceptance does not easily
+apply to stochastic processes [63,28,51]. This is because, to express ω-regular
+as well as LTL properties, this introduces nondeterminism for which standard
+martingale theory falls short. To reason about ω-regular speciﬁcations while pre-
+serving the probabilistic nature of the system, it is necessary to reason about Ra-
+bin, Streett, Muller or Parity acceptance conditions, as the respective automata
+express ω-regular languages in their deterministic form [56,10].
+We introduce a proof rule for the probabilistic veriﬁcation of Streett accep-
+tance conditions. Our proof rule leverages the Robbins & Siegmund convergence
+theorem for nonnegative almost supermartingales [9,55], which we show to char-
+acterise the almost-sure acceptance of Streett pairs. A Streett pair (A, B) is
+satisﬁed when either A is visited ﬁnitely many times or B is visited inﬁnitely
+often. To conclude that a stochastic process satisﬁes a Streett pair (A, B) almost
+surely, we show that it is suﬃcient to present a nonnegative real function of the
+state space that strictly decreases in expectation when visiting A\B, possibly in-
+creases in expectation when visiting B, and never increases in expectation in any
+other case. Such functions—which we call Streett supermartingales—constitute
+formal proof certiﬁcates that stochastic processes satisfy Streett pairs almost
+surely. For example, consider the reactivity property in Fig. 1, which corre-
+sponds to the Streett pair where A = {x | x ≥ 0} and B = {x | x is even}.
+A Streett supermartingale for (A, B) is a function V : Z → R≥0 that strictly
+decreases in expectation when visiting positive odd numbers, possibly increases
+in expectation when visiting nonnegative even numbers, and does not increase
+in expectation when visiting negative numbers: a valid Streett supermartingale
+is the function V (x) that takes value 1 if x is odd and takes value 0 if x is even.
+Notably, for general Streett acceptance conditions with multiple pairs, it suﬃces
+to compute one Streett supermartingale for each pair.
+Our result enables eﬀective and automated ω-regular and LTL veriﬁcation
+and control of discrete-time stochastic dynamical models. We leverage our novel
+proof rule together with the standard result that deterministic Streett automata
+(DSA) recognise ω-regular languages. Our proof rule readily applies to the syn-
+chronous product between a stochastic process and a DSA, where it suﬃces
+to compute one Streett supermartingale for each Streett pair together with a
+supporting invariant, essential to exclude unreachable states for which the spec-
+iﬁcation fails to hold. We provide an automated synthesis algorithm to compute
+a (1) Streett supermartingale for each pair, (2) a supporting invariant and (3) a
+control policy simultaneously, with one call to a decision procedure.
+We show that for time-homogeneous Markov processes with real-valued state
+space and piecewise polynomial post-expectation, synthesising Streett super-
+martingales, supporting invariants and policies with piecewise polynomial tem-
+plate of known degree reduces to quantiﬁer elimination over the ﬁrst-order theory
+of the reals with one quantiﬁer alternation. Moreover, we show that synthesising
+piecewise linear Streett supermartingales and policies, and polyhedral support-
+ing invariants for processes with piecewise linear post-expectation reduces to the
+ﬁrst-order existential theory of reals. Finally, we show that when a polyhedral
+inductive invariant is externally provided, then the synthesis of piecewise linear
+controllers and Streett supermartingales reduces to quadratically-constrained
+programming (QCP); furthermore, when the system is autonomous, the sole
+synthesis of Streett supermartingales reduces to linear programming (LP).
+We showcase the practical eﬃcacy of our method on continuous-state proba-
+bilistic systems with piecewise aﬃne dynamics, with a prototype implementation.
+Our implementation is fully automated and capable of synthesizing Streett super-
+martingale certiﬁcates, supporting invariants and control policies simultaneously
+with a single invocation of a satisﬁability modulo theory (SMT) solver. As an ex-
+perimental benchmark, we consider a collection of ω-regular properties ranging
+over safety, guarantee, recurrence, persistence and reactivity. This demonstrates
+that our approach is computationally feasible in practice and that it eﬀectively
+uniﬁes and generalises prior work on supermartingale certiﬁcates.
+Our contribution is threefold: we present theory, methods, and experiments
+for a novel approach to automated stochastic ω-regular veriﬁcation and control.
+Theory We introduce the ﬁrst supermartingale certiﬁcate for full ω-regular spec-
+iﬁcations: the Streett supermartingale. By preserving the probabilistic nature
+of the model, our proof rule enables eﬀective ω-regular veriﬁcation of inﬁnite
+state models by reasoning about their post-expectation.
+Methods We provide sound and complete algorithms for ω-regular veriﬁcation
+and control based on our proof rule. Our algorithms compute Streett su-
+permartingales, supporting invariants and control policies with known tem-
+plates, and are complete relative to provided templates and post-expectations.
+Experiments We have built a prototype showcasing the eﬃcacy of our algo-
+rithms on a set of continuous-state probabilistic systems and ω-regular prop-
+erties that include and extend beyond the scope of existing approaches.
+Our theoretical contribution applies to any discrete-time deterministic and sto-
+chastic dynamical model as well as deterministic and probabilistic programs
+with discrete and continuous distributions, whose semantics are all special cases
+of general stochastic processes. Our synthesis algorithm applies to any model
+whose post-expectation is expressible in piecewise polynomial closed form.

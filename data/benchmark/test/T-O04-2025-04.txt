@@ -1,0 +1,95 @@
+INTRODUCTION
+Artificial intelligence (AI) is revolutionizing many
+industries, demonstrating significant potential in op-
+timizing processes, reducing costs, and increasing
+decision-making effectiveness (Rashid and Kausik,
+2024).
+The main application areas are healthcare
+(Ardimento et al., 2023), transportation (Jevinger
+et al., 2024), industry (Aversano et al., 2023), edu-
+cation, and public administration (Kalampokis et al.,
+2021), each of which benefits from AI’s ability to ana-
+lyze large amounts of data, identify complex patterns,
+and provide accurate predictions. In public adminis-
+tration, AI drives innovation to improve public ser-
+vices, optimize resource management, and increase
+a
+https://orcid.org/0000-0003-2436-6835
+b
+https://orcid.org/0000-0001-8025-733X
+c
+https://orcid.org/0009-0003-2227-9778
+d
+https://orcid.org/0000-0002-5598-0822
+Aversano, L., Iammarino, M., Madau, A., Montano, D., Verdone and C.
+An Explainable Model for Waste Cost Prediction: A Study on Linked Open Data in Italy.
+DOI: 10.5220/0013650800003964
+In Proceedings of the 20th International Conference on Software Technologies (ICSOFT 2025), pages 446-453
+ISBN: 978-989-758-757-3; ISSN: 2184-2833
+transparency. Predictive models are used to prevent
+fraud, improve public safety, and optimize adminis-
+trative processes.
+On the other hand, open data is a key resource
+for innovation and digital transformation, thanks to
+its ability to make large amounts of information pro-
+duced by public institutions, research institutions, and
+private organizations accessible and reusable (Park
+and Gil-Garcia, 2022). These data, made available
+in open and standardized formats, cover a wide range
+of areas, including demography, economics, environ-
+ment, healthcare, and transportation. Their diffusion
+promotes transparency, citizen participation, and the
+development of innovative solutions to address social,
+economic, and environmental challenges.
+The integration of open data and AI offers ex-
+traordinary opportunities to extract value from this in-
+formation, transforming it into useful knowledge to
+support informed decisions and policies (Wani et al.,
+2024).
+Open data provides an essential basis for
+training machine learning models, which require large
+amounts of data to identify patterns and generate ac-
+curate predictions. Through the use of advanced tech-
+nologies, such as Linked Open Data, it is possible to
+combine datasets from different sources, creating in-
+tegrated information ecosystems that enable new AI
+applications.
+Explainable artificial intelligence (XAI) adds a
+further level of value to the integration of open data
+and artificial intelligence, making machine learning
+models transparent and interpretable.
+Through the
+use of techniques such as SHAP (Shapley Additive
+exPlanations) or LIME (Local Interpretable Model-
+agnostic Explanations), it is possible to understand
+the contribution of individual factors to model predic-
+tions (Dwivedi et al., 2023). This is particularly rele-
+vant in contexts such as public administration, where
+transparency and trust in decision-making processes
+are essential to promote the adoption of innovative
+AI-based solutions.
+In this study, we explore the creation of XAI mod-
+els based on open and linked statistical data, apply-
+ing them to the prediction of waste management costs
+in Italian municipalities over a period of four years.
+The analyzed data include socio-demographic, geo-
+graphic, and economic information. Costs were clas-
+sified into three bands, and the best model was se-
+lected based on the area under the ROC (Receiver Op-
+erating Characteristic) curve. Finally, to interpret the
+results, the SHAP framework was used to identify the
+determining factors for each prediction.
+The main objective of this work is to assess the
+value and feasibility of using high-quality open gov-
+ernment data for the creation of explainable models.
+Through the case study on waste costs, we propose
+a structured process to exploit open-linked statistical
+data, highlighting the potential of these technologies
+in supporting informed decisions and more effective
+policies.
+The rest of the document is divided as follows:
+Section 2 reports related works; Section 3 details the
+approach used for the case study; Section 4 describes
+the characteristics of the experiments conducted, Sec-
+tion 5 discusses the results obtained, and Section 6
+reports the conclusions.

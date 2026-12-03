@@ -1,0 +1,91 @@
+INTRODUCTION
+DTs [13] of human organs have the potential to significantly trans-
+form healthcare through personalised therapy, empowering indi-
+viduals to take full control of their health and wellbeing. Roughly
+32 % of global deaths in 2019 according to the World Health Or-
+ganisation (WHO) is related to cardiac diseases. Hence, our work
+has focussed on cardiac health, which is the leading cause of death
+globally. A CDT has the potential to significantly reduce the impact
+and progression of cardiac diseases. A CDT can also be used as a
+predictive model, helping to manage conditions that may otherwise
+lead to disability or death. However, DTs of human organs seem
+more like science fiction than reality [26].
+The core challenges are three-fold. Firstly, high-fidelity sensors
+are needed that can provide accurate cardiac status through body-
+surface signals such as ECGs and PPGs, the latter of which provides
+a signature of the cardiac cycle through an optical sensor [23].
+Current sensors are highly inaccurate for continuous monitoring,
+especially since they are susceptible to motion artefacts. Secondly,
+and more importantly, a cardiac model capable of personalised
+response-matching of a human is lacking. Finally, existing methods
+are reliant on solving a challenging problem, called the inverse
+problem, which is ill-posed [17] that relates body-surface signals to
+cardiac surface signals.
+Wearable devices [21], with many sensors, are able to provide a
+window into human biology, giving a snapshot of many biophysical
+signals, unthinkable just over a decade ago. Hence, the real-time
+status of many physical signals are now available for continuous
+monitoring. For example, we can access temperature, sleep quality,
+Heart Rate (HR), peripheral capillary oxygen saturation (SpO2),
+Heart Rate Variability (HRV) and many more parameters routinely,
+especially to enhance healthcare [18]. Wearables can also be used
+for non-invasive blood pressure [22] and blood glucose [24] mon-
+itoring, which have the potential to save many lives. Moreover,
+smart watches are capable of real-time arrhythmia detection, which
+is saving lives.
+Hence, in this paper, we propose to leverage our prior work
+on biomedical sensing and real-time cardiac modelling, especially
+since both are grounded in formal methods. We hypothesise that the
+parametrisation of a real-time heart model, using timing parameters
+obtained from ECG and PPG signals using sensor fusion [23], could
+be used for CDT development. We will investigate the link between
+noisy body-surface signals, obtained through wearable sensors [5],
+and an underlying real-time abstract mathematical model of the
+human heart, bypassing the need for solving the inverse problem.
+Solution Overview
+Our approach is summarised in Figure 1. First, in 1○, we will obtain
+recordings from participants through an ethics approved protocol
+in the near future. These recordings will include ECG and PPG
+data during several states of the individual, such as during sleep,
+resting, walking, and so on. A pre-existing abstract cardiac model
+( 2○) is used, which is based on the University of Auckland (UoA)
+model [3, 6, 32]. Using the wearable data in 1○ we will develop
+novel algorithms for sensor fusion to remove the effect of motion
+artefacts. These will be used to compute the average timing values
+of key timing intervals of the cardiac cycle, which will be used for
+initial parametrisation of the abstract cardiac model model ( 3○) to
+create the DT for the person ( 4○).
+2
+1
+Abstract Model
+Wearable Data
+3
+Initial
+Parametrisation
+4
+6
+Digital Twin
+Calibration
+5
+Generated ECG
+Figure 1: Proposed method of the Cardiac Digital Twin
+To ensure the correctness of the generated DT, and to fine-tune
+its behaviour, the cardiac model is extended with the addition of
+ECG generation ( 5○). This ECG will be used in a closed-loop calibra-
+tion process ( 6○) to fine-tune the parameters of the DT, such that
+the generated ECGs more closely resemble those from the wearable
+data. This process will be completed for each state of the user, to
+create a set of representative DTs for the person. This process will
+make use of multiple techniques, including genetic algorithms, such
+as particle swarm, or evenArtificial Intelligence (AI) techniques,
+such as transformer models [28].
+The rest of this paper is organised as follows. In Section 2, we
+will provide a background on the cardiac conduction system, some
+formal models that have been used to model it, and elaborate on
+three key cardiac activity signals — PPGs, ECGs, and Electrograms
+(EGMs). Then, we will present a set of improvements that have
+been made over existing models for the purpose of EGM generation
+in Section 3. Following this, we will apply these same techniques
+to the problem of ECG generation in Section 4, along with some
+preliminary results and comparisons to experimentally obtained
+signals. The final section is devoted to concluding remarks.

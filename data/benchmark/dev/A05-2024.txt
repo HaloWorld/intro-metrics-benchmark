@@ -1,0 +1,347 @@
+I. INTRODUCTION
+Exploratory Machine Learning. Developing Machine Learn-
+ing (ML) solutions involves an exploration phase with multiple
+ML pipelines, each having different combinations of data
+preprocessing, feature selection, model selection, or evaluation
+metrics. Exploratory ML (EML) describes the iterative process
+of trial and error, where an ML pipeline is revised and refined
+until a satisfactory level of performance is achieved.
+Exploratory search in ML is typically bound by time or cost
+concerns. Recent studies argue that the main impediment to
+the adoption of ML in many organizations is the high costs
+incurred by running ML pipelines [1], [2]. One direction to
+reduce such costs is to employ AutoML [3] techniques to
+reduce the number of pipelines that need to be investigated. A
+different, orthogonal approach is to reduce the cost of pipelines
+by applying optimization techniques, such as reuse and mate-
+rialization [4], [5], [6], [7]. The latter approach seems very
+promising in exploratory scenarios, where an ML engineer
+executes pipelines that construct or require artifacts computed
+in past iterations, uncovering within-experiment reuse opportu-
+nities. Moreover, in large organizations, multiple data scientists
+work on the same data and perform similar ML tasks, thus
+presenting across-experiments reuse opportunities.
+Optimizing ML Pipelines. An ML pipeline is a collection of
+computational tasks that produce and consume artifacts. Shar-
+ing computations, a.k.a. common subexpression elimination,
+is a widespread practice for optimization that merges multiple
+executions into one to remove redundant tasks. It identifies
+exact sequences of tasks applied to the same data. Reuse is
+a technique that builds on the idea of common subexpression
+elimination. It identifies artifacts computed in the past and, if
+stored, decides if it is beneficial to load or recompute them.
+The capacity to reuse highly depends on which previously
+computed artifacts are stored. As a result, reuse is always
+accompanied by a materialization strategy, which focuses on
+which of the produced artifacts should be stored. State-of-
+the-art research on the reuse-materialization problem in ML
+pipelines [4], [5], [6], [7] showcases significant benefits.
+Task and Artifact Equivalence. Equivalent subexpressions
+are sequences of tasks that, although not identical, produce the
+same results. They have been studied in the fields of relational
+databases, batch or streaming data platforms [8], [9], or ana-
+lytical workflow engines [10]. Equivalences exist: (a) Among
+tasks, when different physical implementations of a logical
+operator exist, e.g., a join can be implemented as merge-sort,
+nested loops, or hash-join; when the same algorithm can be
+implemented in different programming languages, libraries,
+or frameworks, e.g., implementation of k-means in scikit-
+learn, PyTorch, TensorFlow, cuML. (2) Among artifacts, when
+different sequences of tasks produce the same result [11], [10].
+Our Contributions. While existing ML pipeline optimization
+techniques are based on the concepts of reuse and material-
+ization, they fail to consider the impact of equivalences. Our
+work addresses this gap, making a series of contributions.
+Novel Pipeline Representation. We acknowledge ML tasks are
+multi-input and multi-output and have complex dependencies
+as one task requires the output of others. Directed hypergraphs
+are a natural fit as a representation as they provide a one-to-one
+mapping of multi-input and multi-output ML tasks to hyper-
+edges and artifacts to nodes. Moreover, we explicitly represent
+in the hypergraph the state of ML operators that can be fitted,
+like preprocessing steps and ML models, which, as we present
+v7
+t0
+data = load('filename')
+t1
+train, test = sk.model_selection.split(data)
+t5
+train_s = sk.Scaler.fit_transform(train)
+t2
+t3
+test_s = sk.Scaler.transform(test)
+sk.RandomForest.fit(train_s)
+v3
+t4
+yhat_train = sk.RandomForest.predict(train_s)
+t5
+yhat_test = sk.RandomForest.predict(test_s)
+t6
+(a) ML pipeline code
+artifact
+target artifact
+multi-output task
+materialized artifact
+multi-input task
+s
+source
+(b) Pipeline, history, and  augmentation, represented as hypergraphs
+v7
+v8
+v7
+v8
+v7
+t6
+t6
+t5
+t5
+t5
+v6
+v5
+v6
+v5
+v6
+t4
+t4
+t4
+v3
+v4
+v3
+v4
+v3
+v4
+t3
+t3
+t2
+t2
+t7
+v1
+v2
+v1
+v2
+v1
+t1
+t1
+v0
+l1
+l2
+t0
+s
+s
+Π1
+Π2
+(c) Possible execution plans of the pipeline
+v8
+v7
+v8
+t6
+t6
+t5
+v6
+v5
+v6
+v5
+t4
+t4
+v4
+t3
+v9
+v10
+v3
+v4
+t3
+t2
+t7
+t2, t7
+v1
+v2
+v1
+v2
+v1
+v2
+t1
+t1
+t1
+v0
+v0
+v0
+t0
+t0
+t0
+s
+s
+s
+Pipeline (P)
++
+History (H)
+=
+Augmentation (A)
+v8
+v7
+v8
+v7
+v8
+t6
+t6
+t6
+t5
+t5
+v5
+v6
+v5
+v6
+v5
+t4
+t4
+v3
+v4
+t3
+t3
+v3
+v4
+t3
+v2
+v1
+v2
+v2
+l3
+t1
+l4
+l3
+l4
+l2
+v0
+v0
+t0
+t0
+s
+s
+s
+Π3
+Π4
+Π5
+Fig. 1: Overview of the pipeline optimization process in HYPPO. (a) A user seeks to execute an ML pipeline, described here
+in Python-like language. (b) HYPPO represents the pipeline as a hypergraph P. Based on a history H capturing past pipeline
+executions, HYPPO generates an augmented pipeline A. (c) This augmentation exploits equivalences to encode alternative
+execution plans for the original pipeline. HYPPO explores the optimization space to identify the plan of minimum cost. While
+materialization enables opportunities for artifact reuse, resulting here in plans Π1 and Π2, equivalences, here between current
+task t2 and past t7, reveals additional optimization opportunities as captured in plans Π3–Π5.
+in the evaluation, are an excellent candidate for materializa-
+tion. In addition, hypergraphs are the appropriate abstraction
+to capture alternative, equivalent ways to produce artifacts.
+Equivalence introduces OR semantics: any alternative way to
+produce an artifact suffices. In a hypergraph, a hyperedge/task
+has multiple input nodes/artifacts annotating its dependencies,
+and alternative computations can be annotated by multiple
+incoming hyperedges/tasks to an artifact. Note that directed
+graphs (DAGs), used in prior work [4], [5], cannot represent
+equivalences. DAGs annotate computation dependencies as
+multiple incoming edges (e.g., a join operator depends on more
+than one artifact), making them unable to represent alternative
+computations where an artifact may not be tied to one set
+of dependent artifacts. In other words, DAGs encode AND
+semantics: producing an artifact with multiple incoming edges
+requires producing all its dependent artifacts. Capturing both
+AND and OR semantics with DAGs is not possible, as we
+cannot differentiate between edges that represent alternatives
+and edges that together capture dependencies.
+Example 1. Figure 1(a) shows an ML pipeline based on scikit-
+learn (sk) and coded in Python-like syntax, implementing a
+series of tasks: (t0) load a dataset, (t1) split it into train and
+test datasets, (t2) use the train data to fit a standard scaler,
+(t3) apply the scaler to the test data, (t4) fit a random forest
+classifier to the train data, and finally, compute predictions
+for the train (t5) and the test (t6).
+This pipeline can be encoded as the hypergraph depicted in
+Figure 1(b-left). We employ a special node s, called source,
+to represent storage locations; all load tasks start from s.
+Observe, for example, that t1 is a multi-output task represented
+as a hyperedge connecting one (data v0) to two artifacts (train
+and test v1, v2). Interestingly, fit-like tasks (t2, t4) have a state
+that is explicitly captured as an artifact (v4, v6). Therefore,
+tasks, such as transform and predict, that utilize this state are
+represented as multi-input hyperedges, e.g., t3, t5, t6.
+Logical Equivalences. We acknowledge that ML pipelines
+often include different implementations of the same logical
+operators. This leads to uncovering additional opportunities
+for reusing artifacts from past iterations or experiments beyond
+what standard reuse-materialization can offer.
+Example 2. The idea of reuse-materialization is to log his-
+torical executions and keep a record of materialized artifacts.
+Figure 1(b-middle) depicts the history using our hypergraph
+notation and highlights the materialized artifacts. In the past,
+a task identical to t1 was executed, and its output, which
+is identical to v1, v2, was decided to be materialized; for
+convenience, we use the ids of the current pipeline (i.e., t1,
+v1, v2) to represent this fact in the history.
+Assume now that the past task t7 performed standard
+scaling of the train data v1, just like t2, but using a function
+in another framework (say TensorFlow). Since t2 and t7 are
+different implementations of the same logical operator, they
+are equivalent tasks, and thus produce equivalent artifacts
+(v9 ” v3, v10 ” v4) when fed with the same input (v1).
+Generation of an Execution Plan. In contrast to prior work,
+we consider possible execution plans that exploit both reuse
+opportunities and task/artifact equivalences. We identify part
+of the history that is relevant in terms of reuse and equivalence
+with the current pipeline. Thus, we enrich the pipeline with
+the history to create an augmented one. The augmentation is
+also represented as a hypergraph, with the important difference
+that some artifacts might have multiple incoming hyperedges,
+representing alternative ways to derive them: (a) from storage
+if materialized, and (b) from equivalent tasks (or sequences
+thereof). The state of the art on reuse-materialization [4], [5]
+partially exploits the former optimization opportunities since
+they reuse identical but not equivalent artifacts.
+Example 3. Figure 1(b-right) depicts the augmented pipeline.
+Here, we only highlight materialized artifacts instead of de-
+picting the load tasks to avoid cluttering the hypergraph; e.g.,
+artifact v1 has actually two incoming hyperedges, the depicted
+task t1 and the non-depicted load task l1 connecting s to v1.
+The discovered equivalences between current task t2 and
+artifacts v3, v4, and previous task t7 and artifacts v9, v10, are
+represented by the two parallel hyperedges t2 and t7 in the
+augmentation. This encodes that to derive v3 or v4, there are
+three possibilities: execute the current task t2, re-execute the
+past task t7, or load from storage.
+The augmentation encodes all possible ways to produce
+the required artifacts or targets of the pipeline at hand. We
+define the notion of an execution plan. Intuitively, a plan is a
+hypergraph such that (a) it contains the target nodes, and (b)
+every artifact it contains can be derived (computed or loaded)
+by executing a set of tasks starting from the source. Assuming
+a model that provides estimates (e.g., by utilizing observations
+of past executions) of the cost (in terms of time or money)
+of executing each task, we formulate and study the search
+problem of finding the plan of minimum cost.
+While the problem of reuse has been previously formulated
+as a MAX-FLOW problem [4], the addition of alternative com-
+putations transforms the problem into a computationally harder
+search problem in directed hypergraphs. In fact, the problem
+is NP-hard; finding a plan of minimum cost connecting the
+source to a set of targets in a directed graph is the directed
+variant of the Steiner tree problem. In practice, however, the
+size of ML pipelines is moderate. A recent study on large
+collections of pipelines residing on GitHub reports that most
+pipelines had an average length of four, while a few extreme
+pipelines contained up to a few dozens of tasks. Hence, the
+hypergraphs typically derived from such ML pipelines would
+also be moderately small, indicating that devising practical
+algorithms to find optimal plans is feasible.
+Example 4. Figure 1(c) presents a set of plans Π1–Π5
+extracted from the augmentation. Π1 is the original pipeline,
+while Π2 chooses to load materialized artifacts v1 and v2. Note
+that previous work based on reuse-materialization can only
+choose among Π1 and Π2. Plans Π3–Π5 are an option thanks
+to the revealed task and artifact equivalences. For example,
+Π3 chooses to execute task t7 instead of t2, while Π5 loads
+materialized artifacts v2–v4. Assuming the combined cost of
+loading tasks l2–l4 is lower than that of other options to derive
+artifacts v2–v4, plan Π5 is the optimal.
+The aforementioned contributions are manifested in the
+design of our HYPPO system, short for Hypergraph Pipeline
+Optimizer. The remainder of this paper is structured as follows.
+Section II overviews related work. Section III introduces
+the concepts and formulates research problems. Section IV
+presents HYPPO. Section V presents a detailed experimental
+evaluation of HYPPO. Section VI concludes the paper.

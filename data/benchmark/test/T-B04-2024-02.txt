@@ -1,0 +1,65 @@
+I. INTRODUCTION
+The success of software projects depends on the quality of
+software requirements [1]. Formulating high-quality require-
+ments constitutes an essential step towards achieving favorable
+outcomes [2]. However, reaching such quality requires signif-
+icant collaborative efforts from stakeholders engaged in the
+project. To assist this process, various tools and techniques
+have demonstrated their efficiency in supporting multiple
+related tasks [3], including the classification [4], prioritization
+[5], [6], and quality assessment of requirements [7].
+A recent related development in this direction has emerged
+with the introduction of powerful Large Language Models
+(LLMs) [8] such as GPT-4 [9] and Llama 2 [10]. These models
+show remarkable capabilities in generating natural language,
+producing a huge variety of accurately crafted responses
+to input prompts. Applying these models in requirements
+engineering has received increasing attention in past years.
+The presented work has been developed within the research project
+STREAMDIVER, which is funded by the Austrian Research Promotion Agency
+(FFG) under the project number 886205.
+Among others, they have been explored for tasks such as
+inconsistency detection within sets of requirements [11], [12]
+and identification of incomplete requirements [13].
+While the existing literature explores interesting possibilities
+for leveraging LLMs to assess and improve specific quality
+aspects of requirements, addressing the broader issue of eval-
+uating the overall quality of software requirements, including
+multiple quality characteristics, remains unexplored. The study
+presented in this paper investigates the usage of an LLM to
+assess whether individual requirement statements adhere to the
+set of quality characteristics defined in ISO 29148 [14]. We
+outline our approach to instruct the LLM in this assessment
+task and investigate its capacity to transparently explain de-
+cisions, aiming to enhance trust in the system. Furthermore,
+we examine the LLM’s potential to propose improved versions
+of requirements to correct identified quality flaws. To assess
+the effectiveness of this approach, we present the findings of
+an empirical user study conducted with participants having
+a background in software engineering, offering a proof-of-
+concept evaluation of the approach’s benefits.
+With this work, we provide a novel approach to using an
+LLM to transparently evaluate the quality of software require-
+ments by explaining the decisions and presenting suggestions
+for improvement. This includes three primary contributions.
+Firstly, we show how an LLM can be instructed to evaluate
+the quality of software requirement statements, comparing its
+accuracy in flaw detection with that of study participants.
+Secondly, we analyze the LLM’s capacity to consistently
+explain its assessments, thereby enhancing transparency and
+fostering trust in the evaluation. Thirdly, we investigate the
+LLM’s capability to offer constructive suggestions for im-
+proved requirements addressing identified flaws.
+The remainder of the paper is organized as follows. Sec-
+tion II covers essential aspects required to follow the paper.
+This includes requirement quality characteristics as defined in
+ISO 29148 and fundamental knowledge related to applying
+LLMs in evaluating software requirements. Section III gives
+an overview of existing work on the application of LLM-
+enhanced techniques in the context of software requirements
+engineering. In Section IV, we present the research questions,
+outline the experimental setup of the user study, and provide a
+comprehensive discussion of its results. Section V explores the
+implications of the results, taking into account the limitations
+of this study and suggesting open issues for future work.
+Finally, Section VI summarizes and concludes the paper.

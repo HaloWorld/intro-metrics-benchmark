@@ -1,0 +1,99 @@
+1. INTRODUCTION
+Just noticeable distortion (JND) is a concept in image pro-
+cessing [1, 2, 3] that identifies the smallest change in an
+image that the human visual system (HVS) can perceive.
+This threshold is vital for optimizing image compression, as
+it presents an opportunity to reduce bandwidth and storage
+requirements without compromising perceived quality. More-
+over, JND can be applied in discreet information embedding
+like watermarking, etc.
+∗Corresponding authors
+This work was supported in part by the China Postdoctoral Science
+Foundation under Grants 2023TQ0212 and 2023M742298, the Postdoctoral
+Fellowship Program of CPSF under Grant GZC20231618, and the National
+Natural Science Foundation of China under Grants 62301316, 62225112,
+62101325 and 62101326.
+For image compression, recent studies [4, 5, 6, 7] have
+shown that within a certain range of bit rates, humans can dis-
+cern only a limited number of distinct quality levels. There-
+fore, JND corresponds to the compressed quality level at
+which the human eye can just perceive the change in qual-
+ity. This insight has led to the creation of JND-based image
+and video datasets, such as MCL-JCI [5], JND-Pano [8],
+KonJND-1k [9], and VideoSet [10], facilitating subjective
+visual quality studies. While these subjective assessments are
+reliable, they are time-consuming and labor-intensive. Con-
+sequently, a group of objective JND prediction methods have
+emerged to automatically predict the JND values without the
+involvement of human subjects.
+Existing JND models fall into two primary categories:
+pixel-domain models [11, 12, 13] and sub-band domain mod-
+els [14, 15, 16].
+Pixel-domain models calculate JND for
+each pixel, focusing on background luminance adaptation
+and spatial contrast masking. Liu et al. [11] employed a
+total-variation-based image decomposition algorithm to sep-
+arate an image into structural and textural components for
+better contrast masking estimation. Wu et al. [12] used an
+autoregressive model for orderly content prediction based
+on the free-energy principle, enhancing JND estimation by
+distinguishing between orderly and disorderly content. By
+incorporating pattern complexity and orientation selectivity,
+Wu et al. [13] developed an improved JND model for images,
+significantly improving spatial masking effect estimation.
+Sub-band domain models convert images into sub-bands
+for JND computation, emphasizing the Contrast Sensitive
+Function (CSF), luminance adaptation, contrast, etc. We et
+al. [14] presented a spatio-temporal JND profile for grayscale
+DCT domain images and videos, improving estimation by in-
+tegrating spatial and temporal CSF, luminance adaptation,
+and contrast masking, with considerations for retinal move-
+ment and motion directionality. Bae et al. [15] introduced a
+DCT-based JND model, focusing on luminance adaptation in
+the DCT frequency domain, validated through psychophys-
+ical experiments.
+It highlighted how DCT frequency and
+background luminance crucially influence JND thresholds,
+which display quasi-parabolic patterns, mirroring the human
+Fig. 1: The overall framework of the proposed SG-JND model.
+visual system’s response to luminance changes. Bae et al.
+[16] developed a JND model that considers joint effects be-
+tween temporal masking and foveated masking to elaborately
+estimate JND thresholds for various image regions.
+However, both pixel and sub-band domain JND models
+assess each pixel or sub-band individually, potentially limit-
+ing their effectiveness in reflecting the JND threshold for the
+whole image. In recent years, deep learning-based methods
+have been applied to JND prediction. Tian et al. [17] pro-
+posed a CNN model to extract image features for JND level
+prediction and a support vector regression model to predict
+the JND level numbers. Liu et al. [18] treated JND prediction
+as a multi-classification problem, using a deep neural network
+that contained a perceptual lossy/non-lossy predictor and em-
+ployed a sliding-window search strategy to accurately locate
+the value of the JND. Fan et al. [19] proposed a method for
+predicting the Satisfied User Ratio (SUR) curve, treating JND
+as a discrete variable and the SUR function as its comple-
+mentary cumulative distribution function, utilizing a siamese
+network for image pair analysis. Building upon Fan et al.’s
+model, Lin et al. [20] optimized SUR distribution parameters
+through maximum likelihood estimation and the Anderson-
+Darling test, and incorporated transfer and deep feature learn-
+ing in a two-stage model to enhance JND prediction accuracy.
+In this work, we introduce Semantic-Guided JND (SG-
+JND), a new JND prediction approach that fuses semantic
+guidance with multi-layer features to determine the JND val-
+ues of images. Firstly, we divide boh the reference and dis-
+torted images into non-overlapping patches. Secondly, we ex-
+tract the multi-layer features from a backbone network (i.e.
+ResNet-50 [21]) and further employ a cross-scale attention
+(CSA) module to leverage high-level semantic information
+to guide multi-layer feature fusion, achieving the semantic-
+aware JND feature extraction. Thirdly, the JND prediction
+module evaluates and assigns weights to each patch to obtain
+a perceptual label for each distorted image, and then combines
+the labels of each distorted image to determine the final JND
+value, thus providing a comprehensive picture of the degrada-
+tion of perceptual image quality. SG-JND demonstrates state-
+of-the-art performance in JND prediction on two public JND
+benchmarks, MCL-JCI and KonJND-1k.

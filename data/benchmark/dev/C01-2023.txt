@@ -1,0 +1,167 @@
+I. INTRODUCTION
+Over the past decade, overcoming the excessive communica-
+tion traffic for gradient aggregation has been a major challenge
+to enhancing the distributed training performance of deep
+neural network (DNN) models. Gradient sparsification [1]–[9]
+is a widely-adopted solution for reducing the size of payloads
+in communication between workers. Gradient sparsification
+aims to select only large gradients from the entire gradient
+vector, and the number of sparsified gradients is quantified
+by the density1. Therefore, gradient sparsification can allevi-
+ate the communication bottleneck when the communication
+bandwidth is insufficient to transmit all the gradients at every
+training iteration.
+Gradient sparsification can be categorised into sorting- and
+threshold-based approaches. In sorting-based sparsifiers [10],
+[11], all gradients are sorted, and the k largest gradients
+are selected (top-k) for aggregation through communication.
+However, gradient vector sorting is an expensive operation
+because of its high computational complexity (e.g., O(n log k)
+[12]). Moreover, sorting operations cannot properly utilise the
+parallelism of streaming processors on GPUs [13]. Figure 1a
+1We refer to the ratio of selected gradients (k) to all gradients (ng) as
+k
+density, which is defined as d =
+ng .
+0.2
+Forward
+Backward
+Communication
+Gradient sorting
+0.15
+0.1
+0.05
+0
+Top­k_2
+Top­k_4
+Top­k_8
+Top­k_16
+(a)
+0.5
+Thre_2
+Thre_4
+0.4
+Thre_8
+Thre_16
+0.3
+0.2
+0.1
+0
+0
+50
+100
+150
+200
+Epoch number
+(b)
+Fig. 1: Challenges in scalable and accelerated gradient sparsifi-
+cation: (a) High computational cost due to gradient vector sort-
+ing in sorting-based sparsifiers; (b) high communication cost
+due to inappropriate threshold in threshold-based sparsifiers.
+Both types of sparsifiers cause gradient build-up. All experi-
+ments were conducted using d = 0.01 and n = {2, 4, 8, 16}
+with ResNet-18 on CIFAR-10.
+shows the high computational cost for the gradient vector sort-
+ing of the Top-k sparsifier [10] based on the breakdown of the
+training time of one iteration. The computational cost remains
+constant and consumes a significant portion of the training
+time, regardless of the scale-out degree. Therefore, sorting-
+based sparsifiers are inadequate for accelerating distributed
+DNN training.
+Threshold-based sparsifiers [14], [15] select gradients using
+a conditional statement that indicates whether each gradient is
+larger than a threshold. Threshold-based sparsifiers are easier
+to parallelise and faster than sorting-based sparsifiers. Thus,
+threshold-based sparsifiers can significantly reduce the com-
+putational cost of gradient selection. However, threshold-based
+sparsifiers have difficulty effectively reducing communication
+traffic owing to inappropriate thresholds. Predicting a threshold
+that satisfies the density set by a user is challenging. Figure 1b
+shows the excessively high actual density of the hard-threshold
+sparsifier [14] where the user-set density was 0.01.
+Additionally, most sparsifiers have difficulties scaling owing
+to gradient build-up [11], which causes that the number of
+aggregated gradients in the communication becomes larger
+than the number of gradients selected by each worker. This
+is because a lot of gradients selected by each worker do
+not overlap with those of the other workers, although all
+workers have the same search range for gradient selection.
+Consequently, the density increases at most n times the user-
+set density, where n is the number of workers. As shown in
+Figure 1, the communication traffic increases as the number
+of workers increases because of the gradient build-up.
+Therefore, the existing sparsifiers cannot effectively scale
+and accelerate distributed DNN training. Based on our obser-
+vations, we address the following challenges:
+• Gradient build-up. This hinders the scalability of the
+distributed training because the communication traffic
+increases as the cluster scales out.
+• Inappropriate
+threshold. Because the inappropriate
+threshold results in an extremely high actual density,
+it is difficult to reduce the communication traffic of
+the gradient aggregation and accelerate the distributed
+training.
+• Gradient selection cost. Sorting the gradient vector for
+sparsification incurs a high computational cost. Because
+its high cost remains constant regardless of the scale-out
+of a cluster, it limits the acceleration of distributed DNN
+training.
+In this study, we propose MiCRO2 to address these chal-
+lenges. MiCRO divides the tensor of the entire model equally
+into multiple partitions and assigns them exclusively to work-
+ers to reduce the search range for the gradient selection from
+ng
+ng to
+n . With this partitioning approach, MiCRO can not
+only reduce the computational complexity of gradient selection
+but also prevent gradient build-up because each worker selects
+gradients from exclusively assigned partition.
+To reduce the computational cost of the gradient selec-
+tion, MiCRO adopts threshold-based sparsification instead of
+sorting-based sparsification [10], [11]. Moreover, the gradient
+selection of MiCRO is faster than that of existing threshold-
+based sparsifiers [14], [15] because the gradient vector parti-
+tioning of MiCRO reduces the computational complexity of
+the gradient selection from O(ng) to O( ng
+n ). In addition, the
+model accuracy of MiCRO can be maintained at the same level
+as that of other sparsifiers [10], [14]. This is because the result
+of filtering elements (gradients) larger than the threshold in an
+array (gradient vector) is invariant, regardless of whether the
+array is partitioned or not.
+Furthermore, MiCRO satisfies the communication traffic at
+the user-set level by estimating the threshold more accurately.
+MiCRO estimates the threshold by minimising the compres-
+sion ratio error, which is defined as the difference between
+the actual and user-set densities. Therefore, MiCRO can
+maintain a low communication cost throughout the training
+period by estimating the accurate threshold and eliminating
+2MiCRO is an acronym for minimising compression ratio error on-the-fly.
+gradient build-up. By addressing these challenges, MiCRO
+enables near-zero cost gradient sparsification for scalable and
+accelerated distributed DNN training.
+This study makes the following contributions:
+• Exclusive gradient selection. This eliminates the gradi-
+ent build-up. In other words, communication efficiency
+can be improved because exclusive gradients are aggre-
+gated between workers. Moreover, computational cost
+can be reduced as the cluster scales out. This primarily
+contributes to the scalability of distributed DNN training.
+• Accurate threshold estimation. This prevents an exces-
+sively high density due to an inappropriate threshold. In
+other words, the communication traffic can be maintained
+as low as the user-set value. This mainly contributes to
+the acceleration of distributed DNN training.
+• Multidimensional evaluation. This study provides an ex-
+tensive set of experiments and analyses for performance
+and efficiency comparisons between MiCRO and state-
+of-the-art sparsifiers.
+The remainder of this paper is organised as follows. Sec-
+tion II presents the preliminaries of the study. Section III clari-
+fies the limitations of the state-of-the-art gradient sparsification
+methods. Section IV proposes MiCRO, which is designed to
+address the challenges stated in this study. Section V verifies
+our contributions through thorough empirical comparisons be-
+tween MiCRO and state-of-the-art gradient sparsifiers. Finally,
+Section VI concludes the paper.

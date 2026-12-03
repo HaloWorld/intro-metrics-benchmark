@@ -1,0 +1,156 @@
+I. INTRODUCTION
+A 3D point cloud is a large and dense collection of sampled
+points with spatial coordinates and attributes, obtained by 3D
+scanning technology like lidar. Each point in a point cloud con-
+tains a geometric attribute, i.e. 3D space coordinates, and other
+attributes, such as color, reflectivity, opacity, etc., represented
+by feature vectors. As point clouds directly represent the 3D
+world, they are widely used in automatic driving, industrial
+robots, cultural heritage protection, geographic mapping, and
+other fields.
+Similar to image and video, point clouds can be distorted
+due to many factors during the collection and transmission
+process. However, point clouds suffer from more complex
+distortions due to their data format. Therefore, PCQA is more
+challenging than traditional image quality assessment. Accu-
+rate PCQA is critical for providing high-quality point clouds
+for various purposes. Like in traditional image and video
+quality assessment, PCQA methods can also be divided in
+full-reference (FR), reduced-reference (RR), and no-reference
+(NR) methods, according to the availability of a reference
+point cloud.
+Several
+FR-PCQA
+methods
+have
+been
+proposed
+re-
+cently [1] [2] [3] [4] [5] [6] [7], and they have reached
+DOI reference number: 10.18293/SEKE2023-185
+Jari Korhonen
+University of Aberdeen
+jari.t.korhonen@ieee.org
+High
+Low
+(a) Point cloud
+(b) Correlation map
+Fig. 1. Visualization of correlation. (a) shows that the structure and texture
+of different parts of the point cloud are very different; (b) shows that the
+correlation between the predicted patch quality and the overall quality is
+inconsistent. Patches with different correlations should have different weights
+for predicting the overall quality.
+relatively good performance already. However, in many real-
+life application scenarios, there is no pristine reference point
+cloud available, and NR-PCQA is therefore a very important
+research topic at the moment. Regarding the recent develop-
+ment of image quality assessment (IQA), the most accurate
+NR-IQA methods are based on deep convolutional neural net-
+works (CNN). Unfortunately, training of deep neural networks
+(DNN) requires a large amount of training samples, and the
+currently available PCQA databases are mostly small, and each
+point cloud often contains millions of points. Advanced point
+convolution neural networks directly processing such a large
+number of points have a very high computational load, limiting
+the use of deep neural networks for NR-PCQA.
+Although some attempts have been made to use DNNs for
+NR-PCQA [8] [9] [10], these methods usually obtain projected
+2D images from the whole point cloud or a few features of
+the whole point cloud as the input of the network through
+preprocessing, rather than directly using the point cloud.
+ResSCNN [11] directly uses the entire point cloud as input, but
+sparse convolution is used to save computation, which reduces
+the computational accuracy. NR-CNN-3D-PC [12] divides the
+point cloud into many patches, but does not consider the
+impact of different patches on the overall quality of the point
+cloud. At the same time, compared with the most accurate
+FR-PCQA method, the proposed models still perform poorly.
+So far, we have not identified any stable and accurate method
+COPP-Net
+Preprocessing
+Feature Generation
+patch1
+Point Cloud (PC)
+Texture Sample
+ARKPt
+patchi
+ARKPs
+patchC
+Structure Sample
+Conv1d
+Adaptive  R-Sampling
+Correlation
+ARKP
+BatchNorm1d
+CORA
+KNN  PointNet++  Network
+Analysis Network
+LeakyReLU
+Quality Prediction
+One PC's Qpatch
+q1
+q2
+q
+...
+...
+qc
+Qpatch
+x
+MOS
+...
+w1
+Fpatch
+Point Cloud
+w2
+CORA
+Quality Score
+...
+wc
+One PC's Fpatch
+One PC's Wpatch
+Linear
+BatchNorm1d
+x
+Concatenate
+Dot  Product
+LeakyReLU
+Dropout
+Fig. 2. The overall architecture of COPP-Net with preprocessing, feature generation and quality score prediction modules. In the preprocessing module, FPS
+and KNN algorithms are used to obtain the specified number of patches with specified size. The feature generation module in the middle contains two parallel
+ARKP networks, named ARKPt and ARKPs. Last, the quality score prediction module uses the patch features (Fpatch) to generate the patch quality scores
+(Qpatch) and weights (Wpatch) for each patch, and then it uses weighted averaging to derive the quality score for the point cloud.
+of NR-PCQA task that uses point cloud as the input of DNN
+model directly and takes into account the local correlation of
+point cloud.
+Due to the development of new methods for deep learning
+in the recent years, such as PointNet++ [13] and transform-
+ers [14], there have been remarkable progress in processing
+point clouds with fewer points recently. On the other hand,
+in many practical use cases large 3D point clouds need to
+be observed from different sides and viewing angles multiple
+times through rotation and scaling. Moreover, point cloud
+usually has complex structure and rich texture, and the visual
+appearance of different regions can be very different. There-
+fore, the correlation between the local quality and the overall
+quality varies strongly between different areas of the a point
+cloud. Based on these considerations and the previous work,
+we propose a patch-based NR-PCQA method that generates
+features representing the structure and texture of each patch.
+Then, point cloud quality is predicted by using appropriate
+weights derived from the correlations between patch quality
+and overall quality.
+It is worth noting that correlation in our method is different
+from saliency. Even though the correlations may be related to
+saliency, our method does not aim to calculate the saliency
+map of the point cloud. Specifically, we first divide a point
+cloud into several patches, representing different parts of the
+point cloud. In the proposed COPP-Net model, we propose
+Adaptive R-Sampling KNN PointNet++ (ARKP) network,
+based on PointNet++ architecture [13], to generate texture
+and structure features from patches generated from the point
+cloud. These features are used to predict local quality scores
+for the patches, and they are also used as input to the proposed
+Quality Correlation Analysis (CORA) network, predicting the
+weights for each patch. Finally, the quality scores for each
+patch are multiplied by their relative weights to predict the
+overall quality score through a weighted average.

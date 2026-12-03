@@ -1,0 +1,48 @@
+INTRODUCTION
+In recent years, knowledge graphs (KGs) have increasingly facili-
+tated numerous AI applications such as question answering [7, 8]
+and AI4Science [10, 11], providing commonsense knowledge. As
+a critical task in KG integration and construction, entity align-
+ment (EA) aims to identify equivalent entities across KGs while
+addressing challenges such as disparate naming conventions, multi-
+lingualism, and heterogeneous graph structures. To leverage visual
+content from the Internet as supplementary information for EA,
+multi-modal entity alignment (MMEA) has been proposed, wherein
+each entity is associated with its name-related images [4]. Current
+MMEA approaches primarily concentrate on devising an appropri-
+ate cross-KG modality fusion paradigm. Liu et al. [21] introduce
+modality-specific attention weight learning for modality impor-
+tance; Chen et al. [5] integrate visual features to guide the relation
+and attribute learning; Lin et al. [20] apply KL divergence over
+the output distribution between joint and uni-modal entity embed-
+ding to reduce the modality gap. However, they all learn KG-level
+weights for modality fusion, disregarding intra-modal discrepancies
+(e.g., node degrees or relation numbers) and inter-modal prefer-
+ences (e.g., modality absence or ambiguity) for each entity. These
+flaws somehow impact their robustness.
+In this work, we explore an alternative MMEA paradigm that
+generates reasonable multi-modal entity hybrid features to foster
+modality preferences adaptable to entities. Specifically, we pro-
+pose a novel multi-modal entity alignment transformer approach
+named MEAformer, which dynamically predicts relatively mutual
+weights among modalities for each entity (see examples in Figure
+1). We implement our model as a meta-learning [17] alike paradigm,
+where our proposed dynamic cross-modal weighted (DCMW) mod-
+ule generates the meta modality weights for modality correction, en-
+abling inter-modal mutual rating through a shallow cross-attention
+network. Furthermore, we employ a modal-adaptive contrastive
+learning objective to efficiently disentangle modality information
+with limited pre-aligned entities, and introduce a modal-aware hard
+entity replay to further augment the model’s robustness for vague
+entity details. Overall, our contributions can be summarized as:
+• We identify the limitations of the KG-level modality fusion
+strategies in existing MMEA research, and propose to use a
+more adaptive entity-level modality fusion strategy.
+• We develop an effective transformer-based MMEA method
+called MEAformer, which can dynamically predict weights
+between modalities via utilizing techniques such as meta-
+learning and contrastive learning for implementation.
+• We conduct experiments demonstrating that MEAformer
+is able to achieve SOTA performance across multiple train-
+ing scenarios with simple framework, limited parameters,
+optimistic speed, and strong interpretability.

@@ -1,0 +1,84 @@
+Introduction
+Web cookies serve various purposes, like keeping the user logged in or stor-
+ing a user’s website settings. However, other than their originally intended use,
+cookies have been exploited for commercial activities like user tracking and ad-
+vertisement targeting [1,4,17,18,59]. As a consequence, various data protection
+laws have been enacted in the past few years, e.g., the General Data Protection
+Regulation (GDPR) [19] in the EU and the California Consumer Privacy Act
+(CCPA) [8] to regulate the use of cookies.
+Numerous studies shed light on the complex ecosystem of sharing users’ per-
+sonal information across various third parties [6,26,43,44,64] and to what extent
+GDPR mitigates such abuse [74]. However, most of this research was conducted
+from a single or a limited number of vantage points (VPs). Thus, in this work,
+we characterize the cookie landscape from diverse geographic locations spanning
+six continents—North America, South America, Europe, Africa, Asia, and Aus-
+tralia. We complement the existing research by globally analyzing the following
+aspects of the cookie landscape:
+Interaction with cookie banners: Most research involving GDPR does not
+consider interaction with cookie banners (e.g., clicking accept/reject buttons)
+[1,18,45,74]. Thus, we develop the automated tool BannerClick to automatically
+detect, accept and reject cookie banners with an accuracy of 99%, 97%, and 87%,
+respectively (see Section 3). With BannerClick we automatically detect banners
+on about 47% of the Tranco top-10k websites in the EU region whereas in non-EU
+regions we ﬁnd banners on less than 30% of websites (see Section 4). Furthermore,
+we analyze the diﬀerence in the number of cookies before and after interacting
+with a cookie banner and ﬁnd an increase of 5.5× for third-party cookies.
+Impact of geographic locations: To assess the eﬀectiveness of GDPR, we
+compare observed cookies (especially third-party and tracking cookies) between
+EU and non-EU vantage points (cf. Section 5). We ﬁnd that without banner
+interaction, 43% of websites send more tracking cookies when accessed from non-
+EU regions compared to the EU. Even after accepting a banner, 83% of websites
+send more tracking cookies in non-EU countries compared to EU countries. This
+percentage increases to 96% when rejecting banners. Our ﬁndings indicate a
+positive impact of GDPR on reducing the number of TP and tracking cookies.
+Consistency of websites: For cookie analysis, it is essential to observe that
+when a website is accessed multiple times, it sets a consistent number of cook-
+ies. If the variation in the number of cookies is high, then one cannot have
+statistically signiﬁcant deductions about cookie characteristics (e.g., number of
+third-party cookies). Thus we perform two statistical tests: First, we use the
+coeﬃcient of variation to test for intra-location consistency, i.e., how consistent
+the cookie landscape is when visiting a website multiple times from the same
+location. Second, we use the Mann–Whitney U test [47] to test for inter-location
+consistency, i.e., how consistent is the cookie landscape when visiting a web-
+site from diﬀerent locations. Our results show that websites are more consistent
+within the EU and that we ﬁnd the most statistically signiﬁcant diﬀerences be-
+tween EU and non-EU countries (cf. Section 6).
+Cookie diﬀerences between landing and inner pages: We also explore the
+diﬀerence in cookies between the landing and inner pages of a website (see Sec-
+tion 7). As shown by previous work, the structure and content of landing pages
+diﬀer substantially from inner pages [3]. Similarly, some websites may not send
+cookies on landing pages but may send them on inner pages. Hence, we quantify
+the diﬀerence between cookies on the landing and the inner pages of a website.
+For instance, at our United States VP, we ﬁnd that 32% of websites send more
+third-party cookies on the landing compared to inner pages. Similarly, 29.7%
+of websites send more third-party cookies on inner pages when accessed from
+Germany. Overall, we ﬁnd that 27.4% and 15.7% of websites exhibit diﬀerent
+third-party and tracking cookie behavior on all VPs. Thus, studies analyzing
+only the landing pages may not present the full picture of the cookie landscape.
+Cookie diﬀerences when a website is accessed from desktop and mobile
+browsers: As mobile Web browsing is becoming more popular and overtaking
+desktop browsing [23, 70], it is important to study its cookie diﬀerences. This
+is underlined by the fact that websites often have mobile-speciﬁc versions that
+could lead to a diﬀerence in cookies. Thus, we conduct measurements to quantify
+the cookie diﬀerences between mobile and desktop (cf. Section 8). For instance,
+our US East VP sees more third-party cookies on desktop compared to mobile
+for 28% of all websites. Contrarily, when accessing websites from Brazil, 28%
+set more third-party cookies on mobile. Overall, 14.6% and 9% of websites show
+diﬀerent third-party and tracking cookie behavior on all VPs. Therefore, future
+research investigating cookie behavior needs to take desktop as well as mobile
+websites into account.
+Additionally, we analyze the impact of the Brazilian and Californian privacy
+laws [8, 65] on Web cookies. Since these laws came into eﬀect recently (i.e., in
+2020), the analysis of their impact is still in its early days [9, 53]. Following
+California’s privacy law, other US states are also considering adopting online
+privacy laws [78]. Thus it becomes necessary to draw insights from the enactment
+of these existing laws on the cookie landscape. In Section 9, we show that CCPA
+does not have a direct positive impact on Web cookies. Instead, we ﬁnd that
+websites publicly adhering to CCPA tend to send more third-party and tracking
+cookies compared to others.
+Overall, our measurement study highlights that factors like banner inter-
+action, client location, landing vs. inner pages, and desktop vs. mobile sub-
+stantially impact Web cookies. Thus, future research should incorporate these
+factors when analyzing the cookie landscape. To encourage reproducibility, we
+open-source our code [58] and release our data and analysis scripts [57] at
+bannerclick.github.io.

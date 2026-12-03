@@ -1,0 +1,56 @@
+INTRODUCTION
+Misinformation is one of the key challenges of social media. To
+address it, social media firms have partnered with professional
+fact-checkers to assess content on their platforms. Through fact-
+checking by experts, platform content is reviewed and rated for
+their accuracy and may eventually be removed if found in breach of
+company standards [11, 47, 56]. While effective as a measure against
+false content, the sheer volume of information that is created ev-
+ery moment is beyond the capabilities of the limited number of
+expert fact-checkers, making the scalability of fact-checking a fun-
+damental concern [50]. In seeking to address this, researchers have
+explored automated fact-checking. Automated fact-checking uses
+machine learning algorithms and artificial intelligence to assess on-
+line content and research has focused on developing various models
+to improve the detection accuracy of false content [38, 41, 61, 80].
+There has also been research seeking to make the models more un-
+derstandable to humans through the work of interpretable machine
+learning (IML) and explainable artificial intelligence (XAI) [82].
+With ethical advances in the technology discourse urging for
+greater human-centered design in commercial machine learning
+Simon T. Perrault
+perrault.simon@gmail.com
+Singapore University of Technology and Design
+Singapore
+and artificial intelligence applications, social media giants are shift-
+ing towards Responsible AI in misinformation detection. With this,
+it has become increasingly important to assess the effectiveness
+of automated fact-checkers and the practicality of explanations.
+In this paper, we ran an experimental study with 180 participants
+comparing five popular XAI interfaces sourced from the litera-
+ture (LIME [5], SHAP [58], Attention [35], Comments [65], Ev-
+idence [55]) (Figure 1). We sought to understand how XAI can
+benefit automated fact-checking in terms of the user’s agreement
+with the fact-checker on the veracity of the news and on their intent
+to share them. The perceptions that users have towards the XAI
+interfaces were also investigated. Our results suggested that while
+XAI interfaces have mixed effects on agreement and limited effects
+on the intent to share, they are relied upon in determining the ve-
+racity of news. We also found that users had polarizing preferences
+towards different types of XAI interfaces based on the types of
+visualizations and information shown. We identified five qualities
+that were commonly considered when participants assessed the
+explanations and raise several usability considerations on them.
+The contribution of this work is two-fold:
+• We advance efforts in social computing on the automa-
+tion of the fact-checking process, particularly identifying
+that XAI has modest benefits by increasing the reliance on
+the veracity predictions provided by the automated fact-
+checker but has limited effects on users’ overall veracity
+judgment and intent to share news.
+• We also advance the literature on human-AI interaction by
+presenting a set of design considerations and a prospective
+user evaluation framework on explanations which, while
+explored in the context of fact-checking, would be relevant
+in other contexts given that the explanations investigated
+are common across other domains.

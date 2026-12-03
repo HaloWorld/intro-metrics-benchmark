@@ -1,0 +1,103 @@
+Introduction
+Advances in computing technologies not only change our world, but also pave
+the way to new areas in theoretical computer science. Thus, in 1960s and 1970s
+emergence of full-scale computers led to evolvement of complexity theory and
+design of algorithms. Later, in 1980s and 1990s development of computer net-
+works led to invention of interactive proofs and cryptographic protocols. In 2012
+a new ﬁeld that reﬂects commercial cloud computing was shaped, namely the
+ﬁeld of rational interactive proofs.
+In cloud computing, a client sends a computational task to a server and
+receives some response. How can the client be sure that the response is indeed
+the result of the requested computation? If the task is an NP problem, then
+the server may send a certiﬁcate veriﬁable by the client. But what if the task
+is harder? The main idea of rational proofs is to create economic incentives for
+the server to do the computation correctly. To this end, the standard model
+of interactive proofs is expanded by a polynomially computable probabilistic
+reward paid by the client to the server. In order to maximize the expectation of
+this reward, the server reveals the correct answer.
+Thus, while in standard interactive-proof and cryptographic models the prover
+may be either honest or malicious, here we consider a single type of the prover,
+the economically rational one. At the ﬁrst glance, this does not change much for
+interactive proofs: the veriﬁer may just pay 1 dollar for an accepted proof and 0
+dollars for a rejected one. But things greatly change when we consider round and
+communication complexity. In our paper, we consider several concrete questions
+about them.
+1.1
+History and related literature
+The area of interactive proofs was introduced in the works of Babai [4] (for
+public random bits) and Goldwasser, Micali and Rackoﬀ[15] (for private random
+bits). Then Goldwasser and Sipser showed [16] that a protocol with private bits
+may be transformed to a 2 rounds longer protocol with public bits. Babai and
+Moran demonstrated [6] that the number of rounds in a public-bit protocol may
+be halved. Together these results prove that any language recognizable by a
+constant-round interactive proof system is in fact recognizable by a two-round
+public-bit protocol and thus lies in AM and hence in the second level of the
+polynomial hierarchy. The seminal result IP = PSPACE [19,20,21] showed
+that a polynomial number of rounds increases the class to PSPACE. The case
+of multiple provers was also analyzed, and it turned out that the respective class
+MIP is equal to NEXP [7,14,5].
+Meanwhile, Wagner introduced [23] the counting hierarchy, an analog of the
+polynomial hierarchy, where the existential and universal quantiﬁers are replaced
+by majority quantiﬁers. The famous Toda’s theorem [22] implies that the whole
+polynomial hierarchy lies in the second level of the counting hierarchy.
+Interactive proofs and the counting hierarchy meet in the area of rational
+interactive proofs that was pioneered by Azar and Micali in [2]. They introduced
+the notion of a rational proof, deﬁned the functional class FRMA and the
+decision class DRMA and proved that DRMA with constant round complexity
+equals the counting hierarchy, thus showing the diﬀerence from IP with constant
+rounds. On the other hand, if the number of rounds is polynomial, then the
+respective class, denoted by RIP, is still equal to PSPACE.
+The subsequent analysis went in several directions. Firstly, the concept of
+rational proofs was also expanded to the case of multiple provers. Since the
+payoﬀs of the provers are mutually dependent, the provers play some game with
+each other and the result depends on the rules of this game. Chen, McCauley
+and Singh consider both cooperative [10] and non-cooperative [12] approaches
+and show that the respective classes are not only wider than RIP but also wider
+than MIP (the exact characterization depends on ﬁne details of the model).
+Thus, rationality expands the class of recognizable languages for several provers.
+Secondly, various models with computationally limited prover and/or veriﬁer
+were considered. Azar and Micali introduce [3,1] super-eﬃcient rational proofs,
+where the veriﬁer is logarithmically time-bounded and the honest prover need
+not do more computation than to solve the problem. They characterize in these
+terms classes TC0, P∥NP and P∥MA. They also show that the veriﬁer needs only
+a polynomial budget: deviation from the optimal strategy leads to a consider-
+able loss. Guo et al. [17] stepped from TC0 to NC1 and Chen, McCauley and
+Singh [11] improved the bounds for utility gaps. Campanelli and Gennaro con-
+structed a sequentially composable protocol [8] and yet another space-eﬃcient
+one [9]. Inasawa and Yasunaga explored [18] a variant where both prover and
+veriﬁer are rational.
+1.2
+Exposition of the results
+In this paper we return to the original Azar-Micali framework and explore the
+relations between the counting and the DRMA hierarchies. In [2] it is shown
+that a language recognizable by a k-round rational proof lies somewhere between
+the kth and the (2k+1)st levels of the counting hierarchy. We try to shed light on
+whether these bounds are tight. Is it possible that the two hierarchies coincide?
+We answer in the following way: either the hierarchies are diﬀerent, or their
+coincidence would lead to resolving a long-time open question.
+Result 1 (Corollary 3): PDRMA[k] = DRMA[k].
+On the contrary, the equality PCkP = CkP is not known: for instance, by
+Toda’s theorem PH ⊂ PPP, but the inclusion PH ⊂ PP is not known.
+The next two results show that the levels of the DRMA hierarchy relate to
+each other in a way similar, but not equivalent to the counting classes.
+Result 2 (Theorem 5): PPDRMA[k] ⊂ DRMA[k + 1].
+We do not know whether this inclusion holds as equality. On the contrary,
+PPCkP = Ck+1P is just the deﬁnition of Ck+1P and always holds.
+We do not know either whether the equality DRMA[k] = DRMA[k + 1]
+implies DRMA[k + 1] = DRMA[k + 2], but we show the following connection
+between collapses of the two hierarchies.
+Result 3 (Corollary 5): If DRMA[k] = DRMA[k + 1], then the counting
+hierarchy collapses at most at the (2k + 1)-st level.
+Finally, we estimate the communication complexity of 1-round proofs.
+Result 4 (Corollary 6): PP is equal to DRMA[1, O(log n)], i.e., to DRMA
+with one round and O(log n) sent bits.
+Thus the question of whether PP = DRMA[1] is equivalent to the question
+whether a polynomial number of communicated bits expands the class compared
+to a logarithmic number. We also brieﬂy discuss the connection between ⊕P and
+DRMA[1] and limitations of our methods.
+1.3
+Roadmap
+In Sect. 2 we present formal deﬁnitions and basic facts about the counting hierar-
+chy and rational proofs. Sect. 3 and 4 give an exposition of our results about the
+DRMA hierarchy and about communication complexity, respectively. In Sect. 5
+we provide concluding remarks and pose some questions for further research.

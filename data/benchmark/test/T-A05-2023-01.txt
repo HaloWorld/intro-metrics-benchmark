@@ -1,0 +1,138 @@
+INTRODUCTION
+Predicting the properties of graphs has attracted great attention
+from drug discovery [34, 49] and material design [27, 54], because
+molecules and polymers are naturally graphs. Properties such as
+density, melting temperature, and oxygen permeability are often
+in continuous value spaces [34, 49, 54]. Graph regression tasks are
+important and challenging. It is hard to observe label values in
+certain rare areas since the annotated data usually concentrate on
+small yet popular areas in the property spaces. Graph regression
+datasets are ubiquitously imbalanced. Previous attempts that ad-
+dress data imbalance mostly focused on categorical properties and
+classification tasks, however, imbalanced regression tasks on graphs
+are under-explored.
+Besides data imbalance, the annotated graph regression data are
+often small in real world. For example, measuring the property
+Eric Inae
+University of Notre Dame, USA
+einae@nd.edu
+Meng Jiang
+University of Notre Dame, USA
+mjiang2@nd.edu
+of a molecule or polymer often needs expensive experiments or
+simulations. It has taken nearly 70 years to collect only around 600
+polymers with experimentally measured oxygen permeability in
+the Polymer Gas Separation Membrane Database [42]. On the other
+side, we have hundreds of thousands of unlabeled graphs.
+Pseudo-labeling unlabeled graphs may enrich and balance train-
+ing data, however, there are two challenges. First, if one directly
+trained a model on the imbalanced labeled data and used it to
+do pseudo-labeling, it would not be reliable to generate accurate
+and balanced labels. Second, because quite a number of unlabeled
+graphs might not follow the distribution of labeled data, massive
+label noise is inevitable in pseudo-labeling and thus selection is
+necessary to expand the set of data examples for training. Moreover,
+the selected pseudo-labels without noise cannot alleviate the label
+imbalance problem. Because the biased model tends to generate
+more pseudo-labels in the label ranges where most data concen-
+trate. In this situation, the selected pseudo-labels may aggravate
+the model bias and lead the model to have even worse performance
+on the label ranges where we lack enough data. Even though the
+pseudo-labeling had involved quality selection and the unlabeled
+set had been fully used to address label imbalance, the label dis-
+tribution of annotated and pseudo-labeled examples might still be
+far from a perfect balance. This is because there might not be a
+sufficient number of pseudo-labeled examples to fill the gap in the
+under-represented label ranges.
+Figure 1 illustrates our ideas to overcome the above challenges.
+First, we want to progressively reduce the model bias by gradu-
+ally improving training data from the labeled and unlabeled sets.
+The performance of pseudo-labeling models and the quality of the
+expanded training data can mutually enhance each other through
+iterations. Second, we relate the regression confidence to the pre-
+diction variance under perturbations. Higher confidence indicates
+a lower prediction variance under different perturbation environ-
+ments. Therefore, we define and use regression confidence score to
+avoid pseudo-label noise and select quality examples in regression
+tasks. To fully exploit the quality pseudo-labels to compensate for
+the data imbalance in different label ranges, we use a reversed dis-
+tribution of the imbalanced annotated data to reveal label ranges
+that need to be more or less selected for label balancing. Third,
+we attempt to achieve the perfect balance of training data by cre-
+ating graph examples of any given label value in the remaining
+under-represented ranges.
+In this paper, we propose SGIR, a novel Semi-supervised frame-
+work for Graph Imbalanced Regression. This framework has three
+novel designs to implement our ideas. First, SGIR is a self-training
+framework with multiple iterations for model learning and balanced
+Not balanced yet!
+Imbalanced labeled
+reverse
+data !"#$
+Regression with confidence:
+6 = / 1
+9; ; = 5(6)
+sampling
+Confidently predicted
+data !%&'(
+Representations
+/(1)
+Unlabeled data !+'-$-
+ℋ
+of all real graphs
+with predicted labels
+Balanced training data
+reverse
+SGIR models
+!"#$ ∪!%&'( ∪ℋ*+,
+Train
+/ 1 : ! →ℋ
+with !"#$ ∪!%&'(
+for ℋ"#$ and ℋ%&'(
+label-anchored
+Train
+5 6 : ℋ→ℝ
+mixup
+with
+ℋ"#$ ∪ℋ%&'( ∪ℋ*+,
+self-training
+Augmented data ℋ*+,
+Figure 1: An overview of our SGIR framework to train effective graph regression models with imbalanced labeled data. To
+balance the data properly, SGIR selects highly confident examples from predicted labels of unlabeled data and augments label
+areas that seriously lack data (even after added the confidently predicted data) by a novel label-anchored mixup algorithm.
+training data generation. Our second design is to sample more qual-
+ity pseudo-labels for the less represented label ranges. We define a
+new measurement of regression confidence from recent studies on
+graph rationalization methods which provide perturbations for pre-
+dictions at training and inference. After applying the confidence to
+filter out pseudo-label noise, we adopt reverse sampling to find opti-
+mal sampling rates at each label value that maximize the possibility
+of data balance. Intuitively, if a label value is less frequent in the
+annotated data, the sampling rate at this value is bigger and more
+pseudo-labeled examples are selected for model training. Third, we
+design a novel label-anchored mixup algorithm to augment graph
+examples by mixing up a virtual data point and a real graph exam-
+ple in latent space. Each virtual point is anchored at a certain label
+value that is still rare in the expanded labeled data. The mixed-up
+graph representations continue complementing the label ranges
+where we seriously lack data examples.
+To empirically demonstrate the advantage of SGIR, we conduct
+experiments on seven graph property regression tasks from three
+different domains. Results show that SGIR significantly reduces the
+prediction error on all the tasks and in both under-/well-represented
+label ranges. For example, on the smallest dataset Mol-FreeSolv that
+has only 276 annotated graphs, SGIR reduces the mean absolute
+error from 1.114 to 0.777 (relatively 30% improvement) in the most
+under-represented label range and reduces the error from 0.642
+to 0.563 (12% improvement) in the entire label space compared to
+state-of-the-art graph regression methods. To summarize:
+• We address a new problem of graph imbalance regression
+with a novel semi-supervised framework SGIR.
+• SGIR is a novel self-training framework creating balanced
+and enriched training data from pseudo-labels and augmented
+examples with three collaborated components: regression
+confidence, reverse sampling, and label-anchored mixup.
+• SGIR is theoretically motivated and empirically validated
+on seven graph regression tasks. It outperforms other semi-
+supervised learning and imbalanced regression methods in
+both well-represented and under-represented label ranges.

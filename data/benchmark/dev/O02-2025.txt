@@ -1,0 +1,46 @@
+I. INTRODUCTION
+Computer networks are an essential part of everyday life,
+playing a major role in our economy, education, safety, and es-
+pecially during COVID-19, our mental health [1]. As a result,
+it is essential to ensure their continued high-quality operation.
+Enabling our networks to operate more autonomously is one
+path to support this, which can lead to cost savings, quality of
+service increases, more energy-efficient operation, and scaling
+beyond current human capacity [2].
+One of the key technological enablers on this path is
+network virtualisation via Service Function Chains (SFCs).
+SFCs deploy network functions, such as firewalls, virtually on
+servers, and establish network links between them using Soft-
+ware Defined Networking (SDN). In effect, SFCs introduce a
+virtual service overlay over a physical network.
+Despite their flexibility, SFCs also introduce new challenges
+[3], such as how to compose the structure of an SFC (Chain
+Composition problem), how to allocate network, computa-
+tional, and storage resources to deploy an SFC’s network func-
+tions (Forwarding Graph Embedding problem), and how to
+schedule the SFC’s network functions (Scheduling problem).
+These challenges are collectively termed the Network Function
+Virtualisation Resource Allocation (NFV-RA) problem [3].
+From the literature, there are several approaches to gener-
+ating solutions to the NFV-RA problem (referred to as solver
+in the remainder of the paper), as well as several different
+tools and techniques to evaluate these solutions (Section II).
+Unfortunately, currently available evaluation tools either lack
+sufficient fidelity, especially for dynamic network environ-
+ments, or do not support NFV-RA evaluation natively. This
+limits their effectiveness in providing a robust evaluation of
+NFV-RA solvers. This is particularly challenging when trying
+to address the NFV-RA problem for real network environments
+that exhibit runtime dynamic behaviour (Section VII).
+To address this challenge, we introduce Open Resource
+Allocation to SFC Emulator (OpenRASE). OpenRASE (Sec-
+tion III) is an emulation environment for SFCs based on
+the Mininet network emulator and Docker virtualisation. To
+the best of the authors’ knowledge, OpenRASE is the first
+emulator specifically designed to support emulated NFV-RA
+experiments. To characterise the capabilities of OpenRASE,
+we compare it against ALEVIN, the most popular tool in the
+literature for developing solutions to the NFV-RA problem,
+by experimentally using an ALEVIN solver in OpenRASE.
+We also demonstrate experimental evaluation of a Genetic
+Algorithm-based solver to show the versatility of OpenRASE.

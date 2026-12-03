@@ -1,0 +1,121 @@
+I. INTRODUCTION
+The literature on the analysis of cryptographic protocols
+is extensive and highly diverse, as evidenced by compre-
+hensive surveys such as [2–4]. Strand spaces have been a
+pioneering formalism for the speciﬁcation and analysis of
+security protocols [1]. The slogan in the title, “why is a
+security protocol correct?” that we borrowed and extended
+in our paper, succinctly captures the underlying motivation:
+strand spaces were crafted to enable intuitive reasoning about
+protocol security. Impressively, they facilitate concise and
+insightful pen-and-paper proofs of security for protocols fea-
+turing unbounded participants, sessions, keys, nonces, and
+more. In the process of proving security, it becomes natural
+to introduce an assumption only when needed, resulting in a
+set of minimal assumptions necessary for the security proof
+to hold. This approach is extremely insightful as it guides the
+analyst to gain a deep understanding of the root reasons behind
+protocol security and the crucial assumptions for such security
+Flaminia L. Luccio
+DAIS, Ca’ Foscari University
+Venice, Italy
+luccio@unive.it
+to hold. To the best of our knowledge, no other formalism
+allows for this level of insightfulness. In fact, strand spaces
+had a signiﬁcant impact on the research community, leading
+to a considerable amount of follow-up work and extensions.
+Notable examples include [5–9], just to mention a few.
+In the era of automated and mechanized veriﬁcation, interest
+in pen-and-paper proofs is waning. While strand spaces allow
+for concise proofs, the manual analysis of complex protocols
+is not credible, and even experimenting with variants of
+the same protocol can become tedious and time-consuming.
+Moreover, mistakes can occur in pen-and-paper proofs. The
+Cryptographic Protocol Shapes Analyzer (CPSA) [10, 11]
+offers automated veriﬁcation of protocols based on strand
+spaces. However, it lacks the beauty and insightfulness of pen-
+and-paper proofs, and has been overshadowed by mainstream
+popular tools (see, e.g., [12–14]). The primary motivation of
+this work is to revitalize the strand space model. While our
+focus remains on understanding “why is a security protocol
+correct?” we aim to achieve this in a mechanized and reusable
+manner, by providing extensions that lessen the effort required
+by analysts to write security proofs. In particular, we aim for:
+full mechanization; a good degree of proof automation to keep
+proofs short, readable, and reusable; compositionality results
+to improve tool scalability.
+In this paper, we present StrandsRocq,1 the ﬁrst full
+implementation of the strand spaces model in the Coq proof
+assistant. Coq is extremely appealing for our goal as it offers
+full ﬂexibility, allows for fully mechanized proofs with a
+small and popular trusted computing base, and provides the
+possibility of developing tactics for proof automation. The
+development of the precise strand spaces model in Coq was
+challenging and required the development of original proof
+techniques and tactics to achieve a satisfactory degree of
+proof automation, eliminating all trivial and tedious cases. A
+signiﬁcant effort was also put in engineering the library to
+ensure its reusability for different protocols.
+As conﬁrmation, we mechanized several security proofs. We
+began with a family of simple authentication protocols inspired
+by the ISO/IEC 9798-2 two-pass authentication protocol [15],
+which we successfully analyzed in ﬁve different variants while
+signiﬁcantly reusing the proofs. This conﬁrmed that, although
+1pronounced “Strands Rock!”.
+To appear at IEEE CSF’25, June 16-20, 2025, Santa Cruz, CA, USA. © 2025 IEEE. Personal use of this material is permitted. Permission from IEEE must
+be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating
+the initial effort to analyze a new protocol may be greater
+than with popular automated tools, once a proof is established,
+StrandsRocq allows for exploring protocol variants with rel-
+atively low effort. Furthermore, we introduced the notion of
+maximal penetrator based on restrictions regarding sensitive
+cryptographic operations rather than enumerating all possible
+malicious capabilities. This approach enables the composition
+of two protocols proven secure under their respective maximal
+penetrators if they adhere to each other’s conditions. We
+applied this technique to two simple authentication protocols,
+successfully proving the security of their composition by
+reusing the individual proofs.
+We reproduced the pen-and-paper proofs of the classic
+Needham-Schroeder-Protocol (NSL) from the original strand
+spaces paper [1], using exactly the same arguments and proof
+techniques, and then improved and simpliﬁed them using
+the new proof techniques offered by StrandsRocq. We also
+veriﬁed the results of Focardi and Luccio [16], correcting some
+errors in the original pen-and-paper development and improv-
+ing their ﬁndings. Through mechanization, we identiﬁed some
+superﬂuous conditions in the proposed static analysis, which
+we reﬁned to enhance its precision. To validate our approach,
+we demonstrate that the most complex example presented
+by Focardi and Luccio [16], originally used to illustrate the
+limitations of their analysis, can be proven correct using our
+reﬁned solution.
+Main contributions: We summarize our main contributions
+as follows:
+• we provide the ﬁrst fully mechanized implementation of
+the original strand spaces model in a proof assistant (Sec-
+tion IV) and we implement Coq libraries that allow for the
+automation of case analysis in the proofs (Section IV-C),
+making them concise and reusable (Section IV-D);
+• we devise new proof techniques that overcome some
+limitations of the ones used in [1] (Section IV-E) and
+provide protocol compositionality through the notion of
+maximal penetrator (Section IV-F);
+• we analyze a family of simple authentication protocols
+inspired by the ISO/IEC 9798-2 two-pass authentication
+protocol [15], across several different variants, with sig-
+niﬁcant proof reuse, providing insights into the minimal
+security assumptions required for each variant.
+• we reproduce the analysis of the NSL protocol from [1],
+addressing a few mistakes in the pen-and-paper lemmas
+and proofs (Section V-A);
+• we mechanize and ﬁx a recent proof of security for a key
+management API based on a static analysis of the pol-
+icy [16], a task we believe to be particularly unsuitable for
+automated tools, since the security theorem is based on
+an overapproximation of the API behavior (Section V-B).
+We propose an enhanced static analysis, demonstrating its
+security while largely reusing our mechanized proof for
+the original analysis.
+Note: The Coq implementation, the examples and case
+studies are available online [17].

@@ -1,0 +1,202 @@
+Introduction
+Autonomous multi-robot systems are being increasingly used for a wide range of tasks
+such as logistics in industry, precision agriculture, exploration of confined and cluttered
+*Department of Computer Science, Duke University, Durham, NC 27708, USA; pankaj@cs.duke.edu,
+https://orcid.org/0000-0002-9439-181X
+†Department of Mathematics and Computer Science, TU Eindhoven, the Netherlands; M.T.d.Berg@tue.nl,
+https://orcid.org/0000-0001-5770-3784
+‡Department of Computer Science, Duke University, Durham, NC, USA; ben.holmgren@duke.edu,
+https://orcid.org/0009-0002-7986-7987
+§Department of
+USA; asteiger@cs.duke.edu,
+Computer Science,
+Duke University,
+Durham,
+NC,
+https://orcid.org/0000-0003-1546-6244
+¶Department
+of
+Mathematics
+and
+Computer
+Science,
+TU
+Eindhoven,
+the
+Netherlands;
+M.A.C.Struijs@tue.nl, https://orcid.org/0000-0002-0116-7238
+Our manuscript has no associated data.
+environments, search and rescue operations, and visual inspection of areas of interest.
+These applications have led to extensive work on designing efficient algorithms for com-
+puting high-quality–motion plans in a structured or an unstructured environment for a
+system of robots; see e.g. [7, 47] for recent surveys. Several criteria have been proposed
+to measure the quality of a motion plan, including the total length of the robot paths, the
+make-span (i.e., the maximum time taken by a robot to complete its motion), or by the
+utility of the plan (i.e., how well it performs the underlying task). Already for two sim-
+ple robots, such as unit squares or disks, translating in a planar polygonal environment,
+little is known about computing an optimal motion plan. Although polynomial-time algo-
+rithms are known for computing a collision-free motion plan of two simple robots [8,37],
+no polynomial-time algorithm is known even for computing a plan such that the sum
+(or the maximum) of the path lengths of the two robots is minimized, nor is the prob-
+lem known to be NP-hard. In this paper we study the problem of computing an optimal
+motion plan for two simple robots, each modeled as a unit square.
+Let □ := {x ∈ R2 | ||x||∞ ⩽ 1/2} denote the axis-aligned square
+Problem statement.
+of unit side length—referred to as a unit square for short—centered at the origin. Let A
+and B be two robots, each modeled as a unit square, that can translate inside the same
+closed rectilinear polygonal environment W ⊂ R2. In other words, the shared workspace W
+is a rectilinear polygon, possibly with holes.1 Let n be the number of vertices of W. A
+placement of A (and, similarly, of B) is represented by the position of its center in the
+workspace W. For such a placement to be free of collision with the boundary ∂W of W,
+the representing point should be at ℓ∞-distance at least 1/2 from ∂W. (Note that the robot
+is allowed to touch an obstacle, since we define F to be a closed set.) We let F ⊂ W
+denote the free space of a single robot, which is the subset of W consisting of all collision-
+free placements. A (joint) configuration p of A and B is represented as a pair p = (pA, pB) ∈
+W × W, where pA and pB are the placements of A and B, respectively. The configuration
+space, called C-space for short, is the set of all configurations, and is thus represented as
+W × W ⊂ R4. A configuration p = (pA, pB) ∈ R4 is called free if pA, pB ∈ F and ||pA −
+pB||∞ ⩾ 1. Let F := F(W) denote the four-dimensional free space, comprising the set of all
+free configurations. Clearly, F ⊆ F × F.
+Let s = (sA, sB) be a given source configuration and let t = (tA, tB) be a given target
+configuration. An (s, t)-plan is a continuous function π : [0, T] → W × W, for some T ∈
+R⩾0, with π(0) = s and π(T) = t. The image of π is a (continuous) curve in the C-space,
+referred to as an (s, t)-path. With a slight abuse of notation, we use π to denote its image
+as well.2 If π ⊂ F we say that π is feasible, and if there exists a feasible (s, t)-plan we
+say that the pair (s, t) is reachable. For a plan π : [0, T] → W × W, let πA : [0, T] → W
+and πB : [0, T] → W be the projections of π onto the two-dimensional plane spanned by
+the first two coordinates and the last two coordinates, respectively. The functions πA and
+πB specify the motions of A and B that π induces, that is, π(λ) = (πA(λ), πB(λ)) for
+1For simplicity we assume that the outer polygon and its holes are non-degenerate, that is, they do not
+have dangling edges. With some care, our algorithm can also handle degenerate cases.
+2Since we do not impose any kinodynamic constraint on the motion of robots (e.g. maximum accelera-
+tion or maximum curvature), given an (s, t)-path in C-space, it is straightforward to compute an (s, t)-plan
+corresponding to this path.
+all λ ∈ [0, T]. Again, with a slight abuse of notation, we also use πA and πB to denote
+the paths followed by A and B, respectively. We define two versions of optimal motion
+planning.
+• MIN-SUM. For a path γ in W, let ∥γ∥ denote its ℓ1-length. We define ∥π∥, the cost of
+an (s, t)-plan π, by ∥π∥ := ∥πA∥ + ∥πB∥, that is, ∥π∥ is the sum of the ℓ1-lengths of
+the paths of the two robots. The problem is to decide whether a given pair (s, t) ∈ F2
+is reachable, and, if so, compute a minimum-cost feasible (s, t)-plan, referred to as
+a min-sum (s, t)-plan. (As explained later, we can in fact restrict our attention to
+rectilinear paths because W is rectilinear and we measure the length of a path in the
+ℓ1-metric.)
+• MIN-MAKESPAN. We define the makespan of an (s, t)-plan π : [0, T] → W × W,
+denoted by ¢(π), to be T. The problem is to decide for a given pair (s, t) ∈ F if
+(s, t) is reachable and, if so, compute a feasible (s, t)-plan π∗(s, t) that minimizes the
+makespan under the condition that the maximum speed of each robot is at most 1.
+(Note that we do not require the (s, t)-plan to be C1 continuous, so the speed of A or
+B may instantaneously change from 0 to 1, and the robots may take sharp turns.)
+Both variants of the optimal motion planning problem are interesting in their own right.
+The first minimizes the total work done by the robots, while the second minimizes the total
+time taken until both robots have reached their destination.
+Related work.
+It is beyond the scope of this paper to review the known results on motion-
+planning algorithms; for a review of key relevant results, we refer the reader to recent
+books and surveys on the topic [7,22,23,32,33,36]. We mention here only a small sample
+of results—ones that are most closely related to the problem at hand.
+When there is a single translating square robot, or more generally when there is a sin-
+gle convex polygonal translating robot with a constant number of vertices, the problem is
+equivalent—through C-space formulation—to moving a point robot amid polygonal ob-
+stacles with O(n) vertices, and it can be solved in O(n log n) time [14,25,46]. The problem
+of computing the shortest path for a point robot amid polyhedral obstacles in R3 is NP-
+hard [13], and fast (1 + ε)-approximation algorithms are known [5,15].
+Computing a feasible (not necessarily optimal) plan for a team of translating unit square
+robots in a polygonal environment is PSPACE-hard [40]; see [1, 11, 12, 24, 26, 43, 48] for
+related intractability results. Notwithstanding a rich literature [17, 36, 38, 44, 45] on multi-
+robot motion planning in both continuous and discrete setting—robots move on a graph in
+the latter setting—little is known about algorithms computing plans with provable qual-
+ity guarantees. Kirkpatrick and Liu [29] presented an efficient algorithm for computing
+the min-sum plan for unit disks in this setting and showed that an optimal plan always
+consists of at most six segments of straight lines and circular arcs. Recently, similar results
+was derived for the cases of two unit squares [21,35] and two centrally-symmetric convex
+polygons [30]. Recently, there have been a few results for more than two robots in a setting
+without obstacles: Deligkas et al. [18] and Eiben et al. [20] consider the problem on graphs
+minimizing the makespan in discrete time intervals, and Kanj et al. [27] minimize the num-
+ber of “serial” or “parallel” moves of the robots by proving various structural properties
+of an optimal plan.
+Approximation algorithms for minimizing the total path length are known for unit-
+disk robots, assuming a certain minimum separation between the source and target posi-
+tions as well as from the obstacles [3,39,42]. The separation assumption makes the problem
+considerably easier: a feasible plan always exists, and one can first compute an optimal
+path for each robot independently (ignoring the other robots) and then locally modify the
+paths so that the robots do not collide with each other during their motion. For computing
+a plan that minimizes the makespan for a set of unit disks (or squares) in the plane without
+obstacles, an O(1)-approximation algorithm was proposed as well [19], again assuming
+some separation. Recently, Agarwal et al. [4] presented the first polynomial-time approxi-
+mation algorithm for the min-sum motion-planning problem for two squares without any
+assumptions on the work environment or on the source/target configurations. Their algo-
+rithm computes an (1 + ε)-approximate solution in (1/ε)O(1) · n2 log n time. They leave it
+as an open problem whether an optimal plan in this case can be computed in polynomial
+time.
+We conclude our discussion by mentioning a few other lines of work on multi-robot
+motion planning. The central and prevalent family of practical motion-planning tech-
+niques in robotics is based on sampling of the underlying C-space; see [36] for a recent
+review. This paradigm has been used for multi-robot motion planning as well, but it does
+not lead to a polynomial-time approximation algorithm for computing an optimal plan.
+See [16,17,28,38,41] for a few results on the analysis of this approach. There is also work
+on the unlabeled version of the problem, where each robot can end up at any of the (collec-
+tive) target positions, as long as all of the target positions are occupied by robots at the end
+of the motion. For a team of unlabeled unit disks, an approximate solution for the mini-
+mum total path length is given in [42], assuming a certain separation between the source
+and target positions of the robots, as well as from the obstacles. See also [2, 9]. Finally,
+another major line of work on optimizing multi-robot motion plans addresses a discrete
+version of the problem, where robots are moving on graphs. In this setting the robots are
+often referred to as agents, and the problem is called multi-agent path finding (MAPF). There
+is a rich literature on MAPF, and we refer the reader to the recent survey [44].
+Our contributions.
+Our main result is that the min-sum motion planning problem for
+unit square robots translating in a 2D polygonal environment is in P while the min-makespan
+problem in the same setting is NP-hard, as stated in the two following theorems.
+Theorem 1.1. Let W be a closed rectilinear polygonal environment with n vertices, let A, B be two
+axis-parallel unit-square robots translating inside W, and let s, t be source and target configurations
+of A, B. We can compute an optimal min-sum motion plan π from s to t under the ℓ1-metric, or
+determine that no feasible motion exists, in O(n4 log n) time.
+Theorem 1.2. Let W be a closed rectilinear polygonal environment with n vertices, let A, B be two
+axis-parallel unit-square robots translating inside W, let s, t be source and target configurations of
+A, B, and let Tmax be a given maximum time. It is NP-hard to determine whether there is a feasible
+(s, t)-plan π∗ such that the maximum speed of each robot is at most 1 and the makespan of π∗ is
+at most Tmax.
+We prove Theorem 1.2 by a reduction from the PARTITION problem, which is to de-
+cide whether a given set Y of integers admits a partition into subsets Y1, Y2 such that
+∑p∈Y1 p = ∑q∈Y2 q. The idea of the reduction is to build a workspace W that consists of
+gadgets W1, . . . , Wm, each corresponding to an element of Y and to choose a parameter
+Tmax ⩾ 0, so that both robots must pass through every gadget and there is a plan with
+makespan at most Tmax if and only if there is a valid partition of Y. The reduction is de-
+scribed in detail in Section 5.
+Our main technical contribution is a polynomial-time exact algorithm for MIN-SUM, as
+stated in Theorem 1.1. The crucial step towards designing this algorithm is to prove the
+existence of an optimal canonical-grid plan, in which the path followed by each robot lies
+on an O(n) × O(n) non-uniform predefined grid; see Theorem 2.1.
+For a single robot, the existence of such a plan is well known and easy to prove [34]:
+since an optimal path in the ℓ1-metric is rectilinear, one can push the segments of an opti-
+mal path in such a way that each segment is either incident to the source or target position,
+or a part of the segment contains an edge of the free space F. Importantly, pushing the
+path can be done without increasing its length. Thus there is an optimal path on the grid
+defined by the horizontal and vertical lines through the source and target positions and
+the lines containing the edges of the free space F.
+For a pair of robots, the existence of an optimal plan on a suitably defined grid seems
+intuitive as well. Indeed, consider an optimal plan π∗(s, t) and imagine trying to push
+a segment of πA in the same manner as in the single-robot case. It may happen that we
+fail to push the segment onto the grid because robot B is blocking it. The hope is that we
+can continue to push the segment of πA and push the appropriate segment of πB in the
+same direction—essentially A is pushing B out of the way—until B hits ∂W. Thus, we
+have pushed a segment of πB onto a line containing an edge of F and the segment of πA
+onto a line at distance 1 from that line. Making this idea work is highly nontrivial though.
+For instance, we must choose the direction into which we push a specific segment of πA
+in such a way that ∥πA∥ does not increase, but this may force us to push πB in such a
+way that ∥πB∥ increases. Hence, we have to choose the pushing directions carefully. This
+is further complicated by the fact that B may be on different sides of a segment of πA at
+different moments in time. Another major complication is that pushing (a segment of) one
+robot onto a line at distance i from an edge of F, may cause the other robot to end up on a
+line at distance i + 1 from this edge. If we are not careful, this can cause a cascading effect
+and the final grid will not have the desired size.
+To overcome these issues, we first prove several structural properties of an optimal
+plan. Using these properies, we combine local pushing operations with more global re-
+routing operations such that the transformed paths end up on lines at distance 0, 1, or 2
+from the edges of F. These operations may increase the length of one of the paths, but
+we will argue that when this happens the length of the other path decreases by the same
+amount. Thus we end up with a plan on a grid of size O(n) × O(n) and that is still optimal.
+Using the existence of an optimal canonical-grid plan, we show that we can construct
+a 4-dimensional weighted grid graph G = (V , E ), with s, t ∈ V , of size O(n4), in F such
+that a shortest (s, t)-path in G corresponds to a min-sum (s, t)-plan.

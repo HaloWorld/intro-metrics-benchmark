@@ -1,0 +1,316 @@
+INTRODUCTION
+Quantum computers leverage superposition, interference, and en-
+tanglement to give them potentially significant computing advan-
+tage in chemistry [27], optimization [37], machine learning [9] and
+other domains of critical interest.
+In near-term quantum computing, called Noisy Intermediate-
+Scale Quantum (NISQ), we expect to work with machines that
+comprise 100-1000s of imperfect qubits [42].
+NISQ devices suffer from high error rates in the form of state
+preparation and measurement (SPAM) errors, gate errors, qubit
+decoherence, crosstalk, etc. One of the most promising quantum
+tasks for near-term quantum advantage in the NISQ era are varia-
+tional quantum algorithms (VQAs). They have wide application in
+approximation [37], chemistry [40] etc, and are usually designed as
+minimization problems. VQAs are hybrid quantum-classical algo-
+rithms iteratively run a parameterized quantum circuit (called an
+ansatz) on the quantum machine. The QC parameters are optimized
+each iteration by a classical tuner/optimizer to try and approach the
+global minimum of the variational objective function. The classical
+optimizer attempts to adjust the QC to the noise characteristics of
+the quantum device, and hence, in theory, gives VQAs the potential
+for quantum advantage even on noisy machines. But in practice,
+noise has prevented current quantum computers from surpassing
+the capabilities of classical computers in almost all applications,
+including VQAs. Considering the potential for VQAs on NISQ ma-
+chines [19, 40], it is imperative to explore techniques to maximize
+their quality of execution on today’s machines.
+Traditional
+VQA
+~50% reduced infidelity
+at 25x reduced exec. cost
+JigSaw
+VarSaw
+for VQA
+Quantum Execution Cost
+Figure 1: Traditional VQA is significantly impacted by mea-
+surement error. JigSaw combats measurement error but in-
+troduces high execution cost which is particularly harmful
+for VQA. VarSaw minimally achieves JigSaw’s measurement
+error mitigation at an execution cost similar to traditional
+VQA. When measurement error is very high, its benefits in
+terms of both fidelity and computational cost is even greater.
+Measurement errors are often the most dominant source of er-
+ror on current superconducting quantum computers, with average
+error rates ranging as high as 2-7% [57] Furthermore, measurement
+operations suffer from measurement crosstalk [17], which means
+performing several measurement operations concurrently can sub-
+stantially increase the error rate of each measurement operation by
+an order of magnitude [46]. Thus, larger programs are especially
+susceptible to measurement errors (crosstalk and otherwise) due to
+the higher number of measurement operations. This can be partic-
+ularly detrimental to variational quantum algorithms which a) use
+low depth circuits and are thus often dominated by measurement
+errors, and b) can require very high accuracy for real-world appli-
+cations such as molecular chemistry [43]. In this work, we improve
+the fidelity of VQAs by specifically targeting measurement errors.
+Recent work, JigSaw [17], proposed a measurement error mit-
+igation scheme for general quantum circuits. The key insight in
+this work is to divide the target circuit execution into two compo-
+nents. The first component is the idea of measurement subsetting
+(the ‘subset’ runs), wherein only a subset of the target circuit’s
+qubits are measured, for all such subsets that span the entire circuit.
+Measurement subsetting encounters fewer errors due to a) appro-
+priately mapping the target logical qubits to be measured onto the
+physical qubits with highest measurement fidelity, and b) reduced
+measurement crosstalk, since fewer qubits are measured together.
+But, subsets alone are insufficient to construct the output of the
+target circuit, since they lack information about the global relations
+across all the qubits. The second component involves running the
+target circuit as is (the ‘global’ run), and then using its outcome to
+construct a high fidelity, relatively measurement-error-free output
+from the subset runs. To do so, a Bayesian Reconstruction algorithm
+is employed, which enables a particular probability distribution (ob-
+tained from the subsets) to be appropriately modified using other
+information (obtained from the Global). Bayesian Reconstruction is
+inspired by Bayesian updating in statistics, whereby a prior proba-
+bility estimate is updated using additional information [25].
+While this prior work achieves substantial benefits, these bene-
+fits come at non-trivial computational cost. For example, VQE for
+a relatively small 6-qubit CH4 molecule, when run with JigSaw
+does not converge to an accurate solution in over 100 hours of
+VQE simulation. This is because the additional subset runs scale
+polynomially (linear to quadratic) in the number of qubits in the
+circuit. While this cost might be tolerable for single-run circuits
+(the primary focus of their work), the costs are too substantial for
+variational algorithms, for three reasons: a VQA is an iterative
+task, requiring 1000s of iterations to navigate the noisy quantum
+device landscape to find the optimal solutions b for real world
+applications like molecular chemistry, the Hamiltonian is made
+up of 1000s of Pauli terms/strings, which result in a considerable
+number of circuits to be executed per VQA iteration; and c target
+applications (and thus the quantum circuits) can require 100s of
+qubits for any potential quantum advantage. Without the additional
+layer of measurement error mitigation, VQA is already computa-
+tionally demanding. If used naively with the simplest subsetting,
+the additional measurement error mitigation layer adds yet another
+factor of computational requirements by running the same VQA
+instances multiple times. These costs are illustratively quantified
+and discussed further in Section 3 and Fig.8.
+In this work, we seek to combat the effect of measurement er-
+rors in variational algorithms at a reasonable cost. To do so, we
+build application-aware optimizations to the JigSaw approach and
+propose VarSaw: Application-tailored Measurement Error Mit-
+igation for Variational Quantum Algorithms.
+VarSaw’s primary goal is to reduce computational costs by iden-
+tifying two forms of redundancy: a Spatial Redundancy in Subsets:
+The generation of measurement Subsets for each Pauli string/circuit
+of the problem Hamiltonian, leads to significant redundancy (i.e.,
+Subsets can repeat or commute), and b Temporal Redundancy in
+Globals: The incremental gradient based iterative approach used in
+VQA optimization leads to significant redundancy among the proxi-
+mate ‘Global’ runs that JigSaw uses for Bayesian reconstruction (i.e.,
+nearby Globals create nearly the same distributions). Both these
+forms of redundancy go unnoticed in the prior application-agnostic
+circuit-focused methodology.
+Primarily, VarSaw reduces the quantum resources required to
+exploit measurement error mitigation by taking an end-to-end,
+application tailored, holistic approach. In doing so, it is also able to
+achieve VQA accuracy improvements. The same CH4 example from
+earlier, when run with VarSaw, is able to converge to an accurate
+solution in under 10 hours of VQE simulation. An overview of
+VarSaw is provided in Fig.2 and its caption.
+VarSaw key insights, contributions and results:
+(1) VarSaw improves JigSaw [17], specifically in the context
+of VQAs, by identifying Spatial Redundancy in JigSaw Sub-
+sets (across VQA Pauli strings) and Temporal Redundancy in
+JigSaw Globals (across VQA iterations).
+Pauli Terms in Hamiltonian
+Global
+Measurement Subsets
+…
+k
+…
+k
+0a
+…
+𝛂
+0
+…
+k
+-
+-
+-
+-
+-
+-
+-
+0
+…
+k
+0a
+…
+𝛃
+0
+…
+k
+-
+-
+-
+-
+-
+-
+-
+0
+…
+k
+0a
+…
+𝛄
+0
+…
+k
+-
+-
+-
+-
+-
+-
+-
+0
+…
+k
+0a
+…
+𝛅
+0
+…
+k
+-
+-
+-
+-
+-
+-
+-
+0
+…
+k
+0a
+…
+𝛆
+(a) Traditional VQA
+(b) JigSaw for VQA
+Redundant Subsets
+Unique Subsets
+0n
+…
+ij
+…
+kn
+…
+k
+0a
+ij
+kn
+𝛂
+𝛂
+0n
+…
+ij
+…
+kn
+-
+-
+-
+0a
+-
+-
+-
+ij
+-
+kn
+𝛃
+𝛃
+0n
+…
+ij
+…
+kn
+-
+-
+-
+0a
+-
+-
+-
+ij
+-
+kn
+𝛄
+𝛄
+0n
+…
+ij
+…
+kn
+0
+…
+k
+0a
+-
+-
+-
+ij
+-
+kn
+𝛅
+𝛅
+0n
+…
+ij
+…
+kn
+-
+-
+-
+0a
+-
+-
+-
+ij
+-
+kn
+𝛆
+𝛆
+(c) VarSaw
+Figure 2: (a) Traditional VQA task run over multiple iterations. Each iteration executes multiple circuits corresponding to the
+different Pauli Strings in the problem Hamiltonian. (b) For every circuit in the original task, JigSaw runs multiple circuits -
+these are the Global circuits (same as original) and the Measurement Subsets (which scale linearly in the number of circuit
+qubits). These are run every iteration. (c) VarSaw optimizes JigSaw in a VQA-cognizant manner. It exploits spatial redundancy
+(repetitions and commutativity) to reduce the number of Subsets executed every iteration. Further, it exploits temporal
+redundancy (similarity in adjacent iterations’ distributions) to reduce the number of iterations on which the Globals are
+executed.
+(2) To combat Spatial Redundancy, VarSaw proposes Commut-
+ing of Pauli String Subsets: which takes a Hamitonian-aware
+approach to commute and eliminate unnecessary subset cir-
+cuits generated across all Pauli strings of the problem Hamil-
+tonian.
+(3) To combat Temporal Redundancy, VarSaw proposes Selec-
+tive Global Executions: which takes a VQA tuning-aware
+approach to only perform Global executions occasionally
+and increase/decrease their execution via a feedback-based
+approach.
+(4) In all, VarSaw reduces computational cost over naive JigSaw
+for VQA by 25x on average and up to 1000x (in terms of
+number of circuits executed) for the same target accuracy.
+(5) Further, it can recover, on average, 45% of the infidelity from
+measurement errors in the noisy VQA baseline.
+(6) Additionally, it improves fidelity by 55%, on average, over
+JigSaw for a fixed computational budget.
+(7) Importantly, this work showcases the overwhelming benefits
+from tailoring state-of-the-art optimizations in a domain-
+specific manner. Rejigging JigSaw from the ground up in a
+VQA-cognizant manner significantly benefits measurement
+error mitigation for VQAs, in terms of both computational
+cost as well as fidelity.

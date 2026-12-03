@@ -1,0 +1,184 @@
+1. Introduction
+In many settings throughout society, it is desirable that decision-makers provide a set of explana-
+tions to justify any unfavorable decision. While the effort to pin down what broadly constitutes an
+explanation has devolved into a fraught philosophical exercise, we focus here on two desiderata. In
+our cases of interest, we would like to produce explanations that are sufficient and simple. Consider
+an explanation of the form: “you received an unfavorable decision U because of E”. For explana-
+tion E to be sufficient, it must be the case that whenever predicate E is satisfied, the unfavorable
+decision U is received. While the explanation doesn’t recommend precise actions to realize the
+positive decision in the future, they are still action-guiding in that they point to a condition that must
+change. Moreover, these explanations are only useful if the candidate conditions are sufficiently
+simple to parse and cover a substantial fraction of the population. The explanation “you were de-
+nied a loan because your current credit utilization is exactly 34.12%” is not very useful. But if the
+condition were “because your credit utilization is above 20%”, you could use this information to
+plan.
+Unfortunately, for many real-world problems, such simplicity-restricted rule lists cannot com-
+pete on utility against more expressive model classes. Thus, a tension emerges between the accuracy
+of a method and its amenability to such simple sufficient explanations. Many practitioners assert
+that we should always use the simpler methods in certain scenarios (Rudin, 2019; Letham et al.,
+2015; Lan et al., 2023). Others suggest post hoc heuristics for “explaining” black-box models,
+either pointing to “salient” features or approximating the complex model by a simple model for
+purposes of furnishing an explanation (Ribeiro et al., 2016; Lundberg and Lee, 2017; Ribeiro et al.,
+2018). In both cases, it’s not clear what these ostensible explanations really mean.
+In this paper, we propose to navigate this tension as a tradeoff between coverage and accuracy.
+We accomplish this by constructing partially interpretable models, where a simple model, amenable
+to generating the desired explanations, runs in the foreground, defaulting to a black-box model
+whenever it abstains. The key insight is that even when the expressivity of the black-box model
+is required to achieve high overall accuracy on the entire population, there may exist large sub-
+populations for which the simple model is fit to task. Whenever the simple model, instantiated here
+as a decision list, makes a decision, it generates a valid explanation. Whenever the simple model
+abstains, no explanation is given. Effectively, our approach partitions the population into an “easier”
+subset, for which we can have our cake and eat it, and a more difficult subset, for which accuracy
+comes at the cost of explainability. While such hybrid approaches may not be appropriate in all
+cases (e.g. when regulatory authorities mandate explanations for all), we believe both that there are
+cases when they are appropriate and characterizing this tradeoff is of general conceptual interest.
+Specifically, in our proposed partially interpretable models, the “simple model” consists of a
+decision list and we are agnostic to the form of the black-box model f. We introduce a principled
+algorithm for learning the decision list given a fixed f and derive associated theoretical guarantees
+on coverage and accuracy. Decision lists operate by moving from one condition to another until a
+condition is satisfied, at which point an output is produced. In our setup, we add a fallback option,
+defaulting to f’s prediction whenever none of the conditions are met. Note that the explanation E
+here consists of the set of all conditions tested, starting from the head of the list and going until the
+condition that was met.
+As a special case, our algorithm can be applied in cases where we only require explanations
+of one side of the classification (say, the unfavorable decision). In such cases, the simplicity of
+explanations increases dramatically, because we can consider all conditions that are met (e.g., “your
+income was too low”, “your credit utilization is too high”) to each constitute a sufficient expla-
+nation. In other words, we need only return the conditions that were met, not the conjunction of
+all conditions that were tested. This special case is conceptually important given our motivating
+examples, where only unfavorable decisions require recourse.
+Figure 1 illustrates an example of a partially interpretable model based on a decision list. By
+allowing the model to return f’s choice, we combine f, the opaque model, with the decision list to
+create a partially interpretable model. This approach enhances the accuracy of decision lists without
+sacrificing interpretability altogether.
+Partially interpretable decision list models, which modifies the opaque model f to enhance
+transparency, offers several advantages:
+1. Accuracy interpretability trade off. Partially interpretable decision list models have the
+ability to showcase both ends of the spectrum in terms of interpretability and accuracy. On
+Figure 1: An interpretable decision list model for mammogram classification. The model uses sets
+of simple rules that can classify samples as benign or malignant. If no rule matches a
+sample, i.e., ⊥ is returned, a non-interpretable neural network f gives a prediction. The
+test coverage and accuracy of each rule are shown on the right. The three interpretable
+rules cover 63% of the test samples, and the whole model achieves 79% accuracy overall.
+The difference in test accuracy between the stand-alone neural network and the one that
+includes the partial interpretable model is less than 1%.
+one hand, the decision list that consistently produces ⊥ as its result, represents the opaque
+model which lacks interpretability. On the other hand, the decision list that never returns
+⊥, is a fully interpretable model, although it may come with a potential decrease in accuracy.
+Our approach empowers us to find a balance between these two extremes by selecting a partial
+interpretable model that best suits the given situation. This flexibility allows us to tailor the
+level of interpretability and accuracy according to our specific needs.
+2. Local advantage: the sufficiency property. Partial interpretable decision list provides a lo-
+cal explanation for all examples it covers. This explanation is fully sufficient (Dasgupta et al.,
+2022), i.e., whenever the explanation holds, all examples that satisfy the explanation have the
+same prediction. This is in strike comparison to the popular post-hoc explanation method An-
+chors (Ribeiro et al., 2018). Anchors is a technique for providing a local explanation, which
+generates a rule as an explanation for a particular instance. The rule generated by Anchors
+is not entirely precise, so if the rule is applied, the label cannot be determined with complete
+certainty. Therefore, two users who are subject to the same rule may receive different pre-
+dictions, making the rule an unreliable explanation. For example, suppose a user is refused a
+loan due to a salary of 15K. In that case, the explanation would not be satisfactory if another
+user received a loan with a salary of 10K. In summary, unlike post-hoc explanations such as
+Anchors that rely solely on high probability, partially interpretable models take a different ap-
+proach by modifying the classifier f itself. This modification aims to provide fully sufficient
+explanations, effectively addressing the problem of unreliable rules.
+3. Global advantage: model (partial) transparency. Black-box models, which provide lim-
+ited transparency, have become the norm in modern machine learning, posing a problem in
+consequential scenarios. Fortunately, partial interpretable models enhance transparency. The
+procedure we suggest in this paper modifies a black-box model’s predictions to ensure that
+a significant portion of the decision-making process becomes more transparent, granting us
+valuable insights into the internal mechanisms of the decision-making process.
+1.1. Our results
+This paper introduces and analyzes a new computationally efficient algorithm for finding partial
+interpretable decision lists. There are three main parameters used to quantify the quality of these
+models: length, coverage, and mistakes. Length ensures that the decision list is simple, coverage
+measures the probability that the decision list is used, and mistakes indicate the probability of mis-
+classifications when the decision list is used. We prove that the new algorithm presented in this
+paper have good performance with respect to all three parameters compared to the optimal partially
+interpretable model. Namely, we prove the following.
+Theorem 1 (main theorem, informal) Suppose there is a partial interpretable decision list with
+length k, b mistakes and coverage c. Then, the output of Algorithm 1 is a decision list with at most
+O(k) rules, coverage at least Ω(c), and at most O(b) mistakes.
+In addition to the theoretical analysis, this paper also includes an empirical evaluation of the
+proposed algorithm. We test the algorithm on several datasets and compare its performance to other
+black-box models. Our experimental results demonstrate that the proposed algorithm is effective in
+producing partially interpretable models that achieve high accuracy while maintaining interpretabil-
+ity. Overall, the empirical evaluation provides further evidence of the practical usefulness of the
+proposed algorithm in real-world applications.
+1.2. Related work
+In this paper, we develop partially interpretable models with provable guarantees. Namely, we build
+an algorithm that returns a partially interpretable model having approximation bounds compared to
+the optimal model. Another advantage of our model is that its explanations are faithful, i.e., the
+model satisfies the sufficiency property (Dasgupta et al., 2022). The sufficiency property ensures
+that all instances meeting the conditions specified in an explanation share the same label. While
+prior research has focused on variants of partially interpretable models, none have been able to
+achieve an approximation algorithm that returns a model satisfying the sufficiency property. For
+further details, please refer to Table 1 and the next two paragraphs.
+Table 1: Comparison with prior research related to partially interpretable models
+Criterion
+Approximation guarantees
+Sufficiency
+Work
+✓
+✓
+Ours
+✓
+✗
+Lakkaraju et al. (2016)
+✗
+✗
+Wang (2019)
+✗
+✗
+Pan et al. (2020)
+✗
+✗
+Rafique et al. (2020)
+✗
+✓
+Wang and Lin (2021)
+✗
+✗
+Ismail et al. (2022)
+✗
+✗
+Ferry et al. (2023)
+The only related work having approximation guarantees compared to the optimal model is
+Lakkaraju et al. (2016). This work constructs a decision set, which differs from a decision list
+as it includes a set of rules without a specific order. Additionally, they have a single objective that
+combines all desired model’s parameters (e.g., coverage, accuracy, and complexity). Optimizing
+this objective does not ensure simultaneous guarantees for all parameters. In contrast, our approach
+guarantees the performance of each term individually. In simpler terms, our algorithm yields a solu-
+tion with a small number of rules, a small number of errors, and a large coverage. Other theoretical
+works, such as Ferry et al. (2023), employ a PAC argument to bound accuracy but do not provide
+bounds on the coverage. Additionally, Wang and Lin (2021) establishes bounds on the properties of
+each rule individually, but it does not offer a bound compared to the optimal solution.
+Next, we explore previous research in view of the sufficiency property. Lakkaraju et al. (2016)
+uses a decision set approach, wherein, if multiple rules cover an example, the decision defaults
+to a tie-breaking function. Consequently, it lacks the sufficiency property. For instance, consider
+two samples, x1 covered solely by the rule r1 with a resulting label of 0, and x2 covered by both
+r1 and r2. Although the explanation provided by r1 is applicable to x2, it is directed to the tie-
+breaking function and may receive a label of 1. The remainder of Table 1 typically employs a gating
+mechanism to determine whether to use the black-box model or the interpretable model. However,
+a generic gating mechanism poses a challenge to the sufficiency property. For instance, the gating
+mechanism might steer x1 towards the interpretable model, which predicts label 0 and provides
+explanation r. Yet, r might also cover x2, but the gating mechanism may steer x2 towards the
+black-box model, resulting in label 1. Consequently, the explanation r fails to be sufficient for label
+determination. Nonetheless, in Wang and Lin (2021) and in our own work, the gating mechanism is
+engineered to ensure the sufficiency property is maintained.
+Other works diverge from the pursuit of constructing interpretable models or even those with
+partial interpretability. Instead, their focus lies in adding post-hoc explanations to an existing model
+prediction. There are various types of post-hoc explanations, including finding feature attributions
+(Lundberg and Lee, 2017; Chen et al., 2018; Senetaire et al., 2023), approximating the model
+(Ribeiro et al., 2016, 2018), returning counterfactual examples (Wachter et al., 2017; Mothilal
+et al., 2020; Deutch and Frost, 2019), or providing concept explanations (Kim et al., 2018; Es-
+pinosa Zarlenga et al., 2022). However, the use of post-hoc explanations poses many difficulties
+(Rudin, 2019), and their faithfulness is questionable (Adebayo et al., 2018; Dasgupta et al., 2022).
+In a different line of research, various models exist for learning with abstention (Hendrickx et al.,
+2021), such as the mistake-bound model (Li et al., 2008; Rivest and Sloan, 1988), active learning
+(El-Yaniv and Wiener, 2010; Wiener and El-Yaniv, 2011), online settings (Cortes et al., 2018), and
+transductive learning (Goldwasser et al., 2020). The works of Sayedi et al. (2010); Zhang and
+Chaudhuri (2016) examined the tradeoff between making mistakes and abstaining. One of the main
+differences between our work, and the previous works, is that we limit the way that we can select the
+abstaining. Specifically, we limit the abstaining to be obtained by a partially interpretable decision
+list. This important restriction is a major challenge of our work.

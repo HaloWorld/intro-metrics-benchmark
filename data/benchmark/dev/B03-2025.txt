@@ -1,0 +1,186 @@
+I. INTRODUCTION
+Many existing blockchain protocols, at their core, rely
+on the atomic execution of a set of (financial) transfers. A
+canonical example of such protocols are multi-hop payment
+protocols in payment channel networks (PCNs) [1]: PCNs are
+a widely used solution to address the scalability issues of
+cryptocurrencies [2]. In PCNs, pairs of users lock funds into
+so-called payment channels (PCs), where they can renegotiate
+the ownership distribution of those funds. A renegotiation of
+the PC funds effectively realizes an off-chain transfer between
+the PC parties, which is not recorded on the blockchain.
+Multiple bilateral off-chain transfers can be securely chained
+into a multi-hop payment with the help of a cryptographic
+protocol [1], [3]–[6]. Such a multi-hop payment protocol
+enables an off-chain payment between users who do not share
+a PC by routing the payment through a path of PCs that
+connects the sender and receiver in the PCN.
+For a multi-hop payment protocol to be secure, it needs to
+be guaranteed that the users acting as intermediaries on the
+payment paths (so those who forward the payment on their
+respective PCs) never lose funds: Whenever an honest inter-
+mediary transfers funds to their successor on the payment path,
+they also need to receive the transfer from their predecessor.
+ATG Specification
+Atomic Swaps [15]
+PCN multi-hop payment [1]
+A
+B
+C
+D
+E
+A
+B
+PCN rebalancing [14]
+Crowdfunding [8]
+A
+B
+C
+D
+E
+A
+B
+C
+D
+F
+G
+H
+E
+F
+G
+Protocol
+ATG
+...
+A
+...
+Synthesis
+Security and Correctness Proofs
+Figure 1: Applications covered by our work can be specified as an
+ATG (gray box on top) and then, using our framework, synthesized
+into a protocol involving different transfer agreement mechanisms
+(e.g., blockchains or PCs). In ATGs, square boxes represent users,
+and arcs represent transfers. Round, colored boxes indicate PCs, and
+hexagons indicate a blockchain.
+In other words, from the perspective of honest intermediate
+users, the transfers should be executed atomically.
+A multi-hop payment, hence, can be specified as a linear
+graph of transfers, with nodes representing the users on the
+payment path and the arcs denoting the transfers on PCs
+between the users of the arc. A graph for a multi-hop payment
+from user A to E is illustrated in Figure 1 (top left).
+Such a graph, which we will hereby call atomic transfer
+graph (in short ATG), can be seen as a specification of the
+protocol in terms of functionality and security: The goal of
+the protocol execution is to execute all transfers of the graph
+(functionality). This goal must be achieved when the protocol
+users are honest. But even if all but one user is malicious,
+the protocol should still ensure that honest users obtain an
+outcome that is at least as good as the one resulting from an
+atomic execution of the transfers in the graph (security).
+In this work, we are interested in ATGs that feature diverse
+topologies (e.g., include cycles) and whose arcs may indicate
+transfers not only in payment channels but also in (arbitrary)
+cryptocurrencies or a combination thereof. To reflect that trans-
+fers may be realized using different agreement mechanisms
+(e.g., a blockchain or a payment channel built on-top of a
+blockchain), we say that an ATG specifies atomic transfers in a
+heterogenous blockchain ecosystem (short HBE). Such general
+ATGs serve as a specification format for applications beyond
+multi-hop payments, including crowdfunding [7], [8], where
+several users atomically fund a certain receiver; rebalancing in
+PCNs [9]–[14], where a cycle payment is used to redistribute
+balances among the involved PCs; or atomic swaps [15]–[21],
+where users intent to atomically exchange several assets of
+their interest held at different cryptocurrencies; and beyond.
+Problem. Despite their structural similarity, currently, all of
+the mentioned use cases are solved by custom protocols whose
+corresponding functionality and security notions are restated
+and adapted for each use case and then proven from scratch
+(requiring involved proofs in complex cryptographic proof
+frameworks [22]). This is not only cumbersome and error-
+prone, as demonstrated by the security flaws found so far in
+blockchain protocols proposed by both academia [23], [24] and
+industry [1], [25], but also hinders the design of new protocols
+that aim to achieve similar functionality and security goals.
+To help this, in this work, we want to answer the fol-
+lowing research question: Can we generate secure-by-design
+blockchain protocols from an ATG specification?
+Challenges.
+So far, the only attempts towards generating
+blockchain protocols from a high-level specification format
+have been made in the area of atomic cross-chain swaps.
+The goal of an atomic cross-chain swap is to allow users
+with funds on different cryptocurrencies to securely exchange
+these funds (without involving a trusted party). While many
+concrete protocols exist for the two-party case, Herlihy, in
+[15], develops a generic protocol for more complex swap
+scenarios among multiple users, which can be expressed as
+strongly connected graphs (also called swap graphs).
+These swap graphs are a special form of ATGs where the
+arcs represent on-chain transactions in different cryptocurren-
+cies. However, the protocol proposed by Herlihy does not
+apply to our scenario for two fundamental reasons:
+1) The protocol is inherently limited to cryptocurrencies that
+allow for locking funds into complex smart contracts. Smart
+contracts are programs that govern funds in a cryptocurrency.
+Cryptocurrencies like Ethereum support rich, stateful smart
+contract languages, while others, e.g., Bitcoin, only allow for
+locking funds under simple payment conditions, such as pass-
+ing a certain time (timelock) or providing the preimage of hash
+value (hashlock). Herlihy explicitly states that it is an open
+research problem to develop a generic protocol that would
+enable cross-chain swaps based on simple payment conditions.
+Overcoming this limitation boosts protocol performance and,
+most importantly, enables swaps of funds in cryptocurrencies
+like Bitcoin. Supporting cryptocurrencies with simple payment
+conditions is a prerequisite for integrating off-chain solutions
+of these currencies (e.g., PCs on Bitcoin) and, hence, for
+realizing any of the aforementioned applications.
+2) The protocol (and its security and correctness proofs)
+only covers strongly connected graphs. However, many inter-
+esting use cases (e.g., multi-hop payments) are characterized
+by ATGs that are not strongly connected.
+Our Approach. We overcome the aforementioned challenges
+by providing the first framework for generating secure-by-
+design blockchain protocols from a large class of ATG speci-
+fications (c.f. Figure 1). To capture a broad range of existing
+application scenarios, we abstract from the concrete transfer
+mechanism (e.g., a PC or a concrete cryptocurrency) and build
+our protocol on an abstraction layer that we call transfer agree-
+ment mechanism (or TAM in short). As depicted in Figure 1
+(bottom), our framework takes as input an ATG specification
+and it (1) generates the corresponding blockchain protocol
+that can be executed on any TAM that supports locking funds
+under simple payment conditions; (2) provides generic security
+and correctness notions (based on the ATG specification);
+(3) provides a generic security and correctness proof. As a
+by-product, our approach generates general cross-chain swap
+protocols that are more efficient than those presented in [15].
+Our Contributions. We make the following contributions:
+• For defining provably secure protocols for arbitrary ATGs,
+we introduce the concept of a transfer tree (short xtree,
+c.f. Section III) as a general intermediate representation for
+blockchain protocols across different TAMs. Xtrees capture
+the flow of such blockchain protocols in terms of a multi-
+stage, multi-player fund redistribution game and, as such,
+constitute a contribution of independent interest. We show how
+to synthesize a xtree for a given ATG and prove the security
+and correctness of the resulting xtree w.r.t. the ATG.
+• We provide a generic protocol to execute a given xtree on
+TAMs that support a novel building block called Conditional
+Timelock Contract (CTLC) (c.f. Section IV). A CTLC can be
+realized on any TAM that supports simple payment conditions
+(i.e., timelocks and transfer authorization based on digital
+signatures), so we solve the open research problem stated by
+Herlihy in [15]. We formally prove the security and correctness
+of our CTLC-based protocol w.r.t. the original xtree. We
+carry out this security analysis in a symbolic model of users
+interacting with multiple TAMs in an adversarial environment,
+where the attacker controls the order of TAM interactions.
+• To demonstrate the practical applicability of our frame-
+work we (1) show how to capture the functionality and
+security requirements of many existing cross-chain and off-
+chain applications in terms of ATGs (c.f. Section VI); (2)
+validate CTLC-supporting TAMs as an abstraction layer by
+demonstrating how to realize CTLCs on virtually all existing
+cryptocurrencies and PCNs (c.f. Section V).

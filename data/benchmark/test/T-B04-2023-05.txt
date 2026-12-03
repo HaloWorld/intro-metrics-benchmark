@@ -1,0 +1,99 @@
+Introduction
+Constrained Horn Clauses (CHCs) are often used for expressing verification
+conditions in automated program verification. Examples for tools based on CHCs
+include Korn [19] and SeaHorn [29] for verifying C and C++ programs, JayHorn for
+Java programs [35], HornDroid for Android apps [12], RustHorn for Rust programs
+[42], and SmartACE [49] and SolCMC [3] for Solidity. Consequently, techniques for
+(dis-)proving satisfiability of CHCs (CHC-SAT) are a very active field of research,
+resulting in powerful tools like Spacer [36], Eldarica [34], FreqHorn [20], Golem [7],
+Ultimate [17], and RInGEN [37].
+On the other hand, loop acceleration techniques have been used successfully
+for static program analyses during the last years, resulting in tools like Flata [9,26]
+and LoAT [24]. Essentially, such techniques compute quantifier-free first-order
+formulas that characterize the N-fold closure of the transition relation of loops
+without branching in their body. Thus, acceleration techniques can be used when
+generating verification conditions in order to replace such loops with the closure
+of their transition relation.
+In this paper, we apply acceleration techniques to CHC-SAT, where we restrict
+ourselves to linear CHCs, i.e., clauses that contain at most one positive and
+one negative literal with uninterpreted predicates. As our main interest lies in
+proving unsatisfiability of CHCs, our approach does not rely on abstractions,
+in contrast to most other techniques. Instead, we use acceleration to cut off
+⋆ funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)
+- 235950644 (Project GI 274/6-2)
+φf
+Inv(0, 5000)
+φr
+Inv(1, 5000)
+φr
+....
+Inv(5000, 5000)
+φr
+φf
+Inv(5001, 5001)
+φr
+φ+
+....
+Inv(0, 5000)
+1
+φ+
+Inv(5000, 5000)
+2
+Inv(10000, 10000)
+φq
+Inv(10000, 10000)
+φq
+⊥
+⊥
+(a) Original Resolution Proof
+(b) Accelerated Resolution Proof
+Fig. 1: Original and Accelerated Resolution Proof
+repeated derivations with recursive CHCs while exploring the state space via
+resolution. In this way, the number of resolution steps that are required to reach
+a counterexample can be reduced drastically, as new CHCs that are “learned” via
+acceleration can simulate arbitrarily many “ordinary” resolution steps at once.
+Example 1. Consider the following set of CHCs Φ over the theory of linear integer
+arithmetic (LIA) with a fact φf, a rule φr, and a query φq, where ⊤ and ⊥ stand
+for true and false:1
+⊤ =⇒ Inv(0, 5000)
+(φf)
+Inv(X1, X2) ∧
+((X1 < 5000 ∧ Y2 = X2) ∨ (X1 ≥ 5000 ∧ Y2 = X2 + 1)) =⇒ Inv(X1 + 1, Y2) (φr)
+Inv(10000, 10000) =⇒⊥
+(φq)
+Its unsatisfiability can be proven via resolution and arithmetic simplification as
+shown in Fig. 1a. The proof requires 10001 resolution steps. Using acceleration
+techniques, we can derive the following two new CHCs from Φ:
+(φ+
+Inv(X1, X2) ∧ N > 0 ∧ X1 + N < 5001 =⇒ Inv(X1 + N, X2)
+1 )
+Inv(X1, X2) ∧ N > 0 ∧ X1 ≥ 5000
+=⇒ Inv(X1 + N, X2 + N)
+(φ+
+2 )
+The first CHC φ+
+1 covers arbitrarily many subsequent resolution steps with φr
+where X1 < 5000. Similarly, the second CHC φ+
+2 covers arbitrarily many steps
+where X1 ≥ 5000. Now we can prove unsatisfiability of Φ with just 3 resolution
+steps, as shown in Fig. 1b.
+This idea gives rise to a novel calculus for CHC-SAT, called Acceleration
+Driven Clause Learning (ADCL). ADCL is refutationally complete and can also
+prove satisfiability, but it does not necessarily terminate.
+1 chc-LIA-Lin 052.smt2 from the benchmarks of the CHC Competition ’22 [14]
+So far, our implementation in our tool LoAT is restricted to proving unsatisfi-
+ability. In program verification (which is one of the most important applications
+of CHC-SAT), satisfiability usually corresponds to safety, i.e., if an error state
+is reachable in the original program, then the CHCs derived from the program
+are unsatisfiable. Hence, LoAT can be used to show reachability of error states in
+program verification. The “witness” of reachability is a resolution proof ending
+in a conditional empty clause ψ =⇒⊥ (where the condition ψ is a formula over
+the signature of some background theory like LIA), together with a model for
+ψ. Instantiating the variables in the proof according to the model yields a proof
+on ground instances. Then this instantiated proof corresponds to a program run
+that ends in an error state, i.e., a counterexample.
+After introducing preliminaries in Sect. 2, we formalize ADCL in Sect. 3.
+Next, we discuss how to implement ADCL efficiently in Sect. 4. In Sect. 5, we
+discuss related work, and we show that our approach is highly competitive with
+state-of-the-art CHC-SAT solvers by means of an empirical evaluation. All proofs
+can be found in the appendix.

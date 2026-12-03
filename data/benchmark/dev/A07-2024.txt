@@ -1,0 +1,69 @@
+INTRODUCTION
+Compared with the high dynamic range (HDR) of natural scenes,
+the standard digital camera can only capture low dynamic range
+(LDR) information. To achieve the goal of “what you see is what
+you get” in computational photography [10, 37, 38], delicate optical
+systems [23, 34, 41] are designed to simultaneously capture LDR im-
+ages with different exposures which cover the whole dynamic range
+to reconstruct HDR results. However, these systems are expensive
+and un-portable, making HDR contents not easily accessible for
+general users [19]. To address this limitation, computational meth-
+ods [18, 19, 30] are designed to render HDR videos from LDR videos
+whose frames are exposed alternately with different exposures (as
+shown in 1-st row in Fig. 1).
+In this setting, the incomplete exposure information varies along
+the time dimension. Existing neural HDR rendering methods [3,
+6, 16, 43] align neighbor LDR frames according to the LDR frame
+of current time stamp (called reference frame in this paper) and
+fuse the aligned neighbor LDR frames into the reference frame to
+supplement the missing exposure information. The exposure of
+reference frame changes at every time stamp, which means that the
+reference frames of different exposures may have different defects:
+saturation for highly exposed LDR frames, and noise for lowly
+exposed ones. Due to that the methods mentioned above heavily
+depend on reference frames, HDR results from these methods may
+inherit defects of the reference frames, suffering from the artifacts,
+i.e., the ghosting (2-nd row in Fig. 1(a)) and noise (2-nd row in
+Fig. 1(b)), thereby causing temporal inconsistency.
+To tackle this problem, we revisit early traditional methods [18,
+19] for HDR rendering and are motivated to complete the missing
+exposure information for each time stamp [18, 19]. This idea fol-
+lows the philosophy of optical HDR systems [41] that are designed
+to obtain different exposed LDR frames at exact the same time.
+In this way, defects of different exposed frames can be mutually
+compensated. In this paper, we propose the Neural Exposure Com-
+pleting HDR (NECHDR) framework to reconstruct the LDR frames
+with missing exposure information. In this way, full exposure in-
+formation at each time stamp can be covered by the reference and
+completed LDR frames, therefore the exposure information is com-
+plete and consistent along the time dimension, which benefits the
+temporal consistency of the rendered HDR videos.
+In the proposed NECHDR framework, pyramid features of input
+LDR frames are extracted by the feature encoder, then fed into the
+exposure completing decoder and the HDR rendering decoder. The
+exposure completing decoder interpolates the features of neighbor
+LDR frames at every level of the feature pyramid. The interpolated
+LDR features are combined with the features from input LDR im-
+ages as the inputs to HDR rendering decoder. The HDR rendering
+decoder estimates coarse HDR results and the optical flows at every
+level. The flows can facilitate feature interpolating in exposure com-
+pleting decoder. At the end of NECHDR, a simple blending network
+is used to integrate interpolated LDR frames, input frames, and
+coarse HDR frames, which can achieve high-quality and temporally
+consistent HDR reconstruction results.
+Extensive experimental results on multiple public benchmarks
+demonstrate the superiority of the proposed NECHDR: by com-
+pleting the missing exposure information (3-rd row in Fig. 1), our
+method mitigates ghosting resulting from large motions for the time
+stamps with highly exposed reference frames (4-th row in Fig. 1(a)),
+and reduces the noise level for the lowly exposed reference frames
+(4-th row in Fig. 1(b)), hence achieves better temporal consistency.
+Our work sheds light again on the exposure completing for HDR
+video rendering. The contributions can be summarized as follows:
+• Our work firstly implements the idea of exposure completing
+for neural HDR rendering.
+• Our work proposes a novel HDR video rendering framework,
+a.k.a., the NECHDR, which completes the missing exposure infor-
+mation by interpolating LDR frames.
+• Our NECHDR achieves new state-of-the-art performance on
+current benchmarks.

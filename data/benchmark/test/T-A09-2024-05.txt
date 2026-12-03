@@ -1,0 +1,61 @@
+INTRODUCTION
+Mindfulness, a practice of maintaining awareness by bringing attention to the present without
+judgment [46], has been growing in popularity in the past decade. Scientific research has shown that
+mindfulness practice brings various mental and physical well-being benefits such as reduced stress
+and anxiety, improved emotion regulation, improved focus, and reduced chronic pain [9]. Similar
+to other cognitive or physical exercises, obtaining these benefits relies on consistent practice.
+Many technologies have been developed to support mindfulness, with a primary focus on teach-
+ing individuals how to practice meditation. These include, for example, mobile mindfulness apps
+(e.g., Calm, Insight Timer, Headspace), web-based mindfulness practice guidance [49], wearables
+that detect stressful moments and deliver in-time mindfulness interventions [48], and immersive
+virtual and augmented reality environments [5, 77, 81, 90]. In addition to supporting individual
+∗Both authors contributed equally to this research.
+Authors’ addresses: Jingjin Li, jl3776@cornell.edu; Jiajing Guo, jg2263@cornell.edu, Cornell University, Ithaca, New York,
+USA, 14850; Gilly Leshed, gl87@cornell.edu, Cornell University, Ithaca, New York, USA, 14850.
+Fig. 1. Two screenshots of Insight Timer live meditation. The left screenshot shows a list of available live
+meditation sessions. The right screenshot shows the interface during a live stream, with the components of
+donation, real-time video of the streamer, commenting, heart-sending, audience profile pictures, and a live
+count of attendees. The attendees’ profile pictures have been replaced with copyright-free pictures for the
+purpose of anonymization.
+mindfulness practices, technologies also harness the social aspect of mindfulness practice, such as
+group meditation via video chat and online communities for sharing information about mindfulness
+[27], and a sense of social presence when practicing mindfulness in a VR environment [29]. Medi-
+tating in a video-based group has been found to be more effective in bringing state mindfulness
+and feelings of connection compared to meditating alone [39]. Our paper further explores the role
+that social technologies play in supporting or facilitating mindfulness practice.
+In this paper, we look specifically at live stream technologies for practicing meditation with others,
+a practice that has been growing in popularity since the COVID-19 pandemic [24]. An example
+of live meditation interface is presented in Figure 1. Live stream technology has been extensively
+explored in a variety of domains, such as gaming [38], performance [7, 57, 100], education [15],
+and informal knowledge-sharing [17, 31, 34, 37, 62], where the engagement between steamers and
+the audience plays an important role. However, we have a limited understanding of live stream
+mindfulness, where the attention of the audience is largely focused inward (e.g., breathing, body
+sensations) rather than on the streamer or the digital interface. The use of live stream tools in
+meditation practice might differ significantly from other live stream genres in terms of audience
+and streamers’ motivation, interactions during the live session, and challenges that they encounter.
+We therefore explore the following research questions:
+• RQ1: What motivates people to teach and attend live meditation?
+• RQ2: How do people interact with each other in the live meditation sessions?
+• RQ3: How does live stream meditation differ from meditation in other formats (face-to-face,
+pre-recorded soundtracks) and other types of live streams?
+• RQ4:
+How do live streams support the practice of meditation and what challenges do people face?
+To address these research questions, the first two co-authors conducted a three-month autoethno-
+graphic study to gain an in-depth, first-hand experience of attending live stream meditation as an
+audience. This was followed by a semi-structured interview study with 10 meditation teachers who
+use various live stream tools to understand their motivations, experiences, and perspectives on
+live-stream meditation.
+Our findings show that live stream meditation, although having a weaker social presence than
+in-person meditation, provides opportunities for attendees to build the practice routine and connect
+with other meditators. Teachers use live steam to deliver meditation to a global audience, which
+facilitates their own practice and brand building. We also identified specific challenges for both
+the audience and the teachers, of using live-stream tools for meditation practice. Audiences face
+the challenges of lacking clear information about the session, distractions from external and
+online environments, and finding a balance between practicing alone and attending live sessions.
+Teachers also experienced distractions while delivering mindfulness, along with the challenge of
+encountering anti-social behaviors, and issues related to receiving and requesting donations.
+Our primary contribution is an in-depth understanding of the motivations, interactions, and
+challenges of attending live meditation from both the teachers’ and audience’s perspectives, through
+a combination of an autoethnographic study and semi-structured interviews with meditation
+teachers. We also contribute to recommendations for redesigning and utilizing live stream tools to
+support meditation practices for mental well-being.

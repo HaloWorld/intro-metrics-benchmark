@@ -1,0 +1,88 @@
+I. INTRODUCTION
+Alice Waters once said, ”We are what we eat, ” succinctly
+summarizing the impact that food can have on people’s
+physical and mental well-being. Increased access to knowledge
+about the impact of food choices, along with rapid advances
+Kanak Raj
+Artificial Intelligence Institute
+University of South Carolina
+Columbia, SC, USA
+kanakr@mailbox.sc.edu
+Vignesh Narayanan
+Artificial Intelligence Institute
+University of South Carolina
+Columbia, SC, USA
+vignar@sc.edu
+in health monitoring technology, has led to individuals being
+more aware and cautious about their dietary choices [1]. There
+has been a growing trend to utilize AI-based diet management
+systems that analyze food recipes to provide an enhanced
+food recommendation experience to the user [2], [3]. Most
+of these systems incorporate discriminative models for the
+identification of nutritional information in recipes to encourage
+healthy eating habits (e.g., ingredients and their nutritional
+values). However, these models lack a more comprehensive
+understanding of the recipe. For example, they often do not
+account for cooking actions when providing recommendations
+[4]. It is vital to include cooking actions in the decision-
+making of diet management systems since they can signif-
+icantly impact the nutritional value of food [5], ensure food
+safety [6], and even produce harmful substances. For instance,
+grilling meat at high temperatures produces cancer-causing
+compounds [7], [8]. Figure 1 illustrates a recommendation
+system that analyses the effect of cooking actions and its
+impact on the final recommendation. Recent successes in
+Large Language Models (LLMs) have the potential to enable a
+more comprehensive analysis of recipes, such as calorie count,
+macro-nutrient content, and ingredient lists. This information
+can then be used to identify healthy recipes and also suggest
+ingredient substitutions as per the user’s health condition and
+food preferences [9]. LLMs can further be used to identify
+common cooking actions, ingredients, and flavor profiles as-
+sociated with healthy dishes, which can be used to develop
+healthy eating recommendations and meal plans.
+However, recipes written in natural language pose unique
+challenges with regard to natural language processing (NLP)
+Fig. 1. The figure illustrates how understanding and modeling the cooking
+actions, not just the ingredients and their nutrition values, significantly impacts
+the final recommendation. Here meat inherently has nothing unhealthy about
+it. However, marinating it and grilling at high temperatures causes changes to
+its “healthiness” value.
+that are not observed in traditional NLP tasks. For exam-
+ple, recipes include highly variable textual descriptions for
+the same cooking action (some people write “ marinate the
+chicken and leave overnight” whereas others simply write
+“marinate the chicken”). Furthermore, recipes consist of sev-
+eral elements such as ingredients, utensils, temperature, and
+cooking actions (e.g., “marinate 1/2 cup of sliced chicken
+in a bowl”) and, crucially, the frequency of cooking actions
+(“marinate”) relative to ingredients, quantities, and other in-
+formation (“1/2, “bowl and chicken”) is low. We refer to
+the issues of low-frequency words and variation in lengths
+of cooking action descriptions collectively as irregular data
+patterns. Thus, discriminative models struggle due to the lack
+of distributional patterns with a high discriminatory value for
+expressing complex relationships between different variables
+(e.g., the effect of cooking actions).
+With the rise of LLMs that have demonstrated remarkable
+successes with neural network-enabled generative models, AI
+systems can potentially model more complex phenomena,
+such as the impacts of cooking actions from the natural
+language text in recipes [10]. However, these models still
+make a discriminative model-type decision repeatedly (e.g.,
+continuous next-word prediction), except that they do it using
+large neural networks accompanied by enormous volumes of
+training data. Therefore, the problems with irregular data
+patterns for discriminative modeling persist and are, in fact,
+further compounded at larger scales (e.g., imbalanced frequen-
+cies get more imbalanced). Inspired by recent innovations
+in dynamical systems control that utilize aggregation meth-
+ods to handle irregular data patterns by (1) distilling more
+regular aggregated information from irregular data patterns
+and (2) leveraging high capacity function approximation ca-
+pabilities of higher-order polynomial fits to model complex
+relationships, we propose Cook-Gen, a novel generative-AI
+method to generate cooking actions from recipe texts [11].
+We compare Cook-Gen with state-of-the-art generative and
+discriminative baseline models and find that it consistently
+outperforms these baselines.

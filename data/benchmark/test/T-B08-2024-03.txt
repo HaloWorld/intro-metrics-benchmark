@@ -1,0 +1,84 @@
+Introduction
+Evolutionary algorithms (EAs) have been successfully applied to solve a wide range of
+complex combinatorial optimization problems. The algorithms have received both theo-
+retical and empirical studies, showing their ability to obtain good solutions within a rea-
+sonably expected runtime for problems with deterministic settings [3,7,8,11,19,26,31].
+Additionally, it has been observed that some EAs also perform effectively on stochastic
+and dynamic optimization problems. Researchers are actively investigating the advan-
+tages and limitations of EAs in solving such problems, particularly within the field of
+evolutionary computation theory. A variety of studies [12,14,20,18,27,29,32] have been
+conducted, presenting both the challenges and the advanced implications of these algo-
+rithms.
+In a stochastic environment, completely eliminating the negative and uncertain im-
+pact of stochastic components is challenging. Therefore, it is crucial to minimize these
+negative effects to prevent unpredictable disruptions in most complex systems. Chance
+constraint [1,5,9,15,22,23,24,25] is a useful technique for handling the effects of stochas-
+tic circumstances. It allows the deterministic bound in the constraint to be violated, but
+only with a very small probability during optimization. However, directly evaluating
+chance constraints is complex and time-consuming. A practical approach is to trans-
+form the stochastic constraint into its corresponding deterministic equivalent for a given
+confidence level, rather than statistically calculating the probability of violation when
+optimizing chance-constrained problems with known distribution elements [30,32].
+Submodular functions [16] represent various problems where the incremental ben-
+efit of adding solution elements diminishes with the increasing solution size. The opti-
+mization of submodular functions is significantly challenging and has been extensively
+investigated with different types of constraints in previous work [10,13,16,21,27,33,34].
+In the paper, we study a chance-constrained version of the submodular optimization
+problem subject to a knapsack constraint. The problem seeks to find a subset of stochas-
+tic elements that maximizes the submodular function value, while ensuring that the
+actual weight exceeds a given bound with a very small probability. In the previous
+research, Doerr et al [4] analyzed the performance of the greedy algorithms on the
+problem. They constructed the surrogate functions using the tail inequalities (Cher-
+noff bound and one-sided side Chebyshev’s inequality) to handle the chance constraint.
+Their findings demonstrated the greedy algorithms can achieve (1 − o(1))(1 − 1/e)-
+approximation and (1/2 − o(1)(1 − 1/e)-approximation for the problem with the uni-
+form independent and identically distributed (IID) weights and the uniform weights
+with the same dispersion respectively. Subsequently, Neumann et al., [17] applied the
+Global Simple Evolutionary Multi-objective Algorithm (GSEMO) to the same prob-
+lem. They employed a similar surrogate approach for estimating violation probability
+as done in [4] and considered both the submodular function value and the probability as
+objectives in their bi-objective fitness function. Their theoretical analysis demonstrated
+that the GSEMO can achieve similar approximation results as [17] within an expected
+runtime related to the max population size that it can generate. Additionally, their exper-
+imental results indicated that the GSEMO could obtain better solutions than the greedy
+algorithm and other evolutionary algorithms, in solving the problem involving uniform
+IID weights.
+However, the runtime analysis presented in [17] indicates that the growing popula-
+tion size significantly impacts the efficiency of the GSEMO. This is particularly evident
+when dealing with uniform weights of the same dispersion, where the GSEMO can
+quickly maintain an exponential number of trade-off solutions in the population. To ad-
+dress this inefficiency, the sliding-selection approach has been introduced, leading to the
+development of an improved version of GSEMO, named the Sliding Window GSEMO
+(SW-GSEMO). Neumann and Witt [21] firstly presented the SW-GSEMO’s enhanced
+performance in solving submodular problems with deterministic weights. In brief, the
+sliding-selection method involves defining a weight window of size one, which is de-
+termined based on the given bound and the ratio of the current time to the total time. A
+solution is eligible for selection as a parent if its weight falls within the current window;
+otherwise, the algorithm uniformly selects one individual from the current population.
+Within this paper, the SW-GSEMO is slightly updated in terms of the window se-
+lection method for optimizing chance-constrained monotone submodular functions. The
+individuals that are in the window are still potential parents for the mutation, however,
+when there is no individual in the window area, the algorithm chooses a current solu-
+tion with the largest function value as the parent for the next mutation unless the cur-
+rent time exceeds the time budget. Following the approach in [17], the fitness function
+in our algorithm contains two objectives: the evaluated weight and the function value
+of the solution. We also employ the same surrogate methods based on tail inequalities
+for weight evaluation. Our study includes settings that include both IID weights, and
+uniform weights with the same dispersion. Our analysis reveals that the incorporation
+of the sliding-selection approach reduces the impact of growing population size on the
+expected runtime. As a result, the expected runtime of the SW-GSEMO to achieve sim-
+ilar expected approximation results shows improvement. Additionally, we empirically
+assess the performance of the SW-GSEMO on the maximum coverage problem un-
+der various settings, bounds, and violation probabilities. We compare its results with
+those from the original GSEMO and the Non-Dominated Sorting Genetic Algorithm II
+(NSGA-II ). The initial solutions of all algorithms are empty sets and the NSGA-II uses
+population sizes of 20 and 100 respectively. Furthermore, we provide a visualization of
+the sliding window’s operation during optimization. Our investigation also seeks why
+algorithms using surrogates based on the Chernoff bound perform better than those
+using the one-sided Chebyshev’s inequality when the probability is smaller.
+The paper is structured as follows. Section 2 introduces the chance-constrained
+monotone submodular problem and the investigated settings. Section 3 describes the
+adopted multi-objective evolutionary algorithms. Our theoretical runtime analysis and
+proofs of the SW-GSEMO are presented in Section 4. Then we investigate the per-
+formance of the different algorithms and visualize the selection behavior in Section 5.
+Finally, we end with some conclusions in Section 6.

@@ -1,0 +1,156 @@
+INTRODUCTION
+Human gaze indicates where the subject is looking at, and is widely
+considered as an important non-verbal communication cue that
+expresses the subject’s desires, needs, cognitive stages, and interper-
+sonal relations [1]. The estimation of human gaze, thus, is of great
+importance to a wide range of scientific fields [2]. For instance, in
+cognitive psychology, human gaze provides unique insights into
+the understanding of mental disorders [3, 4], personality traits [5],
+cognitive workload [6, 7], and visual perception [8, 9].
+Beyond the benefits to fundamental science, there is also an
+unprecedented demand for eye tracking in mobile systems. In the
+context of virtual and augmented reality (AR/VR), accurate and fast
+gaze estimation is crucial for ensuring immersive user experiences.
+Examples such as eye tracking-based dynamic scene adaptation [10]
+and foveated rendering [11, 12]. Outside the field of AR/VR, general-
+purpose RGB cameras, such as those embedded in smartphones [13],
+tablets [14], and webcams [15], can also be used to capture facial
+images of the user and enable appearance-based gaze estimation
+systems [16]. In fact, gaze has been used to improve user perceived
+quality in webpage loading [17], to recognize daily human activ-
+ity [18, 19], and to ensure friendly human-robot interaction [20, 21].
+Despite the numerous benefits, there are two practical challenges
+that hinder the wide adoption of existing gaze estimation solutions.
+Challenges in collecting large-scale labeled gaze data. Sim-
+Guohao Lan
+Delft University of Technology
+Delft, The Netherlands
+g.lan@tudelft.nl
+ilar to the other computer vision tasks, the advancements in con-
+volutional neural networks (CNN) have contributed significantly
+to the success in gaze estimation [16, 22–27]. However, like many
+CNN-based systems, existing gaze estimation solutions rely on su-
+pervised learning, and thus, their performance is largely depending
+on the availability of a large-scale, well-labeled training dataset. Un-
+fortunately, collecting gaze data with accurately annotated labels is a
+labor-intensive and impractical process that requires controlled and
+highly sophisticated setups and subject recruitment [23, 26, 28, 29].
+For instance, existing gaze datasets are collected using expensive,
+high-resolution cameras [23, 26, 28], or relying on dedicated crowd-
+sourcing platforms [24, 29]. What makes the gaze data collection
+more challenging is that the accuracy of gaze annotation is highly
+influenced by the user’s fixation ability and cooperation during
+the collection process [30]. For example, due to the subconscious
+eye movements, the participant may not gaze at the “ground-truth”
+point that she supposed to fixed on, and thus, leads to incorrect
+gaze labels and dirty data. Therefore, while complex CNN models
+are worthwhile for ensuring high gaze estimation accuracy, we
+need an efficient and inexpensive solution to train the system, in
+the absence of gaze label.
+Challenges in system latency. The adoption of complex neu-
+ral networks also introduces high system latency in both calibration
+and gaze estimation stages, which places limitations on the practical
+use of existing solutions.
+First, to eliminate the impact of subject diversity on the gaze esti-
+mation accuracy, all existing solutions need to perform the subject-
+specific calibration before the system’s first use [1, 16, 31–33]. The
+calibration fine-tunes the pre-trained gaze estimation model by a
+small set of labeled gaze data collected from the targeted subject on
+the fly. Thus, when complex neural networks are employed [16], the
+online calibration becomes a time-consuming process and affects
+the user’s experience. Indeed, our measurement study (Section 5.4)
+indicates that a ResNet-18 based solution (which is 32-layers shal-
+lower than the ResNet-50 based design that is widely adopted by
+existing solutions [23]) takes 10.2 minutes for calibration, despite a
+high-end GeForce RTX 3080Ti GPU is used. Note that, calibration is
+also inevitable for high-end model-based eye tracking systems, e.g.,
+Tobii Pro [34], Pupil Lab [35], and VIVE Pro Eye VR headset [36],
+though their calibration is performed in a slightly different way.
+Second, mobile systems usually have a constrained time budget
+for run-time gaze estimation. For instance, foveated rendering [11,
+12] requires a low gaze estimation latency to render a high-quality
+image precisely in the user’s foveal vision on time, even when the
+user is making fast eye movements such as saccades [37]. Similarly,
+eye tracking-based psychological applications [38] require a high
+tracking rate to capture fine-grained cognitive contexts. Thus, in
+practical application scenario, gaze estimation systems often face
+the requirements of low inference latency.
+To address these challenges, we present FreeGaze, a resource-
+efficient framework for unsupervised gaze representation learning.
+At the core of FreeGaze are the frequency domain gaze estimation
+and the contrastive gaze representation learning. The former signifi-
+cantly alleviates the computational burden in both calibration and
+estimation, and dramatically reduces the system latency; while the
+latter overcomes the data labeling hurdle of existing supervised
+learning-based counterparts, and ensures efficient gaze represen-
+tation learning without gaze label. These capabilities are made
+possible by a suite of novel techniques devised in this work.
+First, existing gaze estimation systems take RGB images as in-
+puts. To reduce the system latency, a straightforward way is to
+aggressively reduce the input size of the neural networks. How-
+ever, simply compressing or downsampling the RGB image will
+destroy the perceptual information it contains and leads to poor
+estimation performance. To resolve this challenge, we introduce
+the frequency domain gaze estimation (Section 4.5), which employs
+the discrete cosine transform (DCT) to convert the original RGB
+images to the frequency domain, and takes the DCT coefficients
+as inputs for gaze estimation. Moreover, we exploit the spectral
+compaction property [39] of the DCT, which concentrates the crit-
+ical content-defining information of the image in the low-end of
+the frequency spectrum, while putting the trivial and noise signals
+in the high-frequency end [40]. This motivates us to aggressively
+compact the essential perceptual information in the RGB image
+into a few DCT coefficients in the low-frequency domain. In fact,
+as demonstrated in Section 5, when comparing with conventional
+RGB-based solutions, the proposed frequency domain gaze estima-
+tion achieves up to 6.81 and 1.67 times speedup in calibration and
+gaze estimation, respectively.
+Second, to overcome the data labeling hurdle of existing super-
+vised gaze estimation systems [22–27], we propose a contrastive
+learning (CL)-based framework (Section 4.2) that leverages unla-
+beled facial images for gaze representation learning. Although var-
+ious CL-based unsupervised learning methods have been proposed
+for general purpose visual tasks, such as image classification [41, 42]
+and object detection [43], they are ill-suited for gaze estimation,
+as they focus on learning general representations that are more
+related to the appearance and the identity of the subjects. In fact, as
+demonstrated in Sections 3 and 5, conventional CL approach, i.e.,
+SimCLR [41], can lead to poor performance in gaze representation
+learning and high gaze estimation error. To resolve this challenge,
+we devise a set of techniques for contrastive gaze representation
+learning. Specifically, we introduce the subject-specific negative pair
+sampling strategy (Section 4.3) to encourage the learning of gaze-
+related features, and design the gaze-specific data augmentation
+(Section 4.4) to ensure the gaze consistence during the contrastive
+learning. As demonstrated (Section 5.3), the two techniques lead to
+significant improvements in gaze estimation when comparing with
+the conventional unsupervised method [41].
+Our major contributions are summarized as follows:
+• We introduce the frequency domain gaze estimation that exploits
+the spectral compaction property of the discrete cosine transform
+to aggressively compress the inputs of gaze estimation systems and
+achieves significant speedup in both calibration and gaze estimation
+stages. To our best knowledge, this is the first work that leverages
+the DCT coefficients for gaze estimation.
+• We propose the frequency domain contrastive gaze representa-
+tion learning framework that overcomes the data labeling hurdle
+of existing supervised learning-based counterparts. We devise the
+subject-specific negative pair sampling strategy and the gaze-specific
+data augmentation to ensure efficient self-supervised gaze repre-
+sentation learning.
+• We conduct a comprehensive evaluation of FreeGaze on two
+state-of-the-art gaze estimation datasets. The results demonstrate
+the effectiveness of FreeGaze in learning gaze representations in the
+compressed frequency domain. Specifically, FreeGaze reduces the
+angular error of the conventional CL-based method by 5.4◦ and 4.6◦
+on average over the two datasets, respectively. When comparing
+with the RGB supervised learning-based method, which takes 37K
+and 30K labeled images for training, FreeGaze achieves comparable
+results, i.e., the performance gap is only 1.1◦ and 1.6◦ on average
+over the two datasets, while enabling up to 6.81 and 1.67 times
+speedup in calibration and gaze estimation, respectively.
+The rest of the paper is organized as follows. We review related
+work in Section 2. We introduce the motivation and challenges in
+Section 3. The design details of FreeGaze are given in Section 4.
+We evaluate our work in Section 5 followed by the conclusion in
+Section 6.

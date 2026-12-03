@@ -1,0 +1,40 @@
+INTRODUCTION
+Locomotion techniques are an integral part of modern first-person
+Virtual Reality (VR) games, as they enable players to explore ex-
+pansive levels using standard controllers. The most common tech-
+niques in games, such as Half-Life: Alyx [25] and Bethesda Games
+Studio’s The Elder Scrolls V: Skyrim VR [21], are Teleportation
+(Point-and-Teleport) and Continuous Movement (also known as
+Smooth Locomotion or Steering-based) [2, 9]. Teleportation moves
+the player instantaneously to a target location indicated by point-
+ing, while Continuous Movement steers the player in the direction
+indicated by the controller orientation or thumbstick.
+Despite their need, locomotion techniques are usually of sec-
+ondary importance to players, which are primarily concerned with
+achieving game objectives like gathering items, fighting enemies,
+or dodging attacks. Because most techniques require controllers,
+they limit opportunities for environmental interaction. In addition,
+commonly used locomotion techniques do not support game move-
+ment patterns very well, such as moving backward while facing an
+enemy, moving sideways, or following a specific trajectory.
+In this paper, we propose two techniques for fast-paced first-
+person games inspired by route-planning techniques. Route-planning
+techniques divide locomotion into a planning phase and an execu-
+tion phase [17]. This can be advantageous in dynamic and complex
+scenarios since it moves some of the intricacies of movement to the
+planning phase and frees the controller for interaction. However,
+planning can also make the techniques more complex and cum-
+bersome for simple movements, since more steps are required to
+move.
+Compared to Teleportation and steering, techniques with plan-
+ning elements have been significantly less explored [19]. This re-
+search contributes to addressing this gap by answering the follow-
+ing question: What is the effect of planning locomotion techniques
+on user performance in a game-like environment compared to more
+standard techniques such as Smooth Locomotion and Teleport.
+The contributions of this work include:
+(1) The design of two new techniques: Continuous Movement
+Pads and Repeated Short-Range Teleport.
+(2) An evaluation with 27 participants of performance and char-
+acteristics of the techniques, along with a comparison against
+Smooth Locomotion and standard teleport techniques.

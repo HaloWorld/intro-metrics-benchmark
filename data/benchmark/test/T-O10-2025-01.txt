@@ -1,0 +1,86 @@
+Introduction
+Self-directed learning is a process where individuals take the initia-
+tive in their learning, with or without external assistance [11, 56].
+Effective self-directed learning can enhance their overall learn-
+ing experience, cultivate their habits of continuous learning, and
+promote personal growth [45, 53, 56, 57, 68, 73]. Learning plat-
+forms such as MOOCs, including edX1, aim to support self-directed
+learners at scale with massive learning resources, but often lack
+individualized guidance.
+It is challenging to provide personalized support at various stages
+of the self-directed learning process, from goal setting, planning,
+and selecting appropriate resources [53] to finding and effectively
+using interactive and multimedia resources [56]. Emerging tech-
+nologies address these challenges by enabling personalized learning
+with access to information anytime, anywhere, making the process
+more accessible, autonomous, active, and independent [19, 70, 80].
+Among these technologies, large language models (LLMs) have
+advanced self-directed learning in different stages [28, 52, 55, 56].
+Most research applies LLMs during the execution stage of self-
+directed learning, providing resource access and task support. For
+instance, Ali et al. developed a GPT-4-based chatbot for outside-
+class Q&A and self-assessment through one-to-one interactions [3].
+However, research on the planning stage, which involves goal set-
+ting, plan generation, and resource location, remains limited [53].
+Although Lin et al. examined ChatGPT’s role in supporting adult
+learners during the planning process [56], comprehensive solutions
+that address these challenges are still lacking.
+In this context, LLM-based tools for the planning stage of self-
+directed learning face two major challenges that can impact user
+experience and effectiveness [61]. The first is the lack of trans-
+parency, which makes it difficult for learners to trust and follow
+recommendations without clear explanations [61, 72]. The second
+is the potential for incorrect information, which can confuse learn-
+ers, negatively affecting their overall experience. The system can
+produce artificial hallucination information that lacks real-world ba-
+sis [4]. These inaccuracies can further disrupt the planning process
+and require additional effort from learners to verify and correct.
+To address the limitations of current LLM-based tools, we intro-
+duce PlanGlow, an LLM-assisted system for self-directed learning
+planning. Through a literature review, we identified explainability
+and controllability as key factors. Explainability provides clear jus-
+tifications for AI recommendations, fostering trust and informed
+interaction [72, 81, 82], while controllability allows users to adjust
+outputs and correct errors like hallucinations [38]. These two fac-
+tors are interconnected because explainability provides users with
+1https://www.edx.org
+the reasoning behind AI output, enhancing their ability to refine
+system behavior and reduce errors or hallucinations [38, 81]. With
+these features, PlanGlow contributes to scalable educational tools
+that support effective self-directed learning planning.
+To validate these features, we conducted surveys and interviews
+with users after they generated study plans with GPT-4o. Based
+on this feedback, we consulted an educational expert to establish
+our theoretical framework such as Bloom’s Taxonomy for learning
+objectives [65] and cognitive load theory [12, 25, 30] for content
+organization. These insights guided the development of PlanGlow,
+which integrates explainability and controllability as core features.
+Explainability offers concise summaries of the content, learning ob-
+jectives, rationale for the chosen content, and connections between
+weekly and daily plans. Controllability lets users iteratively adjust
+preferences, validate resources, and refine study materials, aligning
+with Universal Design principles for diverse needs [13].
+This dual approach improves user control, trust, and reliability
+by reducing misinformation and hallucinations. We conducted user
+studies to compare PlanGlow with two baselines: a GPT-4o-based
+system and Khan Academy’s educational coach, Khanmigo. The
+results indicated significant improvements in both controllability
+and explainability, highlighting PlanGlow’s effectiveness.
+The contributions of this work are summarized as follows.
+• We propose PlanGlow, an LLM-based personalized study
+planning system designed to support learners in the initial
+stages of self-directed learning. By integrating explainability
+and controllability, PlanGlow provides a transparent and
+adaptive educational experience, encouraging learners to
+understand recommendations, make informed decisions, and
+take ownership of their learning path. The source code is
+available on Github2.
+• We conduct a within-subject experiment to evaluate the
+performance, usability, explainability, and controllability of
+PlanGlow, in comparison with two baseline systems. Experi-
+ment results show that users find PlanGlow more intuitive
+and integrated than the baselines, with controllability to
+create plans, verify resources, and explore alternatives. It
+also provides clear explanations, aligns plans with user goals,
+and clarifies task connections, allowing for more informed
+decision making.

@@ -1,0 +1,166 @@
+INTRODUCTION
+Personalized recommender systems [24] are the cornerstone of
+contemporary E-platforms for suggesting items to users that suit
+their needs. In terms of technology, recommender systems are built
+on the concept of collaborative filtering (CF) [23], which aims to
+infer user preferences from historical interaction data [10]. The
+main focus of current CF models is to develop high-quality em-
+bedding representations for both users and items. To achieve this
+goal, embedding modeling for CF models has been developed in a
+multifaceted way with a series of results, such as matrix factoriza-
+tion [23], multilayer perceptrons [10], graph convolutional network
+(GCN) [9, 29, 40], and graph contrastive learning (GCL) [19, 22, 34].
+Given that the user-item interactions naturally generate a bipartite
+graph (Fig. 1(a)), the latest stage of the study is to investigate the
+provably motivating impacts of GCN [15] on recommender systems.
+In concrete terms, LightGCN [9] has been the standard practice in
+graph-based recommender systems, but recent extensive studies
+strongly suggest that this is rapidly giving way to GCL [34, 41].
+Despite the impressive results achieved by these methods, we
+argue that these attempts fall short of providing a more detailed ex-
+planation of user behavior. In contrast to the unintentional actions
+of animals, user behavior is constantly motivated by multiple fac-
+tors and is susceptible to social influences [35]. In a nutshell, there
+are real intents hidden behind the user’s choice of items [2]. Intent
+for recommendation has been investigated in some groundbreaking
+studies. For example, DGCF [31] and KGIN [30] aim to learn multi-
+ple disentangled intent representations for users, whereas DCCF
+[22] also takes item-side intent modeling into account. We note that
+these efforts provide interpretability to the recommendation results
+while maintaining competitive performance, but do not fully reflect
+the user’s individual preferences.
+For a deeper understanding of the interactions, we show a refined
+disentangled interaction graph, as shown in Fig. 1(b), and user
+behavior can be divided into two aspects. On the one hand, a user’s
+behavior is not isolated but influenced by others [35], which is also
+an essential requirement of collaborative filtering [10]. Based on
+this fact, the set of intents {𝑐1,𝑐2,𝑐3} in Fig. 1(b) is not unique to
+user 𝑢1, but is shared by all users. For example, the fact that a group
+of users {𝑢1,𝑢2} like movies with horror themes suggests that the
+users’ behavior come from a collective intent 𝑐1. This is referred to
+u1
+u2
+u3
+u4
+u1
+u2
+c1
+c2
+Like thriller
+Like action
+User intent
+i1
+i2
+i3
+i4
+i5
+i1
+i2
+i3
+Silent Hill
+Saw
+Resident Evil
+Interstellar
+The Martian
+Silent Hill
+Saw
+Resident Evil
+Thriller
+Thriller
+Thriller/Action
+Sci-fi
+Sci-fi
+Thriller
+Thriller
+Thriller/Action
+Individual
+Preferences
+u3
+u4
+User
+Bandwagon
+c3
+Like Sci-Fi
+Effect
+Interaction
+Popularity
+i4
+i5
+Effect
+Item
+Individual
+Characteristics
+Interstellar
+The Martian
+Sci-fi
+Sci-fi
+(b) intent-based disentangled interaction graph
+(a) user-item interaction bipartite graph
+(c) user-item causal graph
+Figure 1: (a) A simplified user-item interaction bipartite graph in movie recommendation scenario; (b) disentangled interaction
+graph incorporating user intents, user 𝑢1’s choice of film 𝑖3 is influenced by intents 𝑐1 and 𝑐2, indicating that he likes horror
+films with action elements; (c) user-item causal graph considering collective and individual attributes.
+as the Bandwagon Effect in social psychology terminology [16]. On
+the other hand, user behavior also exhibits individualism [4]. As
+illustrated in Fig. 1(b), not only does user 𝑢1 enjoy horror movies,
+but he also enjoys horror movies that have action elements. In fact,
+the individual preference of user 𝑢1 represents an intent set {𝑐1,𝑐2}.
+Considering that items are not subjective, there are barriers to
+defining the intent of an item. Motivated by [21, 22], we can perceive
+item intent as an attribute, meaning the reason the user selects it.
+Similar to users, items can likewise be portrayed in two aspects: the
+popularity effect and individual characteristics. In general, the Pop-
+ularity Effect reflects the affinity of items [33], which corresponds
+to the bandwagon effect on the user side. The greater the item’s
+popularity within the user community, the higher the likelihood
+of it being selected. And the more substantial factors influencing
+users’ decisions to pick an item are its individual characteristics.
+For example, movie 𝑖1 has theme thriller, while movie 𝑖3 has themes
+thriller and action in Fig. 1(b).
+Based on the aforementioned study, the interactions between
+users and items are influenced by both from collective and indi-
+vidual, which can be abstracted into the fine-grained causal graph
+shown in Fig. 1(c). To achieve accurate recommendations with in-
+tents, it is essential to consider these factors at a finer granularity.
+However, it will face the following two challenges:
+• How to consider both collective and individual factors for users
+(items) and realize adaptive trade-offs?
+• How to model user (item) intents using only sparse and semantic-
+free interaction data?
+To tackle the above challenges, we propose a novel Bilateral
+Intent-guided Graph Collaborative Filtering (BIGCF) for implicit
+feedback-based recommender system. Considering the sparsity of
+implicit feedback, we convert the graph recommendation problem
+into a graph generation task and encode the feature distributions of
+users and items via iterative GCNs. Such feature distributions are
+regarded as user preferences and item characteristics, respectively.
+More further, the bandwagon and popularity effects are abstracted
+as the Collective Intents on the user and item sides, respectively.
+Subsequently, we learn disentangled Individual Intents for users
+and items utilizing collective intents with user preference and item
+characteristic distributions. Definitionally, the collective intents
+are learnable parameters shared by all users (items), whereas the
+individual intents are linear combinations of user preferences (item
+characteristics) with collective intents. Finally, inspired by the re-
+cent motivating effects of GCL in recommender systems [34, 41],
+we propose augmentation-agnostic Graph Contrastive Regu-
+larization in both interaction and intent spaces, respectively, to
+self-supervisedly attain uniformity and alignment for all nodes on
+interaction graph. Overall, BIGCF is an extremely simplified frame-
+work for personalized recommender systems that takes into account
+the individual and collective factors of user-item interactions and
+enhances recommendation performance through bilateral intent
+modeling. The major contributions of this paper are summarized
+as follows:
+• We decompose the motivations behind user-item interactions
+into collective and individual factors, and propose the recom-
+mendation framework BIGCF, which focuses on exploring the
+individuality and collectivity of intents on the interaction graph.
+• We further propose graph contrastive regularization in both in-
+teraction and feature spaces, which regulates the uniformity of
+the whole feature spaces in an augmentation-agnostic manner
+and achieves collaborative cross-optimization in dual spaces.
+• We conduct extensive experiments on three public datasets and
+show that BIGCF not only significantly improves recommen-
+dation performance but can also effectively explore users’ true
+preferences.

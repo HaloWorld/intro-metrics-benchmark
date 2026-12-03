@@ -1,0 +1,96 @@
+Introduction
+Multi-drug resistance, i.e., the insusceptibility to multiple antimicrobial agents
+in pathogenic bacteria, is currently endangering the eﬃcacy of antibiotic treat-
+ment and has become a staple global concern in public health [20]. Antibiotics
+are usually chosen empirically and their resistance needs to be determined via
+laboratory-level drug resistance testing using specimens such as serum, urine,
+cerebrospinal ﬂuid, etc. as shown in Fig. 1. [13]. While laboratory testing has
+shown its indisputable eﬃcacy in clinical practice, rapid clinical intervention
+Did you take your meds?
+Drug A
+Procedure B
+...
+Drug i
+1 (Yes)
+0 (No)
+0 (No)
+Inquiry and health record
+Efficient but empirical
+Laborious
+Serum, urine, etc
+experimental tests
+Time-consuming but precise
+Fig. 1. Clinicians prescribe antibiotics by checking the patient’s health record con-
+sisting of binary medical events. Drug resistance is determined in microbiology labs
+after time-consuming testing. Hence, the purpose of this work is to investigates
+"how to provide a precise drug recommend by binary health record data?"
+such as drug recommendation becomes impossible due to the long hours in mi-
+crobiology laboratories that can last up to 72 hours. Further, it is often diﬃcult
+to apply in large scale the heuristics of human clinicians [3].
+The community has seen a large number of research attempts on developing
+data-driven clinical assistants to accurately identify candidates for the therapy.
+Among these works, there is a trend on combining machine learning (ML) meth-
+ods with Health Record (HR) data for more accurate and adaptive prediction
+of drug resistance [24]. Although there is promise on the reported performance,
+those traditional statistical ML models have not yet been widely adopted in real
+clinic scenes. In general, statistical ML models generate probabilistic predictions
+with a focus on minimizing the number of misclassiﬁcations. But what is more
+relevant for causal inference in clinical practice lies in understanding the data-
+representation process. A good representation makes it easier to extract crucial
+information when building classiﬁers or any kind of predictors, as well as to
+contribute to better model performance, interpretability and credibility.
+The HR data can be represented as a series of patient status information
+(medical events) with a time dimension (time windows). These medical events
+are usually recorded as a row in a table with each element being "binary" to
+denote whether a medical event happens or not. Such {0, 1} encoded tabular
+data, though intuitive, incurs intractable computational burden e.g., when using
+dictionaries for mapping categorical features to vector indices [2]. In general, high
+dimensional binary features can cause computability concerns for conventional
+machine learning models [1]. Although there are some attempts on solving this
+issue like feature hashing [14], they run at the cost of losing latent correlation
+between medical event features due to irreversibility and unlinkability [17].
+The troublesome inexpressive binary data turn out to have surprisingly suit-
+able representations as graphs: since each row of the HR is a series of binary
+elements showing a patient’s historical medical events, we can consider it as
+a graph with events being nodes and edges reﬂecting binary relationship be-
+tween two nodes, i.e., an edge exists when two medical events happened at the
+same time. Graph Neural Networks (GNNs) [22] have recently made signiﬁcant
+progress in processing graph data and ﬁnding hidden information. The major-
+ity of GNNs [6, 8, 19, 21, 23] use a message passing mechanism [4]. The Graph
+Isomorphism Network (GIN) [23], for example, uses an aggregation function to
+iteratively update the node representations before generating the vector repre-
+sentation of the graph via the readout function [10, 25]. GNN can eﬀectively
+learn from graph structure information to more expressive latent vector rep-
+resentations using this form to improve the performance of downstream tasks.
+The medical event graph can help to learn a more telling latent representation
+by providing additional structure information.
+However, applying GNNs to health records is far from being straightforward.
+Another majoy diﬃculty arises from the fact that the emergence of drug resis-
+tance is a low probability event, hence supervisory signals one can exploit to
+train the model is highly imbalanced, with far more negative samples than pos-
+itive ones. As a result, noise in the supervised signals has a signiﬁcant impact
+on supervised learning, causing biased learning and overﬁtting to the partial
+label distribution. To solve this problem, we take inspiration from the recently
+popular multi-task learning (MTL) literature. MTL with neural networks is ac-
+complished by learning shared representations from various supervisory signals
+of many tasks to reduce the impact of noise on any single task [18].
+In this paper we propose a novel framework for handling massive health
+records (more than 110,000 patients) from which we extract useful information
+such as logical correspondence between highly sparse medical events. By viewing
+each patient as a giant graph with binary medical events (and their connections)
+being nodes (and edges), our framework is capable of leveraging graph proper-
+ties to extract informative features which conventional methods struggle to do.
+We further propose to alleviate the impact of imbalanced supervisory signals
+resulted from the sparsity of the dataset by multi-task learning. Our novel ar-
+chitecture consists of a shared input phase and a multi-head output that yields
+prediction for each of the laboratory-recommended antibiotics. In summary, the
+contributions of this paper are:
+– We propose a novel graph learning framework that extracts informative fea-
+tures from high-dimensional sparse health records by transforming patient
+status to graphs. The multi-head architecture based on MTL outputs predic-
+tions for all labels exploiting one model and alleviates great impact imposed
+by imbalanced supervisory signals.
+– On a massive dataset consisting of more than 110,000 patients we verify
+the proposed framework is capable of learning informative correspondence
+between medical events and outputting antibiotics recommendations highly
+similar to laboratory labels.

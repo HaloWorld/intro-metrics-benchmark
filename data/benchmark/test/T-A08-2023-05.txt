@@ -1,0 +1,170 @@
+Introduction
+The Bemba language, spoken by over 10 million
+people in Zambia and other parts of Africa, is a
+rich and vibrant language with a unique cultural
+heritage. However, despite its significance, Bemba
+is a dramatically under-resourced language, lacking
+in high-quality language data and resources for
+natural language processing (NLP) experiments
+and for the development of language technologies.
+With this work, we address this issue by creating
+a new multimodal dataset for Bemba. Our goal
+is to improve the accuracy and effectiveness of
+NLP systems for speakers of Bemba and support
+research in this under-served language.
+While most datasets are constructed with a spe-
+cific task in mind and tailored to its characteris-
+1All data and code are publicly available: https://
+github.com/csikasote/bigc.
+Umwana alepeluka pa cimpelwa elo
+ba nyina pa mbali balemutamba
+Akamwana kali akasansamuka
+A child is on a swing chair swinging
+saana,kalelosha ba nyina nakasekelela.
+while the mother watches on the side
+The child is very excited for swinging,
+Cipalile pali efyo balekeba ba nyina
+looking at its mother with a smile.
+pantu bonse bali abasekelea
+It seems like she is telling the child
+Limbi kaleumfwafye bwino filyafine
+something as they both have smiled.
+kalepeluka nabanyina balekasunka.
+It may be excited for swinging even as
+Awe cine abana balatemwa banyina,
+the mother swings it.
+insansa muli uyu umwana shafulisha
+Indeed children love their mothers, the
+child is just too excited.
+Figure 1: Example of the data included in BIG-C. The
+grounding image (top) and the ensuing Bemba dialogue
+transcribed and translated in English.
+tics, we aim to provide a path towards building
+multi-purpose datasets. Under a limited budget,
+we hypothesize that the ideal scenario is to create
+datasets that can be useful for developing multiple
+language technologies for both practical applica-
+tions and also facilitate cutting-edge NLP research
+on many dimensions. Our hope is that such datasets
+will aid in bridging the ever-widening language di-
+vide both in terms of data availability (Joshi et al.,
+2020) and NLP research (Blasi et al., 2022), and
+make language technologies more accessible for
+speakers of Bemba.
+In this work, we present our methodology and
+results of creating a new multimodal dataset for Be-
+mba, and demonstrate the potential of this dataset
+to develop NLP systems and support NLP research.
+Our dataset will fill multiple roles: enable devel-
+opment of fundamental tools such as speech recog-
+nition, speech and text translation systems for Be-
+mba; serve as a benchmark for academic and in-
+Dataset
+(#unique)
+Task: Image Captioning
+MSCOCO (Lin et al., 2015)
+330K
+Flickr8K Audio (Harwath and Glass, 2016)
+8K
+Flickr30K (Plummer et al., 2015)
+30K
+Pascal Sentences (Funaki and Nakayama, 2015)
+1K
+IAPR TC-12 (Grubinger et al., 2006)
+1K
+Multi30K (Elliott et al., 2016, 2017; Barrault et al.,
+30K
+2018)
+WIT (Srinivasan et al., 2021)
+11.5M
+HaVG (Abdulmumin et al., 2022)
+30K
+BAN-Cap (Khan et al., 2022)
+8K
+Bloom Library (Leong et al., 2022)
+90K
+Task: Dialogues over Images
+IGC (Mostafazadeh et al., 2017)
+4.2K
+Image-Chat (Shuster et al., 2020)
+202K
+BIG-C
+16K
+Text
+Audio
+(turns)
+(hours)
+Languages(s)
+Parallel
+1.5M
+Eng
+NA
+40K
+65
+Eng
+NA
+158K
+-
+Eng
+NA
+10K
+-
+Eng, Jap
+Partial
+10K
+-
+Eng, Deu, Spa
+No
+155K
+-
+Eng, Deu, Fra,
+Yes
+Ces
+37.6M
+-
+108 langs
+Partial
+30K
+-
+Eng, Hau
+Yes
+40K
+-
+Eng, Ben
+Yes
+110K
+428
+363 langs
+NA
+25K
+-
+Eng
+NA
+202k
+–
+Eng
+NA
+90K
+185
+Bem, Eng
+Yes
+Table 1: BIG-C and related datasets. BIG-C is the only multi-purpose dataset in an under-served language.
+dustry research even as NLP for low-resource and
+under-represented African languages gets devel-
+oped; facilitate research in language grounding
+and multimodal model development, or building
+context-based dialogue agents, among other possi-
+ble use cases. To our knowledge this is the first such
+dataset of its kind for any Zambian and possibly
+African language. We hope that it will provide an
+example of how to create a multi-purpose dataset in
+an under-served language to facilitate its coverage
+by multiple technologies.
+The rest of the paper is structured as follows:
+in Section 2, we briefly introduce the Bemba lan-
+guage discussing any currently available resources.
+In Section 3, we summarise work related to multi-
+modal tasks and existing datasets. In Section 4, we
+provide a description of the BIG-C dataset and the
+methodology used, and in Section 5, we provide
+baseline experiments for some NLP tasks.

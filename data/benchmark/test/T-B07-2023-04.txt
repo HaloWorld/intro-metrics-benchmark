@@ -1,0 +1,25 @@
+Introduction
+One common way to express emotions and opinions in the digital world is through image memes, whose primary
+intention is to be funny or motivational. However, memes have also been utilized as a means to offend, cyber-bully
+and in general spread hate (cf. Figure 1). This unfortunate fact along with the huge scale of daily uploads of such
+content, which renders human-only moderation impractical, stimulated the research community to devise mechanisms
+for automatic detection of image memes [1], recognition of the type of humour expressed by an image meme, detection
+of the existence and the level of offensiveness, and identiﬁcation of the attack’s target group [2, 3, 4].
+The under study problem of image meme classiﬁcation has been proven to be challenging [6, 7, 8]. One of the main
+reasons is its multimodal nature, given that the interpretation of the textual part of the meme often is tied to the visual
+part and vice versa. For processing and analysing such media, there is no meaning in understanding the overlay text or
+the background image in isolation because the expressed message is produced by the combination of the two modalities.
+This makes the problem hard to address in a fully automatic manner, as the association between modalities is quite
+complex contrary to other multimodal tasks, where both modalities complement towards the same meaning, or in the
+case of text-only hate speech detection.
+In order to alleviate the above problem we propose MemeFier, a deep learning-based architecture that utilizes a
+dual-stage modality fusion module to yield meme-oriented features. In the ﬁrst modality fusion stage, we attempt to
+∗Citation: Koutlis, C., Schinas, M. & Papadopoulos, S. (2023). MemeFier: Dual-stage modality fusion for image meme
+classiﬁcation. Accepted at ICMR 2023 as a short paper.
+2https://github.com/ckoutlis/memefier
+Figure 1: Hateful meme example from [5].
+estimate the level of alignment between the two modalities by a simple element-wise multiplication of the pre-trained
+representations at the token level. Then, the alignment-aware features are processed by a Transformer encoder that
+estimates intra- and inter-modality associations with the multihead softmax attention mechanism, to produce a rich
+feature vector. Finally, we also consider external knowledge as input to our model as well as a caption supervision
+relevant to the background image as a regularizing factor.

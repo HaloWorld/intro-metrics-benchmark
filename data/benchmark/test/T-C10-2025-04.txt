@@ -1,0 +1,58 @@
+I. INTRODUCTION
+Railway systems, as critical transportation infrastructures,
+significantly contribute to economic growth and urban devel-
+opment. However, as the railway network grows more complex
+and passenger volumes rise, it becomes more vulnerable to
+disruptions. Under abnormal or emergency conditions, such
+as natural disasters, equipment breakdown, cyber-attacks [1],
+operational failures, accidents, etc, trains may fail to run
+according to schedule or may even face disruptions, result-
+ing in significant variations in service, including congestion,
+stoppages, or even accidents.
+Improving the resilience of railways to recover to normal
+conditions more quickly is a critical problem in the man-
+agement of railway systems [2], [3]. Among these recovery
+practices, traffic analysis and evacuation simulation are sig-
+nificant approaches [4]. They can inform evacuation strategies
+and policies to improve safety and efficiency. However, these
+tasks are highly challenging due to the lack of readily
+available data on railway networks and passenger flows on
+Fig. 1: The large scale of the Greater Tokyo railway system
+a large scale (cross-city, nation wide or even cross-country).
+If the model focuses solely on a single railway line or lines
+operated by the same company, the process is relatively
+straightforward. However, it becomes particularly complex
+when we need to construct the entire rail network at large
+scale. The federation of multiple railway operators further
+complicates data collection, integration, and the simulation
+of decision-making within a comprehensive and large-scale
+railway network.
+In this paper, we propose a traffic evacuation simulation
+approach for large scale railway networks. It focuses on the
+failures of several nodes or lines in the network topology. Our
+proposed model optimizes traffic evacuation considering
+delayed time, overcrowded passenger flows, and the capac-
+ities of neighboring stations. We collected large-scale railway
+network data from the Greater Tokyo area (as the visualization
+shown in Figure 1), incorporating data from different operating
+companies and geographical features such as connectivity, dis-
+tance, which were modeled in the evacuation cost matrix. The
+traffic evacuation model includes an optimization algorithm
+based on matrix calculations, making it both intuitive and
+interpretable. Therefore, the contributions of this work can be
+summarized as follows:
+• To fully exploit useful features, we proposed an evac-
+uation cost model of multi-features fusion, which also
+dynamically changes based on predefined disruption time.
+The optimization model considers the capacity of sur-
+rounding stations and evacuation cost. It is able to flexibly
+simulate disruptions at multiple stations or lines, enhanc-
+ing its applicability.
+• The model uses matrix-based calculations and optimiza-
+tion, making it intuitive, straightforward and simple to
+deploy. We also employed a graph partition strategy to
+accelerate the computation of large scale graph.
+• We conducted case studies on Greater Tokyo’s large-
+scale railway network for validating the effectiveness. The
+geographic features and passenger statistics are utilized
+for simulation on several major stations.

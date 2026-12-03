@@ -1,0 +1,30 @@
+Introduction
+Constrained optimization problems are ubiquitous in daily life, yet, they often contain parameters that are unknown at
+solving time. As an example, retail merchants wish to optimize their stocking of products in terms of revenue and cost,
+and yet the precise demands for each product are not known ahead of time. The goal, then, is to 1) predict the unknown
+parameters and 2) solve the optimization problem using these predicted parameters, in the hopes that the estimated
+solution is good even under the true parameters revealed later on. The classical approaches would learn a predictor
+for these unknown parameters using losses like the mean squared error, which are independent of the optimization at
+hand. However, a small error for the predicted parameters in the parameter space does not necessarily guarantee a high
+solution quality evaluated under the true parameters. The recent framework of Predict+Optimize by Elmachtoub and
+Grigas [1, 2] proposes to instead use the more effective regret function as the loss function, capturing the difference in
+objective between the estimated and true optimal solutions, both evaluated using the true parameters.
+A number of prior works [3, 4, 5] have developed algorithmic implementations of this framework on a variety of
+classes of optimization problems. Yet, all the prior works have focused on the case where only the optimization
+objective contains unknown parameters, and never the constraints. This is for a simple technical reason: if we had used
+some predicted parameters to solve for an estimated solution, the solution might not even be feasible under the true
+parameters! On the other hand, some application scenarios allow for post-hoc correction of an estimated solution into
+a feasible solution after the true parameters are revealed, potentially at additional cost or penalty. Using the product
+stocking example again, a hard constraint is the available warehouse space, which needs to be predicted, depending on
+how well the already-bought products sell. If a merchant buys in excess of the available space, they always have the
+option to throw away some of the newly-bought products, which would involve 1) paying a disposal company as well
+as 2) losing out on the proﬁt of the thrown-away products as a “penalty".
+The contributions of this paper are two-fold. First, we capture the above intuition and signiﬁcantly generalize the
+Predict+Optimize framework (Section 3), allowing us to address optimization problems with unknown parameters
+in both the objective and the constraints. Speciﬁcally, we introduce the notion of a correction function, and modify
+the deﬁnition of regret to take into account the post-doc correction of a solution, and the associated cost and penalty.
+Second, we propose an algorithmic implementation for this novel framework as applied to packing and covering linear
+programs (LPs), a well-studied and signiﬁcant class of practically relevant optimization problems. We give a general
+correction function for packing and covering LPs, and demonstrate how to learn a predictor in this setting using an
+approach inspired by the work of Mandi and Guns [6]. We also apply our approach on 3 benchmarks to demonstrate the
+superior empirical performance of our method over classic learning algorithms1.

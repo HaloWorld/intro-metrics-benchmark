@@ -1,0 +1,58 @@
+Introduction
+Recently, there has been an increasing interest in Decentralized Finance (DeFi),
+a ﬁnancial ecosystem where users exercise cryptographic control over their ﬁ-
+nancial assets. Commonly, DeFi is enabled by blockchains that support smart
+contracts (e.g., Ethereum), and ﬁnancial primitives are instantiated as publicly
+accessible decentralized applications. A wide variety of traditional ﬁnancial ser-
+vices that are implemented in DeFi, ranging from asset exchanges, to market
+making, as well as lending and borrowing platforms [15]. DeFi diﬀers from the
+traditional, centralized ﬁnancial system in multiple aspects. For instance, most
+DeFi services are open-source, such that traders can inspect the protocol rules
+encoded within immutable smart contracts.
+With over 15B USD of total value locked (TVL), DeFi’s lending and borrow-
+ing services account for 30% of DeFi’s locked up assets. Just as in the traditional
+centralized ﬁnance domain, debt in DeFi is prone to liquidation events upon
+price-swings of the debts’ security deposit (subsequently referred to as collat-
+eral). A borrowing position becomes “unhealthy” (i.e., liquidatable), whenever
+the collateral is deemed insuﬃcient to cover the debt, corresponding to a health
+factor inferior to one. The most prevalent liquidation mechanism, ﬁxed spread
+liquidation (FSL), allows a liquidator to repay a fraction of the borrower’s debt
+and acquire its collateral at a discount. The fraction at which the borrowers’
+debt is repaid in a liquidation is limited to an upper bound, commonly referred
+to as the close factor (e.g., 50%). As such, liquidations intend to protect the
+lender by preventing a loss of capital by selling a suﬃcient amount of collateral.
+However, liquidations serve as a double-edged sword. Selling oﬀcollateral causes
+a price decrease, which potentially leads to further liquidations and market-wide
+panic [11]. Quantifying the extent of liquidations in DeFi, a recent two-year
+longitudinal study (April 2019 to April 2021) by Qin et al. [16] ﬁnds that liqui-
+dation events on the Ethereum blockchain amount to over 800M USD in volume,
+yielding a staggering 64M USD proﬁt to liquidators. Such liquidation proﬁt con-
+stitutes a source of miner extractable value (MEV) [5], which grants miners a
+risk-free opportunity to extract ﬁnancial proﬁt. MEV, however, negatively aﬀects
+blockchain consensus security by incentivizing blockchain forks [17].
+In this work, we propose Miqado, a mechanism designed to mitigate liq-
+uidation events to (i) protect borrowers from excessive collateral liquidation,
+(ii) alleviate MEV sourcing, and (iii) mitigate liquidation spirals. To this end,
+we introduce reversible call options, a novel ﬁnancial primitive that enables the
+seller of a call option to terminate it at a premium before reaching maturity.
+Miqado applies reversible call options to incentivize external support for “un-
+healthy” borrowing positions, while the original borrower is granted additional
+time to protect its borrowing position and limit the potential loss.
+Thereby, we summarize the contributions of this work as follows.
+1. Quantifying Liquidation Spiral. We quantify the liquidation spiral caused
+by the FSL mechanism by analyzing 48,364 past liquidation events over a
+time-frame of 41 months, capturing 2.32B USD of collateral liquidated. We
+ﬁnd the existence of 18,305 short liquidations, where a liquidator immedi-
+ately sells the acquired collateral. These liquidations account for 1.33B USD
+sold collateral and a maximal collateral price decline of 26.90%.
+2. A Novel Financial Primitive. We introduce reversible call options, a
+novel ﬁnancial primitive where the seller of a European call option can pay
+a premium to the buyer to terminate the option before its maturity.
+3. A Protocol for Liquidation Mitigation. We propose Miqado, the ﬁrst
+protocol that protects DeFi borrowers from excessive liquidation losses. By
+realizing a reversible call option, Miqado incentivizes external actors to
+support “unhealthy” borrowing positions, mitigating liquidations by design.
+Miqado serves as a plug-and-play mechanism, which can be integrated into
+any existing lending platform. We evaluate Miqado by simulating how it
+would have performed in past liquidation events. We ﬁnd that Miqado re-
+duces the amount of liquidated collateral by 89.82% in a worst-case scenario.

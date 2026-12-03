@@ -1,0 +1,39 @@
+I. INTRODUCTION
+Highly automated and autonomous vehicles are becoming
+part of our everyday life. Our society’s acceptance of these sys-
+tems depends on the trust of vulnerable road users (e.g. cyclists
+and pedestrians). Their safety is the most crucial issue [1]. For
+instance, accidents with automated driving functions catch the
+attention of the public and increase the distrust towards these
+systems [2]. Therefore, there is extensive research to equip
+automated vehicles with appropriate communication channels
+and decision algorithms, which can handle challenging situa-
+tions, e.g. urban scenarios in which vehicles have low traveling
+speeds and pedestrians cross the street unexpectedly [3]. Fig. 1
+provides an exemplary representation of this scenario. At a
+low speed, an interaction between pedestrians and automated
+vehicles (human-machine interaction) arises, which has to be
+handled accordingly, leading to an increased trust in automated
+This work is partly supported by the Federal Ministry for Economic Affairs
+and Climate Action, in the New Vehicle and System Technologies research
+initiative with Project number 19A21008D.
+Institute of Control Systems
+Karlsruhe Institute of Technology
+Karlsruhe, Germany
+Fig. 1. An example scenario, in which an interaction between the pedestrian
+and the automated vehicle happens. With courtesy of version1 GmbH.
+vehicles [3]. Therefore, this paper provides the adaptation of
+an earlier cooperative and shared control framework [4]–[6]
+for the problem of human-machine interaction in mixed traffic
+scenarios1: cooperative decision-making in shared spaces. The
+second contribution of this paper is the application of a novel
+prediction model of the pedestrian behavior, which enables
+explicit handling of the prediction of the pedestrian future
+system states and the interactions with an automated vehicle.
+The structure of this paper is the following: In Section II,
+related works and concepts from the literature are presented
+and discussed. Section III provides an adapted model-based
+cooperative decision-making concept with the explicit pedes-
+trian prediction model. The simulation comparisons with for-
+mer control concept are given in Section IV. Finally, Section V
+provides a summary and outlook of the paper.

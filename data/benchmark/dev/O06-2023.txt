@@ -1,0 +1,54 @@
+I. INTRODUCTION
+Modular arithmetic with large operands is employed in
+common public key cryptographic systems such as RSA and
+ECC. Operations such as addition, subtraction, multiplication,
+division, and exponentiation are performed, followed by
+computing the modulus function on the result with respect to
+some pre-selected modulus, which is often a prime number. The
+Montgomery multiplication algorithm replaces division by the
+arbitrary modulus M with division by a power of two, which is
+simply a right shift [1]. The key to this method is the prior
+transformation of the field elements into M-residues in what is
+referred to as the Montgomery domain. Algorithm 1 lists the
+steps in computing a Montgomery product.
+Algorithm 1. Montgomery Multiplication [1].
+Input:
+A, B
+Output:  P = ABR–1 mod M
+1. T = AB
+T0 = T mod R
+2. Q = T0M′
+Q0 = Q mod R
+3. U = Q0M
+4. P = (T + U) / R
+5. if (P > M):
+6.
+P = P – M
+7. end if
+8. return P
+Over the preceding three decades, a variety of Montgomery
+multiplier implementations have been proposed. These
+implementations have ranged from software to hardware, and
+have included bit-serial, word-serial, and fully parallel designs.
+Ordinary multiplication can be implemented with iterative
+algorithms that operate on smaller portions of the operands.
+Operands may be split into multiple words or digits. Then, the
+arithmetic components can be smaller but operate in a reduced
+cycle time. Taken to the extreme, operands may be processed at
+the bit level. Bit implementations can have a bare minimum of
+complexity and extremely short cycle time, at the cost of
+performing a large number of iterations. Where operands are
+divided into k digits, a total of k2 digit multiplications must be
+performed in computing the product.
+This paper is organized as follows. Section II reviews prior
+serial Montgomery architectures and a widely employed
+taxonomy for characterizing them. Section III proposes an
+extension to the taxonomy. Section IV describes a novel
+algorithm
+and
+hardware
+architecture
+for
+optimizing
+Montgomery multiplication. Section V covers experimental
+results. Finally, Section VI draws conclusions.

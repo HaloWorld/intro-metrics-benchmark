@@ -1,0 +1,204 @@
+Introduction
+Millimeter-wave access is vital for the next-generation wire-
+less network to connect the last mile devices with extremely
+high multi-Gbps data rates with ultra-low latency [1, 2]. With
+such high data rates, future autonomous vehicles, loaded
+with sensors such as Lidar, radars, or cameras, can share their
+data with the infrastructure or other vehicles for safer driv-
+ing; the wireless AR/VR devices would enjoy high-quality
+XR streaming for an immersive experience [3]. However, a
+major challenge in supporting these use cases is user mo-
+bility – anything mobile is an issue for mmWave links. As
+No
+Context
+Radar
+Radar+Radio
+Context
+Acquired
+Reflector
+Blocker
+UE1
+UE3
+UE2
+(a) Radar lacks context
+(b) CommRad: Context-aware
+Collaborative Radar+Radio
+Figure 1: CommRad is a collaborative learning framework for
+context-aware sensing-driven mmWave communication.
+millimeter-wave links deploy hundreds of antennas to create
+narrow beams to increase coverage range, they inadvertently
+fail to maintain these directional links in mobile scenarios.
+When the target users are mobile, the link requires tracking
+the users to maintain directional connectivity. Or when other
+objects in the environment are mobile, they can obstruct or
+block communication when they enter across an established
+link. While there are procedures for beam maintenance in 5G
+NR, such as beam training, where radio scans multiple beams
+to find the best direct or reflected-path beam for the users,
+these techniques suffer from high overhead manifested in
+their long duration and frequent repetitions. The more time
+a radio spends in beam training, the less time is available for
+communication, resulting in a high overhead of up to 25% (5
+ms duration of beam training repeated every 20 ms, accord-
+ing to 5G NR protocol [4]). To make it worse, the overhead
+increases with the number of users, as each user demands
+separate time and frequency resources for feedback in the
+form of CSI reports, thus lacking scalability in multi-user
+scenarios.
+To overcome the overhead, sensing-driven communica-
+tion is envisioned as a pivotal technology where a dedicated
+sensor is deployed to aid in beam maintenance. The sensors
+can track users, identify good reflectors, proactively avoid
+environmental blockers, and instruct the radio about the best
+direct or reflected-path beam at a given time. Among many
+choices of sensors, a millimeter-wave radar sensor stands out
+for low-cost, privacy-preserving, and weather-independent
+sensing modality in both indoor and outdoor scenarios [5–9].
+However, radar-sensor-driven communication suffers from
+a fundamental cold start problem as depicted in Figure 1.
+The problem is that the radar yields extensive reflections
+from many objects in the environment without having any
+context for those objects – which objects are mmWave users
+that need to be tracked, or which objects are reflectors/block-
+ers that can assist or obstruct communication links? Due
+to this contextual deficiency, prior implementation of radar-
+aided communication is limited to a straightforward clutter-
+free environment with only one user and does not support
+reflector-assisted links [10–14]. These works rely on data-
+driven machine learning techniques to perform end-to-end
+training from the radar data to predict communication beam
+patterns directly, skipping the important step of acquiring
+context. The hope is that the model will somehow learn the
+context by feeding extensive data while training. To the best
+of our knowledge, no prior work on radar-driven communica-
+tion experimentally demonstrated context-aware multi-user
+tracking while supporting a reflected-path link dynamically
+and blockage adaptation.
+CommRad: This paper presents the design and imple-
+mentation of CommRad, a sensing-driven communication
+framework driven by a fundamental insight: the communi-
+cation radio can serve as a complementary sensing modal-
+ity, providing the contextual awareness that radar sensing
+currently lacks. CommRad represents a collaborative bi-
+directional learning framework that seamlessly integrates
+wireless sensing (radar) and the communication radio as sens-
+ing modalities to collectively comprehend the environment
+and user mobility within a relevant context. In this frame-
+work, we first deploy the radio as a sensor to provide the
+required context to the radar through the mandatory beam
+training procedure. We then deploy the context-aware radar
+sensor to track any movement of objects and aid in maintain-
+ing the beams while the radio is in the communication phase,
+as shown in Figure 2. This bi-directional radar-radio collabo-
+rative learning reduces the overhead due to frequent beam
+training and ensures that radar has appropriate context to
+maintain the beams, ensuring reliable and high throughput
+mobile mmWave links.
+A key observation within CommRad is the recognition
+that the radio and radar units provide ‘complementary in-
+formation’ essential for comprehending the environment
+and user mobility. Radar as a Sensor: The radar unit mea-
+sures reflections from the environment and users through
+mono-static sensing, where the radar Rx is co-located and syn-
+chronized with the radar Tx. Radio as a Sensor: The radio
+unit conducts bi-static sensing, capturing signal transmis-
+sions toward users. The radio signal is reflected toward the
+user transceiver via reflectors instead of returning directly
+to the radio unit. Leveraging this observation, we develop
+a collaborative learning framework that combines wireless
+sensing (radar) and the communication link (radio) to gain a
+Beam
+Beam
+Beam
+Beam
+Data
+Data
+Data
+Data
+Scan
+Scan
+Scan
+Scan
+(a) Traditional: High overhead Radio beam management
+Beam
+Beam
+Data
+Data
+Scan
+Scan
+Radio
+Collaborative Learning
+Beams managed by
+Beams managed by
+Radar sensor alone
+Radar sensor alone
+Radar
+(b) CommRad: Low overhead Radio beam management
+Figure 2: CommRad’s bi-directional radar-radio collaborative learn-
+ing framework to improve data communication efficiency by reduc-
+ing radio beam scan overhead.
+holistic understanding of the environment and user mobility,
+particularly in the context of beam management. We then
+develop beam tracking and blockage prediction mechanisms
+to ensure a reliable link.
+Acquiring Contextual Information: A key question
+is: what is the context that Radar lacks? We define context
+as the information about the users and environment that
+radar needs to aid in communication beam management. For
+active users, this context information includes their angular
+and distance parameters relative to the base station, while
+for reflectors, it is their precise location, orientation, and
+size (Sec 3.1). Having this context will ensure that radar can
+identify the user/reflectors in its view and distinguish them
+from other irrelevant objects in the environment. The next
+question is how to acquire this context from radio beam
+training. The base station radio emits a known preamble
+across multiple beams, received and utilized by active users
+to estimate Channel State Information (CSI) across angle
+and bandwidth. We developed algorithms that leverage this
+two-dimensional CSI to estimate user and reflector attributes
+and map them to the radar’s view as contextual information
+as described in Sec 3.2.
+Context-aware Beam Management: After acquiring
+context, the radar can distinguish active users and reflec-
+tors from other environmental objects. We then developed
+context-aware beam management by actively tracking the
+direct and reflected path angle towards all active users for the
+duration when the radio is busy with data communication.
+Our tracking solution is inspired by the spatial-temporal
+consistency of user motion, i.e., a certain maximum speed
+of motion typically bounds the user location, and further
+uses Kalman filtering to reduce the impact of noise and pro-
+vide accurate tracking (Sec 3.3). A key challenge, however,
+is when the direct path is blocked, the radio needs to find
+a reflected path beam to maintain a reliable connection. To
+ensure reliability, we track the reflected path angle via all
+reflectors identified in the previous radio beam training. We
+estimate the reflector parameters (location, orientation, and
+size) and develop a geometry transformation to derive the
+reflected path angle as a function of the user’s direct path
+angle and known reflector parameters. This way, we track
+the direct and reflected path angles for all time. The base
+station uses these angle estimates to maintain a reliable beam
+towards the user via the direct or reflected paths, even in the
+presence of intermittent blockages. We developed proactive
+blockage management schemes that detect blockages in ad-
+vance and instruct the radio to switch the communication
+beam to one of the unblocked paths to maintain a reliable
+connection. This is only possible with CommRad since we
+actively maintain both direct and reflected path angles using
+context-aware radar tracking.
+Evaluation overview: We evaluate CommRad with an
+experimental setup that consists of a 28 GHz mmWave radio
+and 24 GHz COTS ISM band radar with four mobile users.
+Our setup supports mmWave 5G NR waveform for beam
+scan procedure. We synchronously collect radio beam scan
+measurements and radar frames for the duration of the ex-
+periment and evaluate CommRad and other baselines on this
+dataset. The results show that CommRad maintains a reliable
+and high throughput link while tracking mobile users and
+proactively handles blockages using radar measurements
+while periodically collaborating with the radio sensor. The
+median throughput is improved by 2.5x, while the worse-
+case 20th percentile throughput is improved by 8x while
+keeping the communication overhead as low as 0.5%.

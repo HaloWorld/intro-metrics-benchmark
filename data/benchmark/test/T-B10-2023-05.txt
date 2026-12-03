@@ -1,0 +1,199 @@
+Introduction
+Participatory Budgeting (PB) is a process through which residents can vote on a city government’s
+use of public funds [11,47,21]. Residents might, for example, vote on allocating funds between
+projects like street repairs or enhancing public safety. PB has been shown to promote citizen
+engagement, government transparency, and good governance [48,33,23]. Projects in PB have a
+fixed cost, and there is an overall budget B of funds that the city can spend.
+Several voting methods have been used in PB [6]. The most widely used methods in practice
+are K-Approval [8], in which voters approve up to K projects on the ballot and Approval [7], in
+which voters approve any number of projects that they like. These methods are preferred for their
+simplicity for the voters. In Ranking [1], voters rank all the projects in order of value or value-
+for-money. PB organizers often want voters to understand the budgetary constraints they face. For
+this, a popular choice is Knapsack voting [26], in which voters select any number of projects, subject
+to their costs satisfying the budget constraint B.
+However, all these methods ignore utility interactions from different projects. In fact, most
+existing work in PB (with the notable exceptions of [30,16,41]) assume that the utilities of voters
+are additively separable over different projects. This assumption fails to capture many real-world
+complexities of voter preferences [2,42]. For example, consider the following two projects proposed
+to enhance public safety in area A.
+⋆ In alphabetical order. Emails: mohakg@stanford.edu, sahasras@stanford.edu, and ashishg@stanford.edu. We thank
+Lodewijk Gelauffand Sanath Kumar Krishnamurty for their insightful comments on this work.
+Example 1. Project 1: Install more streetlights in area A.
+Project 2: Hire additional police officers for area A.
+Some voters may believe that either of these projects is sufficient to solve the problem, but
+doing both would be excessive. For these voters, the two projects are substitutes. However, some
+other voters may think that both projects are necessary to make area A safe – and doing only one
+project would be a waste of money since, in that case, they will continue to avoid the area. For
+these voters, the two projects are complements. Another group of voters may think that additional
+police officers are not required and only streetlights are required for the area. For these voters,
+these two projects are independent (and they like only Project 1.)
+Example 1, with only two projects, illustrates the complexity of eliciting different voters’ prefer-
+ences in PB in real-world scenarios. All the methods we discussed earlier, i.e., K-Approval, Approval,
+Ranking, and Knapsack voting, fail to capture the different preferences of the voters in Example 1.
+There is another natural type of project interaction, which occurs when some projects contradict
+each other. Consider the following example for road development.
+Example 2. Project 1: Widen the car lane at street X.
+Project 2: Build a bike lane on street X.
+Often due to physical constraints, at most one of these projects can be done. In such cases,
+these projects are contradictory. Ideally, the PB ballot must inform the voters of such a real-world
+constraint and restrict the space of their possible votes accordingly.
+Previous works [30,16] have modelled project interactions in PB via various utility functions.
+However, their preference elicitation schemes do not enable voters to express their opinions on
+various project interactions. For example, Jain et al. [30] use Approval voting and assume that
+the PB organizer knows the project interactions. Fairstein et al. [16] allow voters to express their
+own groups of projects with interacting utilities; however, they only consider substitution project
+interactions. This paper aims to fill this gap and design an intuitive preference elicitation scheme
+under which voters can express a broader range of project interactions than in the existing literature.
+Another contribution of this paper is the study of the implications of funding constraints on PB’s
+strategic and computational aspects. From a fairness and equity point of view in budgetary tasks,
+imposing maximum and/or minimum funding constraints on types of projects is often desirable.
+Moreover, a project can have multiple ‘types’. For this, we consider a 1-laminar structure of type
+labels of projects. As we show in Observation 2, when the funding constraints are defined on this
+1-laminar structure of project labelling, these can be represented as a rooted tree – which, in turn,
+implies a hierarchical ordering of these project labellings.
+Such hierarchically defined funding constraints are natural to study for PB 1. The highest or-
+der constraint is the overall budget constraint B. The second-order constraint may, for example,
+be on the funding to different districts in the city. Further down, for each district, we may have
+constraints on department-level maximum and minimum funding, such as for public safety, infras-
+tructure, and outreach. Within each department, there may be funding constraints on different
+sub-departments. Each sub-department may be proposing several projects on the ballot. There-
+fore, the 1-laminar structure of funding constraints closely captures the situations that may arise
+in real-world PB. We study how these funding constraints affect the strategic considerations2 of
+voters and the computational complexity of preference aggregation algorithms.
+1 See, e.g., here and here that the US federal discretionary and mandatory fundings are described hierarchically.
+2 Note that the funding constraints do not restrict the space of possible votes – these constraints are imposed only
+on the PB outcome. It is conceivable that a PB organizer may impose these constraints on the votes too. However,
+we believe that this is not a good idea. It makes voting complicated and restricts voters’ freedom to express their
+opinions. For example, in a PB election in Austin, TX, USA, in 2020, certain groups expressed dissatisfaction with
+Overview of Our Proposed Model
+Same as Jain et al. [30], we adopt a framework wherein the projects on the ballot are partitioned into
+groups3 by the PB organizer. These groups would typically correspond to a theme – for example,
+public safety, road development, food support, etc.4 We assume that projects in different groups
+have non-interacting utilities for all voters; however, for projects within a group, there can be one of
+four possibilities regarding project interactions: the projects are 1) substitutes, 2) complementary,
+3) contradictory, or 4) independent (no interaction). We formally describe the class of preferences
+expressible in our proposed method in Observation 1 in §2.2. Crucially, in our model, voters need
+not agree on these project interactions except when the projects are contradictory (in this case, the
+ballot is designed to reflect the interaction).
+Votes in our scheme have three parts. First, voters allocate funds to different groups of projects
+subject to the constraint that the sum of these allocations is, at most, the total funds B. This part
+of the vote is inspired by Knapsack voting. In the second part of the vote, they perform approval
+voting within all groups to which they allocate nonzero funds. In the third part, they answer a
+complementarity question for each group to which they allocate nonzero funds, where they give a
+yes/no answer to whether the projects they approve in the group are complementary for them. We
+explain in §2.2 how these three simple parts of the voting scheme come together and provide an
+intuitive language for the voters to express project interactions.
+We adopt a natural generalization of the overlap utility function, which was first given by Goel
+et al. [26] for Knapsack voting5. The overlap utility function for Knapsack voting captures, in dollar
+terms, the agreement between the voter’s ‘ideal outcome’ and the PB outcome. Without project
+interactions, maximizing the overlap utility is equivalent to minimizing the ℓ1 distance between
+the chosen outcome and the votes. Our generalization of the overlap utility (Definition 1) captures
+project interactions; that is, for a bundle of complementary projects, a voter receives utility only if
+the entire bundle is funded, and for a bundle of substitute projects, the voter’s utility saturates at
+a point that they specify via their vote.
+We take a utilitarian approach and consider preference aggregation for social welfare (SW)
+maximization, where SW is the sum of the utilities of all voters. As is crucial for budgeting tasks,
+we also incorporate 1-laminar funding constraints to the preference aggregation scheme. We call
+our mechanism “Participatory budgeting with project interactions” (PBPI).
+1.2
+Our Results
+We study the incentives of strategic voting in PBPI (§3). For singleton groups, PBPI is same
+as Knapsack voting. We show that the strategyproofness6 result of Goel et al.7 [26] continues to
+the limitations of the budget input tool as to how much funding they could deduct from the police department
+[17]. The city then conducted a follow-up election removing those constraints from the ballot.
+3 Disambiguation: see that the ‘group’ and the ‘type’ of a project are different concepts in our model. The groups
+are designed on the ballot interface for the purpose of preference elicitation regarding projects with potentially
+interacting utilities. A project is in a single group. Whereas a project ‘type’ is a label imposed onto it for the
+purpose of specifying funding constraints. A project can have multiple types.
+4 The process of designing the ballot and partitioning the projects into groups is very important – the fairness and
+effectiveness of the PB election crucially depend on it. However, it is not the subject of study in this work. Jain et
+al. [32] propose doing a preliminary election for aggregating the project partitions, and Baumeister et al. [3] study
+the complexity of manipulating the ballot by its designers.
+5 Recall that Knapsack voting entails a scheme where voters approve as many projects they like as long as the cost
+of their approval set is at most B. Such an approval set is referred to as their ‘preferred’ or ‘ideal’ outcome.
+6 A voting mechanism is strategyproof [20] if it is a weakly-dominant strategy for all voters to vote truthfully.
+7 Goel et al. [26] showed that Knapsack voting is strategyproof for unit-cost projects under the overlap utility
+function. Further, their model does not consider project interactions, equivalent to PBPI with singleton groups.
+hold under 1-laminar funding constraints. This result has an important implication: the 1-laminar
+funding constraints do not make the voting mechanism more complex for a voter. These constraints
+may, for example, be shared in a separate document from the actual ballot, and the voter may or
+may not review it to make an ‘informed’ decision. Moreover, this result is tight in the sense that if the
+the funding constraints do no have a 1-laminar structure, then the mechanism is not strategyproof.
+With project interactions, PBPI is often not strategyproof; we study an interesting special case
+of vote profiles for which truthful voting is a Nash equilibrium [38] under substitution project
+interactions. The arguments used in the proof are subtle and require the construction of a 2-layer
+algorithm and a careful analysis of voter strategies and potential benefits from various possible
+strategic deviations.
+We then study the computational complexity of preference aggregation in PBPI. Due to the
+complex project interactions captured in our model, identifying a social welfare maximizing set of
+projects under budget constraints is NP-hard. We show that when the project groups have a fixed
+maximum size, and the budget is specified in a fixed number of bits, the problem is fixed-parameter
+tractable (FPT). For this, we provide a recursive algorithm (§4). Notably, this result holds also
+with 1-laminar funding constraints. This result implies that for most real-world instances of PB
+(where not too many projects are expected to have interacting utilities together), computational
+complexity is not a worry for PB designers, even if the voter turnout is large. We also study the case
+where the number of distinct votes is small, and give an FPT algorithm for it. While not applicable
+to general PB elections where all voters submit independent votes, this result is important for cases
+where a small number of elected representatives engage in a budgetary tasks. Each voter, in this
+case, may also have a ‘weight’ denoting how many people they represent.
+1.3
+Related Work
+On Project Interactions in PB. Jain et al. [30] was the first work to propose a model of PB
+where projects are divided into groups, and only the projects within a group can have interacting
+utilities. Our model PBPI differs from theirs in the following ways:
+– They use approval voting. This choice of the preference elicitation method implies that the PB
+organizers need to assume the knowledge of project interactions. This further implies that in the
+eyes of the mechanism, all voters have the same project interactions. Our preference elicitation
+scheme allows different voters to have different project interactions, which they can express in the
+vote. Overall, in the trade-offbetween expressiveness and simplicity, we adopt a more expressive
+method, whereas theirs is simpler.
+– Their utility function does not consider project costs – it depends only on the number of projects
+funded from a voter’s approval set. Our generalization of the overlap utility function accounts for
+project costs. This is important when projects have vastly different scales, costs, and utilities.
+– PBPI models contradictory projects explicitly, unlike their model.
+– In addition to an overall budget constraint (as considered in Jain et al. [30]), we also consider
+1-laminar funding constraints on the PB outcome.
+Fairstein et al. [16] take an egalitarian approach and give a mechanism which gives a proportional
+[40] outcome while accounting for substitute projects, where voters can express which projects are
+substitutes.
+Rey et al. [41] consider perfect complements and perfect substitute project interactions in PB
+via the solution concept of judgement aggregation [35]. However, they also have approval votes,
+and therefore the project interactions need to be assumed to be known to the PB organizers.
+For multi-winner elections (MW) (MW is the same as PB if all projects have equal costs), Izsak
+[28] studies a model with complementarity effects or “synergies” and propose a preference elicitation
+scheme based on the submodular degree (a concept coined by Feige and Izsak [18] to capture the
+extent to which a function exhibits supermodular behaviour). Izsak et al. [29] extend the model
+to categorize candidates into classes and consider interclass and intraclass synergies; they do not
+propose a preference elicitation scheme.
+On Strategic Voting. Goel et al. [26] study the Knapsack voting model with overlap utilities
+and show that their mechanism is strategyproof if one of the two assumptions holds: 1) partial
+funding of projects is allowed, 2) projects have unit cost. We adopt a generalization of their overlap
+utility function, adapted for capturing project interactions (Definition 1) and extend their model
+for capturing project interactions and studying the computational and strategic implications of
+funding constraints on the outcome.
+Freeman et al. [19] study a class of “moving-phantom” strategyproof mechanisms for PB. They
+show that the social welfare-maximizing mechanism is the unique Pareto-optimal one in this class
+of mechanisms.
+Yang and Wang [50] study strategyproofness in MW elections for various types of restrictions on
+the outcome, represented by a graph of the alternatives. For example, they consider cases where the
+outcome has to be a connected subgraph, an independent set, or a subgraph of bounded diameter.
+Their results do not cover the class of constraints we study, 1-laminar funding constraints.
+On Funding Constraints in PB.
+Patel et al. [39] study a more general model than PB
+called group fair knapsack. They consider minimum and maximum constraints on the total weight
+of items from a type in the outcome and provide approximation algorithms for several problem
+variants.
+Jain et al. [31] consider a model where each group of projects has a budget limit in addition
+to the overall PB budget limit. While social welfare maximization is NP-hard in their setup, they
+give efficient algorithms for several special cases. Chen et al. [13] consider funding constraints in a
+setup where the overall budget depends on donations from citizens.
+Constraints on the outcome similar in spirit to our funding constraints have also been studied
+in MW elections [9,12,50,4]. Bredereck et al. [9] study the computational aspects of identifying an
+outcome under various scoring rules and diversity constraints defined over a 1-laminar classification
+of candidates. Bei et al. [4] study the fairness-motivated constraints on types of candidates in a
+setting where the size of the outcome is not predetermined and can be set to satisfy all fairness-
+motivated constraints.
+Our model of funding constraints (on a 1-laminar classification) is most similar to that of
+Brederek et al. [9]. Their focus is on the computational aspects of the model; in addition to that,
+we also study the strategic aspects of voting. Also, our computational results hold for PB and not
+just MW elections.

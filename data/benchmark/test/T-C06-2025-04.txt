@@ -1,0 +1,188 @@
+Introduction
+Recall that a subset of vertices S is called a vertex cover if, for every edge e = {u, v}, at least
+one of u or v belongs to S. The eternal vertex cover game, introduced by Klostermeyer and
+Mynhardt [4], is a turn-based two-player game played on a graph between players typically
+referred to as the attacker and the defender. The defender is tasked with placing guards on
+the vertices of the graph to protect against attacks on any of its edges, while the attacker
+selects edges to attack. The defender’s goal is to ensure that every attack can be countered
+by moving a guard along the attacked edge, while optionally moving additional guards,
+under the constraint that guards move at most once and to a neighboring vertex. When the
+defender is able to defend attacks forever, the positions of the guards at every stage of the
+game form a vertex cover.
+© Neeldhara Misra and Saraswati Girish Nanoti;
+licensed under Creative Commons License CC-BY 4.0
+45th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science
+(FSTTCS 2025).
+Editors: C. Aiswarya, Ruta Mehta, and Subhajit Roy; Article No. 45; pp. 45:1–45:17
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+The minimum number of guards required for the defender to successfully defend against
+an infinite sequence of attacks is known as the eternal vertex cover number, denoted as
+evc(G). We also use mvc(G) to denote the minimum vertex cover number of G, which is the
+size of a smallest vertex cover of G. It is well known that [4]:
+mvc(G) ⩽ evc(G)
+evc(G) ⩽ 2 · mvc(G)
+and
+|
+{z
+}
+|
+{z
+}
+The placement of guardsis a vertex cover.
+Guard both endpoints of a maximum matching.
+A natural question is to identify the graphs for which the lower bound is tight, i.e., when
+evc(G) = mvc(G). Such graphs are called Spartan – here, the defender can maintain a vertex
+cover with the minimum number of guards, making them an optimal solution in terms of
+resource usage. We are interested in the question of what such graphs look like from a
+structural perspective.
+In [2], Babu et al. obtain a characterization for a class of graphs that includes chordal
+graphs and internally triangulated planar graphs. We briefly recall this result. Let the graph
+class F denote the class of all connected graphs G for which each minimum vertex cover of G
+that contains all the cut vertices of G induces a connected subgraph in G. (A cut vertex is
+a vertex whose removal disconnects the graph.) Let G(V, E) be a graph that belongs to F,
+with at least two vertices, and X ⊂ V be the set of cut vertices of G. Then it is shown [2]
+that G is Spartan if and only if for every vertex v ∈ V\X, there exists a minimum vertex
+cover Sv of G such that X ∪ {v} ⊂ Sv. It is also known that bipartite graphs are Spartan
+if and only if every edge belongs to a perfect matching (essentially elementary) [6]. Our
+first result involves expanding the scope of this characterization to König graphs, which are
+graphs where the minimum vertex cover equals the maximum matching, and hence a natural
+generalization of bipartite graphs. We show that the only König graphs that are Spartan are
+those that are also bipartite and satisfy the conditions for being Spartan within bipartite
+graphs:
+▶ Theorem 1. A König-Egerváry graph G is Spartan if and only if it is bipartite and
+essentially elementary.
+We also develop a series of increasingly stronger pre-requisites – i.e., necessary conditions
+– for a graph to be Spartan. To begin with, note that for a graph G which has more than
+one vertex, if evc(G) = mvc(G), then every vertex v of G must belong to a minimum-sized
+vertex cover Sv. Indeed, if not, then from any configuration, attacking an edge incident
+to v will result in the attacker winning. A result in [2] takes this further to show that if
+evc(G) = mvc(G), then each vertex must belong to a minimum-sized vertex cover which
+contains all the cut vertices.
+We generalize this idea further in the following way. Let S be a vertex cover of G and
+let I = V(G) \ S be an independent set of G. A “bad situation” for the defender who has
+their guards positioned on the vertices of S is the following: there is a T ⊆ I = V(G) \ S such
+that one of the connected components C of G \ T is such that |V(C) ∩ S| = mvc(C). This
+is because the attacker can attack an edge that has one endpoint in C and the other in T,
+forcing a guard out of C, and it is easy to check that the shortfall in G[C] “cannot be fixed”,
+creating a vulnerable edge that will lead to a win for the attacker (see Figure 1 where the
+defender has one guard on the vertex q with respect to the attack qb).
+A vertex cover S is weakly good if there is no subset T of V(G) \ S for which the bad
+situation described here occurs. We show that a graph G is Spartan only if every vertex is
+contained in a minimum-sized and weakly good vertex cover.
+From the defender’s perspective, sometimes it is not enough to just avoid the bad situation
+described above with the vertex covers that they work with. Indeed, suppose we have a
+component C as shown on the right side of Figure 1. Here, |V(C) ∩ S| > mvc(C), but note
+c
+e
+d
+f
+x
+q
+w
+y
+C1
+· · ·
+· · ·
+Cℓ
+C1
+· · ·
+· · ·
+Cℓ
+p
+r
+v
+u
+Figure 1 Examples of bad situations. Left: an example of a bad scenario with T = {a, b, c}.
+Note that the minimum vertex cover number of the component with the vertices {p, q, r} is one and
+the size of its intersection with the vertex cover of G, i.e., {q} is also one. Right: an example of a
+bad scenario with T = {d, e, f}. Here, the minimum vertex cover number of the component with
+the vertices {u, v, w, x, y} is two and the intersection of this component with the vertex cover of
+G is {x, u, v}; however the set {u, v} is not compatible with any minimum-sized vertex cover of the
+component.
+that if the attacker attacks xe, then the defender is stuck with guards on v and u: while in
+principle mvc(C) = 2, these two guards cannot be moved in a way that will defend all edges
+in the component C, and as before there is no pathway for guards from outside C to enter C.
+While not as stark as before, this is a more nuanced bad scenario. Informally speaking,
+vertex covers that avoid even this scenario are called strongly good vertex covers. We show
+that a graph is Spartan only if every vertex is contained in a minimum-sized and strongly
+good vertex cover.
+Our final and main result is a characterization of Spartan graphs at large. Let us begin
+by making a defender’s strategy structurally explicit. To this end, consider a graph where we
+are able to find a non-empty family F of minimum-sized vertex covers such that the following
+holds:
+For every S ∈ F and for every edge uv ∈ G such that u ∈ S and v /∈ S, there exists T ∈ F
+such that v ∈ T and T is reachable from S via guard movement while defending uv: this is
+to say that if the defender had guards positioned on S, then they will be able to move them
+in such a way that the guards finally end up on T and one of the guards moves along the
+edge uv.
+Notice that such a family F naturally translates to a strategy for the defender: the
+defender can start with guards positioned on S for any S ∈ F, and if any edge uv is attacked,
+the defender can either exchange guards (if both u and v are in S) or move guards to the T
+guaranteed by the property above. This would work indefinitely since every vertex cover in
+F offers the same opportunities to the defender.
+This brings us to the question of capturing movements between minimum-sized vertex
+covers S and T. We refer to the vertices in V \ (S ∪ T) as the dead zone. The defender
+hopes to move guards currently positioned at S to a new target vertex cover T while also
+defending an arbitrary but fixed edge uv with (say) u ∈ S \ T and v ∈ T \ S. Notice that the
+defender can transform the configuration of guards from S to T while defending uv if there
+are |S \ T| − 1 vertex-disjoint paths between (S \ T) \ {u} and (T \ S) \ {v} that do not use any
+vertices from the dead zone. We say that S and T are mutually reachable if such paths exist.
+It is intuitive that the existence of a family of mutually reachable minimum vertex covers
+is a necessary and sufficient condition for a graph to be Spartan: indeed, given such a family,
+the defender has a strategy, and if the defender has a strategy, then the guard positions
+naturally correspond to such a family. Our main contribution is to capture the requirement of
+mutual reachability between vertex covers S and T in terms of matchings in an appropriately
+c
+d
+c
+d
+c
+d
+d
+e
+e
+e
+f
+f
+f
+f
+g
+g
+g
+g
+j
+j
+j
+j
+j
+i
+i
+i
+i
+h
+k
+h
+k
+h
+h
+k
+Figure 2 Demonstrating reachability between vertex covers S = {a, c, e, g, h, i, j} and T =
+{b, d, f, g, h, i, j} with the vertex {k} in the dead zone. Here S \ T = {a, c, e} and T \ S = {b, d, f}. There
+are three vertex-disjoint paths P1 = aghif, P2 = ejd and P3 = cb (the attacked edge), from S \ T to
+T \ S with internal vertices from S ∩ T. Thus, the guard on i moves to f, the guard on h moves to i,
+the guard on g moves to h and the guard on a moves to g. Notice that this movement happens
+along the path P1. Similar movements happen along P2 and P3 and thus the guards reconfigure from
+S to T. Note that no vertex of P1, P2 and P3 is common, if there was a common vertex then the
+guard which just arrived on the vertex could not have moved again before the next turn. Hence it is
+important that the paths P1, P2 and P3 are vertex-disjoint when we want to use them to reconfigure
+from S to T.
+defined auxiliary graph hG(S, T) based on S and T. The notion of the auxiliary graph required
+to translate the condition of mutual reachability in terms of matchings is somewhat technical
+and we omit the specifics from the introduction. The non-trivial technical aspect is to ensure
+that the reachability guaranteed by disjoint paths as described above is in fact captured by
+the existence of a matching in hG(S, T).
+While it is not clear that our characterization is efficiently testable, we propose it with
+the goal of offering structural insight into the class of general Spartan graphs, and hope
+that this lays the groundwork for future work on algorithmic aspects of recognizing Spartan
+graphs.

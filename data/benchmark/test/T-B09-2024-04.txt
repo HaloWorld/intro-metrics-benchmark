@@ -1,0 +1,63 @@
+Introduction
+The integration of Artificial Intelligence (AI) into mobile and wearable devices has unlocked new
+capabilities, from improving workplace productivity to enhancing healthcare and education. Mo-
+bile assistants and wearables, equipped with various sensors such as accelerometers and heart
+rate monitors, have significantly increased workplace productivity [5, 19, 27, 76]. Smart wearable
+devices provide low-cost, objective measures of physical activity, mental health, and sleep qual-
+ity assessments [25, 91, 127], contributing significantly to scalable behavior monitoring in large
+populations [92]. In sports medicine, wearable technology can detect patterns in physiological
+variables, assisting athletes in improving performance and preventing injuries [18]. In education,
+smartwatches can be used to collect real-time data during students’ learning activities, improving
+the analytics and insights into learning processes [22].
+Despite the potential advantages, any technology comes with risks. Mobile and wearable technol-
+ogy uses are no exception. Privacy concerns are particularly prominent, as AI integration can lead
+to data leakage and unauthorized surveillance [26, 32, 51]. However, recent advances in federated
+learning [69] and differential privacy [36] may enhance the data privacy of AI-based mobile and
+wearable uses, potentially transforming high-risk uses into low-risk ones. As these uses often
+involve automated decision-making, it is crucial to provide explanations, especially in high-stakes
+domains. For example, there is an increasing demand for explainable AI in healthcare to ensure
+trustworthy AI-based decisions [99]. Security issues are also critical. In addition to well-known
+challenges such as the potential to compromise sensitive data or use it to maliciously infer private
+information [30], wearable devices may also cause physically harm to the wearer [75]. For example,
+there have been reports of skin irritation and allergic reactions caused by the materials used (e.g.,
+nickel in the metal components), or due to the accumulation of moisture under the device, which
+can lead to skin irritation or even infections [61].
+Traditional assessments of risks and benefits have been sporadic, and often require costly expert
+analysis. In fact, risk identification requires comprehensive domain expertise [52]. According to
+the OECD, legal advisory costs required to ensure compliance with regulatory systems of different
+countries is estimated to be nearly 780 billions dollars per year worldwide [57, 81]. That is why
+traditional assessments of risks and benefits tend to be fragmented, focusing on specific aspects
+of mobile and wearable use (e.g., efficiency in risk assessment for work-related activities [124], or
+adoption based on privacy risk versus perceived benefits [64]), and come with technical and ethical
+challenges. On the technical side, mobile and wearables pose significant privacy risks [15], while, on
+the ethical side, these devices can potentially augment (or replace) human intelligence in ways that
+might not always be desirable [123]. This dichotomy underscores the need for a more systematic
+approach to evaluate the benefits and risks associated with these technologies. Issues such as
+data privacy, the algorithms accuracy, and the potential for social and individual opportunities
+(outlined, for example, by the United Nation’s Sustainability Development Goals report [114]) must
+be considered to ensure that the integration of AI truly benefits users without compromising their
+safety and privacy [93]. To address these challenges, we implemented a semi-automatic way of
+conducting a risks and benefits assessment of AI for mobile and wearable uses and, in so doing, we
+made two main contributions:
+(1) We engineered and validated three Large Language Model (LLM) prompts capable of (§4):
+(a) generating a diverse range of realistic uses of AI for mobile and wearable computing;
+(b) classifying each generated use risks (whether it is unacceptable, high risk, or low risk)
+according to the EU AI Act [23]; and (c) determining the benefits associated with each
+generated use. For classifying risks, we chose the EU AI Act because it is the most advanced
+legal framework available at the time of writing, which specifically adopts a risk-based
+approach at a use level [23]. This means that stakeholders involved in the development of
+an AI technology are required to assess its risks for specific uses, rather than assessing the
+technology itself for broad risks. For determining the benefits, we chose the Sustainable
+Development Goals (SDGs). The SDGs are globally recognized and allow for the evaluation
+of the AI’s long-term impacts related to five priority areas that concern people, the planet,
+prosperity, peace, and partnerships [114]. To achieve these tasks, we used a set of novel
+prompt elements, including a comprehensive list of domains, five risk concepts for describing
+uses, and detailed manual evaluations of prompts.
+(2) Our method generated 138 uses, which we reviewed and thematically grouped them in two
+categories (§5): uses promoting SDGs and being low risk; and uses promoting SDGs yet being
+high risk. We found that specific applications of mobile computing hold significant potential
+in improving well-being, safety, and social equality. However, these promising uses are linked
+to risks involving sensitive data, vulnerable groups, and automated decision-making.
+In light of these results, we discuss challenges in conducting semi-automatic assessments, and
+present a Risk Assessment Checklist for Mobile Computing uses as a practical solution for balancing
+risks and benefits trade-offs in the use of AI for mobile and wearable technologies (§6).

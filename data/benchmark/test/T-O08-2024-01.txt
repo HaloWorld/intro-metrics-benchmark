@@ -1,0 +1,76 @@
+Introduction
+Aspect Based Sentiment Analysis (ABSA) is a fine-
+grained variant of sentiment analysis (Hu and Liu,
+2004; Pontiki et al., 2014, 2015, 2016; Zhang et al.,
+2021a; Shu et al., 2022; Zhang et al., 2022), where
+the task is to predict the sentiment expressed to-
+wards an entity or a certain aspect of an entity,
+instead of just the sentence-level sentiment (e.g.,
+traditional sentiment analysis tasks (Socher et al.,
+2013; dos Santos and de C. Gatti, 2014)).
+For illustration, for a review The pizza was great,
+but the service was terrible, a sentence-level senti-
+ment analysis model might identify the sentiment
+as neutral. The need for ABSA stems from such
+complex interactions between the target and the
+polarity of the sentiment (Pontiki et al., 2014). An
+ABSA model has to identify the sentiment towards
+pizza as positive, and service as negative, for a
+holistic understanding of the text. Furthermore,
+∗Work done during internship at AWS AI Labs
+† Work done while at AWS AI Labs
+ABSA tasks can include the identification of the
+opinion terms (i.e. great, terrible), and the as-
+pect categories (i.e. FOOD, SERVICE) (Zhang et al.,
+2021a).
+Although traditionally considered as a struc-
+tured prediction task in the ABSA literature, recent
+works have shown how sequence-to-sequence (seq-
+to-seq) models can be effective in these tasks with a
+generative approach (Yan et al., 2021; Zhang et al.,
+2021a). Such approaches leverage the knowledge
+gained from one task to seamlessly perform well
+in another. As such, we build upon the Instruc-
+tion Tuning with Multi-Task Learning approach
+(Varia et al., 2023) and address the following five
+ABSA tasks: (i) Aspect-term Extraction (AE), (ii)
+Aspect-term Extraction and Sentiment Classifica-
+tion (AESC), (iii) Target Aspect Sentiment Detec-
+tion (TASD), (iv) Aspect Sentiment Triplet Extrac-
+tion (ASTE), and (v) Aspect Sentiment Quadruple
+Prediction (ASQP).
+Sentence-level sentiment annotations are com-
+paratively cheaper and are available at scale
+through automated proxies (e.g., ☀ or ☀☀ be-
+come negative, ☀☀☀☀ or ☀☀☀☀☀ be-
+come positive, in the review corpora (Zhang et al.,
+2015b)). On the contrary, ABSA requires under-
+standing at sub-sentence level with multiple words
+or phrases being related to each other, making it
+prohibitively costly to annotate at scale.1 However,
+the abundance of generic review data presents a
+promising opportunity to improve the performance
+of a pre-trained language model (PLM) beyond
+simply fine-tuning it on the small annotated ABSA
+corpora.
+Towards this end, we first construct a noisily
+annotated ABSA corpus out of generic customer
+review data without any direct supervision. We
+utilize this noisy corpus to pre-train a seq-to-seq
+1This is evident from the corpus size of 2.1k vs 700k for
+REST16 and Restaurant Reviews (Zhang et al., 2015b), re-
+spectively.
+model on multiple ABSA tasks. We show that such
+models are capable of learning in zero/few-shot in
+final downstream ABSA tasks. Our contributions
+are the following: (i) We propose a weakly super-
+vised method to obtain annotations for three out
+of the five ABSA tasks explored in the literature;
+(ii) We introduce a pre-training step to improve the
+few-shot performance on the downstream task of
+PLMs; (iii) We comprehensively evaluate our pro-
+posed method in three scenarios (full fine-tuning,
+few-shot, and zero-shot learning), yielding as much
+as 15.84% F1 improvement over the SOTA base-
+lines. We release all the sources to reproduce the
+datasets and results presented2.

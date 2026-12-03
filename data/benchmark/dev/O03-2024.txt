@@ -1,0 +1,72 @@
+I. INTRODUCTION
+With the advent of Trusted Execution Environments (TEEs),
+such as Intel SGX [1], [2], TDX [3] and AMD SEV [4], a lot
+of privacy sensitive applications can be now safely operated
+in shared environments such as public clouds. Various TEE
+(Trusted Execution Environment) technologies provide secu-
+rity guarantees for safe operation. The common feature among
+these approaches is that they offer confidentiality and integrity
+protection, which prevents any malicious user with root access
+on the host machine from performing memory dumps to
+extract passwords or sensitive data from the application.
+While previous literature in the field of TEEs has focused
+mostly on practical aspects, such as optimizing performance
+and balancing the size of the TCB with security guarantees,
+little attention has been given to the trustworthiness of the
+entire CI/CD pipeline. However, this aspect is just as crucial,
+since a compromised compiler or build pipeline can potentially
+allow unauthorized access to sensitive data in the production
+system.
+Protecting the build pipeline is becoming increasingly im-
+portant as more and more build pipelines are operated in cloud
+environments these days. Prominent examples are gitlab [5] CI
+with direct Kubernetes integration or even Cloud-native based
+approaches such as Tekton [6] where the build pipeline often
+shares the same public infrastructure as the final application
+itself.
+In this paper, we present a novel practical approach for
+CI/CD pipelines that protects the whole build pipeline of
+applications leveraging TEEs to carry out trusted compilation,
+shielding of the file system and network connections enriched
+with an immutable audit log. Our approach guarantees that
+at no point of time, a malicious user can read or modify the
+source code, i.e., the intellectual property, or tamper with the
+compiler or build pipeline steps a long the way to the final
+executable or docker image. Furthermore, using the embedded
+audit log, all code transformation and build steps will be
+recorded providing accountability to the entities in charge of
+development operations, hence, creating a trusted immutable
+audit log & version history comprising all file modifications
+and transformations over time.
+In this paper, we make the following contributions:
+(i) Trusted Compilation. TICAL is leverages SCONE,
+a TEE runtime which allows to run arbitrary applications
+in TEEs such as Intel SGX using Docker containers. Using
+SCONE combined with secure arguments and attestation
+facility, we can ensure that the compilation process (source
+code to binary) cannot be manipulated.
+(ii) File System Shielding and Audit Log. We extended
+SCONE file system shielding layer with integrity protection
+and audit and version logs by utilizing its system call intercep-
+tion interface. This allows us to trace which file modifications
+have been performed by which process and entity, reject
+possible manipulations as well as providing accountability.
+(iii) Low overhead performance We show that our file
+system-based integrity protection, logging and auditing mecha-
+nisms incurs only low overhead making trusted build pipelines
+feasable Furthermore, we present several performance op-
+timizations to further improve compilation and file access
+throughput.
+The rest of the paper is structured as follows. In Section II,
+we first provide the background information about the tech-
+nologies we used in our approach, then we describe the con-
+sidered threat model. In Section III, we present the overview
+and the detailed design of TICAL. Next, in Section IV, we
+describe the implementation details of TICAL. After that, in
+Section V, we assess the performance of our approach and
+provide several benchmark results showing the overhead of
+TICAL when using it in practice. Thereafter, we survey related
+work in the context of Trusted Execution Environments and
+audit & version logging in Section VI. We conclude the paper
+with a summary of contributions and an outlook on future
+work in Section VII.

@@ -1,0 +1,148 @@
+Introduction
+We study the robustness of approval-based participatory budgeting (PB) rules to random noise in the votes.
+To this end, we ﬁrst analyze the complexity of the computational problems that capture our approach, and
+then we perform robustness experiments on real-world PB instances.
+In a PB scenario, we are given a set of projects, each with its cost, a collection of voters, and a budget.
+Each voter indicates which projects he or she approves, and the task is to choose a set of projects that
+receive suﬃcient support and whose total cost is within the budget. In particular, participatory budgeting is
+a common way for cities to let the residents inﬂuence their spending: First, the most active citizens submit
+projects they would like to see implemented, next, the whole electorate votes on these projects, and ﬁnally
+the selected projects are carried out. However, while PB exercises are very appealing in general, they do
+face several issues, of which we mention two: First, the number of submitted projects is often quite high (in
+Pabulib [27], a collection of real-world PB instances, over 30% of the instances involve at least 25 projects,
+and over 10% involve at least 50). Second, usually only a small fraction of the electorate actually votes (as
+seen in Pabulib [27], typically this is between 4% and 10% of the cities’ residents). Hence, PB results may be
+seen as somewhat shaky. Indeed, it is possible that some citizens did not inform themselves about the full
+set of submitted projects and would have changed their votes had they done so, while some other citizens
+might have chosen to vote (or to refrain from voting) based on somewhat random criteria (e.g., they saw a
+PB advertisement at a more or less convenient moment). We study the potential instability of PB results by
+analyzing their robustness to random noise in the votes.
+More speciﬁcally, we take the following approach: Given a PB instance, we modify each vote by randomly
+ﬂipping some of the approvals (i.e., by randomly adding approvals for some of the unsupported projects and
+randomly removing approvals from some of the supported ones) and, then, we evaluate the probability that
+the outcome changes. As part of our analysis, we also examine the probability that speciﬁc projects are
+funded if we add noise to the votes like this. On a computational level, we capture this approach through the
+#Flip-Bribery problem, where we ask for the number of ways in which a given number of approval ﬂips can
+be performed, so that a speciﬁc project is selected. Unfortunately, our complexity results show that #Flip-
+Bribery is intractable even for the simplest PB rules (often already in the problem’s decision variant, where
+we ask if the problem’s solution is non-zero). Consequently, in our numerical experiments we use sampling to
+Table 1: Computational complexity of Flip-Bribery for our rules when project costs are encoded in binary.
+Unless stated otherwise, the results are for order-based tie-breaking (see Section 2 for deﬁnitions). For the
+counting variant, all intractability results hold already for a single voter and all tractability results hold for
+arbitrary numbers of voters. The parentheses after FPT, W[1], and XP results indicate for which parameters
+they hold (m for the number of projects, n for the number of voters, and r for the number of approval ﬂips).
+decision variant
+counting variant
+rule
+1 voter
+n voters
+reference
+NP-com.
+NP-com.
+#P-com.
+GreedyAV
+W[1]-hard(r)
+W[1]-hard(r)
+#W[1]-hard(r)
+Thms. 1, 2, 5
+FPT(m)
+FPT(m)
+FPT(m)
+NP-com.
+#P-com.
+GreedyAV
+W[1]-hard(n)
+P
+#W[1]-hard(r)
+Thms. 2, 4, 5
+(cheaper-ﬁrst)
+FPT(m)
+FPT(m)
+XP(n)
+NP-com.
+NP-com.
+#P-com.
+GreedyCost
+Thm. 8, Cor. 2
+W[1]-hard(r)
+W[1]-hard(r)
+#W[1]-hard(r)
+Phragmén,
+NP-com
+#P-com.
+P
+Thm. 7, Cors. 1, 2
+MES-Apr
+#W[1]-hard(r)
+(unit costs)
+NP-com.
+NP-com
+#P-com.
+MES-Cost
+Thm. 7, Cors. 1, 2
+W[1]-hard(r)
+#W[1]-hard(r)
+(unit costs)
+estimate the relevant probabilities: Given a PB instance, we randomly ﬂip approvals in the votes, following
+the resampling noise model of Szufa et al. [28], parameterized by a noise level parameter φ ∈ [0, 1]. In our
+experimental analysis of real-world PB instances, our main robustness measure is the 50%-winner threshold:
+the smallest value of the noise level for which the outcome changes with probability at least 50% [2,3].
+We focus on ﬁve prominent PB rules. The ﬁrst two, GreedyAV and GreedyCost, consider the projects
+one-by-one, in the non-increasing order of either the number of approvals they receive, or their approval-to-
+cost ratios (a project’s approval-to-cost ratio is the number of approvals this project received divided by its
+cost); a project is selected if there still are enough unallocated funds at the time when it is considered. We
+study these two rules because they are among the simplest ones and, more importantly, because GreedyAV
+is one of the most commonly used rules in practice. Yet, these two rules are often criticized as providing
+results that do not represent the voters proportionally. Hence, we also consider a PB variant of the Phragmén
+rule [5,18], and two rules from the Method of Equal Shares (MES) family, proposed by Peters, Pierczyński,
+and Skowron [22,21]. The MES rules are particularly attractive both due to their good theoretical properties
+and the fact that one of them was recently used in a real-world PB exercise [23]. All our rules are computable
+in polynomial time (at least for appropriate tie-breaking; see the work of Janeczko and Faliszewski for a deeper
+discussion of this issue [15]).
+Contributions. Below we summarize our main contributions:
+1. For all our rules, we show that both #Flip-Bribery and its decision variant are, in general, intractable.
+Somewhat surprisingly, for GreedyAV, this holds already for a single voter. Nonetheless, we do show
+some ways to circumvent these intractability results (e.g., an FPT algorithm parameterized by the
+number of projects, or an XP algorithm parameterized by the number of voters, for a particular tie-
+breaking scheme). However, generally, these approaches are insuﬃcient for large PB instances, including
+many of those from Pabulib [27]. We summarize our complexity results in Table 1.
+2. We perform a robustness analysis of all our PB rules (except for one of the variants of MES) on PB
+instances from Pabulib [27]. We ﬁnd that the greedy rules (i.e., GreedyAV and GreedyCost) are the
+most robust ones (i.e., on average they have the highest 50%-winner thresholds), whereas the proportional
+rules (i.e., Phragmén and a variant of MES) are less robust. The extent of the diﬀerence between the
+two kinds of rules is interesting, but the eﬀect itself is expected: Proportional rules follow much more
+nuanced algorithms and, hence, react to noise in less predictable and potentially more extreme ways.
+3. We ﬁnd many real-world PB instances where random noise quickly changes project’s funding proba-
+bilities. For example, in a PB instance from Wrzeciono Mlociny from 2019 ﬂipping 0.24% of approvals
+randomly changes the outcome in a majority of cases. We identify three main types of non-robust projects:
+Originally selected projects of the ﬁrst type have low funding probability even for a fairly small noise
+level, and, as we increase it, their funding probability decreases even further. Such projects can be seen
+as selected “by luck.” (Analogously, projects that originally are not selected, but whose funding proba-
+bility quickly increases even for small noise levels, can be seen as rejected “by misfortune.”). Non-robust
+projects of the second type quickly reach a funding probability of 50% and stay at this level irrespective
+of whether further noise is added to the votes. Such projects can be seen as tied with each other. Finally,
+for projects of the third type the funding probability behaves non-monotonically as the level of noise
+increases (such projects deserve individual analysis).
+All in all, we believe that a robustness analysis should always be performed after each participatory budgeting
+exercise. Its results can either be used by the city to fund some additional projects (when they are identiﬁed
+as “eﬀectively tied” or “unselected due to misfortune”), or by the voters, to understand how the projects they
+care about performed and how “far away” they were from (not) getting funded.
+Related Work. Approval-based participatory budgeting is an extension of the approval-based (multiwinner)
+voting framework, where each project (typically referred to as a candidate) has a unit cost and the goal is
+to select a ﬁxed-size committee. We point to the works of Rey and Maly [25] and Lackner and Skowron [17]
+for overviews of the PB and multiwinner voting frameworks, respectively.
+Analyses of the probability that election outcomes change under noise were recently pursued by Boehmer
+et al. [2] and Baumaister and Hogrebe [1]. Both teams analyzed counting variants of various bribery problems,
+i.e., problems where we ask for the number of ways to modify the votes so that a particular candidate wins,
+and they both focused on the single-winner, ordinal case, where the voters rank the candidates and the
+voting rule outputs a single winner. Relevant to our work, Boehmer et al. [2] introduced the notion of the
+50%-winner threshold, which they later applied to analyzing real-world elections [3].
+Another view of election robustness was considered by Shiryaev et al. [26], who instead of asking for the
+probability that the result changes under a given noise model, asked for the smallest number of modiﬁcations
+in the votes needed for the change (this is also related to computing the margin of victory of particular
+candidates [19,29,6]). This idea was later pursued by Faliszewski et al. [4] in the ordinal, multiwinner setting,
+and by Gawron and Faliszewski [14] and Faliszewski et al. [8] in the approval-based one. For multiwinner
+approval elections, similar types of bribery problem were studied by Faliszewski et al. [11] and while their
+motivation was somewhat diﬀerent, their technical contributions are in a similar spirit.
+More broadly, the family of bribery problems was ﬁrst studied by Faliszewski et al. [9]. For an overview
+of this line of work, we point to the survey of Faliszewski and Rothe [10].

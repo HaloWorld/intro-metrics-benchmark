@@ -1,0 +1,115 @@
+Introduction
+Chemical Reaction Networks (CRNs) are one of the most established and longest studied models of self-
+assembly [5, 6]. CRNs originate in attempting to model chemical interactions as molecular species that
+react and create products from the reaction. This can be represented as an original number of each species
+and a set of replacement rules. The fundamental nature of the model is evident in the independent inception
+of equivalent models in multiple areas of research through other motivations [17], such as Vector Addition
+Systems (VASs) [26] and Petri-Nets [32]. Further, Population Protocols [2] are a restricted version where
+the number of input and output elements are each two.
+Step CRNs. We propose and investigate an important but straightforward extension to the CRN model
+motivated by the desire to reflect standard laboratory and medical practices.
+The Step CRN models
+augments the CRN model with a sequence of discrete steps where an additional specified amount of
+chemical species is combined with the existing CRN after running the system to completion. Our goal
+is to explore the computational power of Step CRNs using highly restricted classes of CRN rules that
+would otherwise be computationally weak. In particular, we consider the problem of implementing the
+computationally universal class of Threshold Circuits using only void rules.
+Void Rules. We study the computational power of Step CRNs under an extremely simple subset of CRN
+rules termed void rules [1]. General CRN rules are powerful since they allow the removal, addition, and
+replacement of species. Impressively, these rules have successful experimental implementations using DNA
+strand replacement mechanisms [37]. However, implementing this level of generality requires sophisticated,
+and large, DNA complexes that incur practical errors and constitute one of the primary hurdles limiting
+∗This research was supported in part by National Science Foundation Grant CCF-2329918.
+the scalable implementation of molecular computing schemes [13, 43]. In contrast, void rules only have
+the ability to delete species. Such a simple subset of reactions could plausibly permit drastically simpler
+and scalable molecular implementations based solely on the pair-wise bonding strength of single-stranded
+DNA. The only drawback is the inability of void rule systems to compute even simple functions.
+We
+show that void rules become computationally powerful in the step model with just tri-molecular or bi-
+molecular interactions. Specifically, we show how Threshold Circuits (TC), a powerful class of circuits
+with applications in deep learning, are simulated with void rules using a number of steps linear in the
+circuit’s depth. Our utilization of steps under this void rule restriction is necessary, as we further show
+that even simple circuits require the use of steps when restricted to pure void rules.
+1.1
+Previous Work
+Computation in Chemical Reaction Networks. Stochastic Chemical Reaction Networks are only
+Turing-complete with the possibility for error [36] while error-free stochastic Chemical Reaction Networks
+can compute precisely the set of semilinear functions [4, 15]. CRNs have also recently been shown to be
+experimentally viable through DNA Strand Displacement (DSD) systems [37], and several CRN to DSD
+compilers have been created [9, 27, 40, 46].
+Boolean Circuits. Using molecules for information storage and Boolean logic is a deep field of study.
+Here, we show a few highlights, starting with one of the first discussions in 1988 [8] and an initial pre-
+sentation of circuits with CRNs in 1991 [24]. Since then, the area has been extensively studied in CRNs
+and related models [7, 10, 12, 17, 20, 25, 28, 33, 34]. Numerous gates have been built experimentally and
+proposed theoretically such as the AND [12, 18, 29, 34, 39, 45], OR [12, 18, 34, 39], NOT [12], XOR [12, 45],
+NAND [12, 17, 20, 44], NOR [12], Parity [21, 22, 23], and Majority [3, 11, 30]. Symmetric boolean functions
+of n variables such as Majority have been found to have a circuit depth of O(log n) when implemented by
+AND, OR and NOT gates [35].
+Void Rules. The reachability problem, with systems of only void rules in proper CRNs, was studied in
+[1]. Previous studies had included void rules as a part of their systems but were never studied exclusively.
+The CRN++ programming language [42] allows these reactions to be programmed using the sub module.
+However, if any product(s) remain, they can differ from the reactants. They can also be considered a
+subcategory of the broader concept of the extinction of rules and species in a system as referred to in [44].
+Mixing Systems. Another generalization of CRNs that is closely related to the step model is I/O CRNs
+[20], where additional inputs can be added at timed intervals. Still, those inputs are read-only in the
+system (used exclusively as catalysts). Step CRNs generalize I/O CRNs as the inputs are not read-only
+and are rate-independent, unlike I/O CRNs. Staged systems have been explored in many self-assembly
+models[14, 16, 19, 31].
+1.2
+Our Contributions
+Table 1 has an overview of the main results of this paper beyond the introduction of the model and
+simulation definitions. The most important results being the ability to simulate the class of Threshold
+Circuits (TC) by simulating AND, OR, NOT, and MAJORITY gates through a restrictive definition of
+simulation while only using small void rules.
+In Section 2, we define Step Chemical Reaction Networks and what it means to compute a function.
+Following, in Section 3, we show how to simulate the class TC of Threshold Circuits with void rules of size
+(3, 0) (rules where 3 species react to delete each other) using O(D log f) steps, where D is the depth of the
+circuit and f denotes the maximum fan-out of the circuit. In Section 4, we achieve the same result using
+both (2, 0) and (2, 1) rules and a slightly more efficient step complexity of O(D). We then use exclusively
+(2, 1) rules to achieve this same result by adding a factor of log Fmaj to the steps, where Fmaj is the
+maximum fan-in of majority gates. In Section 5, we show there exist functions that require a logarithmic
+number of steps when restricted to constant reaction size, as well as the existence of O(1)-depth threshold
+circuits of fan-out f that require Ω(log f) steps, which matches the O(D log f) upper bound for (3, 0)
+Function Computation
+Simulation
+Family
+Ref
+O(min(W 2, GFout))
+(3, 0)
+O(D log Fout)
+Strict
+TC Circuits
+Theorem 3.3
+(2, 0)(2, 1)
+O(G)
+O(D)
+Strict
+TC Circuits
+Theorem 4.1
+(2, 1)
+O(G)
+O(D log Fmaj)
+Strict
+TC Circuits
+Corollary 4.2
+(c, 0)
+any
+Ω(log k)
+Strict
+k-CNOT
+Theorem 5.2
+Strict Function Verification
+Rules
+Steps
+Complexity
+Ref
+(3, 0)
+O(1)
+coNP-complete
+Theorem 5.5
+Table 1: Summary of n-bit circuit simulation results. D is the depth of the circuit, W is the width, G is the
+number of gates in a circuit or number of operators in a formula, Fout is the max fan-out, and Fmaj is the
+max fan-in of majority gates. TC stands for Threshold Circuits. The k-CNOT is a k fan-in generalization
+of a Controlled NOT gate. Rule size (c, 0) means the row holds for all integer constants c > 0.
+circuits. Finally, we show that it is coNP-complete to know whether a function can be strictly simulated
+by a step CRN system.

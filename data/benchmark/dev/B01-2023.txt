@@ -1,0 +1,105 @@
+I. INTRODUCTION
+From IoT gadgets to vehicular safety-critical sensors, soci-
+ety has grown accustomed to the pervasiveness of embedded
+devices. Naturally, this increased reliance is accompanied by
+a growing risk of embedded software compromise. Unfor-
+tunately, prevention of software compromises in embedded
+devices is especially challenging because they are typically
+implemented using (one or several) Micro-Controller Units
+(MCUs). Due to strict cost and energy budgets, MCUs lack
+security mechanisms commonly found in higher-end general-
+purpose CPUs, such as strong separation of privilege levels and
+memory management units to support virtual memory and iso-
+lation. Furthermore, embedded devices are often deployed in
+multitudes, sharing the same (potentially vulnerable) software.
+Unsurprisingly, the insecurity of embedded software has al-
+ready resulted in several attacks, including massive Distributed
+Denial of Service (DDoS) [15], [29] and large-scale exploits
+with economical and life-threatening consequences [56], [59],
+[41], [34].
+Since preventive approaches are often too costly or un-
+feasible in resource-constrained embedded devices, security
+services that enable remote detection of software compromise
+have attracted attention in recent years [39]. Remote Attesta-
+tion (RA) [61], [51], [42], [32], [46], [14], [38], [17], [33],
+[18], [22], [23], [37], [21], [35], [52] is one such service
+that enables a Veriﬁer (Vrf) to assess the trustworthiness
+of the software executing on a remote low-end embedded
+device – called a Prover (Prv). In its simplest form (a.k.a.
+“static RA” or “RA of binaries”), RA offers means to detect
+illegal modiﬁcations to the binary installed and running on
+Prv. However, by itself, it provides no information about
+the order in which instructions within the binary execute at
+runtime. In particular, control ﬂow hijacks [10] and code reuse
+attacks [63], [65] (e.g., via return-oriented programming [60],
+[24]) can change the order in which instructions execute
+without modifying the binary. As the binary remains the same,
+such attacks cannot be detected by static RA.
+To
+address
+this
+limitation,
+Control
+Flow
+Attestation
+(CFA) [11], [31], [30], [74], [67], [28], [69], [75] augments
+static RA to provide Vrf with an unforgeable “control ﬂow
+proof”, containing the order in which the instructions of the
+attested binary have executed. As such, CFA enables the
+detection of control ﬂow hijacks and code reuse attacks, even
+when these attacks do not modify the installed binary.
+CFA deﬁnes a Control Flow Graph (CFG). Nodes in the
+CFG are sequences of non-branching instructions. Edges
+represent control ﬂow transfers (e.g., jumps, calls, returns,
+etc.). CFA techniques work by tracking the path taken in the
+program’s CFG during execution. This model assumes that
+all instructions within the same CFG node are guaranteed to
+execute sequentially. However, when interrupts are enabled,
+this assumption is falsiﬁable because interrupts can cause
+control ﬂow transfers asynchronously within any given node
+in the CFG. As a result, existing CFA techniques either
+assume [11], [67] or enforce [28], [48] disablement of all
+interrupts in the MCU. On the other hand, most real-time
+applications are interrupt-based [70]. This conﬂict can make
+current CFA methods impractical in many settings.
+Contributions. In this work, we aim to reconcile CFA with
+the real-time needs of MCU application domains. To that
+end, we propose ISC-FLAT: an Interrupt-Safe Control Flow
+Attestation method. ISC-FLAT leverages ARM TrustZone-M
+to isolate side-effects of external interrupts from the execution
+being attested. Since TrustZone-M is available in several ARM
+CPUs, ISC-FLAT is readily deployable on “off-the-shelf”
+MCUs without requiring additional customized hardware. To
+the best of our knowledge, ISC-FLAT is the ﬁrst TEE-based
+CFA approach to securely support interrupts while maintaining
+CFA integrity. In sum, the anticipated contributions of this
+paper are three-fold:
+• We formulate and characterize the conﬂict between real-
+time applications and existing TEE-based CFA methods.
+To motivate the need for interrupt-safe CFA, we demon-
+strate interrupt-based attacks on current CFA designs.
+• We propose ISC-FLAT, a TEE-based CFA design that
+supports interrupts without compromising the integrity of
+underlying CFA proofs. At its core, ISC-FLAT imple-
+ments a TrustZone-based secure interrupt dispatcher that
+leverages TrustZone’s Nested Vectored Interrupt Con-
+troller (NVIC) to interpose itself between any interrupt
+trigger and its respective service routine. The dispatcher
+saves the necessary context of the interrupted task within
+TrustZone’s Secure World and veriﬁes that this context
+is resumed appropriately when the service routine ends.
+This design ensures CFA integrity for the interrupted
+task without making service routines part of ISC-FLAT
+Trusted Computing Base (TCB).
+• We implement and evaluate ISC-FLAT on an “off-
+the-shelf”
+ARM
+Cortex-M33
+MCU,
+equipped
+with
+TrustZone-M. Our experimental results demonstrate ISC-
+FLAT quasi-negligible overhead when compared to an
+existing CFA technique that does not support secure
+interrupts. To foster future research in this topic, we make
+ISC-FLAT implementation publicly available at [3].

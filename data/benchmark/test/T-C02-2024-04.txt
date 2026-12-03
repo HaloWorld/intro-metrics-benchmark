@@ -1,0 +1,92 @@
+I. INTRODUCTION
+The development of massive multiple-input multiple-output
+(MIMO) systems has spurred a vision to reshape and control
+transmission environments of electromagnetic waves, leading
+to the emergence of advanced technologies such as cell-
+free massive MIMO and reconfigurable intelligent surfaces
+(RIS) that enhance service coverage and eliminate dead zones
+in wireless networks [1], [2]. Particularly, for centralized
+large-scale antenna array deployment strategies, like RIS
+and extremely large-scale MIMO (XL-MIMO) [3], their vast
+apertures significantly expand the boundaries of the near-field
+region [4]. In practice, mobile devices within the near-field
+region can achieve higher transmission rates, which, however,
+requires accurate channel state information. Unfortunately,
+the proliferation of antennas and distinctive properties of
+near-field channels introduce additional hurdles in channel
+estimation (CE).
+In the literature, compressive sensing (CS)-based techniques
+have been proposed to reduce the required excessive training
+overhead in CE by exploiting the intrinsic sparsity of channel
+matrices [5]. In fact, the performance of such algorithms
+highly depends on the codebooks that match the channel
+model. However, the commonly-adopted codebooks in the far-
+field region, e.g., discrete Fourier transform (DFT) codebook,
+show a severe mismatch with the near-field spherical wave
+transmission model, which results in an energy leakage effect
+in sparse representation, thereby significantly undermining
+the performance of CS-based algorithms. On the other hand,
+although the spherical wave codebook [6] matches the near-
+field transmission model, the columns within the codebook
+matrix are not mutually orthogonal, which may further cause
+performance degradation and jeopardize the convergence of
+the algorithms. Besides, the two spatial degrees of freedom
+(DoFs), i.e., distance and angle, in the spherical codebook
+result in increased storage requirements and computational
+complexity for codebook matching.
+As a remedy, a polar-domain sampling scheme for the
+spherical wave codebook was proposed [7]. The scheme
+leverages the inverse proportionality between the mutual cor-
+relation of spherical wave steering vectors and distance to
+significantly reduce the codebook size. Later on, a hierarchical
+near-field codebook was proposed, where the upper-layer
+codebooks are exploited for target location search while the
+lower-layer ones are adopted to achieve the highest beam
+gain around the steering points [8]. However, the aforemen-
+tioned studies are essentially refinements of the conventional
+spherical wave codebook, which fail to address the high
+mutual correlation issue among codewords. An alternative
+codebook design was recently presented [9], which utilized
+the spatial-chirp beam to reduce training overhead. Also,
+dictionary learning was exploited in codebook design [10],
+which iteratively updated the codebook and reconstructed the
+channel matrix. Nevertheless, the strict orthogonality among
+codewords still cannot be ensured and a fine-tune procedure is
+required for different application scenarios. Hence, designing
+a codebook that is not only small in size but also column-wise
+orthogonal remains an open problem.
+In this paper, we address the mismatch between the
+DFT vectors and the spherical wave transmission model,
+and also tackle the non-orthogonality associated with the
+conventional spherical wave codebook. Specifically, we pro-
+pose a lightweight yet effective codebook by exploring the
+eigenvalue-decomposition (EVD) of the near-field channel
+matrix and reveal that the corresponding eigenvectors admit
+the form of discrete prolate spheroidal sequences (DPSS).
+By constructing the codebook exploiting these orthogonal
+vectors, we inherently avoid an oversized codebook and
+ensure mutual orthogonality among the codewords. Further-
+more, we propose a two-step CE scheme for near-field XL-
+MIMO and evaluate the performance through simulations.
+Numerical results demonstrate that the proposed CE scheme
+with the novel DPSS-based codebook achieves a significant
+improvement in channel sparsification, thereby contributing to
+higher accuracy in near-field CE compared to the DFT and
+spherical codebooks. More importantly, the required size of
+the proposed DPSS-based codebook is substantially smaller
+than the conventional DFT and spherical wave codebooks,
+which leads to less stringent storage requirements.
+Notations: We use normal-face letters to denote scalars
+and lowercase (uppercase) boldface letters to denote column
+vectors (matrices). The k-th row vector and the m-th column
+vector of matrix H ∈ CK×M are denoted as H[k, :] and
+H[:, m], respectively. {Hn}N
+n=1 denotes a matrix set with the
+cardinality of N. The superscripts (·)T , (·)∗, (·)H, and (·)†
+represent the transpose, conjugate, conjugate transpose, and
+pseudo-inverse operators, respectively. CN(µ, σ2) denotes the
+complex Gaussian distribution with mean µ and standard de-
+viation σ, and E[·] denotes the statistical expectation operator.
+The 0-norm of a vector ∥· ∥0 counts the number of its non-
+zero elements. The imaginary unit is represented as j such
+that j2 = −1.

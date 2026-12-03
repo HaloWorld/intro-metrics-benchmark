@@ -1,0 +1,132 @@
+Introduction
+Deep neural networks achieve state-of-the-art per-
+formances on a variety of multi-class classifica-
+tion tasks, including image classification (He et al.,
+2016) and natural language inference (Devlin et al.,
+2019). However, they are often biased towards spu-
+rious correlations between inputs and labels, which
+∗These authors contributed equally to this work.
+1Our code is available at https://github.com/jej127/
+Bias-Experts.
+Main
+Main
+Model
+Model
+B
+C
+A
+A
+B C
+Class A?
+Class B?
+Class C?
+Which class?
+Bias
+Bias
+Bias
+Auxiliary
+Expert 2
+Expert 1
+Expert 3
+Model
+Auxiliary
+Model
+Inputs
+Inputs
+(a)
+(b)
+Figure 1: Comparison between (a) existing debiasing
+methods and (b) our proposed framework. (a): identify
+biased examples by using an auxiliary model trained
+with the multi-class learning objective, the same as the
+main model. (b): introduce intermediate binary classi-
+fiers, called bias experts, between the auxiliary model
+and the main model.
+work well on a specific data distribution (Ribeiro
+et al., 2016; Zhu et al., 2017; Gururangan et al.,
+2018; McCoy et al., 2019). For instance, in nat-
+ural language inference (NLI) tasks, neural net-
+works are more likely to predict examples con-
+taining negation words as the contradiction class
+(Gururangan et al., 2018; Poliak et al., 2018). Ulti-
+mately, this unintended usage of bias results in poor
+model performance on out-of-distribution data or
+bias-conflicting2 examples, where spurious corre-
+lations do not exist. Therefore, it is important to
+develop debiasing methods.
+Previous works have addressed the issue by guid-
+ing the main model to down-weight biased exam-
+ples during training, which are identified by aux-
+iliary models. The auxiliary models are models
+that intentionally learn bias features by utilizing hu-
+man supervision (Kim et al., 2019; Schuster et al.,
+2019; Clark et al., 2019; Mahabadi et al., 2020) or
+2Bias-conflicting examples indicate examples that cannot
+be correctly predicted by solely relying on biases.
+prior knowledge about dataset biases (Bahng et al.,
+2020). However, acquiring human supervision or
+prior knowledge about biases in myriad datasets is
+a dauntingly laborious and costly process. Recent
+studies have therefore shifted towards training the
+auxiliary models without human guidance (or bias
+labels). These studies attempt to make the auxil-
+iary model biased by limiting the model capacity
+(Sanh et al., 2021), training for fewer epochs (Liu
+et al., 2021), restricting accessible data (Utama
+et al., 2020b; Kim et al., 2022), or using GCE loss
+(Nam et al., 2020).
+Despite promising results, they still have room
+for further improvement. Specifically, the multi-
+class learning objective (e.g., softmax cross-
+entropy), which previous works have naively used
+to train the auxiliary model, may harm the bias iden-
+tification ability of the model from a few aspects:
+a regularization effect and a competitive nature
+across classes. Feldman et al. (2019) have demon-
+strated that the multi-class learning objective has a
+regularization effect that prevents the model from
+overfitting on the training data. This is generally
+desirable for training the model, but not for train-
+ing the auxiliary model that needs to be overfitted
+to bias features. Since the softmax normalization
+results in the sum of all the class logits equal to one,
+lowering the prediction confidence in one class nec-
+essarily increases the prediction confidence in the
+other classes (Wen et al., 2022). It can easily lead
+to overconfident predictions and may cause the aux-
+iliary model to misidentify unbiased examples as
+biased examples.
+To address the aforementioned problem, we pro-
+pose a novel debiasing framework that introduces
+bias experts between the auxiliary model and the
+main model. As shown in Figure 1, the bias expert
+is a binary classifier that identifies biased exam-
+ples within a specific class rather than multiple
+classes. In practice, we first cast the multi-class
+classification task into multiple individual binary
+classification tasks via the One-vs-Rest approach
+(Rifkin and Klautau, 2004), which encourages the
+model to individually learn the bias attributes of the
+target class without the influence of other classes.
+In addition, our framework motivated by Nam et al.
+(2020) highlights biased examples of target classes
+that the auxiliary model deems "easy", allowing
+bias experts to focus more on learning the bias at-
+tributes of the class in charge. Finally, we train the
+main model by reweighting the loss of the exam-
+ples with bias experts.
+We validate the effectiveness of the proposed
+framework on various challenging datasets. Experi-
+ment results show that our framework significantly
+improves performance on all datasets. The contri-
+butions of this paper are as follows:
+• We show that the multi-class learning objec-
+tive may harm the bias identification ability of
+the auxiliary model.
+• We propose a novel debiasing approach
+based on bias experts to improve the out-of-
+distribution performance of existing debiasing
+methods.
+• Through various empirical evaluations, we
+show that introducing bias experts improves
+debiasing performance.

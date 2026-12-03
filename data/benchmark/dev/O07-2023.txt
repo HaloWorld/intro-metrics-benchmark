@@ -1,0 +1,48 @@
+Introduction
+The study of neurodegenerative human diseases, such as Alzheimer’s disease
+[15,51], Parkinson’s disease [28], and Amyotrophic Lateral Sclerosis (ALS) [46],
+usually involves using animal models. Mice are the preferred and most exten-
+sively utilised animals for such studies because of their genomics similarity with
+humans and the accumulated knowledge on manipulating their DNA [11]. Due
+to this tight relationship between mice and the ongoing research on neurode-
+generative human diseases, developing tools to observe, describe, and measure
+mouse behaviour has become crucial [37].
+Some years ago, prior to the adoption of computer vision techniques, making
+such measurements meant tons of manual labour [42,43]. For example, if someone
+wanted to measure the position of the mouse’s limbs. It implies recording the
+animal, looking at each video frame, and manually identifying each required
+body part. Then, it is evident that manual inspections on large videos can be
+time-consuming and lead to observation errors. Early computational approaches
+attempt to minimise human intervention in analysing animal recordings. Some
+tools involve placing physical markers on the animal’s body or require painting
+the body parts to track [2,56]. Apparent limitations of these techniques are
+that the physical markers can interfere with the animal’s behaviour, and the
+information that can be extracted is inherently limited by the positioning of the
+markers or the painted areas. Other approaches use sophisticated and expensive
+equipment to acquire particular images, which results in costly experiments and
+problems for deployment and replication [6,26,12].
+Newer computer vision tools for tracking body parts of animals 45 become less
+dependent on physical markers, i.e. markerless. Unfortunately, these tools still
+needed considerable human intervention for pre-processing and post-processing
+video data. Supervised deep learning approaches have recently become state-
+of-the-art for pose estimation and tracking of humans and animals [36,44,14].
+Performance of these techniques often depends on the amount and variability
+of annotated data for training, which is hard to obtain for some animal species.
+Thus, there remains an urgent need to develop methods for tracking animal
+pose that require minimal human effort in training for a new animal domain
+and operational use. This can be achieved by reducing the need for manual pose
+annotation of images.
+In this paper we tackle the challenging task of predicting 2D mouse poses
+from unlabelled images. Different from previous deep learning approaches that
+generally rely on fully supervised frameworks, we adopt a self-supervised 2D pose
+estimator from the human domain [18]. This method utilises a GAN architecture
+to learn 2D human poses. During training, it assumes the availability of unla-
+belled images and an unpaired prior of 2D pose annotations, generally from the
+same dataset. Our proposal relaxes much more the assumptions about data by
+building the needed prior of 2D poses using data generated from a 3D model of
+a generic mouse [4]. Evidently, incorporating synthetic data also provides more
+flexibility to train the model with entirely unlabelled datasets, which is common
+for many animal recordings outside of computer vision. Furthermore, our method
+shows promising results in generating 2D poses for other types of animals, e.g.
+horses. This demonstrates the viability of our approach to be rapidly deployed
+to different domains without the burden of annotating data.

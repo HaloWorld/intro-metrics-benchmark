@@ -1,0 +1,68 @@
+Introduction
+Hybrid systems and parallel systems are notoriously
+[α]ϕ
+[β]ψ
+subtle to analyze. Combining both not only culmi-
+(⋆⋆)
+[α ∥ β](ϕ ∧ ψ)
+nates these subtleties but is further complicated be-
+cause parallel hybrid systems are interlocked by syn-
+Fig. 1: The proof rule is
+chronization in a shared global time. The dynamic
+only sound under subtle
+logic of communicating hybrid programs dLCHP [6]
+side conditions (⋆⋆).
+tames the complexity of parallel hybrid systems pro-
+viding a compositional proof calculus that disentangles reasoning into purely dis-
+crete, continuous, and communication pieces. However, the calculus is subject to
+schematic side conditions whose implementation is generally error-prone causing
+large soundness-critical code bases [29]. In particular, compositional reasoning
+about parallelism as in the idealized proof rule in Fig. 1 holds the challenge to
+exhaustively characterize all side conditions required to make all instances of
+this proof rule sound. Proof systems for discrete parallelism [1,18,26,35,44,46]
+already have complicated side conditions, but complexity only increases with
+continuous interactions in shared global time.
+In order to compositionally support compositional reasoning for parallel hy-
+brid systems, this paper generalizes Church’s uniform substitution [7] and de-
+velops a uniform substitution calculus [29–31] for dLCHP. Uniform substitution
+modularizes the calculus itself enabling its parsimonious implementation. Al-
+though applicable to discrete parallelism, the dLCHP development resolves the
+inherent challenge that parallel hybrid systems always synchronize in time.
+Uniform substitution adopts a ﬁnite list of concrete formulas as axioms in-
+stead of an inﬁnite set of formulas via axiom schemata with side conditions.
+This enables theorem provers without the extensive algorithmic checks other-
+wise required for each schema to sort out unsound instances. Thanks to the
+proof rule US for uniform substitution, only sound instances derive from the
+axioms such that the parallel composition rule in dLCHP could be adopted al-
+most literally as above, but with all the soundness-critical checking encapsulated
+solely in rule US. Thanks to US’s checking, parallel systems reasoning even re-
+duces to a single parallel injection axiom [α]ψ → [α ∥ β]ψ that merely describes
+the preservation of property ψ of one parallel component α in the parallel sys-
+tem α ∥ β. Proofs about α ∥ β reduce to a sequence of property embeddings
+with this axiom from local abstractions of the subcomponents, which combine
+soundly due to US.
+Soundness checks in uniform substitution are ultimately determined by the
+binding structures as identiﬁed in the static semantics. The development of uni-
+form substitution for dLCHP is, therefore, grounded in the following key obser-
+vation: Communication and parallelism both cause additional binding structure
+that needs attention in the substitution process performed by rule US:
+(B I) Expressions depend on communication along (co)ﬁnite channel sets (be-
+sides ﬁnitely many free variables), which, by the core substitution principle [7],
+must not be introduced free into contexts where they are written.
+(B II) Subprograms in a parallel context need to be restricted in the variables
+and channels written as compositional proof rules for parallelism require local
+abstractions of subprograms not depending on the internals of the context [35].
+Grounded in the need for abstraction (B II), [α]ψ → [α ∥ β]ψ can only be
+adopted as a sound axiom schema if α and β do not share state, and if program β
+does not interfere with the contract ψ, i.e., (i) ψ has no free variables bound by β
+(with exceptions), and (ii) ψ does not depend on communication channels written
+by β (except for channels joint with α). This extensive side condition would need
+nontrivial soundness-critical implementations of dLCHP axiom schemata. Still,
+uniform substitution can be lifted with only small changes locally checking for
+clashes with written channels, and prohibited variables or channels.
+The modularity of uniform substitution is the key to the parsimonious imple-
+mentation [22] of the theorem prover KeYmaera X [10] for diﬀerential dynamic
+logic dL and diﬀerential game logic dGL [28], thus paving the way for a straight-
+forward theorem prover implementation of dLCHP. Since dLCHP conservatively
+generalizes dL [6], its uniform substitution calculus inherits the complete [32]
+axiomatic treatment of diﬀerential equation invariants [29].

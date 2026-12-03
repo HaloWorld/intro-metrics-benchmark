@@ -1,0 +1,116 @@
+INTRODUCTION
+With the emergence of AI technology, the demand for computility has
+increased dramatically and the memory-wall effect is becoming more
+and more evident. Computing-in-Memory (CIM) is a popular solution
+for AI accelerators addressing the memory bottleneck. Exploiting the
+structural alignment between a dense 2D array of bit cells and the
+dataflow in matrix-vector multiplication, CIM has unique advantages
+in energy and throughput over other solutions [1]. The mainstream
+CIM can be categorized into two groups ACIM and Digital CIM (DCIM).
+Although DCIM has better robustness, ACIM still has great potential
+because of high energy efficiency and high density at lower computing
+precision [2]. Based on this unique feature, ACIM is able to occupy a
+niche in AI edge computing.
+Traditional ACIM research has focused on the pursuit of extreme
+performance such as high energy efficiency [3, 4], high area efficiency [5,
+6], high accuracy [4, 7] or high throughput [8]. As Figure 1 shows, these
+designs often have an unscalable topology with fixed array height 𝐻,
+array width 𝑊 , and ADC bits 𝐵ADC. These fixed parameters lead to
+the gap between the unscalable CIM macro and different application
+scenarios. For example, a transformer for large language model (LLM)
+and a convolution neural network (CNN) for image identification are
+likely to have different accuracy requirements. A particular CIM macro
+may not be accurate enough for the transformer but has energy waste
+∗Corresponding author
+Traditional Unscalable Analog CIM Macro
+Fixed H / W
+Fixed Throughput
+Fixed ADC Bit
+w1
+w1,1
+w1,2
+w1,n
+ADC
+y1
+w2
+H
+y2
+ADC
+wn
+yn
+ADC
+x1
+x2
+xn
+W
+GAP: SNR & Throughput & Energy Trade-oﬀ
+Different Applications with Various Requirements
+Transformer
+CNN
+SNN
+b1
+w0
+w1
+w2
+∑
+Soma
+q1
+k1 v1
+q2 k2 v2
+uth
+u
+a1
+a2
+spikes
+1
+0
+1
+1
+Figure 1: Unscalable ACIM macro and various scenarios.
+for CNN due to the redundant accuracy. While some works have flexible
+ADC bits [5, 9, 10], it is difficult for such reconfigurable designs to
+eliminate all the overhead caused by redundant precision, including
+area, energy consumption, and throughput.
+Beyond the ACIM circuit design itself, the design efficiency is also
+very significant. As the electronic design automation (EDA) technology
+evolves, some studies have emerged to help CIM circuits benchmark-
+ing [11, 12] and modeling [13, 14]. Furthermore, inspired by end-to-end
+automated flow for SRAM [15] and SAR ADC [16], AutoDCIM [17]
+proposed the first end-to-end automated flow for DCIM. However, the
+end-to-end automated flow for ACIM is still a blank slate since ACIM
+has a more sophisticated signal-noise ratio (SNR), energy, area, and
+throughput trade-off strategies than DCIM. Therefore, a complete end-
+to-end flow for ACIM should automatically optimize these trade-offs
+rather than leaving them up to users, as is the case with AutoDCIM [17].
+In this work, we propose EasyACIM, an end-to-end automated ACIM
+with a fully synthesizable ACIM architecture and agile exploration of
+design specifications. To narrow the gap between the CIM macro and
+different application scenarios, EasyACIM proposes a novel ACIM ar-
+chitecture that can easily be implemented with different 𝐻, 𝑊 , 𝐵ADC,
+and throughput. EasyACIM constructs an estimation model for the
+particular architecture and leverages the genetic algorithm to auto-
+matically explore the Pareto frontier for the synthesizable architecture
+with a given array size. Such an approach further improves the design
+efficiency which is ignored in AutoDCIM [17]. EasyACIM integrates a
+template-based hierarchical placement and routing framework to gen-
+erate the final layouts for the ACIM with an agile exploration of design
+specifications. The main contributions of this paper can be summarized
+as follows:
+• We propose a novel synthesizable ACIM architecture leverag-
+ing the local compute array and the reusable capacitors that
+can be used as CDAC capacitors in SAR ADCs, which is easily
+implemented into versatile application scenarios.
+• We treat the determination of ACIM parameters as a multi-
+objective optimization problem, build estimation models for the
+proposed ACIM, and obtain the Pareto frontier by a MOGA-based
+(NGSA-II) design space explorer.
+• We integrate a template-based hierarchical placement and rout-
+ing framework into the EasyACIM, in order to generate the final
+layouts according to the Pareto-frontier design specifications.
+• As illustrated in the results, EasyACIM can generate ACIMs with
+SOTA performance for various applications with a wide design
+space where the energy efficiency ranges from 50TOPS/W to
+750TOPS/W and the area ranges from 1500F2/bit to 7500F2/bit.
+The rest of the paper is organized as follows. Section 2 describes the
+background; Section 3 explains the detailed implementation; Section 4
+demonstrates the results; Section 5 concludes the paper.

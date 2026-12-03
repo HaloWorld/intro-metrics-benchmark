@@ -1,0 +1,106 @@
+Introduction
+Problem
+Several recent studies have used Large Language
+Models (LLMs) to perform cross-sectional surveys in sil-
+ico (e.g., Argyle et al. 2023; Bisbee et al. 2023; Durmus
+et al. 2023), modeling human-based survey responses syn-
+thetically. While showing great promise, such prompt-based
+in silico surveys have not been aligned well from a tempo-
+ral perspective, meaning that LLM training data and survey
+fieldwork periods (waves) typically did not meaningfully
+overlap temporally. Independently, many studies have inves-
+tigated affect aggregates from social media data, in particu-
+lar collective emotions (e.g., Golder and Macy 2011; Pellert
+et al. 2022; Metzler et al. 2023). Research on collective
+emotions is important as it can provide actionable insights
+for public health messaging in times of crisis (Lwin et al.
+2020) and on the social resilience of communities (Garcia
+and Rim´e 2019). However, these methods don’t scale well
+as they typically rely on expensively curated dictionaries or
+on labeled training data.
+Approach
+In this paper, we present a novel method for
+extracting longitudinal affect aggregates by using Temporal
+Adapters fine-tuned on user-generated data from social me-
+dia, as illustrated in Figure 1. Adapters allow researchers
+to efficiently fine-tune LLMs with data from new contexts
+by training only a very small fraction of additional param-
+eters while keeping the original model weights frozen. We
+base our analysis on a panel of 21,576 British Twitter users
+and obtain their full timelines from November 2019 to June
+2020. First, we fine-tune Temporal Adapters for Llama 3 8B
+on 7-day subsets of the Twitter data. Second, we prompt
+the fine-tuned model with multiple established question-
+naires (YouGov 2024a,e) and extract longitudinal affect ag-
+gregates from token probabilities. We evaluate our results
+against survey data collected from a representative sam-
+ple of the British adult population and find strong positive
+and significant correlations for a subset of collective emo-
+tions. A comparison of results obtained using our method
+with a traditional classification model trained on labeled data
+shows strong agreement. We demonstrate robustness against
+prompt variation with an additional survey instrument that is
+constructed to measure the same affective phenomena (Clark
+and Watson 1994). Experiments with synthetically mixed
+data indicate the internal validity of our method. Finally, we
+demonstrate that our flexible method can be used for the ex-
+traction of more complex collective attitudes as well.
+Contribution
+The main contribution of this work is that it
+extends previous approaches to in silico surveys with LLMs
+to a longitudinal setting in which survey data and LLM train-
+ing data are temporally aligned. Compared to previous meth-
+ods that extract affect aggregates from user-generated data,
+our approach is not fixed to a specific survey question and
+neither relies on expensively curated dictionaries, nor on
+labeled data. Instead, our method allows researchers make
+use of the wealth of established survey questionnaires to ex-
+tract affect aggregates from social media data. We provide
+a Python implementation under MIT license alongside our
+paper to facilitate replication and future work on extracting
+affect aggregates with LLMs.1
+1https://github.com/dess-mannheim/temporal-adapters
+Week 1 Data
+Weekly Social Media Data
+fine-tune
+Week 1
+Temporal Adapters
+Llama 3 8B   +
+Adapter
+Survey Question
+prompt
+inference
+Broadly speaking, which of the following best describe
+I felt
+happy
+your mood and/or how you have felt in the past week?
+scared
+…
+token
+probabilities
+Weekly Affect Aggregate
+…
+Week 2 Data
+Week n
+Week 2
+Adapter
+…
+Adapter
+0.7
+happy
+0.9
+happy
+0.6
+0.5
+scared
+0.3
+scared
+0.7
+…
+…
+…
+t
+Figure 1: Illustration of Temporal Adapters. First, we gather weekly text data from a panel of Twitter users and fine-tune
+Temporal Adapters for Llama 3 8B with it. Then, we prompt the fine-tuned model with established survey questions, one week
+at a time, and extract affect aggregates from the answer options’ token probabilities. Temporal Adapters enable longitudinal
+analyses of affect aggregates from social media data by temporally aligning LLMs.

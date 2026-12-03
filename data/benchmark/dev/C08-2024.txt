@@ -1,0 +1,107 @@
+INTRODUCTION
+Many modern machine learning tasks can be reframed
+as solving an entropy-regularized optimal transport
+(OT) problem over the space of probability measures.
+One particularly noteworthy instance that has at-
+tracted significant attention is the Schr¨odinger bridge
+(SB) problem, whose primary objective is to dynami-
+cally transform a given measure into another measure.
+Consequently, SB has found widespread application
+in diverse domains that require an understanding of
+complex continuous-time systems, spanning applica-
+tions such as sampling (Bernton et al., 2019; Huang
+et al., 2021), generative modeling (Chen et al., 2022;
+De Bortoli et al., 2021; Wang et al., 2021), molecu-
+lar biology (Holdijk et al., 2022), single-cell dynamics
+(Bunne et al., 2023; Pariset et al., 2023; Somnath et al.,
+2023), and mean-field games (Liu et al., 2022).
+The
+canonical
+approach
+for
+solving
+entropy-
+regularized OT is the Sinkhorn algorithm (Sinkhorn
+and Knopp, 1967) or the closely related Iterative Pro-
+portional Fitting (IPF) procedure (Chen et al., 2021;
+Fortet, 1940; Kullback, 1968). Traditionally, these al-
+gorithms have been framed as an alternating projection
+procedure and extensively studied in this regard (Chen
+et al., 2016; Cuturi, 2013; Ghosal and Nutz, 2022;
+Peyr´e and Cuturi, 2019). Conversely, recent research
+(Ballu and Berthet, 2023; Mensch and Peyr´e, 2020;
+Mishchenko, 2019) sheds new light on Sinkhorn for
+discrete probability distributions by associating it to
+the mirror descent (MD) scheme (Beck and Teboulle,
+2003; Nemirovsky and Yudin, 1983), thereby opening
+up new avenues for understanding Sinkhorn through
+the lens of classical optimization theory. Furthermore,
+Aubin-Frankowski et al. (2022); L´eger (2021) general-
+ize this insight to the space of continuous probability
+measures.
+To be more precise, these studies reveal
+that the Sinkhorn iterates can be perceived as MD
+steps, specifically implemented with step-size 1.
+Here, we advance this mirror descent perspective by
+introducing a novel, continuous-time variant of the
+Sinkhorn algorithm on the space of probability mea-
+sures. Our objectives are twofold. Firstly, we deepen
+our comprehension of Sinkhorn iterates by emphasiz-
+ing that the key components for establishing conver-
+gence are not limited to the previous focus of the spe-
+cific step-size 1, but are inherently linked to the choice
+of the mirror map, objective function, and constraints.
+Building upon this insight, we harness stochastic MD
+analysis to yield novel Sinkhorn variations that, unlike
+the traditional approach, maintain convergence even in
+the presence of noise and bias. Secondly, we demon-
+strate that our continuous-time dynamics opens up a
+unified perspective on various intriguing dynamics re-
+cently explored in machine learning and mathematics.
+To summarize, we make the following contributions:
+• We derive a specific formula for a discrete-time mir-
+ror descent scheme that encompasses Sinkhorn iter-
+ates as a special case by setting the step-size to 1.
+By driving the step-sizes to 0, we obtain a novel
+continuous-time version of the Sinkhorn iterates,
+comprising a pair of “primal” and “dual” systems
+referred to as the Sinkhornε and Schr¨odingerε flows,
+respectively.
+• Importantly,
+both our novel discrete-time and
+continuous-time
+schemes
+preserve
+the
+essential
+properties of Sinkhorn needed for ensuring its con-
+vergence. This insight deepens our understanding
+by highlighting that Sinkhorn’s convergence is pri-
+marily a result of the mirror descent algorithm with
+a specific mirror map, as opposed to the conven-
+tional interpretation centered around alternating
+projection.
+Leveraging this fresh perspective, we
+further devise new schemes accompanied by robust
+asymptotic and non-asymptotic guarantees.
+• With the aid of Otto calculus (Otto, 2001), we
+demonstrate that our dynamics formally encompass
+the “Wasserstein Mirror Flow” introduced by Deb
+et al. (2023) as well as the evolution proposed by
+Claisse et al. (2023). The former is motivated by
+modeling the behavior of Sinkhorn for unregularized
+optimal transport (i.e., when ε → 0 in (OTε) below),
+while the latter seeks to relax the conditions for es-
+tablishing the convergence of neural network train-
+ing in the mean-field limit. Until now, these dynam-
+ics were treated in isolation, primarily due to the
+lack of a continuous-time mirror descent perspective.
+• We contextualize these findings in the Schr¨odinger
+bridge setting and provide a mirror descent in-
+terpretation of the Iterative Proportional Fitting
+procedure widely adopted in the machine learning
+community (Chen et al., 2022; De Bortoli et al.,
+2021; Vargas et al., 2021). Additionally, we estab-
+lish that these new mirror descent iterations can be
+expressed as stochastic differential equations with
+an explicit drift formula.

@@ -1,0 +1,52 @@
+Introduction
+String constraint solving (string solving for short), has garnered significant attention in recent
+years, particularly due to its important role in verifying web programs. These programs are
+often written in string-intensive programming languages, such as PHP or JavaScript. Careless
+handling of strings can inadvertently expose systems to severe security vulnerabilities, such
+as SQL injection or cross-site scripting (XSS), both of which remain prevalent security
+risks [29, 28]. Since string constraints establish a general formal framework for working with
+strings, new applications of string solving still emerge. Notable examples include analyzing
+user policies within Amazon Web Services [25] and analyzing smart contracts [7].
+String solvers are typically integrated into general SMT solvers as theory solvers, enabling
+the combination of string constraints with other SMT theories. The most mature SMT
+solvers supporting string constraints are cvc4/5 [8, 31] and Z3 [22]. Furthermore, the
+original string theory solver can be replaced, leading to string solvers such as Z3str3RE [13],
+Z3str4 [27], Z3-Trau [3, 2], OSTRICH [16] (based on the Princess SMT solver [32]),
+and, most recently, Z3-Noodler [18, 17]. Except these general SMT solvers, there are some
+string-only solvers, such as Norn [5], Kepler22 [24], Woorpje [21], or Retro [19, 20].
+In order to handle constraints occurring in real-world applications, string solvers need to
+support not only basic constraints, such as string equations, regular membership queries, and
+length constraints, but also extended constraints such as various kinds of string functions and
+© Vojtěch Havlena, Lukáš Holík, Ondřej Lengál, and Juraj Síč;
+licensed under Creative Commons License CC-BY 4.0
+27th International Conference on Theory and Applications of Satisfiability Testing (SAT 2024).
+Editors: Supratik Chakraborty and Jie-Hong Roland Jiang; Article No. 14; pp. 14:1–14:19
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+predicates (e.g., replace, indexof, substr, or prefix) or string-integer conversions allowing
+to identify strings with their numeric values. These string manipulating functions are widely
+used in particular in the context of verification of web programs, as they correspond to the
+string operations in programming languages such as PHP or JavaScript.
+Complex combinations of various types of basic and extended constraints, which is how
+they typically appear, is challenging for today’s solvers. In this paper, we combine the
+recently introduced stabilization-based procedure for solving basic string constrains [14, 18]
+with a novel technique for handling string-integer conversions. The fundamental principle
+of the stabilization-based procedure is an iterative refinement of regular constraints of
+string variables, which represent all solutions of the string constraint, until a stable form
+is reached. In order to handle the string-integer conversion, namely to_int, from_int,
+to_code, and from_code predicates, our procedure performs reasoning over the stabilized
+regular constraints of string variables used in the conversions. The proposed procedure
+generates a linear integer arithmetic (LIA) formula concisely encoding possible numerical
+values from strings of a stabilized regular constraint and relate them with their particular
+lengths. If this LIA formula is satisfiable, so is the original constraint with conversions. To
+avoid exponential blow-up during the formula generation, we express languages as finite
+sets of intervals encoding all valid numerical values. Since different conversions may be
+applied on the same variable/sequence of variables, the generated formula must also relate
+the values of these conversions. In order to be precise, our procedure requires finiteness of
+stabilized languages of variables occurring in conversions. For infinite languages, we propose
+an underapproximation restricting the languages to strings of a particular length.
+We implemented the proposed technique into Z3-Noodler [18, 17, 34], a string solver
+based on Z3 implementing the stabilization-based procedure, and compared our technique
+with other string solvers on all benchmarks from SMT-LIB containing string-integer conver-
+sions. Our experimental evaluation shows that our proposed technique is competitive and on
+many instances even several orders of magnitude faster than the state of the art.

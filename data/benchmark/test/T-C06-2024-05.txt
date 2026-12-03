@@ -1,0 +1,268 @@
+Introduction
+In this paper, we develop new ﬁrst order algorithms for approximately solving the linear program
+min ⟨c, x⟩
+Ax = b ,
+(LP(A, b, c, u))
+0 ≤ x ≤ u ,
+where A ∈ Rm×n, b ∈ Rm, c, u ∈ Rn. We assume that m ≤ n. We use the notation [0, u] = {x ∈
+Rn | 0 ≤ x ≤ u}, and denote the feasible region as PA,b,u := {x ∈ Rn | Ax = b , x ∈ [0, u]}.
+Linear programming (LP) is one of the most fundamental optimization problems with an im-
+mense range of applications in applied mathematics, operations research, computer science, and
+more. While Dantzig’s Simplex method works well in practice, its running time may be exponential
+in the worst case. Breakthrough results in the 1970s and 1980s led to the development of the ﬁrst
+polynomial time algorithms, the ellipsoid method [13] and interior point methods (IPMs) [12]. The
+Simplex method was one of the earliest computations implemented on a computer, and there are
+highly eﬃcient LP solvers available, based on the Simplex and interior point methods.
+Linear programming can also be seen as a special case of more general optimization models: it
+can be captured by various convex programs, saddle point problems, and linear complementarity
+problems. These connections led to the development of new LP algorithms being an important
+driving force in the development of optimization theory.
+In this paper, we focus on ﬁrst order methods (FOMs) for LP. The beneﬁt of FOMs is cheap
+iteration complexity and eﬃcient implementability for large-scale problems. In contrast to IPMs,
+they do not require careful initialization. FOMs are prevalent in optimization and machine learn-
+ing, but they are not an obvious choice for LP for two reasons. First, the standard formulation
+has a complicated polyhedral feasible region, and therefore standard techniques are not directly
+applicable. Second, FOMs usually do not lead to polynomial running time guarantees: this is in
+contrast with IPMs that are polynomial and also eﬃcient in practice.
+Nevertheless, FOMs turn out to be practically eﬃcient for large-scale LPs. In a recent paper
+Applegate et al. [1] use a restarted primal-dual hybrid gradient (PDHG) method based on a saddle
+point formulation.
+Their implementation outperforms the state-of-the art commercial Simplex
+and IPM solvers on standard benchmark instances, and is able to ﬁnd high accuracy solutions to
+large-scale PageRank instances.
+The number of iterations needed to ﬁnd an ε-approximate solution in standard FOMs is typically
+O(1/ε) or O(1/√ε). However, strong convexity properties can yield linear convergence, i.e., an
+O(log(1/√ε)) dependence. No strongly convex formulation is known to capture LP. Despite this,
+there is a long line of work on FOMs that achieve linear convergence guarantees for LP, starting
+from Eckstein and Bertsekas’s alternating direction method from 1990 [5], followed by a variety of
+other techniques, e.g., [1, 2, 9, 10, 14, 21, 22].
+Before discussing these approaches, let us specify the notion of approximate solutions. By a
+δ-feasible solution, we mean an x ∈ [0, u] with ∥Ax−b∥1 ≤ δ∥A∥1. If LP(A, b, c, u) is feasible, we let
+Φ(A, b, c, u) denote the optimum value. A δ-optimal solution satisﬁes ⟨c, x⟩≤ Φ(A, b, c, u)+δ∥c∥∞.
+Our goal will be to ﬁnd a δ-feasible and δ-optimal solution for a required accuracy δ > 0. Diﬀerent
+papers may use diﬀerent norms and normalizations in their accuracy requirement, but these can
+be easily translated to each other.
+The above mentioned works are able to ﬁnd δ-feasible and δ-optimal solutions in running times
+that depend polynomially on log(1/δ), n, and C(A, b, c, u), a constant depending on the problem
+input. In particular, Applegate, Hinder, Lu, and Lubin [2] give a running time bound O(C log(1/δ))
+for restarted PDHG, where C is the Hoﬀman-constant associated with the primal-dual embedding of
+the LP. Recently, for the case when A is a totally unimodular matrix and there are no upper bounds
+u, Hinder [10] bounded the running time of restarted PDHG as O(Hn2.5p
+nzz(A) log(Hm/δ)),
+where nzz(A) is the number of nonzero entries of A, and b, c are integer vectors with ∥b∥∞, ∥c∥∞ ≤
+H.
+However, the constants involved in the running time bound are typically not polynomial in
+the binary encoding length of the input. In this paper, we give the ﬁrst FOM-based algorithm
+with polynomial dependence on log(1/δ), n, a constant ¯κ(XA), and log ∥b∥, log ∥c∥, and log ∥u∥, as
+stated in Theorem 1.1 below. The constant ¯κ(XA) is the max circuit imbalance measure deﬁned
+and discussed below. In particular, it is upper bounded by the maximal subdeterminant ∆(A), but
+it is often much smaller than ∆(A). We have ¯κ(XA) = 1 if A is a totally unimodular matrix. Note
+that the running time depends polynomially on the logarithms of the capacity and cost vectors.
+In contrast, the bound in [10] only applies for the totally unimodular case and the running time is
+linear in ∥b∥∞ + ∥c∥∞.
+We also note that one may always rescale the matrix A to have ∥A∥1 = 1; however, such a
+rescaling may change ¯κ(XA).
+Theorem 1.1. There is an FOM-based algorithm for LP(A, b, c, u) that obtains a solution x that
+is δ-feasible and δ-optimal, or concludes that no feasible solution exists, and whose runtime is dom-
+1 · ¯κ3(XA) log3 ((∥u∥1 + ∥b∥1)nm · κ(XA)∥A∥1/δ)
+␀
+n1.5m2∥A∥2
+inated by the cost of performing O
+␁
+gradient descent updates, where we assume ∥A∥1 ≥ 1. Additionally, our algorithm returns a dual
+solution certifying approximate optimality of the solution in O
+dient descent updates.
+Hoﬀman bounds and quadratic function growth.
+␀
+m∥A∥2 · ¯κ(XA) · log(n∥c∥1/δ)
+␁
+gra-
+The main underlying tool for proving
+linear convergence bounds is Hoﬀman-proximity theory, introduced by Hoﬀman in 1952 [11]. Let
+A ∈ Rm×n, let ∥.∥α be a norm in Rm and ∥.∥β be a norm in Rn. Then there exists a constant
+θα,β(A) such that for any x ∈ [0, u], and any b ∈ Rm, whenever PA,b,u is nonempty, there exists an
+¯x ∈PA,b,u such that
+∥¯x − x∥β ≤ θα,β(A)∥Ax − b∥α .
+To see how such bounds can lead to linear convergence, let us ﬁrst focus on ﬁnding a feasible
+solution in PA,b,u. This can be formulated as a convex quadratic minimization problem:
+min 1
+2∥Ax − b∥2
+s.t.
+x ∈ [0, u] .
+(1)
+This is a smooth objective function, but not strongly convex. Nevertheless, Hoﬀman-proximity
+guarantees that for any x ∈ [0, u] where f(x) := 1
+exists some optimal solution ¯x nearby.
+Nesterov, Necoara, and Glineur [14] introduce various
+2∥Ax − b∥2 is close to the optimum value, there
+relaxations of strong convexity, including the notion of µf-quadratic growth (Deﬁnition 2.3), and
+show that these weaker properties suﬃce for linear convergence.
+Hence, [14] implies that a δ-feasible LP solution can be found by a Fast Gradient Method with
+Restart (R-FGM) in O(∥A∥2 · θ2,2(A) log(m∥b∥1/δ)) iterations. If A is a totally unimodular (TU)
+matrix, the dependence is given by θ2,2(A) ≤ m (see Lemma 3.5).
+To solve LP(A, b, c, u), [14] in eﬀect uses the standard reduction from optimization to feasibility
+by writing the primal and dual systems together. By strong duality, if LP(A, b, c, u) is feasible and
+bounded, then x is a primal and (π, w+, w−) is a dual optimal solution if and only if
+A⊤π + w− − w+ = c ,
+⟨c, x⟩−⟨b, π⟩ +
+Ax = b ,
+x, w−, w+ ≥ 0 .
+u, w+
+= 0 ,
+We can use R-FGM for this larger feasibility problem. However, the constraint matrix M now also
+includes the vectors c, b, and u. In particular, while θ2,2(A) is small for a TU matrix, θ2,2(M) may
+be unbounded, as shown in Section 10.
+Other previous works obtain linear convergence bounds using diﬀerent approaches, but share
+the above characteristics: their running time includes a constant term C(A, b, c, u). For example,
+[5] and [21] use an alternating direction method based on an augmented Lagrangian, and [2] and
+[10] use restart PDHG. The convergence bounds depend not only on the Hoﬀman-constant of the
+system, but also linearly on the maximum possible norm of the primal and dual iterates seen during
+the algorithm.
+1.1
+Our approach
+We present an algorithm in the FOM family with polynomial dependence on log(1/δ), n, m, log ∥u∥,
+log ∥b∥, log ∥c∥ and a constant C(A) only dependent on A. Our algorithm repeatedly calls R-FGM,
+described in [14], on a potential function of the form
+Fτ (x) := 1
+1
+2(max{0, ⟨ˆc, x⟩− τ})2 +
+∥Ax − b∥2
+2 ,
+(3)
+2∥A∥2
+1
+for a suitably chosen parameter τ ∈ R, and a modiﬁed cost function ˆc. If we use ˆc = c/∥c∥∞, and
+τ is slightly below the optimum value, then one can show that a near-minimizer x of Fτ (x) is a
+near optimal primal solution to the original LP, and moreover, we can use the gradient ∇Fτ (x) to
+construct a near-optimal dual solution to the problem.
+Thus, one could ﬁnd a δ-approximate and δ-optimal solution to LP(A, b, c, u) with log(1/δ)
+dependence by doing a binary search over the possible values of τ, and running R-FGM for each
+guess. This already improves on the parameter dependence, however, it still involves a constant
+C(A, c). One can formulate the minimization of Fτ (x) in the form (1); the constraint matrix also
+includes the vector ˆc. The resulting Hoﬀman constant can be arbitrarily worse than the one for
+the original system.
+To overcome this issue, we instead deﬁne ˆc as an ε-discretization of c/∥c∥∞. We show that the
+Hoﬀman constant remains bounded in terms of the Hoﬀman constant of the feasibility system and
+a suitably chosen ε > 0. Now, for the appropriate choice of τ, a near-minimizer of Fτ (x) only gives
+a crude approximation to the original LP: the error depends on the discretization parameter ε,
+and to keep the Hoﬀman constant under control we cannot choose ε very small. Nonetheless, the
+dual solution obtained from the gradient contains valuable information. For certain indices i ∈ N,
+using primal-dual slackness, one can conclude x∗
+i ≈ 0 or x∗
+i ≈ ui for an optimal solution x∗ to the
+original LP. We ﬁx all such xi to 0 or ui, respectively, and recurse. Even if we not ﬁnd any such xi,
+we make progress by replacing our cost function by an equivalent reduced cost with the ℓ∞ norm
+decreasing by at least a factor two.
+To summarize: our overall algorithm has an outer loop that gradually ﬁxes the variables to the
+upper and lower bounds, and repeatedly replaces the cost by a reduced cost. In the inner loop, we
+call R-FGM in a binary search framework that guesses the parameter τ. We note that while R-FGM
+is run on a number of systems, the total number of these systems is logarithmically bounded in
+1/δ and the input parameters. Moreover, besides the ﬁrst order updates, we only perform simple
+arithmetic operations: based on the gradient, we eliminate a subset of variables and shift the cost
+function. On a high level, our algorithm is a repeatedly applied FOM, where after each run, we
+‘zoom in’ to a ‘critical’ part of the problem based on what we learned from the previous iteration.
+Circuit imbalance measures and proximity
+The key parameters for our algorithm are circuit
+imbalance measures.
+For a linear space W ⊆ Rn, an elementary vector is a support minimal
+nonzero vector in W. The (fractional) circuit imbalance measure κ(W) is the largest ratio between
+the absolute values of two entries of an elementary vector. If W is a rational space, then every
+elementary vector can be rescaled to have integer entries; and the max circuit imbalance measure
+¯κ(W) is the smallest integer k such that all elementary vectors can be scaled to have integer
+entries between −k and k. For a matrix A, we also use κ(A) = κ(ker(A)) and ¯κ(A) = ¯κ(ker(A)).
+We give a more detailed introduction to these measures in Section 3.
+We deﬁne the subspace
+XA = ker(A| − Im); thus, (v, −Av) ∈XA for any v ∈ Rn.
+Circuit imbalances play two roles in our algorithm. First, they are used to bound the number
+of iterations of R-FGM. The circuit imbalance measure of XA gives the Hoﬀman-proximity bound
+θ1,∞(A) ≤ κ(XA) (see Lemma 3.5). To bound the number of iterations in R-FGM, we need a
+Hoﬀman bound—equivalently, a circuit imbalance bound—for a matrix representation of (3); this
+matrix B arises by adding an additional row containing ˆc to the matrix A. For this, we need to use
+the max circuit imbalance measure ¯κ(XA); we can show κ(XB) ≤ 2m · ¯κ2(XA)/ε. Remember that
+the ε comes from ˆc, which is an ε-discretization of c/∥c∥∞.
+The second role of κ(XA) is for the variable ﬁxing argument in the outer loop of the algorithm.
+Recall that the inner loop returns a near optimal primal solution with respect to the rounded cost,
+as well as a near optimal dual solution derived from the gradient of the potential function. We
+would like to infer that variables with a large positive or negative dual slack can be rounded to the
+lower or upper bounds. To make such an inference, the rounding accuracy ε needs to be calibrated
+to κ(XA). The larger κ(XA) is, the more reﬁned the rounding needed to obtain such guarantees.
+Guessing the condition numbers.
+Our algorithm requires explicit bounds on the circuit imbal-
+ance measures both in the inner and outer loops. However, the circuit imbalance measures cannot
+be approximated even within an exponential factor unless P = NP (see Section 3.1). Similar issues
+arise in several algorithms that rely on condition numbers. In particular, R-FGM in [14] explicitly
+requires a bound on the Hoﬀman constant to determine the step-length; it does not address how
+such a bound could be obtained.1
+We circumvent this problem by using a simple doubling guessing procedure: starting with the
+guess ˆκ = 1, we run the algorithm. Either it succeeds, or otherwise we restart after doubling the
+guess ˆκ. The asymptotic running time is the same as when the circuit imbalance value is known.
+The only nontrivial issue is checking whether we succeeded; this can be done by running a ﬁnal
+dual feasibility algorithm.
+We note that the algorithm may succeed even if ˆκ is much better than the actual ¯κ(XA) value.
+In fact, the guessing procedure is a natural heuristic. We initially start with a crude discretization
+strategy to guess variable ﬁxings from the outputs of R-FGM. In the event this leads to an infeasible
+or suboptimal solution, we restart after increasing the accuracy.
+1.2
+Related work
+We recall that an LP algorithm is strongly polynomial if it only uses basic arithmetic operations
+(+, −, ×, /) and comparisons, and the number of such operations is polynomial in the number of
+variables and constraints.
+Further, the algorithm must be in PSPACE, that is, the size of the
+numbers appearing in the computation must remain bounded in the input size.
+The existence
+of a strongly polynomial algorithm for LP is on Smale’s list of main challenges for 21st century
+mathematics [16].
+The variable ﬁxing idea in our algorithm traces its roots to Tardos’s strongly polynomial al-
+gorithm for minimum-cost circulations. The same idea was extended by Tardos [18] to obtain a
+1However, the same paper shows that standard projected gradient also converges linearly albeit at a slower rate,
+and does not require knowing this constant.
+poly(n, log ∆(A)) time algorithm for ﬁnding an exact solution to LP(A, b, c, u) for an integer con-
+straint matrix A ∈ Zm×n with largest subdeterminant ∆(A). This running time bound is strongly
+polynomial for ‘combinatorial LPs’, that is, LPs with all entries being integers of absolute value
+poly(n).
+We note that κ(A) ≤ κ(XA) ≤ ¯κ(XA) ≤ ∆(A) for an integer matrix A.
+Dadush et al. [4]
+strengthened Tardos’ result by replacing ∆(A) by κ(A), and removing all integrality-based argu-
+ments, and obtained a poly(n, log κ(A)) running time bound. The algorithm is of black-box nature,
+and can use any LP solver; an exact optimal solution can be found by running nm LP-solvers to
+accuracy δ = 1/poly(n, log κ(A)).
+Our algorithm uses variable ﬁxing in a diﬀerent manner, giving a robust extension to the
+approximate setting. Our end goal is not an exact optimal solution, but rather an approximate one
+(that could serve as an input for the black-box algorithm [4]). The approximate solution obtained
+from the FOM in the inner loop has weaker guarantees. Tardos [18] also uses subproblems with a
+similarly rounded cost function, but requires exact feasibility, which cannot be obtained from an
+FOM.
+For this reason, we obtain weaker guarantees, and may ﬁx to 0 variables that are small but
+positive in all optimal solutions. However, this is acceptable if we are only aiming for an approximate
+solution. On the positive side, we only need a logarithmic number of executions of the outer loop,
+in contrast to nm in [4, 18]. This is because for us it is already suﬃcient progress to decrease the
+norm of the reduced cost, even if we cannot ﬁx any variables.
+A poly(n, log κ(A)) running time for LP can also be achieved by a special class of ‘combinatorial’
+interior point methods, called Layered Least Squares (LLS) IPMs. This class was introduced by
+Vavasis and Ye [20]. The parameter dependence was on the Dikin–Stewart–Todd condition measure
+¯χ(A), but [3] observed that the two condition numbers are close to each other. Further, they gave
+a stronger LLS IPM with running time dependent on the optimal value κ∗(A) of κ(A) achievable
+by column rescaling. We refer the reader to the survey [6] for further results related to circuit
+imbalances and their uses in LP, including also diameter and circuit diameter bounds.
+We also note that Fujishige et al. [7] recently gave a poly(n, κ(A)) algorithm for the minimum
+norm point problem (1) by combining FOMs and active set methods. Their algorithm terminates
+with an exact solution; on the other hand, it also uses projection steps that involve solving a system
+of linear equations. Thus, it is not an FOM; moreover, it is not applicable for optimization LP.
+We let [n] = {1, 2, . . . , n}. For a vector x ∈ Rn, let supp(x) = {i ∈ [n] | xi̸ = 0}
+Notation.
+denote its support. For A ∈ Rm×n, let Ai denote the i-th column of A. We use the norm ∥A∥1 =
+Pm
+maxj∈[n]
+i=1 |aij|, and the spectral norm ∥A∥2. We normalize the input matrix so that ∥A∥1 ≥ 1.
+For a linear subspace W ⊆ Rn, we let W ⊥ ⊆ Rn denote the orthogonal complement.
+Overview.
+The remainder of the paper is structured as follows. In Section 2, we discuss pre-
+liminaries regarding the convergence guarantees of R-FGM [14]. In Section 3, we discuss further
+preliminaries regarding circuit imbalances, proximity and how to use them algorithmically. In Sec-
+tion 4, we provide a more detailed overview of our main ideas including formal statements, and
+then, in Section 5, we present our algorithm in detailed pseudo-code and prove Theorem 1.1. Sec-
+tion 6 contains proofs related to the crucial proximity results of Section 4. We prove the results
+of Section 5 for the outer and inner routines in Sections 7 and 8, respectively. Proofs related to
+certifying the success of our algorithm, which we need for guessing the circuit imbalances, are con-
+tained in Section 9. Finally, in Section 10, we provide an example showing that a simple self-dual
+embedding can blow up the Hoﬀman constant, serving as a motivation for our work.

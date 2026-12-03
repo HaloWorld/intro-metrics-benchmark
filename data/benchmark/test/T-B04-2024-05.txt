@@ -1,0 +1,40 @@
+Introduction
+NL2SQL enables users to ask questions using natural language with no or little
+knowledge of SQL query composition or database schema details [1], [5], [4]. It provides
+analysis flexibility for non technical business analysts and has started to be adapted as
+a feature for BI applications. Over the years, multiple benchmarks have been proposed
+to evaluate NL2SQL models [12], [13]. However, the question types, data schemas
+and sample database contents of these benchmarks are not designed for common BI
+scenarios. For example, the WikiSql [13] benchmark mostly contains factual questions
+over Wikipedia and each query is executed on a single table. In addition, widely used
+performance measures in NL2SQL evaluate only the match rate of queries as either
+a perfect match or a no match. These performance measures overly penalize partial
+matches that may still contain valuable information for the BI analysts.
+NL2SQL can be considered as a use case for no-code software development. No-code
+is an approach in software development aimed at removing the need for manual coding
+This work is partly funded by the ADAPT Research Centre for AI-Driven Digital Content Technology,
+which is funded by Research Ireland through the Research Ireland Centres Programme and is co-funded
+under the European Regional Development Fund (ERDF) through Grant 13/RC/2106 P2.
+[10] [2]. The no-code approach seeks to improve efficiency in organizations by replacing
+manual coding requirements during various stages of software development with fea-
+tures that do not require coding. This approach also provides secondary efficiency bene-
+fits by enabling domain experts to apply their knowledge without relying on developers.
+NL2SQL can be regarded as a no-code service for interfacing with databases, poten-
+tially replacing repetitive manual dashboard-building tasks and thereby empowering
+end users while improving efficiency. By transitioning the database interface from SQL
+to natural language, NL2SQL enables the creation of a pipeline for other data services
+using its output, such as automated dashboards, chatbots, and data visualization tools.
+In this paper, we propose a new benchmark named BIS to evaluate NL2SQL
+models focusing on common questions and database schemas observed in BI scenarios.
+Our contributions can be summarized as follows: 1) We describe the shortcomings of
+the existing benchmarks and evaluation metrics for NL2SQL models in BI scenarios;
+2) We propose a new benchmark with two novel evaluation metrics (semantic query
+similarity and result similarity) to address the shortcomings.
+The rest of the paper is organized as follows: In Section 2, we discuss the common
+challenges of existing NL2SQL benchmarks for business intelligence query scenarios.
+In Section 3, we outline the major categories of business intelligence queries com-
+monly used in our organization. In Section 4, we provide a description of the dataset,
+including its download instructions and usage guidelines. In Section 5, we propose two
+novel accuracy metrics that assess the partial similarity of queries to evaluate model
+performance more realistically. Finally, we conclude the paper with a discussion on
+ethics and data protection, as well as the limitations of the current benchmark.

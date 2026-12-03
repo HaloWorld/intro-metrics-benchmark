@@ -1,0 +1,61 @@
+I. INTRODUCTION
+Small and Medium Enterprises (SMEs) tend to keep
+encountering technological barriers [1] [2] [3] [4] in their
+quest to discover and adopt new creative technologies (CTs)
+[5], and trying to become more visible with new generations
+of social media and visibility skills [6] [7]. Current technical
+challenges do include, e.g., the accessibility of AI [8] and
+other innovative tools with proper SME specific features [9],
+the challenge [10] of managing large amounts of data due to
+insufficient digital tools [11] [12], and the need for new skills
+in the digital transition from asset to knowledge company
+[13] [14] and fleet level data & asset management [15].
+However, the potential of CTs, including AI-based image
+[16], audio [17], video generation [18], ideation support and
+front-end innovation enhancements [19], data analyses [20],
+data segmentation support [21], and understanding of
+complex data, sensor technologies [22] and virtual assistants,
+to revolutionize SMEs' operations is immense [23]. These
+I. Sosunova is with the Lappeenranta–Lahti University of Technology
+LUT, Software Engineering department, Lappeenranta, Finland
++
+V. Hasheela is with University of Namibia, Windhoek, Namibia
+A.Happonen is with the Lappeenranta–Lahti University of Technology
+LUT, Software Engineering department, Lappeenranta, Finland
+technologies do not just enhance SMEs' efficiency [23] but
+also boost their competitiveness and cut costs [24] [25]. By
+automating [26] routine tasks, anomaly detection [27],
+facilitating
+data-driven
+decisions,
+and
+fostering
+the
+development of innovative products and services, AI-based
+and robotization [26] & virtualization based technologies can
+usher in a new era of digital designs [28], sustainability [29]
+and productivity for SMEs [11]. With modern AI solutions
+exceptional pattern detection capabilities, more intelligent
+decision support system can also be generated [30].
+This paper presents the Creative Technologies Decision
+Support System (CT DSS), which offers potential new
+innovative approaches to identifying challenge/problem/skill-
+building needs for SMEs. DSS empowers SMEs to make
+informed decisions about technology adoption [31] [32] and
+reduce complexations working with intelligent devices [33].
+Providing relevant information about CTs enables SMEs to
+achieve their current goals (such as operational efficiency,
+employee productivity, brand promotion, and advertising),
+identify new opportunities, improve performance, enhance
+competitiveness, and adapt to changing market conditions.
+The CT DSS puts the power of technology adoption [34] in
+the hands of SMEs, allowing them to shape their own digital
+transformation journey, and be more efficient in knowledge
+utilization collaborations [35] [36]. Our novel CT DSS has
+two modes: minimal and expert. It has six main stages,
+available in the expert mode: 1) DSS Guide, 2) Company
+Description, 3) Goals to achieve using modern technical
+solutions and tools, 4) Focusing goals (specified goals in the
+previously selected goal areas), 5) Recommended Creative
+Technologies (CT descriptions, Company risks, CT Tools),
+and 6) Feedback.

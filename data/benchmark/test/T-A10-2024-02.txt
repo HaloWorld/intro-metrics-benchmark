@@ -1,0 +1,102 @@
+I. INTRODUCTION
+Modern commercial-off-the-shelf (COTS) multicore proces-
+sors are equipped with sophisticated memory hierarchies that
+support a high degree of memory-level parallelism (MLP).
+Because memory accesses often take significantly longer than
+actual computation, enabling high MLP across all levels of the
+memory hierarchy is crucial for achieving high performance
+in modern multicore architectures.
+To facilitate high MLP, shared last-level caches (LLCs) are
+often organized into multiple banks that can be independently
+accessed in parallel. For instance, the LLC of the ARM
+Cortex-A72 processor has two independent tag banks, each
+of which is further divided into four data banks [1]. Such a
+multi-bank cache design maximizes parallelism and through-
+put in accessing the cache, and is widely adopted in high-
+performance multicore architectures [1]–[5], including those
+that are used in safety-critical embedded real-time systems in
+automotive and aviation domains [6], [7].
+*This work was conducted while affiliated with the University of Kansas.
+Mohammad Alian*
+Heechul Yun
+Cornell University
+University of Kansas
+Ithaca, New York USA
+Lawrence, Kansas USA
+malian@cornell.edu
+heechul.yun@ku.edu
+While most prior work on shared cache for real-time
+systems has focused on cache space partitioning, multiple
+studies have shown that partitioning cache space alone does
+not guarantee temporal isolation in accessing the cache [8]–
+[12]. In particular, it has been shown that the performance of
+a multi-bank cache can degrade significantly when requests
+to the cache are unevenly distributed across the banks. In
+the worst-case scenario, when all requests are concentrated
+on a single cache bank, severe contention can arise. Such
+bank conflicts can disrupt the system’s temporal predictability
+and be leveraged as cache bank-aware denial-of-service (DoS)
+attacks [12].
+To mitigate shared cache bank contention, the prior
+study [12] suggested a software-based cache bandwidth throt-
+tling approach as a potential solution, which is based on
+MemGuard [13] and uses hardware performance counters to
+monitor and regulate the LLC access bandwidth of the offend-
+ing cores (those that generate excessive parallel requests to the
+LLC). However, such a software-based bandwidth throttling
+solution severely impacts the performance of the throttled
+cores. To provide sufficient isolation for the protected real-
+time task, it reportedly incurs up to 300× slowdown of the
+throttled tasks [12], which may be unacceptable overhead for
+many applications. While hardware-based memory bandwidth
+throttling solutions [14]–[16], if used for LLC bandwidth throt-
+tling, can potentially reduce the overhead of software-based
+throttling, their effectiveness is still fundamentally limited
+because they are not aware of cache banks when regulating
+bandwidth, which makes them overly pessimistic.
+In this paper, we propose per-bank bandwidth regulation of
+shared LLCs for predictable and efficient use of the shared
+cache in multicore SoCs for real-time systems. Our approach
+is motivated by the observation that the worst-case bank
+contention arises when cache accesses are concentrated on a
+single cache bank rather than distributed across the banks.
+As such, instead of throttling bandwidth to the entire shared
+LLC, we apply bandwidth throttling on a per cache-bank basis
+to only throttle accesses when there is a bank conflict. This
+effectively multiplies the permissible cache access bandwidth
+of best-effort tasks without compromising the isolation benefits
+of bandwidth throttling to the protected real-time tasks.
+We implement the proposed per-bank throttling capability as
+an extension to an open-source hardware memory bandwidth
+regulator [16] on a RISC-V system-on-chip (SoC) platform us-
+ing Xilinx UltraScale+ VCU118 FPGA [17] and FireSim [18].
+We evaluate the effectiveness of the proposed approach in
+providing temporal isolation to the real-time victim tasks
+in the presence of cache bank-aware DoS attacks. We then
+demonstrate the efficiency benefits of per-bank regulation
+over prior approaches that throttle the aggregate bandwidth
+of all banks globally. We show that per-bank regulation can
+effectively protect victim tasks from the attack while providing
+best-effort tasks with up to a 3.66× performance improvement
+over the prior bank-oblivious regulation scheme.
+In summary, we make the following contributions:
+• We propose per-bank bandwidth regulation on shared
+LLC to effectively and efficiently defend against potential
+cache bank contention attacks (regardless of whether
+malicious or benign).
+• We present a prototype hardware design, which can
+be integrated into any RISC-V SoC that supports the
+standard TileLink interconnect, and analyze its ability to
+prevent cache bank-aware DoS attacks.
+• We implement our design on a realistic cycle-exact,
+FPGA-accelerated full-system simulator, and evaluate its
+performance improvements over prior bank-oblivious reg-
+ulation approaches. We also provide our design as open-
+source*.
+The remainder of the paper is organized as follows. Sec-
+tion II provides the necessary background. Section III defines
+the threat model. Section IV motivates the need for per-
+bank regulation. We present our proposed per-bank regulation
+design in Section V and the evaluation results in Section VI.
+We discuss related work in Section VII and conclude in
+Section VIII.

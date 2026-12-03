@@ -1,0 +1,129 @@
+INTRODUCTION
+Transport Layer Security (TLS) has been the most predominant
+protocol for malware command and control (C2) communications
+at least since 2021, with a report from Sophos News stating that
+TLS was used in 45.7% of malware’s outbound communications [26].
+According to WatchGuard, TLS was used by 55% of malware in the
+fourth quarter of 2023 [36], and in the first quarter of 2023, this
+number reached peaks of 96.4% [35]. Malware’s adoption of TLS
+is linked to their operators’ attempts to conceal communications.
+Since TLS encrypts communication payloads, it generally prevents
+malware detection and Intrusion Detection Systems (IDS) from
+conducting deep packet inspection to determine the traffic’s true
+nature. Moreover, C2 traffic making use of TLS can now more easily
+blend in with an overwhelming portion of legitimate Internet traffic.
+Nevertheless, some detection methods still provide the ability to
+detect C2 traffic within TLS connections. Some detection methods
+resorted to simple rules based on plaintext information. Examples
+include IP blocklisting, widely used for spam prevention [20] and
+malware detection, but also certificate blocklisting [27], which took
+advantage of server certificates being openly exchanged in TLS up
+until version 1.2. Other methodologies propose traffic classifica-
+tion based on metadata. One example is certificate analysis, e.g.,
+checking if certificates are self-signed, their validity dates, or the
+domain present in their Common Name [34]. A different example
+includes machine-learning classifiers trained on multiple character-
+istics of TLS connections, such as sequences of packet lengths [42]
+and inter-arrival times, TLS extensions and parameters [45], con-
+textual information [6], host behavior [25], or certificate and first
+application data packet lengths [56].
+However, the Internet has been moving to TLS 1.3, as well as
+adopting Encrypted Client Hello (ECH), and DNS over TLS (DoT)
+or HTTPS (DoH), which erode the effectiveness of existing detec-
+tion techniques for TLS-encrypted C2 traffic. TLS 1.3 communica-
+tions now use a revised handshake protocol and TLS record format,
+changing the typical record sequence and hiding record types and
+contents early on in the handshake process. Most of the handshake
+is now encrypted, including server certificates, hindering common
+C2 traffic detection methods. Nonetheless, despite the introduc-
+tion of an encrypted handshake, TLS 1.3 metadata like TLS record
+sizes and timings can still be analyzed. This raises the central re-
+search question tackled by this paper: can TLS 1.2 C2 traffic detection
+methodologies be adapted to TLS 1.3 flows?
+To account for the upcoming loss of information, modern IDS ap-
+proaches have considered detection techniques that can potentially
+be applied to both TLS versions. These rely only on a subset of fea-
+tures (e.g., packet lengths) that will remain available in TLS 1.3 [25].
+However, since certificate information, handshake and alert-related
+messages, and general application behavior are all sent intertwined
+in encrypted format, it is difficult to ensure that a traffic classifier
+trained on TLS 1.2 traffic can be directly applicable to TLS 1.3 traffic.
+This paper builds on the insight that certificate sizes and appli-
+cation behavior patterns can be reasonably inferred. Indeed, even
+if partly encrypted, the TLS handshake protocol follows a fixed
+sequence of exchanged messages and a well-behaved structure. As
+such, one should be able to infer certificate sizes from the observed
+encrypted data records, and isolate application data record sizes
+from other encrypted messages, both within low margins of error.
+We present two novel, complementary techniques for inferring
+information from TLS 1.3 flows, and two classifiers based on said
+information: certificate size, and patterns in application behavior.
+Certificate size classification relies on a common characteristic of
+earlier C2 traffic transmitted via TLS 1.2, in which the connections
+rely on short, self-signed certificates. This is a correlation that
+can be expected to be directly transposed to TLS 1.3, as malware is
+commonly used in an off-the-shelf manner by script kiddie attackers,
+a prevalent and ever-increasing threat to modern systems [16]. We
+propose a method to infer the size of the exchanged certificate
+in TLS 1.3 connections, by analyzing the sizes of the first server-
+to-client records in light of the TLS 1.3 Handshake protocol; and
+C-Cert, a binary C2 traffic classifier based on this single feature.
+Alternatively, we demonstrate that C2 traffic has a distinct ap-
+plication behavior, with specific payload lengths in the initially
+exchanged messages. This is a correlation that would persist even
+if countermeasures to C-Cert were to be employed – e.g. artifi-
+cially increasing certificate sizes. Avoiding it would require more
+considerable technical expertise, as it would entail fundamentally
+changing malware code to modify its communication patterns. We
+propose a method to isolate application behavior in TLS 1.3 flows,
+and C-Behav, a C2 classifier based on application data. Behavior
+isolation is based on identifying and discarding presumable Hand-
+shake and Alert messages from in-between TLS 1.3 application data.
+The classifier, trained on application data extracted from TLS 1.2,
+can then classify TLS 1.3 sequences using our extraction method.
+We validate the effectiveness of our TLS 1.3 classifiers by devising
+multiple experiments across different datasets we sourced both from
+public repositories and from in-house traffic captures collected by
+ourselves. In these experiments, we trained our classifiers resorting
+to TLS 1.2 traffic only, and attempted to classify a set of samples
+comprised of benign and malicious TLS 1.3 traffic. Since real-world
+traffic is unbalanced towards benign traffic, we train our classifiers
+under similar settings and highlight that a “good” classifier must
+necessarily achieve a high true negative rate (TNR) to minimize
+false alerts and become practical as part of an IDS.
+Our results revealed that in two datasets of legitimate TLS 1.3
+traffic – one public, one collected in-house – C-Cert was able to
+achieve a true negative rate of 99.48% and 99.91%, respectively,
+while achieving true positive rates (TPR) of 100% on our TLS 1.3 C2
+traffic. Similarly, a validation of the C-Behav classifier resulted in
+a TNR of 99.42% and 99.78% in the same datasets, while achieving
+a TPR of 93.87%. We also evaluate both classifiers’ performance
+when dealing with TLS 1.3 C2 traffic produced by malware that
+artificially increases certificate sizes to avoid detection. Our results
+show that while this practice severely impairs the predictions of
+C-Cert, the predictions of C-Behav remain largely unaffected, still
+achieving high TNR values (over 93%) on such traffic.
+To further assess the feasibility of our classifiers, we extended
+our evaluation through the analysis of a novel dataset comprising
+TLS traffic collected within a real university campus network. This
+dataset contains roughly 10 million unlabeled TLS flows, more
+than half being TLS 1.3. In this dataset, C-Cert (resp. C-Behav)
+identified 99.13% (resp. 96.35%) of all TLS 1.3 flows as benign. While
+we cannot assess the actual TNR of the classifiers because we cannot
+be sure of which TLS flows are indeed C2 or non-C2, our results
+suggest that multiple flows predicted as C2 traffic do include several
+suspicious domains. Interestingly, an IP address associated with C2
+activity over TLS 1.3 (as predicted by our classifiers) was at first not
+perceived as malicious upon lookup on VirusTotal [40], but after
+a few days this same IP address was (and is currently) established
+to be associated with malicious activity. This demonstrates the
+capability of our approaches to identify C2 traffic in the wild.
+To summarize, this paper features the following contributions:
+• Two novel techniques for TLS 1.3 certificate size inference and
+application behavior isolation, as well as two new TLS traffic
+classifiers that use the features extracted by these techniques.
+• Two “in-house” datasets of legitimate (>500K flows) and C2
+traffic (>790K flows) using two TLS versions.
+• A “real-world” unlabeled dataset of TLS 1.2 and TLS 1.3 traffic
+(>10M flows) collected within a university network.
+Our classifiers, datasets and experiments are open-source [47].

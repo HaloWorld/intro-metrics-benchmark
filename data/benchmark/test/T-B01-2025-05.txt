@@ -1,0 +1,96 @@
+I. INTRODUCTION
+Data-intensive scientific applications increasingly consider
+I/O performance a critical concern in high-performance com-
+puting (HPC) platforms [15]. Although new storage technolo-
+gies (e.g., NVM SSD [17, 45]), complex storage tiers (e.g.,
+burst buffer [21]), and various I/O optimization strategies [5,
+8, 30] have steadily enhanced overall HPC I/O bandwidth, I/O
+contention and interference among concurrent applications in
+shared HPC storage still affect the performance of individual
+applications [7, 23]. When the affected applications have
+already been allocated substantial computational resources,
+this interference can significantly reduce overall system uti-
+lization. In practice, it is not uncommon to see a small job
+congests the entire storage system by issuing excessive I/O
+requests (i.e., bandwidth hogging). To prevent such deliberate
+or unintended workloads from consuming a disproportionate
+share of I/O resources and hindering other applications, HPC
+storage systems must ensure that I/O bandwidth is allocated
+proportionally based on observed I/O demands and allocated
+computational resources.
+Guarding I/O bandwidth for applications fundamentally
+involves monitoring and controlling their I/O activities. Ex-
+tensive research has been conducted in this area [4, 12, 16,
+20, 28, 39, 43, 47]. Some of the earlier approaches employed
+fair sharing queuing techniques like SFQ [10] and its exten-
+sions [18, 44, 48] to proportionally allocate I/O bandwidth
+across different streams. However, in highly concurrent envi-
+ronments like distributed and parallel storage systems, SFQ
+can lead to unfair scheduling and prolonged wait times [18].
+Modern HPC parallel file systems instead typically utilize
+token bucket methods to manage the I/O bandwidth of various
+applications [28, 32, 38]. For instance, Lustre employs the To-
+ken Bucket Filter (TBF) mechanism to regulate I/O bandwidth
+and prioritize access to the Lustre file system [2]. TBF operates
+by associating each client or user with a “bucket” filled with
+tokens that represent the permission to execute I/O operations.
+Tokens are consumed as data is read or written, and the bucket
+is refilled at a predefined rate.
+However, standard token bucket methods are not work-
+conserving, which can result in low storage server utilization
+during bursty I/O patterns, a typical behavior of many HPC
+applications [3, 22]. Burst I/Os require the token bucket
+filter to dynamically adapt to fluctuations in I/O activity.
+When applications are not I/O-intensive, tokens should not be
+wasted, and storage servers should not remain idle. Conversely,
+when applications generate bursty I/O, more tokens should be
+allocated—if there is no significant competition for storage
+resources—allowing applications to utilize the available band-
+width proportionally to their needs.
+We argue that the goal of guarding I/O bandwidth in HPC
+platforms is not solely about enforcing strict proportional
+bandwidth limits for each application. Equally important is
+maximizing the overall performance and utilization of the
+storage servers. For example, an application should be allowed
+to use all available I/O bandwidth when no other applications
+are actively performing I/O, even if this exceeds the propor-
+tion it is allocated. Similarly, if an application is unable to
+fully utilize its proportional bandwidth due to inefficient I/O
+patterns (e.g., small random I/Os), the remaining bandwidth
+Fig. 1: Lustre Token Bucket Filter (TBF) Mechanism.
+should be made available to other applications adaptively to
+optimize the use of the storage system.
+In this study, we introduce AdapTBF, a decentralized band-
+width control mechanism based on the Token Bucket Filter
+(TBF) framework, designed to manage and safeguard the I/O
+bandwidth of HPC applications on each storage server. The
+core objective of AdapTBF is to ensure that an application’s
+I/O bandwidth is proportional to its allocated computational
+resources (e.g., compute nodes) on each storage server, while
+simultaneously maintaining high I/O efficiency and maximiz-
+ing the utilization of the storage server.
+The key innovation of AdapTBF is its adaptive token-
+borrowing mechanism, which ensures per-application I/O
+bandwidth is managed in a work-conserving manner. We de-
+veloped a prototype of AdapTBF based on Lustre file system,
+leveraging its token bucket filter mechanism. Extensive evalua-
+tions were conducted on CloudLab clusters [6] using synthetic
+I/O workloads derived from real-world scenarios. The results
+show that AdapTBF effectively safeguards I/O bandwidth,
+ensuring appropriate bandwidth shares where feasible, while
+maintaining high utilization of the overall storage system. The
+main contributions of this research are two-fold:
+• Propose a new adaptive token-borrowing mechanism to
+extend the existing token bucket filter framework, en-
+abling local I/O bandwidth control in a work-conserving
+manner.
+• Implement the adaptive token-borrowing mechanism on
+the Lustre file system and evaluate its efficiency across a
+wide range of scenarios.
+The rest of this paper is organized as follows: Section II
+presents the background and challenges for this research
+study. We introduce TBF mechanism in Lustre and its issues.
+Section III introduces the detailed design and implementation
+of AdapTBF. Section IV describes the evaluation and results of
+this study. We conclude our study and discuss possible future
+work in Section VI.

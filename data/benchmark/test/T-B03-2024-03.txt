@@ -1,0 +1,282 @@
+Introduction
+Pseudorandomness is one of the most fundamental notions in cryptography. Prominent examples
+include pseudorandom generators (PRG) [HILL99], pseudorandom functions (PRF) [GGM86], and
+pseudorandom permutations (PRP) [LR88], which play a crucial role in various constructions in
+cryptography and beyond. Let us consider the concept of PRP, which is quite analogous to the
+object at the focus of this work. If we consider the class of all permutations {0, 1}n →{0, 1}n,
+a random function from this class requires an exponential number of random bits to specify, and
+requires an exponential-size circuit to evaluate (and invert). A PRP is a distribution that can be
+sampled using a polynomial number of bits, known as the seed.1 Furthermore, given the seed s, it is
+possible to evaluate and invert the associated permutation πs in polynomial time. The crucial point
+is that any polynomial time process cannot distinguish between an interaction with a permutation
+πs for a random seed s, and an interaction with a completely random permutation. It has been
+established [HILL99, GGM86, LR88] that PRG, PRF and PRP can all be constructed given the
+existence of one-way functions: the most basic (classical) cryptographic primitive. Furthermore,
+this connection is true even if we consider a quantum (polynomial-time) adversary [Zha12,Zha16].
+In the context of quantum computing and quantum cryptography, Ji Liu and Song [JLS18]
+(henceforth JLS) proposed to study pseudorandomness of quantum objects.
+In particular, the
+deﬁned the notion of pseudorandom quantum states (PRS) which are n-qubit states which are (in-
+distinguishable from) Haar random n-qubit states, even with arbitrary polynomial-time interaction
+with a polynomial number of copies of the pseudorandom state. The notion of PRS has been the
+subject of extensive study since [BS19,BS20,BCQ23,AGQY22,BBSS23,GTB23,JMW23].
+Another object proposed by JLS is that of pseudorandom unitaries (PRU). Similarly to PRP,
+these should allow to evaluate and invert a unitary given a seed of polynomially many random
+bits, while being computationally indistinguishable from a random Haar unitary given arbitrary
+polynomial time interaction. Contrary to PRS, JLS presented constructions of a PRU, but were
+unable to prove their security. To date, it is still unknown how to construct PRU with a security
+proof under any known cryptographic assumption.
+Recently, some partial progress has been made towards a construction of PRU. Namely, several
+works introduced families of unitaries with polynomial seeds and eﬃcient evaluation, but falling
+short on pdeudorandomness. Lu, Qin, Song, Yao, and Zhao [LQS+23] introduced the notion of
+Pseudorandom State Scramblers (PRSS), which are unitaries that are only proven to act pseudo-
+randomly on an arbitrary single input state with arbitrary polynomial multiplicity. Namely, any
+number of copies of the output on one particular input are pseudorandom. Ananth, Gulati, Kale-
+oglu, and Lin [AGKL23] introduced the notion of Pseudorandom Isometries (PRI), which are not
+unitary since their output is longer than their input (and the security of the constructions hinges
+on this property). They proved security of the PRI property for the case of a single input, a poly-
+nomial number of Haar-random inputs, or for an inputs which are a subset of computational basis
+elements (all with arbitrary polynomial multiplicity). The works of [LQS+23, AGKL23] mention
+a number of applications for the primitives that they deﬁned, including multi-copy security for
+quantum public-key encryption.
+Interestingly, the constructions in [LQS+23, AGKL23] are real-valued.
+Namely, the unitary
+1In a formal deﬁnition, one has to address the subtlety of whether “eﬃciency” is deﬁned with respect to the input
+length n, or with respect to some “security parameter”. This distinction does not matter for our current discussion,
+and we will point out when it does down the line.
+family consists of unitaries with only real values.2 In contrast, Haug, Bharti, and Koh [HBK23]
+showed that full PRU security cannot be achieved in this way. This is done by observing that if
+U is real valued, then U ⊗ U acts as identity on the maximally entangled state, whereas this is
+very far from being the case if U is a random unitary. Therefore, if we consider adversaries that
+are allowed to make entangled queries to the unitary, then it is impossible to construct real-valued
+pseudorandom unitaries. Indeed, very recently, and concurrently and independently of our work,
+Metger, Poremba, Sinha, and Yuen [MPSY24] showed that it is possible to construct non-adaptive
+PRU that are pseudorandom with respect to any set of inputs that cannot change adaptively
+throughout the querying process, even when those inputs are entangled with each other and/or
+the environment. Indeed, their construction is inherently complex-valued. The question, therefore,
+remains:
+What pseudorandom properties can be shown for real-valued eﬃciently computable unitaries?
+In this work, we show that it is possible to achieve stronger security notions than [LQS+23,AGKL23]
+using an extremely simple construction.
+1.1
+Our Results
+We consider an extremely simple family of unitaries: UP UGH⊗nUF , where for functions F, G :
+{0, 1}n →{±1}, the operators UF , UG are the unitaries |x⟩→ F(x)|x⟩, |x⟩→ G(x)|x⟩, and for a
+permutation P : {0, 1}n →{0, 1}n, UP is the unitary |x⟩→|P(x)⟩. The functions F, G in our
+construction are quantum-secure pseudorandom functions, and the permutation P is a quantum-
+secure pseudorandom permutation. Using the security of F, G and P, we can replace them with
+truly random counterparts f, g and π. We then analyze the output of the construction information
+theoretically with f, g and π. We note that this construction is in the spirit of, but simpler than,
+the PRU candidates considered by [JLS18].
+We show that our family of unitaries acts as a PRU so long as the inputs are (a mixture of) an
+orthogonal set of quantum states, with arbitrary polynomial multiplicity each. This in particular
+shows that this construction is also a PRSS. Our construction also generalizes the properties proven
+by [AGKL23] for PRI, without increasing the output size and using a construction of comparable
+complexity.
+Notably, our construction can be separated into two parts, each of which is interesting in its
+own right. First, we show that H⊗nUf is a “state-ﬂattener”, in the sense that for any polynomial
+size set of input states, it holds that with overwhelming probability over a truly random function
+f, the output states are all “almost perfectly ﬂat” in the computational basis. Namely, the square-
+2n ) (note that 1/2n is the
+magnitude of each computational basis element is bounded by ǫ = O( n
+maximum possible ﬂatness, and Haar random states are also expected to have ∼ n
+2n ﬂatness). This
+property follows immediately from known concentration bounds, but we believe that it was not
+explicitly pointed out in this context. So, if we only want to approximate the ﬂattening property
+of PRU, it can be done almost trivially.
+We then show that the second part of our construction, UπUg for random π, g, acts as PRU for
+ﬂat orthogonal inputs. Again, this is an extremely simple construction that can be applied even
+as-is for a non-trivial set of input states (e.g. some polynomial subset of a random basis for the
+given Hilbert space). The technical crux of our paper is in the analysis of this component.
+2In [LQS+23] there is an additional construction which uses complex unitaries, but for the PRSS property, a real
+valued construction suﬃces.
+Technical Overview
+We provide an overview of the proof for our main information theoretic lemma. That is, taking
+f, g, π to be random functions and a permutation, then our construction is statistically indistin-
+guishable from a Haar random unitary for orthogonal inputs.
+We use an (approximate) characterization of the output of querying a Haar random unitary on
+orthogonal input states. For t copies of s diﬀerent orthogonal inputs, the output “target” state can
+be approximated by the density matrix
+X
+ρtarget =
+|z⟩⟨σ(z)| ,
+(1)
+z,σ
+ignoring global normalization. The summation is over all z ∈ ({0, 1}n)st whose st entries are unique
+elements in {0, 1}n, and over a set of permutations σ over the set [st] (or, equivalently, over [t]s).
+Namely, the permutation σ takes a vector z ∈ ({0, 1}n)st and permutes its entries (the vector σ(z)
+has the same set of entries as z, only in a diﬀerent order). Speciﬁcally, the summation is only over
+“block-preserving” permutations, which are permutations that only swap elements inside each t-
+tuples of elements. That is, a permutation is block-preserving if it can be represented as a sequence
+of s permutations over [t].
+We then prove that the output of our construction, with random functions and permutation, is
+close to the state in Eq. (1), thereby showing that on our set of input states, our construction is
+statistically indistinguishable from a Haar random unitary.
+In this overview we ﬁrst explain how to prove the ﬂatness property for the ﬁrst part of our
+construction, and then consider the second part of our construction. The former is described in
+Section 1.2.1.
+For the latter, we ﬁrst explain in Section 1.2.2 how to “clean up” the state by
+removing cross-terms and certain “asymmetric” terms. This part is similar in spirit to what is
+done in previous works (although we present a more general analysis that is based only on ﬂatness
+and not on speciﬁc properties of the input state). Then, we are left with the most technically
+involved part which is to analyze bound the trace norm of the diﬀerence between our state (call it
+ρsym) and the state ρtarget above. This is explained in Section 1.2.3.
+1.2.1
+Flattening
+Recall that we consider the unitary distribution H⊗nUf, where f is a random function (i.e. a
+random binary phase followed by Hadamard on all qubits). We say that a vector is ǫ-ﬂat if the
+square-absolute-value of each of its (standard basis) coeﬃcients is bounded by ǫ.
+Given an input state of the form β = P
+x βx|x⟩, we consider γy = ⟨y|H⊗nUf|β⟩, which is the
+amplitude of the standard basis element |y⟩ in the vector H⊗nUf|β⟩. This value can be expressed
+P
+1
+x f(x)(−1)x·yβx.
+as an exponential sum γy =
+We interpret each summand as a random
+2n/2
+variable with zero mean, since f is a random function to {±1}. This means that we have a sum
+of exponentially many independent zero-mean random variables, and furthermore the ℓ2 norm of
+x |βx|2 = 1. This means that the sum is very strongly
+the vector of summands is bounded since P
+concentrated around 0, and indeed using Hoeﬀding, the square-absolute-value will be at most cn
+2n
+with all but an exponentially small probability. By applying the union bound, we get that for
+any a-priori polynomial-size set of input vectors, and for any coeﬃcient γy of any of these vectors,
+it holds with all but exponentially small probability that they are all bounded by cn
+2n in square-
+absolute-value. We note that since we consider complex vectors, the actual analysis separates β
+into its real and imaginary part, and analyze each separately.
+From this point and on, we analyze the remainder of our construction under the assumption
+that the input quantum states are cn
+2n -ﬂat.
+1.2.2
+Cross-Term Removal and Symmetrization
+We consider the application of (UπUg)⊗st on an input state consisting of s blocks, each of which
+contains t copies of the same (ﬂat) state, where the vectors in the diﬀerent blocks are orthogonal.
+Our goal is to show that, up to normalization, the output state can be expressed as
+X
+ρsym =
+νσ|z⟩⟨σ(z)| ,
+(2)
+z,σ
+where z is summed as in Eq. (1), σ ranges over all permutations of [st] (not only block-preserving
+ones), and νσ is a term that will be explained below.
+As mentioned above, the techniques here are fairly standard in the analysis of pseudorandom
+states and other objects [AGQY22]. However, our analysis relies only on the general notion of
+ﬂatness and not on the speciﬁc expression for the coeﬃcients of the state.
+We start by using the ﬂatness of the states. Let Π⋆ be the projector to the vectors of length st
+of strings in {0, 1}n with unique entries, that is, no entry reoccurs. Then our input state is close
+to its Π⋆ projection, since the collision probability in the standard basis of two entries is small due
+to ﬂatness. Therefore, we may consider an input state whose density matrix supported only over
+entries |z⟩⟨z′|, where both z, z′ are unique st-tuples of elements from {0, 1}n.
+We ﬁrst apply U⊗st
+, which has the eﬀect of zeroing out the coeﬃcients of |z⟩⟨z′| not of the form
+g
+|z⟩⟨σ(z)|. This is the result of Eg [Q
+i g(zi) Q
+i)] being zero for all z, z′ which do not have the
+i g(z′
+same entry-histogram since we average over random g’s.
+Finally, applying U⊗st
+means that the coeﬃcient of |z⟩⟨σ(z)| becomes independent of z, and
+π
+depends only on σ. This follows from taking the expectation over π, which averages the coeﬃcients
+|z⟩⟨σ(z)| for all unique entries z (since π is a random permutation). We denote the coeﬃcient
+corresponding to σ by νσ.
+1.2.3
+Bounding The Diﬀerence
+The diﬀerence between Eq. (1) and Eq. (2) is two-fold. First, the target state only sums over block-
+preserving permutations, whereas the symmetrized state sums over all permutations. Second, the
+target state gives the same weight to all terms |z⟩⟨σ(z)| that it ranges over, whereas the symmetrized
+state may give diﬀerent weights to diﬀerent permutations.
+Our crucial observation here, is to notice that if it is possible to go from a permutation σ to a
+permutation σ′ by performing block-preserving operations, then σ and σ′ have the same coeﬃcient
+νσ. This is the case since the input state corresponds to s blocks where each block contains t
+identical states.
+Therefore, the state of the system should be invariant under block-preserving
+permutations, which is manifested in the corresponding terms νσ being equal. We may therefore
+deﬁne congruence classes of permutations that diﬀer only by block-preserving operations, and
+associate the coeﬃcients with the congruence class rather than a speciﬁc permutation.
+Consider for every congruence class of permutations p the operator Ap = P
+P
+z |z⟩⟨σ(z)|.
+σ∈p
+Then we can rewrite ρsym = P
+p νpAp. We note that the set of all block-reserving permutations
+consists of a single congruence class. Therefore, all block-preserving permutations receive the same
+weight, as required. The remaining goal is to show that the classes that correspond to permutations
+that are not block-preserving are (jointly) negligible in ℓ1 weight.
+We let k be the number of “crossings” of a congruence class. That is, the number of inputs
+whose output belongs to a diﬀerent block. The crossing number, in some sense, represents the
+amount of deviation from being block-preserving. Denote by pk the set of congruence classes with
+k crossings. Note that there is a single congruence class with zero crossings, and it corresponds to
+the aforementioned set of block-preserving permutations. Our goal therefore is to bound the trace
+norm of P
+P
+p∈pk νpAp.3
+k>1
+The argument here contains three parts:
+1. We show that for combinatorial reasons, ∥Ap∥ grows with poly(nst)k (up to a global normal-
+ization factor). Essentially, we show that this norm is related to the number of permutations
+in p (which due to symmetry is the same in all p with the same k).
+2. We show, again by a combinatorial argument, that the number of congruence classes with
+the same k also grows as poly(nst)k.
+3. Perhaps the most technically involved part is to show that νp decays, up to a global nor-
+malization factor, with δk for a (negligible) factor δ = poly(nst)
+. This is achieved by noticing
+2n
+that νp contains an “inner product” term for every crossing edge. This term would ideally
+correspond to an inner product between two input vectors, and since these are orthogonal we
+would expect this value to be 0. However, the inner product is “disturbed” because permuta-
+tions do not allow recurrence, which in turn creates dependence between the would-be inner
+products. We therefore need to come up with a fairly involved technical argument to show
+that whereas the value νp is not exactly 0, each of the would-be inner products contributes a
+δ factor, resulting in an exponential decay.
+Other factors cancel out perfectly, since they represent the same combinatorial reality, and
+␐
+␑k
+indeed when putting-together all of the above, we get sum of the form P
+poly(nst)
+, which
+k>1
+2n
+converges to a negligible value as required, bearing in mind that s, t = poly(n).
+1.3
+Other Previous Works
+Alagic, Majenz, and Russell [AMR20] considered a stateful variant of PRU, where the adversary is
+interacting with a stateful simulator whose internal state may change and grow as the experiment
+proceeds. Even under this relaxed notion, they were only able to construct PRU using a simulator
+in (quantum) PSPACE. However, in this variant one can hope to achieve statistical (or even perfect)
+security rather than just computational.
+1.4
+Future Directions
+Contrary to the constructions in [LQS+23], ours is not scalable (a notion introduced in [BS20]).
+That is, we consider adversaries whose running time is polynomial in the input size of the unitary n.
+In contrast, in a scalable construction, one speciﬁes separately the parameters for the adversary’s
+3We notice that k = 1 is not possible for reasons of symmetry and therefore it does not appear in the sum, but
+we could have achieved our result even without this minor optimization.
+complexity and for the input size. Scalable constructions are usually more involved, and in partic-
+ularly require more computational depth, than non-scalable ones. It remains an open question to
+ﬁnd a scalable version of our construction, or to prove lower bounds in this vein.
+Our work shows a fairly strong notion of pseudorandomness for PRU that can be achieved
+using a straightforward real-valued construction. One may further wonder whether it is possible
+to get even closer to full-ﬂedged PRU using constructions like ours (or even our construction as-
+is). For example, the negative result of [HBK23] does not seem to exclude real-valued PRU that
+are applicable to tensor-product inputs. Namely, inputs that are not necessarily orthogonal, but
+are not entangled with each other (recall that entangled queries stand at the core of the [HBK23]
+separation). We believe that answering some of these questions may be within reach, but were
+hurried to report our current progress due to the recent announcement of [MPSY24].
+1.5
+Paper Organization
+Section 2 introduces notations, deﬁnes quantum-secure pseudorandom functions and permutations,
+and references the notion of almost invariancy under Haar random unitaries. Section 3 provides the
+security deﬁnition for non-adaptive orthogonal-inputs pseudorandom unitaries, presents the main
+theorem, describes the construction and reduce it to the information theoretic version. Section 4
+contains the technical contributions. It starts with the main information theoretic lemma, continues
+with the analysis of the two steps of the construction separately, and concludes with proving the
+main lemma and theorem.
+Acknowledgments
+We thank Omri Shmueli for multiple contributions to the results presented in this work. We would
+also like to thank Yanglin Hu and Marco Patrick Tomamichel for pointing out a gap in a proof in
+the previous version of the manuscript.

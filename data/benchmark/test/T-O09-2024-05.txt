@@ -1,0 +1,54 @@
+INTRODUCTION
+Virtual Reality (VR) systems have predominantly relied on vision as
+their primary sensory modality for user interaction, which is par-
+ticularly the case for immersive scientific visualization platforms
+facilitating the exploration of digital objects [33, 57, 88]. For exam-
+ple, professionals working in the fields of medicine [23, 82] and
+paleontology [20, 100] leverage such systems to examine digital
+replicas in preparation for real-world interventions. Despite immer-
+sive visualization advancements, challenges arise when users must
+memorize complex details of working objects and retain such infor-
+mation across contexts to process real-world objects. Human errors
+often occur when users rely on visual memory to recall important
+object features once they have left the VR environment to perform
+a real-world task [67, 103].
+To reduce errors from visual memory recalls, the integration of
+haptic feedback into VR settings is regarded as a potential improve-
+ment to the interaction with digital models [52, 60, 64, 105, 124].
+Visuohaptic integration, the coherent combination of vision and
+touch, has been investigated for its potential to enhance cognitive
+tasks related to perceiving and manipulating objects within virtual
+environments [48, 66, 89]. The well-documented cognitive synergy
+between touch and sight suggests that this approach could lead to
+more robust mental representations of digital objects [1, 25, 43, 63].
+Although the literature documents certain cognitive benefits of
+immersive visuohaptic object exploration, a research gap remains
+regarding understanding the memorability of such interactions.
+While previous studies have primarily focused on different aspects
+of sensory processing, attention, and perception, the impact of
+visuohaptic encoding on the retention of object characteristics is not
+sufficiently understood and requires further investigation [37, 117].
+Here, we present a behavioral study to investigate whether visuo-
+haptic interaction in VR enhances user performance in a delayed
+match-to-sample task (DMTS), a well-established procedure for
+assessing the accuracy of object retention over time [25, 36]. The
+DMTS task is commonly applied in psychology and neuroscience
+to investigate the cognitive processes involved in the retention
+of visual [40, 102] and haptic information [108, 109, 128]. Partic-
+ipants retained stimuli encoded by visual, haptic, or visuohaptic
+exploration and, after a delay, performed a two-alternative forced
+choice (2AFC) to distinguish the retained stimulus from a foil. In this
+within-subject design study, we tested for differences between the
+three experimental conditions regarding error rates and response
+times.
+Our data indicated that supplementing haptic information sig-
+nificantly reduced error rates, as we found improved performance
+in the visuohaptic condition compared to the visual or haptic-only
+conditions. However, visuohaptic encoding did not reduce response
+time. Our findings are relevant to the design of human-computer in-
+teraction interfaces that optimally inform users of the properties of
+complex digital objects in a manner that aligns with natural human
+sensory integration capabilities. Leveraging such efficacy might
+improve the design of interfaces targeting practitioners whose work-
+flows require accurate memorization of digitalized objects within
+VR environments.

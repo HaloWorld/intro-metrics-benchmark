@@ -1,0 +1,83 @@
+INTRODUCTION
+Having conversations with new people is fundamental to how in-
+dividuals ease into a new workplace [11] and the resulting social
+relationships can have far-reaching consequences for both indi-
+viduals and the organization [5, 89]. Social relationships at work
+contribute to well-being and performance by being a vehicle for
+social support [28, 43, 89] and knowledge [3, 25]. At the same time,
+social relationships promote coordination and organizational citi-
+zenship behaviors [69], forming the communal underpinnings of
+organizational effectiveness. However, even if individuals share a
+mutual desire to interact and develop familiarity, initiating interac-
+tions with new people is rarely easy [11, 65, 77].
+At work, initiating interactions with new people is often intim-
+idating because of fears of social evaluation [6, 11, 27]—people
+worry that their attempts to initiate interactions may be rejected
+or that others may not enjoy the conversation [77, 78]. “Will they
+find it inappropriate?” “Will it interest them?” When initiating a
+conversation, individuals often worry about the social evaluation
+they will face [6, 11, 27]. Underlying these fears is an uncertainty
+about other people’s interests and what they are willing to talk
+about [68, 85]. Awareness of mutual interests enables conversa-
+tion [24, 78], however, mutual interests are not always externally
+perceptible, especially among new acquaintances. As a result, peo-
+ple are often uncertain whether others will accept their attempts to
+initiate interactions [77], and moreover, whether they will actually
+enjoy the conversation [77, 78]. People naturally avoid situations
+that can cause embarrassment or social awkwardness [11, 35, 36].
+When common interests are not externally visible, the fear of social
+evaluation can deter people from initiating interactions with new
+people altogether [11].
+What if individuals knew in advance that the people they were
+about to interact with were interested in conversing about the same
+topic? This paper introduces a new system, Nooks, an online tool
+that supports initial interactions in the workplace by enabling in-
+dividuals to discover and interact with others they share common
+interests with, while lowering risks of social evaluation typically
+involved. When individuals want to find others interested in a topic,
+they transfer the locus of social evaluation away from themselves
+by anonymously creating a nook—a conversation room that iden-
+tifies its topic and norms, but not its creator. Before activating a
+nook, Nooks probes individuals across the group about their interest
+in joining it. Finally, by activating a nook to include only those
+interested in the topic, individuals in a nook are made aware of
+their shared desire to interact on the topic. Through this mecha-
+nism, Nooks mitigates concerns of social rejection and shifts the
+responsibility of ensuring an enjoyable conversation to the group
+and away from any one individual. Thus, Nooks attempts to support
+initial interactions by lowering fears of social evaluation.
+By iteratively bringing unacquainted individuals across the work-
+place in contact with each other over conversations about shared
+interests, Nooks attempts to support the development of social rela-
+tionships at work. Nooks is an application built for Slack. Underlying
+it is a continually-running system that probes individuals about
+their interest in joining various conversations from among an evolv-
+ing pool of nooks. Anyone across the workplace can anonymously
+contribute a nook to the pool at any time. Nooks convenes conver-
+sations around shared interests on an ongoing basis by routinely:
+(1) sourcing and representing topics of conversation as nooks; and
+(2) convening individuals interested in a nook through scheduled
+aggregation of individual interests.
+To understand, in-situ, how Nooks can support relationship build-
+ing among unacquainted individuals at work, we deployed Nooks
+for nine-weeks with a group of 25 student workers starting a sum-
+mer research program. Participants were full-time paid workers
+employed as research assistants and worked alongside other re-
+search professionals including faculty, research staff, postdocs, and
+graduate students within the academic workplace. By analyzing
+usage data and through interviews with users, we found that Nooks
+catalyzed new casual conversations in the workplace by creating an
+alternate online sphere that provided users with non-threatening
+and inclusive interaction opportunities. Participants personalized
+their use of Nooks to meet their needs for social interaction, with
+many using it as a way to initiate offline activities. Further, we
+found that Nooks distributed the responsibility and ownership of
+the conversation across individuals in it. In many cases, this led
+to individuals in a nook collectively driving the conversation for-
+ward, however, it also led to some cases where the conversation
+failed to take off due to social loafing. Finally, we found that Nooks
+provided individuals with new awareness about their coworkers
+interests and desires for social interaction. This often led to conver-
+sations outside of Nooks, and even offline. Based on our findings,
+and our experience of developing Nooks, we discuss opportunities
+and challenges for the design of workplace socialization systems.

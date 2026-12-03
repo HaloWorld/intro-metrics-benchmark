@@ -1,0 +1,59 @@
+Introduction
+Software-based self-adaptation and machine learning (ML) technologies for enabling autonomy in complex systems—
+such as those in civil aviation—may induce new and unforeseen ways for operational safety performance to deviate
+from an approved baseline of acceptable risk. This phenomenon, known as practical drift [13], emerges from the
+inevitable variabilities in real-life operations to meet service expectations in an operating environment that is inherently
+dynamic. Conceptually, it can be understood as progressively imperceptible reductions in the safety margins built into a
+system in part due to initially benign operational tradeoffs between safety and performance. A system therefore appears
+to be operating safely but, in fact, is operating at a higher level of safety risk than what was originally considered
+acceptable, or approved for service. Left unchecked, practical drift may suddenly manifest as a serious incident or
+accident. Assessing the change in operational safety risk is thus key to identifying practical drift, its impact, and the
+mitigations needed.
+1.1
+Related Work
+The conventional approach to operational safety assurance in aviation largely relies upon hazard tracking and safety
+performance monitoring and measurement, as part of a larger safety management system (SMS) [10]. The contem-
+porary safety case approach to assurance has similarly employed safety monitoring and measurement: for example,
+our earlier work on dynamic safety cases [5] first suggested connecting safety monitoring to assurance argument
+modification actions. Subsequently, an approach to defining performance metrics and monitors by identifying the
+defeaters and counterarguments to a safety case has been developed in [12]. The concept has since also been applied
+to safety assurance of self-adaptive software [4], and to detect operational exposure to previously unknown hazardous
+conditions [18]. More recently, the use of safety performance indicators (SPIs)—a concept with a well-established
+history of use in aviation safety [13]—has been proposed for evaluating safety cases for autonomous vehicles [15].
+These approaches all share a common motivation: using measurement based assessment to confirm at deployment,
+and maintain in operation, the validity of the assurance arguments of a safety case.
+Although such an approach suggests which parts of an argument may have been invalidated, and thus require
+changing, the nature and extent of the change to operational safety risk levels is left implicit. Such analyses can also
+*This work was performed under Contract No. 80ARC020D0010 with the National Aeronautics and Space Administration (NASA), with support
+from the System-wide Safety project, under the Airspace Operations and Safety Program of the NASA Aeronautics Research Mission Directorate.
+The United States Government retains and the publisher, by accepting the article for publication, acknowledges that the United States Government
+retains a non-exclusive, paid-up, irrevocable, worldwide license to reproduce, prepare derivative works, distribute copies to the public, and perform
+publicly and display publicly, or allow others to do so, for United States Government purposes. All other rights are reserved by the copyright owner.
+meaningfully inform what modifications may be needed to the system and its safety case, especially when—due to
+practical drift—improved system performance is observed without detrimental safety effects, even though parts of
+the safety argument have become invalid. Current safety case approaches that use safety performance measurement to
+validate assurance arguments give limited guidance on how to facilitate what this paper considers as dynamic assurance
+(see Fig. 3): continued, justified confidence that a system is operating at a safety risk level consistent with an approved
+risk baseline.
+There are other variations of the dynamic assurance concept [17], [21] that aim to optimize operational system
+performance, and thus opt for situation-specific runtime tradeoffs between safety and functional performance, instead
+of designing for the worst case. However, such tradeoffs may result in the initiating conditions for practical drift.
+Our proposed framework rather aims to identify and contain practical drift, whilst considering that a safety case for
+a system is always for a design that accounts for the worst credible safety effects. In [18], dynamic assurance refers
+to the automated aspects of so-called continuous assurance: a concept that, in effect, extends our prior work [5], by
+using monitors for different kinds of uncertainty that then trigger modifications to the system and its assurance case.
+The relationship of testing and operational metrics to safety assurance has been explored in [19], similar to our work
+in this paper (see Section 4), though there the focus is on providing confidence that a system meets its safety target,
+given evidence of mishap-free operation. In contrast, our focus here is on determining how safety risk has changed
+given similar measurement evidence.
+1.2
+Contributions and Paper Organization
+To facilitate a framework for dynamic assurance within a safety case approach, the focus of this paper is on associ-
+ating safety performance measurement with the safety architecture of a system, in addition to assurance arguments
+(Section 2). Using an aviation domain system (Section 3) as motivation, we present our approach to define safety
+metrics and indicators, through a concept of safety measurement basis (SMB), then revise the operational safety risk
+assessment based on safety measurement, and characterize the change to safety risk levels (Section 4). Additionally,
+we give illustrative numerical examples. Then (Section 5) we formalize a notion of consistency between the SMB
+for a system and the arguments of its safety case. We conclude (Section 6) by describing a preliminary implementa-
+tion in AdvoCATE, and with a discussion of our future plans to further advance this work. The contributions above
+differentiate our work from prior related research.

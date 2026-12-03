@@ -1,0 +1,63 @@
+Introduction
+With the increasing popularity of digital Audio and Video
+(AV) applications, there has been a growing demand for more
+advanced transmission mediums to support them. Applica-
+tions that combine AV streams - such as lip synchronization,
+broadcasting, gaming, and virtual reality - require precise
+synchronization between the streams. Traditional networks,
+like standard Ethernet, cannot meet these strict Quality of
+Service (QoS) requirements due to potentially high delays
+and jitters. As a response, the IEEE Audio and Video Brid-
+ing (AVB) task group developed new standards for Ether-
+net. These standards have introduced, i.a., the Credit-Based
+Shaper (CBS) - a new forwarding algorithm [1], and pro-
+vided decentralized reservation protocols, such as the Stream
+Reservation Protocol (SRP) [2]. In 2012, AVB was renamed to
+Time-Sensitive Networking (TSN) to reflect that low delay
+and jitter are necessary for a wide range of applications.
+Decentralized resource reservation in TSN allows systems
+to self-organize while keeping strict QoS requirements, such
+as maximum end-to-end delays and no packet loss. A reser-
+vation protocol calculates the maximum per-hop latencies
+on a flow’s path and reserves resources for the flow if its
+end-to-end delay requirement is met. Although originally
+designed for CBS networks, new TSN draft standards also
+promise the integration of other network schedulers [5]. As a
+result of the ongoing standardization process, decentralized
+admission control is a highly active area of research.
+TSN standards propose three different methods for com-
+puting the maximum local latency at each bridge for de-
+centralized admission control in CBS networks in [6, Sec-
+tion 6.6], [4, Section L.3.1.1], and [12], where [12] is refer-
+enced in the 802.1Q standard, see [4, p. 1569]. In this pa-
+per, we will demonstrate that all the equations provided by
+the standards are unsafe, meaning that they do not provide
+a valid upper bound on the per-hop latency. We will fur-
+ther prove that the current decentralized admission process
+cannot derive safe upper bounds. To face this, we propose
+Reliable Reservation Protocol (RRP) as an extension to the
+existing standards. RRP allows for reliable worst-case delays
+using the mathematical framework Network Calculus. We
+prove our results through formal analysis and use simula-
+tion to provide counterexamples to the standards’ equations
+and to evaluate our approach. To the best of our knowledge,
+we are the first to show that the latency calculations in the
+standards are unsafe. To sum up, our main contributions are:
+• Simulation of the delay bounds from the standards to
+show that they do not cover the worst case
+• Analytical proof that the queuing delay in CBS net-
+works with the given protocol cannot be upper bounded
+• Introduction of RRP to finally allow for decentralized
+delay guaranteeing CBS networks
+The remainder of this paper is organized as follows. Sec-
+tion 2 presents related work. We provide an overview of de-
+centralized admission control in TSN, including the existing
+reservation protocols and the CBS forwarding mechanism,
+in Section 3. In Section 4, we introduce the three latency
+calculations proposed by the TSN standards. Section 5 will
+prove that the queuing delay in CBS networks can become
+unbounded. In Section 6, we will propose and prove RRP
+which provides safe guarantees. Finally, Section 7 presents
+counterexamples for the standards’ equations and evaluates
+our new solution using simulation, before Section 8 con-
+cludes the paper.

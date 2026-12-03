@@ -1,0 +1,74 @@
+I. INTRODUCTION
+Fair and trustworthy machine learning has advanced rapidly
+over the last decade [1]–[4], yet it remains underexplored in
+graph learning—especially graph clustering [5], [6]. Graph
+clustering partitions a network into cohesive groups and
+underpins applications such as community detection, team
+formation, resource allocation, and social network analysis
+[7]. Classical approaches maximize utility (e.g., modularity) or
+minimize cuts to uncover natural network structures, yet many
+real-world applications require balancing structural cohesion
+with demographic fairness.
+Consider academic collaboration networks where funders in-
+creasingly mandate diverse team compositions. Purely structure-
+driven clustering may recover prolific yet homogeneous groups
+that fail diversity requirements. Similarly, educational insti-
+tutions forming student project teams must balance social
+connections with equitable assignments (Figure 1). These
+scenarios demand fair graph clustering—modifying natural
+community boundaries to achieve demographic balance while
+preserving meaningful network structure [8].
+Two lines of research relate to our work. (i) Fair clustering
+for i.i.d. data: develop demographic-parity constraints for
+k-center/median/means via fairlets and related schemes [9],
+[10], alongside supervised fair GNNs for labeled settings [11]–
+[13]. These methods assume metric i.i.d. data or require labels,
+Fariba Karimi
+Eirini Ntoutsi
+TU Graz
+Bundeswehr University
+Graz, Austria
+Munich, Germany
+karimi[at]csh.ac.at
+eirini.ntoutsi[at]unibw.de
+Fig. 1: Fair clustering of a 16-node graph (10 Male, 6 Female)
+into two equal-sized clusters. Left: Utilitarian clustering yields
+a structure-driven partition with a 6M:2F distribution for green
+and 4M:4F for lavender cluster, resulting in gender imbalance.
+Right: Fair clustering achieves a balanced 5M:3F distribution
+in both clusters by swapping memberships of nodes 1 and 13.
+making them unsuitable for graph-structured clustering. (ii)
+Fair graph clustering: primarily extends spectral cluster-
+ing with hard demographic constraints [14]–[16], but eigen-
+decompositions and post-hoc rounding (e.g., k-means) limit
+end-to-end control and scalability. Recent matrix-factorization
+approaches offer more flexibility, though contrastive NMF
+variants can struggle at larger scales [17].
+To address these limitations, we propose DFNMF, an end-
+to-end deep NMF framework for fair graph clustering. DFNMF
+integrates balanced fairness constraints—enforcing proportional
+group representation—directly into the clustering objective, en-
+abling explicit utility–fairness trade-offs via a single parameter
+λ without post-processing. Deep tri-factorization captures multi-
+level network structure while maintaining scalability through
+sparse implementations. To our knowledge, this is the first
+deep hierarchical NMF model with integrated fairness designed
+specifically for graph clustering. Our contributions are:
+• End-to-end fairness integration: Joint representation
+learning and fairness enforcement without multi-stage
+pipelines or post-processing.
+• Tunable trade-off control: Single parameter λ enables
+precise utility–fairness balance adjustment.
+• Deep hierarchical architecture: Tri-factorization robust
+to graph sparsity and group-size heterogeneity.
+• Scalable sparse implementation: CSR-based operations
+with efficient alternating updates.
+• Comprehensive evaluation: Synthetic and real networks
+with statistical analysis, Pareto studies, and ablations.
+The remainder of this paper is structured as follows:
+Section II reviews the current literature and highlights the
+existing gaps. Section III formulates the problem and provides
+necessary preliminaries, including theoretical foundations of
+NMF. Section IV details our proposed DFNMF model. Sec-
+tion V presents the experimental results. Finally, Section VI
+concludes the paper and points out future research directions.

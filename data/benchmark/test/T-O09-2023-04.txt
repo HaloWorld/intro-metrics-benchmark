@@ -1,0 +1,57 @@
+I. INTRODUCTION
+Affect is a dynamic phenomenon. Observable behavior,
+subjective experience, and physiology all dynamically evolve
+across time [24]. In interactions, affective dynamics co-evolve
+with those of other interactants [2], correlating in ways that
+are yet to be fully explored. Understanding these temporal
+dynamics requires continuous data streams.
+While a growing body of work has addressed strategies and
+tools to capture affect data over time across physiology [20],
+subjective experience [8, 33], and observable behavior [4, 22],
+we lack continuous data about how affective perceptions of
+others develop dynamically over time.
+Retrospective analysis is an established method to collect
+continuous data regarding affect [5, 6, 27, 29]. Following this
+approach, participants are typically video-recorded during an
+emotion-eliciting event and are later asked to continuously
+rate how they felt while watching the recording [33]. This
+method relies on the phenomenon that individuals often re-
+experience emotions when reliving a situation [16]. Tradition-
+ally, retrospective analysis has focused on collecting continu-
+ous data about subjective experience. For example, it was used
+prominently in couples research by Gottman and Levenson
+[18]. In this paper, we expand on these works by introducing
+an approach and a tool that enables researchers to collect
+continuous affect data about interpersonal perceptions.
+Our approach is grounded in a behavioral ecology perspec-
+tive of emotion, which posits that emotional expressions are
+primarily social tools used to influence and learn about others
+[7, 13, 38]. In line with this perspective, rather than capturing
+valence when rating interactions, we focus on a dimension of
+approach and withdrawal, i.e., the degree to which behavior
+is seen as increasing or decreasing social distance [1, 3, 23].
+Fig. 1: Annotation dashboard for CORAE version 0.15a. After
+interacting with another individual, participants are asked to
+retrospectively evaluate how the other person came across by
+reviewing the recording of the interaction with only the video
+from the other participant and audio of both.
+We introduce CORAE, a novel browser-based tool for
+COntinuous Retrospective Affect Evaluation. This intuitive
+tool allows participants to retrospectively rank how another
+interactant came across immediately following an interaction,
+thus allowing us to capture interpersonal affective perceptions
+rather than feelings or affective state inferences. In other
+words, our system allows us to capture data about how people
+perceive each other emotionally continuously over time. We
+make this tool publicly available and test it in a dyadic
+interaction context, drawing insights about how interpersonal
+dynamics evolve over time.
+Our contributions include: first, an approach that extends
+existing affect rating approaches [33] to capture continuous
+self-report data about interpersonal affective perceptions. Sec-
+ond, a novel web-based tool (CORAE) that allows for such
+data to be captured easily and reliably. Third, an experimental
+study where dyads of participants interact and retrospectively
+rate each other in terms of social distance, which provides
+evidence that the self-report data captured with our system
+aligns with interpersonal perceptions people form of others.

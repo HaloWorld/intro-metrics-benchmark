@@ -1,0 +1,482 @@
+{
+  "A01-2023": {
+    "bibliographic_candidates": 937,
+    "candidates_with_indexed_source": 257
+  },
+  "A01-2024": {
+    "bibliographic_candidates": 1097,
+    "candidates_with_indexed_source": 311
+  },
+  "A01-2025": {
+    "bibliographic_candidates": 1357,
+    "candidates_with_indexed_source": 434
+  },
+  "A02-2023": {
+    "bibliographic_candidates": 481,
+    "candidates_with_indexed_source": 158
+  },
+  "A02-2024": {
+    "bibliographic_candidates": 578,
+    "candidates_with_indexed_source": 199
+  },
+  "A02-2025": {
+    "bibliographic_candidates": 483,
+    "candidates_with_indexed_source": 156
+  },
+  "A03-2023": {
+    "bibliographic_candidates": 879,
+    "candidates_with_indexed_source": 381
+  },
+  "A03-2024": {
+    "bibliographic_candidates": 1013,
+    "candidates_with_indexed_source": 468
+  },
+  "A03-2025": {
+    "bibliographic_candidates": 1117,
+    "candidates_with_indexed_source": 454
+  },
+  "A04-2023": {
+    "bibliographic_candidates": 1077,
+    "candidates_with_indexed_source": 407
+  },
+  "A04-2024": {
+    "bibliographic_candidates": 1045,
+    "candidates_with_indexed_source": 372
+  },
+  "A04-2025": {
+    "bibliographic_candidates": 1005,
+    "candidates_with_indexed_source": 408
+  },
+  "A05-2023": {
+    "bibliographic_candidates": 1014,
+    "candidates_with_indexed_source": 431
+  },
+  "A05-2024": {
+    "bibliographic_candidates": 1229,
+    "candidates_with_indexed_source": 567
+  },
+  "A05-2025": {
+    "bibliographic_candidates": 1461,
+    "candidates_with_indexed_source": 642
+  },
+  "A06-2023": {
+    "bibliographic_candidates": 613,
+    "candidates_with_indexed_source": 438
+  },
+  "A06-2024": {
+    "bibliographic_candidates": 646,
+    "candidates_with_indexed_source": 479
+  },
+  "A06-2025": {
+    "bibliographic_candidates": 686,
+    "candidates_with_indexed_source": 510
+  },
+  "A07-2023": {
+    "bibliographic_candidates": 1060,
+    "candidates_with_indexed_source": 420
+  },
+  "A07-2024": {
+    "bibliographic_candidates": 1542,
+    "candidates_with_indexed_source": 536
+  },
+  "A07-2025": {
+    "bibliographic_candidates": 1733,
+    "candidates_with_indexed_source": 778
+  },
+  "A08-2023": {
+    "bibliographic_candidates": 14051,
+    "candidates_with_indexed_source": 13256
+  },
+  "A08-2024": {
+    "bibliographic_candidates": 15325,
+    "candidates_with_indexed_source": 13548
+  },
+  "A08-2025": {
+    "bibliographic_candidates": 22694,
+    "candidates_with_indexed_source": 20600
+  },
+  "A09-2023": {
+    "bibliographic_candidates": 1286,
+    "candidates_with_indexed_source": 262
+  },
+  "A09-2024": {
+    "bibliographic_candidates": 1571,
+    "candidates_with_indexed_source": 436
+  },
+  "A09-2025": {
+    "bibliographic_candidates": 1447,
+    "candidates_with_indexed_source": 439
+  },
+  "A10-2023": {
+    "bibliographic_candidates": 413,
+    "candidates_with_indexed_source": 180
+  },
+  "A10-2024": {
+    "bibliographic_candidates": 444,
+    "candidates_with_indexed_source": 200
+  },
+  "A10-2025": {
+    "bibliographic_candidates": 457,
+    "candidates_with_indexed_source": 186
+  },
+  "B01-2023": {
+    "bibliographic_candidates": 1699,
+    "candidates_with_indexed_source": 241
+  },
+  "B01-2024": {
+    "bibliographic_candidates": 2211,
+    "candidates_with_indexed_source": 336
+  },
+  "B01-2025": {
+    "bibliographic_candidates": 2557,
+    "candidates_with_indexed_source": 380
+  },
+  "B02-2023": {
+    "bibliographic_candidates": 410,
+    "candidates_with_indexed_source": 55
+  },
+  "B02-2024": {
+    "bibliographic_candidates": 418,
+    "candidates_with_indexed_source": 71
+  },
+  "B02-2025": {
+    "bibliographic_candidates": 407,
+    "candidates_with_indexed_source": 54
+  },
+  "B03-2023": {
+    "bibliographic_candidates": 434,
+    "candidates_with_indexed_source": 51
+  },
+  "B03-2024": {
+    "bibliographic_candidates": 479,
+    "candidates_with_indexed_source": 73
+  },
+  "B03-2025": {
+    "bibliographic_candidates": 285,
+    "candidates_with_indexed_source": 50
+  },
+  "B04-2023": {
+    "bibliographic_candidates": 716,
+    "candidates_with_indexed_source": 203
+  },
+  "B04-2024": {
+    "bibliographic_candidates": 830,
+    "candidates_with_indexed_source": 275
+  },
+  "B04-2025": {
+    "bibliographic_candidates": 620,
+    "candidates_with_indexed_source": 235
+  },
+  "B05-2023": {
+    "bibliographic_candidates": 1462,
+    "candidates_with_indexed_source": 495
+  },
+  "B05-2024": {
+    "bibliographic_candidates": 1439,
+    "candidates_with_indexed_source": 500
+  },
+  "B05-2025": {
+    "bibliographic_candidates": 1176,
+    "candidates_with_indexed_source": 456
+  },
+  "B06-2023": {
+    "bibliographic_candidates": 546,
+    "candidates_with_indexed_source": 453
+  },
+  "B06-2024": {
+    "bibliographic_candidates": 602,
+    "candidates_with_indexed_source": 476
+  },
+  "B06-2025": {
+    "bibliographic_candidates": 565,
+    "candidates_with_indexed_source": 504
+  },
+  "B07-2023": {
+    "bibliographic_candidates": 758,
+    "candidates_with_indexed_source": 157
+  },
+  "B07-2024": {
+    "bibliographic_candidates": 2079,
+    "candidates_with_indexed_source": 737
+  },
+  "B07-2025": {
+    "bibliographic_candidates": 2619,
+    "candidates_with_indexed_source": 905
+  },
+  "B08-2023": {
+    "bibliographic_candidates": 4011,
+    "candidates_with_indexed_source": 2751
+  },
+  "B08-2024": {
+    "bibliographic_candidates": 8997,
+    "candidates_with_indexed_source": 7163
+  },
+  "B08-2025": {
+    "bibliographic_candidates": 7443,
+    "candidates_with_indexed_source": 5536
+  },
+  "B09-2023": {
+    "bibliographic_candidates": 285,
+    "candidates_with_indexed_source": 96
+  },
+  "B09-2024": {
+    "bibliographic_candidates": 343,
+    "candidates_with_indexed_source": 109
+  },
+  "B09-2025": {
+    "bibliographic_candidates": 294,
+    "candidates_with_indexed_source": 131
+  },
+  "B10-2023": {
+    "bibliographic_candidates": 2394,
+    "candidates_with_indexed_source": 853
+  },
+  "B10-2024": {
+    "bibliographic_candidates": 3101,
+    "candidates_with_indexed_source": 594
+  },
+  "B10-2025": {
+    "bibliographic_candidates": 2342,
+    "candidates_with_indexed_source": 170
+  },
+  "C01-2023": {
+    "bibliographic_candidates": 1427,
+    "candidates_with_indexed_source": 116
+  },
+  "C01-2024": {
+    "bibliographic_candidates": 1611,
+    "candidates_with_indexed_source": 116
+  },
+  "C01-2025": {
+    "bibliographic_candidates": 1384,
+    "candidates_with_indexed_source": 156
+  },
+  "C02-2023": {
+    "bibliographic_candidates": 3207,
+    "candidates_with_indexed_source": 481
+  },
+  "C02-2024": {
+    "bibliographic_candidates": 3188,
+    "candidates_with_indexed_source": 430
+  },
+  "C02-2025": {
+    "bibliographic_candidates": 3610,
+    "candidates_with_indexed_source": 492
+  },
+  "C03-2023": {
+    "bibliographic_candidates": 917,
+    "candidates_with_indexed_source": 113
+  },
+  "C03-2024": {
+    "bibliographic_candidates": 894,
+    "candidates_with_indexed_source": 107
+  },
+  "C03-2025": {
+    "bibliographic_candidates": 664,
+    "candidates_with_indexed_source": 92
+  },
+  "C04-2023": {
+    "bibliographic_candidates": 886,
+    "candidates_with_indexed_source": 115
+  },
+  "C04-2024": {
+    "bibliographic_candidates": 940,
+    "candidates_with_indexed_source": 112
+  },
+  "C04-2025": {
+    "bibliographic_candidates": 811,
+    "candidates_with_indexed_source": 197
+  },
+  "C05-2023": {
+    "bibliographic_candidates": 920,
+    "candidates_with_indexed_source": 138
+  },
+  "C05-2024": {
+    "bibliographic_candidates": 882,
+    "candidates_with_indexed_source": 154
+  },
+  "C05-2025": {
+    "bibliographic_candidates": 508,
+    "candidates_with_indexed_source": 171
+  },
+  "C06-2023": {
+    "bibliographic_candidates": 436,
+    "candidates_with_indexed_source": 302
+  },
+  "C06-2024": {
+    "bibliographic_candidates": 397,
+    "candidates_with_indexed_source": 301
+  },
+  "C06-2025": {
+    "bibliographic_candidates": 400,
+    "candidates_with_indexed_source": 337
+  },
+  "C07-2023": {
+    "bibliographic_candidates": 1087,
+    "candidates_with_indexed_source": 80
+  },
+  "C07-2024": {
+    "bibliographic_candidates": 1719,
+    "candidates_with_indexed_source": 390
+  },
+  "C07-2025": {
+    "bibliographic_candidates": 1083,
+    "candidates_with_indexed_source": 287
+  },
+  "C08-2023": {
+    "bibliographic_candidates": 3936,
+    "candidates_with_indexed_source": 1278
+  },
+  "C08-2024": {
+    "bibliographic_candidates": 7623,
+    "candidates_with_indexed_source": 2504
+  },
+  "C08-2025": {
+    "bibliographic_candidates": 5323,
+    "candidates_with_indexed_source": 2090
+  },
+  "C09-2023": {
+    "bibliographic_candidates": 1084,
+    "candidates_with_indexed_source": 87
+  },
+  "C09-2024": {
+    "bibliographic_candidates": 1079,
+    "candidates_with_indexed_source": 86
+  },
+  "C09-2025": {
+    "bibliographic_candidates": 978,
+    "candidates_with_indexed_source": 87
+  },
+  "C10-2023": {
+    "bibliographic_candidates": 1905,
+    "candidates_with_indexed_source": 257
+  },
+  "C10-2024": {
+    "bibliographic_candidates": 2696,
+    "candidates_with_indexed_source": 363
+  },
+  "C10-2025": {
+    "bibliographic_candidates": 3207,
+    "candidates_with_indexed_source": 397
+  },
+  "O01-2023": {
+    "bibliographic_candidates": 1540,
+    "candidates_with_indexed_source": 413
+  },
+  "O01-2024": {
+    "bibliographic_candidates": 1676,
+    "candidates_with_indexed_source": 420
+  },
+  "O01-2025": {
+    "bibliographic_candidates": 1618,
+    "candidates_with_indexed_source": 466
+  },
+  "O02-2023": {
+    "bibliographic_candidates": 2210,
+    "candidates_with_indexed_source": 160
+  },
+  "O02-2024": {
+    "bibliographic_candidates": 2542,
+    "candidates_with_indexed_source": 169
+  },
+  "O02-2025": {
+    "bibliographic_candidates": 2460,
+    "candidates_with_indexed_source": 169
+  },
+  "O03-2023": {
+    "bibliographic_candidates": 773,
+    "candidates_with_indexed_source": 217
+  },
+  "O03-2024": {
+    "bibliographic_candidates": 704,
+    "candidates_with_indexed_source": 220
+  },
+  "O03-2025": {
+    "bibliographic_candidates": 324,
+    "candidates_with_indexed_source": 217
+  },
+  "O04-2023": {
+    "bibliographic_candidates": 1430,
+    "candidates_with_indexed_source": 290
+  },
+  "O04-2024": {
+    "bibliographic_candidates": 1560,
+    "candidates_with_indexed_source": 286
+  },
+  "O04-2025": {
+    "bibliographic_candidates": 1193,
+    "candidates_with_indexed_source": 240
+  },
+  "O05-2023": {
+    "bibliographic_candidates": 1154,
+    "candidates_with_indexed_source": 344
+  },
+  "O05-2024": {
+    "bibliographic_candidates": 1313,
+    "candidates_with_indexed_source": 340
+  },
+  "O05-2025": {
+    "bibliographic_candidates": 817,
+    "candidates_with_indexed_source": 282
+  },
+  "O06-2023": {
+    "bibliographic_candidates": 831,
+    "candidates_with_indexed_source": 431
+  },
+  "O06-2024": {
+    "bibliographic_candidates": 962,
+    "candidates_with_indexed_source": 485
+  },
+  "O06-2025": {
+    "bibliographic_candidates": 618,
+    "candidates_with_indexed_source": 335
+  },
+  "O07-2023": {
+    "bibliographic_candidates": 1355,
+    "candidates_with_indexed_source": 316
+  },
+  "O07-2024": {
+    "bibliographic_candidates": 1537,
+    "candidates_with_indexed_source": 638
+  },
+  "O07-2025": {
+    "bibliographic_candidates": 1244,
+    "candidates_with_indexed_source": 644
+  },
+  "O08-2023": {
+    "bibliographic_candidates": 5860,
+    "candidates_with_indexed_source": 1960
+  },
+  "O08-2024": {
+    "bibliographic_candidates": 5610,
+    "candidates_with_indexed_source": 1902
+  },
+  "O08-2025": {
+    "bibliographic_candidates": 4205,
+    "candidates_with_indexed_source": 1758
+  },
+  "O09-2023": {
+    "bibliographic_candidates": 1308,
+    "candidates_with_indexed_source": 167
+  },
+  "O09-2024": {
+    "bibliographic_candidates": 1691,
+    "candidates_with_indexed_source": 271
+  },
+  "O09-2025": {
+    "bibliographic_candidates": 1648,
+    "candidates_with_indexed_source": 374
+  },
+  "O10-2023": {
+    "bibliographic_candidates": 2359,
+    "candidates_with_indexed_source": 248
+  },
+  "O10-2024": {
+    "bibliographic_candidates": 2854,
+    "candidates_with_indexed_source": 402
+  },
+  "O10-2025": {
+    "bibliographic_candidates": 2702,
+    "candidates_with_indexed_source": 439
+  }
+}

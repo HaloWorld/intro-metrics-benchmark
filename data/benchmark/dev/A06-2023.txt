@@ -1,0 +1,325 @@
+Introduction
+1.1
+Motivation and background
+We let Φ ∼ Φk(n, m) be a k-CNF formula on n boolean variables with m clauses, each drawn
+uniformly at random from the set of clauses of size k ≥ 3. The solution space geometry of random k-
+CNFs exhibits a variety of threshold behaviors as the density α := m/n of the formula varies, which
+have been extensively studied by physicists, mathematicians, and computer scientists [BMW00,
+Zde08, MPZ02, KMRT+07, AC08, CPP12, DSS22].
+Many involved heuristics in statistical physics make predictions about the geometry of the so-
+lution space of a random k-CNF instance, often depicted in diagrams like Fig. 1. Many phases
+and transitions in this diagram are precisely understood. For example, the satisﬁability thresh-
+old (pictured in the transition to the rightmost image in Fig. 1) was determined by [DSS22]; the
+satisﬁability threshold characterizes the density at which a random k-CNF transitions from being
+Figure 1: Heuristic phase diagrams such as above [KMRT+07] depict the predicted evolution of
+the structure of the solution space of a random k-CNF as the density α of the formula increases
+from left to right. We primarily study the leftmost regime.
+satisﬁable with high probability to being unsatisﬁable with high probability. Another transition
+of interest is the clustering threshold, above which the solution space of a random k-CNF shatters
+into exponentially many linearly separated connected components, each of which contains an ex-
+ponentially small fraction of the satisfying assignments of the formula, as rigorously understood
+in [CPP12, ACRT11, MMZ05a, MMZ05b].
+In the lower-density regime, the solution space geometry of random k-CNFs appears poorly
+understood. It is widely believed that beneath a critical clause density, the solution space of a
+random k-CNF is “connected.” However, from the literature, it is not even clear what “connected”
+means. Connectivity is sometimes used in the statistical physics literature as a characterization
+of the entropy or energy proﬁle of the solution space of a random k-CNF formula as in [Zde08].
+In such settings, connectivity is often characterized by an absence of clustering behavior, leaving
+somewhat of a mystery as to the graphical properties of the solution space of a low density random
+k-CNF.
+Conjectures about connectivity take diﬀerent forms, and diﬀerent notions of what connectivity
+might mean are articulated in [Zde08, KMRT+07, CPP12]. The most common precise notion of
+connectivity is with respect to Hamming distance, i.e. understanding connectivity properties of
+the graph of solutions to a random k-CNF, where solutions are f(n)-connected if their Hamming
+distance is at most f(n). At lower densities, random k-CNFs still can have isolated solutions far
+in Hamming distance from other satisfying assignments.
+However, the prevailing belief is that
+below some threshold, the overwhelming majority of solutions to a random k-CNF lie in a giant
+component that is o(n)-connected.
+Much more is known about related notions and local versions of connectivity, like looseness,
+which characterizes how rigid a particular satisfying assignment is. Roughly speaking, a satisfying
+assignment to a formula is f(n)-loose if any variable can be ﬂipped to yield a new satisfying
+assignment by changing at most f(n) additional variable assignments. [AC08], the authors showed
+o(n)-looseness holds in the connectivity regime for related, simpler random models, random q-
+coloring, and hypergraph 2-coloring, conjecturing that o(n)-looseness holds for random k-CNF
+instances below the clustering threshold. This conjecture was partially resolved in [CPP12], where
+in an analysis of the decimation process for random k-SAT, the authors observed that with high
+probability over formulae and satisfying assignments at least 99% of the variables were O(log n)-
+loose.
+Looseness, however, is a local notion, not a global one. The set of elements in {0, 1}n that
+have Hamming weight at least 2n/3 or at most n/3 is 1-loose, but Ω(n)-connected. Further, all
+previous approaches to establish looseness (see Section 1.4 for details) proceed by taking steps
+in a small neighborhood of a satisfying assignment; thus, they cannot hope to connect arbitrary
+solutions potentially far away in the solution space. Consequently, a global, algorithmic perspective
+is needed to answer questions like the following:
+Question 1.1. In the connectivity regime, are solutions to a random k-CNF that lie in the gi-
+Or, is it necessary sometimes to change Ω(n1−ε) variable
+ant component O(log n)-connected?
+assignments at a time to navigate between pairs of solutions on a path comprising only satisfying
+assignments?
+A primary contribution of our work is to take a global approach to understanding the solution
+space geometry of random k-CNFs by designing algorithms that sample from the solution space
+and take relatively short steps.
+We take inspiration from the recent literature on sampling approximately uniformly random
+solutions to bounded degree CNFs in the Lov´asz local lemma regime, as introduced in the deter-
+ministic counting approach of [Moi19] and further extended and strengthened in a variety of ways,
+such as in [FGYZ20, GGGY19, JPV21].
+1.2
+Main results
+Throughout this work we study both bounded degree and random k-CNFs on variable set V of size
+n and with m clauses, letting α = m/n. We view k as ﬁxed but suﬃciently large and let n →∞.
+Notation. We employ the following further notation conventions.
+• We say n-variable k-CNF Φ is a (k, d)-formula if Φ if each variable appears in at most d
+clauses of Φ.
+• We say n-variable k-CNF Φ ∼ Φk(m, n) is a random k-CNF formula if Φ consists of m
+clauses, each of which is uniformly randomly sampled from the space of clauses of size k on
+n variables.
+• Let Ω= ΩΦ be the space of satisfying assignments of k-CNF Φ.
+• Given an assignment σ to Φ, we view σ ∈{0, 1}n and let ∥σ∥1 be the number of variables σ
+assigns to be 1 or “True”. Throughout, we implicitly consider variable assignments in Fr
+2 so
+that ∥· ∥1 encodes Hamming weight.
+As discussed above, a primary goal of our work will be to develop an understanding of the
+connections between the solution space geometry of k-CNF Φ and algorithms for eﬃciently sampling
+from the solutions of Φ. We will concern ourselves with the following precise notion of connectivity.
+Deﬁnition 1.2 (D-Connectivity). We say a sequence of satisfying assignments ζ0 ↔ ζ1 ↔· · · ↔ ζℓ
+to some k-CNF Φ is a D-path if ∥ζi −ζi−1∥1 ≤ D for each i ∈ [t]. We say two satisfying assignments
+σ, σ′ ∈ ΩΦ are D-connected if there exists a D-path connecting σ and σ′ (that is, ζ0 = σ and
+ζℓ = σ′).
+A unifying theme of previous approaches to counting and sampling CSP solutions is a tool called
+marking, ﬁrst introduced in [Moi19], which uses projection from the original state space of satisfying
+assignments to a more well connected space of partial assignments that can be algorithmically lifted
+up to an appropriate satisfying assignment.
+Marking-based deterministic and MCMC algorithms are mysterious at ﬁrst glance, as they
+enable counting and sampling of k-CNF solutions even in regimes where the solution space is dis-
+connected (i.e. not 1-connected). This lack of connectivity stymies several natural, local algorithmic
+approaches, such as the classical Glauber dynamics. Some algorithms [FGYZ20, GGGY19, JPV21]
+use rather complicated workarounds to tackle speciﬁc sampling tasks; however the ability of such
+methods to generalize is unclear (see Section 1.4 for a longer discussion of previous work). The
+results in this work suggest that there is an underlying property that makes approximate counting
+and sampling possible in solution spaces not connected by Hamming distance 1 steps. Our con-
+nectivity results hint that O(log n)-connectivity of the solution space might be closer to the true
+algorithmic threshold; we use this idea as motivation for an algorithmic approach to connectivity
+that is “natively O(log n)-local.”
+In this work, we leverage the idea of marking in a novel way to construct paths that certify
+global connectivity properties of the solution space of k-CNFs at densities close to where sampling
+algorithms are known. More precisely, we obtain the following results for bounded degree and
+random k-CNFs.
+Theorem 1.3 (Connectivity: bounded degree). There exist constants γ ≥ 0.1742 and c > 0 such
+k3 2γk, two satisfying assignments σ
+c
+that the following holds. For every (k, d)-formula Φ with d ≤
+and σ′ chosen uniformly at random are O(dk2 log(n))-connected with probability 1 − o(1). In other
+words, a 1 − o(1) fraction of solutions in Ω are pairwise O(dk2 log(n))-connected.
+At a high level, above we use a marking (a suitable choice of a subset of relatively low degree
+variables) to guide a process that enables us to traverse between two arbitrary satisfying assignments
+by making local, greedy updates to a single marked variable at a time and extending these updates
+to new satisfying assignment by changing Ok(log n) variables with high probability. Our process
+also enables us to deduce connectivity for random k-CNFs from connectivity results for bounded
+degree CNFs.
+Theorem 1.4 (Connectivity: random). For γ > 0 such that Theorem 1.3 holds for all (k, d)-
+k3 2γk for some c′ > 0 and any ζ ∈ (0, 1), there exists constant c = c(γ, ζ) > 0
+formulae with d ≤ c′
+such that the following holds. With high probability over random k-CNF formula Φ ∼ Φk(m, n)
+k3 2(1−ζ)γk, two satisfying assignments σ and σ′ chosen uniformly at random
+c
+such that α = m/n ≤
+are O(αk6 log(n))-connected with probability 1 − o(1). In other words, with high probability over Φ,
+a 1 − o(1) fraction of solutions in Ω are pairwise O(αk6 log(n))-connected.
+As noted, the above result gives a black-box reduction from a robust version of O(dk2 log n) con-
+nectivity of a 1 −o(1)-fraction of solutions in bounded degree k-CNFs to O(αk6 log n)-connectivity
+of a 1 − o(1)-fraction of solutions of a random k-CNF of commensurate density (with high proba-
+bility). The structural similarities we observe further suggest that improved bounds for sampling
+from bounded degree CNFs might yield corresponding improvements in connectivity for random k-
+CNFs. Further, our methods yield corresponding reductions from bounded degree CSPs to random
+CSPs in cases where random CSPs have few “bad” variables.
+Our new applications of marking also have implications for other, more local, structural prop-
+erties of the k-CNF solution space, like looseness.
+Deﬁnition 1.5. Given k-CNF formula Φ and random solution σ ∼ Ω, variable v ∈ V is f(n)-loose
+with respect to σ if there exists τ ∈ Ωwith τ(v)̸ = σ(v) and ∥σ − τ∥≤ f(n).
+We say that Φ is f(n)-loose if with high probability over σ ∈ Ω, every variable is f(n)-loose
+with respect to σ.
+We observed earlier that looseness does not imply connectivity; in fact, the other direction of
+implication is also false as looseness is an incomparable goal to connectivity. Looseness requires
+that locally, we are able to ﬂip any variable and get to a nearby solution rather than merely the
+existence of a path away from a solution. Nonetheless, we are able to deduce some nontrivial results
+about the looseness of the solution space of bounded degree and random k-CNFs.
+Theorem 1.6 (Looseness for Φk(m, n)). Let ζ ∈ (0, 1
+2) be an arbitrarily small constant. Suppose
+that α = m/n ≤ 2(1−ζ)γk for constant γ ≥ 0.1742 as in Theorem 1.3. Then, with high probability
+Φk(m, n) is O(αk6 log n)-loose. Thus, if α ≤ 2k/6, with high probability Φk(m, n) is O(αk6 log n)-
+loose.
+We also observe a similar looseness result in a slightly denser regime for suﬃciently sparse
+bounded degree k-CNFs in Theorem 2.20.
+As the above conversation suggests, our results about connectivity and looseness are motivated
+by an algorithmic perspective. To that end, we give a polynomial time algorithm for approximately
+uniformly sampling a solution of a random k-CNF by showing that a natural block dynamics Markov
+chain on a projected state space mixes quickly. To exhibit fast mixing of this MCMC algorithm, we
+show that an associated projected distribution is O(log n)-spectrally independent. This gives one of
+the ﬁrst application of spectral independence to the task of sampling from random k-CNFs; spectral
+independence has been previously used to great eﬀect as a tool in a variety of statistical physics
+sampling problems [AL20], including sampling from random graphs of potentially unbounded degree
+in [BGGˇS21]. Using deterministic methods [GGGY19] can an algorithm to approximately count
+solutions to a random k-CNF for α ≲ 2k/300.
+Theorem 1.7. Let Φ ∼ Φk(m, n) be a random k-CNF with α ≤ 2k/52. With high probability over
+Φ, there exists a randomized polynomial time algorithm that with probability 1 − o(1) samples a
+uniformly random solution σ ∼ ΩΦ.
+Right before we posted our manuscript, we were informed that there are two new papers (inde-
+pendent, contemporaneous work) [GGGHP22, HWY22] which achieve nearly linear-time sampling
+algorithms for random k-CNF solutions with a better parameter regime.
+1.3
+Main techniques
+Our connectivity results follow from designing and analyzing algorithms (Algorithms 1 and 2) that
+construct a path between two satisfying assignments to a bounded degree or random k-CNF. The
+path is fully contained in the solution space ΩΦ and moreover, adjacent pairs of solutions have
+Hamming distance Ok(log n) with high probability.
+Both algorithms utilize a marking M ⊆ V (see Section 2.2.1). A marking is a carefully cho-
+sen subset of variables that has a large intersection and non-intersection with every clause. One
+important property of our choice of marking is that even after conditioning on a large subset
+of marked variables, the remaining variables will satisfy a quantitative local uniformity property
+(Deﬁnition 2.9).
+Such a marking thus enables us to construct a two stage algorithm (Algorithm 1) to establish
+connectivity for bounded degree CNFs, that proceeds roughly as follows. Suppose that we are given
+a pair of solutions (σ, σ′). In the ﬁrst stage, we sequentially update all marked variables of σ so that
+they match the assignment of σ′. Now when we update one marked variable v (e.g., ﬂipping from
+True to False), we may need to ﬂip some further subset of variables to ensure that we still have
+a satisfying assignment. We restrict ourselves to only ﬂip unmarked variables (in addition to the
+chosen variable v) but not other marked variables. The fact that we can accomplish this without
+changing more than Ok(log n) variables also follows from having a good initial marking. After the
+ﬁrst stage, we obtain a solution ζ satisfying ζ(M) = σ′(M) =: τ′.
+In the second stage, we walk from ζ to σ′ by updating every connected component in the hyper-
+graph associated to the formula we get when we simplify Φ using partial assignment τ′ (we use local
+uniformity to show that these connected components have size Ok(log n) with high probability).
+In this stage, we only update unmarked variables and every variable is updated at most once. By
+stitching these steps together, we obtain a path σ ↔ ζ ↔ σ′.
+As it turns out, by a more careful analysis of the above approach, one ﬁnds that Ok(log n)-
+connectivity not only holds for pairs of random solutions from a bounded degree k-CNF with high
+probability but in a more general setting, where we draw solutions from a not-necessarily-uniform
+(but somewhat well-behaved) distribution, as precisely described in Theorem 2.11. This observation
+is important in our extension to random k-CNFs. Unlike bounded degree CNFs, random CNFs
+can have variables of unbounded degree, complicating applications of the Lov´asz local lemma and
+notions of local uniformity. However, at logarithmic scale, random CNFs behave much more like
+bounded degree CNFs.
+This can be made precise by deﬁning the appropriate notion of a bad
+variable Vbad (see Deﬁnition 3.1) and isolating these.
+To show connectivity in the random case, we construct in Algorithm 2 a path of solutions
+between σ, σ′ that proceeds in two major steps. We ﬁrst obtain a bounded degree k-CNF from
+Φ by conditioning on the partial assignment of σ(Vbad). We then choose ψ, a uniformly random
+solution of a modiﬁcation of Φ where we delete all bad variables and associated bad clauses (which
+satisﬁes the bounded degree k-CNF we constructed from Φ via the partial assignment σ(Vbad)). The
+robust notion of bounded degree connectivity of Theorem 2.11 allows us to ﬁnd a path of satisfying
+assignments between σ(V \Vbad) and ψ that we can lift to a path of satisfying assignments from σ
+to ψσ := ψ ∪ σ(Vbad) (here, robustness is important, since neither ψ nor σ(V \Vbad) are uniform
+samples from the set of satisfying assignments of the bounded degree CNF obtained by simplifying Φ
+under partial assignment σ(Vbad)). We similarly construct a path of satisfying assignments between
+σ′ and some ψσ′. Using the fact that ψσ, ψσ′ agree except on bad variables and that connected
+components of bad variables are small (Proposition 3.3), we are able to greedily construct a path
+between ψσ, ψσ′ and join these three paths together to establish connectivity
+Looseness follows via similarly motivated arguments in both the random and bounded degree
+settings. In the case of random k-CNFs, we additionally derive a Markov chain-based polynomial
+time sampling algorithm by analyzing a block dynamics (Algorithm 3) on the projected solution
+space of a random k-CNF onto a set of marked variables. By analyzing a delicate coupling (Algo-
+rithm 4), we show that the marginal distribution of a uniformly random k-CNF solution on marked
+variables is Ok(log n) spectrally independent (see Lemma 3.12), from which we can conclude fast
+mixing of the block dynamics. Using similar arguments to those used to establish that adjacent so-
+lutions in the connectivity paths constructed have distance Ok(log n), we are able to show that the
+steps of the block dynamics can be implemented eﬃciently with high probability (see Lemma 3.13).
+Several of our techniques are motivated by related literature for sampling solutions of bounded
+degree k-CNFs and approximately counting solutions to random k-CNFs.
+1.4
+Previous work
+1.4.1
+Connectivity
+There is considerable interest in understanding the phase diagram and transitions of the solution
+space of a random k-CNF. Physicists have developed sophisticated heuristics to explain the evo-
+lution of the solution space geometry of a random k-CNF and predict phase transitions in the
+associated graph [MPZ02, Zde08, BMW00, KMRT+07]. We understand rigorously some aspects of
+this phase diagram very precisely, as in the landmark work of [DSS22], characterizing the thresh-
+old for a k-CNF to be satisﬁable with high probability for large enough k. In low density regimes,
+there has been study of a clustering regime where the solution space is (with high probability) com-
+prised of exponentially many, linearly separated clusters, each of which contains an exponentially
+small fraction of the solutions to a random k-CNF. Several quantitative results describe the nature
+of such clusters, their Hamming distance separation, and associated frozen variables in clusters,
+including [AC08, CPP12, ACRT11, MMZ05a, MMZ05b].
+However, rigorous results about connectivity are missing; as noted earlier, even precise def-
+initions of connectivity are often absent or inequivalent.
+Two common notions of connectiv-
+ity are (a) a “pure state” entropic notion useful for numerical simulations and (b) connectivity
+of the solution space graphs where solutions are connected if their Hamming distance is o(n)
+(see [CPP12, AC08, MPZ02]). These two notions are incomparable in general (as noted in [Zde08])
+and often even weaker notions of connectivity are applied, such as when connectivity is implicit
+deﬁned as a failure of some speciﬁc clustering to appear (as in [KMRT+07].
+In this work, we pick a strong, robust notion of connectivity by showing that with high proba-
+bility, the graph of the solution space of a suﬃciently sparse random k-CNF, where solutions that
+have Ok(log n) Hamming distance are adjacent, has a giant connected component.
+1.4.2
+Looseness
+Earlier work [AC08] showed that random k-coloring and k-uniform hypergraph 2-coloring instances
+are o(n)-loose up to the clustering threshold, and conjectured that the same held for random k-
+SAT instances. In [CPP12], the authors studied the decimation process and observed that up to
+the clustering threshold, a random k-SAT formula-assignment pair with high probability had the
+slightly diﬀerent property: 99% of variables are O(log n)-loose.
+Previous work showing the failure of o(n)-connectivity of the random k-SAT solution space
+above the clustering threshold shows that not only does connectivity fail, but so does looseness,
+with the solution space shattering into exponentially many, exponentially small clusters that are
+linearly separated with a linear fraction of frozen variables [AC08].
+The converse result, that
+all variables are o(n)-loose in a random k-SAT formula with high probability over formula and
+satisfying assignment is not known in as strong a sense.
+1.4.3
+Sampling
+Approximately counting and sampling from a solution space of exponential size are fundamental
+problems in computing. One of the most important solution spaces in computer science is the set
+of satisfying assignments to a given or random k-CNF formula. Since the solution space is not
+connected by Hamming distance 1 moves [Wig19], there is a barrier to the most naive Markov
+chain Monte Carlo approach.
+In [Moi19], Moitra introduced marking in the course of giving an algorithm to estimate the
+number of satisfying assignments of k-SAT for bounded degree k-CNFs, by leveraging the structure
+accorded to the variables by the Lov´asz local lemma. This breakthrough gave a polynomial time
+algorithm, running in time nO(d2k2) for maximum degree d k-CNFs provided d ≪ 2k/60. . This
+work has since been improved to ﬁxed-parameter tractable sampling and enumeration of k-CNF
+solutions in denser regimes.
+In [FGYZ20], the authors introduced an MCMC-based approach to sampling in the Lov´asz
+local lemma regime, by applying a Markov chain to a connected projection of the original state
+space. These ideas have been extended to a more general state compression method that applied
+to more general atomic CSPs in further work [JPV21]. Further, the original bound of [Moi19] on
+the maximum degree was improved to d ≲ 2k/20 by [FGYZ20] and to d ≲ 2k/5.741 by [JPV21]. In
+the setting of more general atomic CSPs in the LLL regime, [HSW21] gave a perfect sample.
+In more constrained settings, much further progress has been made. One such example are
+monotone k-CNF formulae, whose underlying solution space is connected. In [HSZ19], the authors
+observed that eﬃcient randomized algorithms exist for monotone k-CNF formulae of maximum
+degree d ≤ c2k/2 for some constant c > 0, which is sharp up to the choice of c due to corresponding
+hardness results [BGG+19]. They also observed that such algorithms also work in the setting of
+random regular monotone k-CNF formulae of degree d ≤ c2k/k.
+Much less is known for more general random k-CNFs, which can have variables with unbounded
+degree. In [GGGY19], the authors adapted the marking approach of [Moi19] to give a polynomial
+time (for ﬁxed average degree d and k) algorithm for estimating the number of solutions to a
+random k-CNF, provided that d ≲ 2k/300. In a slightly diﬀerent setting [BGGˇS21] used spectral
+independence to relax the bounded degree assumption to develop algorithms based on the Glauber
+dynamics for sampling 2-spin systems of random graphs G(n, d/n) in time n1+o(1) for all d.
+1.5
+Open questions
+Our approach suggests the heuristic that the connectivity threshold is closely tied to the eﬃcacy
+of algorithms that traverse the solution space.
+This motivates using statistical physics heuris-
+tics to make precise conjectures about connectivity and associated conjectures about algorithmic
+tractability.
+Conjecture 1.8. For α < (1 − o(1))2k
+k ln k, with high probability a random k-CNF Φ ∼ Φk(m, n)
+has a 1 − o(1) fraction of solutions in a Ok(log n)-connected component.
+Conjecture 1.9. For α < (1 − o(1))2k
+k ln k, with high probability a random k-CNF Φ ∼ Φk(m, n)
+has a 1 − o(1) fraction of solutions that are Ok(log n)-loose.
+Conjecture 1.10. For CSPs Ψ with solution space is O(log n)-connected under the Hamming
+distance, there exists a randomized polynomial-type algorithm to approximately sample a uniformly
+random solution to Ψ.
+1.6
+Organization
+In Section 2, we study bounded degree k-CNFs, beginning with some preliminaries before mov-
+ing on to prove Theorem 1.3 and Theorem 2.20. In Section 3, we study connectivity, looseness,
+and sampling in random k-CNFs, beginning by proving Theorems 1.4 and 1.6. We deﬁne a block
+dynamics Markov chain in Algorithm 3. We use this chain to prove Theorem 1.7; we ﬁrst give spec-
+tral independence bounds via a delicate coupling and then conclude fast mixing as a consequence.
+Due to the small size of the components we need to search over to compute the relevant marginal
+probabilities in the chain, the chain gives a polynomial time algorithm with high probability for
+approximate sampling. We also defer some proofs of technical details to Appendices A and B.

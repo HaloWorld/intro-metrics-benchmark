@@ -1,0 +1,103 @@
+Introduction
+Superposition-based theorem provers commonly use simplification orderings on
+terms to restrict their search space [17]. All top performing provers from the
+last CASC competitions [25] –  Vampire  [11], iProver [8], E [23], and Zipper-
+position [28] – use the Knuth-Bendix order (KBO) [7] and some also use the
+lexicographic path order (LPO) [6]. There is a linear-time KBO algorithm [15]
+and a quadratic-time LPO algorithm [18], so implementing ordering comparisons
+does not seem to be challenging.
+We denote by
+≻
+the simplification order used by the superposition calculus,
+and we call an  ordering comparison  the operation of checking whether  s  ≻  t
+holds for two terms  s  and  t. Although there are very efficient algorithms for
+ordering comparison, surprisingly, it can easily take up a significant part of a
+theorem prover’s running time. For example, ordering comparison is required in
+the following frequently used inference rule called  demodulation:
+l  ≈  r
+C[lσ]
+where  (1)  lσ  ≻  rσ,
+(2)  C[lσ]  ≻  (l  ≃  r)σ,
+C[rσ]
+between a unit clause consisting of an equality  l  ≈  r  and a clause  C[lσ] containing
+a subterm  lσ, where  σ  is a substitution. We can remove the right premise  C[lσ]
+after applying this rule, so demodulation is very valuable for keeping the search
+space smaller.
+Post-ordering checks with unordered equalities.  Demodulation is applied
+only when the side condition  lσ  ≻  rσ  is satisfied. Based on properties of simpli-
+fication orders, this side condition always holds when  l  ≻  r. A more challenging
+case is when  l ̸ ≻  r  and  r ̸ ≻  l  (we say that  l  ≈  r  is  unordered), and we repeat-
+edly apply demodulation with the same left premise  l  ≈  r  and different right
+premises. We call the comparison of  lσ  and  rσ  a  post-ordering check  to empha-
+size that  l  ≈  r  is not pre-ordered. The number of required post-ordering checks
+can be very large. For example, if we have a unit equality problem (which is not
+unusual in algebraic reasoning) and generate 106  clauses, the number of demod-
+ulation inferences can be of the order of 1012. Even if only 1% of all equalities
+are unordered, we still can have 1010  post-ordering comparisons. Further, while
+KBO has a linear time algorithm [15], it still takes a significant time compared
+to other algorithms used by a theorem prover (such as matching or unification).
+Improving post-ordering checks could thus further improve equational reasoning.
+Equality retrieval with post-ordering checks. This paper focuses on re-
+trieving equalities that become ordered after applying a substitution. This is
+used in implementing the superposition and demodulation rules, after the re-
+trieval of candidate equalities of the form  l  ≈  r, for applying these rules with
+the same left-hand side  l. This can be formulated as the following problem.
+The Post-Ordering Problem
+Given a finite set
+E
+of unordered equalities
+l  ≈  r1, . . . , l  ≈  rn
+with the same
+left-hand side and a substitution  σ,  retrieve  from  E  equalities that satisfy
+lσ  ≻  riσ.
+We can be interested in retrieving one, some, or all equalities. When this problem
+is used in demodulation, one normally first uses an index that retrieves a term
+l, and only then unordered equalities  l  ≈  r1, . . . , l  ≈  rn  that form the set  E. In
+this case, all equalities in  E  have the same left-hand side. We assume that the
+same set  E  of equalities can be repeatedly used for retrieval, interleaved with
+operations of adding new equalities to  E  or removing existing equalities from it.
+As such, the post-ordering problem becomes a  term indexing problem  [24], where
+the substitution  σ  is a  query substitution.
+Motivating Example.  Let us illustrate the post-ordering problem using a KBO
+with a constant weight function. Let  l  and  r1  denote the terms  f(x, y) and  f(y, x),
+respectively, and let  l  ≈  r1  be an equality. Given a substitution  σ, checking
+whether  lσ  ≻  r1σ  holds involves computing term weights and comparing symbol
+precedences of  f(x, y)σ  and  f(y, x)σ  recursively. Some of these operations are,
+however, independent of the substitution  σ  applied. For example, the weight of
+f x, y σ
+(
+is the same as the weight of
+f y, x σ
+(
+independently of
+σ
+, so the weight
+check can be dropped. Simple analysis shows that checking  lσ  ≻  r1σ  can be
+simplified to an  equivalent  ordering check  xσ  ≻  yσ. Note that this analysis has
+to be performed only once, so all consequent checks of  f(x, y)σ′  ≻  f(y, x)σ′  for
+any substitution  σ′  can be immediately reduced to checking  xσ′  ≻  yσ′.
+We can do even better when we perform several consecutive checks. For
+example, suppose that we retrieve equalities in the same order and the next
+equality after  f(x, y)  ≈  f(y, x) is  f(x, y)  ≈  f(x, x). Then, if during the first
+check we established  yσ  ≻  xσ, we can immediately conclude  f (x, y)σ  ≻  f(x, x)σ.
+Our contributions.  This paper is based on ideas explained in the example
+above: (i) simplify ordering checks using the definition of KBO or LPO, and (ii)
+use the previous computation history to get rid of redundant checks. We bring
+the following contributions.
+–  We introduce a new data structure, called the  term ordering diagram (TOD),
+in Section 3.
+–  We describe TOD transformations in Section  4. These transformations use
+4
+KBO/LPO properties and produce equivalent, yet more efficient TODs.
+–  We propose an equality retrieval algorithm in Section  5  for solving the post-
+ordering problem using TODs. To the best of our knowledge, our work pro-
+vides the first algorithm for efficiently solving post-ordering checks. It is also
+the first paper discussing runtime specialization of LPO checks, previously
+used for KBO ordering checks in [22] and earlier in [27,21] for other opera-
+tions.
+–  We evaluate our work by implementing term ordering diagrams in  Vampire
+and report on our results in Section  6. The use of TODs in forward demodu-
+lation, that is, demodulation applied to newly generated clauses from previ-
+ously stored unit equalities [11], has significantly contributed to  Vampire’s
+success in the unit equality division (UEQ) of the CASC competition [25] in
+2024.

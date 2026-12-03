@@ -1,0 +1,81 @@
+I. INTRODUCTION
+The National Airspace System (NAS) comprises a complex
+interplay of airports and facilities, ensuring safe and smooth air
+travel. Air traffic control (ATC), primarily handled by human
+controllers, issues directives to pilots to avoid collisions and
+other dangers [1]. In ATC, controllers’ workload is crucial to
+safety [2] and is mitigated by manually dividing and merging
+airspace into groups with dedicated personnel. This practice
+is termed Airspace Configuration (AC).
+Airspace is typically pre-configured according to historical
+plans, with minor alterations by Air Traffic Control (ATC)
+managers [1]–[3]. However, with growing use of advanced
+technologies like Unmanned Aircraft Systems (UAS), this
+reliance on human expertise may prove insufficient for the
+increasing complexity of airspace dynamics [4]. Furthermore,
+conventional ATC struggles to react swiftly to emergencies,
+causing traffic congestion and delays [5], [6]. As a result,
+Dynamic Airspace Configuration (DAC), a real-time, data-
+driven approach, has gained attention. Unlike static historical
+models, DAC adjusts to traffic demand while accommodating
+constraints such as weather, fleet diversity, congestion, and
+sector complexity [7], [8].
+Several methods have been proposed for Dynamic Airspace
+Configuration (DAC), but their real-world effectiveness is
+debatable. For example, Dynamic Airspace Sectorization [9]
+overlooks controllers’ coordination workload and reconfigura-
+tion cost, creating entirely new configurations for each day’s
+segment. SectorFlow [10] groups flight trajectories to mini-
+mize airspace complexity, assigning airspace to each cluster.
+Its improved version refines initial partition using gradient
+search and keeps flow intersections off sector boundaries [11].
+CellGeoSect [12], a cell clustering method, visualizes the
+airspace as hexagonal cells, maximizes flow connectivity, and
+balances flight counts between clusters. It then modifies the
+design to avoid significant flow’s geometric constraints. How-
+ever, these methods can decrease efficiency as controllers may
+be unfamiliar with newly assigned airports and consequently
+bring safety concerns.
+This study introduces a practical, adaptive algorithm for
+airspace configuration, which modifies existing configurations
+with minimal changes, rather than designing entirely new
+ones. This method entails a three-stage graph-based clustering
+method. Firstly, we built simulated airspace from open-source
+data. We then convert the airspace into a relation graph that
+embeds the operational constraints. This is done by only
+connecting the geographically adjacent airports and setting
+their edge weights negatively related to their gross workloads.
+Secondly, considering that airports within the relation graph
+are sparsely connected, we then increase the computation
+efficiency by mapping each airport in the relation graph into a
+low-dimension space, in which Singular value decomposition
+(SVD) [13], [14] and Autoencoder [15] are compared. Finally,
+we perform a spectral clustering-enabled adaptive algorithm on
+the low-dimensional space to get the new configuration with
+the traffic-center pattern surrounded by the non-busy airports.
+The contributions of our work are as follows:
+• We propose a graph clustering-enabled algorithm for
+DAC: we allow configuration change around adjacent
+airports to minimize collaboration costs while balancing
+the ATC controllers’ workload.
+• We propose a three-stage graph clustering method: we
+construct a graph from airspace with embedded spatial-
+temporal constraints, then reduce the graph dimension
+and perform an adaptive clustering to get the final sector
+configuration, in which each busy sector is regarded as
+the center and is surrounded by non-busy airports. Our
+experiments show that our method can reduce sector
+workload unbalanced level by over 50% in different
+traffic conditions.
+• We investigated the efficacy of reducing the dimensions
+of a graph using linear and non-linear methods: SVD
+(Singular Value Decomposition) and Autoencoder. Our
+findings demonstrate that SVD effectively reduces col-
+laboration workload when transitioning to new config-
+urations. On the other hand, the autoencoder excels at
+minimizing workload imbalances for new configurations.
+The remainder of this paper is organized as follows: A
+literature review of related work is presented in Section II.
+We present the methodology in Section III. Evaluation and
+discussion are presented in Section IV and conclusions in
+Section V.

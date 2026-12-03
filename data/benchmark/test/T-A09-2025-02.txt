@@ -1,0 +1,81 @@
+Introduction
+In the near-future, people may coordinate with AI agent systems
+through project-specific documents that represent accumulations
+of user intent [64, 94, 101]—lists that we call intent specifications.
+These human-readable accumulations of design requirements, user
+goals and preferences reify common ground [8, 18, 94] between
+humans and AI systems, grounding AI decision-making by keeping
+track of details and goals, surfacing implicit assumptions made by
+AI, and acting as a intermediate representation of an AI system’s
+‘understanding’ which the user can inspect and edit (Figure 2).
+We dream of a world in which people can make semantic com-
+mits: committing ideas and details to projects like they commit
+code, and dealing with the “merge conflicts” that may occur. One key
+challenge standing in the way of this paradigm shift is integration:
+how to responsibly and verifiably integrate new information into a
+repository of natural language [94], e.g., to update an AI agent’s
+memory of user intent in a reviewable, concise, and accurate man-
+ner, such that the memory remains aligned. How can technology
+assist with the integration of a new piece of information into an
+existing repository at scale (e.g., a design document, a requirements
+list, documentation, a wiki, novel, etc.)? The new information may
+conflict with prior information—something may become inconsis-
+tent or contradictory. Changing existing information can incur the
+same effect. We frame this challenge for the community as seman-
+tic conflict detection and semantic conflict resolution, since
+it operates at the level of semantics and concepts, unlike past tech-
+niques in software engineering and document synchronization that
+operate on pre-defined structure and syntax.
+Over brief time-frames and short documents, simple methods—
+such as using LLMs to regenerate entire documents or apply string
+replace operations [54]—can perform edits, but as humans interact
+with agents over long time-frames and complex projects, these
+methods cease to function at scale. Simple vector store architectures,
+seen in retrieval-augmented generation (RAG), also face challenges,
+since detecting semantic conflicts frequently requires multi-hop
+reasoning, a well-known failure mode [24, 36]. How to resolve a
+conflict is also often subjective [13, 48], and therefore a problem
+for HCI, as for example, particular conflict resolutions may incur
+cascades where solving one problem creates another. Systems thus
+need ways not only of identifying conflicts and inconsistencies
+efficiently and accurately at scale, but of interactively assisting users
+in conflict resolution in a way that a) helps users reflect and b) foresee
+the impact of changes, c) only makes the necessary changes without
+touching other information, and d) minimizes user effort while
+maximizing changes’ alignment with user intent. Downstream AI
+systems could use conflict detection results to, e.g., decide whether
+to perform grounding acts [85, 87] such as request for clarification.
+To help researchers better understand the problem of updating
+AI memory of user intent in an aligned manner, in this paper, we
+provide several contributions to the literature. We:
+(1) Define the term intent specification to name grounding doc-
+uments that coordinate with AI agents, such as user-defined
+“memory” lists for Claude Code [2].
+(2) Provide design goals for AI-assisted interfaces for semantic
+conflict detection and resolution, inspired by related literature
+such as impact analysis in software engineering.
+(3) Develop an interface, SemanticCommit, iterating its design
+over two pilot studies. Our system implements a range of af-
+fordances for conflict detection and resolution and is intended
+as a probe of user behavior.
+(4) Introduce an architecture for semantic conflict detection at
+scale. Our approach uses induced knowledge graphs, adapt-
+ing emerging architecture in retrieval-augmented generation
+(RAG) [36]. To test and compare our approach to prior ap-
+proaches in the literature, we also provide a custom benchmark
+on intent specifications across several settings.
+(5) Provide empirical insights from a within-subjects user study,
+examining how users detect, understand, and resolve conflicts
+when updating intent specifications for AI memory, comparing
+SemanticCommit to OpenAI’s ChatGPT Canvas.
+Our findings suggest that AI agent interfaces should enable users
+to perform impact analysis, separating retrieval from generation—
+steps that are currently conflated in many AI-powered software
+engineering IDEs. Surprisingly, although users appeared more en-
+gaged when using SemanticCommit, they did not report signifi-
+cantly higher workload than the more automated Canvas UI. This
+suggests that the benefits of improved control can offset the
+cost of manual review, possibly by shifting user workload away
+from metacognitive demands [90] that users face when prompting
+in open-ended chat, towards the demands of the actual task, such
+as reviewing conflicts.

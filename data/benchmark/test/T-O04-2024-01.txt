@@ -1,0 +1,248 @@
+I. INTRODUCTION
+Byzantine fault tolerance (BFT) protocols [1] allow a dis-
+tributed network of n processes (i.e., other consensus nodes)
+to reach consensus despite the presence of f malicious (i.e.,
+Byzantine) processes. Traditional BFT protocols enable the
+correct processes to agree on a single value. However, this
+approach is insufficient for modern distributed systems with
+multiple inputs and outputs. A leader might propose a set
+of n transactions (e.g., in the context of blockchain [2]), but
+correct processes may only want to accept a subset of these
+transactions rather than accepting or rejecting the entire block.
+The vector consensus problem generalizes this concept by
+allowing processes to agree on a vector of values rather than
+a single value [3]. In vector consensus, processes propose
+their values and converge on a single vector that should
+include the majority of the values proposed by the correct
+processes. However, vector consensus was originally explored
+in synchronous networks or relied on additional mechanisms
+like muteness detectors or “wormholes” [3][4]. Most vector
+consensus primitives, in the worst cases, depend on partial
+synchrony [4][5][6], which can be problematic when applied
+directly to asynchronous networks. Processes in asynchronous
+networks might have different responses (or votes from an
+agreement perspective) due to arbitrary delays. If more than
+f processes disagree on a transaction in the proposed set, the
+∗Corresponding author
+Jiangshan Yu∗
+Joseph K. Liu
+Monash University
+University of Sydney
+joseph.liu@monash.edu
+jiangshan.yu@sydney.edu.au
+consensus process might be aborted or fail, compromising live-
+ness. To our knowledge, there have been very limited efforts
+to apply vector consensus in asynchronous networks [7].
+The other closely related concept is asynchronous common
+subset (ACS), which requires that the output of each correct
+process contains n − f values, with at least n − 2f of them
+originally proposed by correct processes. ACS is a funda-
+mental primitive for constructing asynchronous BFT proto-
+cols [8][9][10][11][8][12][13][14]. An ACS protocol typically
+consists of two phases: the broadcast phase, where processes
+disseminate transactions to others, and the agreement phase,
+where a common subset is decided by collecting a sufficient
+number of input values from different processes.
+Most ACS constructions adhere to a few fixed design
+patterns and primarily rely on two paradigms (see details in Ta-
+ble I). Ben-Or, Kelmer, and Rabin [9] introduced the practical
+ACS framework known as the BKR paradigm by incorporating
+multiple reliable broadcast (RBC) and asynchronous binary
+agreement (ABA) instances. This framework has inspired sub-
+sequent studies, including HoneyBadgerBFT [8], BEAT [12],
+PACE [14] and EPIC [15]. Cachin, Kursawe, Petzold, and
+Shoup [10] proposed the CKPS paradigm, which shifted the
+construction paradigm by leveraging asynchronous multival-
+ued validated Byzantine agreement (MVBA). This approach
+was followed by a series of works on the Dumbo family of
+protocols [11][13][16].
+MVBA-based constructions provide optimal time complex-
+ity, partially addressing BKR’s performance bottleneck due to
+its linear message complexity (per transaction) and constant
+time complexity. Compared to BKR, which requires n parallel
+ABA invocations, MVBA can utilize vectors with multiple val-
+ues as inputs, enabling a single agreement execution to select
+a vector of values rather than a single value [16]. This leads
+to an asymptotic improvement in message complexity [17].
+Nonetheless, similar to vector consensus, MVBA typically
+assumes that one of the input vectors will be selected as the
+final decision. In other words, the consensus protocol aims to
+unanimously decide which of the proposed vectors to accept.
+Such a design overlooks the fact that correct processes in
+an asynchronous network might have different votes due to
+unbounded delays. This creates a challenging scenario where
+votes from a correct process may not be entirely accurate.
+Consequently, a single input vector may not yield the best con-
+sensus outcome because even vectors from correct processes
+can contain incorrect values due to poor network conditions,
+particularly in asynchronous settings.
+Compared with MVBA-based ACS primitives with vector
+features, the independent relationships among transactions are
+more effectively featured and utilized in BKR with n separate
+ABA instances. PACE enhances this approach by replacing
+the traditional ABA with a re-proposable ABA, which biases
+the agreement preference towards one, considering that cor-
+rect processes might initially have “wrong” votes [14]. This
+motivates us to explore the BKR paradigm. However, BKR
+constructions have been criticized for their redundant message
+complexity due to the n parallel RBC and ABA instances,
+resulting in an overall message complexity of O(n3). This is
+asymptotically higher than the O(n2) complexity in MVBA.
+What is aggregated vector consensus? Inspired by the
+parallel ABA design in the BKR paradigm, we propose a
+new aggregated vector consensus (AVC) primitive where the
+final agreement outcome is aggregated rather than selected
+from input vectors. Processes can individually vote and reach
+a consensus for each value in the final vector consensus
+outcome. Aggregated vector consensus is an agreement where
+a process pi (where 1 ≤ i ≤ n) inputs a vector Vi and
+correct processes attempt to decide on a vector V
+while
+satisfying related properties (formally defined in Definition 2).
+In particular, the agreed V could be either a proposed Vi, or a
+vector of aggregated elements from different proposed vectors.
+Road to use AVC to achieve a better ACS.
+We aim to develop an ACS protocol that enhances normal-
+case performance through independent value processing, while
+also maintaining the optimal message complexity achieved
+by recent MVBA-based ACS protocols [14][17][18]. We start
+from reviewing the technical roots of constructing ACS pro-
+tocols and try to adopt the vector design to lower the overall
+complexity. We show our efforts in both two phases (namely,
+broadcast and agreement).
+Replacing the existing RBC with a lighter provable broad-
+cast (PB), as inspired by previous works [19][17], is chal-
+lenging in the BKR paradigm due to the absence of all-to-
+all communication in PB, which is essential for achieving
+the agreement property required in the subsequent agreement
+phase. Specifically, RBC guarantees that all correct processes
+can eventually deliver the same value if there is a value to
+deliver (i.e., agreement), while PB only ensures that if two
+correct processes deliver, they deliver the same value (i.e.,
+consistency). This “property loss” presents challenges for ACS
+constructions, as the subsequent agreement phase typically
+relies on the agreement property to ensure that all correct
+processes have the same delivery outcomes.
+MVBA protocols, such as VABA [19] and Speeding
+Dumbo [17], require either additional PB invocations, more
+communication rounds, or extra phases like the recovery
+phase [17]. We aim to design an agreement protocol that
+allows us to replace RBC with PB without adding any extra
+communication overhead.
+We shift our focus to the agreement phase and discover that
+it is feasible to achieve a reduced overall message complexity
+of O(n2) by employing aggregated vectors in consensus pro-
+cedures. In traditional ABA settings, each process participates
+in all n ABA instances. At each step of the agreement phase,
+every one of the n processes sends n vote messages to each of
+the n recipients, resulting in a message complexity of O(n3).
+In contrast, we adopt an AVC implementation where, at each
+step of the agreement phase, each of the n processes sends
+only one vote message to each of the n recipients, reducing
+the message complexity to O(n2). This is accomplished by
+aggregating a process’s n vote messages — each containing
+a vote intended for a single ABA instance — into a single
+message that includes a vector of n binary votes for all n ABA
+instances. Each element of the vector represents an individual
+vote for a specific ABA instance.
+Contributions. Based on this design principle, we formally
+deliver a series of research outputs.
+A new primitive: aggregated vector consensus.
+We introduce a new concept called the aggregated vec-
+tor consensus (AVC) primitive (Sec.II). In AVC, the final
+agreement is formed by aggregating input vectors instead of
+selecting from them. Each process votes on individual values
+within these vectors to reach a consensus on the final vector.
+Our study of AVC fills the gap by (i) applying a vector
+consensus protocol in fully asynchronous networks; and (ii)
+exploring the potential of adapting the PB module to the
+BKR paradigm (Table I). Surprisingly, our approach simplifies
+the complex communication patterns of parallel ABA designs,
+reducing the required communication steps compared to state-
+of-the-art vector-based MVBA implementations.
+TABLE I: Comparisons for ACS & Asynchronous BFTs
+Protocols
+Paradigm
+Broadcast
+Agreement
+Message
+HoneybadgerBFT [8]
+BKR
+RBC
+ABA
+O(n3)
+O(n3)
+BEAT [15]
+BKR
+RBC
+ABA
+EPIC [15]
+BKR
+RBC
+ABA
+O(n3)
+PACE*
+rABA**
+O(n3)
+PACE [14]
+RBC
+VABA [19]
+CKPS
+PB
+MVBA
+O(n2)
+O(n3)
+Dumbo [11]
+CKPS
+RBC
+MVBA
+Speeding Dumbo [13]
+CKPS
+PB
+MVBA
+O(n2)
+O(n2)
+Dory [20]
+CKPS
+PB
+MVBA
+JUNO
+BKR
+PB
+AVC
+O(n2)
+Design Pattern
+Complexity
+* The paradigm for Pace is similar to BKR.
+** rABA stands for the reproposable ABA.
+A new ACS construction riding on the new primitive.
+We propose JUNO, an instantiated construction that fully im-
+plements our aggregated vector consensus primitive (Sec.III).
+JUNO consists of two refined protocols.
+Firstly, we design an agreement protocol based on our
+newly proposed aggregated vector consensus. Our protocol
+adopts the vector input approach to have a single agreement
+instance, encapsulating the n parallel agreement instances. The
+overall message complexity of the agreement phase matches
+the optimal O(n2) for n instances. Our aggregated vector
+consensus can merge n messages into a single message,
+reducing communication costs for n − 1 authenticators for
+each process in each round.
+Secondly, we present a provable broadcast (PB) protocol
+tailored for our aggregated vector agreement. We design a
+lightweight broadcast protocol with linear message complexity
+to match the agreement protocol. Our PB protocol facilitates
+the following agreement phase, where the delivery statuses
+recorded during the broadcast determine the agreement inputs.
+Full implementation of JUNO with evaluations.
+We developed, evaluated, and examined our protocol JUNO,
+addressing aspects of performance, complexity, and security
+(Sec.V). In our implementation, JUNO demonstrates significant
+improvements in throughput and latency. We conducted a
+comparative simulation, assessing JUNO against prominent
+protocols such as the open-source HoneyBadgerBFT (im-
+proved by 93%) and Dory (by 47%). JUNO is capable of
+tolerating up to f Byzantine faults in a system comprising
+(3f + 1) total processes. The message complexity remains
+O(n) per transaction and O(n2) when processing n parallel
+transactions.

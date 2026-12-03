@@ -1,0 +1,83 @@
+INTRODUCTION
+Conversational systems have been around since the mid-20th cen-
+tury [17, 99]. However, recent technological advances in natural
+language processing and understanding have led to conversational
+user interface (CUI) interactions becoming common in many peo-
+ple’s daily lives [50]. Today, CUIs come in two key forms: text-based
+chatbots, which are often used in commercial settings to fulfil cus-
+tomer service roles (e.g., IBM Watson 1, Amazon Lex 2), and voice
+assistants, which are commonly integrated into smartphones and
+smart home devices (e.g., Apple’s Siri 3, Amazon Alexa 4, Google
+Assistant 5). Following the claims of CUI developers, the technology
+promises novel ways to interact with service providers efficiently,
+intuitively, and seamlessly [87, 92]. The rapid growth of these tech-
+nologies is mirrored by increased interest among researchers within
+the human-computer interaction (HCI) community [27, 83, 91].
+Yet, many users experience frustration when engaging with
+CUIs [23] that negatively impacts their overall experience. Accord-
+ing to the literature, frustrations stem from exaggerated expec-
+tations among users regarding communicative competence that
+current CUIs cannot live up to. For instance, anthropomorphic CUI
+1https://www.ibm.com/watson
+2https://aws.amazon.com/lex/
+3https://www.apple.com/siri/
+4https://alexa.amazon.com/
+5https://assistant.google.com/
+design can lead to unrealistic expectations of near-human-level per-
+formance when interacting with such devices [26]. However, what
+users generally experience is a call-and-response type interaction
+rather than a free-flowing conversation. While recent efforts in
+generative artificial intelligence (AI) mitigate some of these short-
+comings of traditional CUI interactions, recent work shows similar
+limitations remaining in large language models (LLM) [49]. In a sim-
+ilar vein, privacy and trust-related issues are said to limit the scope
+of tasks that users are willing to perform with a system [26, 62].
+The lack of transparency around how personal data is recorded
+and used can also become an obstacle for users in taking full ad-
+vantage of CUI capabilities, again limiting the contexts in which
+people are willing to use them [23, 84]. To mitigate these issues,
+recent work offers domain-specific design heuristics [56] or frame-
+works to guide user engagement [100]. Still, further guidelines
+are needed as the technology advances from its infancy. Suggest-
+ing a lack of sufficient guidelines, practitioners adopt graphical
+user interfaces (GUIs) best practices to account for the unique af-
+fordances that CUIs present [16, 46, 56]. However, we ought to
+be wary of the ethical implications as recent work in HCI voices
+serious concerns regarding unethical practices in contemporary
+GUIs – providing a taxonomy of deceptive design patterns often
+referred to as “dark patterns”, which inhibit users’ decision-making
+to benefit service providers [12]. Although malicious incentives
+prevail in CUIs [19, 79], we currently have a limited understanding
+of how unethical design manifests in the context of CUIs and which
+ethical caveats require consideration. We, therefore, see an oppor-
+tunity to proactively address concerns akin to recently addressed
+deceptive design issues that required legislative and regulatory
+actions [18, 60, 81] to protect users in GUI contexts.
+To that end, we aim to gain insights regarding ethical caveats for
+CUI design. Here, the dark pattern discourse supports this endeav-
+our by providing a novel angle to understand unethical design in
+problematic CUI interactions. In the context of this work, we refer
+to ethical caveats as considerations practitioners need to make to
+avoid adopting design strategies or features that undermine users’
+autonomy or deceive them into making choices that are not neces-
+sarily in their best interests. To that end, this work explores ethical
+concerns around the design of current CUI systems, as well as po-
+tential issues that may arise in the future, among three specific
+cohorts: (1) researchers who focus their work on CUIs, (2) practi-
+tioners who develop CUIs, and (3) frequent users who engage with
+CUIs at least once a week. To our knowledge, this work presents
+the first to consider multiple perspectives to assess CUIs based on
+ethical caveats. In total, we interviewed 27 people to address the
+following research question:
+RQ: Which ethical caveats should be considered when designing
+CUI interactions, and how should they be addressed?
+In answering this research question, this work has two main
+contributions. Firstly, five themes outline ethical caveats in CUI
+design: Building Trust and Guarding Privacy, Guiding Through Inter-
+actions, Human-like Harmony, Inclusivity and Diversity, and Setting
+Expectations. Secondly, we introduce the CUI Expectation Cycle, a
+framework promoting ethical design considerations by incorporat-
+ing our five themes. This framework responds to repeated demands
+for design guidelines to mitigate problematic interactions and neg-
+ative user experiences expressed by practitioners while addressing
+users’ concerns and expectations.

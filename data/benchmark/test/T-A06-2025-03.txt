@@ -1,0 +1,147 @@
+Introduction
+The k-dimensional matching problem consists of ﬁnding a maximum collection of disjoint edges in a
+k-partite hypergraph where each edge has size k. Cited amongst Karp’s list of 21 NP-complete prob-
+lems, it is a benchmark problem for algorithms and approximability results. In particular, it models
+the maximum bipartite matching problem for k = 2 and is a special case of k-Set Packing and of
+k-Matroid Intersection. Both problems are central constrained optimisation problems that have re-
+ceived considerable attention over the past years with notable contributions on the algorithmic side
+as evidenced by: [HS89; Hal95; Ber00; Cyg13; Neu21; Neu23; TW23; LSV13; Lin+20]. For these
+problems, the state-of-the-art approximation ratios are of the form O(k). Cygan [Cyg13] designed
+a k+1
+3 -approximation algorithm for k-Set Packing while Lee, Sviridenko and Vondrák [LSV13] ob-
+tained a k
+2 -approximation algorithm for k-Matroid Intersection. In contrast, on the hardness front,
+the best lower bound for all these problems remains Ω(k/ log(k)) by Hazan et al. [HSS06] who
+proved that k-Dimensional matching is NP-hard to approximate within the same ratio. For small
+values of k, Berman and Karpinski [BK03] showed it is NP-hard to approximate k-Dimensional
+Matching beyond a factor 98/97, 54/53, 30/29 for k = 3, 4, 5, 6 respectively. Our main result is the
+following:
+∗University of Michigan (euiwoong@umich.edu)
+†Ecole Polytechnique Fédérale de Lausanne (ola.svenssong@epﬂ.ch, theophile.thiery@epﬂ.ch)
+Theorem 1.1. Unless NP ⊆ BPP, for any constant ε > 0 and suﬃciently large k ≥ k0(ε), there is no
+polynomial-time algorithm that approximates k-Dimensional Matching within a factor of k/(12 + ε).
+In particular, it explains the lack of substantial algorithmic progress beyond O(k)-approximation in
+that any algorithm is tied to an approximation ratio of that form. Apart from k-Set Packing and
+k-Matroid Intersection, k-Dimensional Matching is a reference problem whose hardness carries over
+to further generalizations of that problem. A non-exhaustive list of these generalizations includes:
+Independent Set in k + 1-Claw Free Graph, k-Matchoid, and k-Matroid Parity (see: [TW23; LSV13]
+for deﬁnitions and comparisons between these problems). All admit O(k)-approximation algorithms
+while the best NP-hardness bound is equal to Ω(k/ log(k)) from Hazan et al.’s result [HSS06],
+except for the independent set problem in k + 1-claw free graph whose hardness was improved to
+k+1
+[LM24; MZ24]. Theorem 1.1 thus reduces the gap between approximability and hardness from
+4
+O(log(k)) to a constant (for large k). A hierarchy of the diﬀerent problems discussed so far can be
+found in Figure 1.
+k-Set Packing
+Indep. Set in K1,k+1-free graphs
+k-Dimensional Matching
+k-Matroid Parity
+k-Matchoid
+k-Matroid Intersection
+Figure 1: This diagram represents a hierarchy of problems that capture k-Dimensional Matching.
+An arrow from P to Q means that Q can be cast as P. For all problems with solid boxes Theorem 1.1
+improves the hardness bound from Ω(k/ log(k)) to k/12. On the other hand, ﬁnding an independent
+set in a k + 1-claw free graph is hard to approximate beyond a factor of k+1
+[LM24; MZ24].
+4
+From CSPs to k-Dimensional Matching
+1.1
+The approximability of k-Dimensional Matching is related to that of k-CSPs, where we assign labels
+to variables to maximally satisfy constraints involving k variables. Hazan et al. prove NP-hardness
+of k-Dimensional Matching by providing a reduction from 3-LIN(q) to k-DM. Beyond 3-LIN(q) the
+approximability of CSPs was studied in parallel and led to strong results subject to various parameter
+restrictions [Hås00; Tre01; Lae14; LM24]. The parameters that we will be interested in this work
+are the degree d (number of constraints involving a variable) and the maximum number of labels
+R (alphabet size). The best NP-hardness results in terms of R and d are O(R−(k−2)) for k-CSPs
+[Cha16], and d/2 for 2-CSPs [MZ24]. These results combined with clever reductions led to stronger
+inapproximability bounds for connectivity problems in graphs [Lae14; Man19; MZ24] and for ﬁnd-
+ing independent sets in d-claw-free graphs [LM24]. Motivated by these advances, we prove a new
+hardness result for R-degree bounded k-CSPs with alphabet R. Our hardness proof closely follows
+that of [LM24]: We start from a d-regular k-CSP instance over alphabet size R and randomly sample
+the constraints to obtain a R-degree bounded k-CSP hard to approximate within a factor Ω(R). We
+give a more detailed description of this procedure in the next section. The crux of our result then lies
+on a new approximation-preserving reduction from R-degree bounded k-CSP with alphabet size R
+to kR-Dimensional Matching, which immediately implies that p-DM is hard to approximate beyond
+a factor Ω(p).
+Further References:
+The hardness of k-CSPs over alphabet size R is also well understood with
+a rich line of work [Kho+07; ST06; GR08; AM09; Cha16; MNT15]. Hardness of approximation
+of factor O(k/Rk−2) for every k, R and that of factor O(k/Rk−1) for every k ≥ R was ﬁrst proved
+under the Unique Games Conjecture (UGC) [ST06; AM09] and later just under P̸ = NP [Cha16].
+This result is tight when k > R [MM14]. When k ≤ R, the hardness was subsequently improved
+assuming the UGC [MNT15; LG22], albeit without almost perfect completeness. For 2-CSPs under
+the assumption that the instance is d-degree bounded, the optimal hardness of approximation of
+factor d/2 was ﬁrst assuming the UGC [LM24] and later without it [MZ24].
+1.2
+Technical Overview
+We start by informally discussing the reduction from some hard k-CSP instance Π to a hypergraph
+whose matchings should correspond to satisfying assignments of Π. Our high-level strategy follows
+that of the previous best Ω(k/ log(k))-hardness of Hazan, Safra, and Schwartz [HSS06]. Let Π =
+(G = (V, E), R, C) be a d-regular k-CSP with alphabet size R (see Deﬁnition 2.1) for some d that
+might be arbitrarily larger than R. We construct a variable gadget for each v ∈ V , i.e. an hypergraph
+Hv = (Xv, Ev) with the following properties:
+1. Ev is partitioned into R matchings E1, . . . , ER with |E1| = . . . |ER| = d, where Ei = {ei,j}j∈[d].
+2. Any matching must be almost contained in some Ei; formally, for every matching M ⊆ E,
+there exists i such that |M \ Ei| ≤ δ |Ei| for some small δ ≥ 0.
+The intuition is that any matching in Hv is almost contained in some set Ei and so should corre-
+spond to the situation where v is assigned label i in Π. The jth edge in Ei corresponds to the jth
+constraint involving v for j ∈ [d] where each v arbitrarily orders its constraints. The ﬁnal hypergraph
+is constructed as follows: the vertex set is the union of the vertex sets over all gadgets. Let C ∈C
+be a clause involving k variables v1, . . . , vk ∈ V , assume that C is the bth
+i constraint in vi’s ordering
+(so bi ∈ [d] for each i ∈ [k]). For every satisfying assignment a = (a1, . . . , ak) ∈ [R]k of C, we create
+an edge e(C, a) = ev1
+a1,b1 ∪ . . . ∪ evk
+ak,bk , where the superscript indicates the gadget. Crucially, if there
+is a good assignment α : V → [R] for Π that satisﬁes C′ ⊆C, then one can check that there is a
+matching M of size |C′| = |M|. Indeed, the set M = {e(C, α(C)) : C ∈C′}1 forms a matching with
+|C′| = |M|, because for each gadget for vertex v, we only use edges in Eα(v), which implies that there
+is no conﬂict inside v’s gadget. The other direction, thanks to Property 2 above, also approximately
+1Let α(C) := (α(v))v∈e where e is the hyperedge corresponding to C.
+holds so that a large matching implies a good CSP assignment, completing the reduction. The ﬁnal
+hardness ratio of the reduction is c/(s + kδ), where c, s, δ ∈ [0, 1] are the following parameters.
+i. δ in Property 2, which denotes the fraction of hyperedges one can get by cheating compared to
+the intended matching.
+ii. The starting k-CSP instance Π is (c, s)-hard, meaning that it is hard to distinguish whether the
+maximum fraction of satisﬁed constraints is at least c or at most s.
+Hazan, Safra and Schwartz:
+Hazan et al. [HSS06] used the hardness of 3-LIN(R) [Hås01] that
+has c = 1 − ε, s = (1 + ε)/R. They constructed a gadget with δ = 1/R which yields the gap of
+R/(4 + ε) for Set Packing, but the uniformity of their gadget hypergraph is Θ(R log R) so that their
+hardness for K-Set Packing is Ω(K/ log K). Their result extends to K-Dimensional Matching. While
+the gap between c and s can be easily made larger by going from 3-CSPs to 4-CSPs, their tradeoﬀ
+between δ and the uniformity is optimal in some sense; using [RTS00], they proved whenever d ≫ R
+the edge uniformity must be at least Ω(R log(R)) for δ = 1/R to hold.
+Bounded degree yields better gadget.
+Therefore, one can possibly design a better gadget by
+getting a hold of d in terms of R, even with δ = 0. It turns out that the following simple construction
+gives a variable gadget with these guarantees. Let R = d be a prime number and consider the
+hypergraph (X, E) where X = F2
+R and E = {ea,b : a, b ∈ FR} with ea,b = {(x, ax + b) : x ∈
+F}. Letting Ea = {ea,b}b∈FR. It is easy to see that (X, E) satisﬁes both Property 1 and 2 for the
+gadget with the uniformity R (instead of Ω(R log R)) and δ = 0! Using this gadget to construct our
+hypergraph we would obtain an approximation preserving reduction that maps Π to an hypergraph
+GΠ such that the maximum matching yields an optimal assignment for Π. Yet, this gadget assumes
+that each d = R so each variable appears in at most R constraints (R is also the alphabet size).
+Obtaining bounded degree hardness.
+Our ﬁnal hardness is then only determined by Factor ii. It
+is the hardness for an R-degree bounded k-CSP with alphabet size R and k = O(1). Our ﬁnal result
+is a R(k −3)/(k(1+ ε))-hardness for R-degree bounded k-CSP with alphabet size R (Theorem 4.1).
+The proof closely follows techniques of Lee and Manurangsi [LM24] that prove d/(2+ε)-hardness for
+d-degree bounded 2-CSP (without restriction on the alphabet size). The strategy is simple. We start
+from a (1−δ, O(R−(k−2)))-hard d-regular (where d can be arbitrarily larger than R) k-CSP instance
+Π with alphabet size R [Cha16]. We obtain a hard-to-approximate R-regular k-CSP instance Π′
+with alphabet size R by sampling each constraint of Π with probability roughly ≃ R/d. We ensure
+that the degree of every vertex is at most R using few deletions which we show have negligible
+impact. The main technical step is to bound the soundness of Π′. For simplicity, let s = 1/Rk−2 be
+the soundness of Π. Let n and m0 = nd/k be the number of vertices and hyperedges in Π, and let
+m ≃ nR/k be the (expected) number of edges in Π′. The expected number of satisﬁed constraints
+after sampling is: µ = sm. We prove that the soundness of Π′ is at most s′ = k(1 + ε)/((k −3)R) for
+some small ε > 0 by showing that, for any assignment, the probability that it satisﬁes more than s′m
+␁µ· s′
+␀ s
+s ≃ R−(k−3)s′m ≃ R−(1+ε)n. We conclude that there is no assignment
+constraints is at most:
+s′
+that satisﬁes more than s′m constraints using a union bound over all Rn assignments.

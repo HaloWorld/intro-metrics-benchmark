@@ -1,0 +1,81 @@
+Introduction
+Due to the machine learning-based embedding techniques, many
+objects have been represented as high-dimensional vectors. In this
+setting, the relevance between two objects (vectors) is usually eval-
+uated by their inner product. Therefore, inner product retrieval has
+been studied in many fields, such as information retrieval [3], data
+mining [21], databases [18], artificial intelligence [23], machine
+learning [8], recommender systems [11], and others [12, 13].
+Motivation and challenge. The above works can be classified
+into two searches: user-centric searches and item-centric searches.
+Note that we use U and P to denote sets of user and item vectors,
+respectively.
+The 𝑘-MIPS (Maximum Inner Product Search) problem [17] rep-
+resents the user-centric search problem. Given a user vector u ∈ U
+and P, this problem finds the item vector p∗ = arg maxp∈P p · u.
+That is, its output is the item most relevant to the given user.
+Reverse 𝑘-MIPS [1, 2] and reverse 𝑘-ranks [4] queries are two
+representative item-centric searches. Informally, these queries find
+users interested in a given query item vector. The reverse 𝑘-MIPS
+problem is a reverse version of the 𝑘-MIPS problem. Given an item
+vector p ∈ P and U, this problem finds all user vectors in U such
+that their 𝑘-MIPS results contain p. If a query item vector is popular,
+the reverse 𝑘-MIPS query tends to return many users. However, if
+a query item vector is niche, the query result contains few users.
+∗Both authors contributed equally to this research. Daichi Amagata is the correspond-
+ing author.
+Sumio Fujita
+sufujita@lycorp.co.jp
+LY Corporation
+Chiyoda, Tokyo, Japan
+The reverse 𝑘-ranks problem removes this size-uncontrollable issue.
+Given a query item vector q, a user vector u ∈ U, and P, we define
+𝑟(q, u, P), the rank of q for u among P. Then, this problem finds the
+𝑘 user vectors in U with the highest 𝑟(q, ·, P). The reverse 𝑘-ranks
+problem hence guarantees a 𝑘-sized result. Due to this advantage,
+this problem can be used in important applications, including target
+advertisements and potential customer discovery. Furthermore,
+literature [4] demonstrates that, compared with random, UserPop
+[10], 𝑘-MIPS, and reverse 𝑘-MIPS, the reverse 𝑘-ranks problem
+yields a higher accuracy in item-centric recommendation. This
+paper therefore considers reverse 𝑘-ranks queries.
+A straightforward algorithm for the reverse 𝑘-ranks problem is
+to compute 𝑟(q, u, P) for every u ∈ U. In high dimensions, a linear
+scan of P is the fastest way of exactly obtaining 𝑟(q, u, P). Hence,
+this algorithm requires 𝑂(𝑛𝑚𝑑) time, where 𝑛 = |U|, 𝑚 = |P|, and
+𝑑 is the dimensionality. Because this time is prohibitive when 𝑛
+and 𝑚 are large, literature [4] proposes QSRP, an algorithm that
+alleviates this issue. Its idea is to summarize the inner products
+of U × P, and it computes the inner products of all pairs of user
+and item vectors in a pre-processing step. As can be seen from
+this bruteforce manner, this approach does not solve the issue
+held by the straightforward algorithm, and the pre-processing step
+costs Ω(𝑛𝑚𝑑) time, which is still too large even for pre-processing.
+Moreover, its online algorithm does not reduce the theoretical time,
+i.e., its time complexity is still 𝑂(𝑛𝑚𝑑).
+Contribution. To address the above challenge, we make the fol-
+lowing contributions.
+⊲ 𝑐-approximate reverse 𝑘-ranks query. We first relax the reverse
+𝑘-ranks problem. Specifically, we propose its variant, i.e., the 𝑐-
+approximate reverse 𝑘-ranks problem. Let 𝑟(q, u𝑖, P) be the 𝑖-th re-
+sult in a reverse 𝑘-ranks query. The 𝑐-approximate reverse 𝑘-ranks
+problem allows a user vector u such that 𝑟(q, u, P) ≤ 𝑐 × 𝑟(q, u𝑖, P)
+as an output, where 𝑐 ≥ 1. That is, the reverse 𝑘-ranks problem
+is a special case of our problem (i.e., 𝑐 = 1). Note that, as repre-
+sented by existing approximation problems (e.g., the approximate
+nearest neighbor search problem), many applications require a fast
+response while allowing approximate results. This paper solves the
+𝑐-approximate reverse 𝑘-ranks problem efficiently.
+⊲ A new algorithm. Efficiently solving the 𝑐-approximate reverse
+𝑘-ranks problem is not trivial, and a straightforward algorithm
+for this problem remains the same one introduced earlier. (QSRP
+[4] also requires 𝑂(𝑛𝑚𝑑) time in this problem.) To overcome this
+inefficiency issue, we propose a new approximation algorithm with
+faster offline and online time than QSRP, and the time of our query
+processing algorithm does not have a factor of 𝑚. In practice, this
+algorithm quickly returns a highly accurate result against the one
+for the reverse 𝑘-ranks problem.
+⊲ Extensive experiments. We conduct experiments on real-world
+datasets and compare our algorithm with QSRP. The experimental
+results demonstrate that our algorithm is much faster than QSRP
+and yields a competitive accuracy with QSRP.

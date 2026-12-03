@@ -1,0 +1,61 @@
+INTRODUCTION
+People use online social media platforms to dissem-
+inate messages throughout various natural and man-
+made disasters.
+Data collected during such events
+have the potential to reveal large-scale opinions and
+stances towards the crisis (Kuˇsen and Strembeck,
+2019; Stieglitz et al., 2017).
+Social media users often form communities or
+groups who interact with each other more frequently
+than with the out-group members. As documented in
+(Bedi and Sharma, 2016), community members will
+often exhibit similar opinions, attitudes, and prefer-
+ences. From the sociological point of view, such a
+similarity stems from various behavioral, sociodemo-
+graphic, and intra-personal characteristics.
+In gen-
+eral, people tend to connect with the others who
+are perceived as similar to themselves (“similarity
+breads connection”), thereby forming homogeneous
+networks (McPherson et al., 2001). A subgraph C is
+said to be a community if each node of the subgraph
+has more connections within its own community than
+with the rest of the nodes in the corresponding net-
+a
+https://orcid.org/0009-0006-3271-0199
+b
+https://orcid.org/0000-0003-1145-6778
+c
+https://orcid.org/0000-0003-1680-9296
+Sliwa, K., Kušen, E. and Strembeck, M.
+An Analysis of Twitter Communities Related to the 2022 War in Ukraine.
+DOI: 10.5220/0011980700003485
+work (Flake et al., 2002).
+Community detection has revealed hidden net-
+work structures (Javed et al., 2018) and brought valu-
+able insights into human behavior – from characteriz-
+ing follower-followee structures in online social net-
+works (Bedi and Sharma, 2016) to detecting social
+botnets on Twitter based on the behavioral similarity
+(Lingam et al., 2020a).
+This paper presents an analysis of the tweets sent
+during the ﬁrst month of the 2022 War in Ukraine. In
+particular, we aim to detect communities of interact-
+ing users and characterize their behavior with respect
+to the topics they predominantly talked about, asso-
+ciated sentiments, and analyze their inﬂuence on the
+Twitter discourse. Our ﬁndings indicate that in the
+early weeks of the war, Twitter helped to frame the
+conﬂict as an international crisis, negative emotions
+were tweeted more frequently, with anger being the
+most prominent emotion, and communities frequently
+contacted foreign organizations for assistance in con-
+ﬂict resolution.
+The remainder of this paper is structured as fol-
+lows.
+In Section 2, we give an overview of com-
+munity detection methods and emotions during man-
+made crises. We then describe the research procedure
+in Section 3.2. In Section 4, we report and discuss our
+ﬁndings, before we conclude our paper in Section 5.

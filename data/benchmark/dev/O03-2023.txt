@@ -1,0 +1,109 @@
+Introduction
+A secret sharing scheme is a protocol that allows a dealer to distribute a secret
+among a set of users. This distribution is done in such a way that some quali-
+ﬁed subsets of users, pooling together the pieces of information received by the
+dealer, called shares, can reconstruct the secret; whereas, other, forbidden, sub-
+sets of users have no information about the secret. The family of all subsets of
+users that are qualiﬁed to reconstruct the secret is called the access structure
+of the scheme. Since their introduction as a solution to the problem of secure
+information storage, secret sharing schemes have been widely employed in cryp-
+tography as a tool to construct more elaborated cryptographic primitives as
+well as several types of secure protocols, e.g., attribute-based encryption [1,2],
+threshold cryptography [3], secure multi-party computation [4–6], access control
+[7]. Usually, in a secret sharing scheme the distribution of the shares is done by
+means of a dedicated, secure, and reliable channel connecting the dealer to each
+user. However, in a more realistic scenario, a secure channel between the dealer
+and each user might be not available, since they could be connected through a
+large public network, such as the Internet. In such cases, the shares could be
+ﬁrst stored into a set of storage nodes and later be downloaded by users, where
+each user might have access to a speciﬁc subset of storage nodes. Schemes of
+this kind are called Distributed Secret Sharing Protocols (DSSP) and have been
+ﬁrst proposed by Soleymani and Mahdavifar [8], who considered DSSPs where
+each user i is allowed to reconstruct exactly a secret, denoted by si and called
+the individual secret of user i.
+Distributed secret sharing might be useful in many real-life situations. For
+example, consider the Internet of Things (IoT) scenario, where the dealer
+assumes the role of an IoT gateway that controls a number of servers and each
+device can access only a subset of the controlled servers. Another scenario where
+the distributed secret sharing model might be useful is that of multiple access
+wireless networks, where the storage servers might be seen as resource elements
+in diﬀerent time or frequency and each user can access only a subset of resource
+elements.
+Soleymani and Mahdavifar [8] considered two security requirements for
+DSSPs: the ﬁrst one, called weak secrecy, requires that each user i does not
+get any information about any other secret other than his individual secret si,
+whereas, the second one, called perfect secrecy, requires that each user i does
+not get any information regarding the collection of all the other secrets other
+than his individual secret si. Soleymani and Mahdavifar [8] ﬁrst proposed a
+DSSP satisfying the perfect secrecy requirement but having huge storage over-
+head; afterwards, they considered DSSPs satisfying the weak secrecy requirement
+while oﬀering optimal or nearly optimal storage requirements. In particular, their
+protocols work for (k, n)-threshold access structures, i.e., those in which there is
+a secret associated to each subset of exactly k out of n storage nodes. Recently,
+De Prisco et al. [9] have shown new protocols for (k, n)-threshold access struc-
+tures; such protocols improve on those in [8], since they achieve both storage
+optimality and a faster encoding phase.
+When each user is allowed to access exactly two storage nodes, the access
+structure can be described by an undirected graph, where the storage nodes are
+the vertices and a user corresponds to the edge that connects the two nodes
+that he can access. Such kind of structures, called graph-based access structures,
+have been analyzed in [10], where a complete characterization of DSSPs with
+respect to the storage overhead was given. In particular, De Prisco et al. [10]
+proposed diﬀerent protocols that can handle any kind of graph, improving on
+the protocols in [8,9], that handle only complete graphs. Such protocols, as well
+as those in [8], assume that all secrets are chosen from the same set Zq, where
+q is an appropriate integer, and thus have the same size log q. The problem
+of designing DSSPs for graph-based access structures where the secrets can be
+selected from diﬀerent ﬁelds has been left as an open problem in [10].
+Contributions
+In this paper we ﬁrst carefully analyze the security requirements for DSSPs
+proposed in [8] and we show that if the shared secrets are statistically dependent,
+then no DSSP satisfying either the weak secrecy requirement or the perfect secrecy
+one can exist. Motivated by the need to take into account the more general
+situation in which there could be statistical relationships between the secrets,
+we propose two new deﬁnitions of security for DSSPs, called single-secret secrecy
+and multiple-secrets secrecy. Such deﬁnitions generalize the ones proposed by [8]
+and represent a starting point for analyzing DSSPs for secrets chosen according
+to arbitrary probability distributions.
+Afterwards, following the lines of [10], we consider DSSPs for graph-based
+access structures satisfying the weak secrecy requirement. We ﬁrst provide a
+lower bound on the total amount of information distributed to the storage nodes
+in any weakly-secure graph-based DSSP. Our result generalizes the one shown in
+[10] for the particular case of tree-based access structures. Then, we propose a
+weakly-secure protocol which can be used to share (independent) secrets having
+diﬀerent sizes. The protocol can manage any kind of graph and generalizes pre-
+vious protocols for secrets having the same sizes [10], while maintaining optimal
+storage requirements.
+1.2
+Related Works
+The seminal works by Blakley [11] and Shamir [12] ﬁrst introduced the concept of
+secret sharing schemes. In particular, they analyzed the case when only subsets
+of at least k out of n users can reconstruct the secret, where k ≤ n, but subsets
+of cardinality less than k have no information about the secret, regardless of the
+computation that they are able to perform on their shares. These schemes are
+called (k, n)-threshold schemes. Secret sharing schemes for general access struc-
+tures were subsequently proposed by Ito, Saito, and Nishizeki [13] and Benaloh
+and Leichter [14]. An uniﬁed description of results about secret sharing schemes
+can be found in the survey articles by Simmons [15] and Stinson [16].
+Many practical applications require the protection of more than one secret,
+thus, several models for sharing multiple secrets have been considered in the lit-
+erature. In particular, Karnin, Greene and Hellman [17], as well Jackson, Martin,
+and O’Keefe [18], considered threshold access structures for multiple secrets. In
+[19] the problem of sharing more than one secret among a set of users has been
+generalized to the case where all the secrets are shared according to a ﬁxed
+access structure. In the proposed model, any qualiﬁed set of users can recover
+all the secrets, whereas, any non qualiﬁed set of users has absolutely no informa-
+tion about each secret but, knowing some secrets, might have some information
+about the other secrets. Schemes of this kind have also been considered in [20,21].
+The problem of sharing many secrets according to diﬀerent access structures has
+been considered in [22] and has been further investigated in [23–26].
+Organization
+The remainder of the paper is organized as follows: in Sect. 2 we recall the
+description of the distributed secret sharing model proposed in [8] and further
+analyzed in [10], by using an information-theoretic approach; in Sect. 3 we ana-
+lyze existing security requirements for DSSPs and propose two new deﬁnitions of
+security; in Sect. 4 we consider graph-based DSSPs and provide a lower bound on
+the total storage overhead; in Sect. 5 we propose a protocol, satisfying the weak
+secrecy requirement, which can be used to share (independent) secrets having
+diﬀerent sizes according to any graph-based access structure. Finally, in Sect. 6
+concluding remarks are given.

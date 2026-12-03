@@ -1,0 +1,224 @@
+INTRODUCTION
+Numerous applications are enabled by human-centric sens-
+ing, from people-aware environments to precision behavioral
+health, daily living monitoring, digital eldercare, and human-
+robot interactions, just to name a few. At the core of human
+sensing is the detection and ranging of human targets, which
+has been explored through various modalities like cameras
+[36], Sonar [33], Lidar [30], Radar [38], and Widar [25]. From
+a holistic view, however, there exists an inherent trade-off
+among various sensing modalities. In general, as portrayed
+in Fig. 1, visible-spectrum sensing offers the best imaging res-
+olution but raises serious privacy concerns, rendering visual
+cameras unfavorable in private spaces such as homes. In con-
+trast, wireless sensing promises privacy preservation, yet at
+the cost of losing high resolution, making multi-user sensing
+a longstanding challenge [35]. The future of non-contact hu-
+man sensing calls for a new sensing modality compromising
+resolution and privacy.
+Recently, HADAR [1] has emerged as a fully passive para-
+digm for Heat-Assisted Detection and Ranging, as opposed
+to active Sonar, Lidar, Radar, and quasi-passive RGB and
+Infrared (IR) cameras1. However, HADAR, based on ther-
+mal cameras, faces privacy concerns and is prohibitively
+expensive for ubiquitous usage. To this end, we investigate
+Thermal Array-based Detection And Ranging (TADAR) for
+fully passive, low-cost, and privacy-preserving human sens-
+ing. A thermal array sensor is an integrated array of ther-
+mopile detectors that operate within the Longwave Infrared
+1While all being device-free, they are active sensing in the sense of actively
+transmitting certain signals or relying on external lights for sensing.
+WiFi
+Height
+(m)
+Acoustic
+Visual Camera
+IR Camera
+Thermal Camera
+Thermal Array
+Vayyar mmWave
+TI mmWave
+Imaging Resolution
+Privacy Protection
+Figure 1: Modality Comparison.
+Table 1: Contact-less human sensing technologies
+Sensing
+Imaging
+Privacy
+Sensing
+Cost
+Modality
+Resolution
+Protection
+Mode
+RGB/IR Camera
+Very High
+Very Weak
+Quasi-passive
+Low
+Lidar
+Very High
+Weak
+Active
+High
+Thermal Camera
+High
+Weak
+Fully-passive
+High
+ToF Cameras
+High
+Weak
+Active
+Medium
+Thermal Array
+Medium
+Medium
+Fully-passive
+Low
+mmWave Radar
+Low
+Medium
+Active
+High
+Smart Speakers
+Low
+Weak
+Active
+Low
+WiFi Devices
+Low
+Strong
+Active
+Low
+PIR Sensor
+Very Low
+Strong
+Fully-passive
+Low
+(LWIR) spectrum. It features magnitude lower resolution and
+cost than thermal cameras2. The low resolution significantly
+eliminate privacy concerns compared to common thermal
+cameras and RGB/IR cameras. On the other hand, the spatial
+resolution is still considerably high compared to wireless
+sensing using commercial WiFi [24] or compact millimeter-
+wave radars [38]. As further detailed in Tab. 1, thermal arrays
+offer a compelling balance between imaging resolution and
+privacy, rendering them an attractive solution to ubiquitous
+human sensing. In comparison, RGB cameras present sub-
+stantial privacy risks that persist even with blurring and
+pixelation measures [26]. IR and ToF cameras operate within
+the near-infrared spectrum, which significantly differs from
+thermal array sensors, and have recently revealed concerns
+on user privacy [37]. Albeit thermal cameras also work on
+the LWIR spectrum, thermal array sensors emerge as a much
+lower-resolution, lower-cost, and more compact modality
+using distinct physical principles.
+Like cameras, unfortunately, thermal array sensors are
+inherently missing the range information and only generate
+a 2D temperature map of objects inside its field of view
+(FOV). Range, i.e., the distance from a sensor to a target,
+is a key enabler for many sensing applications and also a
+major advantage of wireless sensing over visual perception.
+Without range, the scant literature on thermal array-based
+sensing is limited to using 2D thermal pixels as a regular
+image [5, 22, 31], forcing sensors to be installed on ceilings[4,
+5]. Therefore, we ask the question: Can we enable accurate
+ranging for thermal array-based sensing?
+We present TADAR, a thermal array-based multi-user de-
+tection and ranging system that affirmatively answers the
+2Thermal cameras often deliver hundreds of thousands of pixels (e.g.,
+640×480, 1024×768), offering a high enough clarity to infer privacy-
+concerned details and having a significantly higher price than thermal array
+sensors. For example, FLIR ONE Edge Pro thermal camera features 160×120
+pixels and costs about USD 600. In comparison, the Melexis MLX90641
+thermal array sensor of 16×12 pixels has a ∼15× lower bulk price.
+(a) RGB image
+(b) DS RGB image
+(c) Thermal array frame
+(d) DS Thermal image
+(e) Thermal image
+(480×640)
+(24×32)
+(24×32)
+(24×32)
+(240×320)
+Figure
+2:
+Comparison
+of
+(down-sampled,
+DS)
+RGB/thermal images and thermal array frames.
+above question. By converting 2D thermal pixels of human
+targets into 3D coordinates with range, TADAR extends ther-
+mal array sensors for 3D spatial sensing just like mmWave
+radars and depth cameras while enjoying a good balance
+of utility and privacy. Our key insight is that, as the air at-
+tenuates the thermal radiation, human body temperatures
+detected at the thermal array sensor vary across different
+sensor-human distances (i.e., ranges). Notably, the ranging
+principle differs from that of the HADAR [1], which resorts to
+stereovision. Intuitively, a thermal array sensor will capture a
+higher temperature for a closer human subject while a lower
+reading for a more distant one. Transforming such an intu-
+ition into a functional system poses significant challenges.
+First, the temperature readings of the human body depend on
+many factors besides distance, such as clothing, orientation,
+pose, sensor noise, etc. Additionally, for the same subject and
+thus the same range, the detected temperatures also differ
+across body parts. Second, the extremely low resolution of
+thermal array sensors prevents reliable temperature mea-
+surements of distant subjects, which can be confused with
+the background temperature or dominated by noise. Third,
+the combination of low resolution, textureless reading, and
+noise also makes it difficult to detect and isolate the thermal
+pixels from multiple targets. Fig. 2 partly illustrates these is-
+sues with real measurements using MLX90640 thermal array
+sensor, rendering TADAR a unique problem different from
+computer vision based on RGB/thermal images.
+TADAR overcomes these challenges and delivers a prac-
+tical multi-user detection and ranging system through two
+distinct designs. First, based on an in-depth understanding
+of thermal array sensor principles, we propose a novel mech-
+anism that converts body temperatures into ranges. Our
+approach fully incorporates temperature readings from all
+body parts while prioritizing the more reliable and identifi-
+able facial and neck temperatures as the primary references
+to predict the range, which allows it to maintain robustness
+across different body sizes and partial blockages. Second, to
+support multi-user ranging, we present an efficient approach
+that detects and segments multiple users from textureless,
+low-resolution, noisy thermal array readings without train-
+ing. The problem is very different from learning-based de-
+tection and segmentation on RGB images as evidenced by
+our experiments in §5. TADAR distinctively exploits the spa-
+tial distribution and temporal continuity of thermal array
+readings to determine the number of users and locate their
+regions accurately and robustly under various settings.
+We implement a real-time prototype of TADAR using a
+single commodity sensor and extensively evaluate TADAR
+in various environments. Our results show that TADAR
+achieves a mean F1 score of 88.8% for multi-user detection
+and a mean accuracy of 0.32 m for multi-user ranging, im-
+proving to 0.20 m for targets located within 3 m. By en-
+abling accurate ranging, many sensing applications can be
+explored in realistic scenarios with thermal array sensors
+easily mounted to the wall or placed on the table, such as
+location tracking and daily activity monitoring. To show this,
+we conduct two case studies for fall detection and occupancy
+monitoring. We believe that TADAR paves the way for ubiq-
+uitous thermal array sensing and will inspire new directions
+for research in human sensing.
+Contributions: Our contributions are summarized below.
+We explore and exploit thermal array sensors as a new and
+attractive modality for ubiquitous human sensing, which
+offers an excellent resolution-privacy balance. We present
+TADAR that enables the inherently unavailable range infor-
+mation for thermal array sensing, even with multiple users.
+We build a real-time prototype system using commodity ther-
+mal array sensors and conduct extensive experiments with
+two case studies to validate the performance. To the best
+of our knowledge, TADAR is the first thermal array-based
+multi-user detection and ranging system, which can open
+up new directions for ubiquitous human sensing.

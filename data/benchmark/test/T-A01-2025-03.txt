@@ -1,0 +1,246 @@
+I. INTRODUCTION
+Spiking Neural Networks (SNNs) [27], [61] are brain-
+inspired neural network models that have gained significant
+attention in recent years. Extensive research efforts in SNN
+algorithm design have yielded performance comparable to
+Deep Neural Networks (DNNs) across various tasks, including
+computer vision [6], [19] and natural language processing [2],
+[60]. Beyond traditional AI applications, SNNs show promise
+in rapidly solving optimization problems [65] and heuristically
+approaching NP-hard problems [45], further underscoring their
+versatility and potential impact across diverse computational
+domains.
+Compared to the traditional DNN models, as shown in
+Fig. 1 (a), the SNN’s neurons only react to information
+encoded as binary spikes (1 for spike and 0 for non-spike),
+as depicted Fig. 1 (b), leading to sparse activations (i.e.,
+bit sparsity). This design leads to significant computational
+and energy efficiency gains [71], which arise from the spike-
+driven sparse processing in SNNs, depicted in Fig. 1 (c).
+Consequently, many SNN-specific architecture designs [52],
+[66] leverage this bit sparsity to enhance performance and
+*Cong Guo is the corresponding author of this paper.
+K=4
+Input (Activation)
+Output
+N=3
+Weight
+0.3
+1.2
+3.4
+1.5
+N=3
+1.7
+3.4
+3.6
+8.5
+2.9
+2.2
+7.3
+1.2
+M=6
+K=4
+＝
+M=6
+4.5
+7.9
+5.4
+7.7
+3.7
+2.0
+6.6
+1.0
+2.0
+1.5
+4.8
+1.7
+(a) Original GeMM (DNN)
+Row
+Spike Input
+/
+1
+0
+Compute
+0 Skip
+1 Reuse and Skip
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+2
+1
+1
+0
+0
+1
+1
+0
+0
+1
+1
+0
+0
+1
+11
+2
+1
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+1
+3
+3
+0
+0
+1
+0
+0
+0
+1
+0
+0
+0
+1
+0
+4
+1
+1
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+4
+5
+1
+1
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+(b) Dense Spiking GeMM
+(c) Bit Sparsity
+(d) Product Sparsity
+(SNN)
+(Ours)
+1x (24 OPs)
+1.7x (14 OPs)
+4x Speedup (6 OPs)
+Fig. 1. Comparison of DNN, SNN, Bit Sparsity, and Product Sparsity.
+energy efficiency, establishing a paradigm for bit sparsity-
+based accelerators. Nevertheless, our study observed that bit
+sparsity alone does not fully harness the potential sparsity
+within SNNs.
+In this study, a novel sparsity paradigm, Product Spar-
+sity (ProSparsity), is proposed, which can reveal additional
+sparsity opportunities within SNN models, as illustrated in
+Fig. 1 (d). ProSparsity is founded on the combinatorial simi-
+larity within the inner product operations of matrix multiplica-
+tion. Specifically, in SNNs, multiple rows of the binary spike
+matrix usually contain a common binary sub-combination,
+resulting in identical inner product results when multiplied by
+the shared weight matrix. By computing the inner product of
+the sub-combination only once and reusing the result for all
+rows containing the same sub-combination, ProSparsity effec-
+tively eliminates the repeat computations of spikes within the
+common sub-combination. Consequently, ProSparsity signifi-
+cantly enhances sparsity and reduces redundant computations
+compared to traditional bit sparsity.
+For example, in Fig. 1 (d), Row 1 (1001) and Row 4
+(1101) share the common sub-combination 1001. Thus, the
+inner product result of Row 1 (1001) can be reused for Row
+4, with additional computation needed only for the remaining
+sub-combination 0100, saving two operations. Moreover, since
+Row 5 is identical to Row 4, all computations for Row 5 can
+be skipped, and the result of Row 4 can be directly applied to
+Row 5. Consequently, ProSparsity enables significant compu-
+tation skipping and result reuse. Our experiments demonstrate
+that, in the SpikeBERT SNN model [60], ProSparsity achieves
+a 11× reduction in computation. In comparison, while bit
+sparsity achieves a density of 13.19%, ProSparsity reduces
+the density to just 1.23%.
+To the best of our knowledge, this is the first work to
+accelerate SNNs with product sparsity, thereby leading to
+several significant challenges in designing a ProSparsity-based
+architecture. Identifying common sub-combinations presents
+both spatial and temporal challenges. Firstly, for spatial re-
+lationships, ProSparsity must identify the combinatorial simi-
+larity between multiple rows. The complexity for identifying
+spatial relations among n rows within an m-row scope is
+O(mn), which is not feasible at runtime. Therefore, an ef-
+ficient method is needed to identify ProSparsity relations with
+manageable overhead. Secondly, temporal relationships also
+significantly impact the efficiency of ProSparsity. For instance,
+in Fig. 1 (d), if Row 0 (1010) is processed first, it cannot
+reuse the result from Row 3 (0010). Improper execution orders
+will significantly undermine the effectiveness of ProSparsity.
+Thus, optimizing the execution order of spike rows is cru-
+cial for maximizing reusability and achieving high sparsity.
+Moreover, since spike activations are generated dynamically,
+the identification of sub-combinations and the elimination of
+redundant computations have to be done at runtime, which
+further complicates the design of ProSparsity.
+To address these challenges, we propose Prosperity, an
+architecture designed to efficiently process SNNs using prod-
+uct sparsity. Based on our analysis, we first introduce a
+heuristic optimization to reduce the time and space complexity
+of ProSparsity processing to a linear level, addressing both
+spatial and temporal challenges. We then design an efficient
+architecture and pipeline scheduling mechanism that overlaps
+the identification and elimination of ProSparsity with matrix
+computation, resulting in overhead-free sparse processing. Fur-
+thermore, since ProSparsity is algorithm-agnostic, Prosperity
+can support a wide range of SNNs, including emerging spiking
+networks such as spiking transformers [2], [94], which are not
+supported by existing accelerators [52], [58], [62].
+Compared
+to
+state-of-the-art
+SNN
+accelerators
+like
+PTB [52] and the A100 GPU [67], Prosperity achieves
+an average speedup of 7.4× and 1.8×, respectively, along
+with energy efficiency improvements of 8.0× and 193×,
+respectively. Our contributions are summarized as follows:
+• We propose a novel sparsity paradigm, Product Sparsity,
+that utilizes the combinatorial similarity feature in SNN
+activations to significantly enhance sparsity and reduce
+computations in SNNs.
+• To tackle high complexity and dependency challenges in
+ProSparsity, we present a dedicated architecture, Pros-
+perity, that efficiently identifies and utilizes ProSparsity
+within linear complexity.
+• We design an efficient pipeline scheduling method to
+further overlap the ProSparsity processing with the matrix
+computation, achieving overhead-free sparse processing.
+• Finally, Prosperity architecture effectively accelerates a
+wide range of SNNs, achieving significant speedup and
+energy efficiency over baselines.

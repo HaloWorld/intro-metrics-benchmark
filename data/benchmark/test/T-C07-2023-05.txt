@@ -1,0 +1,84 @@
+Introduction
+In recent years, multi-modal learning has achieved rapid progress in
+Vision-and-Language (V+L) tasks like image captioning [10] and
+visual question answering [14]. The milestone work of CLIP [27]
+marked that large-scale attention-based Transformer architecture
+has become mainstream to learn richer features in pretraining and
+perform better in downstream V+L tasks. Meanwhile, researchers
+who focus on explainable AI gradually carry out their study in
+multi-modal situations where inspiring works give explanations
+from different views.
+Attention Rollout [1] distinctly points out that attention is the
+process of token-linear-combination and recursively multiplies the
+*Corresponding author
+Aozhe Jia
+Beijing University of Technology
+Beijing, China
+jiaaozhe@emails.bjut.edu.cn
+Jiawei Zhang
+Sensetime Research
+Beijing, China
+zhjw1988@gmail.com
+attention weights in all the layers to establish the relevancy between
+tokens, but it only simply averages importance and relevance across
+heads. GenAtt [6] further considers the equivalent attention across
+heads to avoid distorted relevance by introducing AttGrad
+[21] to balance attention gradient and values in relevance computa-
+tion. However, these methods equally take into account integrating
+the relevance in attention and residual connection, which might fail
+to restore the significant changes of attention. As shown in Fig. 1,
+under the equal integration of residual connection and attention,
+the relevancy map tends to focus on discrete areas, which seriously
+damages the explainability of attention.
+Wrong Explanation
+Right Explanation
+Discrete
+Concentrated
+Concerns
+Focus
+...
+...
+Att
+Res
+Att
+Res
+:
+:
+V:
+Q:
+A:
+What color is
+[orange]
+the players
+shirt?
+Figure 1: An illustration of our motivation. We compare our
+method with the ablation version of our method that regards
+the same importance of relevance before attention and relevance
+after residual connection. We visualize layer 4 of CLIP-ViT en-
+coder (our CLIPmapper encoder) at the inference period of
+VQA task, “Res" is the visualization of relevance in residual con-
+nection and “Att" is the visualization of relevance in attention.
+In this paper, we propose a novel relevancy-weighted method
+for improving generic attention-oriented explainability. In relevancy
+aggregation, our method adaptively adjusts weights for attention and
+residual connection according to the importance of tokens, which
+reduces distortion from rigid average weighting. As shown in Fig. 1,
+our weighted relevancy is able to adaptively assign ratios for at-
+tention and residual connection in relevancy integration, resulting
+in more focused attention areas. To evaluate our method, we pro-
+pose a unified CLIP-based two-stage model, named CLIPmapper,
+to fulfill different tasks through attention-based CLIP encoder and
+mappers. CLIPmapper consists of self-attention, cross-attention,
+single-modality, and cross-modality attention, which covers most of
+the attention types in multi-modal learning. The experimental results
+on visual question answering and image captioning validate that our
+method extends the generic attention explainability.
+The main contributions of this paper are demonstrated as follows:
+(1) We propose a novel attention explainability method by intro-
+ducing an adaptively weighted strategy for relevancy aggregating.
+(2) We propose a unified vision and language model, CLIPmapper,
+which covers most of the attention types in multi-modal learning
+for testing explanation methods roundly. (3) We extend our method
+to show modality interaction and to explain the generative task.
+The perturbation tests and visualization results on VQA and image
+captioning show an improvement in explainability.

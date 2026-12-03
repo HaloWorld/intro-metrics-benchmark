@@ -1,0 +1,116 @@
+I. INTRODUCTION
+Imagine a young adult who wishes to learn how to drive,
+borrowing her family’s semi-autonomous vehicle to practice in
+their neighborhood. In real time, the vehicle estimates the skill
+*Both authors contributed equally. We make source code available at
+https://github.com/Stanford-ILIAD/proximal-teaching.
+Yuchen Cui
+Computer Science Department
+University of California Los Angeles
+Los Angeles, USA
+yuchencui@cs.ucla.edu
+Andrew Silva
+Laporsha Dees
+Human Interactive Driving
+Human Interactive Driving
+Toyota Research Institute
+Toyota Research Institute
+Cambridge, USA
+Cambridge, USA
+andrew.silva@gatech.edu
+laporsha.dees.ctr@tri.global
+Dorsa Sadigh
+Guy Rosman
+Human Interactive Driving
+Stanford University
+Toyota Research Institute
+Stanford, USA
+Cambridge, USA
+dorsa@cs.stanford.edu
+guy.rosman@tri.global
+Novice Students
+Estimate Zone of
+Independent
+Proximal
+Self-Practice
+Development
+Evaluations
+Skill-Targeted
+Coaching
+Fig. 1.
+We evaluate Z-COACH on a high performance racing task in a
+simulated environment of the Thunderhill Raceway Park. Z-COACH identifies
+which task skills an individual student can only perform with assistance
+(i.e. within their Zone of Proximal Development), and then provides targeted
+coaching via skill-focused shared autonomy. Students receiving coaching from
+Z-COACH generally learned smoother racing lines than students practicing in-
+dependently for the equivalent amount of time, as shown above by overlaying
+the trajectories from all participants in our human subject study (n = 50).
+capabilities and quality of this student’s driving, while also
+identifying what driving skills are required for the road ahead.
+As she encounters novel driving situations, the vehicle’s semi-
+autonomous control features are adjusted to ensure the driver
+is appropriately challenged. This assistance is personalized;
+while she may be overly cautious and needs to learn to let go of
+the brake pedal, another novice driver might be overconfident
+and stay constantly at a high throttle. Over time, as the driver
+achieves proficiency in one skill (e.g. steering), the vehicle
+is able to identify and assist her in learning more complex
+control maneuvers. In this shared autonomy setting, the vehicle
+is providing tailored assistance not only for safety and comfort,
+but also to make sure the student improves their driving skills.
+Shared autonomous control is a promising paradigm for
+humans to achieve near-optimal task performance by offload-
+ing some decision-making to an autonomous agent [2, 37].
+However, similar to how generative AI tools can have neg-
+ative long-term effects on student learning [5], a significant
+concern with shared autonomy is the gradual loss of human
+control skills due to over-reliance on intelligent and assis-
+tive systems [17]. While prior work has proposed “learning-
+compatible” forms of shared autonomy [7], they do not
+consider complex domains where learning entails a structured
+progression through a hierarchy of skills (e.g. learning steering
+before mastering sharp turns).
+Inspired by the notion of scaffolding within the broader
+education literature, we propose optimizing the form of in-
+telligent assistance to enhance skill development at a level
+that is appropriately challenging for a student, aligned with the
+concept of the Zone of Proximal Development (ZPD) [51]. The
+ZPD is loosely defined as the gap between a student’s actual
+developmental level, determined from independent problem-
+solving, and the level of potential development, based on
+their performance when problem-solving with assistance [51].
+However, the impact of the type of assistance within scaffold-
+ing teaching has traditionally been overlooked, often taking
+the form of simple interventions such as verbal feedback [30].
+In light of the increasing interaction between autonomous
+systems and humans, we take a new perspective with shared
+autonomy: can the way a student’s behavior changes with AI
+assistance help inform an appropriate learning curriculum?
+We propose Z-COACH, a framework for leveraging shared
+autonomy to aid with both student modeling (i.e. identifying
+what skills are within a student’s ZPD) and coaching (i.e.
+helping a student improve at a skill) for arbitrary motor control
+tasks. Unlike prior work on AI-assisted coaching that guides
+students to practice the skill they find most difficult [45],
+Z-COACH uses shared autonomy to identify skills which a
+student is most likely to improve at a given point in time.
+We then apply Z-COACH to the task of high performance
+racing (HPR) in simulation, and conduct a user study (n = 50)
+demonstrating that Z-COACH helps improve a student’s driv-
+ing time, behavior, and smoothness in comparison to a self-
+practice baseline. Our main contributions include:
+• An approach to characterize a student’s ZPD based on a
+shared autonomy assistance for motor control tasks, and a
+formulation of ZPD that take both assisted and unassisted
+student performance into account.
+• A method to decide when to apply shared autonomy to help
+a student improve a particular skill, based on improving
+the interpretability of existing unsupervised skill discovery
+algorithms used in [45].
+• Demonstration of the proposed framework in a human-in-
+the-loop experiment with the CARLA Autonomous Driving
+simulator, demonstrating how optimizing the shared auton-
+omy assistance based on the student’s estimated ZPD results
+in greater student improvement in a high performance race
+training session based on the Thunderhill Raceway Park.

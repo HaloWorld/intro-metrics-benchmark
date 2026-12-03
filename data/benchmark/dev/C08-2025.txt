@@ -1,0 +1,49 @@
+I. INTRODUCTION
+Alzheimer’s disease (AD) is a major public health concern
+in the 21st century, affecting more than 55 million people
+around the world and placing a significant socioeconomic bur-
+den on healthcare systems [6]. Characterized by progressive
+cognitive decline and neuronal degeneration, AD requires an
+early and accurate diagnosis to facilitate timely intervention
+and personalized treatment strategies. However, existing diag-
+nostic methods, based on clinical evaluations, cerebrospinal fluid
+(CSF) biomarkers, and neuroimaging, are often time-consuming,
+costly, and subject to variability between observers [7]. These
+challenges have driven the development of tools based on arti-
+ficial intelligence (AI) aimed at improving diagnostic accuracy
+and streamlined workflows, particularly through the analysis of
+structural and functional neuroimaging data [8].
+Since its inception in 2004, the Alzheimer’s Disease Neu-
+roimaging Initiative (ADNI) has significantly advanced AD re-
+search by providing a rich, longitudinal, and multicenter dataset
+comprising magnetic resonance imaging (MRI), positron emis-
+sion tomography (PET), and clinical assessments [1]. Despite
+its extensive utility, the ADNI dataset poses challenges related
+to variability in imaging protocols, preprocessing methods, and
+segmentation techniques, which complicate reproducibility and
+hinder the generalizability of machine learning (ML) models
+[9].
+In this study, we address these challenges by demonstrat-
+ing that harmonized preprocessing of ADNI MRI data, com-
+bined with anatomical region masking, can significantly en-
+hance the accuracy of AD prediction and prognosis. Our ap-
+proach involves: (1) a standardized pipeline for data acquisition
+and preprocessing to generate three orientation-specific sub-
+datasets—AXIAL, CORONAL, and SAGITTAL; (2) classifica-
+tion of these subsets using transfer learning models; and (3)
+further refinement through hippocampal masking to enhance the
+discriminative power of the most informative anatomical plane.
+To evaluate the effectiveness of this approach, we em-
+ployed several deep learning architectures, including ResNet50,
+DenseNet121, InceptionV3, and a newly developed hybrid
+model that integrates InceptionV3 and DenseNet121. These
+models were assessed across the three MRI views to determine
+which orientation offers the most diagnostically relevant fea-
+tures. Our findings reveal that the coronal plane consistently
+yields the highest classification accuracy, particularly when the
+hippocampal region is isolated through masking. Notably, our
+proposed hybrid model achieved a classification accuracy of
+99% on the masked coronal dataset.
+cessing, anatomical focus, and hybrid deep learning architec-
+tures can substantially improve the performance of AI-based
+systems in detecting and predicting Alzheimer’s disease.

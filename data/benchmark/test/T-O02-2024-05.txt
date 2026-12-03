@@ -1,0 +1,123 @@
+Introduction
+1.1
+General context of population protocols
+Population protocols have been introduced in [2,3] as a restricted yet useful
+subclass of general distributed protocols. Each agent in a population protocol
+has a ﬁxed amount of local storage, and an execution consists of selecting pairs
+of agents and letting them update their states based on an interaction. The
+choice of pairs is assumed to be performed by an adversary subject to a fairness
+condition. The fairness condition ensures that the adversary must allow the
+protocol to progress.
+Typically, population protocols are studied from the point of view of recog-
+nising some properties of an input conﬁguration. In this context population
+protocols and their subclasses have been studied, for example, from the point
+of view of expressive power [5], veriﬁcation complexity [9,19,18], time to conver-
+gence [4,15], necessary state count [8], etc.
+The original target application of population protocols and related models
+is modelling networks of restricted sensors, starting from the original paper [2]
+on population protocols. Of course, in the modern applications the cheapest
+microcontrollers typically have thousands of bits of volatile memory permitting
+the use of simpler and faster algorithms for recognising properties of an input
+conﬁguration. So on the one hand, the original motivation for the restrictions in
+the population protocol model seems to have less relevance. On the other hand,
+verifying distributed systems beneﬁts from access to a variety of restricted mod-
+els with a wide range of trade-oﬀs between the expressive power and veriﬁcation
+complexity, as most problems are undecidable in the unrestricted case. Complex,
+unrestricted, and impossible to verify distributed deployments lead to undesir-
+able and hard to predict and sometimes even diagnose situations such as so called
+gray failures [22] and similar.
+From the theoretical point of view, population protocols provide a model
+of distributed computing with some of veriﬁcation problems still decidable[17]
+although non-elementary[11]. This property puts them near the edge of decid-
+ability of veriﬁcation, which is interesting on its own.
+1.2
+Composition
+Unfortunately, as the standard approach considers protocols that compute pred-
+icates, composing protocols directly is limited to boolean combinations. When-
+ever a multiphase protocol needs to be constructed, the interaction between
+phases needs to be described and proven in an ad hoc way. We ﬁnd it desirable
+to have better modularity in protocol design.
+Naturally, for the composition to be useful, we need the protocols to achieve
+more complex output distributions than consensus. Moreover, some construc-
+tions in the literature [10,20] have more or less sub-protocols executed in parallel
+with diﬀerent agents participating in diﬀerent sub-protocols based on the output
+of yet another «previous» sub-protocol. From the other point of view, desirable
+behaviours of distributed systems go beyond consensus about a single property
+of initial conﬁguration. For example, one might want to maintain task allocation
+across a ﬂeet of servers. Task allocation usually depends on the server models,
+and servers are sometimes taken out of service for maintenance. From this point
+of view, we also ﬁnd it interesting to study a more general notion of expressive
+power.
+1.3
+Related work
+Many approaches to composition of distributed protocols depend on a ﬁxed
+communication structure [7], relatively rich local capabilities with inﬁnite state
+space [24], or speciﬁc limits on how often each agents must be scheduled [12].
+As there is no natural translation of such approaches to the model of population
+protocols, and the possibilities are less restricted in the richer models, we do not
+aim to classify such approaches.
+Many composition methods rely on the notion of self-stabilisation introduced
+by Dijkstra [13], informally meaning that the agents will reach a correct (collec-
+tive) conﬁguration no matter what are their initial local states. Self-stabilising
+protocols compose naturally. Indeed, whatever eﬀects on the consumer protocol
+happen because of the changes in the output of the producer protocol, the end
+results can be treated as the initial conﬁguration before the self-stabilisation in
+the consumer protocol starts. This has been long used to design composition
+formalisms [21,14]. Self-stabilisation has been applied to population protocols
+[6]. There, a general deﬁnition of behaviours as sets of series of output conﬁgu-
+rations is used, and a subclass behaviours with eventually unchanging outputs is
+deﬁned. However, self-stabilisation is a very restrictive requirement for a popu-
+lation protocol where each agent may talk to each other (i.e. the communication
+graph is a clique). It is shown [6] that one cannot do leader election in a self-
+stabilising way, and the same proof applies to reaching the consensus whether
+there is currently a leader.
+Some papers on self-stabilisation use lemmas about composing completely
+generic behaviours [14], but this is done in a low-level way.
+The limitations of self-stabilisation for population protocols are not shared by
+the protocols with stabilising inputs [1]. The idea is that each agent gets an input
+that can change ﬁnitely many times. The authors mention that this approach is
+useful for composition, but only study reaching consensus on the value of some
+predicates. Moreover, only a conference version of that article exists with proofs
+deferred to a full version that has never been ﬁnished, so for some statements it
+is unclear whether they should be considered proven.
+One of the works on majority [20] explicitly describes the most complicated
+protocol via a sequential composition of protocols with eventually-stabilising
+inputs, while solving a problem that is impossible for general self-stabilising
+protocols. However, the proofs are speciﬁc to the protocols used and no general
+statement (nor a general deﬁnition) is given. In a sense, our approach is a broad
+and reusable generalisation of the approach there.
+1.4
+Contribution
+In the present paper we introduce an alternative general notion of a protocol
+implementing an input-output speciﬁcation. We consider each agent to have an
+input, and as usual there is an output function. An input-output speciﬁcation is
+a relation between multisets of inputs and multisets of outputs, plus a compati-
+bility relation between individual inputs and outputs. A protocol implements the
+speciﬁcation, if in each fair execution from an input conﬁguration there is a step
+after which the speciﬁcation is always satisﬁed, both in terms of the multisets of
+inputs and outputs, and in terms of each agent’s output being compatible with
+the input. The standard notion of computing predicates by stable consensus cor-
+responds to a natural class of speciﬁcations where output is a single bit, only
+consensus output conﬁgurations are acceptable, and for each input conﬁguration
+only one of the two consensus options is acceptable.
+Additionally, we deﬁne computations with shutdown requests. We allow the
+scheduler to add new agents, or to tell existing agents to leave the computation.
+Each leaving agent can take some time to hand over the information, but must
+eventually terminate (in a fair execution). Once there is no turnover, an input-
+output speciﬁcation must be eventually stably satisﬁed.
+We show a natural completely mechanical way of combining two population
+protocols with shutdown requests implementing two relations to obtain a proto-
+col with shutdown requests implementing the composition of these relations.
+In terms of handling the inputs, we add the possibility of shutdown request to
+the approach of stabilising inputs. In terms of the speciﬁcations implemented, we
+study what multisets of outputs can get obtained from what multisets of inputs,
+while previous work for stabilising inputs only considered computing predicates.
+The rest of the present paper is organised as follows. We start with presenting
+the standard deﬁnitions for population protocols, then in the next section we
+deﬁne our extension to the model to speak about speciﬁcations beyond predicate
+evaluation and provide some examples. In the section after that we deﬁne and
+construct sequential composition of protocols. We then proceed to characterise
+the expressive power of population protocols under our deﬁnition. The paper
+ends with a small conclusion with some future directions outlined.
+For better alignment with the conference version, the proofs missing in the
+main text have been placed in the appendix.

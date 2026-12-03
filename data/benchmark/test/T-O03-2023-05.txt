@@ -1,0 +1,101 @@
+I. INTRODUCTION
+Industrial Control Systems (ICS) are used to electronically
+automate the control of an industrial process. Traditionally,
+ICS were not networked with the outside world. However, the
+onset of Industry 4.0 has increased the number of industrial
+components connected to the Internet and has therefore
+increased their vulnerability to cyberattacks [1]–[6].
+We focus on intrusion detection based on physical process
+anomalies. The underlying concept of detecting physical
+process anomalies caused by cyberattacks is to compare
+observed behaviors with the expected behavior based on
+physical invariants, which are properties of a physical system
+that always hold true due to immutable physical laws. Data-
+centric approaches are gaining popularity as a powerful tool
+to automatically discover invariants from an ICS’s normal
+operational data without expert knowledge, e.g., Short-
+Term Memory Recurrent Neural Network (LSTM-RNN) [5],
+explainable graphic model [7], residual skewness analysis
+[2], etc.
+All
+authors
+are
+with
+the
+Department
+of
+Electrical
+Engineering
+and Computer Science, Cleveland State University, 2121 Euclid Av-
+enue, Cleveland, OH 44115, USA. Corresponding author: Qin Lin,
+q.lin80@csuohio.edu
+In recent years, physical testbeds have been made available
+such as SWaT [3] (water treatment system), WADI [8]
+(water distribution system), EPIC [9] (electric power system),
+etc. However, the entry point for designing and evaluating
+detection models for ICS is costly due to expensive hardware,
+software, and inherent dangers of manipulating real-world
+systems.
+To overcome these obstacles, we turn to two simulated
+platforms:
+GRFICSv2
+[1]
+and
+Factory
+I/O
+[6].
+Both
+platforms simulate real-world ICS, including network traffic
+and physical dynamics. Both also provide real-time graphics
+to visualize the setup as well as view the effects of attacks.
+The use of an entirely simulated platform with virtual
+machines (VMs) allows us to conveniently modify the setup
+for automated attack launching and data collection.
+We introduce a novel intrusion detection model for
+deployment as an online monitor in ICS called Minimal
+Threshold and Window SVM (MinTWin SVM). We design
+our model around avoiding the costliness of false positives
+and utilize a one-class SVM with a sliding window and
+predefined threshold for classification where the threshold
+determines the percentage of anomaly data points required
+in the window before an attack is identified.
+Lastly, to assist in developing a globally competitive
+cybersecurity workforce in our school’s education program,
+we tightly integrate our framework with a project-centric
+machine learning course for undergraduates [10]. Our
+students have the opportunity to practice machine learning
+models such as Gaussian analysis on high-quality datasets
+from practical ICS.
+The contributions we make in this work are as follows:
+1) Built
+upon
+realistic/graphic
+simulated
+testbeds—
+namely, GRFICSv2 and Factory I/O—we further
+design an open-source, realistic, and comprehensive
+framework to include automated attack launching,
+dataset generation, and evaluation. The framework is
+available to the research community for validation,
+comparison, and benchmarking of various anomaly
+detection algorithms;
+2) We design a novel intrusion detection model named
+MinTWin SVM and demonstrate its ability to detect
+a variety of attacks as well as maintain accuracy
+in different ICS settings. Furthermore, we provide
+evidence that MinTWin SVM is suitable for real-world
+deployment for continuous ICS monitoring;
+3) We integrate our research with cybersecurity and ICS
+education: the GRFICSv2 dataset has been used in
+the mid-term project of our undergraduate machine
+learning course. Students gain hands-on experience in
+practicing machine learning theory with a practical ICS
+dataset.
+The rest of this paper is organized as follows. Our attack
+categories are defined in Sec. II. We elaborate on the
+proposed MinTWin SVM in Sec. III. The setup of our
+framework on GRFICSv2 and Factory I/O is introduced in
+Sec. IV and Sec. V, respectively. The experimental results
+are presented in Sec. VI. The integration of education is
+discussed in Sec. VII. Concluding remarks and future work
+are given in Sec. VIII.

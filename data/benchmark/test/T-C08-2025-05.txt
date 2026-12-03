@@ -1,0 +1,126 @@
+1. Introduction
+Biometric face recognition is central to identity manage-
+ment systems, particularly when secure and standardized
+verification is required. The International Civil Aviation Or-
+ganization (ICAO) defines detailed specifications for facial
+image acquisition and formatting, which have been adopted
+globally in Machine Readable Travel Documents (MRTDs)
+such as biometric passports, and more recently in Digital
+Travel Credentials (DTCs) [47, 69]. These standards are
+also increasingly used in remote identity verification sys-
+tems, including financial services, where face images are
+employed to meet Know Your Customer (KYC) require-
+ments [26]. While these standards ensure uniformity and
+interoperability, their predictable structure can be exploited
+to create manipulated yet compliant images through mor-
+phing [13, 16], generative methods [78], and other image-
+based spoofing strategies [14]. Furthermore, the long va-
+lidity of ICAO images and the potential exfiltration through
+data breaches and public dissemination raise concerns about
+unauthorized reuse and biometric privacy [38, 49].
+Presentation Attack Detection (PAD) is a common de-
+fense against spoofing, but it operates only at capture time,
+without any protection once the image has been extracted,
+stored, or redistributed, and is limited by poor generalisa-
+tion to novel attacks [48, 52, 55]. Moreover, they often
+rely on additional sensors or computational modules, which
+may reduce throughput in real-time scenarios such as border
+control [7, 25]. To address these limitations, proactive data
+hiding techniques have been explored for encoding and em-
+bedding verifiable information directly into the image in a
+controlled and application-specific manner [68]. These ap-
+proaches aim to ensure integrity verification and traceability
+independently of the acquisition environment [8].
+Within this domain, digital watermarking and steganog-
+raphy represent two established paradigms [68]. The former
+is primarily used to assert integrity or provenance, while the
+latter was traditionally developed to conceal auxiliary in-
+formation for covert communication. Both techniques rely
+on modifying the visual signal to embed data that can be
+extracted later, typically without compromising the usabil-
+ity or appearance of the host image. In biometric contexts,
+these methods have been increasingly considered for em-
+bedding integrity markers or identifiers that remain robust
+under common transformations such as compression while
+preserving recognition performance and visual conformity
+with standard requirements [57, 86].
+Recent advances in deep learning have significantly
+improved data hiding methods [68], leveraging encoder-
+decoder networks [87], generative adversarial networks
+(GANs) [83], transformers [88], invertible neural networks
+(INNs) and diffusion models [72] to increase capacity, im-
+perceptibility, and robustness. While some have been ex-
+plored for biometric ID systems [44], no survey has yet ana-
+lyzed their applicability to ICAO-constrained biometric im-
+ages. Existing surveys typically address watermarking and
+steganography from the perspective of general media secu-
+rity, copyright protection, or covert communication without
+considering the constraints imposed by biometric standards
+and operational requirements.
+This survey fills that gap by systematically organizing
+and interpreting modern data-hiding approaches for post-
+acquisition certification under ICAO constraints.
+Rather
+than replicating existing empirical results, we extract and
+recontextualize key insights from prior work, enabling a
+new comparative understanding of the strengths, limita-
+tions, and suitability of current methods in biometric certi-
+fication scenarios. Specifically, we provide: (i) a taxonomy
+of data hiding approaches categorized by robustness, archi-
+tecture, and learning paradigm and their analysis in func-
+tion of the risks associated with the real-world applications
+of ICAO-compliant images; (ii) a comparative analysis of
+recent watermarking and steganographic models based on
+such application scenarios; (iii) a critical discussion of their
+applicability for tamper detection and their potential role for
+ICAO scenarios. Although the focus is on ICAO-compliant
+images, the insights extend to other facial recognition sce-
+narios, including, but not limited to, those based on differ-
+Table 1. Summary of relevant ICAO Portrait Quality parameters
+for facial images in MRTDs and DTCs [69].
+Parameter
+Requirement
+Section in [69]
+Inter-eye distance
+≥ 90 px (recommended 120 px)
+5.2.4
+Background
+Uniform, light-colored, without patterns
+5.2.5
+Lighting
+Uniform illumination, no strong shadows
+5.2.6
+Pose
+Full frontal, head vertically aligned
+5.3.1
+Facial expression
+Neutral expression, mouth closed
+5.3.2
+Saturation (printed)
+Non-background pixels with values 0 or 255 each <0.1% 6.3
+Resolution
+35 mm × 45 mm, scanned portrait ≥ 300 dpi
+6.4
+Compression format JPEG (printed), JPEG2000 (logical storage)
+6.5
+ent imagery standards that impose comparable constraints.
+This analysis provides practical recommendations for de-
+signing secure systems by demonstrating that only a subset
+of existing deep learning techniques meets the combined
+requirements of imperceptibility, selective robustness, and
+reliable blind extraction needed for ICAO certification.
+The rest of this manuscript is structured as follows. Sec-
+tion 2 revises the key biometric and technical specifications
+of ICAO-compliant facial images and provides an overview
+of their real-world applications, as well as the potential
+threats and existing proactive countermeasures.
+Section
+3 outlines the problem formulation, terminology, and key
+properties of data hiding techniques to certify biometric
+images. Section 4 highlights the limitations of traditional
+data-hiding methods and explores modern learning-based
+approaches for watermarking and steganography in biomet-
+ric image certification. Section 5 compares the underlying
+models, analyzing their potentialities and suitability in real-
+world applications. Finally, conclusions and future direc-
+tions are presented in Section 6.

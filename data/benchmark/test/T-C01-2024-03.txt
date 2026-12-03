@@ -1,0 +1,77 @@
+INTRODUCTION
+Quantum circuits are the fundamental component of modern-day
+quantum computing. They are analogous to classical electronic
+circuits, where various classical (quantum) gate operations are
+performed on bits (qubits) to obtain the desired output. Typically,
+each quantum circuit has a set of quantum gate operations followed
+by a measurement operation on desired qubits at the end. Special
+quantum circuits, such as Parametric Quantum Circuits (PQC), also
+have a state preparation component at the start to prepare the initial
+state of qubits. Each quantum gate is a unitary operation that can
+be represented as unitary matrix 𝑈 (for conjugate transpose 𝑈 ∗,
+𝑈𝑈 ∗ = 𝑈𝑈 −1 = 𝐼) and works on either a single qubit or multiple
+qubits. A few well-known single qubit gates are Hadamard (H), Pauli
+X/Y/Z gates, rotation gates like RX/RY/RZ and U, and multi-qubit
+University Park, Pennsylvania, USA
+gates are CNOT, Toffoli, controlled Pauli and controlled rotation
+gates.
+Ideal quantum circuits with no noise produce correct output
+with 100% fidelity. Unfortunately, NISQ computers have gate er-
+rors, readout errors, decoherence errors, crosstalk errors, and other
+noise sources that degrade the overall fidelity and correctness of
+computation. In such noisy environments, gate count and circuit
+depth are salient when crafting a circuit. Typically, circuits with
+low depths and gate counts are ideal for maximum fidelity. There-
+fore, generating equivalent quantum circuits to obtain lower-gate
+functionally equivalent quantum circuits is a fundamental research
+problem in the NISQ era.
+There are two methods of performing quantum circuit transfor-
+mation (referred to as circuit transformation for brevity) [10] namely,
+rule-based and search-based. The former uses gate-cancellation rules
+to optimize quantum circuits[1], while the latter uses machine learn-
+ing techniques to find functionally equivalent quantum circuits
+from the search space of quantum circuits [4, 10, 14, 16, 18]. These
+techniques primarily use Reinforcement Learning (RL) methods
+e.g., [11] uses an RL agent to determine the correct set of gate can-
+cellations to reach optimal depth on ICM+H circuits. Since ICM+H
+circuits contain only CNOT and Hadamard gates which are easy
+to optimize, this technique may not necessarily work on quantum
+circuits involving other gates. [4] overcomes this issue by using
+parametric quantum circuits but require circuits to be hardware
+compliant prior to performing optimization. [16] uses generative
+methods by generating circuits as Quantum Assembly Language
+(QASM) instructions, however the search space of the generation
+algorithm is limited and also does not sample new circuit represen-
+tations that may fundamentally address the issues like hardware
+constraint. We address these shortcomings by proposing AltGraph:
+usage of generative graph models that produce an equivalent Di-
+rected Acyclic Graph (DAG) of the original quantum circuit DAG
+from which we reconstruct the corresponding quantum circuit.
+We perturb the latent space of the models to generate equivalent
+quantum circuits some of which may be more compatible with the
+hardware coupling map and/or enable better optimization lead-
+ing to compact circuits. We use multiple graph generation models,
+specifically DAG Variational Autoencoder (D-VAE) Gated Recurrent
+Unit (GRU), D-VAE Graph Convolutional Network (GCN) and Deep
+Generative Model for Graphs (DeepGMG) and perform comparative
+analysis.
+Novelty: The D-VAE and DeepGMG models were able to pro-
+cess DAGs and generate stylistically similar graphs as the original
+DAGs. However, there was no way to guarantee a reconstructed
+DAG could be interpreted as a valid quantum circuit. We extend D-
+VAE and DeepGMG’s graph reconstruction capabilities to generate
+always valid quantum circuits. Furthermore, we enable the capabil-
+ity to generate novel quantum circuits equivalent to the original
+quantum circuit by sampling from the latent space of the genera-
+tive models. Finally, we perform detailed comparative analysis of
+the effectiveness of the generative models in producing compact
+representation of the original circuits. To the best of our knowledge,
+this is the first paper that uses generative graph model-based circuit
+transformation to produce optimized quantum circuits.
+The rest of the paper’s organization is as follows: Section 2
+illustrates the background information required to understand the
+paper and related work. Section 3 presents the approach to convert
+the models to valid quantum circuit graph generators. Section 4
+contains visualizations of each model’s abilities to process quantum
+circuits. Section 5 analyzes the results, and Section 6 summarizes
+the work.

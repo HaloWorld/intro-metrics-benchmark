@@ -1,0 +1,91 @@
+Introduction
+A finite point set in Rd is said to be in general position if no d + 1 members lie on a common
+hyperplane. Let αd(N) be the largest integer such that any set of N points in Rd with no
+d + 2 members on a hyperplane, contains αd(N) points in general position.
+In 1986, Erdős [8] proposed the problem of determining α2(N) and observed that a simple
+√
+greedy algorithm shows α2(N) ≥ Ω(
+N). A few years later, Füredi [10] showed that
+p
+Ω(
+N log N) < α2(N) < o(N),
+where the lower bound uses a result of Phelps and Rödl [20] on partial Steiner systems, and the
+upper bound relies on the density Hales-Jewett theorem [11, 12]. In 2018, a breakthrough was
+made by Balogh and Solymosi [3], who showed that α2(N) < N5/6+o(1). Their proof was based
+on the method of hypergraph containers, a powerful technique introduced independently by
+Balogh, Morris, and Samotij [1] and by Saxton and Thomason [24], that reveals an underlying
+structure of the independent sets in a hypergraph. We refer interested readers to [2] for a
+survey of results based on this method.
+In higher dimensions, the best lower bound for αd(N) is due to Cardinal, Tóth, and Wood
+[5], who showed that αd(N) ≥ Ω((N log N)1/d), for every fixed d ≥ 2. For upper bounds,
+Milićević [18] used the density Hales-Jewett theorem to show that αd(N) = o(N) for every
+fixed d ≥ 2. However, these upper bounds in [18], just like that in [10], are still almost linear
+in N. Our main result is the following.
+▶ Theorem 1. Let d ≥ 3 be a fixed integer. If d is odd, then αd(N) < N
+1
+2 + 1
+2d +o(1). If d is
+1
+1
+2 +
+d−1 +o(1).
+even, then αd(N) < N
+Our proof of Theorem 1 is also based on the hypergraph container method. A key ingredient
+in the proof is a new supersaturation lemma for (k + 2)-tuples of the grid [n]d that lie on a
+k-flat, which we shall discuss in the next section. Here, by a k-flat we mean a k-dimensional
+affine subspace of Rd.
+We also study the classical problem of determining the maximum number of points
+selected from the grid [n]d such that no k + 2 members lie on a k-flat. The key ingredient
+of Theorem 1 mentioned above can be seen as a supersaturation version of this Turán-type
+problem. When k = 1, this is the famous no-three-in-line problem raised by Dudeney [7] in
+1917: Is it true that one can select 2n points in [n]2 such that no three are collinear? Clearly,
+2n is an upper bound as any vertical line must contain at most 2 points. For small values of
+n, many authors have published solutions to this problem obtaining the bound of 2n (e.g.
+see [9]), but for large n, the best known general construction is due to Hall et al. [13] with
+slightly fewer than 3n/2 points.
+More generally, we let a(d, k, r, n) denote the maximum number of points from [n]d such
+that no r points lie on a k-flat. Since [n]d can be covered by nd−k many k-flats, we have
+the trivial upper bound a(d, k, r, n) ≤ (r − 1)nd−k. For certain values d, k, and r fixed and
+n tends to infinity, this bound is known to be asymptotically best possible: Many authors
+[22, 4, 17] noticed that a(d, d − 1, d + 1, n) = Θ(n) by looking at the modular moment curve
+over a finite field Zp; In [21], Pór and Wood proved that a(3, 1, 3, n) = Θ(n2); Very recently,
+Sudakov and Tomon [25] showed that a(d, k, r, n) = Θ(nd−k) when r > dk.
+We shall focus on the case when r = k + 2 and write a(d, k, n) := a(d, k, k + 2, n).
+Surprisingly, Lefmann [17] (see also [16]) showed that a(d, k, n) behaves much differently
+than Θ(nd−k). In particular, he showed that
+␐
+d
+␑
+a(d, k, n) ≤ O
+n
+.
+⌊(k+2)/2⌋
+Our next result improves this upper bound when k + 2 is congruent to 0 or 1 mod 4.
+▶ Theorem 2. For fixed d and k, as n →∞, we have
+␐
+2⌊(k+2)/4⌋d+1 )␑
+2⌊(k+2)/4⌋ (1−
+d
+1
+a(d, k, n) ≤ O
+n
+.
+16
+For example, we have a(4, 2, n) ≤ O(n
+9 ) while Lefmann’s bound in [17] gives us a(4, 2, n) ≤
+O(n2), which coincides with the trivial upper bound. In particular, Theorem 2 tells us that,
+if 4 divides k + 2, then a(d, k, n) only behaves like Θ(nd−k) when d = k + 1. This is quite
+interesting compared to the fact that a(3, 1, n) = Θ(n2) proved in [21]. Lastly, let us note
+that the current best lower bound for a(d, k, n) is also due to Lefmann [17], who showed that
+␐
+d
+k
+␑
+k+1 −k−
+a(d, k, n) ≥ Ω
+n
+.
+k+1
+For integer n > 0, we let [n] = {1, . . . , n}, and Zn = {0, 1, . . . , n − 1}. We systemically
+omit floors and ceilings whenever they are not crucial for the sake of clarity in our presentation.
+All logarithms are in base two.

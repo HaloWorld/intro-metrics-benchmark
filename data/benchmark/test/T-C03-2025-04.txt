@@ -1,0 +1,88 @@
+I. INTRODUCTION
+Named Entity Recognition (NER), the task of identifying
+and classifying predefined entities within unstructured text, is
+a key technology for automating the extraction of structured
+knowledge from the vast amounts of textual data generated
+in the cybersecurity domain. Accurate NER systems are cru-
+cial for various downstream Cyber Threat Intelligence (CTI)
+applications, including indicator extraction, threat actor pro-
+filing, vulnerability analysis, knowledge graph construction,
+and automated report generation [1], [2]. By recognizing key
+entities like malware families, CVE identifiers, threat actor
+groups, attack patterns, tools, and Indicators of Compromise
+(IOCs), NER transforms raw text into machine-processable
+intelligence.
+In recent years, the research community has produced
+several valuable annotated datasets specifically for training
+and evaluating cybersecurity NER models. Resources such as
+CyNER [3], DNRTI [4], STUCCO [5], AttackER [6], and
+APTNER [7], among others, provide labeled examples cov-
+ering diverse aspects of the cyber threat landscape. While the
+availability of these datasets represents significant progress,
+a major obstacle limits their collective utility: significant
+heterogeneity in annotation schemas and entity definitions.
+Each dataset was typically created with specific goals or
+CTI perspectives in mind, resulting in different sets of entity
+types, varying levels of granularity, and sometimes conflicting
+definitions for similar concepts. For example, threat actors
+might be labeled with a general Threat_Actor tag, a
+specific group type like APT or HackOrg, or even a more
+generic IDTY (Identity) tag depending on the dataset’s fo-
+cus. Similarly, organizational entities might be tagged as
+Organization, Org, IDTY, or even distinguished as
+VICTIM_IDENTITY versus GENERAL_IDENTITY. This
+lack of standardization makes it highly difficult to directly
+compare models trained on different datasets, prevents the
+straightforward combination of datasets to train more com-
+prehensive NER models, and complicates efforts to build
+CTI tools that consume output from different NER systems.
+Naively concatenating these datasets leads to inconsistent
+labels for the same underlying entity, confusing models and
+degrading performance [8].
+To address this critical gap and promote progress in cy-
+bersecurity NER, we introduce CyberNER, a large-scale,
+harmonized corpus developed by systematically mapping
+entities from multiple prominent cybersecurity NER datasets
+onto a single, consistent taxonomy. Our unified taxonomy is
+based on the widely adopted STIX 2.1 standard [9], chosen
+for its industry relevance, structured vocabulary for CTI
+objects and concepts, and potential to facilitate interoperabil-
+ity. This paper details the rigorous methodology employed
+for schema harmonization, including the analysis of source
+dataset schemas, the development of explicit mapping rules,
+and the systematic resolution of ambiguities and conflicts
+encountered when aligning disparate tags with the STIX
+framework.
+The main contributions of this paper are threefold:
+• We introduce and publicly release CyberNER1, a large-
+scale, harmonized NER corpus for the cybersecurity do-
+main. It integrates annotations from four diverse datasets
+onto a unified STIX 2.1-based taxonomy comprising 21
+distinct entity types and contains approximately 610k
+tokens.
+1The CyberNER dataset, along with code for data harmonization
+and model benchmarking, are publicly available at https://github.com/
+yasirech-chammakhy/CyberNER.
+• We conduct an empirical study that quantifies the per-
+formance degradation resulting from naive dataset con-
+catenation, establishing a crucial baseline that highlights
+the necessity of schema harmonization.
+• We provide an extensive benchmark of state-of-the-art
+models on CyberNER and show that our harmonization
+methodology yields a substantial performance increase,
+with a relative F1-score improvement of approximately
+30% over the naive baseline. This validates the efficacy
+of our approach and sets a new, robust benchmark for
+future research.
+By providing this unified, STIX-aligned benchmark dataset,
+CyberNER aims to facilitate the development and rigorous
+evaluation of more robust and generalizable NER models
+for the cybersecurity domain, ultimately contributing to more
+effective automated CTI processing.
+The remainder of this paper is structured as follows: Sec-
+tion II reviews prior research in the field. Section III details
+our schema analysis and harmonization process. Section IV
+describes the resulting CyberNER corpus. Section V presents
+our comparative experiments and results. Finally, Section VI
+discusses our findings and limitations, and Section VII con-
+cludes the paper.

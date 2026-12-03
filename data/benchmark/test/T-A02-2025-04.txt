@@ -1,0 +1,125 @@
+Introduction
+We are witnessing the success of Artificial Intelligence (AI), with
+Deep Neural Networks (DNN), Large Language Models (LLM) and
+multimodal models empowering applications in several fields. Pre-
+training using self-supervised tasks is the driving factor behind
+this ‘AI Boom’ [23]. Self-supervision trains models to solve pretext
+tasks – such as next-word (for text) or patch (for images) predic-
+tions [7, 19] – on humongous unlabelled datasets. Through this
+first representation learning [34] phase, pre-trained models learn
+to broadly master the nuances of the input data, learning how to
+turn texts or images into meaningful embeddings, i.e., compact yet
+Matteo Boffa
+Politecnico di Torino
+Torino, Italy
+matteo.boffa@polito.it
+Marco Mellia
+Politecnico di Torino
+Torino, Italy
+marco.mellia@polito.it
+Frozen Encoder
+Unfrozen Encoder
+Correct Per-Flow Split
+Original Per-Packet Split
+100
+75
+50
+25
+0
+ET-BERT
+YaTC
+NetMamba
+netFound
+TraﬃcFormer
+PcapEncoder
+ShallowBaseline
+Figure 1: Accuracy of classifiers evaluated (TLS-120 dataset,
+packet classification task). Models’ performance collapses
+when properly tested. Pcap-Encoder is the only model that
+maintains good performance. However, a simple shallow
+baseline surpass all representation learning-based methods.
+highly informative numerical representations of the data. Later,
+such embeddings become useful to solve real-world tasks, called
+downstream tasks. This two-stage approach has proven extremely
+successful when solving a specific task given a few or even no
+examples (few-shot [30] or zero-shot learning [28]).
+The allure of AI has captivated many, leading to a surge in the
+adoption of AI-based solutions to address network traffic classifica-
+tion [12, 39–41, 46], where encryption makes deep packet inspec-
+tion ineffective [38, 48]. Like ‘Bidirectional Encoder Representations
+from Transformers’ (BERT) [7] learns to represent text, ‘Encrypted
+Traffic BERT’ (ET-BERT) [27] learns to represent packets, even if
+encrypted.
+Most prior work adopts well-established AI pre-training pipelines
+and architectures. When fine-tuned for traffic classification, they
+reach up to 98% accuracy on VPN or TLS-encrypted traces. Some of
+the authors – quite controversially – claim that pre-training allows
+the model to extract patterns from the encrypted payloads [27].
+As network experts, we must assess whether these proposals
+live up to their astonishing performance. What information can
+these approaches extract in an everything-encrypted setup? Do
+these models extract a meaningful traffic representation, or do they
+simply exploit shortcuts – spurious correlations between features
+and labels [15] – to predict in the downstream task?
+This paper presents a systematic critical view of the adoption
+of representation learning for traffic classification. To ensure a fair
+comparison between different approaches, we define benchmarks
+based on open datasets, where these models face increasingly com-
+plex tasks, up to identifying traffic from 120 websites from TLS
+traces. Following ML principles and with a network expert mindset,
+we introduce a pipeline to properly assess the models’ performance.
+We pay particular attention to possible pitfalls during cleaning,
+splitting, sampling and training. In this common playground, we
+compare the performance of state-of-the-art representation learn-
+ing models. Among contenders, we include Pcap-Encoder, our new
+proposal based on the Text-to-Text Transfer Transformer (T5) [45]
+that we train specifically to extract the format and semantics of
+packet headers and to ignore any (encrypted) payload.
+We highlight pitfalls that previous works underestimated and
+that, with promising sweet results, greatly poison the evaluation.
+Figure 1 summarises our findings:
+• The per-packet split policy adopted by most of the previous
+work does not properly separate training samples from testing ones.
+This creates a huge data leak that creates shortcuts these complex
+models immediately exploit. Using per-flow split, i.e., including all
+packets from the same flow either in the training or testing set as in
+a real-world setup, suffices to remove the most prominent shortcuts.
+The classification accuracy barely reaches 40%.
+• In the downstream tasks, all previous works train the entire
+classification architecture (unfrozen encoder) with hundreds of thou-
+sands of samples. This ‘destroys’ the pre-trained information and
+basically re-trains from scratch the entire model. When the embed-
+ders are frozen (frozen encoder), the accuracy of the models drops
+below 30%. This questions the representation learning abilities and
+confirms the intuition that training a model to learn patterns from
+the encrypted payload makes little sense.
+• Pcap-Encoder is the only model that provides a meaningful
+and robust representation. By design, it exploits packet headers’
+information and ignores payload. However, the shallow baseline
+performs on par or better, with much less complexity. This calls
+into question representation learning at large for its practical appli-
+cability.
+In summary, the pre-trained models presented in the literature
+fall short of producing an informative representation for traffic clas-
+sification. The results we present call for a more cautious and critical
+view of representation learning in traffic analysis. When results
+appear surprisingly strong – especially where domain knowledge
+suggests limited learnability (e.g., encrypted traffic) – it is essential
+to examine why the model performs well.
+We recommend the following practices:
+• Control for shortcut learning — Be aware that deep
+models are particularly prone to leveraging unintended
+patterns instead of genuinely learning the task of interest.
+• Verify data integrity — Ensure that the dataset is free
+from leakage, artefacts, or spurious correlations that the
+ML model would immediately exploit as shortcuts.
+• Stress representation learning capabilities — Assess
+whether the model is truly learning useful representations,
+i.e., freeze the encoder during downstream training.
+• Consider cost-benefit trade-offs — Compare the pro-
+posed approach against simple baselines to determine whether
+the added complexity of deep learning models is justified.
+We believe our lesson extends to all AI-based solutions for com-
+puter networks. To this end, we provide the code, benchmark
+datasets and methodology to the community to establish a shared
+environment for development and testing1.

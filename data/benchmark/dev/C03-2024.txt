@@ -1,0 +1,295 @@
+Introduction
+Single-Input Functionality (SIF) has received a lot of attention in the recent years [AKP20, AKP22b]. We can
+view SIF as a special case of MPC, where only one distinguished party, called the dealer D, is allowed to hold
+a private input w, while all other parties, called the veriﬁers V1, . . . , Vn have no private input. More concretely,
+let (y1, . . . , yn) ←C(w) be the SIF they jointly computes; after the execution, the i-th veriﬁer Vi obtains yi as its
+private output.
+The investigation of SIF can be traced back to the work by Gennaro et al. [GIKR02]. Very recently, Applebaum
+et al. [AKP22b] observe that SIF have two direct applications – Multiple-Veriﬁer Zero-Knowledge (MVZK) [BJO+22,
+YW22] and Veriﬁable Relation Sharing (VRS) [AKP20]. Note that, as shown in [AKP22b], MVZK can be viewed as a
+special case of VRS.
+Multiple-Veriﬁer Zero-Knowledge (MVZK). In a MVZK protocol, a distinguished party called prover P, who
+takes input as the statement x and the witness w, and he wants to convince the n veriﬁers V1, . . . , Vn that R(x, w) =
+1 for an NP relation R. It is easy to see that MVZK can be implemented via SIF. Namely, let C be the circuit that
+evaluates R(x, w). Then the parties can invoke SIF to jointly evaluate C such that the veriﬁers can obtain C(x, w)
+as their outputs.
+Recently, several 2-round MVZK protocols [AKP22b,BJO+22,YW22] have been constructed in the honest ma-
+jority setting. More precisely, in these constructions, the adversary is allowed to corrupt the prover and the
+minority of the veriﬁers. Among them, Applebaum et al. [AKP22b] focus more on the theoretical side and show
+how to construct a 2-round MVZK protocol in the plain model using non-interactive commitments. On the other
+hand, Baum et al. [BJO+22] and Yang and Wang [YW22] provide highly efﬁcient constructions. More concretely,
+Yang and Wang [YW22] show how to construct 2-round MVZK protocols in the random oracle (RO) model, where
+the prover sends a single message to each veriﬁer in the ﬁrst round, and the veriﬁers exchange messages among
+them and make a decision in the second round. Similarly, the MVZK protocols proposed by Baum et al. [BJO+22]
+are also 2-round, but in the preprocessing model1.
+We emphasize again that, all the aforementioned 2-round MVZK protocols are designed in the honest majority
+setting. How to construct a 2-round MVZK protocol in the dishonest majority setting (i.e., the prover and the majority of
+the veriﬁers are malicious), is still an open problem.
+Veriﬁable Relation Sharing (VRS). Analogously, in a VRS protocol, we also consider a distinguished prover P
+who holds a private input s, and n veriﬁers V1, . . . , Vn who have no private inputs. The prover P shares the secret
+s to the veriﬁers; denote the veriﬁer Vi’s share as xi, for i ∈ [n]. In addition, the prover P proves in zero-knowledge
+that R(s, x1, . . . , xn) = 1 for an NP relation R. Clearly, VRS can also be implemented via SIF. In particular, we
+deﬁne a circuit (y1, . . . , yn) ←C(s, x1, . . . , xn) such that yi = xi for i ∈ [n] if R(s, x1, . . . , xn) = 1; otherwise,
+yi = ⊥ for i ∈ [n], where ⊥ is a failure symbol. We note that, as shown in [AKP22b], VRS implies many important
+cryptographic primitives, such as MVZK, Veriﬁable Secret Sharing (VSS) [CGMA85], Veriﬁable Function Secret
+Sharing [BGI16] and Secure Multicast [GIKR01].
+Applebaum et al. show that a 2-round VRS protocol can be constructed using non-interactive commitment as
+n
+a building block; their protocol allows the adversary to corrupt the prover and up to t <
+3 veriﬁers [AKP20].
+The same authors later improve the corruption threshold without increasing the round complexity [AKP22b].
+n
+More precisely, the protocol in [AKP22b] remains secure in the presence of a corrupted prover and up to t <
+2+ϵ
+corrupted veriﬁers, where ϵ is a positive constant.
+Again, we stress that, to the best of our knowledge, all the existing 2-round VRS protocols in the literature
+assume the majority of players are honest, and constructing a 2-round VRS protocol against a dishonest majority
+remains an open problem.
+1.1
+Problem Statement
+2-round SIF with a dishonest majority. In this work, we will investigate the open problem of constructing prac-
+tical 2-round protocols for SIF in the dishonest majority setting. As mentioned above, a positive answer to this
+open problem will immediately give us a 2-round MVZK/VRS protocol.
+We note that achieving highly efﬁcient 2-round SIF against a dishonest majority is a non-trivial task, even
+that in the preprocessing model, only the number of communication rounds of the online phase will be counted.
+One may attempt to directly adapt generic MPC protocols to realize SIF; unfortunately, the round complexity of
+(the online phase of) a SPDZ-style MPC [DPSZ12, KOS16, KPR18, CDE+18, Kel20] linearly depends on the depth
+1The preprocessing model is arguably stronger than the RO model.
+of the circuit. BMR-style MPC protocols [BMR90, LPSY15, LSS16, HSS17, WRK17b, YWZ20] could be a plausible
+solution, as they use constant rounds of (online) communication. In particular, the BMR-style protocol by Lindell
+et al. [LSS16] and the BMR-style protocol by Hazay et al. [HSS17] use only 2 rounds of online communication.
+However, these two protocols are far from being extremely practical, and they only support boolean circuits.
+Another relevant notation is called distributed ZK (dZK) by Boneh et al. [BBC+19], which can be viewed as ZK
+proof over a secretly shared statement. In a dZK, the prover takes the statement-witness pair (x, w) as input; the
+prover will convince the n veriﬁers that (x, w) ∈R, where the statement x is shared among the veriﬁers. (Please
+see more details about dZK in Section 7.) Boneh et al. [BBC+19] give a 2-round dZK construction in the RO model;
+there, the adversary is allowed to corrupt either the prover or (n − 1) veriﬁers; however, the collusion between
+the malicious prover and the malicious veriﬁers is not allowed. Note that, in SIF, the adversary is allowed to
+simultaneously corrupt the dealer and (some of) the veriﬁers.
+2-round SIF with IT security.
+We also wonder whether it is possible to design a protocol for SIF with In-
+formation Theoretic (IT) security in the preprocessing model. Recall that, the successful story of SPDZ-style
+MPC [DPSZ12,KOS16,KPR18,CDE+18,Kel20] reminds us: if the MPC protocols can be designed with IT security
+in the preprocessing model, then they (especially, the online phase) are likely to be highly efﬁcient in practice since
+no heavy cryptographic operations are needed.
+Hereby, we raise the research question of this work:
+Is it possible to construct a highly efﬁcient 2-round SIF for both arithmetic and boolean circuits against a dis-
+honest majority in the preprocessing model with IT security?
+1.2
+Our Results
+In this work, we will give an afﬁrmative answer to the above question; we present the ﬁrst 2-round highly efﬁcient
+protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both
+arithmetic and boolean circuits. In addition, our protocol can be proven secure in the Universal Composability
+(UC) framework [Can01]. We stress that, the online phase of our protocol is information theoretically secure.
+As mentioned before, both VRS and MVZK can be viewed as special cases of SIF; as a side product, we also
+obtain the ﬁrst 2-round MVZK and VRS protocols against a dishonest majority in the preprocessing model. In
+the following, we provide a brief intuition of our construction; the technical overview can be found in Section 3,
+and construction details including the preprocessing phase and the online phase can be found in Section 4 and
+Section 5, respectively.
+Intuition. In our design, we make extensive use of a particular form of correlated randomness, called Information-
+Theoretic Message Authentication Codes (IT-MACs) [BDOZ11,NNOB12]. Let Fpr be the extension ﬁeld of a ﬁeld Fp.
+In order to authenticate the random value x ∈ Fp, we let the party who holds the MAC key (∆, K) ∈ F2
+pr compute
+the MAC tag mx := K + ∆· x ∈ Fpr . It is easy to see that a malicious party who obtains mx but does not know the
+MAC key, cannot produce another valid mx′ for x′̸ = x except for negligible probability when |Fpr | is sufﬁciently
+large. In the dishonest majority setting, IT-MACs are often combined with secret shares [BDOZ11,DPSZ12]. More
+concretely, random values are shared among all the parties (e.g., for a random x, party Pi obtains xi such that
+x = Pn
+i=1 xi), and the shares are authenticated to each other using IT-MACs. These random values are often used
+to mask the wire values of the circuit.
+Our key observation is that: in SIF, only the dealer holds the private input w; revealing the random masked
+value of w to the dealer does not compromise the security, as the dealer is already aware of w. In addition, the
+random masked value is secretly shared among the veriﬁers.
+Following the above observation, we are able to design a 2-round SIF. We will follow the “gate-by-gate” design
+paradigm. The dealer ﬁrst commits to its secret input w by broadcasting δ := w −x, where x is the random value
+that is held by the dealer and shared among the veriﬁers. Due to the linearity of shares, the veriﬁers transform
+the shares of δ into the shares of w. It is easy to see that all addition gates of the circuit can be processed locally
+for free. For the multiplication gates of the circuit, we use the “Beaver triples” techniques [Bea92]. More precisely,
+for each multiplication gate with input wire indices α, β and output wire index γ, we prepare three correlated
+random values (a, b, c) such that c = ab in advance, and we denote by wα, wβ the input wire values and denote by
+wγ the output wire value. If we set η := wα − a and ν := wβ − b, then it is easy to see that
+wγ = wα · wβ = (wα − a + a) · (wβ − b + b)
+(1)
+= η · ν + η · b + ν · a + c
+In MPC protocols in the dishonest majority setting, such as BDOZ-style MPC [BDOZ11] and SPDZ-style MPC [DPSZ12],
+parties need to publicly open η and ν ﬁrst; then the parties can obtain the shares of wα · wβ based on Equation 1.
+To process the multiplication gates, interactions between the protocol parties are required; the overall round com-
+plexity of BDOZ-style and SPDZ-style MPC protocols depend on the circuit depth. In contrast, in our setting, we
+can simply let the dealer broadcast η, ν since wα, wβ, a, b are known by the dealer. Therefore, all multiplication
+gates can be processed simultaneously at once! In order to prevent the dealer from cheating in computing η, ν,
+we let the veriﬁers to open ˜η := wα − a, ˜ν := wβ − b and check if ˜η = η, ˜ν = ν hold in the following round. For
+output gates, for instance, the i-th output gate that belongs to Vi. We denote by hi the output wire value, and let
+other veriﬁers open their shares of hi to Vi, so Vi can recover its output hi. Clearly, our protocol for SIF can be
+constructed within 2 rounds.
+Comparisons. In Table 1, we compare our result with the related state-of-the-art 2-round protocols for MVZK/dZK/SIF.
+In addition, in Table 2, we compare our result with related MPC (and 2PC) protocols that achieve practical efﬁ-
+ciency against a dishonest majority.
+Table 1: Comparison of our work with the relevant state-of-the-art 2-round protocols.
+Primitive⋆
+Reference
+Corruption Threshold
+Assumption
+UC Security?
+[BBC+19]
+t < n
+2 + 1†
+%
+dZK
+Random Oracle
+dZK‡
+t < n−2
+%¶
+[HVW22]
++ 1
+Coin Flipping
+6
+t < n
+!
+[YW22]
+MVZK
+2 + 1
+Random Oracle
+t < n
+%¶
+[BJO+22]
+MVZK
+3 + 1
+Preprocessing
+t < n
+6 + 1
+%¶
+[GIKR02]
+SIF
+-
+t < n
+Non-Interactive Commitment#
+!
+[AKP20]
+SIF
+3 + 1
+2+ϵ + 1§
+n
+Non-Interactive Commitment#
+!
+[AKP22b]
+SIF
+t <
+!
+This Work
+SIF
+t < n + 1
+Preprocessing
+⋆ dZK: distributed zero-knowledge; MVZK: multiple-veriﬁer zero-knowledge; SIF: single input func-
+tionality.
+† In [BBC+19], the adversary is allowed to corrupt (1) the prover or up to n − 1 veriﬁers; or (2) the
+prover and less than n
+2 veriﬁers.
+‡ In [HVW22], Hazay et al. strengthen the formalization of dZK in [BBC+19] by introducing strong
+completeness.
+¶ Protocols in [GIKR02, BJO+22, HVW22] are proven to be secure in the standalone model [Can00];
+however, we believe that these protocols can be proven to be UC-secure under suitable setup as-
+sumptions.
+§ Here, ϵ is a positive constant; Protocols in [AKP22b], can be proven secure when t < n
+2 + 1, if n is
+logarithmic in the security parameter.
+# In [AKP20,AKP22b], Applebaum et al. stress that their protocols are constructed in the plain model
+using non-interactive commitment; their protocols achieve computational (resp. everlasting) secu-
+rity when the underlying non-interactive commitment is perfectly-binding and sub-exponentially
+hiding (resp. computationally-binding and statistically-hiding). We believe that their protocols
+could be able to achieve information theoretical security when the underlying non-interactive com-
+mitment is replaced by an ideal commitment functionality FCOM [CF01,CLOS02].
+We report our performance results in Section 6.1 and the comparison results with other works in Section 6.2,
+respectively. Our construction for SIF is highly efﬁcient: for SIF among 5 parties, our construction takes 152.34ms
+(total) to evaluate an AES-128 circuit with 7.36ms online time. We compare the performance of our protocol with
+that by Baum et al. [BJO+22], called Feta2; note that Feta is the only one that has been implemented among the
+state-of-the-art relevant works [AKP22b,BJO+22,YW22]. When there are 5 parties (1 prover and 4 veriﬁers), Feta
+takes 18.25ms to evaluate an AES-128 circuit with 16.24ms online time; roughly, our protocol uses 2× less online
+time than Feta, although our protocol has a slower pre-processing phase. In addition, we remark that, when the
+number of parties is 5, Feta only tolerates a single corrupted veriﬁer while our protocol can tolerate 3 corrupted
+veriﬁers. Furthermore, Feta is specially designed for MVZK while our protocol is for SIF, supporting MVZK, VRS
+and more.
+To further demonstrate the efﬁciency of our protocol, we also compare the performance of our SIF with that of
+several MPC protocols in the dishonest majority setting. When there are 3 parties, our protocol takes 302.43ms to
+2In Feta [BJO+22], two MVZK protocols have been constructed: in the ﬁrst protocol, up to t < n
+3 veriﬁers can be corrupted, while in the
+second protocol, up to t < n
+4 veriﬁers are corrupted. In our paper, we only refer to the former one.
+Table 2: Comparison of our work with related highly efﬁcient MPC (and 2PC) protocols, against a dishonest
+majority.
+Number of Rounds
+Reference
+Primitive
+Corruption Threshold
+Circuit Type
+(Online Phase)†
+t = 1
+[WRK17a]
+2PC
+4
+Boolean
+t = 1
+2PC
+[KRRW18]
+2PC
+4
+Boolean
+(GC-Style)
+[DILO22]
+2PC
+2
+t = 1
+Boolean
+[CWYY23]
+2PC
+2
+t = 1
+Boolean
+[LSS16]
+MPC
+2
+t < n + 1
+Boolean
+MPC
+[HSS17]
+MPC
+2
+t < n + 1
+Boolean
+t < n + 1
+(BMR-Style)
+[WRK17b]
+MPC
+3
+Boolean
+[YWZ20]
+MPC
+4
+t < n + 1
+Boolean
+Boolean/Arithmetic‡
+MPC
+[DPSZ12]
+MPC
+Circuit Depth
+t < n + 1
+[CDE+18]
+(SPDZ-Style)
+MPC
+Circuit Depth
+t < n + 1
+Boolean/Arithmetic
+SIF
+This Work
+SIF
+2
+t < n + 1
+Boolean/Arithmetic
+(BDOZ-Style)
+† The listed protocols are all designed in the preprocessing model. Here we only report the rounds for online phase;
+all these protocols are designed in a modular way, and the rounds for preprocessing phase would be optimized
+if new techniques are available.
+‡ In [DPSZ12], Damg˚ard et al. only claim that their protocols can support arithmetic circuits. However, when
+extension ﬁeld is used, we believe their protocols can also support boolean circuits.
+evaluate a SHA-256 circuit with only 7.20ms online time. Compared to the state-of-the-art MPC protocols against
+a dishonest majority [WRK17b,CDE+18], our improvement ranges from 1.2× to 1.7× w.r.t. the total running time,
+and ranges from 2.2× to 4.4× w.r.t. the online phase running time.

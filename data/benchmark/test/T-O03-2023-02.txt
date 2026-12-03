@@ -1,0 +1,112 @@
+INTRODUCTION
+Over the last few years, various branches of Artifi-
+cial Intelligence, have been widely adopted for deliv-
+ering services across numerous domains, from indus-
+trial defect detection (Hussain et al., 2022c), health-
+care (Hussain et al., 2022d) renewable energy (Hus-
+sain et al., 2022a), intelligent transportation (Perera
+et al., 2017; Sumalee and Ho, 2018) and preserva-
+tion of food quality (Hussain et al., 2022b). Inter-
+net of Things (IoT) interconnects heterogeneous de-
+vices with diverse functionalities to meet the evolving
+requirements of the earlier mentioned domains (Al-
+Fuqaha et al., 2015). IoT devices are characterised by
+limited resources, such as power consumption, mem-
+ory and processing (Alsboui et al., 2021a). Research
+reports estimate the rapid growth of IoT; in the or-
+der of 125 billion devices connected to the Internet in
+2030 (Cisco, 2016; Gartner, 2013; Research, 2013).
+Consequently, this presents many challenges with re-
+gards to data that comes in greater volume, velocity
+and variety, timely processing, privacy and scalabil-
+ity (Al-Aqrabi et al., 2019; Alsboui et al., 2020).
+Alsboui, T., Hussain, M., Al-Aqrabi, H., Hill, R. and Hijjawi, M.
+A Scalable Decentralized and Lightweight Access Control Framework Using IOTA Tangle for the Internet of Things.
+DOI: 10.5220/0011963600003482
+IoT devices, in particular sensors are usually de-
+ployed without careful security consideration. This
+results in critical security issues. It has been reported
+that one issue related to security is unauthorized ac-
+cess to the IoT resources, which has been extensively
+studied in (Neshenko et al., 2019). As IoT data con-
+tains personal information and IoT devices equipped
+with sensors are often deployed in close proximity to
+human bodies, without providing an appropriate ac-
+cess control mechanism to the IoT resources, our data
+and safety would be significantly threatened.
+Authorization and access control are fundamen-
+tal challenge determining the successful implemen-
+tation of many IoT applications. Authorization can
+be defined as the process of enabling the right access
+to authorized users. Access control is considered as
+the backbone technology to ensure information secu-
+rity. It provides the opportunities to overcome some
+of the IoT technical challenges. It can be defined as
+a technique that restricts access to resources (i.e., ob-
+jects) to only the authorized users (i.e., subjects). Ac-
+cess control will ultimately monitor the access of re-
+sources and prevent the unauthorized flow of informa-
+In Proceedings of the 8th International Conference on Internet of Things, Big Data and Security (IoTBDS 2023), pages 178-185
+ISBN: 978-989-758-643-9; ISSN: 2184-4976
+tion. However, traditional access control methods and
+techniques cannot fully solve the access control prob-
+lems faced by the IoT due to centralization, which
+represents a single point of failure (Qiu et al., 2020).
+Distributed Ledger Technology (DLT) is an
+emerging development that shares data among dif-
+ferent participants deployed over various locations all
+over the world. This technology provides several ben-
+efits to various IoT applications. Literature reveals
+a growing interest of relevant research community in
+DLT, considering it one possible solution to address
+some of the IoT related challenges, such as scalability,
+access control, security and privacy. (Alsboui et al.,
+2020; Fan et al., 2019).
+Most recently, IOTA technology, a paradigm shift,
+is changing the infrastructure for the major applica-
+tion areas of IoT by enabling a decentralized envi-
+ronment with anonymous and trustful transactions.
+The combination of IoT and IOTA technology brings
+many benefits including less operational cost, decen-
+tralized resource management, scalability, and robust-
+ness against attacks. This indicates that the conver-
+gence of IoT and IOTA technology will ultimately
+overcome the significant challenges identified in the
+IoT domain.
+In this paper, we propose a Scalable Decentralized
+and Lightweight Access Control framework by using
+the IOTA Masked Authenticated Messaging (MAM)
+(See Section 2 for Further Details) as a suitable so-
+lution to tackle the scalability, and authorization is-
+sues for IoT applications. MAM is a second layer
+data communication protocol that is used to authenti-
+cate, and encrypt data streams via the use of a set of
+operations, such as public, private, and restricted.
+Contributions. In this paper, we propose a system
+architecture for IoT, called Scalable Decentralized
+and Lightweight Access Control framework (SDAC).
+This framework addresses access control issues in
+IoT, whilst supporting the popular proof-of-work
+(PoW) mechanism in an energy-efficient way. The
+key contributions can be summarized as follows:
+• A Scalable decentralized and lightweight access
+control framework that ensures scalability and ef-
+ficiency in authorizing access to data by using the
+IOTA MAM protocol with a set of operations.
+• Evaluation of an existing Proof of Work (PoW)
+offloading mechanism for efficacy with regard to
+energy efficiency and transaction throughput.
+• Preliminary experimental results to verify the ef-
+fectiveness and scalability of the proposed frame-
+work.
+The rest of this paper is organized as follows: Sec-
+tion 2 presents an overview of the IOTA platform
+and a detailed description of the masked authenticated
+messaging.
+Section 3 presents the recent research
+efforts in access control models in the IoT domain.
+In Section 4, we describe our scalable decentralized
+and lightweight access control framework. Section 5
+presents an implementation of the proposed frame-
+work and analysis of the results. Finally, in Section
+6, we conclude the paper and discuss future work.

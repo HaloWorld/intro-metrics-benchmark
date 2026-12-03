@@ -1,0 +1,85 @@
+1. Introduction
+The increase in computational performance over the years opened
+the door to the simulation of ever more complex physical phenom-
+ena at higher precision. Simulations are run for many parameter
+combinations, such that the resulting set of simulation runs forms
+an ensemble. The complexity of spatio-temporal ensemble data is
+manifested by the different facets that come into play with the data
+being defined over an (often 3D) spatial domain, varying over time,
+and consisting of different ensemble members, which are often as-
+sociated with the parameter settings that were used for running the
+simulation. We consider these facets (space, time, parameters) as
+dimensions that form a multidimensional hyper-cube, where the di-
+mensionality depends on the number of spatial dimensions as well
+as on the dimensionality of the parameter space.
+When visually analyzing the data, one often concentrates on one
+or a few facets. This can be achieved by picking specific values for
+the other facets, i.e., effectively slicing the multidimensional hyper-
+cube. For example, one may be interested in the temporal evolution
+and fixes the parameter settings to show an animation of a volume
+rendering over time. However, such a visualization only shows one
+ensemble member and not the whole ensemble. To obtain global
+summary views of the entire ensemble data, one needs to aggregate
+over some facets to show the change within other facets. For the
+stated example, one would aggregate over all ensemble members to
+visualize the temporal evolution of the ensemble mean. Similarly,
+one could aggregate over space and time to analyze the change
+when varying parameter settings.
+The complexity of ensemble data is also reflected in the data size
+and poses a problem for the analysis. Nowadays, it is not unusual
+that the size of an ensemble dataset ranges from hundreds of giga-
+bytes to many terabytes. In this paper, we propose a novel approach
+that supports the aggregation over any facets of spatio-temporal
+ensemble data to support summary visualizations of other facets
+through averaging. Moreover, the aggregation is provided at multi-
+ple levels of resolution to alleviate the data size issue. We present an
+efficient scheme that allows for quickly switching between differ-
+ent levels of resolution and adaptively refining/coarsening the level
+of resolution in chosen dimensions. In summary, the algorithm sat-
+isfies the following five requirements:
+(R1) A progressive reconstruction of the data should allow for an
+analysis at different levels of detail.
+(R2) The reconstruction should be flexible, allowing different lev-
+els of detail for each dimension.
+(R3) The method should apply to large datasets.
+(R4) The aggregations should represent an interpretable summary
+of the ensemble data, such as the arithmetic mean of the ensemble.
+(R5) The algorithm should work on volume sizes that are not pow-
+ers of two.
+Satisfying all five imposed requirements is desirable for any
+method that is meant to be applied for the explorative analysis of
+https://diglib.eg.org
+https://www.eg.org
+large multidimensional data. For instance, the combination of Re-
+quirements R1 and R3 ensures that the approach is scalable to large
+data with a high number of dimensions but the intermediate views
+would not be of much analytical use if the approach does not also
+satisfy Requirement R4. On the other hand, Requirement R2 caters
+to the needs of an explorative analysis, where the interesting facets
+of the data are not always known beforehand. In that case, one may
+wish to discard some dimensions interactively, allowing them to
+analyze the influence of the remaining ones. The last Requirement
+R5 ensures that an approach is directly applicable to a dataset of
+any size, avoiding the risk of introducing any resampling artifacts
+while preprocessing the data.
+We achieve our goals by defining an aggregation scheme called
+Multistage Multiresolution Aggregation (MMA) that computes
+means based on the Fast Wavelet Transform (FWT). We base MMA
+on the FWT, as it provides great flexibility in the manner of how to
+aggregate and reconstruct the data. We discuss how the FWT has
+prior been used to aggregate single volumes (see Section 3) and
+how it can be extended to the aggregation of spatio-temporal en-
+sembles (see Section 4). Afterwards, we introduce MA to compute
+error-free means at all levels of detail (see Section 5.1). We re-
+fer to summarizations as error-free if the aggregated data on each
+level of detail agrees with the direct computation of the summa-
+rization. Second, we tackle the problem of large data sizes and pro-
+vide MMA as an out-of-core extension of MA to enable the parallel
+processing of volumes, which may not fit into main memory (see
+Section 5.2). Third, we generate mean summary visualizations by
+integrating MMA into a visualization framework such that a suit-
+able state-of-the-art 1D, 2D, or 3D visualization is chosen to visu-
+alize the aggregated data depending on its dimensionality (see Sec-
+tion 6). We evaluate our approach with multiple synthetic datasets
+(see Section 8) and show its usefulness by applying it to two real-
+world ensemble datasets (see Section 7).

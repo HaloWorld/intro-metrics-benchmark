@@ -1,0 +1,322 @@
+Introduction
+Detecting programming errors that yield a plausible yet incorrect or unsafe be-
+havior is a challenging task. Particularly when these errors do not lead to obvious
+failures, like program crashes, but may degrade performance or introduce secu-
+rity vulnerabilities. One source of such errors may arise from the unexpected
+impact of input variables on the program’s runtime. For instance, in the context
+of security, an unexpected impact of input variables on the program’s runtime
+could reveal sensitive information [45], leading to potential security threats. Even
+in cryptography, where programs are mathematically robust, vulnerabilities to
+timing attacks persist, depending on the implementation choices and design.
+Kocher [21] demonstrated that widely used public key cryptographic algorithms,
+like RSA, are vulnerable to timing attacks, and may leak information about the
+secret key. The value of such attacks lies in their simplicity; attackers do not need
+to possess detailed knowledge of the program implementation or engage in com-
+putationally expensive operations. Merely the information of which primitives
+are used in the program is enough. For example, knowledge that the exponentia-
+tion operation, commonly found on cryptographic programs, is performed using
+the square-and-multiply algorithm can enable an attacker to exploit the pro-
+gram’s runtime to infer the secret key [45]. Indeed, Dhem et al. [13] mounted
+such attack against CASCADE smart cards, observing timing differences dur-
+ing the square operations of the square-and-multiply algorithm. Furthermore,
+knowing the timing behavior of a program could certify intended behavior or re-
+veal latent flaws by matching developers’ expectations with the actual program
+behavior. For performance optimization, identifying input variables that most
+significantly affect loop iterations can help developers focus on critical code seg-
+ments [30]. As a consequence, achieving a comprehensive understanding of the
+impact of input variables on the program runtime is paramount. In this study
+we focus on quantifying the impact of input variables on the number of loop
+iterations in a program, as an indicator of the program’s runtime behavior.
+Related issues such as worst-case execution time [44], timing side-channel
+attacks [23, 32, 36], and termination analyses [40, 34] have been thoroughly
+addressed in the literature. Unlike worst-case execution time analysis, which
+generates an invariant on loop iterations, our approach quantifies the impact
+of each input variable across this invariant. Our work complements timing side-
+channel attack analyses by providing a quantitative measure. While quantitative
+information flow analyses [24, 12, 17] theoretically could infer similar informa-
+tion, they are designed to measure a quantity considering all the sensitive input
+variables together, rather than individually.
+In this paper, we propose a static analysis based on abstract interpretation to
+quantify the impact of input variables on global number of iterations. We leverage
+an underlying global loop bound analysis to derive an over-approximation of the
+global loop bound and encode the quantification of each input variable’s impact
+as a linear programming problem. Our approach blends syntactic and seman-
+tic information: to improve accuracy, the global loop bound analysis generates
+invariants as a set of linear constraints; to improve scalability, we combine the
+global loop bound analysis with a syntactic dependency analysis [42], reducing
+the number of variables to analyze.
+Our approach is implemented in TimeSec: a sound, automatic, and open-
+source static analyzer1. We demonstrate the effectiveness of our tool in the real-
+world library S2N-Bignum2 for cryptographic applications. Notably, we certify
+the S2N-Bignum library’s immunity to timing side-channel attacks on certain
+numerical input variables by showing that they have no impact on loop iterations.
+Additionally, we evaluate TimeSec against programs drawn from the SV-Comp
+benchmark3.
+1 https://github.com/denismazzucato/timesec
+2 https://github.com/awslabs/s2n-bignum
+3 https://sv-comp.sosy-lab.org/2024
+1 def Add(p, z, m, x, n, y):
+26 . . .
+r = min(p, m)
+27 else:
+2
+s = min(p, n)
+t = p - r
+3
+28
+if (r < s):
+q = r - s
+4
+29
+t = p - s
+#
+i
+=
+0
+5
+30
+q = s - r
+#
+b
+=
+0
+6
+31
+for (; s > 0; s--):
+#
+i
+=
+0
+32
+7
+#
+a
+=
+0
+33
+#
+r
+=
+x [ i ]
+8
+for (; r > 0; r--):
+34
+#
+w
+=
+y [ i ]
+9
+#
+z [ i ]
+=
+r
++
+w
++
+b
+#
+s
+=
+x [ i ]
+35
+10
+#
+i
+=
+i
++
+1
+#
+w
+=
+y [ i ]
+36
+11
+#
+b
+=
+( w
+<
+b )
+| |
+#
+z [ i ]
+=
+s
++
+w
++
+a
+37
+12
+#
+( r
++
+w
+<
+r )
+| |
+#
+i
+=
+i
++
+1
+38
+13
+#
+( r
++
+w
++
+b
+<
+r )
+#
+a
+=
+( w
+<
+a )
+| |
+39
+14
+for (; q > 0; q--):
+#
+( s
++
+w
+<
+s )
+| |
+40
+15
+#
+( s
++
+w
++
+a
+<
+s )
+41
+#
+r
+=
+x [ i ]
+16
+do:
+42
+#
+z [ i ]
+=
+r
++
+b
+17
+#
+i
+=
+i
++
+1
+#
+r
+=
+y [ i ]
+43
+18
+#
+b
+=
+( r
+<
+b )
+| |
+#
+b
+=
+( r
+<
+a )
+| |
+44
+19
+#
+( r
++
+b
+<
+r )
+#
+( r
++
+a
+<
+r )
+45
+20
+46 if (t > 0):
+#
+z [ i ]
+=
+r
++
+a
+21
+#
+i
+=
+i
++
+1
+47
+#
+z [ i ]
+=
+b
+22
+q--
+while (t > 0):
+48
+23
+#
+i
+=
+i
++
+1
+24
+#
+a
+=
+b
+49
+t--
+while (q > 0)
+25
+50
+. . .
+51
+#
+i f
+( t
+>
+0 ) :
+26
+#
+z [ i ]
+=
+0
+52
+Fig. 1: Program Add, computing the sum of two numbers x and y into z.
+Contributions. We claim the following contributions:
+1. In Section 4, we define quantitative input data usage for global loop bounds,
+our property of interest.
+2. In Section 5, we propose a static analysis based on abstract interpretation,
+employing a linear constraint abstract domain, global loop bound analysis,
+and linear programming encoding to quantify input variable impact on loop
+iterations. We discuss implementation features of TimeSec for scalability
+and efficiency in Section 6.
+3. Finally, in Section 7, we evaluate TimeSec against the S2N-Bignum library
+and the SV-Comp benchmark.

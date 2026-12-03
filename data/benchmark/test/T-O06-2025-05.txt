@@ -1,0 +1,98 @@
+Introduction
+Planarity is a central concept in graph drawing; it describes graphs that can be embedded
+in the plane without edge crossings. Thanks to classical results, planarity testing can be
+carried out in linear time, and planar embeddings can be constructed for very large instances.
+However, most graphs arising in real-world applications, such as bioinformatics and software
+engineering, are non-planar. This motivates the study of beyond-planar graph classes, which
+extend planarity by allowing a limited number of edge crossings.
+One of the most natural such classes is that of 1-planar graphs, introduced by Ringel
+in 1965 in the context of vertex-face colorings of plane graphs [36]. A graph is 1-planar if
+it can be drawn in the plane such that each edge is crossed at most once. This definition
+generalizes planar graphs but retains many of their structural properties, such as bounded
+edge density, bounded chromatic number, small separators, and low treewidth. The class of
+1-planar graphs is receiving an increasing attention in the recent years: While the annotated
+bibliography on 1-planarity by Kobourov, Liotta, and Montecchiani from 2017 [28] lists 143
+references on the topic, a recent Google Scholar search of “1-planar graph” reveals several
+thousand of related publications.
+Despite their structural similarities to planar graphs, 1-planar graphs are substantially
+more challenging from a computational standpoint. In contrast to the linear-time algorithms
+for planarity testing, recognizing whether a given graph is 1-planar is NP-complete, even
+for restricted graph families [14,24,29]. As a result, research on 1-planarity recognition has
+focused on developing algorithms for restricted subclasses, such as IC-planar and outer-1-
+planar graphs [1,5,25,39], or on parameterized and approximation algorithms [8,20]. While
+© Sergey Pupyrev;
+licensed under Creative Commons License CC-BY 4.0
+33rd International Symposium on Graph Drawing and Network Visualization (GD 2025).
+Editors: Vida Dujmović and Fabrizio Montecchiani; Article No. 14; pp. 14:1–14:19
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+these results have deepened our theoretical understanding of 1-planarity, there remains a
+significant gap between theory and practice: existing exact algorithms are typically not
+scalable for use on general graphs arising in real-world scenarios. The design and evaluation of
+practical algorithms for recognizing (subclasses of) 1-planar graphs remains an underexplored
+direction [10,28].
+1.1
+Summary of Contributions
+In this paper, we reduce the gap by designing and implementing a practical heuristic for
+testing 1-planarity. Besides a naïve exhaustive search to enumerate all possible crossings in a
+graph, we are aware of only one attempt to implement a general algorithm for recognizing
+1-planar graphs [10]. While this backtracking algorithm is carefully engineered, it is not
+efficient enough to answer basic research questions like “What is the smallest bipartite non-1-
+planar graph?” or “Is the 28-vertex Coxeter graph 1-planar?”. In contrast, our new algorithm,
+which we call OOPS (Optimized One-Planarity Solver), provides a substantial speedup and
+thus capable to answer such questions in seconds.
+Our heuristic is based on converting the 1-planarity problem into a propositional sat-
+isfiability (SAT) instance, which enables the use of modern SAT solvers. To this end, we
+design two novel schemes for encoding the 1-planarity of a graph (which is a problem of
+geometric flavor) into a discrete SAT instance. The first one is based on the Hanani-Tutte
+characterization of planar graphs, which has been used earlier for designing practical algo-
+rithms for upward planarity [15]. This type of encoding is rather flexible and allows to easily
+extend the algorithm to other use cases, such as 1-planarity of directed graphs. Our second
+encoding is tailored to 1-planar graphs and exploits a connection to book embeddings. It
+results in a specifically compact encoding and much faster processing times, and thus, can
+be an interesting contribution on its own.
+We summarize the main contributions of the paper as follows.
+In Section 2 we describe our algorithm for the recognition of 1-planar graphs. It starts
+with a preprocessing step and an analysis of global properties of the input graph, such as
+edge density, that can eliminate some obviously non-1-planar instances. Then we present
+the two SAT encoding schemes for 1-planarity, followed by a set of more involved rules
+for breaking symmetries and reducing the search space.
+An implementation of the algorithm, OOPS, is open sourced in [34]. The implementation
+is self-contained and requires only a C++ compiler with C++17 support.
+Section 3 presents an extensive evaluation of the new approach, comparing its efficiency
+on a suite of benchmark graphs with alternatives. In particular, we provide the status
+of 1-planarity for named Wikipedia graphs (Table 2). Furthermore, we use OOPS to
+investigate two theoretical questions concerning 1-planarity regarding the smallest non-1-
+planar instances for several graph families (Problem 1) and the existence of a subclass of
+1-planar graphs with certain properties (Problem 2).
+1.2
+Other Related Work
+Although the family of 1-planar graphs shares some similarities with planar graphs, there is
+a fundamental difference. Planarity can be characterized by Wagner’s theorem (forbidden
+minors K5 and K3,3) or by Kuratowski’s theorem (forbidden subdivisions of K5 and K3,3).
+In contrast, every graph admits a 1-planar subdivision, making it impossible to characterize
+1-planar graphs via a Kuratowski-type theorem. Testing 1-planarity is NP-complete. The
+first proof of this result is given by Grigoriev and Bodlaender [24], via a reduction from the
+3-partition problem. An independent proof by Korzhik and Mohar [29] uses a reduction from
+the 3-coloring problem for planar graphs. The recognition problem remains NP-complete
+even for graphs with bounded bandwidth, pathwidth, or treewidth [8]; for graphs obtained
+from planar graphs by the addition of a single edge [14], and for graphs with a fixed rotation
+system [6]. However, the problem becomes fixed-parameter tractable when parameterized by
+the vertex-cover number, cyclomatic number, or tree-depth [8]. Polynomial-time algorithms
+are known only for restricted subfamilies of 1-planar graphs [5,13,25]. The extensive literature
+on the topic reflects a strong interest in determining the boundary between tractable and
+intractable cases. Nevertheless, general-purpose algorithms that are both practical and widely
+applicable remain lacking.
+To prove that a given graph is not 1-planar, one can attempt several approaches. One
+method is to show that the graph has too many edges, as a 1-planar graph with n vertices
+has at most 4n − 8 edges [11]; better bounds exist for subclasses such as bipartite 1-planar
+graphs [26,27]. Another approach is to leverage the chromatic number: 1-planar graphs are
+6-colorable [12], so a graph requiring more colors cannot be 1-planar. Alternatively, one may
+identify a small non-1-planar subgraph (e.g., a complete multipartite graph [16]), or show
+that any drawing of the graph necessarily contains too many crossings [17]. However, once a
+graph passes these basic filters (consider for example a random cubic graph on 30 vertices),
+determining whether a 1-planar drawing exists – or proving its nonexistence – remains a
+challenging and elusive problem. A brute-force approach is practical only for small instances,
+typically those with up to 16−20 vertices, depending on the level of engineering effort. For
+this reason, Eppstein [46], Kobourov, Liotta, and Montecchiani [28] and Binucci, Didimo,
+and Montecchiani [10] discuss a need for a more powerful technique to attack larger graphs.

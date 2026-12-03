@@ -1,0 +1,114 @@
+Introduction
+Sorting is one of the most widely studied algorithmic
+problems in computer science. As a consequence, not only
+a wide variety of sorting algorithms have been developed,
+but there also have been numerous efforts in verifying
+these algorithms. These verification efforts range from
+early non-trivial examples of verified functional algorithms
+(e.g., [Appel 2017; Nipkow et al. 2021]) to full verification of
+industrial code [de Gouw et al. 2019].
+Intrinsic and extrinsic verification. The most common
+way of verifying sorting and other algorithms is by what
+we refer to as extrinsic verification. In this approach, the
+programmer starts by implementing the algorithm in their
+language of choice. Afterwards, they reason about the
+∗first author in terms of contributions
+Vikraman Choudhury
+vikraman.choudhury@unibo.it
+Università di Bologna & Inria OLAS
+Bologna, Italy
+Niels van der Weide
+niels.vanderweide@ru.nl
+Radboud University Nijmegen
+Nijmegen, The Netherlands
+algorithm and prove its correctness. The (partial) correctness
+specification is thus a separate entity from the algorithm.
+In the case of sorting, one implements a sorting algorithm,
+and designs a predicate that a list is ordered, a predicate
+that one list is a permutation of another, and then proves for
+the algorithm at hand that the output list is ordered and a
+permutation of the input.
+An alternative approach is to directly encode the
+properties of orderedness and element-preservation in the
+definitions of the type of the program and in the types
+of its underlying data structures. Here the programmer
+would use more expressive data structures, such as ordered
+lists, to express the correctness of their program in the
+type. This approach is referred to as intrinsic verification.
+Intrinsic verification may avoid code duplication that occurs
+in extrinsic verification, because the predicates one defines
+mirror the recursive structure of the data they predicate over,
+and the proofs mirror the recursive structure of the programs.
+However, encoding the specification in the type can be a
+challenge for intrinsic verification. For sorting algorithms,
+the first part is to encode orderedness of output lists, which
+is addressed in [McBride 2014].
+We encode both orderedness and element-preservation
+intrinsically, expressing the specification of sorting entirely
+in the type of the programs. To express element-preservation,
+our key idea is to used indexed types. More specifically, types
+are indexed by multisets, capturing intuitively the elements
+that occur in lists. By using finite multisets, this approach not
+only allows us to naturally encode orderedness and element-
+preservation, but also to prove termination. Our development
+is in cubical Agda, and we represent finite multisets as a
+quotient inductive type [Univalent Foundations Program
+2013] following [Choudhury and Fiore 2023].
+Sorting via bialgebras. To further minimize structural
+proof-program duplication, we define our sorting algorithms
+in a sophisticated way that allows us to obtain two
+intrinsically verified algorithms for the price of one
+shared non-recursive “business logic”. More specifically,
+we construct intrinsically verified versions of sorting
+algorithms that are defined using the categorical framework
+of bialgebraic semantics, as proposed in [Hinze et al.
+2012]. In this framework, based on the seminal work of
+Turi and Plotkin on the use of bialgebras in operational
+semantics [Turi and Plotkin 1997], it is shown that various
+sorting algorithms arise from distributive laws between
+functors. Distributive laws are extended to full sorting
+algorithms in two ways, using both folds (induction) and
+unfolds (coinduction).
+For instance, both insertion sort and selection sort arise
+in this way from the “swap” distributive law that takes a
+pair of elements and puts them in the right order. In the
+current paper, we show that intrinsic verification of these
+algorithms reduces to the verification of this distributive law,
+thereby focusing only on the key business logic behind the
+two algorithms. We then show how to extend this to the more
+complex examples of quicksort, treesort and heapsort, which
+also arise from distributive laws (which are, accordingly,
+a bit more complex). Altogether, we thus show how to
+define intrinsic correctness of sorting algorithms in cubical
+Agda, and prove correctness of various sorting algorithms
+as generated from a distributive law in the framework of
+bialgebraic semantics.
+Contributions. We summarise the main contributions of
+this paper as follows.
+• We
+formulate
+intrinsic
+correctness
+of
+sorting
+algorithms in cubical Agda, by indexing datatypes of
+lists by a quotient inductive type of finite multisets.
+• We show that the finite multiset index acts as a
+termination measure which enables us to define maps
+into an inductive datatype via iteration.
+• We define intrinsically correct versions of insertion-,
+selection-, heap-, tree- and quicksort by verifying
+only their non-recursive business logic in the form of
+distributive laws, à la [Hinze et al. 2012].
+• We revisit finite multiset indexing at the more
+semantic level of Set-based coalgebras, showing how
+ordered (finite) lists arise as a final coalgebra in this
+setting.
+This
+paper
+has
+an
+accompanying
+Agda
+formalization [Alexandru et al. 2024], of which we include
+excerpts in the text.

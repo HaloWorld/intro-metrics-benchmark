@@ -1,0 +1,108 @@
+INTRODUCTION
+From generating creative writing [42], to producing never-before-
+seen imagery [56, 65], to helping people write code and perform
+data analysis, large language models (LLMs) have shown the po-
+tential to transform creative and complex work [30, 42, 43, 54, 62].
+However, to date, the most common paradigm for interacting with
+LLMs involves text-based chat (i.e., ChatGPT[2], Bard[27], and Bing
+Chat[49]) which requires users to write specific prompts and orga-
+nize the information that gets returned. The chat-based paradigm
+for LLMs creates its own set of challenges: prompting becomes
+its own skill that users must comprehend to generate appropriate
+responses from the LLM, and LLM outputs can be long-winded,
+unorganized, and error-prone.
+For complex tasks, users often struggle with “prompt engineer-
+ing", the process of authoring text “prompts" that can be interpreted
+and understood by a generative AI model [25]. Writing effective
+LLM prompts can require significant trial-and-error and expert
+strategies, such as creating a chain of prompts that work together
+[69, 70, 72]. To overcome the challenges of chat-based LLMs, recent
+research has led to novel interfaces for assisting in the construction
+of effective prompts [14, 34, 69]. One strategy has been to integrate
+LLMs directly into users’ existing workspaces to provide in-situ
+assistance, such as within text editors [26, 42], coding IDEs [52, 62],
+and digital canvases [22, 51], to name a few. An implicit goal is to
+reduce the gap between a user’s work context and the information
+provided by these powerful models.
+Beyond simply comprehending LLM outputs, creators need to
+engage in sensemaking and critical thinking to integrate the pro-
+vided information into their creative work. LLMs are not only hard
+to prompt, their chat-based outputs are often long-winded and force
+users to read and scroll through paragraphs of text to find useful
+content [64]. To deal with lengthy chat responses, other research
+has explored alternative paradigms to interact with LLMs, such
+as creating node-link diagrams [35], hierarchical representations
+[9, 64], or multi-modal interactions [41, 65].
+Furthermore, LLMs are known to hallucinate [33]. While this
+ambiguity can serve as inspiration for creativity [14], designers also
+need information grounded in reality to effectively assess an idea’s
+constraints, competition, and potential. Even if the accuracy of
+LLM responses improves, the results are not delivered in a way that
+induces meaningful reflection, especially for novices who have not
+yet had enough opportunities to exercise their creativity thinking
+muscles.
+To better understand the challenges of using chat-based LLMs to
+investigate and iterate on ideas, we ran formative studies with n=5
+design instructors and n=52 students. Instructors were interviewed
+about their perspectives on the use of LLMs in design education.
+They were generally supportive of students using LLMs as a learn-
+ing tool, as long as students could demonstrate critical thinking
+around how they use the results. Students were asked to use Chat-
+GPT to conduct background research on their group design project
+concepts in a class assignment. Students reported finding the infor-
+mation provided by LLMs useful for their ideation processes. How-
+ever, through independent qualitative coding of students’ reflection
+reports, we found little evidence of critical reflection regarding the
+LLM-generated information or meaningful application for evolving
+their ideas.
+To build on these insights and address challenges with the text-
+chat paradigm of LLMs, we explored the potential impact of inte-
+grating LLMs into design templates. Design templates are a known
+strategy for organizing and reflecting on information related to
+a creative process [21, 50, 53]. Integrating LLMs into interactive
+design templates has several potential advantages: (1) templates
+provide context around the type of information the user is seek-
+ing, and therefore, can compose contextually specific LLM prompts
+without burdening the user; (2) long LLM outputs can be parsed
+and spatially arranged within templates, making the information
+easier to comprehend; and (3) the template’s structure not only
+scaffolds how people should approach a problem, but it can also
+offer cues that help users reflect more deeply on the information
+relayed by LLMs [44, 60].
+To explore these potential advantages, we created a prototype
+called Jamplate as a plugin for FigJam (a digital whiteboard canvas)
+to assist users in iterating on their ideas. Jamplate leverages the
+existing spatial arrangement of a template to improve both the
+accuracy of LLM prompts and the presentation of LLM responses.
+Additionally, within each cell of a template, users can request con-
+textual guidance to help them reflect on the LLM responses, such
+as questioning the information’s veracity or considering how it can
+shape their own ideas. After reflection, users are always free to edit
+the LLM-provided content.
+To demonstrate LLM-infused templates, we selected two com-
+monly used design templates: Five Whys (5Ys) and Competitive
+Analysis (CA). Both templates scaffold users to discover and orga-
+nize information from the real world to shape an idea, giving us
+insights on how Jamplate can provide assistance across different
+stages of ideation. As an example, Jamplate’s integration with the
+CA template allows users to request more competitors, add dimen-
+sions for analysis, and summarize key comparative details within
+each cell of the matrix. In a preliminary study, we asked 8 design
+students to use Jamplate to work through a small design process
+using Jamplate’s 5Ys and CA templates. The majority of partici-
+pants found that LLM-generated reflective questions and in-situ
+guidance helped them think more critically and improve their ideas.
+From the preliminary study results, we discuss the implications
+for interfacing with LLMs and facilitating creative processes using
+interactive templates.
+To summarize, we make the following contributions in this pa-
+per:
+• Two formative studies aimed at understanding perspec-
+tives on LLM use in design education across instruc-
+tors (through expert interviews) and students (through an
+ideation assignment leveraging LLMs).
+• An LLM-enhanced interactive template plugin prototype—
+Jamplate—informed by the formative study insights.
+• A preliminary user evaluation showing the potentials
+and limitations on using LLM-empowered interactive design
+templates.

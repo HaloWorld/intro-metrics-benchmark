@@ -1,0 +1,90 @@
+I. INTRODUCTION
+Atomistic material modeling is essential for the discovery
+of new materials with target properties because it accelerates
+the process by predicting material properties with sufficiently
+∗This manuscript has been authored in part by UT-Battelle, LLC, under
+contract DE-AC05-00OR22725 with the US Department of Energy (DOE).
+The US government retains and the publisher, by accepting the article for
+publication, acknowledges that the US government retains a nonexclusive,
+paid-up, irrevocable, worldwide license to publish or reproduce the published
+form of this manuscript, or allow others to do so, for US government purposes.
+DOE will provide public access to these results of federally sponsored research
+in accordance with the DOE Public Access Plan (http://energy.gov/downloads/
+doe-public-access-plan).
+GNNs on ogbg-molhiv
+103
+GNNs on ogbn-proteins
+GNNs on ogbg-ppa
+GNNs on ogbg-molpcba
+102
+GNNs on PCQM4Mv2
+Ours
+101
+100
+10
+1
+106
+107
+108
+109
+Number of Parameters
+Fig. 1. Comparison of large-scale GNNs on multiple commonly-used biol-
+ogy/chemistry materials modeling datasets [12] with the foundational GNN
+developed in this work (indicated by a green star), after scaling both the model
+size and dataset size.
+accurate results using atomistic information, without requiring
+costly full first-principles calculations [22], [24]. Neural net-
+works play an important role in atomistic material modeling
+by training on data collected from chemistry experiments and
+first-principles calculations, formalizing material modeling as
+a neural network inference process [1]. Among these neural
+networks, Graph Neural Networks (GNNs) [16], [30], [36]
+have emerged as the state-of-the-art (SOTA) approach because
+atomistic material structures can be naturally mapped onto a
+graph, where atoms and interatomic bonds are treated as the
+nodes and edges of a graph, respectively [4], [32].
+However, the great promise of GNNs for atomistic material
+modeling has not yet been fully realized because the potential
+of larger GNN models and more extensive graph datasets has
+not been fully exploited [19], [20], [32]. Specifically, as high-
+lighted in recent studies on language and image-based neural
+networks [14], [42], larger neural networks trained on more
+comprehensive datasets tend to better capture the complex
+relationships in input data, leading to improved accuracy and
+reduced prediction errors. This scalability is often described
+by scaling laws, which indicate that increasing model size and
+dataset size generally improves prediction quality. In contrast,
+GNNs for atomistic material modeling currently lag behind in
+terms of the scale of models and datasets used compared to
+language and image-based neural networks. For example, as
+shown in Fig. 1, prior scaled-up GNNs are typically trained
+on datasets in the range of megabytes or gigabytes and have
+millions of parameters [20], [24], whereas commonly used
+language models today are trained on terabyte-scale datasets
+and contain billions of parameters [33].
+The aforementioned gap raises a series of fundamental
+questions about scaling up GNNs: (1) What is the potential
+of scaling GNN model architectures when the number of
+parameters reaches the billion level? (2) What is the effect of
+dataset size on achieved accuracy or prediction errors when
+scaled to the terabyte level? (3) Can prior techniques for
+scaling up distributed training of large-scale language and
+image-based neural networks also be applied to GNNs?
+To address the questions raised above, we progressively
+scale up GNN model sizes from millions of parameters to
+billions, alongside a corresponding increase in the atomistic
+materials modeling dataset size to the terabyte level, as de-
+picted in Fig. 1. In summary, our contributions are threefold:
+• Insight: Extracted scaling laws for GNNs in atomistic
+materials modeling, offering guidance on the relationship
+between GNN model sizes, the amount of available train-
+ing data, and the prediction error of material properties.
+• Model: A foundational GNN model with billion-level
+parameters and terabyte-scale data, which, to the best of
+our knowledge, represents the largest GNN developed for
+atomistic materials modeling to date.
+• Infrastructure: A scalable GNN training codebase in-
+tegrated with SOTA distributed training techniques from
+language and image-based neural networks, enabling ef-
+ficient training of billion-level GNNs with terabyte-scale
+atomistic materials modeling data.

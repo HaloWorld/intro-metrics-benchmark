@@ -1,0 +1,55 @@
+INTRODUCTION
+Voice Conversion(VC), also called voice style transfer, aims to mod-
+ify the voice characteristic of the source speech to convert one
+speaker’s voice to generate a new target speech as it is said by
+another people. It covers a wide range of applications like intelli-
+gent security products and aids. So far, many algorithms have made
+much progress in VC successfully [1, 8, 9, 23, 37]. One of the most
+popular methods is to achieve VC tasks by separating the content
+and timbre information of speech to learn the disentangled speech
+representations [1, 4, 15, 29]. Specifically, these algorithms usually
+follow the autoencoder framework, and the encoder is trained to
+learn to represent content information and the timbre information,
+respectively. At the same time, a decoder is trained to output a nat-
+ural speech from given content and timbre representations. With
+the pretrained autoencoder, we only need to replace the timbre
+representations of the source speech with that of the target speech
+before fed into decoder to generate the converted result.
+Although these algorithms can easily implement VC tasks, few
+of them can convert all voice characteristics as expected [16], such
+as the prosodic information. In fact, with previous algorithms,
+we can observe that almost all converted speech have the same
+pace, pause, and pitch contour shape as the source speech no
+matter what these voice characteristics of the target speech. In
+other words, previous methods convert only timbre, not all voice
+characteristics. Nowadays, VC not only demands high naturalness
+but also requires sufficient expressiveness in various scenarios,
+such as automatic movie dubbing with emotional conversations.
+Hence, with the advancement of deep learning, prosody modeling
+for expressive voice conversion has gradually attracted more and
+more attention [18, 19, 34, 35]. Its introduction greatly enriches
+the diversity and expressiveness of converted speech. Integrating
+prosody modeling into VC models provides basic framework for
+fine-tunning to carry out downstream tasks like emotional speech
+processing [25, 27]. Specifically, a speech can be roughly decom-
+posed into three components: the content information, which char-
+acterizes the phoneme and linguistic information; The timbre infor-
+mation, which is closely related to the speaker identity; Besides, the
+pace, pause and rhythm of a speech, which we call all of them the
+prosodic information. Obviously, in order to improve the expres-
+siveness of voice conversion, compared with the simple division
+of speaker-independent and speaker-related information, we need
+to further model the content, timbre, and prosodic information,
+respectively.
+In this paper, we introduce data augmented-based Prosody Mod-
+eling Voice Conversion (PMVC) model, which performs expressive
+voice conversion based on a novel speech augmentation algorithm.
+PMVC utilizes adaptive instance normalization in its encoder to
+eliminate the global static information from the speech. In addition,
+some information-theory-guided approaches are used to model
+the disentangled linguistic and prosodic features efficiently. Unlike
+many other previous models, PMVC models the prosody features
+without any text transcriptions. It significantly simplifies the com-
+plexity of the model and allows the prosody representation to con-
+tain richer information about the expressiveness of the phoneme
+rather than just the phoneme duration.

@@ -1,0 +1,65 @@
+INTRODUCTION
+Recent advancements in Augmented Reality (AR) hardware and
+display technologies (e.g., glasses [24, 46, 58]) have opened up new
+opportunities for utilizing AR in various fields such as remote work,
+health care, and education [6, 52, 63]. However, despite the growing
+need for text entry in AR environments, devising an efficient and
+easy-to-use text entry solution remains an open challenge.
+While researchers have developed several techniques to enable
+bare-hand text entry for unrestrained AR activities, prior bare-hand
+AR text entry techniques such as mid-air hand typing [19, 45, 72],
+eye typing [38, 43], or tapping on a fingertip [69, 70] are unfamil-
+iar to users as they are drastically different from today’s typing
+methods. In addition, common bare-hand AR text entry techniques
+often lack the haptic feedback delivered when one touches a physi-
+cal surface. For example, the Microsoft Hololens 2 AR text entry
+method [19] requires users to touch a mid-air virtual keyboard us-
+ing their fingers, without any haptic feedback. This lack of surface
+haptics has been found to impact input accuracy, typing speeds,
+and user fatigue [2, 13, 28, 32].
+Herein, we present STAR, a novel bare-hand AR text entry tech-
+nique that capitalizes on users’ familiarity with two-thumb typing
+(i.e., both hands holding a smartphone while both thumbs are typ-
+ing). Due to the ubiquity of smartphones, two-thumb typing is a
+familiar and rapid form of input for most people [47, 57, 65], even
+approaching the performance of desktop QWERTY keyboard typ-
+ing for some users [21, 47]. Our work explores how this familiar
+skill could be transferred to a bare-hand AR text entry. While it
+may not be possible to match the typing performance of smart-
+phones with a bare-hand technique, we believe the performance
+gap between the two can be closed by leveraging the same skills of
+two-thumb typing.
+To use STAR, one forms a “knuckle posture” with their hands
+(Figure 1b) as if holding a smartphone, which triggers the display of
+a mini virtual QWERTY keyboard on the user’s hand through the
+Head-Mounted Display (HMD) they are wearing. STAR then enables
+the user to leverage the haptic feedback of touching their own skin
+to two-thumb type on this keyboard. If the user wishes to transition
+onto other tasks, they can seamlessly release the knuckle posture
+and the keyboard vanishes. The knuckle posture is an explicit mode-
+switching technique that prevents false activations. Further, STAR
+is expected to be more socially acceptable compared to other bare-
+hand text entry techniques because the smartphone-typing gesture
+naturally conveys the user’s state of typing to others [20, 68].
+In an empirical evaluation, STAR showed an efficient text entry
+performance with a mean typing speed of 21.9 words per minute
+(WPM) and a mean error rate of 0.3%. This is 56% of smartphones
+typing speed, after only 30 minutes of practice. We further discuss
+ways to narrow the performance gap between STAR and physical
+smartphone typing based on the collected typing data and subjective
+user feedback.
+The main contributions are as follows:
+• We present STAR, a novel on-skin, smartphone-analogous
+AR text entry technique that leverages existing typing skills
+from a physical smartphone.
+• We explore the transferability of two-thumb typing skills
+to AR. In an elicitation study with 29 participants, three
+different hand postures were discovered for typing on an
+imaginary smartphone on their skin. These postures, along
+with other design parameters, were then tested to ensure
+sufficient skill transfer from smartphone typing to STAR.
+• An analysis of the performance delta between STAR and
+smartphone typing reveals that improved hand tracking and
+thumb tap sensing may provide an opportunity for STAR
+to achieve typing performance closer to that of a physical
+smartphone.

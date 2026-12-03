@@ -1,0 +1,123 @@
+INTRODUCTION
+Interacting with web pages to complete routine data entry and mi-
+gration tasks is a daily part of many occupations, from receptionists
+to researchers. But these tasks often require repetitive work that
+can be time-consuming and unfulfilling. Frequently performing
+these tasks manually can result in human mistakes (e.g., duplicate
+or missed entries) or frustration [32]. In contrast to the manual ef-
+fort, web automation uses programs to simulate human interaction,
+creating a faster and more accurate way to complete mundane tasks.
+But there is a barrier to creating web automation programs for users
+without expertise. Through a formative analysis of web automa-
+tion requests in online platforms such as StackOverflow, we found
+that non-experts are experiencing difficulty in creating automation
+programs tailored to their need. To lower the barriers in the pro-
+gram creation process, existing programming-by-demonstration
+(PBD) systems, such as SemanticOn and Rousillon [17, 20, 53, 56]
+allow users to manually perform a part of the task and construct
+an automation program based on the demonstrations.
+However, while these tools can handle structured repetitive tasks
+that follow predetermined, uniform program logic, they are difficult
+to generalize when the task contains varied input data that require
+different page actions to fulfill. Consider the scenario where an
+event planner handles employee information from a spreadsheet
+for booking. They want to enter employee ID into a web form for
+every colleague traveling to a conference. While the data entry
+step is constant for every employee, inputting ID to the same field
+(i.e. uniform program logic), the subsequent steps could require
+different actions targeting different UI elements. For example, the
+planner may also need to enter information about dietary restric-
+tions, seating preferences, and planned attendance into multiple
+data systems and make different selections for every employee (i.e.
+diverse program logic based on input). Another illustrative example
+is when a coordinator is placing a group lunch order for a social
+gathering. On the food ordering website, they need to conduct
+repetitive steps to search for the restaurant, click on the food item,
+and add it to cart. Existing tools can automate this uniform logic
+based on the website structure (e.g. adding each item in the order
+they appear), but cannot accommodate when requests don’t follow
+such structural order. For example, two requests might order from
+different restaurants where items are organized differently, and one
+request requires side dish options while the other notes a dietary
+restriction. These diverse specifications would likely require the
+automation program to interact with distinct UI elements in dif-
+ferent sequences, leading to a need for the program to execute a
+diverse set of logics depending on the input data. But the presence
+and content of these different types of requests might differ for
+each input. Every local specification (e.g. specify attendance on
+an event page) might require near identical automation steps, but
+holistically the different requests are combined and scaled with
+increasing size of input data to create a hard problem, demanding
+system intelligence to disambiguate different requests and perform
+the actions accordingly. This necessitates the program to be flexible
+in its choice of execution in order to automate a large variety of
+steps based on the input data. To add to the problem, the input data,
+which describes task requirements, contains enormous heterogene-
+ity in expression (e.g. multiple steps, different phrasing). A study
+on user commands for web actions revealed that people employ
+various language phenomena, often involving high-level goal de-
+scription or reasoning [52]. While the user could include additional
+program logic in their automation script to account for diversity
+in input data and website UI, this extra configuration process can
+become laborious and error-prone. The resulting program is also
+task-specific, needs to be maintained, and not scalable.
+In this work, we present DiLogics1, a PBD system built upon
+a program synthesizer [20] that assists non-experts in creating
+web automation programs with diverse and generalizable program-
+ming logics. The completed program can execute consistent actions
+for every data input; it also goes beyond symbolic inferences and
+dynamically executes different UI actions based on the semantic
+understanding of the task input and web content. To create a scal-
+able automation program, DiLogics first semantically segments
+the input data to decompose the task into more tractable steps
+(Step 1, Fig.1). The system represents these steps in a table with
+a carousel widget (Fig.1.c) that informs users of the task progress.
+Then DiLogics elicits web demonstration for each step (Step 2,
+Fig.1), mapping the sequence of UI actions to the description of
+the step. At every step, DiLogics leverages natural language pro-
+cessing (NLP) models to scrape web content and locate the most
+relevant web page content via statistical learning. This way, UI
+actions (e.g., clicks and selections) are dynamically associated with
+semantically similar elements on the page. In addition, DiLogics
+employs program synthesis techniques to record the user’s actions
+and their symbolic relationships in the web DOM structure. After a
+few demonstrations, the system detects the pattern in the action
+trace and generates an automation program.
+As the user demonstrates each step, DiLogics builds a catalog
+of task steps to UI sequence mappings. Upon entering automation,
+the system matches each encountered task step to the semantically
+similar step in the demonstrated catalog and extends the same
+program logic to fulfill the current condition. When the new step
+is not meaningfully similar to any previous ones, DiLogics asks the
+user to demonstrate a new set of UI actions, and adds this step to
+the catalog for future generalization (Step 3, Fig.1). This approach
+enables flexibility in the execution of the automation program,
+as it will always employ the most fitting program logic based on
+semantic similarity, and perform the actions on the relevant element
+on the current page. Combining NLP models and program synthesis
+techniques, DiLogics can generate an automation program that
+consists of both rule-based structural repetitions, as well as diverse
+program logics based on the different input data semantics.
+1DiLogics is an acronym for Diverse Logics
+We evaluate DiLogics’s usability with 10 participants using four
+common UI automation data entry tasks. All participants had no
+prior experience using web automation tools. We showed that users
+of DiLogics can successfully create automation programs that sat-
+isfy the input requests for every task. Despite being novices, par-
+ticipants were able to efficiently construct diverse programming
+logics by demonstrating different semantic steps. Participants also
+reported that unlike performing manual actions such as copy-and-
+paste in data entry tasks, mappings task steps to a set of UI actions
+via demonstration is efficient, generalizable, and reduces mental
+effort. Overall, they found DiLogics intuitive to use and effectively
+covers diverse scenarios by learning the user demonstrations. In
+the final section, we discuss the implications of DiLogics’ design
+and future works that can adapt our approach to other interactive
+collaborations between the human and the intelligent system.
+This paper contributes the following:
+• A PBD approach that assists users in creating web automa-
+tion programs with diverse programming logics.
+• The technique of semantically categorizing input data and
+mapping to generalizable UI demonstrations.
+• The DiLogics system implementation and user evaluation
+results assess its effectiveness and usability.

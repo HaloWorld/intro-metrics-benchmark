@@ -1,0 +1,130 @@
+Introduction
+Transactions, defined as a set of operations considered as a single unit, is a common concept
+implemented by most modern databases and can also be encountered in local transactional memory
+systems. There exists multiple isolation levels for describing the allowed interaction between
+concurrently executing transactions. The strong isolation level of serializability [Papadimitriou
+1979] often serves as an introduction to isolation levels. This level has consistency guarantees
+equivalent to what one would achieve in a transactional library protected by a global lock acquired
+at start time and released at commit time by the transactions. While serializability can be a useful
+property, it is often too strong for the desired use case and will negatively impact the throughput
+of the system. In contrast to serializability, weaker isolation levels allow for more concurrency and
+higher throughput. In fact, most modern commercial database systems, e.g., MySQL, Microsoft SQL,
+Oracle and PostgreSQL, have a weaker isolation level than serializability as default (Microsoft SQL,
+Oracle and PostgreSQL uses read committed [MicrosoftSQL 2025; Oracle 2025; PostgeSQL 2025]
+which we specify in this paper). With increased concurrency comes weaker consistency guarantees
+that by nature are harder to capture and reason about. As numerous bugs have been found in
+commercial database implementations violating isolation [Jepsen 2025], it is highly important to
+formally verify database implementations and their clients.
+Existing Formalizations of Isolation Levels. A number of different formalizations have been devel-
+oped to capture and reason about isolation levels. Historically, in the ANSI SQL standard of 1992,
+isolation levels were defined using examples of executions between concurrently executing transac-
+tions, so-called phenomena, which must be prohibited by the particular isolation level. The isolation
+levels of read uncommitted, read committed, repeatable read and serializability were defined using
+a phenomenon for each level except read uncommitted. This was later critiqued for being imprecise,
+which led to the invention of snapshot isolation and improved phenomena by Berenson et al. [1995].
+With the phenomena as a basis, a number of different models have been developed to reason about
+isolation levels. Predominantly, models have been based on dependency graphs [Adya 1999; Adya
+et al. 2000], operational semantics [Cerone et al. 2015; Crooks et al. 2017; Kaki et al. 2017; Xiong
+2020] or abstract executions [Burckhardt et al. 2012; Ketsman et al. 2023]. While the mentioned
+models can be used to define the desired consistency guarantees for transactions, in the form of
+isolation levels, they can not be applied to verify executable implementations of databases, transac-
+tional libraries and clients thereof. Recently, the separation logic framework Iris [Jung et al. 2018]
+has been used in Chang et al. [2023] to give a modular specification for serializability in the context
+of a key-value store. Separation logic is well known for its ability to specify various properties,
+using Hoare triples, and being able to reason about executable implementations [Gondelman et al.
+2021; Nieto et al. 2023, 2022; Sharma et al. 2023]. The specification for serializability in [Chang et al.
+2023] leverages that serializability is a strong property: A concise specification is given for a run
+operation that bundles together the start operation, commit operation and intermediate operations
+of a transaction into a single specification — something which is unfeasible for weaker isolation
+levels (this is discussed in Section 8). The argument of using separation logic to capture isolation
+levels and reason about executable code has yet to be completed by showing that separation logic
+can capture weak isolation levels.
+Specifying Weak Isolation Levels in Separation Logic. The main contributions of this paper are
+formal separation logic specifications of weak isolation levels: read uncommitted, read committed
+and snapshot isolation. Together with serializability and repeatable read, these levels constitute
+the common levels found in commercial systems (repeatable read is identical to serializability
+except for its behavior regarding the predicate-read operation [Adya et al. 2000] which we do
+not model). To demonstrate that our specifications capture the desired isolation levels, we have,
+for the phenomena in the literature, created and proven examples of client transactions running
+against libraries adhering to our specifications which show that the phenomena are prohibited. We
+have chosen to verify the phenomena from the literature as clients because (1) They are concise
+examples that exercises edge cases, which a larger client implementation may not necessarily
+cover; and (2) these client-examples are used as the only specification in the SQL standard, and
+this is what industry databases use as specification. In addition to the phenomena, we have also
+verified a bank transfer example that represented a common use case for transactions (Section 5).
+Furthermore, we prove implications between our specifications, snapshot isolation implies read
+committed and read committed implies read uncommitted, which is consistent with the literature
+[Adya 1999]. Implications between separation logic specifications are unusual, as they establish
+that any implementation of the assumed specification also implements the implied specification.
+Realizing Specifications. To show that our specifications are realizable by concrete implemen-
+tations, we implement a database and verify that it meets our snapshot isolation specification.
+Together with the implication proofs between the specifications, this serve as a proof that all of
+our specifications are realizable. In more detail, we have used the distributed separation logic of
+Aneris [Krogh-Jespersen et al. 2020] to formally verify an in-memory single-node key-value store
+with support for transactions. In fact, we have implemented and verified the algorithm from the
+original snapshot isolation paper by Berenson et al. [1995]. The implementation uses multi-version
+concurrency control where for each key all previous updates are stored and ordered by timestamps.
+In addition to the operations in the API of the database, we have implemented utility functionalities
+on top of these operations in the form of wait and run operations. The wait operation returns once it
+has observed the key-value pair it has been given as argument, while the run operation wraps start
+and commit operations around a transaction body as in Chang et al. [2023]. We verify specifications
+for the wait operation for all the isolation levels we are considering, while we argue that only
+snapshot isolation is strong enough to have a concise specification for the run operation. Our
+implementations are written in OCaml and transpiled to AnerisLang for mechanized verification in
+the Rocq proof assistant.1 In fact, all the results in this paper have been mechanized in Rocq. Aneris
+is an instantiation of the Iris separation logic framework with an OCaml like language (AnerisLang)
+and semantics for unreliable network communication. We emphasize that while we have used
+Aneris for the verification and implementation of a database, our specifications are independent of
+Aneris and can be used with other instantiations of Iris/separation logics.
+Challenges. One of the key challenges of this work is to capture the isolation levels by modular
+separation logic specifications, with formal specifications for each of the individual operations
+on the key-value store — traditionally, isolation levels have not been formulated at this level of
+granularity with separate specifications for each of the operations: Existing transactional models
+either have a global view of all transactions, or are formulated with a high-level idealized operational
+semantics far from the semantics used to model the programming language on which we build
+in this paper. We emphasize that one of the advantages of our approach, using separation logic
+specifications, is modularity in because it enables one to reason formally about client programs
+that (possibly among other libraries) make use of the key-value store as a library. Another key
+challenge is to prove the implications between the specifications of the three isolation levels.
+The specifications are highly modular as they keep the logical resources abstract by hiding the
+definitions. In the implication proofs, we must construct separation logic resources used in the
+implied specification, given the abstract separation logic resources of the assumed specification, in
+1The Coq proof assistant has recently been renamed to Rocq.
+a way that lets us show the formal specifications for each of the individual operations of the implied
+specification. That is while hiding the fact that the newly constructed logical resources are defined
+in terms of the assumed logical resources. Lastly, to verify that the multi-version concurrency
+control algorithm of Berenson et al. [1995] implements our separation logic specifications, in the
+context of a distributed system, requires non-trivial and substantial proof effort (more than 5000
+lines of Rocq proof code), especially since our specification for snapshot isolation includes evidence
+for unsuccessful commits in the form of a conflict between concurrent transactions expressed as a
+resource in the postcondition of the commit specification.
+Contributions. In summary, our paper makes the following contributions:
+(1) The first modular separation logic specifications for weak isolation levels, in particular read
+uncommitted, read committed and snapshot isolation. The specifications are independent of
+the underlying algorithm and whether the system is a local or distributed system, and we
+provide examples that show the specifications prohibit the phenomena of the literature.
+(2) Formal proofs showing that the specification of snapshot isolation implies the specification
+of read committed, and that the specification of read committed implies the specification of
+read uncommitted.
+(3) Implementation and verification of an in-memory single-node key-value database with
+snapshot isolation. The implementation is based on the original multi-version concurrency
+control snapshot isolation algorithm, and is the first formally verified executable database
+supporting transactions.
+This gives us, for the first time, one unified logic in which we can verify clients and database imple-
+mentations for transactions with weak isolation levels. That is all while enjoying the modularity of
+higher-order separation logic such as the ability to combine code using transactions with other
+verified libraries (something which existing work do not address). All results in this paper are
+mechanized in the Rocq proof assistant using the Iris separation logic.
+Structure of the paper. The rest of this paper is structured as follows: In Section 2, we present
+our specification for read uncommitted using examples we have verified. Section 2.2 considers
+the proof of a particular example in detail using the read uncommitted specification. In Section 3,
+we present our specification for read committed and the examples we have proven using the read
+committed specification. In Section 4, we prove the specification for read committed implies the
+specification for read uncommitted. In Section 5, we present our specification for snapshot isolation.
+Here, we also present the examples we have proven using the snapshot isolation specification.
+In Section 6, we prove the specification for snapshot isolation implies the specification for read
+committed. In Section 7, we explain the verification of our database implementation with respect to
+our specification for snapshot isolation. In Section 8 we discuss related work, and in Section 9 we
+talk about future work before concluding. We will refer to Appendix A for presentation of a utility
+wait operation for all the isolation levels and a utility run operation for snapshot isolation together
+with a discussion of why a run operation is impractical for read uncommitted and read committed.

@@ -1,0 +1,225 @@
+INTRODUCTION
+Backscatter communications enable a new class of wireless devices
+that harvest energy from their environment to operate without bat-
+teries [17, 29, 50]. Recent advances have demonstrated how these
+Figure 1: DeepGANTT employs GNNs to schedule wireless communications in a backscat-
+ter network. It takes a graph representing the wireless network as input and produces
+a schedule, which directs IoT nodes (𝑣) to interrogate every battery-free tag (T) with
+minimal resources by reducing the number of carriers (C) and timeslots (𝑠) needed.
+Figure 2: DeepGANTT provides near-optimal schedules and generalizes well beyond the
+scalability limitation of the optimal scheduler. DeepGANTT’s performance is within 3%
+of the optimum on trained problem sizes, but can be applied to much larger networks.
+battery-free backscatter devices—tags for short— can seamlessly
+perform bidirectional communications with unmodified Commercial
+Off-The-Shelf (COTS) wireless devices over standard physical layer
+protocols when assisted by an external unmodulated carrier [9, 21,
+24, 25, 37, 40, 43]. This synergy facilitates new applications where
+tags are placed in hard-to-reach locations to perform sensing with-
+out the encumbrance of bulky batteries and the maintenance cost
+of frequent battery replacements [37, 40]. However, for backscat-
+ter tags to communicate, the Internet of Things (IoT) devices in
+the network must cooperate to provide an unmodulated Radio Fre-
+quency (RF) carrier. Unfortunately, providing carrier support means
+a significant resource investment for the IoT devices, that may be
+Tag-augmented IoT
+Sub-optimal schedule
+Optimal schedule
+Network
+IoT Device
+Backscatter tag
+Interference
+Sub-optimal carrier provisioning
+Efficient carrier re-use
+Carrier provisioning
+Backscatter tag communication range
+Figure 3: Optimal schedules favor maximum carrier re-use. Example of a tag-augmented
+IoT network and two possible schedules: the optimal schedule that maximizes carrier
+re-use while minimizing schedule length, and a sub-optimal schedule.
+battery-powered. As a consequence, the efficient provision of un-
+modulated carriers is of paramount importance for system-level
+performance and network lifetime.
+Scenario. We consider the scenario where a network of COTS
+wireless IoT devices has been augmented with battery-free tags that
+do sensing on their behalf [37]. In this context, one can see the tags
+as devices that wirelessly provide additional functionality to the
+IoT nodes with simplicity akin to adding Bluetooth peripherals to
+our computers, but without incurring extensive maintenance and
+deployment costs associated with battery-powered nodes [37, 40].
+An advantage of this tag-augmented scenario is that the battery-
+free tags can be located in hard-to-reach locations such as moving
+machinery, medical implants, or embedded in walls and floors.
+Meanwhile, the more capable IoT devices are placed in accessi-
+ble locations nearby, where either battery replacement or mains
+power is available [37, 40]. The IoT nodes perform their own sens-
+ing, communication, and computation according to their normal
+schedule. Additionally, a tag interrogation schedule is required for
+the commodity devices to collect sensor readings from the tags by
+coordinating among themselves to provide the unmodulated carrier
+that tags need to both receive and transmit data (see Figure 1).
+Consider, for instance, a healthcare monitoring application that
+includes implanted and wearable sensors [22]. If the battery-powered
+wearables cooperate to collect measurements from the implants,
+they could spare the patients from undergoing surgery just to re-
+place the implants’ batteries because they can now be battery-free.
+Making these devices battery-free is also important for sustainabil-
+ity reasons. Similar examples can be envisioned for applications
+such as industrial machinery, smart agriculture, and infrastructure
+monitoring [18, 44].
+Challenges. In tag-augmented scenarios, IoT devices invest con-
+siderable resources to support the tags, despite the fact that they
+may be battery-powered or otherwise resource-constrained. To min-
+imize the resources allocated to supporting the tags, one must devise
+an efficient communication schedule for tag interrogations [38, 40].
+A single tag interrogation corresponds to a request-response cycle
+between an IoT device and one of its hosted battery-free sensor tags,
+while exactly one of its neighboring IoT nodes provides an unmodu-
+lated carrier. More than one unmodulated carrier impinging on any
+tag causes interference and prevents proper interrogation. Provided
+that collisions are avoided, scheduling multiple tag interrogations
+concurrently reduces the schedule’s length, improving latency and
+throughput in the network (see Figure 3). Furthermore, schedul-
+ing one unmodulated carrier to serve multiple tags simultaneously
+greatly reduces the required energy and spectrum occupancy.
+Computing the optimal schedule—minimizing the number of
+times nodes must generate carriers and minimizing the duration
+of the schedule—is an NP-hard combinatorial optimization prob-
+lem [38]. At first glance, tag scheduling is similar to classic wireless
+link scheduling in that collisions among data transmissions must be
+avoided by considering the network topology. Carrier scheduling
+differs, however, in that we must additionally select appropriate car-
+rier generators while avoiding collisions caused by them upon their
+neighbors. Simultaneously, we must also minimize resource utiliza-
+tion. The only known scalable solution is a carefully crafted heuris-
+tic, which nevertheless suffers from suboptimal performance [38].
+This results in wasted energy and spectral resources, particularly
+as network sizes grow. We refer to this heuristic as the TagAlong
+scheduler [40] hereafter. Alternatively, one can compute optimal
+solutions using a constraint optimization solver. We will refer to
+this scheduler as the optimal scheduler. This scheduler, however,
+takes a prohibitively long time as network sizes grow, which limits
+the capacity to adapt to network topology changes. E.g., computing
+schedules for 10 nodes and 14 tags can take up to a few hours.
+In this paper, we leverage Deep Learning (DL) methods to over-
+come both the scalability limitations of the optimal scheduler and
+the performance shortcomings of the TagAlong scheduler. However,
+the DL approach presents its own set of challenges. First, traditional
+DL methods that have succeeded on problems with fixed structure
+and input/output sizes (e.g., images and tabular data) are not appli-
+cable to the carrier scheduling problem since the latter operates on
+an irregular network structure, the size of which depends on the
+number of IoT devices and sensor tags. Second, any given IoT net-
+work configuration may have many equivalent optimal solutions,
+which can confuse Machine Learning (ML) models during train-
+ing. This is due to symmetries inherent to the carrier scheduling
+problem, e.g., the schedules are invariant to timeslot permutations
+when not imposing a fix priority on tag interrogation.
+Approach. In this work, we present Deep Graph Attention-based
+Network Time Tables (DeepGANTT), a new scheduler that builds
+upon the most recent advances in DL to efficiently schedule the
+communications of battery-free tags and the supporting carrier
+generation in a heterogeneous network of IoT devices interoperat-
+ing with battery-free tags. Upon request from the wireless network,
+DeepGANTT receives as input the network topology represented
+as a graph, and generates a corresponding interrogation sched-
+ule (Figure 1). The graph representation of the network assumes
+there is a link between two IoT nodes iff there is a sufficient signal
+strength between them for providing unmodulated carrier.
+DeepGANTT iteratively performs one-shot node classification
+of the network’s IoT devices to determine the role each of them will
+play within every schedule timeslot: either remain off (O), interro-
+gate one of its tags (T), or generate a carrier (C), while also avoiding
+collisions in the network. The objective of the carrier scheduling
+problem is to reduce the resources needed to interrogate every
+tag in the network. By minimizing the number of carrier gener-
+ation slots (C) in the schedule, we reduce energy and spectrum
+occupancy. As a secondary objective, minimizing the number of
+required timeslots improves latency and throughput.
+We adopt a supervised learning approach based on Graph Neural
+Networks (GNNs) instead of other paradigms such as reinforcement
+learning. This choice is mainly motivated by three facts. First, we
+can leverage the optimal scheduler to generate the training data
+necessary for a supervised approach. Second, GNNs are particularly
+successful in handling irregularly structured, variable-size input
+data such as network topology graphs [12, 27, 41]. GNNs provide a
+natural way of capturing the interdependence among neighboring
+nodes across multiple hops, crucial to avoid collisions. Third, it is
+straightforward to cast the scheduling problem as a classification
+task, which is generally tackled with a supervised approach [3, 32].
+To train DeepGANTT, we generate random network topologies
+that are small enough for the optimal scheduler to handle. To avoid
+the pitfalls of training with multiple optimal solutions per instance,
+we add symmetry-breaking constraints to the optimal scheduler.
+Such constraints alter neither the true constraints, nor the objective
+of the problem. Instead, they narrow the choices of the solver from
+potentially many equivalent optimal solutions down to a single
+consistent one. For example, in tag scheduling, the order in which
+tags are interrogated is irrelevant. Nevertheless, by adopting a
+specific order (e.g., decreasing order of tag ID) we reduce the number
+of solutions from the factorial of the number of tags to one.
+Contributions. We make the following specific contributions:
+• We present DeepGANTT, the first fast and scalable DL sched-
+uler that leverages GNNs to obtain near-optimal solutions
+to the carrier scheduling problem.
+• We employ symmetry-breaking constraints to limit the solu-
+tion space of the carrier scheduling problem when generating
+the training data.
+• DeepGANTT performs within 3% of the optimum in trained
+network sizes and scales to 6× larger networks while reduc-
+ing carrier generation slots by up to 50% compared to the
+state-of-the-art heuristic. This directly translates to energy
+and spectrum savings.
+• We use DeepGANTT to compute schedules for a real net-
+work topology of IoT devices. Compared to the heuristic, our
+scheduler reduces the energy per tag interrogation by 13%
+in average and up to 50% for large tag deployments.
+• DeepGANTT’s inference time is polynomial on the input
+size, achieving on average 429 ms and always below 1.5 s; a
+radical improvement over the optimal scheduler.
+Hence, we show that our scheduler can compute more resource-
+efficient schedules than the TagAlong scheduler, and that these
+are almost as good as those of the optimal scheduler (see Figure 2).
+Moreover, DeepGANTT can generate schedules for considerably
+larger backscatter networks while still reducing the energy con-
+sumption and spectrum occupancy compared to the heuristic. Our
+scheduler also breaks the scalability limitations of the optimal sched-
+uler, facilitating timely reactions to changes in topology and radio
+propagation conditions.
+Timeslot s
+~meters
+vi
+rx
+vj
+C
+tx(req)
+rx
+T
+T
+~dm's
+T
+rx
+tx(data)
+~dm's
+v1
+v2
+trec
+trx
+ttx
+Tag communication range
+tcg
+Carrier provisioning
+(a) Carrier re-use enabled by tags’
+(b) Tag uplink and downlink commu-
+nication within a timeslot 𝑠.
+short communication range.
+Figure 4: The duration of a timeslot is sufficient for an IoT device to interrogate one tag by
+transmitting a request directed to the desired tag and receiving the response. Furthermore,
+we leverage the short tag communication range to use a carrier providing node to
+perform multiple tag interrogations across nodes in the network.
+The rest of the paper is organized as follows. Sec. 2 gives back-
+ground information that is useful to understand the paper. Sec. 3
+formally describes the carrier scheduling problem. Sec. 4 details the
+design of DeepGANTT, while Sec. 5 discusses the implementation
+and training of the model. In Sec. 6, we evaluate DeepGANTT’s
+performance against previous alternatives and prove that it can
+also compute schedules for a real IoT network. Lastly, we discuss
+related work in Sec. 7 and conclude our work in Sec. 8.

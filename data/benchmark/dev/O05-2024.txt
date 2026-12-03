@@ -1,0 +1,40 @@
+1. Introduction
+Relational search [1], also referred as semantic association search [2], is a search
+paradigm where the goal is to ﬁnd relations or connections between entities usually in
+a context of an RDF2 knowledge graph (KG). Typically this means searching how two
+speciﬁed entities, such as persons or places, are related in a KG, or ﬁnding what entities
+are somehow related to one speciﬁed entity. This paper presents concept of faceted re-
+lational search where the focus is on searching the relations themselves and comparing
+their relative numbers, instead of only ﬁnding relations between two individual entities.
+In this concept the unit searched is still an individual association between entities, but the
+properties of the entities and the association itself can be used to compare groups of en-
+2https://www.w3.org/RDF/
+tities, through simply faceted search[3] or visualizations. For example, data can include
+associations between important persons from different countries, and information about
+the persons such as their occupation and country of origin. Using occupation and coun-
+try of origin of the two persons forming the association as facets it can be easily seen if
+all people from certain country have more connections to a certain other country, or if
+perhaps people of certain occupation have more connections to one country, while peo-
+ple from other occupation would have more connections to some other country. This is
+similar to searching and visualizing properties of persons for prosopographical analysis,
+but the patterns revealed by searching associations can be different than when searching
+persons. The potential research problems that can be solved with this approach include
+ﬁnding out which artists had the most connections of certain type to other artists, or do
+people from a country A have more connections to country B than to country C.
+The approach of this paper is mainly based the knowledge based approach to re-
+lational search originally presented in [4]. There relations between persons and places
+were searched using a KG based on based on the Finnish National Biobraphy [5,6] cre-
+ated using SPARQL CONSTRUCT queries. This paper presents case studies where the
+approach is extended to searching relations between persons and applied to the Getty
+ULAN knowledge graph of artists3 and InTaVia4 knowledge graph of biographies from
+multiple European countries. Third case study uses somewhat different approach and is
+based on extracting links from Wikipedia combined with information from Wikidata5
+KG.
+Web application with faceted search functionality and visualizations were created
+for each case study. The applications were built based on the open code Sampo-UI [7,8]
+framework where faceted search is implemented using SPARQL queries. In the approach
+used by Sampo-UI a search perspective limits the search to instances of one or multiple
+classes, and the search can be further qualiﬁed by using facets. Facets are deﬁned so that
+they represent a property path from instance of the class of the search perspective to a
+facet value. Hit counts for facets are calculated and updated with SPARQL query after
+each new selection is made.

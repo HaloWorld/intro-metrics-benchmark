@@ -1,0 +1,97 @@
+Introduction
+The Fr´echet distance [13] is a popular similarity measure between curves. The Fr´echet distance has a variety
+of applications, from geographic information science [22, 23, 25] to computational biology [20, 28] and data
+mining [21, 27]. The Fr´echet distance can be seen as the minimum leash length of a dog walking problem.
+Suppose a person and a dog walk along two polygonal curves P and Q, respectively. The goal of both the
+person and the dog is to walk along the path, independently and at possibly diﬀerent speeds, but without
+leaving the path or going backwards. The leash length of a given walk is deﬁned to be the maximum distance
+attained between the person and the dog. The Fr´echet distance is the globally minimum leash length over
+all possible walks.
+The Fr´echet distance can be computed between a pair of polygonal curves in nearly-quadratic time. Alt
+and Godau [1] provided an O(n2 log n) time exact algorithm for computing the Fr´echet distance. Buchin,
+Buchin, Meulemans and Mulzer [6] provided a randomised exact algorithm that computes the Fr´echet dis-
+tance in time O(n2√log n(log log n)3/2) on a pointer machine, and in time O(n2(log log n)2)) on word RAM.
+Conditional lower bounds imply that the Fr´echet distance problem is unlikely to admit a strongly sub-
+quadratic time algorithm. Bringmann [2] showed that, under the Strong Exponential Time Hypothesis, the
+Fr´echet distance cannot be computed in time O(n2−δ) for any δ > 0, if we allow for approximation factors
+up to 1.001. Buchin, Ophelders and Speckmann [7] showed the same conditional lower bound even if we
+allow for approximation factors up to 3, and even if the curves are one dimensional.
+One approach to circumvent the conditional lower bounds on the Fr´echet distance is to focus on curves
+that satisfy realistic assumptions. Realistic assumptions reﬂect the spatial distribution of curves from real-
+world data sets [16]. The most popular realistic input assumption for curves under the Fr´echet distance
+is c-packedness [12]. A curve π ∈ Rd is c-packed if for all r > 0, the total length of π inside any ball of
+radius r is upper bounded by cr.
+Driemel, Har-Peled and Wenk [12] introduced the c-packedness assumption and presented a (1 + ε)-
+approximation algorithm for the Fr´echet distance between a pair of c-packed curves. Their algorithm runs in
+O(cn/ε + cn log n) time for curves in Rd. Bringmann and K¨unnemann [3] improved the running time of the
+√ε log2(1/ε)+cn log n) for curves in Rd. Assuming the Strong Exponential Time Hypothesis,
+algorithm to O( cn
+Bringmann [2] showed that (i) for suﬃciently small constants ε > 0 there is no (1 + ε)-approximation in
+time O((cn)1−δ) for any δ > 0, and (ii) in any dimension d ≥ 5 there is no (1 + ε)-approximation in time
+O((cn/√ε)1−δ) for any δ > 0.
+Existing algorithms [3, 12] for computing the Fr´echet distance between c-packed curves require that both
+curves are c-packed. An open problem is whether the Fr´echet distance can be approximated eﬃciently when
+only one curve is c-packed. This asymmetric case may occur if the two curves come from two diﬀerent data
+sets. For example, in error detection we may want to match a curve containing errors to a curve close to the
+ground truth.
+Problem 1. Can the Fr´echet distance be approximated eﬃciently if only one of the two curves is c-packed?
+In particular, for constant values of ε, d and c, can we obtain a subquadratic time (1 + ε)-approximation of
+the Fr´echet distance between a c-packed curve and a general curve in Rd?
+We resolve Problem 1 in the aﬃrmative. Our result is an O(c3(n + m) log2d+1(n) log m) time algorithm
+that (1 + ε)-approximates the Fr´echet distance between a c-packed curve with n vertices in Rd and a general
+curve with m vertices in Rd, where ε is a constant. In other words, to (1 + ε)-approximate the Fr´echet
+distance in nearly-linear time, our result implies that it suﬃces to assume that only one of the two curves is
+c-packed. Our result is stated formally in Theorem 11. Note that for constant values of d, the running time
+is also polynomial in c and ε.
+1.1
+Related work
+By now, the most popular realistic input assumption for curves under the Fr´echet distance is c-packedness.
+The c-packedness assumption has been applied to a wide variety of Fr´echet distance problems. Typically,
+these algorithms incur an approximation factor of (1 + ε), and have a polynomial dependence on ε−1. Chen,
+Driemel, Guibas, Nguyen and Wenk [8] study the map matching problem between a c-packed curve and
+realistic graph, that is, to compute a path in the graph that is most similar to the c-packed curve. Har-Peled
+and Raichel [18] compute the mean curve of a set of c-packed curves. The mean curve is a curve that minimises
+its maximum weak Fr´echet distance to the set of curves. Driemel and Har-Peled [11] consider a variant of
+the Fr´echet distance on c-packed curves, where any subcurve of the c-packed curve can be replaced by a
+shortcut segment. Br¨uning, Conradi and Driemel [4] and Gudmundsson, Huang, van Renssen and Wong [14]
+study two distinct variants of the subtrajectory clustering problem on c-packed curves, that is, to detect
+trajectory patterns by computing clusters of subcurves. Van der Hoog, Rotenberg and Wong [26] study data
+structures for c-packed curves under the discrete Fr´echet distance. Conradi, Driemel and Kolbe [9] consider
+the approximate nearest neighbour problem for c-packed curves in doubling metrics. Conradi, Driemel and
+Kolbe [10] compute the Fr´echet distance between c-packed piecewise continuous smooth curves.
+Given a polygonal curve, the problem of computing its packedness value c has been considered. Gud-
+mundsson, Sha and Wong [16] provide a 6.001-approximation algorithm that runs in O(n4/3 log9 n) time for
+curves in R2. They also provided an implementation for a 2-approximation algorithm that runs in O(n2),
+and veriﬁed that c < 50 for a majority of data sets that were tested. Har-Peled and Zhou [19] provide a ran-
+domised 288.001-approximation algorithm that runs in O(n log2 n) time and succeeds with high probability.
+The c-packedness assumption can be applied to any set of edges, as a result, c-packed graphs have also
+been studied. Gudmundsson and Smid [17] study the map matching problem between a curve with long
+edges and a c-packed graph with long edges. They consider the data structure variant, where the graph
+is known in preprocessing time and the curve is only known at query time. Gudmundsson, Seybold and
+Wong [15] generalise the result of [17] and provide a map matching data structure for any c-packed graph
+and for any query curve.
+1.2
+Notation
+Let ε > 0 be a positive real number. Without loss of generality, we can assume 0 < ε < 1
+2 , as providing
+a (1 + ε)-approximation for smaller values of ε also provides a (1 + ε)-approximation for larger values of ε.
+Let d be a ﬁxed positive integer, and let Rd be d-dimensional Euclidean space.
+A polygonal curve
+P = p1 . . . pn in Rd consists of n vertices {pi}n
+i=1 connected by n − 1 straight line segments {pipi+1}n−1
+i=1 ,
+where pi ∈ Rd and pipi+1 ⊂ Rd.
+We deﬁne c-packedness. Let c be a positive real number. A polygonal curve P in Rd is c-packed if, for
+any radius r > 0 and for any ball B(p, r) centred at p ∈ Rd with radius r, the set of segments in P ∩ B(p, r)
+has total length upper bounded by cr.
+Next, we deﬁne the Fr´echet distance. Let P = p1 . . . pn. With slight abuse of notation, deﬁne the function
+P : [1, n] → Rd so that P(i) = pi for all integers i ∈{1, . . ., n}, and P(i + x) = (1 − x)pi + xpi+1 for all reals
+x ∈ [0, 1]. Let Γ(n) be the space of all continuous, non-decreasing, surjective functions from [0, 1] → [1, n].
+For a pair of polygonal curves P = p1, . . . , pn and Q = q1, . . . , qm, we deﬁne the Fr´echet distance to be
+dF (P, Q) =
+inf
+µ∈[0,1] d(P(α(µ)), Q(β(µ)))
+max
+α∈Γ(n)
+β∈Γ(m)
+where d(·, ·) denotes the Euclidean distance in Rd.

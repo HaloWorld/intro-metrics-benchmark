@@ -1,0 +1,151 @@
+Introduction
+Vaccines are considered to be a crucial weapon for preven-
+tion of several deadly diseases. However, a fierce debate
+around vaccines has existed since the past several decades,
+with “Pro-Vaxxers” supporting the use of vaccines, and
+“Anti-Vaxxers” opposing vaccines. Both these groups ac-
+tively share their opinions on vaccines over social media.
+With the onset of the COVID-19 pandemic, the Anti-Vaxxer
+movement gained momentum, and a lot more people started
+sharing their concerns about COVID vaccines during the
+*These authors contributed equally.
+This work has been accepted at the 18th International AAAI
+Conference on Web and Social Media (ICWSM), 2024.
+years 2020-21. Though the COVID pandemic has subsided
+(WHO declared end to COVID-19 as a global health emer-
+gency on 5 May 20231) it is still important to understand
+whether the anti-vaccine discourse has changed as a result of
+the pandemic. This understanding is particularly important
+for several non-COVID vaccines that still needs to be admin-
+istered regularly for the well-being of the society. Many such
+non-COVID vaccines have been actively opposed since pre-
+COVID times, such as the MMR (Measles-Mumps-Rubella)
+vaccine, the IPV vaccine, the Flu vaccine, and so on (Kata
+2012). It is important to understand whether the anti-vaccine
+discourse around these non-COVID vaccines has also been
+affected by the pandemic, so that the evolving anti-vaccine
+concerns can be countered.
+Many prior works have tried to understand the vaccine
+discourse through the lens of social media such as Twit-
+ter (Gunaratne et al. 2019; M¨uller et al. 2019; Cotfas et al.
+2021; Poddar et al. 2022b). All these prior works have clas-
+sified/labeled vaccine-related tweets based on their high-
+level stance towards vaccines – Anti-Vax, Pro-Vax or Neu-
+tral (neither anti- nor pro-vax). However, there are several
+distinct fine-grained concerns that people express towards
+vaccines. For instance, some people might be hesitant be-
+cause of the potential side-effects of vaccines, some may ar-
+gue that the vaccines are not effective enough, while some
+may refuse to take vaccines because of political reasons.
+Identifying these fine-grained anti-vaccine concerns is cru-
+cial to understanding the anti-vaccine discourse. However,
+very little work has been done on automating this task of
+detecting the specific concerns towards vaccines from tex-
+tual posts (details in the ‘Related Works’ section). In fact,
+till recently, there was no dataset for developing ML/NLP
+models to identify specific anti-vaccine concerns from texts.
+Our recent prior work (Poddar et al. 2022a) developed a
+dataset called ‘CAVES’ that labels tweets with 11 distinct
+anti-vaccine concerns (see Table 1), which has opened up
+the possibilities for exploring ML/NLP methods for detec-
+tion of specific anti-vaccine concerns. In this work, we uti-
+lize this dataset to address the following Research Questions
+– (RQ1) How can anti-vax social media posts (tweets) be
+accurately classified based on the specific anti-vaccine
+concern(s) voiced in them? This multi-class, multi-label
+1https://news.un.org/en/story/2023/05/1136367
+classification problem is particularly challenging since all
+the concerns fall under the broad umbrella of anti-vaccine
+content, and the vocabulary used in tweets voicing the differ-
+ent concerns is similar and overlapping (as also pointed out
+in (Poddar et al. 2022a)). The very skewed distribution of
+the classes also adds to the challenge, with the ‘side-effect’
+class being present in 38.4% of the tweets while the ‘con-
+spiracy’ and ‘ingredients’ classes being present in < 5% of
+the tweets.
+In this work, we propose novel methods for this classifica-
+tion problem. To distinguish effectively among the different
+classes/labels, we leverage the label semantics, i.e., the de-
+scriptions of the labels used by human annotators to label the
+tweets (the descriptions are stated in Table 1). Specifically,
+we employ two approaches – (i) a discriminative approach
+that formulates the classification task as an entailment task,
+and (ii) a generative approach based on instruction tuning
+of a Large Language Model (LLM) – both utilizing the la-
+bel descriptions. Our proposed classifiers outperform several
+strong baselines (that did not attempt to use label descrip-
+tions) by over 23% in terms of Macro-F1 score.
+Subsequently, we use our developed classifier to address
+the following research questions (RQs) to gain a detailed
+understanding of the effects of the COVID-19 pandemic on
+the anti-vaccine discourse. We ask – (RQ2) Did the anti-
+vaccine discourse (over social media) change as a re-
+sult of the COVID-19 pandemic? If so, how? After the
+pandemic has subsided, has the anti-vaccine discourse re-
+turned to its pre-COVID state, or are there still lingering
+differences? Furthermore, given the continued importance
+of non-COVID vaccines (e.g., MMR, Flu, IPV vaccines) in
+the future, we also ask – (RQ3) Has the anti-vaccine dis-
+course around non-COVID vaccines also been impacted
+by the COVID-19 pandemic? Note that, though there have
+been several studies on the social media discourse around
+COVID vaccines, to our knowledge, this is the first large-
+scale study on how the COVID-19 pandemic affected the
+discourse around non-COVID vaccines.
+Our study uncovers several changes that have come in
+the anti-vaccine discourse since the pandemic. During pre-
+COVID times, the anti-vaccine discourse was predictable
+and mostly discussed the ‘side-effects’ of the vaccines. But,
+since the pandemic, the concerns have become much more
+diversified with several other concerns also being discussed
+prominently, such as the vaccines are ‘rushed’, ‘ineffective’
+and influenced by ‘political’ factors. In the post-COVID pe-
+riod, we see the trends slowly moving back towards those
+in the pre-COVID times, but there still remain prominent
+differences. Importantly, we find that the discourse around
+non-COVID vaccines has also been largely affected by the
+pandemic. For instance, in the post-COVID times, there is
+a lot more discussion on these vaccines being ineffective,
+whereas the concerns with these vaccines being manda-
+tory has reduced as compared to the pre-COVID times. In
+fact, we observe that the anti-vaccine discourse around non-
+COVID vaccines has become much more complex since the
+pandemic. For many people, COVID has enhanced their
+prior concerns about non-COVID vaccines – this is partic-
+ularly true for the traditional anti-vaxxers who were hesi-
+tant about taking vaccines even during pre-COVID times.
+Alarmingly, we find that several new concerns that arose
+about COVID vaccines are now being projected onto non-
+COVID vaccines as well. For instance, the mRNA technol-
+ogy that was used in some COVID vaccines is now allegedly
+said to be used in Flu vaccines. As a result, we find a set of
+Twitter users (whom we call ‘converted anti-vaxxers’) who
+supported vaccines in pre-COVID times, but are now un-
+willing to take vaccines any further. We study the opinion
+changes of these two sets of users to answer the last research
+question (RQ4) What are the concerns of traditional and
+converted anti-vaxxers after the pandemic?
+Contributions: Overall, our contributions in this paper are
+as follows:- (1) We propose novel classifiers for labeling a
+anti-vax tweet with fine-grained anti-vax concerns, leverag-
+ing the label descriptions. Our classifiers outperform sev-
+eral strong baselines for this challenging multi-label classi-
+fication task. We also show that our classifiers perform well
+on tweets related to both COVID vaccines and non-COVID
+vaccines. (2) We perform a long-term analysis of the anti-
+vaccine discourse, spanning pre-COVID, COVID and post-
+COVID times, to analyze how the anti-vax concerns of peo-
+ple have changed due to the pandemic. To our knowledge,
+this is the first study on how the COVID-19 pandemic af-
+fected the discourse around non-COVID vaccines as well.
+(3) We identify several important changes in the anti-vaccine
+discourse since the pandemic, some of which are lingering
+even after the pandemic. Importantly, we uncover new con-
+cerns emerging about non-COVID vaccines (such as the Flu
+vaccine), which is causing more people to become hesitant
+towards these vaccines. The datasets and codes for our work
+have been made available to promote further research.2
+We believe this work provides an important step in identi-
+fying specific anti-vax concerns of netizens from their social
+media posts, and presents insights that are crucial in allevi-
+ating people’s vaccine concerns in the future.

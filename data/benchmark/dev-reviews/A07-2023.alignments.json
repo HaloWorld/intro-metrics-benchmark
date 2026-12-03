@@ -1,0 +1,20 @@
+[
+ {
+  "review_id": "KmOw5LwFFU",
+  "kind": "explicit",
+  "venue_relation": "prior_submission",
+  "version": "reviewed_pdf_not_verified",
+  "review_excerpt": "the introduction clearly states that attribute-conditional generation is impossible",
+  "pdf_page": 2,
+  "page_lines": [
+   53,
+   58
+  ],
+  "introduction_txt_lines": [
+   79,
+   84
+  ],
+  "paper_excerpt": "In our experiments, we demonstrate four applications: (i) outlier detection, (ii) unconditional genera-\ntion, (iii) traditional scene completion from a partial set of objects, and (iv) fine-grained conditioning\non a subset of object attributes. We compare to three current state-of-the-art layout generation meth-\nods [30, 37, 26] and show performance that is on par or superior, while also enabling fine-grained\nconditioning, which, to the best of our knowledge, is currently not supported by any existing layout\ngeneration method.",
+  "reason": "ICLR 审稿人点名引言对属性条件生成的断言并举出已有方法。公开稿此段将这种功能归为现有方法尚未支持。该评语来自同题同作者的较早 ICLR 投稿。"
+ }
+]

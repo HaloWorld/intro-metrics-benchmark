@@ -1,0 +1,62 @@
+Introduction
+Typed functional programming oﬀers some structural safety out-of-the-box, but
+correctness of systems also depends on quantitative, material concerns: memory
+consumption must remain within bounds, latency and energy cost must be low,
+etc. This highlights the need for general-purpose resource analysis tools for typed
+functional languages. But functional languages in the style of ML or Haskell
+pose speciﬁc challenges for resource predictions. First, dynamic allocations is an
+inherent problem, since the size of the allocated data cannot be fully determined
+statically. Second, prevalent use of garbage collectors and reference counting in
+⋆ This work has been partially performed at the IRILL center for Free Software Re-
+search and Innovation in Paris, France.
+those languages means de-allocation points are implicit. Lastly, closures (and
+high-order programming in general) purposefully hide the amount of resources
+and state of data they close over.
+Amortized complexity [16] has been used to extend functional type systems
+with resource analyses, notably in Hoﬀmann’s Automated Amortized Resource
+Analysis (AARA) [4]. But extending both the precision and generality of current
+methods puts a large burden on formalisms and implementations. In this paper,
+we develop a three-step approach to improve this situation:
+1. We extend a Call-by-Push-Value abstract machine typed with intuitionis-
+tic linear logic introduced by Curien et al.
+Programs are decomposed as
+interaction between values and stacks, whose types can involve parameters
+variables, which denotes quantities of resources and number of combinatorial
+patterns in data. These parameters are guarded by ﬁrst-order constraints.
+Call-by-Push-Value semantics strictly partition types into data-types and
+computation-types, and use closures and thunks to mediate between them.
+2. Then, we devise a Call-By-Push-Value eﬀects, which reﬂects at type-level
+the logical requirements inputs and outputs states of programs: execution
+go well for all states (∀) with enough resources, and returns some arbitrary
+state (∃) with some allocated resources.
+3. Finally, our implementation extracts a global constraint on resource usage
+from the type of the rewritten program. Those ﬁnal constraints are expressed
+in ﬁrst-order arithmetic, and can be exported or solved automatically using
+our heuristic mimicking AARA reasoning. Solvers restricted to intuitionistic
+logic can elaborate resource expression back into the program.
+Users can annotate higher-order code with domain-speciﬁc constraints which
+partially specify runtime behavior. This allows for veriﬁcation of high-order pro-
+grams through annotations in the general case, which is, to our knowledge, novel
+in implementations of AARA. Using our system, resources analyses can be de-
+composed into independent phases: a program is compiled into the machine
+according to its CBPV semantics, it is then automatically rewritten with our ef-
+fect and typechecked. Finally, the domain-speciﬁc constraints obtained by type-
+checking are solved using arithmetic solvers. Note that this last step does not
+involve the original programs or the semantics of the programming language, as
+opposed to previous work.
+Producing resources bounds has many non-trivial requirements: one must
+unravel memory aliasing, lifetime of allocations, algorithmic complexity and in-
+variants, etc. When all those analyses interact, it becomes beneﬁcial to use a
+formalism that puts them all on equal footings, as opposed to one dedicated
+uniquely to resource analyses. In our experiments, combinations of those anal-
+yses are easier implement and verify thanks to factorization, eﬀect system, and
+core inference procedure.
+Plan Section 2 is dedicated to the wider context of amortized static analysis,
+the AARA method, and its recent formalizations in linear, Call-By-Push-Value
+λ-calculus. This ends with a more detailed summary of our technical setup imple-
+menting AARA. In section 3, we introduce our generic abstract machine adopting
+those advances, and follow with its type system in section 4. We then explain how
+to encode resource analyses for high-level languages as a Call-By-Push-Value ef-
+fect in our model in section 5. We discuss our implementation and automation
+of analyses for functional languages in section 6, and describe perspectives for
+further research in the conclusion section 7.

@@ -1,0 +1,20 @@
+[
+ {
+  "review_id": "MICCAI2023-0966-review-3",
+  "kind": "candidate",
+  "venue_relation": "sampled_venue",
+  "version": "reviewed_pdf_not_verified",
+  "review_excerpt": "The authors should add some advance and recent work on Multi-Label GZSL Methods.",
+  "pdf_page": 2,
+  "page_lines": [
+   40,
+   44
+  ],
+  "introduction_txt_lines": [
+   41,
+   45
+  ],
+  "paper_excerpt": "Prior Work: GZSL’s objective is to recognize images from known and unknown\nclasses. Many works have shown promising results using GANs [23,26], and Intra-\nClass Compactness Enhancement [12]. Recent works on multi-label zero-shot\nlearning (ML-ZSL) use information propagation [14], attention mechanisms [9]\nand co-occurrence statistics with weighted combinations of seen classes [19].",
+  "reason": "该评语要求补近期多标签 GZSL 文献。引言内 Prior Work 段在这里逐项回顾了这些方法，但审稿人没有指定章节、文献或原句，留作候选。"
+ }
+]

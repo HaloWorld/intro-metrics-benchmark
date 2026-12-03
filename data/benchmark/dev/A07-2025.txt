@@ -1,0 +1,97 @@
+INTRODUCTION
+Research has indicated that having more screen space can lead to per-
+formance improvements when conducting productivity work [9] and
+that such space can be provided through virtual displays [29,30]—
+flat or curved surfaces that can display the output of a personal
+computer at any size through a head-worn display (HWD). Other
+works have explored how such displays can be used in transporta-
+tion [23] and remote work settings [28], often using a laptop, and
+the effects of working with them for a week [6]. One downside of
+adopting such displays, however, is that if the user has more space
+available, it may become more difficult to manage that space—the
+extra space can introduce overhead in performing window manage-
+ment operations [30]. Pavanatto et al. [30] have shown that providing
+users with a large virtual space does not mean they will use it well.
+They observed that a single canvas display led to windows being
+positioned closer together at the cost of more window management.
+In contrast, a multi-monitor display with boundaries made windows
+more spread out, with space being wasted with unuseful information.
+Based on such results, we cannot expect users to efficiently manage
+such a large space with existing window management interfaces.
+Large virtual displays need efficient techniques for rapidly switching
+among a large number of windows.
+Regarding window-switching strategies, common mechanisms
+such as using a taskbar or dock may be limited. On a canvas display,
+that implies the user has to move their cursor from its current loca-
+tion to the bottom center of the screen to reach the taskbar, find and
+select their target window, find out where the window was restored
+to on the large screen, and move the cursor to the new window.
+This step becomes more complicated in multi-monitor setups or
+when using multiple virtual desktops, where the user must determine
+on which monitor the window will appear or which desktop con-
+tains that window. While another popular strategy using a keyboard
+shortcut (e.g., ALT+TAB), can reduce cursor movement by placing
+windows on a centered pop-up and cycling through key presses, it
+doesn’t scale as well to a large number of windows. It will require
+repeated key presses until cycling through the right window or cursor
+movement to select it directly (in modern implementations). An ex-
+pos´e or WIN+TAB approach will further complicate usage on large
+screens, as they spread windows across the entire monitor space,
+requiring large cursor movements. Those strategies work very well
+for traditional monitors, but when we consider large displays with a
+large number of windows open, it can take time for the user to reach
+and retrieve their window of interest—as they would be performing
+a linear search. We believe the flexibility of virtual displays can
+provide us with opportunities to improve such strategies.
+Two characteristics of virtual displays are useful in supporting
+the design of new window-switching interfaces. We first make use
+of Underutilized Spaces. Those are spaces around a monitor that are
+not used by the monitor itself—for instance, the space around the
+monitor, attached to the user’s body (e.g., the forearms), on the desk
+beside the keyboard on the side opposite the mouse, and even behind
+the monitor (such as near a wall that is far in the back). These spaces
+cannot be utilized by monitors constrained to a 2D surface due to
+occlusion, different orientations, being near other physical objects,
+and similar constraints. But they can hold smaller virtual interfaces
+supporting users in their daily work, such as widgets, tools, and
+individual windows [20]. We take advantage of underutilized space
+to place a taskbar-like interface outside the main display. While
+the monitor underutilizes the space, we note that the user might
+still have to negotiate the placement of other physical or virtual
+objects in the space. Second, we make use of the idea of combining
+traditional input devices and interaction metaphors with advanced
+sensors provided by the HWD to improve cursor movements [2,5].
+For instance, Biener et al. [7] have used head tracking to support
+window selection. Others have used eye tracking complemented by
+a confirmation input, such as gaze + pinch [24,34]. We adapt this
+approach to gaze+click since we assume that large virtual displays
+already have access to standard computer input devices such as a
+mouse or trackpad.
+In this work, we analyze window management on a virtual display
+using a trackpad for interaction. We propose a technique called the
+Spatial Bar, seen in Fig. 1. Thumbnails of all open windows are
+displayed below the display. Coupled with gaze+click, users can
+look at the thumbnail of the window they want to restore and click on
+an input device to confirm the action. This removes the need for the
+user to move the cursor a large distance to interact with the Spatial
+Bar interface. In addition, based on the assumption that the user
+wants to interact with the newly activated window, our technique
+can teleport the cursor to the center of that window after a selection
+in the Spatial Bar. This removes the need for the user to remember
+where the cursor was located previously or to move it to the location
+of the new window. While we believe this technique could be used
+for either virtual or physical monitors and with a mouse or trackpad,
+we focused on the use case of workers in remote settings, who often
+use a laptop [25,28].
+We conducted a user study to understand the effects of two com-
+ponents of the Spatial Bar technique on window-switching perfor-
+mance, workload, and user experience. The Method of Selection
+could be CURSOR or GAZE, while the Teleportation Behavior could
+be STAY, where the cursor does not move after a window selec-
+tion, or TELEPORT. The CURSOR-STAY combination is similar to
+a standard taskbar, while the GAZE-TELEPORT combination is our
+novel Spatial Bar technique. We measured time, accuracy, cognitive
+load, and perceived ratings. Results showed that GAZE can be faster
+than CURSOR when switching between windows at a large distance
+from the Spatial Bar, while CURSOR can be faster than GAZE when
+windows are at a close distance.

@@ -1,0 +1,123 @@
+I. INTRODUCTION
+Cooperative Perception (CP) represents a new paradigm in
+Autonomous Vehicles (AVs) by mitigating the limitations of
+individual vehicle perception [1], [2]. CP involves sharing
+and the integrative processing of camera feeds and sensor
+readings by multiple AVs within a network, enabling them
+to collectively enhance their situational awareness. The use of
+CP stems from the fact that the reliable operation of AVs can
+This material is based upon work supported by the National Science
+Foundation under Grant Number CNS2204721 and MIT Lincoln Lab under
+Grant Number 7000565788.
+face significant challenges due to perception errors in adverse
+weather conditions and complex traffic scenarios, where indi-
+vidual vehicle perception systems may be compromised. CP
+has recently emerged as a promising solution to enhance AV
+safety by leveraging collaborative information sharing among
+vehicles.
+A typical CP approach employs Vehicle-to-Vehicle(V2V)
+communication technology to share sensory data among vehi-
+cles for collective processing [3]–[5]. To realize the collective
+processing of shared visual information, there exist three
+mainstream fusion methods, as illustrated in Figure 1. The
+first approach is early fusion, where the raw captured images
+by multiple vehicles are translated to the same field of view
+through projection transformation, and then mixed to obtain
+a single high-quality image to be used by the downstream
+learning-based tasks such as object detection (OD), depth
+estimation, reinforcement learning (RL), etc. (Fig. 1 (a)). The
+main issue of this approach is the sensitivity of the fused image
+to the parameters of projection transformation. The second
+approach is late fusion, where each image is first processed
+by the learning-based task, then the obtained results are mixed
+(Fig. 1 (b)). For instance, one may execute OD on individual
+images to obtain object classes and bounding boxes, to be
+fused to get more precise results. The advantage of these two
+methods is their easy integration with existing deep learning
+(DL)-based visual processing methods [6]. The third approach
+is more intricate and involves developing new DL architectures
+that jointly process multiple image/video channels(Fig. 1 (c)).
+This method can yield better results for specific tasks but
+requires custom-designed DL architectures that can limit their
+applicability. In this work, we use the late fusion method for
+its simplicity and practicality.
+While existing CP methods have demonstrated success in
+addressing these challenges, most of them have taken the
+unrealistic assumptions of perfect communication conditions
+and unlimited transmission resources [3], [4], which may
+not align with the real-world scenarios. To the best of our
+knowledge, there exist only two works that consider imperfect
+communications in CP. First is [7], where the authors present
+a vision transformer, V2X-ViT, along with a CP framework
+that utilizes Vehicle-to-Everything (V2X) communication to
+improve AV perception in terms of 3D object detection. While
+the authors try to address V2X challenges, their primary
+focus is on communication delays, overlooking other essential
+communication aspects (packet drop rate, throughput, ...).
+Their proposed architecture aimed to enhance robustness to
+delay in the network.
+Likewise, [8] intends to address the impact of imperfect
+V2X communication in cooperative perception for 3D object
+detection. They proposed an innovative approach with an
+LC-aware Repair Network (LCRN) and a V2V Attention
+Module (V2VAM) to effectively mitigate the adverse effects
+of imperfect communication. They significantly improved the
+detection performance demonstrated on the OPV2V dataset.
+However, they only tried to adjust their method for varying
+channel quality without incorporating channel quality into the
+vehicle selection process.
+(a)
+(b)
+(c)
+Fig. 1: Three fusion approaches used in cooperative per-
+ception, including (a) early fusion, (b) late fusion, and (c)
+integrative analysis.
+We propose a novel approach to CP to overcome the
+limitations of the previous methods by enabling selective
+communication, where the helper vehicles are selected based
+on their visual information as well as their channel quality. The
+networking parameters are adopted from the LTE Release 14
+Mode 4 side-link communication used for V2V communica-
+tion. By doing so, we achieve enhanced situational awareness
+through higher CV-based detection accuracy under imperfect
+and constrained communication scenarios, compared to CV
+methods that blindly or randomly selected helper vehicles. In
+this work, we select helper vehicles based on their contribution
+to extending the visual range of the ego vehicle, considering
+their geo-locations as well as their imperfect channel condi-
+tions. Additionally, we take into account the vehicles’ relative
+velocities, because the motion blur impacts their imaging
+quality [9]–[11] and consequently the ultimate accuracy of the
+developed CP-based object detection accuracy.
+(a)
+(b)
+Fig. 2: Two scenarios that may occur on the road are: (a) in
+foggy weather, helper vehicles closer to pedestrians (Green
+and Purple) can share their cameras with the ego vehicle (Red
+vehicle), and (b) on a curved road, a helper can detect an
+accident and share its camera with the ego vehicle.+
+To adopt more realistic assumptions, we note that trans-
+mission errors in C-V2X mode 4 arise from different factors,
+including (1) using half-duplex transmission, (2) receiving
+signal strengths below the sensing threshold, (3) propagation
+effects, and (4) packet collisions [12]. In addition to consid-
+ering channel quality in selecting the best helper vehicles, we
+also enhance the resulting communication efficiency through
+radio block optimization among the selected vehicles [13].
+To investigate the effectiveness of the proposed approach,
+we concentrate on pedestrian detection as an exemplary sce-
+nario. However, the proposed framework is generic and can be
+used for other applications, such as speed estimation, lane de-
+tection, vehicle classification, traffic sign detection, traffic light
+interpretation, etc. Through the generation of frames using the
+CARLA simulator [14], annotation of data, and compilation of
+a comprehensive dataset, we conduct experiments to validate
+the performance of our proposed method.
+The results obtained from our two-step optimization pro-
+cess, present notable improvements in CP by selecting the
+best helper to increase the ego vehicle’s visual range.
+The rest of the paper is organized as follows. In section
+2, a more inclusive review of related work is presented. In
+section 3, the system model is presented. Finally, the proposed
+method is evaluated through intensive simulations in section
+4, followed by concluding remarks in section 5.

@@ -1,0 +1,58 @@
+I. INTRODUCTION
+Understanding how a bytecode interpreter works is critical
+for compiler construction students, yet the dynamic, often
+opaque, execution process can be difficult to grasp through
+traditional teaching methods [1]. Visualization techniques are
+widely recognized for their effectiveness in software engineer-
+ing education, helping students grasp complex programming
+concepts through graphical representations and making the
+process more tangible [2]–[4]. In the context of compiler
+construction, visualization plays a crucial role in demystifying
+the complex nature of compiler tooling [1], [5].
+Furthermore, visualization has been shown to aid in the
+development of more accurate mental models, improving stu-
+dents’ ability to reason about program execution and compiler
+behavior [6], [7]. This, in turn, enhances comprehension and
+engagement, leading to a more effective learning experience.
+Graphical debuggers, such as JavaWiz [8], enable users to
+visualize program execution step-by-step, facilitating a deeper
+understanding of control flow and the program’s inner work-
+ings. Scanner and parser visualizers, including VCOCO [5]
+and Jaccie [9], focus on illustrating the inner workings of
+compilers by visualizing the structured processing of source
+code. Other tools such as ComVis [1] extend this by presenting
+different stages of compilation and demonstrating how various
+compilation approaches influence the overall process.
+In contrast to these tools, our tool introduces a novel trace-
+based visualization approach which allows users to interac-
+tively walk through the execution of bytecode, even allowing
+users to step backwards to re-inspect the effect of certain
+bytecode operations. With each executed operation, the tool
+animates corresponding changes to the memory state, thereby
+providing a clear, intuitive window into the inner workings of
+the interpreter. This step-by-step visualization not only bridges
+the gap between abstract theory and practical implementa-
+tion, but also enhances students’ comprehension by making
+invisible processes visible. To the best of our knowledge,
+no other tool offers this level of detail in tracing memory
+state transitions during bytecode interpretation, making our
+contribution a unique asset for both educators and students
+in the field of compiler construction.
+In this paper, we describe the concepts, components, and
+educational use cases of our visualization tool. In summary,
+our contributions encompass:
+• a trace format combining the source code, bytecode, line
+mappings, symbol information as well as all executed
+bytecode operations (section IV),
+• a web-based tool visualizing the original high-level
+source code and the generated lower-level bytecode side-
+by-side (section V) as well as a highly animated visu-
+alization of the interpreter’s memory regions and their
+evolution over time (section VI),
+• a set of interactive features for traveling back and forth
+in bytecode execution, including automatic playback ca-
+pabilities (section VII), utilizing a DSL for mapping
+bytecode operations (of various bytecode formats) into
+high-level animations (subsection VII-D),
+• use cases in various educational settings to showcase the
+applicability and usefulness of our tool (section VIII).

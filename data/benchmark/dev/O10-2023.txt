@@ -1,0 +1,83 @@
+INTRODUCTION
+Augmented reality (AR) is becoming an important
+medium for formal and non-formal learning and train-
+ing (Dengel et al., 2022). Because AR creates a mul-
+timodal playground for representing and interacting
+with content in an immersive way (Roopa et al., 2021),
+users can interact and enact better the concepts through
+sound, sight, motion, and haptic (Xiao et al., 2020).
+Such immersive modalities can support multisenso-
+rial and experiential learning (Shams and Seitz, 2008),
+for many disciplines including, art, design, science,
+technology, engineering, mathematics, and medicine
+(Ib´a˜nez and Delgado-Kloos, 2018; Arici et al., 2019).
+Research advocates that schools should integrate AR
+in their curricula to enable immersive learning that
+engages learners and facilitates comprehension of con-
+tent and phenomena (Billinghurst and Duenser, 2012).
+However, authoring AR activities that support ped-
+agogical objectives, is still far from easy for teachers.
+Authoring AR content still requires advanced program-
+a
+https://orcid.org/0000-0002-3853-0061
+b
+https://orcid.org/0000-0002-2046-6698
+c
+https://orcid.org/0000-0002-3921-583X
+ming knowledge and skills in specialized toolkits, such
+as Unity1, Vuforia2, ARCore3. This makes authoring
+AR only accessible to a small group of people with
+advanced programming skills. Furthermore, because
+existing AR toolkits are designed for general purposes,
+they lack support for educational AR content. Cur-
+rently, it is harder for educators to harness this emerg-
+ing learning medium in everyday classroom.
+Authoring tools (Lieberman et al., 2006) offer a
+new approach that can democratize AR for education
+by lowering the barriers to creating AR content. AR
+authoring tools can provide users with tools that en-
+able them to create or modify AR artifacts without
+programming (Ez-Zaouia et al., 2022). This is promis-
+ing because people who are not professional software
+developers might be able to create AR activities, us-
+ing user-friendly and easy-to-use interactions. For
+instance, educators can take a photo of an object, a
+poster, or a book and add multimodal resources as vir-
+tual augmentations, such as texts, audios, videos, im-
+ages, or 3D models. While AR authoring approaches
+seem very promising for teachers, they have not been
+1https://unity.com/
+2https://www.ptc.com/en/products/vuforia
+3https://developers.google.com/ar
+studied extensively, especially not by involving end-
+users in the design process. Systematic reviews have
+raised several challenges in educational AR, such as
+the complexity of the technology, difficulties in us-
+ability, and a lack of ways to customize AR contents
+(Akc¸ayır and Akc¸ayır, 2017; Yang et al., 2020; Ib´a˜nez
+and Delgado-Kloos, 2018). Other reviews have found
+that existing AR authoring tools have limited support
+for educational content (Ez-Zaouia et al., 2022; Dengel
+et al., 2022), suggesting that more work is needed.
+To examine if and how AR authoring approaches
+can benefit teachers, we first designed MIXAP, a pro-
+totype that enables teachers to create educational AR
+activities through simple authoring workflows (Fig-
+ure 2). We designed MIXAP through an iterative and
+participatory design with 19 pilot teachers. To evaluate
+our approach with a wider audience of teachers, we
+designed and conducted a study with two groups of
+39 teachers focusing on usability, utility, acceptabil-
+ity, and transfer. More specifically, we compared the
+group of pilot teachers to a second group of non-pilot
+teachers. The non-pilot teachers used the MIXAP
+for the first time. We found that MIXAP can support
+both groups of teachers in creating quality educational
+AR activities. We found that for both groups, the ef-
+fect sizes of ease of use, emotional experience, and
+low cognitive load of [TOOL] were significantly large.
+In addition, we found that there is no significant dif-
+ference between the pilot and non-pilot teachers in
+terms of ease of use, learnability, emotional experi-
+ence, and cognitive load, highlighting the transfer of
+our approach to a wider audience.

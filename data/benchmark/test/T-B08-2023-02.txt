@@ -1,0 +1,83 @@
+Introduction
+Large-scale deep learning (DL) models have achieved great
+success in the last few years. For example, the pre-trained mod-
+els, such as ELMo, GPT-3, and LLaMA [Devlin et al., 2018;
+Raffel et al., 2019; Kaplan et al., 2020; Liu et al., 2021;
+Touvron et al., 2023], achieve signiﬁcant accuracy gains with
+the explosion of the number of model parameters [Shoeybi et
+al., 2020; cha, 2022; Radford et al., 2019; Brown et al., 2020;
+Peters et al., 2018; Lin et al., 2021]. However, how to load
+large models into the limited device (e.g., GPU) memory and
+perform efﬁcient training remains a huge challenge. For in-
+stance, none of existing single GPU devices could accom-
+1https://github.com/Youhe-Jiang/
+IJCAI2023-OptimalShardedDataParallel
+modate a Transformer-based GPT-3 model with 175 billion
+parameters without involving model distillation or compres-
+sion techniques. Therefore, building an efﬁcient distributed
+training system is becoming increasingly important and in-
+dispensable for the advanced exploration of deep learning
+approaches.
+There are a variety of literature on distributed training
+methodologies such as data parallel [Dean et al., 2012;
+Shallue et al., 2018; Zinkevich et al., 2010], model paral-
+lel, pipeline parallel [Harlap et al., 2018; Huang et al., 2019;
+Narayanan et al., 2021; Miao et al., 2023; Yang et al., 2021;
+Nie et al., 2023b] and so on. Data parallelism accelerates the
+model training by making each device to be responsible for
+only a fraction of the input data. However, it requires each de-
+vice to hold a whole model replica during the training process
+and collaborate with each other through model synchroniza-
+tions. Apparently, such a redundant model storage does not
+resolve the memory bottleneck per device. Model parallelism
+and pipeline parallelism are promising research directions. For
+example, Megatron-LM [Shoeybi et al., 2020] partitions the
+model parameters and computation in each layer to multiple
+devices. But they also bring signiﬁcant inter-device communi-
+cations on the intermediate results and lead to unacceptable
+training efﬁciency. Recently, Zero Redundancy Optimizer
+(ZeRO) has been proposed to eliminates the memory redun-
+dancies while retaining low communication overheads. It only
+partitions the model parameters to reduce the memory usage
+but remains the data parallel computation through sharding and
+gathering model states across the devices. There are several
+popular implementations, such as DeepSpeed [Rajbhandari et
+al., 2020], AngelPTM [Nie et al., 2023a] and Fully Sharded
+Data Parallel (FSDP) in FairScale [Baines et al., 2021], and the
+latter has been integrated into PyTorch [Paszke et al., 2017].
+These systems have been successfully used in producing large
+pretrained models in real industrial scenarios like Microsoft
+and Meta.
+However, these ZeRO-based systems have two major de-
+fects: (1) The zero memory redundancy (i.e., all model pa-
+rameters are sharded) target is overambitious and brings an
+additional 50% communication overhead compared to vanilla
+data parallel, resulting in a great hardware efﬁciency reduction.
+(2) The gigantic tensors involved during the training process
+may cause peak memory usage beyond the device’s memory
+capacity. To address the above problems, in this approach, we
+Figure 1: The gantt chart of processing one operator in the
+Data Parallel (DP) mode and the ZeRO Data Parallel (ZDP)
+mode, respectively.
+propose an novel distributed training system Optimal Sharded
+Data Parallel (OSDP) to achieve a better trade-off between
+the memory consumption reduction and the training efﬁciency
+improvement. Speciﬁcally, OSDP breaks the memory redun-
+dancy minimization limitation in previous ZeRO-based sys-
+tems and enables to determine whether to perform parameter
+sharding for each operator individually. Moreover, to avoid the
+gigantic tensors (e.g., MatMul outputs), OSDP supports oper-
+ator splitting and ﬁne-grained memory management, enlarging
+the entire decision space. Given the speciﬁc model description
+and device information, OSDP provides an efﬁcient search
+engine to automatically ﬁnd the optimal parallel strategies for
+each operator in the computation graph and eventually gen-
+erates the execution plans. In general, OSDP provides both
+ﬂexibility and universal applicability to large model distributed
+training as well as maximizes training efﬁciency.
+We demonstrate the ﬂexibility and efﬁciency of OSDP on
+GPT-like Transformers with varying scales and architectures
+under device memory constraints of 8G and 16G, respectively.
+Experimental results show that OSDP improves the overall
+training throughput by up to 2.84× compared with the state-
+of-the-art parallel training systems.

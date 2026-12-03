@@ -1,0 +1,91 @@
+1. Introduction
+Protecting users from abuse has expanded in its
+purpose—from an original focus on scams, phishing, and
+malware—to now encompass a spectrum of harmful content.
+Threats include hate and harassment that attempt to silence
+online voices [51]; violent extremism that glorifies terrorist
+attacks [9]; and misinformation and disinformation that di-
+minishes trust in institutions (e.g., vaccines approved by the
+medical establishment or the integrity of fair elections) [24],
+[31]. In practice, robustly defining harmful content requires
+a multitude of specialized policies, the nuances and en-
+forcement of which differ from platform to platform and
+by country or locality [48], [41], [16].
+Platforms have responded to harmful content with a
+defense-in-depth approach. Protections include content clas-
+sifiers and hash databases that detect violative content,
+such as Jigsaw’s Perspective API [27], the GIFCT terrorist
+image database [11], and recent APIs from Google and
+Microsoft [14], [35]. User reporting serves to both surface
+emerging threats as well as to call attention to content
+Sarah Meiklejohn1
+Owen Vallis1
+Vijay Kumar Eranti1
+Elie Bursztein1
+missed by detection systems [6]. And appeals serve to
+safeguard against non-violative content being inaccurately
+flagged and removed [38], [52].
+Ultimately, training data and decisions for all of these
+systems and policies hinges on human raters who bring in-
+context, human expertise. This poses an ongoing challenge
+for a variety of reasons. Expertise is a scarce resource
+compared to the scale of user content generated daily. Policy
+clauses (and interpretations) can rapidly change in response
+to new product features, regulations, and emerging threats
+(e.g., evolution in hate speech [58]). Decisions can require
+regional knowledge pertaining to languages, cultures, and
+memes [61], [58]. Finally, exposure to harmful content
+incurs a burden on those involved [50]. Streamlining or im-
+proving human decision making can thus help with the scale
+and efficacy of protecting users from harmful content, while
+also ensuring more consistent and fair enforcement [32].
+In this paper, we explore how to harness a sea-change
+moment with the emergence of large language models
+(LLMs) to optimize what content receives a human rater’s
+consideration and how human raters arrive at a policy deci-
+sion. Specifically, we examine:
+RQ1: What prompt engineering practices, without fine-
+tuning, maximize an LLM’s ability to interpret real-
+world policies for multiple types of harmful content?
+RQ2: What design patterns—such as filtering non-violative
+content, rapidly escalating violative content, or sur-
+facing critical context to human raters—best utilize
+the current capabilities of LLMs?
+RQ3: What is the real-world impact of deploying an LLM
+to assist human raters with detecting harmful con-
+tent?
+To answer these questions, we leverage a dataset of
+40,000 text comments written in English that human raters
+at Google identified as violating its hate speech, harassment,
+violent extremism, or election misinformation policies [13];
+as well as 10,000 comments that human raters determined
+did not violate any of Google’s policies. We experiment
+with a variety of prompting strategies to classify each com-
+ment (e.g., retrieval augmented generation [28] and chain of
+thought [54]) and evaluate each prompt variant on Google’s
+PaLM 2 text-bison and text-unicorn models [12].
+We find that LLMs can achieve accurate policy decisions
+compared to human raters, with our best prompt on text-
+unicorn achieving 98.7% accuracy for election misinforma-
+tion, 91.1% accuracy for hate speech, 91.1% accuracy for
+violent extremism, and 90.1% accuracy for harassment. At
+the same time, we show that a single prompting strategy is
+flexible enough to support a variety of design patterns. These
+include pre-filtering likely non-violative content, rapidly
+escalating violative content, detecting potential errors in hu-
+man ratings, and surfacing critical context to human raters.
+We demonstrate the real-world feasibility of our pro-
+posed approach on a review queue at Google that covers
+20+ harmful content policies. We show that just a single
+prompt, encompassing every policy, achieves 95.1% recall
+of violative content, thus allowing automated decisions for
+41.5% of the queue so human raters can focus their time
+on borderline content—rather than clearly benign content.
+Furthermore, in an experiment where LLMs assist human
+raters with detection by highlighting relevant text passages,
+human rating precision and recall both increase by 9–11%
+(absolute). Taken as a whole, our results highlight how
+LLMs represent a promising direction for scaling human
+expertise for trust and safety, which can reduce the time
+to decision making, reduce burden on human raters, ensure
+consistency, and in some cases improve overall accuracy.

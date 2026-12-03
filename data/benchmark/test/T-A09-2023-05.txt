@@ -1,0 +1,49 @@
+INTRODUCTION
+Communities on social platforms such as Reddit, Discord, and Twitch have a group of users who volunteer to moderate
+their communities, called online moderators [23, 30]. They respond to the behavior of community members that violate
+rules and work to improve overall interaction experiences between community members [18, 40]. Contrary to large
+social platform companies like Facebook and Twitter that apply machine learning algorithms to regulate user generated
+content at scale [17], small online community moderators prefer using rule-based tools like a keyword filter because
+they can customize the programmed conditions to suit their community’s needs, and the tool’s behaviors are more
+predictable and interpretable. This helps the moderators apply community-specific norms and transparently explain
+the tool’s malfunction to the members when it happens [20, 27].
+These rule-based automated tools monitor posts being uploaded in real time and remove, hide, tag, and comment on
+posts based on their programmed conditions [20]. For example, Reddit moderators use AutoModerator, a site-wide
+rule-based moderation tool that can automate tedious moderation tasks [20, 27]. According to the Reddit Transparency
+Report 2021, AutoModerator removed 58.9% of the removed Reddit content [34]. Discord moderators use various
+third-party moderation bots with rule-based moderation functions, such as word filters and user ban lists [25, 26],
+which more than 18.1M Discord servers use [44].
+However, oftentimes a moderation tool may not work as intended – missing posts that the moderators wanted to
+catch (false negative) or catching the posts that the moderators did not want to catch (false positive). These errors
+adversely affect the community and require additional work from the moderators. For example, if the automated
+tool does not immediately remove hateful speech, it can increase the level of emotional stress in the community [37].
+On the other hand, if it removes an innocent post, it can cause a backlash from the authors due to being seen as
+censorship [14, 19]. This may decrease user engagement and cause them to leave the community [1, 11, 24]. To resolve
+false negatives and false positives, moderators remove or approve posts manually [40], or update their automated rules
+as an afterthought to prevent future problems [20]. We believe that a better solution would be to predict possible false
+negatives and false positives beforehand so that moderators can minimize the errors of automated rules before their
+deployment.
+To understand the challenges with configuring automated rules, we conducted surveys and a round of interviews
+with volunteer moderators on Reddit who actively use AutoModerator. From in-depth interviews with five Reddit
+moderators, we found four main challenges moderators encounter during a typical moderation process: 1) there is no
+way to estimate the actual effects of a rule in advance, 2) it is hard to detect false positives of a rule after its deployment,
+3) it is hard to figure out how the rule should be updated to reduce false positives and false negatives, and 4) it is hard
+to understand which part of the rule is causing a problem.
+Based on the identified challenges, we built ModSandbox, a sandbox system where moderators can test their
+automated rules by using existing community posts before the actual deployment of rules. ModSandbox has four
+main features corresponding to the identified challenges: 1) a sandbox to enable prompt configuration evaluation
+without affecting the actual posts and comments, 2) a recommendation of possible false positive and false negative
+posts to enable faster discovery, , 3) a temporary repository feature to allow users to collect actual false positive or false
+negative posts to identify the common patterns in them, and 4) a visualization to analyze how the rule affects the posts.
+ModSandbox uses a machine learning-based sentence encoder to calculate the possibility of false positive and false
+negative for each post imported into the system.
+We conducted a user study with 10 active online moderators to assess whether and how ModSandbox helps the
+configuration process of an automated moderation tool. ModSandbox was able to sort posts in a sandbox for the
+participants to easily detect false positives and false negatives. Also, with ModSandbox, participants wrote more
+sophisticated rules that can filter target posts more precisely. We observed that the participant tried to improve
+their automated rules with structured and iterative processes using ModSandbox features. Finally, we compared their
+perceived usefulness scores of ModSandbox and its features according to the types of task and the user’s condition to
+highlight their strengths and weaknesses.
+We conclude our work by discussing how the proposed design of a system can be improved, potentially facilitate
+distributed governance for online communities, and how it can reduce cognitive labor in setting up automated moderation
+tools.

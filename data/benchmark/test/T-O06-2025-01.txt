@@ -1,0 +1,133 @@
+Introduction
+Let F := { f0, . . . , fk} ∈ C[x±, y±] be a sequence of k +
+Problem Statement & Motivation.
+1 Laurent polynomials in two sets of variables x := {x1, . . . , xn−k} and y := {y1, . . . , yk}.
+If F deﬁnes a complete intersection X := V(F) in the n-dimensional torus Tn := (C \
+{0})n, then the projection of X to the n − k-dimensional torus Tn−k
+corresponding to
+x
+the variables x is a hypersurface V(g), g ∈ C[x±]. Recall that the Newton polytope of a
+polynomial is deﬁned as the convex hull of its support.
+The goal of this paper is to obtain a new algorithm which computes the Newton polytope
+of g from the Newton polytopes of the fi. Such an algorithm can be used, for example,
+to estimate the size of g and to check whether it is feasible to compute g using symbolic
+elimination techniques such as Gröbner bases (see e.g. Chapters 2 and 3 in [CLO15]).
+Moreover, if there is a way to sample points on X, then knowing the Newton polytope of
+g can be used to interpolate g by solving a linear system, see e.g. [RST25] for details. This
+is in particular the case for implicitization problems: in this case n − k = k + 1 (i.e. there
+is one more variable in x than in y) and the fi are of the form fi = xi − hi for certain
+hi ∈ C[y±]. The problem of eliminating the variables in y is then equivalent to ﬁnding a
+deﬁning equation g for the image of the map
+ϕ : Tk → Tk+1
+y 7→ (h0(y), . . ., hk(y)).
+Our algorithm is fundamentally based on the work by
+Methodology & Main Results.
+[EK08]. In this work it is shown that, if the coefﬁcients of the fi are generic and upon an ap-
+propriate choice of g, the Newton polytope of g is the mixed ﬁber polytope Fp(∆0, . . . , ∆k) ⊂
+*rafael.mohr@inria.fr, Inria Saclay, Palaiseau, France
+†yulia.mukhina@lix.polytechnique.fr, LIX, CNRS, École Polytechnique, Palaiseau, France
+of the Newton polytopes ∆i of the fi, a notion that was independently also in-
+troduced in [McM04]. This construction is based on the famous BKK-Theorem ([Ber75;
+Kho95; Kou76], see also [CLO05]) which estimates the number of nonzero roots of a
+square polynomial system in terms of the mixed volume of its Newton polytopes. Mixed
+volumes relate to volumes (as a certain multilinear, symmetric extension of volumes to
+multiple arguments) as mixed ﬁber polytopes relate to ﬁber polytopes. The notion of ﬁber
+polytopes was introduced in [BS92]. As the name suggests, ﬁber polytopes relate to the
+ﬁbers of a projection of polytopes. A useful way to think about them is that the ﬁber
+polytope of a linear projection of polytopes p : ∆ → p(∆) is the “average ﬁber” of this
+projection. In our case, the projection with respect to which we will compute mixed ﬁber
+polytopes is the projection p : Rn → Rk
+y which maps support vectors of monomials in
+C[x±, y±] to their entries corresponding to the variables in y.
+As was shown in the seminal work [HS95], mixed volumes can be computed from mixed
+subdivisions of collections of polytopes. Roughly speaking, a subdivision of a collection
+of polytopes is a certain partition of the Minkowski sum of these polytopes into smaller
+polytopes (called cells). In [HS95] it is shown that, given a mixed subdivision, the mixed
+volume is a sum of the usual volumes of some of the cells of this subdivision. Numerous
+algorithms exist to compute mixed subdivisions, see e.g. [Che19; DGH98; GL00; Jen16;
+Mal17; MTK07; VGC96].
+We design an analogous approach for mixed ﬁber polytopes: Theorem 12 in [EK08]
+describes the vertices of the mixed ﬁber polytope Fp(∆0, . . . , ∆k) of the Newton poly-
+topes ∆0, . . . , ∆k of f0, . . . , fk as sums of mixed ﬁber polytopes associated to certain k-
+dimensional faces of the Minkowski sum ∆ of the ∆i.
+For such a k-dimensional face
+the associated mixed ﬁber polytope consists of a single point. The relevant k-dimensional
+faces of ∆ induce a coherent subdivision of the images p(∆i). Our main theoretical result is
+then a formula to compute the desired vertex of Fp(∆0, . . . , ∆k) from a mixed subdivision
+reﬁning this given coherent subdivision (Theorem 3.3).
+Based on Theorem 3.3 we obtain a new algorithm to compute vertices of mixed ﬁber
+polytopes (Algorithm 1). This algorithm is a vertex oracle for the mixed ﬁber polytope of
+interest, i.e. it computes, given a generic covector γ ∈ (Rn−k)∗, the vertex of the mixed
+ﬁber polytope on which γ is minimized. From such a vertex oracle, all vertices can then
+be recovered using the algorithm given in [Hug06].
+One way to solve the problem we are interested in is based
+Related Works & Context.
+on techniques using sparse resultants (see e.g. [EK03; EKK12; EKP07; EKP10; Emi+13]
+and [GKZ94] for a comprehensive introduction to sparse resultants). Namely, the Newton
+polytope of the desired eliminant g is a projection of the Newton polytope ∆R of the sparse
+(p(∆0), . . . , p(∆k))-resultant. This latter polytope ∆R can be computed by enumerating its
+vertices using a combinatorial procedure. Note that the Newton polytope ∆R lives in
+a space of dimension equal to the sum of the number of vertices of the p(∆i), making
+the enumeration of all its vertices potentially burdensome. For implicitization of curves
+or surfaces this is solved in [EKP07; EKP10], where the enumeration procedure can be
+reﬁned to directly compute the needed projection of ∆R.
+We further mention the work [HS14] which, compared to our algorithm, includes also a
+numerical component. Here the Newton polytope of a polynomial g is computed when
+one can evaluate g or produce witness sets on V(g), i.e. points on the intersection of V(g)
+with a linear subspace of suitable dimension.
+The strategy to compute Newton polytopes of eliminants that is closest to our method
+uses tropical elimination theory [MS15; RST25; ST07; STY07; SY08]. Section 4 in [ST07] ex-
+plicitly demonstrates that mixed ﬁber polytopes can be computed using tropical geometry.
+To highlight the differences with our algorithm let us sketch partially how tropical elimi-
+nation works. With generic input F := { f0, . . . , fk} ∈ C[x±, y±] and X := V(F) one starts
+by computing the tropicalization trop(X) ⊂ Rn. Here, trop(X) consists of the support of
+a subfan of the normal fan of the Minkowski sum of the Newton polytopes ∆i of the fi
+together with associated multiplicities. These multiplicities are certain mixed volumes of
+faces of the ∆i. The tropicalization trop(X) is then projected to the space Rn−k
+. This
+projection yields again a vertex oracle for Fp(∆0, . . . , ∆k).
+While tropical elimination works for more general problems than considered here (see e.g.
+Section 3 in [RST25], i.e. also for certain classes of varieties X which are not complete
+intersections), our algorithm, which does not use any tropical geometry, offers two prac-
+tical advantages in the considered setting: First, the mixed volumes needed to compute
+trop(X) are computed from mixed subdivisions in dimension k + 1. Our algorithm ne-
+cessitates the computation of mixed subdivisions in dimension k, i.e. dimension one less.
+A more substantial improvement comes from the fact the we avoid explicit computations
+with the Minkowski sum of the ∆i. To illustrate the resulting improvement, consider the
+following example:
+Example 1.1. In C[x0, x1, x2, x3, y1, y2, y3] we let
+f0 := x0 − (y1y2 + y3 + 1), f1 := x1 − (y1y3 + y2 + 1),
+f2 := x2 − (y1y3 + y1 + 1), f3 := x3 − (y3
+1 + y5
+2 + y7
+3).
+This example appears on page 113 of [SY08]. Let X be the algebraic set deﬁned by the
+fi and let ∆i be the Newton polytope of fi for each i = 0, . . . , 3. The Minkowski sum
+∆ := ∆0 + · · · + ∆4 has 651 faces of dimension 4. The computation of trop(X) requires
+the computation of one mixed volume for each of these faces. Our algorithm extracts the
+mixed ﬁber polytope Fp(∆0, . . . , ∆3) with just 38 computations of mixed subdivisions.
+Indeed, note that the Minkowski sum of ∆0, . . . , ∆k can have a number of faces in the
+worst case equal to the product of the number of faces of the ∆i, see e.g. [Grü03].
+We highlight these two practical advantages experimentally with a set of examples, see
+Section 4. These experiments are performed with an implementation of our algorithm in
+the programming language julia [Bez+17], comparing it to TropicalImplicitization.jl
+which is written in julia as well. This latter package implements the computation of
+mixed ﬁber polytopes based on tropical geometry for implicitization problems, as in
+[RST25; ST07; SY08].
+On the chosen examples our software outperforms tropical im-
+plicitization by several orders of magnitude.
+Organization of the Paper.
+In Section 2, we introduce the necessary theory on mixed
+ﬁber polytopes, based on the results in [EK08], as well as the appropriate notion of subdi-
+visions suitable for our work. We attempt to be as self-contained as possible with respect
+to the necessary polyhedral geometry and refer e.g. to [Zie95] for a comprehensive intro-
+duction to the subject. In Section 3 we then prove our main theoretical result and give
+the resulting algorithm (Algorithm 1). Section 4 gives more details on our implementa-
+tion of Algorithm 1 as well as several examples on which we ran our software. Section 5
+discusses an application of our method to differential algebra and gives further relevant
+experimental data.
+The authors wish to thank Gleb Pogudin and Pierre Lairez for help-
+Acknowledgements
+ful discussions and suggestions. RM was supported by the ERC project “10000 DIGITS”
+(ID 101040794). YM was supported by the French ANR-22-CE48-0008 OCCAM and ANR-
+22-CE48-0016 NODE projects.

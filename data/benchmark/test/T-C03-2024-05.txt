@@ -1,0 +1,73 @@
+Introduction
+Privilege separation involves dividing privileges among different entities or pro-
+cesses within a system to limit potential damage caused by a compromised com-
+ponent. In traditional computing systems, privilege separation is achieved by
+separating the kernel code and userspace code. The kernel, trusted with access
+to all resources, is segregated from userspace programs, which are confined to
+their own address spaces. This separation is enforced by the CPU’s execution
+mode and security checks performed by the memory management unit (MMU).
+However, traditional privilege separation has certain drawbacks. Firstly, the
+kernel-user interface, represented by system calls, can allow untrusted processes
+to bypass kernel protections due to the large code base of the kernel. While
+measures like sandboxing and system call filtering can restrict attackers’ ability
+to abuse the interface, they also increase the kernel’s attack surface since these
+countermeasures are often implemented as part of the kernel itself. Secondly, the
+MMU lacks fine-grained protection for applications. The access permissions de-
+fined in the page table entries (PTEs) can only be configured as either writable
+or non-writable, invariably remaining readable. This limitation hinders the ef-
+ficient implementation of execute-only memory (XOM), which is known to be
+effective in thwarting code-reuse attacks by making it challenging for attackers
+to identify usable gadgets.
+In recent years, hardware-based trusted execution environment technologies,
+such as Intel SGX [25], AMD SEV [42], Intel TDX [13], and ARM CCA [1], have
+paved the way for the emergence of confidential computing. This new computing
+paradigm focuses on safeguarding the guest or enclave from attacks originating
+from potentially untrusted hosts. In the context of confidential computing, pro-
+tecting the guest kernel assumes even greater significance, as it is responsible
+for securing users’ most sensitive data. If the guest kernel is compromised, the
+entire CVM is at risk of compromise, potentially resulting in the leakage of any
+associated sensitive data.
+To address the concerns mentioned above, particularly the risks associated
+with CVMs, we have introduced Cabin, a novel secure execution framework
+tailored to confine vulnerable processes running within a CVM. Our frame-
+work leverages hardware-based isolation mechanisms, i.e., VMPL within AMD
+SEV-SNP, to establish a secure environment for executing vulnerable processes.
+Notably, with VMPL, one can assign read, write and execute permissions in-
+dependently, allowing XOM to work efficiently. Specifically, in our framework,
+untrusted programs are placed at a lower VMPL, ensuring the protection of
+the guest OS from vulnerable or malicious applications. A trusted proxy kernel
+within the lower VMPL acts as an intermediary, facilitating communication be-
+tween confined processes and the trusted guest OS. To minimize the overhead of
+VMPL switches, we have designed an asynchronous method for handling events
+triggered by the application, such as system calls, page faults, interrupts, and
+exceptions. This approach reduces the number of required VMPL switches and
+improves overall efficiency. Additionally, our framework allows for flexible moni-
+toring and tracing of processes running within the user-space of the lower VMPL
+without requiring intervention from the guest OS. This enables the CVM owner
+to define custom policies for monitoring confined processes. Lastly, our frame-
+work incorporates monitoring and logging capabilities to detect any suspicious
+activities and provide valuable insights into potential threats. This additional
+layer of security enables proactive threat detection and response.
+We have implemented a prototype of the Cabin framework on commodity
+AMD SEV-SNP servers, utilizing the system to provide execution protection and
+syscall filtering. Through evaluations on various benchmarks, including syscall
+routing, page fault handling, Nbench, and WolfSSL, we observed that despite
+that the VMPL switch is costly (in particular, syscall routing is about sev-
+eral times slower than the baseline), Cabin introduces acceptable overhead in
+real world applications – approximately 5% and 10% for the Nbench and Wolf-
+SSL benchmarks respectively. Overall, our confined secure execution framework
+provides a pratical solution for enhancing the security of CVMs, ensuring the
+protection of sensitive data from unauthorized access.
+Contributions. The contributions of this paper are as follows.
+• Designing and implementing a secure execution framework for processes within
+CVMs based on the fine-grained control of VMPL privilege, protecting the
+guest OS from direct threats posed by vulnerable or malicious programs.
+• We propose VMPL-enhanced cross-layer execute-only protection for vulnera-
+ble programs and proxy-kernel running in lower VMPL, making it harder to
+find exploitable gadgets.
+• We introduce asynchronous forwarding mechanism to minimize the perfor-
+mance impact on confined processes. Self-managed memory provided by the
+proxy-kernel further reduces the performance impact.
+• We evaluate the performance impact of the Cabin framework on the Nbench
+and WolfSSL benchmarks. The evaluation results demonstrate modest over-
+head of the proposed framework.

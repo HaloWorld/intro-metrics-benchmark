@@ -1,0 +1,168 @@
+Introduction
+Since ancient times, language translation has served as a crucial
+tool for the exchange of knowledge and cultural practices [39].
+More recently, science fiction novels, television shows, and films
+have popularized the idea of wearable devices capable of seamless
+speech-to-speech translation, exemplified by the fictional Babel fish
+from the Hitchhiker’s Guide to the Galaxy and the universal speech
+translator from Star Trek [51]. In this paper, we explore a novel
+concept for hearables — spatial speech translation — that allows
+wearers to translate speakers in the auditory space seamlessly and
+in real-time, while preserving the spatial cues as well as the unique
+voice characteristics of each individual speaker in the translated
+binaural output.
+To appreciate the potential applications, consider arriving in a
+small town in France, without the ability to speak french. As one
+navigates the city, people talk on phones, chat in groups, and laugh
+together. The language barrier can feel like a virtual wall, leading
+to a sense of isolation. At the station, an announcement prompts re-
+actions among the crowd—some move to different platforms, while
+others exchange information. The words are a blur—you can hear
+the chatter around you and pick up on the rhythm of the voices, but
+the meaning remains unclear. Now, imagine a hearable device that
+translates multiple speakers within the wearer’s auditory space
+(Fig. 1A) or even a single speaker from a specific direction (Fig. 1B).
+Such a device would enable the wearer to understand surrounding
+conversations. If the device also preserves the direction, prosody,
+and vocal characteristics of each speaker in real-time, the wearer
+can seamlessly identify who is saying what in multi-speaker set-
+tings. Such a technology could transform the wearer’s auditory
+space into their native language while maintaining the unique
+voices and spatial orientation of the translated speakers.
+The above technology, we call spatial speech translation, is a new
+capability for hearable devices. While some mobile devices now
+offer translation [10, 66], they neither support translating multiple
+speakers within the wearer’s environment nor incorporate spatial
+awareness in either the audio input or the translated output. To
+our knowledge, our work is the first to bring spatial perception to
+the problem of speech translation. Achieving this requires multiple
+capabilities spanning source separation, localization, translation
+and binaural audio rendering.
+Specifically, our system has the following key requirements.
+• Speaker localization and separation. We need to estimate
+the number of audible speakers in the wearer’s auditory space, e.g.,
+in Fig. 1A, without prior knowledge of the number of speakers.
+We must also compute the direction of each speaker and separate
+them into individual speech signals using the binaural signals from
+the hearables. The separation and localization algorithms must
+be robust to variations in head-related transfer functions (HRTFs)
+across wearers.
+• Simultaneous speech translation. Human speech and trans-
+lation are attuned to nuances like turn-taking and timing [42].
+Simultaneous human interpreters, for example, balance speed and
+accuracy — delaying too much disrupts communication, while rush-
+ing results in subpar translation quality as important information
+may be missed [19, 80]. Instead of waiting for a whole speech utter-
+ance to finish before translating, simultaneous translation requires
+real-time processing based on local context to minimize translation
+delays to a few seconds, while maintaining high accuracy.
+• Expressive speech translation. Preserving vocal style in trans-
+lated speech involves capturing prosodic elements such as pitch,
+stress, and rhythm, which convey meaning, emotion, and intent.
+Maintaining these vocal characteristics helps the wearer better as-
+sociate the translated speech with the original speaker, especially
+when multiple speakers are present in the auditory space.
+• Binaural rendering of translated audio. The translated speech
+from speakers in the wearer’s auditory space must be played back
+through the hearables, while preserving binaural cues and the di-
+rection of each speaker. We can also choose to translate and render
+only a single speaker from a specific direction in which the wearer
+is looking. Maintaining the direction and incorporating spatial
+awareness is crucial for an accurate and immersive experience.
+We address these challenges and demonstrate spatial speech
+translation. We make three key technical contributions.
+• Existing translation systems fail when interfering speakers are
+present (see §5.1.1). Addressing the challenges of multiple speak-
+ers and interference requires neural network-based source separa-
+tion [33, 35], which has not yet been explored for speech translation.
+To this end, we designed a search-based method that utilizes binau-
+ral headsets to perform real-time joint localization and separation,
+outputting a binaural signal for each separated speaker. We divide
+the auditory space into small angular regions, and within each re-
+gion, a neural network searches for potential speakers. The model
+is trained to extract a speech source if one is present and to out-
+put silence if no speech is detected. We show that our training
+methodology enables generalization to real-world reverberations
+and multipath effects, as well as variability in head-related transfer
+functions (HRTFs) across wearers, without the need to collect any
+training data, for each language, with our prototype hardware.
+• Existing simultaneous speech-to-speech translation models ei-
+ther are too large for on-device use [19] or lack expressive transla-
+tion [80]. We design and train a simultaneous, expressive speech
+translation model capable of running in real-time on Apple silicon.
+We also make the observation that the output from our separation
+model, which feeds into the translation model, contains residual
+distortions from interfering speakers and noise. This can reduce
+translation performance since the model has not been trained on
+such distortion. To enhance robustness, we fine-tune the translation
+model using the output of our separation model and demonstrate
+improved translation performance (see §3.2).
+• Binaural rendering, which is important for spatial audio [34], has
+not been explored in prior work for real-time speech translation.
+This requires creating the perception that the translated speech
+originates from the direction of the corresponding speaker. We
+present a method that transfers spatial cues from the binaural input
+to the translated output. At a high level, the joint localization and
+separation algorithm described above provides binaural separated
+speech signals, along with the corresponding direction for each
+speaker. Using this, we estimate spatial cues for each speaker and
+apply them to their translated speech, while accounting for the
+delay inherent to translation models.
+To demonstrate proof of concept, we used an off-the-shelf noise-
+canceling headset (Sony WH-1000XM4) and commercial wired
+binaural earphones (Sonic Presence SP15C) with access to both
+microphones. Our models were trained to translate from French,
+German and Spanish to English and were implemented on Apple
+M2 silicon, which is supported by commodity devices including
+augmented reality (AR) headsets like the Apple Vision Pro. A run-
+time inference analysis is presented in §4. Our empirical results for
+our French-English system are as follows:
+• Real-world evaluations with participants wearing our binaural
+headsets with concurrent speakers in six different indoor and four
+outdoor scenarios showed generalize to previously unseen partici-
+pants, and multipath environments. Our design did not require any
+training data collection with our hearable hardware.
+• In a user study with 29 participants who spent over 350 min-
+utes rating translation outputs from real-world environments, our
+system achieved a semantic consistency score of 3.35, computed
+between the ground truth and translated speech. In comparison,
+existing models without spatial awareness scored 1.15. Addition-
+ally, our fine-tuning method for robustness to source separation
+improved the BLEU score from 18.06 to 22.07.
+• In the same user study, our system improved opinion scores for
+speaker similarity between the ground truth speech and the trans-
+lated English output from 1.81 to 3.45. Additionally, the objective
+Vocal Style Similarity (VSim) metric improved from 0.013 in the
+non-expressive model to 0.250 in our expressive model.
+• In a spatial hearing study, participants predicted the direction for
+both original and translated English samples with similar errors.
+Our rendering method reduced interaural time difference (ΔITD)
+and interaural level difference (ΔILD) errors to 72.3 µs and 0.16 dB,
+respectively, compared to 314.9 µs and 1.83 dB without our method.
+Contributions. This paper introduces Spatial Speech Transla-
+tion, the first real-time binaural hearable system that translates
+speech from multiple speakers in the wearer’s auditory space while
+preserving spatial cues and the unique voice characteristics of each
+speaker. Our work makes several key contributions:
+• On-device simultaneous, expressive speech translation: We design
+and train the first simultaneous and expressive speech translation
+model that runs in real-time on Apple silicon, enabling its use on
+commodity wearable devices.
+• Integrating speech translation with localization and source sepa-
+ration: While existing translation systems fail in the presence of
+interference, we use a search-based method that leverages binaural
+input to perform real-time joint localization and source separation.
+• Robustness to separation imperfections: The output of the sepa-
+ration network is inherently imperfect and may contain residual
+distortions from interfering speakers and noise, which degrade
+translation performance. To address this, we propose a fine-tuning
+technique that trains the translation model on these residual dis-
+tortions and interference, significantly improving its robustness.
+• Binaural rendering of translated speech: We propose and compare
+three different methods to transfer spatial cues from the binaural
+input to the translated output, achieving the first binaural rendering
+of speech translation on a real-time hearable system.
+• Human-centric evaluation: Through user studies conducted in
+both indoor and outdoor environments, we provide quantitative and
+qualitative evaluations of our spatial translation system, situating
+the results in the context of human experience and perception.

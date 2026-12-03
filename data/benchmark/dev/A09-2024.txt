@@ -1,0 +1,89 @@
+INTRODUCTION
+Fair artificial intelligence (fair AI) has emerged as a novel research field for computer scientists and
+technologists to devise algorithmic interventions. The new field, in broad terms, is concerned with
+research that supports the development of trustworthy, responsible, ethical artificial intelligence
+(AI) [79, 80], by proposing novel methods to incorporate fairness notions into these systems, among
+other types of interventions.
+As of the present moment, fair AI finds itself at an intermediary phase of disciplinary evolvement
+[33, 51]. Notably, fair AI is navigating internal dissent and external challenges about its future
+orientation [52, 78]. This dynamic is marked by the interplay of two contrasting research paradigms:
+one rooted in computer science (CS), the origin discipline of fair AI, and another one that is more
+socially-oriented and interdisciplinary (SOI) (e.g. [7, 10, 66]). On one side, there is a defense of
+mathematically rigorous fairness approaches by CS researchers1, and an urgent call to not discredit
+1Dwork 2018. The Emerging Theory of Algorithmic Fairness. Microsoft Research (accessed via YouTube, 2024).
+them2, particularly in light of the increasing presence of AI technologies. On the other side, extensive
+critiques persistently challenge CS-oriented fair AI research. This criticism often stems from the
+perception that these approaches view solutions to discrimination and social inequality through a
+techno-optimistic lens, relying on computational methods without sufficient engagement with the
+reality of a socially stratified and diverse society [19]. Scholars from various disciplines [3, 19, 77]
+have voiced these critiques, contributing to the formation of the SOI paradigm. Boundaries are
+not always clear-cut, including the case of the boundaries between CS and SOI paradigms, and
+thus it should be noted that some prominent CS researchers have played a key role in highlighting
+algorithmic discrimination [14, 58] and offering self-critical perspectives [54, 63]. Additionally,
+Abebe et al. [1] highlights how CS can serve as a constructive ally in pursuing social change (an
+SOI-oriented goal).
+In this paper, we suggest that the persisting gap between CS research and SOI critiques originates
+not (only) from epistemic and disciplinary tension, but is also rooted in organizational alignment.
+With this, we mean the alignment of research across three levels of work organization. According to
+theories in science and technology studies (STS) and computer-supported cooperative work (CSCW),
+research becomes only ‘doable’ when the three levels of work organization, e.g. the experiment,
+the laboratory, and the social world, are successfully aligned [25, 75]. As a result, researchers must
+spend time and effort in articulation work to achieve this alignment across all organizational levels.
+Further, researchers must gather the necessary resources, technologies, equipment, and people, and
+align them, to do their research. Departing from this theoretical lens, and motivated by our own
+experiences of the tensions between the CS and SOI paradigms, this study sets out to understand
+CS researchers’ perceptions and challenges of alignment with SOI in the case of fair AI.
+To address our inquiry, we carried out an interview study with ten senior CS researchers based
+in different research centers and universities across Europe, who are actively working on fair AI
+research. Most of the interview participants were also collaborators of a European Union (EU)-
+funded project that focused on research and development of novel interdisciplinary methods for
+fair AI. We have noticed first-hand the prevalent role of CS in the produced outcomes of the project,
+thus additionally motivating our interest in how and to what degree CS researchers integrate the
+demands of SOI into their everyday research practices.
+Contribution. The objectives of this paper are threefold. First, from a conceptual angle, we
+seek to reintroduce the longstanding and classical approach of articulation work by Fujimura [25],
+inspired by the work of Corbin and Strauss [18], into CS and CSCW. Despite Fujimura’s significant
+contributions to the social studies of science3 and the concept’s past significance for CSCW [65],
+we have noticed that it has somewhat faded from contemporary discussions. Notwithstanding, we
+believe it is still an important lens for CSCW and CS today because it enables a closer examination
+of research and its (shifting) constraints in times of the increasing uncertainty of academic labor
+[68]. It is also important because it foregrounds that mundane and tacit organizational efforts are
+always necessary if novel technologies (such as fair AI techniques) are to become integrated into
+already situated practices and organizational settings [28].
+The concept of articulation work also applies to other areas of CS research, as well as to research
+in general. However, studying the case of fair AI is particularly interesting given the increasing
+role of social world actors, such as regulatory and policy bodies. Our second contribution is thus to
+provide a deeper understanding of fair AI research as the emergent product of effectively aligning
+one’s research with social world actors. We have personally experienced the effects that these
+2Lidgett 2021. In Praise of Flawed Mathematical Models. ACM FAccT Conference (accessed via YouTube, 2024).
+3Bernal Prize 2023: Joan Fujimura and Warwick Anderson. Society for Social Studies of Science.
+actors can have on laboratory practices, and we consider it crucial to thoroughly examine the
+influence of such interactions.
+Third, we are acutely aware that all too often, there is far too little time for a meaningful reflection
+of our daily work. The insight that our research is contingent on what is “doable” may initially seem
+quite straightforward. However, it also raises the question of how we can potentially expand the
+scope of doability. Connecting this to the identified gap between CS and SOI, we thirdly contribute
+with a reflection on how SOI can become a more doable problem.
+Main findings. We first start with a presentation of the most important social world actors and
+their (partially ambiguous) demands. We find that there is an increased orientation towards the
+SOI paradigm for most actors, but also a lack of clarity about what doing SOI research means. We
+then zoom in on the everyday practices on the level of the CS laboratory. We show that interview
+participants engage in SOI to some extent, but everyday work (e.g. writing proposals, securing
+funding and staff, reading and producing papers), technical requirements (e.g. obtaining data
+and models), and temporal constraints challenge alignment with SOI, and restrict their ability to
+work beyond disciplinary expectations. We conclude our findings with the micro-strategies of the
+interview participants to integrate SOI into their everyday research practices.
+Structure of the paper. The rest of this paper is organized as follows: In Section 2, we give a
+brief overview of the evolvement of the two paradigms, CS and SOI, along with the development
+of fair AI research. We further outline important related work on the organizational challenges
+and constraints for fair AI development and research. In Section 3, we introduce the concept
+of articulation work, and explain how the doability of a research problem is contingent on the
+successful alignment across the three levels of work organization. In Section 4, we present our
+qualitative study and offer insights into the selection, academic background, and scientific impact
+of our interview participants. We explain our approach to qualitative data coding and provide
+a detailed account of how we follow ethical standards in our interview study. In Section 5, we
+present a comprehensive analysis of our research outcomes. In Section 6, we discuss the role of
+facilitators and constraints in shaping the current state of fair AI research and its implications
+for making SOI-oriented fair AI research doable. We address the limitations of our research and
+propose future work in Section 7. Finally, Section 8 gives a brief reflection on potential directions
+for fair AI research.

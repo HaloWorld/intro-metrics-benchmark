@@ -1,0 +1,175 @@
+I. INTRODUCTION
+The recent surge in the development and dissemination
+of language models (LMs) such as ChatGPT has signifi-
+cantly reshaped the landscape of natural language process-
+ing (NLP) [1]–[4]. This advancement holds immense promise
+for a multitude of applications, including multi-lingual robots
+and voice control devices integral to the future of smart
+homes [5]–[7]. Despite the impressive capability to generate
+human-like responses, these state-of-the-art LMs present a
+formidable challenge when attempting to deploy them on
+various devices due to their complex computational behaviors
+and unpredictable real-time inference capabilities [8], [9].
+With the increasing demand for real-time language processing,
+server-backed systems, such as online chatbots (e.g., ChatGPT
+manages over 10 million daily queries) and live-translation
+services, exemplify the need for devices that can efficiently
+Wei Yang2
+Cong Liu1
+2University of Texas at Dallas
+2wei.yang@utdallas.edu
+process simultaneous requests from multiple users, especially
+during peak times.
+A set of recent works seek to enhance the inference latency
+of on-device LMs by crafting an array of model optimization
+techniques, including quantization [10], pruning [11], [12], and
+distillation [13]. These techniques aim at decreasing model
+complexity (thus the computational demand) while preserving
+their accuracy. Nonetheless, a knowledge gap persists in
+understanding and exploring the correlation between an input
+text and the corresponding inference latency within a given
+LM from a system-level perspective.
+The NLP community has recently brought to light various
+sources of uncertainties [14]–[18], which have been shown
+to negatively impact model’s accuracy and may introduce
+significant variations in the lengths of generated responses.
+Take, for example, a broad and ambiguous question such as
+“Can you tell me the history of art?”. This could prompt
+a LM to generate lengthier outputs, given that the history
+of art spans millennia and includes a multitude of cultures,
+styles, periods, and artistic movements. Intuitively, the longer
+output a LM generates, the greater the inference latency, as
+each output token is sequentially generated with negligible
+computational difference [19], [20]. These sources of uncer-
+tainties, often intrinsic to the nature of language understanding
+and generation, can stem from varying data distributions [21],
+[22], intricate model architectures [23], or even the non-
+deterministic parallel computing behaviors at runtime [24],
+rendering the induced latency more complex and challenging
+to manage. Consequently, it is critical to understand and
+mitigate such uncertainties due to their potential to induce
+non-trivial inference latency and computational inefficiency, or
+even hinder the prompt delivery of dialogue generation (DG)
+due to degraded system performance.
+This work is specifically motivated by the following queries:
+(i) What is the intrinsic correlation between an input text’s
+uncertainty characteristics and the subsequent computational
+demand (and thus, the inference latency) for a given LM,
+such as why two syntactically similar inputs may necessitate
+dramatically different inference latencies? (ii) Is it feasible to
+devise a lightweight approach to predict an input’s compu-
+tational demand at runtime? and (iii) Can the system-level
+resource manager exploit these quantified input characteristics
+to improve latency performance during inference? Understand-
+ing the quantifiable correlation between an input text and its
+computational demand is critical, as it could unveil novel
+opportunities for system-level optimization, thereby enhancing
+the performance and efficiency of LMs deployed on embedded
+devices, e.g., by deferring the execution of inputs with high
+computational demand thus reducing head-of-line blocking.
+Our research attempts to comprehend, quantify, and opti-
+mize these uncertainty-induced variations on latency perfor-
+mance in LMs. We propose a cohesive ecosystem that in-
+tegrates an application-level uncertainty quantification frame-
+work with a system-level uncertainty-aware resource manager.
+The application-level framework aims to precisely quantify
+task uncertainties and their potential impacts on latency. Si-
+multaneously, the system-level resource manager utilizes the
+provided estimations to make informed decisions on resource
+allocation and task scheduling, thereby mitigating the detri-
+mental effects of uncertainties on system performance.
+Contributions. In this paper, we propose an uncertainty-
+ware resource management ecosystem, namely RT-LM, for
+real-time on-device LMs. Specifically, RT-LM features three
+technical novelties: 1) It first quantitatively reveals how major
+input uncertainties—well-defined by the NLP community—
+negatively impact latency. Our findings demonstrate that un-
+certainty characteristics of an input text may notably increase
+the output length, i.e., the number of tokens in the generated
+response; 2) Building on this insight, we develop a lightweight
+yet effective method that can quickly correlate and quantify
+the output length for an input text at runtime, considering
+a comprehensive set of uncertainties defined by the NLP
+community; 3) Leveraging this quantification as a heuristic
+of latency, we incorporate the uncertainty information of each
+input into system-level scheduler that performs several opti-
+mizations, including uncertainty-aware prioritization, dynamic
+consolidation, and strategic utilization of CPU cores.
+We implement RT-LM mainly on an edge server. We
+evaluate the response time and throughput across five state-of-
+the-art LMs1, namely DialoGPT [25], GODEL [26], Blender-
+Bot [27], BART [28], and T5 [29]. We utilize RT-LM
+four widely-researched benchmark datasets: Blended Skill
+Talk [30], PersonaChat [31], ConvAI2 [32], and Empathetic
+Dialogues [33]. For both the models and datasets, we use the
+versions released by Hugging Face.
+Evaluation results demonstrate that RT-LM achieves:
+• Efficiency: RT-LM outperforms all compared methods by a
+significant margin in most cases, improving the maximum
+response time by up to 30% and throughput by up to 40%
+compared to uncertainty-oblivious baselines.
+• Efficacy across a range of behaviors: The tested workloads
+include five LMs with diverse task uncertainty characteris-
+tics and varied workload settings.
+• Robustness under malicious scenarios: RT-LM is resilient
+when facing adversarial conditions, effectively mitigating
+the impact of malicious tasks by resource management.
+• Runtime overhead: The design and implementation of
+RT-LM is efficient, incurring a rather small runtime latency
+1While there are larger models like ChatGPT that offer impressive capabil-
+ities, their resource-intensive nature makes them less viable for deployment.
+TABLE I: Types of linguistic uncertainty, their definitions and
+example statements or questions.
+Type
+Definition
+Statement/Question
+Uncertainty related to multiple pos-
+“John saw a boy in the
+ambiguity
+sible parse structures, leading to
+park with a telescope.”
+outputs with varying lengths.
+Syntactic
+Uncertainty arising from multiple
+“Rice flies like sand.”
+ambiguity
+part-of-speech tags of a word, re-
+sulting in different interpretations.
+Semantic
+Uncertainty stemming from words
+“What’s the best way
+ambiguity
+with multiple meanings, leading to
+to deal with bats?”
+varying interpretations.
+Vague ex-
+Uncertainty
+arising
+from
+broad
+“Tell me about the his-
+pressions
+concepts or highly-generalized top-
+tory of art.”
+ics that demand specific analysis.
+Open-
+Questions or statements that lack a
+“What are the causes
+endedness
+single definitive answer and require
+and
+consequences
+of
+providing relevant context, back-
+poverty in developing
+ground, and explanations.
+countries?”
+Multi-
+Questions or statements containing
+“How do cats and dogs
+partness
+multiple sub-questions or topics,
+differ in behavior, diet,
+which demand detailed answers.
+and social interaction?”
+and memory usage.

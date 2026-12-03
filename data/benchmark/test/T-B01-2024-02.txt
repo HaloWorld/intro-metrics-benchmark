@@ -1,0 +1,84 @@
+I. INTRODUCTION
+Logical Execution Time (LET) is a programming model
+suitable for developing real-time control applications [1]. The
+basic idea behind LET is to abstract away the scheduling and
+implementation details of software tasks to facilitate model-
+level, platform-independent testing and verification. This is
+done by defining a time interval for each task, called LET
+interval, such that the task computation always appears to
+take the same amount of time as the LET interval, regardless
+of how long it actually takes to finish. In addition, the task
+communication happens at the boundary of the LET interval:
+the task always reads at the beginning of the interval and writes
+at its end. In most literatures [1]–[8], the LET interval spans
+from the task’s release to its deadline (default LET), though
+shorter LET intervals (flexible LET) are also possible.
+The excellent properties of LET have drawn strong interest
+from academia as well as the automotive industry [4]–[7], [9].
+In particular, the time determinism and dataflow determinism
+of LET have made it an appealing solution as a communi-
+cation mechanism, especially for multicore platforms [10], as
+these properties simplify the analysis of systems’ temporal
+behavior, stabilize end-to-end latency variance [11], and make
+the system’s temporal behavior composable [3]. Here, time
+determinism refers to the fact that communication happens
+only at predefined time instants. Dataflow determinism refers
+to the property that in a communication link, a consumer job
+always reads the output value from the same producer job.
+However, as a communication mechanism, LET also in-
+troduces significant drawbacks regarding end-to-end latency
+metrics, including reaction time and data age. These metrics
+are important for real-time systems’ safety. For example,
+it is usually desirable that the real-time computing system
+reacts to sensor readings or external events as quickly as
+possible, imposing a system design that minimizes the reaction
+time [12]. The default LET only makes the output data avail-
+able at the job deadline, even if the data may be ready much
+earlier. Hence, compared with other popular communication
+mechanisms such as implicit communication and Dynamic
+Buffer Protocol, the default LET is proven to have a longer
+data age or reaction time [2].
+The flexible LET (fLET) model [7], [13]–[15] provides a
+potential solution by adjusting the LET interval. The difference
+between fLET and the default LET is that the release time
+of a task is delayed by a virtual offset, and the reading
+happens deterministically at this deferred release time (Some
+literatures [13] only delay the reading time). Similarly, a task’s
+deadline and the write operation are brought forward to an
+earlier virtual deadline. We provide more examples of fLET
+later in the paper (e.g., Fig. 1). The flexibility of fLET provides
+big potential for performance improvements (as shown in our
+experiments). However, how to optimize both the virtual offset
+and virtual deadline while offering a theoretical guarantee is
+missing in the literature.
+Contributions.
+• Propose novel optimization algorithms to optimize both the
+LET intervals’ start and finish times.
+• Perform symbolic operations of a newly introduced concept,
+communication pattern, which compactly models tasks’
+possible reading/writing relationships.
+• Establish suboptimality bounds when minimizing the data
+age or reaction time. To the best of our knowledge, this
+is the first work that provides the theoretical guarantee for
+fLET while maintaining fast runtime speed.
+• Support minimizing various latency metrics for fLET. To
+the best of our knowledge, this is the first optimization
+algorithm that supports optimizing time disparity and jitter.
+• To the best of our knowledge, this is the first work that
+shows LET after optimization outperforms alternative com-
+munication protocols (implicit communication and DBP)
+across multiple metrics, such as end-to-end latency, time
+disparity, and jitter. Our findings enhance fLET’s competi-
+tiveness in broader scenarios.
+Paper Organization. Section II summarizes the related work.
+Section III introduces the system model and reviews the
+latency metrics and task communication mechanisms. Sec-
+tion IV describes the flexible LET (fLET) model. Section V
+defines the communication pattern, a new abstraction for task
+communication that will be leveraged in our optimization
+algorithms. Section VI gives a general optimization framework
+for optimizing any metric, while Section VII proposes new
+theorems to optimize data age and reaction time efficiently.
+Section VIII presents generalizations, limitations, and possible
+solutions. We present the experimental results in Section IX
+and conclude the paper in Section X.

@@ -1,0 +1,115 @@
+INTRODUCTION
+The number of wireless Internet of Things (IoT) devices has
+been growing exponentially for years. Many IoT scenarios
+today are mostly coverage-bound, i.e., the devices are limited
+by unfavorable channel conditions, but do not always require
+high throughput or high mobility. These devices often have
+limited resources due to their small form factors and low-cost
+hardware, necessitating infrastructure support, e.g., for mas-
+sive connectivity. However, it is not just the sheer number and
+the per-device resource constraints that pose scalability chal-
+lenges. Alongside that growth is increasing diversification of
+these devices across the board, in terms of the target appli-
+cations, device form factor and capability, and the frequency
+bands they reside on (Section 2).
+Currently, pervasive wireless coverage is achieved via both
+sophisticated designs and dense deployment of the “access
+Wenjun Hu
+Yale University
+(a)
+(b)
+Figure 1: (a) Provisioning wireless coverage currently re-
+quires densely deployed standard- and frequency-specific
+infrastructure. (b) Scrolls provides simultaneous coverage
+enhancement for diverse standards and frequencies, thus
+reducing hardware deployment cost and complexity.
+nodes” to counter signal degradation, which can be costly
+and complex even for a single standard and frequency. For
+example, cellular base stations for 5G, (multi-band, backward
+compatible) access points for Wi-Fi, and LoRa gateways for
+LoRa, have to be deployed separately, often connected to
+separate access networks but may cover the same geographic
+regions. To make matters worse, improving coverage for mul-
+tiple co-located technologies nevertheless requires one sep-
+arate set of additional hardware per standard (Figure 1(a)),
+despite achieving similar purposes of link enhancement.
+Fundamentally, there are few existing solutions to provide
+standard-agnostic, multi-frequency coverage enhancement
+that is shareable among devices, across networks for dif-
+ferent standards. Developing such solutions is non-trivial.
+Standard-agnosticism requires signal-level operations, below
+and independent from the physical layer symbol definition
+and framing. Multi-frequency support requires the hardware
+to adapt to a wide range of resonant frequencies, i.e., generat-
+ing tangible frequency responses over a large range.
+Hence an emerging direction is to deploy smart surface
+(like) systems [22, 29, 35, 47, 64, 69]. These systems actu-
+ate passing wireless signals to control the end-to-end signal
+propagation behavior and improve the perceived channel con-
+ditions at the receiver endpoints. They can be viewed as more
+general-purpose physical layer relays. Since smart surfaces
+operate at the signal level, these are the closest we have to
+achieving standard-agnostic coverage provisioning.
+However, existing surface designs cannot support wide-
+ranging frequencies, because they are implicitly tuned to
+a small frequency range. They follow a similar high-level
+design, i.e., comprising a large array of surface elements. Each
+element includes one or two antennas (or metallic patterns
+acting as antennas) connected to programmable RF circuit
+components for signal manipulation. The frequency range
+supported is limited by both the resonant frequency of the
+antennas and the operating ranges of the circuit components.
+Are there simple refinements to achieve wideband, multi-
+network support? It may appear that the existing surface de-
+signs could be revised by using wideband/multi-band compo-
+nents or assembling multiple narrowband designs. However,
+both suffer from several limitations and require an imprac-
+tically large number of hardware elements to support con-
+current links on multiple frequencies (Figure 2). We discuss
+further in Section 2.2 and experimentally test a wideband
+antenna-based surface in Section 5.1 (Figure 6).
+Instead, we propose Scrolls, a frequency-tunable reflective
+smart surface system that enhances wideband, multi-network
+coverage. Crucially, its surface elements can be individually
+tuned to all frequencies continuously over a wide range, hence
+the system as a whole can more easily tailor to multiple links
+transmitting simultaneously on different frequencies. This
+way, Scrolls directly augments the propagation environment
+and minimizes the use of expensive standard and frequency-
+specific active devices, e.g., densely deployed base stations,
+APs, gateways, or repeaters (Figure 1(b)). This is complemen-
+tary to adding standard-specific active devices. The goal is to
+have low-cost, long-lasting shareable infrastructure support.
+At its core, Scrolls is a collection of flexible wire antennas
+that can be rolled to suitable lengths to match different operat-
+ing frequencies (Section 3). We use flexible antennas and no
+RF circuit components to minimize the frequency range con-
+straints. Programmability is achieved via mechanical rolling
+actuation instead. Our design currently targets the sub-6 GHz
+bands, since these are widely used for 5G/6G IoT scenarios
+due to low-cost RF hardware and longer signal propagation
+ranges. We build prototypes to mimic a distributed surface de-
+ployment; this supports a large coverage area with relatively
+small surface sizes and facilitates diverse experiment setups
+(Section 4).
+Extensive evaluation (Section 5) shows Scrolls is effec-
+tive, especially for concurrent link support. Scrolls can im-
+prove the received signal strength for individual 915 MHz
+LoRa, 2.4 GHz Wi-Fi, 3.7 GHz and 5 GHz links. For ex-
+ample, Scrolls achieves 47% TCP throughput increase on
+average and up to 8× for Wi-Fi links. For concurrent links on
+915 MHz, 2.4 GHz, 3.7 GHz and 5 GHz, Scrolls can provide
+a median gain of 4 dB and up to 10 dB gain in the received
+signal strength across multiple groups of concurrent links. We
+also analyze the inner workings of Scrolls, its responsiveness
+and performance stability.
+To summarize, this paper makes the following contribu-
+tions. First, we highlight the need to design a wideband, multi-
+network coverage enhancement solution, in light of increas-
+ing adoption of diverse frequency bands. Second, we propose
+Scrolls, a new soft smart surface design with a tunable fre-
+quency response over sub-6 GHz bands and the associated
+control algorithms. Third, extensive evaluation over a compos-
+able prototype spotlights the agility of such a surface design,
+especially when catering to multiple concurrent links on dif-
+ferent frequencies, across standards and networks.

@@ -1,0 +1,70 @@
+Introduction
+Recently, machine learning models for sequential decision making have made significant progress due
+to the development of reinforcement learning (RL). These models have achieved remarkable success
+in many application domains, such as games [1, 2, 3], robotics control [4, 5, 6, 7, 8] and medical
+diagnosis [9, 10, 11, 12]. However, the current RL paradigm is incongruous with the expectation
+of many real-world decision-making systems. First, for fully-observed Markov decision processes
+(MDPs), the features at each decision step are assumed to be fully observed. In situations like
+medical diagnosis, some features, such as MRI, might be expensive to obtain; some features might
+even pose a risk to the patient, such as X-Ray. Furthermore, acquiring all features at each step may
+create redundancy, as some features will not change within the adjacent time frames. Therefore,
+the intelligent decision-making systems are expected to automatically balance the cost of feature
+acquisition and the improvement of decision by acquiring only the necessary information. Second, for
+partially-observed Markov decision processes (POMDPs), the observation at each step is determined
+by an unknown observation model of the environment, thus no additional information (features) may
+be obtained to improve the decision.
+In stark contrast to the current RL paradigm, human agents routinely reason over instances with
+incomplete features and decide when and what additional information to obtain. For example, consider
+clinicians in intensive care units (ICUs), which have to make sequences of treatment decisions for
+patients at risk. Typically, all of the (dynamic) patient information is not known, however, and
+while knowledge of the patient is critical when deciding what treatment decisions to make, due to
+time/cost/risk constraints the clinician must carefully decide what additional patient attributes (e.g.
+Preprint. Under review.
+stemming from a blood sample, or biopsy, etc.) are most worth their cost for better downstream
+treatment decisions. In order to more closely match the needs of many real-world applications, we
+propose a active acquisition partially observed Markov decision process (AA-POMDP) and develop
+several novel RL techniques to solve it. Our agent not only makes decisions with incomplete/missing
+features, but also dynamically determines the most valuable subset of features to obtain at each
+decision step.
+In this work, we identify two types of AA-POMDPs based on how features may be acquired. First,
+Sequential AA-POMDP, where features are acquired sequentially before a task action is conducted.
+Here, the later acquisitions will depend on the values of previously acquired features. This type of
+AA-POMDP is applicable when the feature acquisition actions do not modify the underlying state
+(such as non-invasive test in medical scenario) and the feature acquisition process takes negligible
+time compared to the task state changing. Second, Batch AA-POMDP, where features are acquired
+simultaneously in a batch. This type of POMDP is suitable for situations where the feature acquisition
+actions can modify the state or the state changes so quickly relative to acquisition that there is not
+enough time for a sequential acquisition.
+The agent can only observe part of the underlying features when making a decision for the task.
+Therefore, our model is essentially partially observed and inherits all the difficulties for solving
+POMDP [13, 14]. Meanwhile, in contrast to typical POMDP in RL literature, here the observation
+is controlled by the agent itself, which introduces additional challenges. First, the action space for
+feature acquisition is exponential to the number of candidate features. That is, for a d-dimensional
+feature space, there are 2d possible acquisition actions in total. The large action space makes it
+difficult for RL agents to explore efficiently. Second, the feature acquisition process and the task
+decision process are intimately correlated. The feature acquisition process must collect informative
+features so that appropriate decisions can be made for the task. Moreover, the task decisions should
+transit the underlying MDP into appropriate states so that acquisitions can be performed effectively.
+In order to deal with the aforementioned challenges, we propose a model-based approach in which
+a generative model is utilized to capture the dependencies between features (see § 3.1). Given a
+sequence of acquired features and corresponding task actions, the generative model predicts the
+possible state at the next decision step by imputing the missing features, which represents the beliefs
+of our agent. The acquisition action and the task action are both determined based on the belief states,
+which help the agent learn better policy with partial observation. Furthermore, the generative model
+can assist the agent with an intrinsic reward by assessing the imputation quality of the underlying
+state, which essentially provides guidance to the acquisition process. In addition, we decompose the
+acquisition process and the task decision process into a hierarchy, where the high-level task policy
+takes inputs from the low-level acquisition policy and provides reward signal in return based on its
+policy uncertainty and value estimates (see § 3.3 for details).
+Our contributions are as follows: 1) We propose the active acquisition partially observed Markov
+decision process (AA-POMDP), which integrates the feature acquisition process with the task decision
+process to make decisions taking into account the cost of feature acquisition. 2) We identify two
+types of the AA-POMDP, Sequential AA-POMDP and Batch AA-POMDP, to accommodate different
+application requirements. 3) We develop a novel generative model for partially observed sequences
+that captures the dependencies across features and across time steps. The generative model serves
+as a surrogate of the task state transition model and assists the agent by estimating the beliefs.
+We then develop model-based RL agents for both types of the AA-POMDP. 4) We formulate the
+feature acquisition process and the task decision process into a hierarchical structure and propose
+hierarchical RL approaches that automatically balance the feature acquisition cost and task reward. 5)
+We demonstrate the effectiveness of our proposed approach on several benchmark environments and
+achieve state-of-the-art performance compared to baselines.

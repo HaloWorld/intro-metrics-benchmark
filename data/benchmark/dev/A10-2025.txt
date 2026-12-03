@@ -1,0 +1,88 @@
+Introduction
+The emergence of large language models (LLMs) [1, 2, 3] has profoundly revolutionized a variety
+of real-world tasks expressed in natural languages [4, 5, 6, 7, 8, 9]. However, when faced with
+knowledge-intensive tasks, relying solely on internal knowledge for reasoning may easily expose
+LLMs to factual inconsistency and hallucination [10, 11]. To alleviate these issues, researchers use
+retrieval-augmented technology [12, 13] to assist LLMs in integrating relevant external knowledge,
+providing a promising solution to improve the quality of generated answers [14].
+In an ideal Retrieval-Augmented Generation (RAG) system, the goal is to enhance LLMs by incorpo-
+rating supporting documents that align with their intrinsic knowledge preferences, thus facilitating
+reasoning. However, in practical applications, the retriever and the LLM-based reader serve as sepa-
+rate components within the RAG system, each with distinct model architectures, training objectives,
+and task formats [15, 16]. These differences often result in documents retrieved by vector similarity
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Direct Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Ref Ans.
+Figure 1: The results for GPT-3.5 comparing direct responses and answers referencing different
+retrieved documents (Grounding, 1st, 10th, 50th, 100th) on three QA benchmarks.
+failing to meet the specific knowledge demands for LLM reasoning. Moreover, the retrieved docu-
+ments could even conflict with the self-knowledge of LLMs, potentially disrupting LLMs’ original
+reasoning abilities [17, 18].
+As depicted in Figure 1, we conduct a preliminary analysis on GPT-3.5 across three QA benchmarks,
+which compare two setups: LLM directly answering question and answering question by referencing
+different types of retrieved document. We could categorize results into four distinct conditions:
+• Both Correct. The question can be resolved directly by LLMs or through the retrieved document.
+• Aligned Knowledge. LLM directly gives the wrong answer, but the retrieved document guide LLM
+provide right solution.
+• Unaligned Knowledge. LLM gives the right answer, but the retrieved document may mislead it.
+• Both Incorrect. Neither the retrieved document nor the LLM can provide an answer correctly.
+Then we have the following observations: in the scenario of “Aligned Knowledge”, it is notable
+that documents with low vector similarity (100th) still support LLM in deducing correct answers.
+Conversely, within the “Unaligned Knowledge” scenario, several documents with high vector simi-
+larity tend to mislead LLM more than those with lower similarity (e.g., 10th vs 100th). Surprisingly,
+even some documents that contain relevant grounding information struggle to align with the LLM’s
+preferences [19]. These results highlight our statement that “The retrieved documents do not exactly
+match the knowledge required for LLM reasoning”. Therefore, mitigating the preference gap between
+the LLM and the retriever emerges as a critical challenge in developing a reliable RAG system.
+To address the above limitation, we propose a Dual Preference Alignment for Retrieval-Augmented
+Generation (DPA-RAG), a universal framework designed to align diverse preference knowledge
+within RAG systems. DPA-RAG consists of three key components: (1) Preference Knowledge
+Construction: motivated by our preliminary results, we first extract the specific knowledge that sig-
+nificantly affects LLMs’ reasoning preferences. Then we introduce five query augmentation strategies
+and a quality filtering process to synthesize high-quality preference knowledge. (2) Reranker-LLM
+Alignment: To meet the diverse LLMs’ knowledge preferences, we carefully design multi-grained
+alignment tasks for fine-tuning a preference-aligned reranker. Specifically, we jointly integrate
+pair-wise, point-wise, and contrastive preference alignment abilities into the reranker via multi-task
+optimization [20]. By this means, the reranker could provide the necessary knowledge for LLM’s
+inference, achieving external alignment between retriever and LLMs. (3) LLM Self-Alignment:
+To further enable LLMs to concentrate on knowledge aligned with their reasoning preferences,
+we introduce a pre-aligned phrase prior to the vanilla SFT stage. This stage allows LLMs to
+capture preference-aligned knowledge from multiple documents, completing the LLM’s internal
+self-alignment.
+To summarize, our contributions are as follows:
+• Based on a preliminary analysis of GPT-3.5 across three QA benchmarks, we reveal the inherent
+preference gaps between the retriever and the LLM-based reader in RAG systems.
+• We propose the DPA-RAG, a universal framework designed to align the knowledge preferences of
+diverse LLMs within RAG systems. DPA-RAG achieves dual preference alignment in two aspects:
+(1) It jointly integrates multi-grained preference alignment abilities into the reranker, facilitating
+external alignment across RAG components. (2) It introduces a pre-aligned phrase prior to the
+standard SFT stage, guiding LLMs to concentrate on the aligned knowledge, thereby unlocking
+the internal alignment abilities of the LLMs.
+• To overcome the scarcity and limited diversity of preference data, we devise five novel query
+augmentation strategies and a quality filtering process, aimed at automatically synthesizing high-
+quality preference data for effectively aligning downstream models.
+• Experimental results on four knowledge-intensive QA datasets demonstrate the effectiveness of
+DPA-RAG. Further analysis across demensions such as Model Parameters, Preference Alignment,
+Data Quality, and Training Strategies confirm DPA-RAG’s role as a plug-and-play solution,
+providing practical insights for developing reliable RAG systems.

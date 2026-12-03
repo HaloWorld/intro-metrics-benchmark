@@ -1,0 +1,92 @@
+I. INTRODUCTION
+Alzheimer’s disease (AD) is a progressive neurodegenera-
+tive disorder that predominantly affects the elderly, character-
+ized by the gradual deterioration of cognitive functions, such
+as memory, reasoning, and decision-making [1]. Studies have
+demonstrated that the pathological changes associated with
+AD begin to manifest years or even decades before the earliest
+clinical symptoms are observed [2], [3].
+Recent advances in acquiring biomedical data, coupled with
+the rapid advancements in machine learning and deep learning
+techniques, have significantly enhanced the development of
+computer-aided diagnosis of AD. The multifactorial nature
+Corresponding authors: Xiaohui Yao (email: xiaohui.yao@hrbeu.edu.cn);
+Haoran Luo (email: luohaoran@hrbeu.edu.cn).
+of AD highlights the need for multi-modal learning, where
+numerous algorithms have been developed to capture and
+integrate complementary information from various modalities.
+Existing multimodal methods for AD prediction primarily
+focus on using brain imaging data [4]–[8]. For example,
+Qiu et al. [6] developed a local-aware convolution to cap-
+ture intra-modality associations and employed a self-adaptive
+Transformer (SAT) to learn inter-modality global relationships.
+Zhang et al. [8] proposed an attention-based fusion framework
+to selectively extract features from MRI and PET branches.
+Although imaging modalities effectively quantify the struc-
+tural and functional alterations in the brain, they do not account
+for the molecular mechanisms underlying these changes. A
+few studies have started to incorporate genotyping data to
+enhance model performance [9]–[12]. For example, Zhou
+et al. [9] proposed an attentive deep canonical correlation
+analysis to integrate imaging modalities with genetic SNP data
+for diagnostic purposes. While genotypic data can character-
+ize individuals, this upstream information does not directly
+explain cellular function and pathological states. Compared
+to genetics, downstream transcriptomics provides more direct
+insights by reflecting the actual activity and expression of
+genes within specific tissue contexts. This motivates us to
+incorporate brain-specific transcriptomics with imaging data
+into AD prediction.
+Besides improving representation learning, there has been
+a growing emphasis on developing various fusion strategies
+to capture the complementary information present across
+modalities [13]–[17]. For example, Song et al. [14] developed
+functional and structural graphs using fMRI and DTI images,
+and combined the multimodal information into edges through
+an efficient calibration mechanism. Bi et al. [16] developed a
+community graph convolutional neural network to model brain
+region-gene interactions, using an affinity aggregation model
+to enhance interpretability and classification performance in
+AD diagnosis. Although effective, existing multimodal algo-
+rithms often lack a dynamical perception of the informative-
+ness of each modality for different samples, which could other-
+wise enhance the trustworthiness, stability, and explainability
+of these methods. Evidence has shown that the informativeness
+of a modality typically varies across different samples [18],
+which motivates efforts to model modality informativeness to
+enhance fusion effectiveness [19]–[21].
+To address the aforementioned issues, we propose a
+trustworthy enhanced multi-view multi-modal graph network
+(TMM) that integrates brain-wide transcriptomics knowledge
+and multi-modal radiomics data for predicting AD in an adap-
+tive and trustworthy manner. In this context, multi-view refers
+to the incorporation of both transcriptomics and radiomics
+data, while multi-modal pertains to including different imaging
+modalities. As shown in Figure 1, we begin by constructing
+view-specific region of interest (ROI) co-function networks
+(RRIs) from brain-wide gene expression data and brain imag-
+ing data, to capture the molecular, structural, and functional
+relationships underlying different brain regions. Graph atten-
+tion networks (GAT) are then applied to generate sample-wise
+embeddings, followed by cross-attention to fuse multi-view
+representations. In the fusion stage, we propose a novel true-
+false-harmonized class probability (TFCP) criterion to measure
+modality confidence, facilitating the adaptive perception of and
+response to variations in modality informativeness. Our main
+contributions can be summarized as follows:
+• We propose a multi-view, multi-modal learning frame-
+work for AD prediction that integrates brain-specific tran-
+scriptomics and imaging data. This approach innovatively
+models the co-functional relationships of ROIs by com-
+bining insights from upstream molecular activities and
+downstream anatomical and functional characteristics.
+• We propose a novel modality confidence learning strategy
+that estimates the harmonized true and false class proba-
+bility to dynamically assess the modality informativeness.
+This design enables a more robust and trustworthy mul-
+timodal prediction.
+• Our model significantly outperforms leading methods in
+multiple prediction tasks. A series of ablation studies
+robustly validate the effectiveness of the proposed TMM
+framework. Furthermore, we identify important ROIs and
+demonstrate their functional roles in brain cognition.

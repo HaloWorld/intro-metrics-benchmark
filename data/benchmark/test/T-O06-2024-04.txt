@@ -1,0 +1,223 @@
+INTRODUCTION
+Secure Multi-Party Computation (MPC) protocols support data pri-
+vacy in important modern, distributedapplications such as privacy-
+preserving machine learning [26, 27, 29, 31] and Zero-Knowledge
+proofs in blockchains [20, 25, 32, 43]. The security semantics of
+MPC include both conﬁdentiality and integrity properties incor-
+porated into models such as real/ideal (aka simulator) security and
+universal composability (UC), developed primarily by the cryptog-
+raphy community [19]. Related proof methods are well-studied
+Joseph P. Near
+University of Vermont
+jnear@uvm.edu
+[30] but mostly manual. Somewhat independently, a signiﬁcant
+body of work in programming languages has focused on deﬁni-
+tion and enforcement of conﬁdentiality and integrity hyperproper-
+ties [14] such as noninterference and gradual release [6, 40]. Fol-
+lowing a tradition of connecting cryptographic and PL-based secu-
+rity models [1, 24], recent work has also recognized connections
+between MPC security models and hyperproperties of, e.g., nonin-
+terference [22], and even leveraged these connections to enforce
+MPC security through mechanisms such as security types [3]. Ma-
+jor beneﬁts of this connection in an MPC setting include better lan-
+guage abstractions for deﬁning protocols and for mechanization
+and even automation of security proofs. The goal of this paper is
+to develop a PL model for deﬁning a variety of low-level probabilis-
+tic MPC protocols, to formulate a collection of conﬁdentiality and
+integrity hyperproperties for our model with familiar information
+ﬂow analogs, and to show how these properties can be leveraged
+for improved proof automation.
+The distinction between high- and low-level languages for MPC
+is important. High-level languages such as Wysteria [37] and Viaduct
+[3] are designed to provide eﬀective programming of full applica-
+tions. These language designs incorporate sophisticated veriﬁed
+compilation techniques such as orchestration [2] to guarantee high-
+level security properties, and they rely on libraries of low-level
+MPC protocols, such as binary and arithmetic circuits. These low-
+level protocols encapsulate abstractions such as secret sharing and
+semi-homomorphic encryption, and must be veriﬁed by hand. So,
+low-level MPC programming and protocol veriﬁcation remains a
+distinct challenge and both critical to the general challenge of PL
+design for MPC and complementary to high-level language design.
+The connection between information ﬂow hyperproperties and
+MPC security is also complicated especially at a low level. MPC
+protocols involve communication between a group of distributed
+clients called a federation that collaboratively compute and pub-
+lish the result of some known ideal functionality F , maintaining
+conﬁdentiality of inputs to F without the use of a trusted third
+party. However, since the outputs of F are public, some informa-
+tion about inputs is inevitably leaked. Thus, the ideal functional-
+ity establishes a declassiﬁcation policy [40], which is more diﬃ-
+cult to enforce than pure noninterference. And subtleties of, e.g.,
+semi-homomorphic encryption are central to both conﬁdentiality
+and integrity properties of protocols and similarly diﬃcult to track
+with coarse-grained security types alone.
+Nevertheless, as previous authors have observed [12], low-level
+protocol design patterns such as secret sharing and circuit gate
+structure have compositional properties that can be independently
+veriﬁed and then leveraged in larger proof contexts. We contribute
+to this line of work by developing an automated veriﬁcation tech-
+nique for subprotocols and show how it can be integrated as a tac-
+tic in a larger security proof.
+Overview and Contributions
+In summary, our work provides a complete methodology for end-
+to-end veriﬁcation of MPC protocols via three components:
+(1) A low-level language for deﬁning MPC primitives (Section
+2) with an associated metalanguage to ease programming
+(Section 6)1.
+(2) A fully-automatedveriﬁcation methodfor low-level MPC
+primitives in F2 (Section 5).
+(3) A partially-automatedveriﬁcation methodfor MPC pro-
+tocols,which leverages automatedproofsfor low-level prim-
+itives (Section 7).
+As part of this methodology, we also develop hyperproperties that
+encode MPC security that may be of independent interest. The
+complete methodology enables the veriﬁcation of real-world MPC
+protocols like GMW [21].
+Language design. In Section 2 we develop a new probabilistic
+programming language Overture for deﬁning synchronous distributed
+protocols over an arbitrary arithmetic ﬁeld. The syntax and se-
+mantics provides a succinct account of synchronous messaging
+between protocol clients. In Section 6 we deﬁne a metalanguage
+Prelude that dynamically generates Overture protocols. It is able to
+express important low-level abstractions, as we illustrate via im-
+plementations of protocols including Shamir addition (Section 2),
+GMW boolean circuits (Section 7), and Beaver Triple multiplica-
+tion gates with BDOZ authentication (Section 7.2).
+Hyperproperty formulation. In Section 3 we develop our formal-
+ism for expressing the joint probability mass function of program
+variables, and give standard deﬁnitions of passive and malicious
+real/ideal security in our model. In Section 4, we formulate a vari-
+ety of familiar information ﬂow properties in our probabilistic set-
+ting, including conditional noninterference, gradual release, and
+robust declassiﬁcation, and consider the relation between these
+and real/ideal security. While it has been previously shown that
+probabilistic conditional noninterference is sound for passive secu-
+rity, we formulate new properties of integrity which, paired with
+passive security, imply malicious security (Theorem 4.8). We ob-
+serve in Section 7.2 that authentication mechanisms such as BDOZ/SPDZ
+style MACs enforce a strictly weaker property of “cheating detec-
+tion” (Lemma 7.10).
+Fully and partially automated veriﬁcation. In Section 5 we de-
+velop a method for automatically computing the probability mass
+function (pmf) of Overture protocols in F2, that can be automati-
+cally queried to enforce hyperproperties of security. This method
+is perfectly accurate but has high complexity; we show this can
+be partially mitigated by conversion of protocols in F2 to strati-
+ﬁed Datalog which is amenable to HPC acceleration. Furthermore,
+in Section 7 we consider in detail how this automated technique
+can be used as a local automated tactic for proving security in ar-
+bitrarily large GMW circuits using conditional probabilistic inde-
+pendence as in [28] (Lemmas 7.4 and 7.3 and Theorem 7.6).
+1By metalanguage we mean a multi-stage aka metaprogramming language where
+code is a value, as in, e.g., MetaML [42].
+✓
+✓
+✓
+✓
+✓
+Haskell EDSL [34]
+✓
+✓
+✓
+✓
+✓
+MPC in SecreC [5]
+✓
+✓
+✓
+✓
+휆obliv [17]
+✓
+✓
+PSL [8]
+✓
+✓
+Lilac [28]
+Wys∗ [38]
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+Viaduct [2, 3]
+✓
+✓
+✓
+✓
+✓
+✓
+MPC in EasyCrypt [22]
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+Prelude/Overture
+Figure 1: Comparison of systems for veriﬁcation of MPC se-
+curity in PLs.
+1.2
+Related Work
+Our main focus is on PL design and automatedand semi-automated
+reasoning about security properties of low-level MPC protocols.
+Prior work has considered automated veriﬁcation of high-level
+protocolsand manual veriﬁcation of low-level protocols—butnone
+oﬀers the combination of automation and low-level support we
+consider. We summarize this comparison in Figure 1, with the caveat
+that works vary in the degree of development in each dimension.
+As mentioned above, several high-level languages have been de-
+veloped for writing MPC applications, and frequently exploit the
+connection between hyperproperties and MPC security. Previous
+work on analysis for the SecreC language [5, 11] is concerned with
+properties of complex MPC circuits, in particular a user-friendly
+speciﬁcation and automatedenforcement of declassiﬁcation bounds
+in programs that use MPC in subprograms. The Wys★ language
+[38], based on Wysteria [37], has similar goals and includes a trace-
+based semantics for reasoning about the interactions of MPC proto-
+cols. Their compiler also guarantees that underlying multi-threaded
+protocols enforce the single-threaded source language semantics.
+These two lines of work were focused on passive security. The
+Viaduct language [3] has a well-developed information ﬂow type
+system that automatically enforces both conﬁdentiality and integrity
+through hyperproperties such as robust declassiﬁcation, in addi-
+tion to rigorous compilation guarantees through orchestration [2].
+However, these high level languages lack probabilistic features and
+other abstractions of low-level protocols, the implementation and
+security of which are typically assumed as a selection of library
+components.
+Various related low-level languages with probabilistic features
+have also been developed. The 휆obliv language [17] uses a type
+system to automatically enforce so-called probabilistic trace oblivi-
+ousness. But similar to previous work on oblivious data structures
+[45], obliviousness is related to pure noninterference, not the re-
+laxed form related to passive MPC security. The Haskell-based se-
+curity type system in [34] enforces a version of noninterference
+that is sound for passive security, but does not verify the correct-
+ness of declassiﬁcations and does not consider malicious security.
+And properties of real/ideal passive and malicious security for a
+probabilistic language have been formulated in EasyCrypt [22]–
+though their proof methods, while mechanized, are fully manual,
+and their formulation of malicious security is not as clearly related
+to robust declassiﬁcation as is the one we present in Section 4.
+Program logics for probabilistic languages and speciﬁcally rea-
+soning about properties such as joint probabilistic independence is
+also important related work. Probabilistic Separation Logic (PSL)
+[8] develops a logical framework for reasoning about probabilis-
+tic independence (aka separation) in programs, and they consider
+several (hyper)properties, such as perfect secrecy of one-time-pads
+and indistinguishability in secret sharing, that are critical to MPC.
+However, their methods are manual, and don’t include conditional
+independence (separation). This latter issue has been addressed in
+Lilac [28]. The application of Lilac-style reasoning to MPC proto-
+cols has not previously been explored, as we do in Section 7.
+Our work also shares many ideas with probabilistic program-
+ming languages designed to perform (exact or approximate) statis-
+tical inference [4, 10, 13, 18, 23, 36, 39, 44]. Our setting, however,
+requires verifying properties beyond inference, including condi-
+tional statistical independence. Recent work by Li et al. [28] pro-
+poses a manual approach for proving such properties, but does not
+provide automation.

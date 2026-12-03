@@ -1,0 +1,125 @@
+I. INTRODUCTION
+The rapid development of cloud computing has led to an
+explosive growth in the number of cloud services, resulting in
+many services having identical or similar functionalities [1].
+There is a growing need for service providers to provide the
+most suitable service for users to meet customer demands.
+When there exist many candidate services for a user request,
+quality of service (QoS) is a commonly used metric to
+measure the performance of these services. QoS refers to non-
+functionality aspects of services [2]–[4] such as throughput,
+response time, and cost. It plays a crucial role in distinguishing
+similar services and helps users select the most appropriate
+one. However, in real-world scenarios, evaluating the QoS of
+This work is supported by the National Natural Science Foundation of
+China (No.62272001) and the Opening Foundation of State Key Laboratory
+of Cognitive Intelligence, iFLYTEK (COGOS-2023HE01).
+School of Computer Science and Technology
+Anhui University
+Hefei, Anhui, China.
+salmon1802li@gmail.com
+Yiwen Zhang
+School of Computer Science and Technology
+Anhui University
+Hefei, Anhui, China.
+zhangyiwen@ahu.edu.cn
+a large number of services on the client side is expensive and
+time-consuming due to the sheer scale. Additionally, most end
+users lack the expertise to do the evaluation [5]. Therefore, it
+is common for an end user is to predict the QoS values for
+an unknown service, and the QoS values are used to help the
+user find the most suitable service.
+The problem of QoS prediction is illustrated in Figure I. For
+the sets of web users (u1 ∼ u4) and services (s1 ∼ s4) exists a
+QoS matrix, in which each value corresponds to a user-service
+interaction. The matrix contains some known QoS values from
+historical user-service interactions, and our goal is to predict
+unknown QoS values (marked by “?”) using these known
+values, thereby recommending more suitable services to users.
+Many methods have been developed to predict the QoS values
+for a given user and service. Among them, collaborative
+filtering is the most widely used technique. It aim to accurately
+estimate unknown QoS values by learning from the QoS value
+matrix from historical user-service interactions. However, in
+practice, the historical QoS value matrix is often highly sparse
+[6] , as each user usually only interacted with a limited number
+of cloud services in the past. This data sparsity issue poses
+difficulty for many QoS prediction methods. Although many
+methods aim to mitigate this difficulty, it is still challenging
+to achieve ideal predictive performance.
+More recently, large language models (LLMs) [7], [8] have
+demonstrated remarkable performance in understanding and
+generating texts. LLMs have large capacity and are trained
+on vast amounts of data, enabling them to capture complex
+patterns in natural language with a long context. They have
+rapidly become powerful tools for various natural language
+processing tasks [9]–[13]. For the QoS prediction problem,
+each user and service has some specific attributes. For instance,
+users may have attributes such as its country of origin and
+the autonomous system it belongs to. Given that LLMs are
+capable of handling natural language with contextual infor-
+s1
+s2
+s3
+Internet
+u1
+u2
+u3
+s1
+s2
+s3
+s4
+s4
+u1
+?
+?
+u2
+?
+?
+u3
+?
+0.6
+?
+?
+u4
+?
+？
+?
+0.1
+u4
+web users and services
+QoS matrix
+FIGURE I: Illustration of the QoS prediction problem. A QoS matrix exists for sets of web users and services, and each
+elements of the matrix corresponds to a user-service interaction. A QoS prediction model aims to predict the value of unknown
+QoS values from the known QoS values from historical user-service interactions.
+mation, we claim that such capability can be used for QoS
+prediction task as well. In this paper, we propose to use natural
+language sentence to describe each user or service using their
+corresponding attributes. Those attributes contain information
+such as the proximity and type, which are potentially useful
+for QoS prediction. We then use state-of-the-art LLMs to
+extract the descriptive features of users and services from those
+sentences. This LLMs-based feature helps the QoS prediction
+model better understand and represent the latent features of
+users and services. It effectively mitigates the data sparsity
+issue, as the descriptive LLM features provide information that
+is complementary to the historical user-service interactions.
+Along with the historical QoS values, it helps the model to
+provide more reliable and effective service recommendations.
+We summarize our main contributions as the following:
+• To the best of our knowledge, we first introduce large lan-
+guage models for the web service recommendation task.
+We propose large language model aided QoS prediction
+(llmQoS), a novel approach that combines collaborative
+filtering and nature language processing, making use of
+both historical user-service interaction information and
+rich text feature from attributes of users and services. It
+can effectively mitigate the data sparsity issue inherent to
+the QoS prediction problem.
+• The proposed llmQoS model is robust and versatile. It can
+work with different LLMs, and can generalize to different
+collaborative filtering network architectures.
+• We show that llmQoS can predict QoS values accurately
+under different data sparsity levels. On the WSDream
+dataset, it outperforms several existing QoS prediction
+models consistently.

@@ -1,0 +1,51 @@
+INTRODUCTION
+Advances in language models are leading to chatbot interactions
+that can persist across multiple sessions, and refer back to previous
+user utterances [4, 52, 75, 76]. This use of long-term memory can
+help maintain relationships and build rapport [9, 10, 24], and can
+improve user experience in chatbot interactions such as in open-
+domain conversations [75, 76] or discussions of personal health and
+wellness [4, 31, 34]. Additionally, by giving more relevant responses
+[16, 61] or explicitly referencing past user utterances [34, 38, 39, 57],
+a chatbot could increase its social presence: the feeling that it is
+present in the conversation [8, 50, 57].
+While this could prove beneficial to users and improve user per-
+ceptions of the chatbot, it could also lead to feelings of privacy
+violations. This phenomenon is known as the Personalisation Pri-
+vacy Paradox [3], where there is a tension between collecting more
+user data to provide personalised services, and a user’s feeling of
+National University of Singapore
+Singapore
+intrusiveness leading to unwillingness to share their personal infor-
+mation. This trade-off could particularly be an issue when people
+are discussing their sensitive information [26][23, Art.9]. For ex-
+ample, people may be less willing to disclose socially undesirable
+behaviours due to embarrassment [68], and users of mHealth ser-
+vices have reported that concerns over use of their personal data
+can negatively impact service adoption and satisfaction [28].
+The Personalization Privacy Paradox may hold additional un-
+certainty when chatbot designers need to choose an appropriate
+referencing format given the range of styles available to them
+[13, 22, 71, 79]1. To explore this paradox, we investigated the level
+of social presence used when a chatbot references a user’s utter-
+ances, and its effect on both how privacy violating, and positively
+(e.g., intelligent, engaging) users perceived the chatbot. Specifically,
+we compared 3 referencing formats from low social presence (not
+explicitly referencing user utterances) to higher social presence
+(referencing user utterances either verbatim or via paraphrases).
+We conducted a between-subjects longitudinal study (𝑁 = 169)
+where participants talked to a chatbot about their dental flossing
+once a week for three weeks. Participants talked to a chatbot that
+either: (1-None) did not explicitly reference their previous week’s
+utterances, (2-Verbatim) referenced their previous week’s utter-
+ances verbatim (e.g.., “Last week you said “My teeth sometimes hurt
+when I floss””), or (3-Paraphrase) referenced their previous week’s
+utterances using paraphrases (e.g., “Last week you said that your
+teeth hurt”). Users found chatbots that explicitly referenced their
+past utterances more intelligent and engaging. However, explicitly
+referencing a user’s past utterances also lead to increased feelings
+of privacy violations. To gain further insights as to why users might
+have perceived chatbot referencing formats differently, we con-
+ducted semi-structured interviews (𝑁 = 15). Finally, we discuss
+implications and provide recommendations for chatbot designers
+when scripting interactions that reference user utterances.

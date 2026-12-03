@@ -1,0 +1,165 @@
+Introduction
+The advent of the 5G New Radio (NR) technology marked a shift in
+the telecommunications landscape, offering unprecedented speed
+and widespread connectivity to a vast array of devices [38]. With
+these developments, end-user expectations have surged, driven
+by the promise of higher bandwidth, lower latency, and impor-
+tantly, ubiquitous connectivity for fast-moving User Equipment
+(UE) through effective handovers (HOs). However, like any emerg-
+ing technology, the pace of real-world deployments does not in-
+stantly match the pace of innovation [32, 41], resulting in multiple
+generations of technology operated simultaneously to balance the
+trade-offs between OPEX/CAPEX and the stringent needs for high
+availability, reliability, and capacity. In this complex arena, HOs
+have become more intricate yet crucial for maintaining seamless
+connectivity.
+Prior works study the intricacies behind HO management [23,
+26, 52], yet the majority of them [13, 18, 23, 26, 27, 34, 36, 37, 42,
+43, 50–52] analyze HOs based on limited user-side measurement
+campaigns and, as such, are confined to specific mobility scenarios,
+geographic areas, or UE manufacturers. These limitations restrict
+the conclusions we can draw and underscore the need for a detailed,
+large-scale analysis that captures the complexity and heterogeneity
+behind real MNO deployments.
+The goal of this paper is to fill the existing gap by presenting the
+first, to our knowledge, countrywide analysis of mobility management,
+from the perspective of a top-tier Mobile Network Operator (MNO)
+in Europe.1 We have recorded all mobility events over a period of
+1To maintain the confidentiality of the operator, we are only able to disclose general
+location information for the study.
+Table 1: Dataset statistics.
+Value
+Area covered
+Country in Europe (300+ districts)
+# of cell sites
+24k+
+# of radio sectors
+350k+
+≈40M
+# of UEs measured
+1.7B+
+# handovers (daily)
+Measurement duration
+4 weeks (28 days)
+≈8 TB
+Trace size (daily)
+4 weeks at millisecond granularity, across the entire country. Our
+datasets (see Table 1) include all HOs and HO failures (HOFs) that
+occurred over the observed period, enabling the analysis of network
+dynamics at a crucial moment when – at the time of writing –
+all digital radio access technologies (RATs) developed during the
+last three decades are concurrently operational within the same
+network. We merge this data with: (𝑖) information from the MNO’s
+deployment, to study HO performance across its topology and
+supported RATs, (𝑖𝑖) device-specific information, to associate HOs
+and HOFs with specific UE types and manufacturers, and (𝑖𝑖𝑖) the
+data from the country’s official census office, to account for the
+geodemographic distribution of HOs across 300+ districts with
+various population density. At the time of the study, the MNO was
+just initiating its commercial 5G-Standalone (SA) deployment, so
+we measured only the 5G-Non-Standalone (NSA) deployment to
+avoid any early-stage issues with SA [29].
+To capture the complexity and heterogeneity behind the stud-
+ied network-side datasets, we define three main dimensions that
+significantly affect HOs and mobility management: (𝑖) the hetero-
+geneity of RATs in the MNO, namely 2G, 3G, 4G, and 5G,2 (𝑖𝑖) the
+heterogeneity of UEs, and (𝑖𝑖𝑖) the geodemographic diversity. We
+analyze the spatio-temporal dynamics of horizontal (intra-RAT),
+and vertical (inter-RAT) HOs, at the district-level and with msec
+granularity, and characterize their pattern across the country to
+identify regional trends. Furthermore, we dissect the impact of UE
+types (smartphones, M2M/IoT3 devices, low-tier feature phones)
+and manufacturers on HOs, HOFs, and mobility/performance met-
+rics. We also analyze the causes behind HOFs, using 3GPP-based
+and vendor-specific failure descriptions. Lastly, we leverage sta-
+tistical methods to model how the coexistence of multiple RATs
+affects HO performance, especially when UE connections are down-
+graded to older technologies (e.g., 2G, 3G). Below we present the
+key findings and contributions of this work.
+• Heterogeneity & Complexity of HOs (§4). In the MNO’s de-
+ployment, 5G sectors make up 8.4% while 4G accounts for 55%, with
+2G and 3G sectors covering the remaining ≈36% and handling 18%
+of user connectivity time. Despite this, older RATs carry only 5.23%
+of the uplink (UL) and 2.07% of the downlink (DL) data flowing
+through the network. Among all UEs, 59.1% are smartphones, pri-
+marily from Apple (54.8%) and Samsung (30.2%), from which 51.5%
+do not support 5G, relying instead on 4G. Additionally, over 32%
+of the UEs, mainly M2M/IoT devices and feature phones, support
+2The Second, Third, Fourth, and Fifth Generation networks, and their respective RATs,
+are henceforth referred as 2G, 3G, 4G, and 5G, respectively.
+3See Appendix C for the meaning of all abbreviations (e.g., M2M/IoT).
+only up to 3G. This blend of technologies highlights the challenges
+of phasing out older RATs, particularly in an environment where
+IoT manufacturers still rely on 3G/2G for devices with limited con-
+nectivity needs. Our geodemographic analysis points to a large
+disparity between the density of HOs in urban centers with larger
+population density (2.1M HOs per sq. km), and less populated rural
+areas (60 HOs per sq. km); in a network deployment that registers
+on average 13.1k HOs per sq. km.
+• HO Analysis (§5). Taking as a reference the HOs registered in
+the 4G EPC, approximately 94% of HOs are horizontal (between
+4G/5G-NSA radio sectors), complete within 90 ms (median of 43ms),
+and correspond to smartphone activity. M2M/IoT UEs and low-tier
+feature phones – accounting for >40% of the device population –
+share the remaining 6% of HOs. By investigating the top-5 smart-
+phone manufacturers (Apple, Samsung, Motorola, Google, Huawei),
+we discover similar patterns in terms of HOs (±10% of variation
+between them) and low HOF rates (Google exhibits -27% of HOFs
+w.r.t. other UEs, but with higher variability). Moreover, we find
+some smartphone manufacturers outside the top-5 (e.g., KVD) that
+exhibit higher HOF rates (up to +600% w.r.t. other UEs) and HO
+signaling (up to +293%).
+• HOF Analysis & Modeling (§6). Rural areas (with sparser de-
+ployments) experience 32.4% more HOFs during peak hours [7:00–
+8:00) than urban areas. Moreover, HOF rate is close to zero for
+the majority of the UEs; for the ones with high mobility metrics
+(>100 visited sectors, >100km radius of gyration), which are mostly
+smartphones (85%), HOF rate rises up to 0.4% (pct-75).
+Furthermore, we dissect the reasons why HOs fail by using
+1k+ 3GPP and vendor-specific descriptions that explain the causes.
+Interestingly, we find that 92% of the HOs in the entire country
+fail with solely 8 causes; and from the studied failures, 75% (0.03%)
+occur in HOs to 3G (2G), and 25% of them are due to an excessive
+load in the target sector (Cause #4). Moreover, we measure the
+duration of these 8 causes and highlight that the ones related to
+specific cancellations (Cause #1) and timeouts (Cause #8) require
+on average >2s to complete, reaching up to 10s in the latter case.
+On top of the previous analysis, we aim to unveil what network-
+related features correlate with HOFs. Specifically, we test whether
+the HO type (intra/inter-RAT) is a good predictor for the HOF rate.
+Statistical analysis verifies that, although they infrequently occur
+(only 6% of all HOs are to 2G/3G), HOs to 3G (2G) increase the HOF
+rate by 166% (915%) compared to HOs between the newer RATs
+(intra 4G/5G-NSA).
+Organization. The remainder of this paper is organized as follows.
+§2 covers relevant handover concepts, while §3 details the datasets
+and metrics used in our study. §4 introduces the three main axes of
+analysis that we use in the paper, and §5 shares insights on HOs
+based on these axes; §6 examines the impact and causes of HOFs.
+Additionally, §7 reviews related literature, providing context for
+our findings. Lastly, §8 and §9 discuss the study’s limitations and
+avenues for future work, and conclude with a summary of the main
+findings.
+UE
+Cell site 1
+Cell site 2
+Report
+Measurement
+& Reporting
+2
+Decision
+& Preparation
+5G
+5G
+3
+Execution
+4G
+4G
+3G
+3G
+2G
+2G
+1
+2
+3
+Figure 1: High-level description of HO procedure [6].

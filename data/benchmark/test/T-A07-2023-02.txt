@@ -1,0 +1,108 @@
+1 INTRODUCTION
+Body actions and head gestures have been introduced to VR
+systems as natural interfaces for interaction with virtual
+environments. One application of body action recognition is for
+WIP techniques [1], [2], in which the locomotion velocity,
+direction and actions are estimated from the tracking data
+captured from users using trackers and are mapped to virtual
+environments to generate virtual walking experiences. Body
+actions associated with WIP techniques typically include stepping
+in place, jogging in place, jumping and strafing, etc. The
+introduction of avatars for user body representation also requires
+J. Zhao and M. Shao contributed equally to this work.
+*e-mail: zhao.jingbo@cau.edu.cn
+†e-mail: wangyaojun@cau.edu.cn
+in-place body action recognition algorithms for WIP techniques
+when full-body tracking is not available for ordinary VR users to
+render avatar animation. For example, when a user is stepping in
+place, jogging in place or jumping, etc., correct animation clips
+have to be played on the avatar to reflect a user’s body
+movements based on the recognition results.
+Existing approaches to recognizing in-place body actions
+designed for WIP techniques often require specialized hardware
+and/or additional trackers, which typically include Kinect sensors
+for skeleton tracking [3], smart insoles that can detect foot
+pressure [4] and wearable sensors to track specific body joints [5],
+etc. However, many ordinary VR users only possess an HMD. The
+use of specialized hardware for body action recognition makes it
+less likely for VR designers and engineers to consider using body
+actions as interfaces for interaction experience in VR.
+Consequently, VR end-users would not have the opportunity to
+access body action interfaces.
+Head gesture recognition has been previously explored by
+several studies. It has been demonstrated that head gestures can be
+used for answering Yes/No questions in virtual environments [6]
+and for selection and browsing in augmented reality (AR) [7].
+However, existing work only considered recognizing head
+gestures using the tracking data from an HMD. No previous study
+considered a unified approach to recognizing body actions and
+head gestures using only head-tracking data from an HMD. This
+also potentially hinders the exploration of the use of body actions
+and head gestures for new interaction experiences in virtual
+environments and with avatars. On the other hand, if we intend to
+recognize in-place body actions using only head tracking data of
+an HMD, it is necessary to incorporate a mechanism to recognize
+head gestures. Otherwise, head movements, such as head tilting,
+are likely to be wrongly recognized as certain body actions (e.g.,
+head tilting left may be wrongly recognized as body strafing left,
+etc.).
+To tackle these problems, we proposed a unified 1-D CNN
+network that can recognize ten types of in-place body actions
+during walking and eight types of head gestures while standing
+still (see Figure 1 and Figure 2 below) using only head tracking
+data from an HMD. We considered this network a body action
+interface (head gestures included) and evaluated its utility and
+user preference through a virtual locomotion task, in which
+participants were asked to start their task by nodding their head,
+and avoid obstacles by jumping, squatting and strafing during in-
+place walking. To compare this body action interface, we ran the
+same locomotion experiment with a conventional Oculus touch
+controller interface as the control condition. Participants were
+asked to complete the same locomotion task using the buttons and
+the thumbstick on the controller interface to control an avatar’s
+movements for comparison.
+The goal of the present study is to propose an algorithm that can
+recognize body actions and head gestures using only head
+tracking data from an HMD and evaluate its utility and user
+preference through a user study. The primary contributions of the
+present study are two-fold:
+(1) We present a unified two-stream 1-D CNN network capable
+(a) Being idle
+(b) Stepping in place
+(c)
+Stepping forward
+(f)
+Strafing right
+(g) Squating down
+(h) Standing up
+(d) Stepping backward
+(e) Strafing left
+(i)
+Jumping
+(j)
+Jogging in place
+Figure 1: Definition of in-place body actions. Subfigures (a)-(j) show the in-place body actions that can be recognized by the two-stream 1-D
+CNN network.
+(a) Rotating left
+(b) Rotating right
+(c)
+Tilting up
+(f)
+Leaning right
+(g) Nodding
+(d)
+Tilting down
+(e) Leaning left
+(h) Shaking
+Figure 2: Definition of head gestures. Subfigures (a)-(h) show the head gestures that can be recognized by the two-stream 1-D CNN network.
+of recognizing ten types of in-place body actions and eight types
+of head gestures.
+(2) We present a virtual locomotion task that evaluated this 1-D
+CNN network as a body action interface in real-time and compare
+it to a conventional interface based on the Oculus touch controller.
+Apart from using this body action interface for interactive
+experiences in virtual environments, it can also be used for VR
+locomotion behavioral analysis. Interfaces that can recognize the
+type and the duration of body actions and head gestures performed
+by participants can be helpful tools for VR researchers. Without
+such interfaces, experimental data have to be manually analyzed.

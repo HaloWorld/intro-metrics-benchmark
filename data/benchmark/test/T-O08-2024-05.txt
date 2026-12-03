@@ -1,0 +1,87 @@
+Introduction
+Decision problems are seldom static. Foresighted planning requires us to assert
+some judgement or prediction of the future to ground the hypothesis space of our
+decisions. Fortunately, it is common for processes relevant for decision making
+to have a reasonable degree of predictability either in the form of trends or sea-
+sonality. Unfortunately, the dynamics of these processes tend to be stochastic,
+are often non-linear, potentially non-stationary, and have been observed insuﬃ-
+ciently for robust inference. This is a problem as the decision quality is typically
+quite sensitive to diﬀerences between predicted problem parameters and true
+problem parameters. A small prediction error can render a solution highly sub-
+optimal or even infeasible.
+The classical solution to this from the mathematical optimisation commu-
+nity has been robust optimisation. That is to ﬁnd a solution that has the best
+worst case realisation across a neighbourhood of problems deﬁned by an un-
+certainty set. Determining an appropriate contextual uncertainty set is at least
+as diﬃcult as the inference problem and is beyond the scope of this work, we
+assume we have a method which is suﬃcient for our coverage or regularisation
+needs. A more recent development that aims to tackle the sensitivity of pre-
+diction deﬁned optimisation is decision-focused learning. Instead of attempting
+to minimise some measure between the predicted and realised problem param-
+eters it aims to minimise the resulting decision loss. The learnt models reﬂect
+the underlying contextual sensitivity structure of the problem. The predictions
+eﬀectively trick the optimisation model into making more robust solutions given
+the sparsely observed contextual realisations.
+There are two key shortcomings with the decision-focused learning approach.
+It is computationally demanding as computing the gradients for decision losses
+requires diﬀerentiating through an arg min which typically requires at least one
+computation of an optimal solution. In this work we focus on convex optimisation
+problems for which we typically rely on diﬀerentiating the optimality conditions
+for gradient computation, but approximate gradient methods have even been
+developed for blackbox solvers for combinatorial problems [19]. Decision-focused
+learning therefore scales poorly with increasing levels of the computational dif-
+ﬁculty of optimisation problems. It will scale better for linear programs than
+quadratic programs, better for quadratic than semideﬁnite programs (SDP),
+better for SDP than integer and other non-convex problems.
+The prediction problem for optimisation is typically very high dimensional,
+as we need to predict the vectors and matrices that deﬁne an optimisation prob-
+lem. As observations are limited, this means we are necessarily dealing with a
+lot of empirical uncertainty on top of aleatoric uncertainty and are faced with a
+few-shot learning problem. While standard decision-focused learning ameliorates
+the sensitivity issue, it does not resolve it without having many observations in
+similar contexts. Even in data-rich cases the underlying aleatoric uncertainty
+means that predictions based on minimising empirical regret will overﬁt to ob-
+served realisations for a local context. A potential solution is taking the decision
+losses from the robust problem centred on the observation. In its classical form
+this exacerbates the computational issue as the robust counterpart of an optimi-
+sation problem is at best (with carefully designed uncertainty sets) in the same
+class of computational diﬃculty, but larger. In general, uncertainty sets have to
+be carefully designed to preserve tractability and robust counterparts usually
+belong to more computationally challenging problem families [5]. The nature of
+the decision problem may mean that we have insuﬃcient time to obtain a robust
+solution at test time.
+To address these shortcomings we propose a model which learns parameteri-
+sations for surrogate deterministic programs whose solutions approximate robust
+solutions. This means we have to separate the deterministic version of the pro-
+gram from the worst case problem. In the worst case problem we are trying to
+ﬁnd a combination of the worst case outcome and constraint violation for a given
+decision. It acts as a component of the robust decision loss function and thus
+does not have to be computed at test time. We interpret it as a regularisation
+method for decision-focused learning. In eﬀect, we are trying to solve the inverse
+problem of what parameters for a deterministic problem would achieve robust
+solutions for a given uncertainty set.
+We narrow our attention to uncertain convex QCQP. This research focus is
+motivated by two properties. The ﬁrst is that for strictly convex QCQPs the
+output in terms of parameters is continuous and thus subdiﬀerentiable every-
+where and diﬀerentiable almost everywhere. The second is that QCQPs may
+have optimal solutions in the interior of the feasible set and therefore the surro-
+gate models can either learn in the direction of the constraints or objective. In
+contrast, linear programs have outputs which are piecewise constant requiring
+some form of regularisation in the objective function for decision-focused learn-
+ing, for example a 2-norm on the decision vector [20] to compute meaningful
+gradients. This turns the problem into a second order cone program (SOCP),
+which is the complexity for robust linear programming with ellipsoidal uncer-
+tainty. Furthermore, the solution to a robust linear program may not be at a
+vertex meaning a linear surrogate will potentially have trouble approximating
+it, or in the case of ﬁxed constraints will not be able to approximate it at all. We
+are conﬁdent our approach can be extended to more general convex optimisation
+frameworks, but it is beyond the scope of this work. Since general QCQPs tend
+to be tackled with relaxations that reformulate them into SDP extending robust
+predict-and-optimise to uncertain SDPs is a promising future direction.
+The remainder of this work is structured as follows. Section 2 is a non-
+exhaustive overview of the prior work in decision-focused learning, robust convex
+optimisation, and online methods for QCQPs. Section 3 delineates the contribu-
+tion of this work by presenting the two layer approach for deterministic surro-
+gates and why it works. Section 4 presents synthetic experiments demonstrating
+the usefulness of learnt deterministic surrogates. The work is concluded with a
+discussion of potential applications, and future directions research in section 5.

@@ -1,0 +1,61 @@
+Introduction
+Plant counting is indispensable at nearly every critical stage of agricultural pro-
+duction, spanning from seed breeding [11], germination [26], cultivation [22,33,23],
+fertilization [2], pollination yield estimation [1], and harvesting [14]. Moreover, it
+plays a vital role in extracting plant characteristic growth and typical plant fea-
+tures such as the number of leaves [8], corn ears [22], and wheat spike [33] which
+can be utilized for yield prediction [1], seed quality testing [6], and verification
+of the impact of novel genes [31].
+However, traditional yield estimates are predominantly predicted manually,
+a process characterized by its time-consuming and labor-intensive nature, influ-
+enced by numerous subjective factors. Given these drawbacks, there is an urgent
+need for automatic plant counting to reduce human error, and provide more
+accurate and timely insights into agricultural productivity.
+Agricultural practitioners have tried to automate plant counting tasks over
+the past decade. Previously, distinguishing plants relied on color contrast [21],
+but it became challenging with obstructions or similar colors. Recently, deep
+learning-based methods eased this with segmentation [6] or detection [19] pipelines
+through Faster R-CNN [27] and fully convolutional networks (FCN) [20]. Al-
+though existing methods boost the performance of plant counting, they still
+encounter two challenges: 1) Arbitrary Direction: Since the images for plant
+counting are usually captured from a top-down perspective, the plants can be
+distributed in an arbitrary direction, like in the horizontal, vertical, diagonal
+or anti-diagonal direction. Extracting spatial features along the direction of
+plant distribution could facilitate counting. 2) High Resolution: Since high-
+resolution imagery is frequently used in modern plant phenotyping platforms
+such as UAVs (unmanned aerial vehicles), it is inefficient to model a long-term
+dependency for image patches.
+Following the breakthrough of Mamba [9], a state-of-the-art model integrat-
+ing selective scanning (S6), there has been a notable surge in leveraging State
+Space Models (SSMs) across diverse computer vision tasks [13,36,37]. Inspired
+by the fact that humans count objects in high-resolution images by doing se-
+quential scan following the direction of the plant distribution, Mamba serves as
+a potential resolution for counting plants efficiently and effectively.
+To explore the potential of plant counting tasks via SSMs, we propose Count-
+Mamba, a simple but effective model, to adapt Mamba for plant counting.
+CountMamba is formulated with three principal components. Specifically, the 1)
+Multi-directional State-Space Group (MSSG) performs with four parallel
+branches to extract features from various directions, with each branch consisting
+of stacked Horizontal State-Space Blocks (HSSBs), Vertical State-Space Blocks
+(VSSBs), Diagonal State-Space Blocks (DSSBs) and Anti-diagonal State-Space
+Blocks (ASSBs), respectively. Then, the 2) Global-local Adaptive Fusion
+aggregates the global features from MSSG adaptively in a sample-wise manner
+and employs an CNN branch to complement the global features with local in-
+formation. Finally, the 3) Counter and Normalizer are utilized to infer the
+number of plants based on the normalized count map. Through adaptively inte-
+grating local relationships and global information along appropriate directions,
+our CountMamba achieves competitive counting results on several plant count-
+ing tasks, including maize tassels counting, wheat ears counting, and sorghum
+head counting.
+Our contributions can be summarized as follows:
+– We propose CountMamba, a new model introducing the state space models
+to perform plant counting tasks effectively and efficiently.
+– We propose the Multi-directional State-Space Group that extracts features
+of patch sequences in various orders and boosts Mamba to adapt to plants
+distributed in any direction.
+– We propose the Global-Local Adaptive Fusion that adaptively aggregates lo-
+cal information and global information from appropriate directions to select
+informative features in a sample-wise manner.
+– Extensive experiments on various plant counting benchmarks demonstrate
+that our CountMamba can provide a powerful and promising backbone for
+plant counting.

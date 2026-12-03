@@ -1,0 +1,101 @@
+I. INTRODUCTION
+For complex cognitive analysis, intelligent robotic appli-
+cations increasingly rely on co-executing multiple deep neu-
+ral networks (DNNs), often for correlated tasks, known as
+multi-task inference [1]–[4]. These DNNs, each trained for
+a specific inference task, are often run simultaneously on
+resource-constrained robotic platforms. Examples include per-
+sonal robots that recognize sounds and places [5], autonomous
+vehicles that see the world from the front, side, and rear
+views [3], and home hubs that recognize emotions through
+both speech and facial expression [6], [7].
+One imminent challenge for performing multi-task inference
+in robotic systems is their strict resource and real-time con-
+straints [8]–[14]. As modern deep learning algorithms are no-
+toriously memory- and computation-hungry, it is challenging
+to deploy multiple DNNs on resource-constrained hardware
+platforms while satisfying strict real-time constraints. Weight
+sharing across deep neural networks is a class of newly
+developed methods for increasing drastically the efficiency
+of multi-task inference [5], [7], [15]–[18]. Memory usage
+can be reduced effectively as parameters are shared across
+DNNs, which is only possible when these DNNs are intended
+for correlated inference tasks. However, task correlation is
+commonplace as many DNNs in multi-task inference use the
+same input to infer distinct labels (single-input, multi-output)
+(SIMONet), merge complementary inputs to output a single
+label jointly (multi-input, single-output) (MISONet), or even
+a combination of both (multi-input, multi-output) (MIMONet).
+Intelligent robotic applications often face another challenge:
+environmental dynamics. Intelligent robots expect to effec-
+tively negotiate dynamic, unpredictable environments crowded
+with moving mechanical elements and objects. Environment-
+induced dynamics such as moving obstacles could easily trans-
+form the computing demand (e.g., new tasks) and structure of
+workloads (e.g., precedence constraints among tasks) during
+runtime, negatively impacting overall system performance.
+Existing solutions rely on runtime scheduling to cope with
+the changing environment and runtime variations [13], [14].
+However, as illustrated in Sec. II, the problem herein is
+rather challenging due to (i) dynamically changing workload
+(Sec. II-A), (ii) MIMONet architecture (Sec. II-B), (iii) asyn-
+chronous inference (Sec. II-C).
+To this end, we propose RED, a systematic real-time
+scheduling approach designed to enable multi-task DNN
+workloads in resource-constrained robotic systems that can
+adaptively handle environmental dynamics and satisfy real-
+time constraints (i.e., end-to-end deadline of an operation).
+The center of RED is a deadline-based scheduler leveraging
+an intermediate deadline assignment policy, which could ef-
+ficiently handle changing workloads and asynchronous infer-
+ence challenges. This scheduling framework also flexibly sup-
+ports MIMONet architecture (multi-input multi-output neural
+nets) [19] for memory-efficient deployment.
+Leveraging the MIMONet-driven scheduling framework
+mentioned above appears to be a feasible and practical solu-
+tion. However, a critical observation we had is that such a gen-
+eral scheduling framework does not consider the unique prop-
+erties of MIMONet and may yield suboptimal performance.
+Specifically, MIMONet features a weight-shared architecture
+which can be exploited to reduce computation overhead further
+but may introduce new runtime optimization challenges.
+To consider and exploit this feature unique to MIMONet,
+RED develops a novel workload refinement and reconstruction
+process to make the scheduling framework compatible with
+MIMONet and fully explore its efficiency. An on-demand
+synchronization is integrated with this scheduling framework
+aiming to improve the overall system performance by reducing
+synchronization overhead. We implemented RED on four
+embedded platforms pervasively used in robotic applications,
+including NVIDIA Jetson Nano, TX2, AGX Xavier, and
+AGX Orin, which exhibit different computing capabilities and
+architectural characteristics. We evaluate RED under a wide
+range of workloads and settings that navigation robots may
+experience.
+Our main contributions and results are as follows. 1) To
+the best of our knowledge, we are the first to enable the ef-
+fective execution of weight-shared DNNs with deadline-driven
+schedulers. 2) We designed RED, a unified system that enables
+efficient multi-task inference on resource-constrained robotic
+platforms, dealing with real-time constraints in dynamic en-
+vironments. This holds the potential for more advanced and
+efficient robotic applications in the future. 3) Our experimental
+results demonstrate:
+• On-device effectiveness: The RED demonstrates signifi-
+cantly lower deadline miss rates by 40.5%, providing an
+average of 24.7% reduction in response time and making a
+34.8% improvement in quality of experience as compared
+to the EDF baseline. (Refer to Sec. IV-B)
+• Practical usability: RED can be seamlessly integrated
+with widely-used robotic middleware ROS 2 and existing
+systems like NVIDIA IoT AI [20], requiring no extensive
+modifications. Compared to the EDF scheduler built upon
+ROS2, RED provides 32.7% less response time, and lower
+deadline miss rates by 67.3%. (Refer to Sec. IV-C)
+• Robust adaptability: RED is capable of automatic adap-
+tation to varying end-to-end deadline settings and diverse
+quality of experience requirements within acceptable ranges.
+(Refer to Sec. IV-D)
+• Low overhead: RED’s efficient design and implementation
+incurs low offline profiling overhead and runtime overhead.
+(Refer to Sec. IV-E)

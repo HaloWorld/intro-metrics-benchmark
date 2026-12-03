@@ -1,0 +1,61 @@
+I. INTRODUCTION
+The introduction of Generative AI (GAI) models has led
+to significant excitement in the computing education com-
+munity [1]–[10]. These generative models are typically pow-
+ered by large language models such as GPT-3 or Codex
+which are capable of producing code explanations [5], [6],
+[9] that have been rated as being better than peer-generated
+explanations [9]. In addition, these models can solve basic
+programming assignments [1], [7] and perform slightly worse
+than students on quizzes with multiple-choice questions [8].
+Understandably, these substantial and rapid advances in the
+performance of generative models are causing excitement
+Christine Kapp
+Computer & Information Sciences
+Temple University
+Philadelphia, PA
+christine.kapp@temple.edu
+Stephen MacNeil
+Computer & Information Sciences
+Temple University
+Philadelphia, PA
+stephen.macneil@temple.edu
+and consternation among students and instructors. A recent
+birds of a feather discussion at the SIGCSE conference [11]
+highlighted a few emerging concerns that educators have
+related to over-reliance, plagiarism, and other forms of misuse.
+These concerns have been echoed by position papers [7], [12],
+a working group [13], and an investigation into instructor
+perspectives [14]. However, these concerns only scratch the
+surface, there is an urgent need to understand students’ and
+instructors’ preferences about and what they want from these
+GAI tools so that future development and regulation can align
+with the values of these critical stakeholders.
+In this paper, we conduct an interview study with 18
+participants including both students (N=12) and instructors
+(N=6). The goal of this interview study is to better understand
+these two key stakeholders’ awareness of these models and
+their preferences about how these models should be used
+in computing education classrooms. We are particularly in-
+terested in what ways students and instructors envision the
+involvement of generative AI in computing education, both
+positively and negatively.
+In this paper, we investigate three research questions:
+RQ1: What preferences do instructors and students have
+regarding how Generative AI should be used in comput-
+ing education classes?
+RQ2: What concerns do instructors and students have re-
+garding the use of Generative AI in computing education?
+RQ3: What implications might Generative AI have on
+computing education curricula, pedagogy, and assessment
+methods?
+The results from our study suggest that students and in-
+structors believe computing course curricula and assessment
+methods should be updated to include GAI tools; however,
+there are important challenges which need to be addressed in
+order to use them successfully while reducing their potential
+harm to instructors and students alike. These results provide
+a timely and important snapshot of students’ and instructors’
+perspectives and preferences which can inform the design of
+pedagogies, tools, and policies that best align with students’
+preferences and needs.

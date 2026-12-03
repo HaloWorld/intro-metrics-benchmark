@@ -1,0 +1,64 @@
+I. INTRODUCTION
+In addition to the design of the harvester device itself,
+further crucial factors need to be considered in order to
+fully exploit energy harvesting potential in optimizing energy
+consumption when engineering low-power IoT systems and
+related applications in remote areas. These include primarily
+the implementation of an appropriate low-energy and long-
+range communication solutions, as the traditional solutions
+such as Bluetooth, ZigBee, and WiFi no longer satisfy the
+requirements of these type of applications. An adaptation
+of sensor measurement times and related transmission duty
+cycles, decreasing the amount of data to be sent, as well as
+forwarding it to edge or cloud computing nodes for processing
+and storage presents the further grand challenge. Modern IoT
+communication protocols such as Message Queue Telemetry
+Transport (MQTT) and Advanced Message Queuing Protocol
+(AMQP) also need to be supported for a seamless integration
+with edge and cloud computing systems. What is needed today
+is an integrated system of a wearable energy harvester IoT
+devices deployed in remote areas with an IoT/edge/cloud con-
+tinuum architecture. Such system needs innovation in various
+parts of the system to achieve a long-distance energy efficient
+sensor data transmission between resource constrained IoT end
+devices and an edge gateway, while leaving the storing and
+processing for more resource capable cloud computing.
+In this work, we experimentally evaluate the performance
+of a wearable IoT device with energy harvesting and its
+integration with edge/cloud computing. The energy harvest-
+ing IoT device is designed and developed for the farming
+application of combining precision livestock farming and IoT
+technologies, using farm animal locomotion as the energy
+source, with our own proof-of-concept kinetic energy harvester
+(KEH) first presented in [1]. We use integrate the device
+into an edge/cloud computing system, with the major novelty
+of operating the IoT device in remote areas, which has
+not been addressed before in the context of IoT/edge/cloud
+continuum. For the remote communication segment between
+the KEH device and the rest of the IoT edge/cloud system,
+we implement Long Range (LoRa) radio modules. Two LoRa
+modules were used, one module interfacing the KEH wearable
+device, which sends sensor data from the animal to the other
+module interfacing the edge gateway. We propose a simpler,
+open source gateway design, which eliminates the need for a
+traditional LoRa gateway solution - Long Range Wide Area
+Network (LoRaWAN) gateway, which is both proprietary and
+expensive. To this end, we propose a single-channel LoRa-
+MQTT gateway. The experiments performed both in the field
+at a dairy farm and a laboratory setting, show that the cow
+locomotion based KEH, can indeed be used to send messages
+to a distant gateway. These message are then forwarded to
+an (open source) MQTT broker running in the edge part of
+the system. The tasks of processing sensor data, which can
+be compute intensive and power consuming, are performed in
+the edge and cloud part of the system, interconnected using
+two widely adapted protocols MQTT and AMQP. To the best
+of our knowledge, this is the first work to address the remote
+IoT device with energy harvester and edge/cloud integration,
+with a variety of protocol solutions, all given as open source
+and fully reproducible.1
+The rest of the paper is organized as follows. Section II
+presents the related work. Section III describes the reference
+system architecture, and the integration with wearable KEH
+device. Section IV discusses the measurements. Finally, Sec-
+tion V concludes the paper.

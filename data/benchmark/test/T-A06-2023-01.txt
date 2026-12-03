@@ -1,0 +1,139 @@
+I. INTRODUCTION
+Bisimulation is a fundamental tool in computer science
+for abstraction and minimization, relating models by useful
+logical and dynamical properties [1]. Originally developed for
+concurrent processes in a non-quantitative setting [2], it has
+been extended to quantitative models such as, e.g., the notion
+of probabilistic bisimulation [3] closely related to ordinary
+lumpability for Markov chains [4]. Forward bisimulations
+relate states based on criteria that depend on their outgoing
+transitions (as opposed to backward bisimulations that depend
+on incoming ones, e.g., [5]). When applied to a dynamical
+system (DS), forward bisimulations preserve sums of val-
+ues of state variables. E.g., probabilistic bisimulation yields
+a quotient Markov process where each state represents an
+equivalence class preserving the sum of the probabilities of its
+members; forward bisimulation for reaction networks identiﬁes
+equivalence classes among the chemical species that preserve
+the total concentration [6], [7]; forward differential equiv-
+alence (FDE) for nonlinear ordinary differential equations
+(ODEs) relates variables preserving sums of their solutions [8].
+An attractive feature of bisimulation is that one can compute
+the largest bisimulation using partition reﬁnement, based on
+the pioneering solution for concurrent processes [9]. Partition
+reﬁnement algorithms start from an initial partition of vari-
+ables which is iteratively reﬁned (i.e., its blocks get split) until
+the partition is a bisimulation. Notably, initial partitions are
+useful to tune the reduction. For example, one can separate
+groups of variables according to given criteria to prevent that
+variables from different groups will be aggregated together.
+This makes bisimulation an effective approach for the mini-
+mization of complex DS, adding to cross-disciplinary methods
+originated in e.g., chemical and performance engineering [10],
+[11], control theory [12], and systems biology [13].
+Thus far, one can identify two common properties of
+existing forward bisimulations for DS: they preserve sums of
+state values, and the DS variables take real R values. There
+are, however, motivations to generalize this setting. A forward
+bisimulation for ODEs can be seen as a special case of linear
+lumping [10], a minimization achieved by a linear projection
+of the state space by a matrix that encodes the partition of state
+variables. However, one may be also interested in nonlinear
+lumpings where each state in the reduced model represents a
+nonlinear transformation of original variables [14].
+Another motivating question tackled in this paper is the gen-
+eralization of the domain on which the DS evolves. Forward
+bisimulation is not currently applicable to DS that evolve over
+ﬁnite domains. Consider, e.g., the DS
+x1(k + 1) = x2(k) ∨ x3(k)
+x2(k + 1) = x1(k) ∨ x3(k)
+(1)
+x3(k + 1) = ¬x3(k) ∧ (x1(k) ∨ x2(k))
+where variables x1, x2, and x3 are deﬁned over the Booleans
+B = {0, 1}, and k denotes discrete time. This is a Boolean net-
+work (BN), an established model of biological systems [15].
+Here we develop a more abstract notion of forward bisimu-
+lation, generalized forward bisimulation (GFB), for a DS over
+a (commutative) monoid. We show that this is a conservative
+extension with respect to the literature because we recover
+available notions of forward bisimulation for DS when the
+monoid is (R, +). However, it is more general. For example,
+over the monoid (B, ∨) one can prove that variables x1 and
+x2 in (1) are GFB equivalent, i.e., we can rewrite the model in
+terms of x1 ∨x2 and x3. Indeed, by computing the disjunction
+of the left- and right-hand-side of x1 and x2 in (1) we get
+x1(k+1)∨x2(k+1) = x2(k) ∨ x3(k) ∨ x1(k) ∨ x3(k)
+= x3(k) ∨ (x1(k) ∨ x2(k)).
+By using the derived variable x1,2 ≡ x1 ∨ x2, we get the
+GFB-reduced model
+x1,2(k + 1) = x3(k) ∨ x1,2(k)
+(2)
+x3(k + 1) = ¬x3(k) ∧ x1,2(k).
+This can be used in place of the original model if one is
+not interested in the individual values of x1 and x2, but only
+in their disjunction.
+Here we show that GFB satisﬁes desirable properties for
+bisimulations.
+1) Over any commutative monoid (M, ⊕), GFB charac-
+terizes ⊕-preserving reductions, in the sense that any
+DS with fewer state variables which coincides with ⊕-
+operations of original state variables must necessarily be
+the quotient of a GFB. This generalizes characterization
+results for Markov chains [3], chemical reaction net-
+works [16], and nonlinear ODEs [8]. Notably, our char-
+acterization result also covers the asymptotic dynamics,
+often of interest when analyzing DS (see, e.g., [17]). We
+show that GFB preserves all attractors, i.e., the states
+towards which the DS tends to evolve and remain.
+2) GFB can be computed by a partition reﬁnement algo-
+rithm. We develop a template algorithm which hinges
+on the computation of a formula whose decidability
+and complexity depend on the domain and the right-
+hand sides of the DS under study. In general, this can
+be undecidable. However, when the monoid is (R, +)
+our algorithm reduces to that for FDE for nonlinear
+ODEs [8], [16], [18]. Instead, when the domain is B,
+the problem corresponds to Boolean satisﬁability.
+3) For polynomial ODEs and monoid (R, ·), we obtain,
+to the best of our knowledge, the ﬁrst algorithm for
+nonlinear reduction in (randomized) polynomial time.
+4) GFB is effective in practice, both in terms of reduction
+power and of obtained analysis speed-ups.
+Previous results are essentially agnostic to whether the
+time evolution of the DS is continuous or discrete. More
+speciﬁcally, the criteria for probabilistic bisimulation [3] are
+the same for both continuous-time and discrete-time Markov
+chains. Similarly, FDE equivalently applies to both a nonlinear
+ODE system in the form ∂tx = f(x) (where ∂t denotes time
+derivative) and to a discrete-time nonlinear DS in the form
+x(k + 1) = f(x(k)). With GFB, instead, more care has to be
+taken because this verbatim correspondence does not hold any
+longer. For this reason, we ﬁrst develop GFB for discrete-time
+DS. Then, we consider continuous time by studying GFB for
+DS over the reals relating to, and extending, results for ODEs.
+Applications. Using a prototype implementation in the tool
+ERODE [19], we apply GFB to case studies from different do-
+mains. We consider Boolean and multi-valued networks [15],
+[20], where the latter allows for ﬁner degrees of activation
+than just 0/1 as in (1). These models are known to suffer
+from state-space explosion, making model reduction appealing
+(see, e.g., [21]). Two selected case studies from the literature
+showcase the physical intelligibility of GFB reductions, and a
+third one shows how GFB can enable the analysis of otherwise
+intractable BNs. In the three case studies, we show how
+initial partitions can be devised using domain knowledge.
+For example, we show how (B,∧) allows to identify and
+abstract away from distinct sub-models (biological pathways);
+we show how ﬁnite monoids and operations min and max
+allow studying full model (de)activation, meaning that we
+obtain reductions that track groups of components whose
+activation denote the (de)activation of different mechanisms of
+the model. We also perform a large-scale validation of GFB
+on 60 Boolean and multi-valued networks from established
+repositories (GinSim [22], BioModelsDB [23]). We show that
+default initial partitions can be synthesized automatically.
+We also show that GFB is useful due to its high reduction
+power and analysis speed-ups. We also consider real-valued
+DS. We study a case study of a higher-order Lotka-Volterra
+model [24], and we perform a large-scale validation on 72
+weighted networks from the Netzschleuder repository [25].

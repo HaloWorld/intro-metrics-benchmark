@@ -1,0 +1,64 @@
+Introduction
+With the information overload, recommender systems [14,31,34] have become one
+of the most useful information filtering engines for various online applications,
+such as e-commerce, advertising, and online videos. Among them, sequential
+recommender systems (SRS) [27,7,26] have become ever-increasingly prevalent
+due to their strengths in capturing dynamic user interests relative to traditional
+collaborative filtering approaches. Formerly, many efforts [10] have been devoted
+to designing sophisticated models to learn precise user and item embeddings in
+the SRS problem, including early traditional methods, e.g., matrix factorization
+combined with the Markov chain [21], and recently various advanced neural mod-
+els, including recurrent neural networks (RNNs), convolutional neural networks
+(CNNs), self-attentive models [13].
+Though achieving success, the recommendation performance is unsatisfac-
+tory due to the sparse interactions of items. Luckily, various content features
+related to each item can be obtained in the SRS tasks [9], such as each item’s
+image appearance and textual descriptions. In general, visual contents play a
+significant role in influencing user decisions. Toward integrating content features
+to empower the SRS task, researchers have proposed some attempts in previous
+works [10,33]. Nevertheless, we argue that these previous works only achieve lim-
+ited performance gains in mining content features for sequential recommendation
+due to ignoring the semantic difference in embeddings of item IDs and content
+features. The main reason behind item ID is that corresponding learned user and
+item embeddings could represent the implicit collaborative signals among users,
+e.g., co-occurrence patterns. In contrast, content features typically contain very
+specific descriptions of an item. In real applications, it is very common to find
+similar items in terms of content features within a session. With the existence of
+semantic relatedness, these high-quality content feature can be utilized in per-
+forming recommendations even without leveraging item ID as shown in Table 1.
+Nevertheless, these two aspects of embeddings reflect the user preference from
+different views.
+Based on the above analysis, we set the goal of absorbing the capacity of
+collaborative signals and semantic relatedness together by treating item IDs and
+content features as two modalities. However, simply concatenating these fea-
+tures didn’t improve performance in our tests as shown in Table 1, likely due to
+the challenge of aligning both modalities in a shared latent space, which restricts
+the system’s effectiveness. To illustrate this, we used t-SNE to visualize item em-
+beddings from ID-only and content-only recommendation methods, as displayed
+in Figure 1. The visualizations support our claim of a significant semantic gap
+between the embeddings of item IDs and content features. We assert that it’s
+essential to model not just the sequence dependencies within each modality but
+also the dependencies across modalities to fully grasp user interests.
+To that end, in this work, we propose an end-to-end two-stream architecture
+based on treating item IDs and content features as two modalities for sequential
+recommendations, refer to TSSR. The key idea behind the proposed model is a
+carefully designed hierarchical contrasting module for solving the issue of natural
+unaligned representations of item IDs and content features. Specifically, two lev-
+els of contrasting objectives, including coarse user-grained and fine item-grained
+terms, are proposed to align the representations of inter-modality. Besides, we
+introduce a two-stream encoder design, enabling not only sequence dependence
+on intra-modality but also item relationships of inter-modality to be well mod-
+eled, simultaneously. Due to comprehensively understanding user preferences via
+unifying collaborative signals and semantic signals, the TSSR naturally exhibits
+more accurate recommendations compared to previous approaches. We summa-
+rize the contributions as follows:
+– We highlight that unifying collaborative signals and semantic relatedness to-
+gether could benefit the SRS task, in which the most distinctive characteristic
+is to group ID category identity and content features as two modalities.
+– We propose TSSR, an end-to-end two-stream architecture for sequential rec-
+ommendation. To solve the key challenge, a novel hierarchical contrasting
+module is designed to alleviate the semantic gap across modalities.
+– We conduct extensive experiments on public datasets. The experimental re-
+sults show that the TSSR exhibits superior recommendation results com-
+pared to previous competitive baselines. We also report some useful insights
+to show the influence of the TSSR in the SRS task.

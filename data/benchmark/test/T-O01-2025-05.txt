@@ -1,0 +1,126 @@
+Introduction
+Memory errors, such as buffer overflows and use-after-free
+bugs, still continue to be the primary cause of security vul-
+nerabilities in software implemented in low-level program-
+ming languages such as C and C++ [8, 34]. Many different
+tools and techniques have been proposed to defend against
+memory errors both in software and hardware [4, 6, 13–
+16, 28, 29, 35, 36, 38, 40, 46, 47, 53, 54, 56]. Existing state-of-
+the-art tools have inherent trade-offs, especially concerning
+performance, security, and binary compatibility. Some tools
+(e.g., [6, 14, 38, 47]) are primarily designed for software test-
+ing rather than security. Others (e.g. [4, 16, 40]) are primarily
+designed for security hardening—i.e., to prevent a proactive
+attacker from exploiting memory errors.
+For program hardening under adversarial attacker mod-
+els, the key trade-off is bypass resistance—i.e., how easily a
+proactive attacker (who is aware that the program is hard-
+ened) can adapt their attack to bypass the defense? Many
+existing tools have poor resistance. For example, bug de-
+tection tools based on memory poisoning, such as Address-
+Sanitizer (ASAN) [47] and Valgrind [38], famously do not
+track pointer origins (a.k.a., pointer provenance [33]). While
+this does achieve good compatibility, it nevertheless allows
+attackers to construct seemingly valid pointers to out-of-
+bounds objects [16]—effectively bypassing the defense.
+Recently, several entropy-based memory safety solutions,
+based on pointer tagging, authentication, or encryption, have
+been proposed—offering improved bypass resistance. One
+common idea is to attach a Pointer Authentication Code (PAC,
+e.g., PACMem [29]) or tag (e.g., HeapCheck [46]) to each
+pointer. The tag typically resides in the upper pointer bits.
+Another related idea is (𝐶3) [28], which partially encrypts an
+encoded pointer value, rather than using separate authentica-
+tion codes/tags. The encryption hardens against tampering of
+the relationship between pointers and the underlying object.
+RedFat
+DieHard
+DieHarder
+HeapCheck
+PACMem
+C
+3
+FRP
+Figure 1. Entropy for each defense. More entropy = better.
+Being based on hardware extensions, these solutions tend
+to achieve good binary compatibility and low performance
+overheads. For security, we can classify these solutions as
+entropy-based defenses, since an attacker must determine a
+(randomized) tag or encrypted value in order to successfully
+bypass the defense. Assuming the defense is well designed,
+the attacker will have no better method other than to guess
+the correct value, and an incorrect guess will lead to imme-
+diate program termination. Each of PACMem, HeapCheck,
+and 𝐶3 use 24 bits of entropy.
+Entropy-based defenses rely on the difficulty for an at-
+tacker to guess the correct value. However, practical attacks
+are still feasible when the entropy is low (e.g., 24 bits) and
+the key assumption (that an attacker can only make a sin-
+gle incorrect guess) does not hold—allowing the attacker
+to “brute force” the required value. For example, it is not
+uncommon for programs to be configured to automatically
+restart after a crash, e.g., a network server may automatically
+restart in order to minimize service disruption. Alternatively,
+there may be multiple vulnerable servers on a given network.
+Such configurations effectively grant the attacker multiple
+attempts [1]. Another attack vector is side channels, such as
+speculative execution [27], which allow the attacker to test
+values without causing program termination. This approach
+has been proven effective against ARM pointer authentica-
+tion (PAC) [42]. Finally, well-known exploitation techniques
+(e.g., heap spray) can further weaken the defense.
+In this paper, we propose a new (hardware-based) memory
+error defense that is designed to maximize entropy, hence
+maximizing bypass resistance. Our approach is based on a
+simple observation that most (binary) software is agnostic to
+the underlying pointer encoding—provided that core pointer
+operations (arithmetic, difference, comparison, dereference,
+etc.) implement the expected semantics. We design a new
+encoding that represents pointers as cryptographically secure
+random numbers, ensuring that two pointers to different ob-
+jects will have: (i) bit patterns with no predictable relation
+to each other; and (ii) no predictable relation to the underly-
+ing address(es) in memory. For existing x86_64 binary code,
+we show a baseline entropy of 52 bits can be supported
+under conservative assumptions, offering robust memory
+error protection with significantly stronger resistance to
+bypass attacks (∼251 attack attempts required versus ∼8M).
+The high degree of randomization provides a much stronger
+resistance against forgeability, i.e., the ability to construct
+invalid pointer values that fool the defense. Under relaxed
+assumptions, the effective entropy is further improved up
+to the full 64 bits. Our approach is illustrated in Figure 1.
+Here, each colored inner box represents the position and
+scale of the bits that the attacker must guess to bypass the
+corresponding defense. Our example models 60 bits of ran-
+domization, offering very strong resistance against brute
+force-style attacks.
+We prototype a FRP implementation for heap objects,
+including a software implementation (BlueFat) to test bi-
+nary compatibility and security, and a hardware simulation
+(GreenFat) to test performance. We show that FRP offers
+very strong resistance to memory errors for dynamically
+allocated memory (malloc/free), including object bounds
+errors and use-after-free. We also show that, despite using
+a radically different pointer encoding, FRP is compatible
+with existing x86_64 binary code without the need for re-
+compilation. In fact, the binary software is unaware that a
+memory error defense has even been applied, i.e., our de-
+sign is fully transparent. We also present (GreenFat) as a
+proof-of-concept hardware simulation of FRP, achieving an
+overhead (<4%)—within an acceptable range for many use
+cases. In summary, the main contributions of this paper are:
+• We propose a new heap pointer encoding that is (1) decou-
+pled from the machine addresses, and (2) fully randomized.
+The high degree of randomization hardens against mem-
+ory errors and brute-force style bypass attacks, providing
+capability-like protection under a probabilistic guarantee.
+• We show that the FRP design is both efficient and compat-
+ible with existing x86_64 binary code.
+• We have implemented FRP in software (BlueFat) and a
+hardware simulation (GreenFat). We show FRP offers
+strong memory safety (spatial and temporal), bypass resis-
+tance against strong attackers, and high compatibility.
+Open Source Release
+The software implementation (BlueFat) is available at:
+• https://github.com/GJDuck/BlueFat

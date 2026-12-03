@@ -1,0 +1,115 @@
+Introduction
+Long-term time-series forecasting (LTSF) is essential in various
+tasks across diverse fields, such as weather forecasting, anomaly de-
+tection, and resource planning in energy, agriculture, industry, and
+defense. Although numerous approaches have been developed for
+LTSF, they typically can achieve only one or two desired properties
+such as capturing long-term dependencies in multivariate time series
+(MTS), linear scalability in the amount of model parameters with
+respect to data, and computational efficiency or applicability in edge
+computing. It is still challenging to achieve these desirable properties
+simultaneously.
+Capturing long-term dependencies, which are generally abundant
+in MTS data, is pivotal to LTSF. While linear models such as DLin-
+ear [34] and TiDE [6] achieve competitive performance with linear
+complexity and scalability, with accuracy on par with Transformer-
+based models, they usually rely on MLPs and linear projections that
+may not well capture long-range correlations [4]. Transformer-based
+models such as iTransformer [21], PatchTST [23], and Crossformer
+[36] have a strong ability to capture long-range dependencies and
+superior performance in LTSF accuracy, thanks to the self-attention
+mechanisms in Transformers [28]. However, they typically suffer
+from the quadratic complexity [6], limiting their scalability and ap-
+plicability, e.g., in edge computing.
+∗ Email: atikahamed@uky.edu
+∗∗ Email: qiang.cheng@uky.edu, Corresponding Author.
+Recently, state-space models (SSMs) [10, 11, 12, 13, 25] have
+emerged as powerful engines for sequence-based inference and have
+attracted growing research interest. These models are capable of
+inferring over very long sequences and exhibit distinctive proper-
+ties, including the ability to capture long-range correlations with lin-
+ear complexity and context-aware selectivity with hidden attention
+mechanisms [11, 2]. SSMs have demonstrated great potential in var-
+ious domains, including genomics [11], tabular learning [1], graph
+data [3], and images [22], yet they remain unexplored for LTSF.
+The under-utilization of SSMs in LTSF can be attributed to two
+main reasons. First, highly content- and context-selective SSMs have
+only been recently developed [11]. Second, and more importantly, ef-
+fectively representing the context in time series data remains a chal-
+lenge. Many Transformer-based models, such as Autoformer [29]
+and Informer [37], regard each observation as a token in a sequence,
+while more recent models like PatchTST [23] and iTransformer [21]
+leverage patches of the time series as tokens. However, our empirical
+experiments on real-world MTS data suggest that directly utilizing
+SSMs for LTSF by using either observations or patches as tokens
+could hardly achieve performance comparable to Transformer-based
+models. Considering the particular characteristics of MTS data, it is
+essential to extract more salient contextual cues tailored to SSMs.
+MTS data typically have many channels with each variate corre-
+sponding to a channel. Many models, such as Informer [37], FED-
+former [38], and Autoformer [29], handle MTS data to extract use-
+ful representations in a channel-mixing way, where the MTS input
+is treated as a two-dimensional matrix whose size is the number of
+channels multiplied by the length of history. Nonetheless, recently a
+few works such as PatchTST [23] and TiDE [6] have shown that a
+channel-independence way for handling MTS may achieve state-of-
+the-art (SOTA) accuracy, where each channel is input to the model as
+a one-dimensional vector independent of the other channels. We be-
+lieve that these two ways of handling LTSF need to be adopted as per
+the characteristics of the MTS data, rather than using a one-size-fits-
+all approach. When there are strong between-channel correlations,
+channel mixing usually can help capture such dependencies; other-
+wise, channel independence is a more sensible choice. Therefore, it is
+necessary to design a unified architecture applicable to both channel-
+mixing and channel-independence scenarios.
+Moreover, time series data exhibit a unique property – Tempo-
+ral relations are largely preserved after downsampling into two sub-
+sequences. Few methods such as Scinet [19] have explored this prop-
+erty in designing their models; however, it is under-utilized in other
+approaches. Due to the high redundancy of MTS values at consecu-
+tive time points, directly using time points as tokens may have redun-
+dant values obscure context-based selection and, more importantly,
+overlook long-range dependencies. Rather than relying on individual
+time points, using patches may provide contextual clues within each
+time window of a patch length. However, a pre-defined small patch
+length only provides contexts at a fixed temporal or frequency reso-
+lution, whereas long-range contexts may span different patches. To
+best capture long-range dependencies, it is sensible to supply multi-
+scale contexts and, at each scale, automatically produce global-level
+tokens as contexts similar to iTransformer [21] that tokenizes the
+whole look-back window. Further, while models like Transformer
+and the selective SSMs [11] have the ability to select sub-token con-
+tents, such ability is limited in the channel-independence case, for
+which local contexts need to be enhanced when leveraging SSMs for
+LTSF.
+In this paper, we introduce a novel approach that effectively cap-
+tures long-range dependencies in time series data by providing rich
+multi-scale contexts and particularly enhancing local contexts in the
+channel-independence situation. Our model, built upon a selective
+scan SSM called Mamba [11], serves as a core inference engine with
+a strong ability to capture long-range dependencies in MTS data
+while maintaining linear scalability and small memory footprints.
+The proposed model exploits the unique property of time series data
+in a bottom-up manner by producing contextual cues at two scales
+through consecutive resolution reduction or downsampling using lin-
+ear mapping. The first level operates at a high resolution, while the
+second level works at a low resolution. At each level, we employ two
+Mamba modules to glean contextual cues from global perspectives
+for the channel-mixing case and from both global and local perspec-
+tives for the channel-independence case.
+In summary, our major contributions are threefold:
+• We develop an innovative model called TimeMachine that is the
+first to leverage purely SSM modules to capture long-term depen-
+dencies in multivariate time series data for context-aware predic-
+tion, with linear scalability and small memory footprints superior
+or comparable to linear models.
+• Our model constitutes an innovative architecture that unifies the
+handling of channel-mixing and channel-independence situations
+with four SSM modules, exploiting potential between-channel
+correlations. Moreover, our model can effectively select contents
+for prediction against global and local contextual information, at
+different scales in the MTS data.
+• Experimentally, TimeMachine achieves superior performance in
+prediction accuracy, scalability, and memory efficiency. We exten-
+sively validate the model using standard benchmark datasets and
+perform rigorous ablation studies to demonstrate its effectiveness.

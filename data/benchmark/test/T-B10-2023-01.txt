@@ -1,0 +1,197 @@
+Introduction
+Suppose that Alice is planning an upcoming trip to Hawaii and she just types “Hawaii resort” in
+a search engine. Once she presses the return key, the search engine will provide a list of related
+websites, among which several websites have a small “Ad” tag next to them to indicate that they
+are sponsored results. We will refer to such websites as advertisers. If Alice clicks on a sponsored
+result, the advertiser would pay the search engine, where the amount depends on its bid for the
+keywords among other factors. This is one of many scenarios of online advertising, which contributes
+hundreds of billions of US dollars to the annual revenue of major IT companies.
+Online advertising presents many unique challenges, each of which has led to a long line of
+research. For example, the search engine must decide which advertiser shall be returned to a search
+query without knowing what search queries may come next. The essence of this online decision-
+making problem is captured by Online Bipartite Matching, which amazingly was introduced by
+Karp, Vazirani, and Vazirani [22] well before online advertising even existed. To see the connection,
+consider the advertisers and search queries as vertices on the two sides of a bipartite graph. The
+advertisers are known from the beginning and we call them oﬄine vertices. The search queries
+come one by one and we call them online vertices. The algorithm needs to decide how to match
+each online vertex on its arrival, with the goal of maximizing the matching size. We measure an
+algorithm by the worst-case ratio of its expected matching size to the size of the optimal matching
+in hindsight, a.k.a., the competitive ratio.
+Readers may notice a disparity, however, if they compare our example scenario of online adver-
+tising with the Online Bipartite Matching problem. In online advertising, the search engine cannot
+control whether a user clicks on the ad or not. The best that a search engine could do is to estimate
+how likely the user will click, based on the keywords and the information it gathers about the user.
+To this end, an attempt to match an online vertex to an oﬄine neighbor only succeeds with some
+probability, rather than with certainty like in Online Bipartite Matching. Because of this disparity,
+Mehta and Panigrahi [25] proposed Online Matching with Stochastic Rewards, extending Online
+Bipartite Matching by associating the edges with success probabilities.
+Much progress has been made in Online Matching with Stochastic Rewards in the last decade.
+Most related to this paper is the work of Huang and Zhang [17], who successfully applied the online
+primal-dual framework to this problem. Their analysis of the Stochastic Balance algorithm, which
+matches each online vertex to a neighbor that has been matched the least number of times so far,
+yielded the best competitive ratios to date. Conceptually, they found that the Matching Linear
+Program (LP) is not expressive enough for an online primal-dual analysis of this problem, and
+instead one could consider the Conﬁguration LP.
+There are still unanswered questions, however, that cast some doubt on the usefulness of the
+Conﬁguration LP. For instance, Mehta and Panigrahi [25] showed that the Ranking algorithm,
+which randomly ranks the oﬄine vertices at the beginning and matches each online vertex to
+the neighbor with the highest rank, is another competitive algorithm for Online Matching with
+Stochastic Rewards. However, Huang and Zhang [17] failed to oﬀer any non-trivial competitive
+analysis for the Ranking algorithm using the online primal-dual analysis with Conﬁguration LP.
+Moreover, Goyal and Udwani [13] introduced an alternative benchmark, which we will refer to as
+the stochastic benchmark (see Section 2 for details). They proved that the competitive ratios of
+both Stochastic Balance and Ranking would be strictly larger if they were compared against the
+stochastic benchmark. To do so, they designed a Path-based LP which is completely diﬀerent than
+the Conﬁguration LP. Can we reproduce or even improve these results by further developing the
+theory of online primal-dual with Conﬁguration LP?
+1.1
+Our Results
+Our ﬁrst contribution is an online primal-dual analysis of Ranking based on the Conﬁguration
+LP, improving the competitive ratio of Ranking from 0.534 to 0.572. To present the technical
+novelty that enables this analysis, we need to ﬁrst explain the intuition behind the usefulness of
+the Conﬁguration LP in an online primal-dual analysis compared to the simple Matching LP. The
+essence of an online primal-dual analysis is to design an appropriate gain-splitting rule. When the
+algorithm matches an online vertex v to an oﬄine neighbor u and increases the expected objective
+accordingly by success probability puv, imagine that we further split the gain of puv between its
+two vertices u and v. We need the gain splitting rule to satisfy some LP-dependent conditions
+which essentially say that the total expected gain of neighboring vertices are suﬃciently large.
+More precisely, if we use the Matching LP, the condition is:
+␂
+␃
+␂
+␃
+puv · E
+gain of u
++ E
+gain of v
+≥ Γ · puv ,
+(1)
+where Γ is the competitive ratio that we seek to prove for the algorithm.
+By contrast, if we use the Conﬁguration LP, the critical condition no longer considers just a
+single edge (u, v). Instead, it examines an oﬄine vertex u and a subset of neighbors S whose success
+probabilities sum to about 1, and requires that:
+␂
+␃
+␂
+␃
+E
+gain of u
++
+E
+gain of v
+≥ Γ .
+(2)
+v∈S
+In other words, the conﬁguration LP only needs an amortized version of Eqn. (1), which sums
+over v ∈ S. Even if Eqn. (1) fails in the worst-case scenario with respect to (w.r.t.) an oﬄine
+vertex u and a single neighbor v, Eqn. (2) may still hold if such worst-case cannot happen to all
+v ∈ S at the same time. Note that, however, to use the power of the weaker condition, we need to
+characterize the joint matching outcome of u and a subset of neighbors S, rather than doing so for
+each v ∈ S separately. Huang and Zhang [17] gave such a characterization for Stochastic Balance.
+This paper ﬁnds that even the joint matching outcome of u and S is insuﬃcient for getting a
+useful characterization of the worst-case scenario of Eqn. (2) w.r.t. Ranking. Instead, we consider
+the joint outcome of u and all its neighbors, including those outside S. Characterizing the entire
+neighborhood’s matching outcome may seem counter-intuitive a priori, which may be why Huang
+and Zhang [17] failed to get a non-trivial competitive ratio for Ranking. The characterization and
+the new approach in general may be useful for other online matching problems whose oﬄine vertices
+can be matched more than once, e.g., the AdWords problem [26].
+Our second contribution is a new Stochastic Conﬁguration LP, which we design to bound the
+stochastic benchmark of Goyal and Udwani [13]. The stochastic benchmark refers to the best
+objective achievable by an algorithm which knows the graph and the edges’ success probabilities
+but not the realization of edge successes and failures, and which still needs to match online vertices
+by their arrival order. It is natural to consider LPs whose decision variables depend on the observed
+edge successes and failures to capture the stochastic benchmark. This is the approach of Goyal and
+Udwani [13], who referred to the observed edge successes and failures as a sample path and gave a
+Path-based LP. Their LP is huge, however, because the number of sample paths is exponential in
+the number of edges by deﬁnition. Further, compared to the Matching and Conﬁguration LPs, the
+Path-based LP has an extra set of consistency constraints: if a sample path is a sub-path of another
+sample path, then the relevant matching outcome must be consistent. These constraints lead to new
+dual variables that are outside the scope of existing gain-splitting methods. Goyal and Udwani [13]
+still found a canonical gain-splitting rule and suﬃcient conditions for proving competitive ratios
+for Ranking and Stochastic Balance, but their conditions do not correspond to the constraints of
+Path-based LP’s dual. Therefore, it is unclear how to apply their approach to other problems.
+We use a diﬀerent strategy to design Stochastic Conﬁguration LP for the stochastic benchmark.
+Instead of using variables xuS for the probability an oﬄine vertex u is matched to a subset of online
+vertices S as in the Conﬁguration LP, we consider variables yuS that represents the probability an
+oﬄine vertex u would be matched to subset S if all matches to u failed. The size of the Stochastic
+Conﬁguration LP is therefore exponential only in the number of vertices, like the original Conﬁg-
+uration LP. Further, these variables implicitly capture the consistency requirements and therefore
+no additional consistency constraints are needed. As a result, the online primal dual analysis can
+directly work with the (approximate) dual constraints. Compared to condition (2) given by the
+Conﬁguration LP, the condition w.r.t. the stochastic variant scales the gains of online vertices and
+the competitive ratio on the right-hand-side by some multipliers smaller than 1, with the multiplier
+of competitive ratio being smaller. Hence, the resulting condition is indeed easier to satisfy.
+Using the Stochastic Conﬁguration LP, we improved the competitive ratios of Stochastic Balance
+w.r.t. the stochastic benchmark from 0.596 to 0.611 when the success probabilities are inﬁnitesimal,
+Table 1: Summary of Results. The non-stochastic and stochastic benchmarks are denoted as OPT
+and S-OPT respectively. The results for Stochastic Balance apply to inﬁnitesimal success probabil-
+ities. We round the competitive ratios down to the third digit after the decimal point.
+OPT
+S-OPT
+0.534 [25] → 0.572
+1 − 1
+Ranking (Equal Prob.)
+e ≈ 0.632 [13]
+→ 0.613
+Stochastic Balance (Equal Prob.)
+0.576 [17]
+0.596 [13]
+→ 0.611
+Stochastic Balance (General)
+0.572 [17]
+0.596 [13]
+and to 0.613 if the success probabilities are further equal.45 We also reproduce the optimal 1 − 1
+e
+competitive ratio of Ranking w.r.t. the stochastic benchmark.
+1.2
+Related Works
+Our analyses follow the (randomized) online primal dual framework by Devanur, Jain, and Klein-
+berg [7], who were inspired by Birnbaum and Mathieu [2] and Goel and Mehta [12].
+An online advertising platform’s objective is rarely as simple as maximizing the matching size.
+For instance, advertisers usually have diﬀerent values for diﬀerent keywords. Hence, the literature
+has subsequently introduced many variants of the original Online Bipartite Matching problem by
+Karp et al. [22]. Aggarwal et al. [1] generalized Ranking and the optimal 1 − 1
+e competitive ratio to
+the (oﬄine) vertex-weighted problem. Feldman et al. [9] considered the edge-weighted problem with
+free disposal, and gave a 1 − 1
+e competitive algorithm assuming large capacities of oﬄine vertices;
+see also Devanur et al. [5] for an online primal dual version of this result. Their algorithm may be
+viewed as a generalization of the Balance algorithm for unweighted matching by Kalyanasundaram
+and Pruh [20], which also inspired the Stochastic Balance algorithm by Mehta and Panigrahi [25]
+for Online Matching with Stochastic Rewards. Recently, Fahrbach et al .[8] gave the ﬁrst algorithm
+that is strictly better than 1
+2-competitive for the edge-weighted problem without large-capacity
+assumption. The ratio was later improved independently to 0.509 by Shin and An [27], to 0.519 by
+Gao et al. [11], and to 0.536 by Blanc and Charikar [3]. Another important variant is the AdWords
+problem by Mehta et al. [26], where each oﬄine vertex may be matched multiple times and has a
+budget-additive valuation. Under a small bid assumption, Mehta et al. [26] gave an optimal 1 − 1
+e
+competitive algorithm. See also Buchbinder, Jain, and Naor [4] for an online primal dual analysis of
+this algorithm, and Devanur and Jain [6] for a generalization called Online Matching with Concave
+Returns. Huang, Zhang, and Zhang [18] recently broke the 1
+2 barrier for AdWords with general
+bids and gave a 0.501-competitive algorithm, using an approach similar to Fahrbach et al. [8]. A
+recent line of results [23,29,30] studied budget-oblivious algorithms for AdWords, whose allocation
+policies do not depend on the budgets of oﬄine vertices.
+Besides the stochastic edge successes and failures in Online Matching with Stochastic Rewards,
+the literature has also studied other stochastic models of online matching problems. Mahdian and
+Yan [24] and Karande, Mehta, and Tripathi [21] independently showed that Ranking is strictly
+better than 1 − 1
+e competitive if online vertices arrive by random order. Huang et al. [16] ex-
+tended this result to the vertex-weighted problem, which was further improved upon by Jin and
+Williamson [19]. The problem with stochastically generated graphs was ﬁrst studied by Feldman et
+4 We remark that the competitive ratio of Goyal and Udwani [13] holds for the optimal value of the Path-based LP,
+which may be strictly larger than the optimal value of our Stochastic Conﬁguration LP in some cases. Nevertheless,
+both LPs’ optimal values upper bound the stochastic benchmark.
+5 We thank an anonymous reviewer for pointing out that a preliminary arXiv version (v5) of [13] claims a competitive
+ratio of 0.605 for the general inﬁnitesimal case without proof. Nevertheless, our bound is also larger than that.
+al. [10], who named it Online Stochastic Matching. We also refer readers to the most recent works
+on this problem by Huang and Shu [14], Huang, Shu, and Yan [15], and Tang, Wu, and Wu [28].
+1.3
+Paper Outline
+Section 2 presents a formal deﬁnition of online matching with stochastic rewards, the benchmarks
+we will compare against, and existing linear programs and algorithms. Section 3 introduces our new
+stochastic Conﬁguration LPs, and their properties. Section 4 shows the online primal-dual analyses
+of Ranking. Finally, our results for Stochastic Balance are presented in Appendix A because of page
+limitation and the fact that the improvements mainly come from a combination of the structural
+lemmas by Huang and Zhang [17] and the new stochastic Conﬁguration LP proposed in this paper.

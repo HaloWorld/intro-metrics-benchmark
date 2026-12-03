@@ -1,0 +1,98 @@
+I. Introduction
+The numerical solution of sparse linear systems is a
+cornerstone problem in scientiﬁc computing, with applica-
+tions encompassing structural analysis, circuit simulation,
+ﬂuid dynamics, and machine learning. Historically, such
+computations have relied on the IEEE 754 ﬂoating-point
+standard [1], which has become the default format for nu-
+merical representation. However, the landscape is shifting
+towards low-precision formats to mitigate processor per-
+formance outpacing memory interconnect bandwidth in
+modern high-performance computing (commonly referred
+to as the “memory wall”).
+Emerging number formats such as bﬂoat16 [2], posit
+[3], and takum [4] introduce opportunities to improve
+computational performance and accuracy, particularly in
+low-precision arithmetic. Posits and takums, for instance,
+James Quinlan
+Department of Computer Science
+University of Southern Maine
+Portland, ME, USA
+james.quinlan@maine.edu
+10100
+1077
+1055
+1038
+1020
+IEEE 754 normal
+IEEE 754 subnormal
+100
+bfloat16
+Linear Takum
+10−20
+Posit
+10−45
+10−55
+10−77
+10−100
+24 8
+16
+24
+32
+64
+bit string length n
+Figure 1: Dynamic range relative to the bit string length
+n for linear takum, posit and a selection of ﬂoating-point
+formats.
+employ a tapered precision scheme through variable-width
+exponent encoding, which allocates higher precision to
+values near 1 while sacriﬁcing precision for values further
+from 1. Takum arithmetic represents a novel advancement
+over posits by oﬀering an extensive dynamic range even
+at very low precisions. This design is motivated by the
+principle that bit-string length should primarily deter-
+mine precision without imposing constraints on dynamic
+range—a common limitation in other formats. This paper
+focuses on the linear takum variant, which is a ﬂoating-
+point format, as opposed to the logarithmic representation
+in the standard takum format. For the float8 format,
+which lacks standardization, we adopt the E4M3 OFP8
+deﬁnition provided in [5] with 4 exponent bits and 3
+fraction bits. Figure 1 illustrates the dynamic ranges of
+the formats evaluated in this study.
+Despite increasing interest in posits for numerical anal-
+ysis [6]–[8], no prior work has examined takums in this
+context, given their novelty. Moreover, a systematic, large-
+scale comparison of posits and takums against bﬂoat16,
+another promising low-precision format, is currently lack-
+ing. A key question in this domain is how the expansive
+constant dynamic range of takums compares to that of
+posits, which, despite their potential, have faced adoption
+challenges and criticism for their limited dynamic range
+[9].
+In this paper, we evaluate the numerical performance
+of these alternative number formats within a selection
+of established solvers that underpin scientiﬁc computing
+software. Our analysis is based on a large, diverse, sparse
+matrix test set, representing an unprecedented scale in
+such studies. We avoid tailoring algorithms to any speciﬁc
+number format to ensure unbiased results. Instead, we
+fully reproduce the SuiteSparse library with respect to
+the UMFPACK LU solver and the SPQR QR solver. This
+approach simulates a “blind” replacement of the under-
+lying arithmetic in a computing environment, oﬀering a
+more realistic assessment than tailored implementations.
+Additionally, we evaluate GMRES and mixed-precision
+iterative reﬁnement methods, extending the latter to 8-bit
+precision—an exploration that, to the best of our knowl-
+edge, has not been previously investigated in the literature.
+Since most of the arithmetic formats examined in this
+study are implemented in software, neither computation
+time nor power consumption is measured; the analysis
+focuses solely on numerical performance.
+The remainder of this paper is organized as follows.
+Section II outlines the experimental methods used to
+benchmark the formats. Section III presents the main
+results, including detailed analyses and visualizations.
+Finally, Section IV summarizes our ﬁndings and oﬀers
+conclusions.

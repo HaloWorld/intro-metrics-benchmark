@@ -1,0 +1,50 @@
+Introduction
+The escalating prevalence of everyday exposure to virtual environ-
+ments underscores the imperative to comprehensively investigate
+their impact on individuals’ perceptual experiences and behavioural
+responses within virtual worlds. In particular, as users can move
+through the VR scene, explore objects or meet and interact with
+agents, understanding how to effectively avoid such dynamic ob-
+stacles is crucial for achieving collision-free path planning. Despite
+a multitude of insights on how humans navigate dynamic environ-
+ments [Berton et al. 2020, 2019; Bruneau and Pettré 2015; Rios and
+Pelechano 2020; Wolinski et al. 2014; Yin et al. 2024] and efforts
+to develop collision-free path planning strategies for autonomous
+agents [Dutra et al. 2017; Helbing and Molnar 1998; Karamouzas
+et al. 2014; Ondrej et al. 2010; van den Berg et al. 2011], we are still
+far from fully understanding these complex avoidance behaviours.
+Examining predictability, which also relates to complexity and
+variance, is important when introducing natural and believable mo-
+tions of virtual characters. Studies have explored how unpredictable
+agent movement affects avoidance behaviours [Lee et al. 2018]. Au-
+tonomous agents with randomized behavioural decisions mimic
+human unpredictability [Chittaro and Serra 2004]. Adjusting anima-
+tion speed, joint rotations and predictability can also create natural
+variations in personality behaviours for virtual agents [Durupinar
+et al. 2016; Patotskaya et al. 2023; Souza Silva et al. 2018].
+This paper presents findings regarding the influence of motion
+predictability on individuals’ adjustment of their behaviour within
+a dynamic 3D obstacle avoidance scenario (see Figure 1). To de-
+sign an obstacle trajectory, we employed a Wiener process-based
+model, affording partial control over both predictability and speed
+of motion. Additionally, we outline a methodology for quantifying
+predictability using Sample Entropy (SampEn). Within the frame-
+work of our experimental design and user data analysis, our central
+question is: How do individuals adapt their locomotion in response
+to varying obstacle speed and predictability levels?
+The primary objective of this experimental study is, therefore,
+to investigate the influence of the entropy of the obstacle motion
+on human perception within the context of Virtual Reality (VR).
+The main contributions of this paper are: a) insights into how par-
+ticipants modulate their responses in relation to key properties
+of obstacle motion, such as speed and predictability, in dynamic
+environments; b) outlining two distinctive circumvention strate-
+gies: "avoiders" and "anticipators", and conclude on their relation
+to obstacle motion properties; c) providing objective metrics and
+approaches for the analysis of participant’s experience, obtained
+by integrating user strategy analysis, trajectory analysis and, in
+particular, proximity metrics; d) providing a paradigm to synthesize
+the motion with a semi-controlled randomness and e) establishing
+a methodology of entropy computation in relation to the avoidance
+measure to obtain a quantitative representation of the relationship
+between avoidance and predictability.

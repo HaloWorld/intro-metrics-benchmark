@@ -1,0 +1,68 @@
+I. INTRODUCTION
+Due to technological developments, the latency of accesses
+to DRAM-based main memory is much higher than the latency
+of arithmetic and logic computations on processor cores. This
+“memory gap” is commonly tackled by a hierarchy of caches
+between the processor cores and main memory.
+In the presence of caches, the latency of a memory access
+may vary widely depending on the level of the memory
+hierarchy that is able to serve the access. Hits to the first-
+level cache take just a few processor cycles, while accesses
+that miss in all cache levels and thus need to be served by
+main memory can take hundreds of cycles.
+This variability is a challenge in the context of real-time
+systems, where it is necessary to bound a program’s worst-case
+execution time (WCET) [1] to guarantee that safety-critical
+applications meet all of their deadlines. For accurate WCET
+analysis it is thus imperative to take caches into account. The
+timing variability induced by caches also introduces security
+challenges. Implementations of cryptographic algorithms have
+been shown to be vulnerable to cache timing attacks [2]
+and cache analysis [3], [4], [5] may help to uncover such
+vulnerabilities or prove their absence.
+Jan Reineke
+Saarland University
+Saarland Informatics Campus
+Saarbrücken, Germany
+reineke@cs.uni-saarland.de
+Cache analysis aims to statically characterize a program’s
+cache behavior by classifying memory accesses in the program
+as guaranteed cache hits or misses. One perspective on cache
+analysis is that it is the composition of two phases:
+1) A transformation of the program under analysis into a
+simpler program abstraction: a control-flow graph (CFG)
+whose edges are decorated with memory accesses.
+2) An analysis of this decorated CFG that classifies accesses
+as “always hit”, “always miss”, or “unknown”.
+For instruction cache analysis this two-phase approach works
+well, as CFGs accurately captures most programs’ instruction
+fetch sequences. For data cache analysis, however, a plain CFG
+abstraction can be highly inaccurate. Consider for example the
+following simple loop:
+for (int x = 0; x < 100; x++)
+sum += A[x]
+In each iteration of the loop a different address is accessed,
+and so the corresponding edge in the CFG needs to be
+conservatively decorated with all possible addresses. The order
+in which the array elements are accessed is lost and it becomes
+impossible to make accurate predictions about the program’s
+cache behavior. A program abstraction that more precisely
+captures a program’s memory access behavior is thus needed.
+Our first contribution is the definition of symbolic control-
+flow graphs in Section IV, which is our formalization of the
+output of LLVM’s ScalarEvolution analysis [6], [7]. Symbolic
+CFGs accurately capture the link between loop iterations and
+accessed memory blocks via chains of recurrences [8], [9] in
+a manner that is amenable to static analysis.
+To exploit this more expressive program abstraction our
+main contribution is the development of symbolic data cache
+analysis in Section V, a smooth generalization of Ferdinand’s
+classical LRU must analysis [10], [11] from plain to symbolic
+control-flow graphs. To fully realize the potential of symbolic
+data cache analysis we further introduce a context-sensitive
+analysis combining loop peeling and unrolling in Section VI
+and various implementation tricks in Section VII.
+The experimental evaluation on the PolyBench benchmark
+suite in Section VIII demonstrates that symbolic cache analysis
+compares favorably to classical LRU must analysis both in
+terms of accuracy and analysis runtime.

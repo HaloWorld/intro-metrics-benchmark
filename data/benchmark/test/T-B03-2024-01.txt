@@ -1,0 +1,89 @@
+I. INTRODUCTION
+With the expansion of cloud computing and big data ser-
+vices, the challenge of maintaining the Reliability, Availability,
+and Serviceability (RAS)1 of servers is intensifying, due to
+memory failures, which represent a significant fraction of
+hardware malfunctions [1]–[3]. These failures often occur as
+Correctable Errors (CEs) and Uncorrectable Errors (UEs). To
+tackle these issues, Error Correction Code (ECC) mechanisms
+such as SEC-DED [4], Chipkill [5], and SDDC [6] are utilized
+to detect and correct errors. For instance, Chipkill ECC is
+capable of correcting all erroneous bits from a single DRAM
+(Dynamic Random Access Memory) chip. However, its ef-
+ficacy diminishes when errors span multiple chips, leading
+to system failures caused by UEs. Furthermore, the ECC
+mechanisms on modern Intel platform servers do not offer
+the same level of protection as Chipkill ECC, making them
+vulnerable to certain error patterns originating from a single
+chip [7]. Therefore, relying exclusively on ECC mechanisms
+for memory reliability proves inadequate, as memory failures
+remain a prevalent source of system failures.
+To enhance memory reliability, numerous studies [8]–[14]
+have delved into the correlations between memory errors and
+¶Corresponding author: zhoumin27@huawei.com
+1Reliability, Availability, and Serviceability are the foundational pillars used
+to measure the dependability of computer systems.
+failures, laying the groundwork for our research. Machine
+Learning (ML) techniques have been employed for predicting
+memory failures [15]–[24], using CEs information from large-
+scale datacenters to forecast UEs. These investigations have
+effectively exploited the spatial distribution of CEs to improve
+memory failure prediction. Additionally, system-level work-
+load metrics such as memory utilization, read/write access
+have been considered for memory failure prediction in [25]–
+[27]. Results from [27] indicate that workload metrics play a
+minor role compared to other CE related features. Research
+in [28] focuses on CE storms (a high frequency of CEs in
+a brief timeframe) and UEs to predict DRAM-caused node
+unavailability (DCNU), highlighting the significance of spatio-
+temporal features of CEs. Furthermore, [7] explores specific
+error bit patterns and their association with DRAM UEs,
+developing rule-based indicators for DRAM failure prediction
+that vary by manufacturer and part number, adapted to the ECC
+designs of modern Intel Skylake and Cascade Lake servers.
+Moreover, [29], [30] examine the distribution of error bits
+and propose a hierarchical, system-level method for predicting
+memory failures, leveraging error bit characteristics. However,
+the incidence of UEs is influenced not just by DRAM faults
+but also by differences across CPU architectures, due to the
+diverse ECC mechanisms in use, which can alter the patterns
+of memory failures observed. Understanding and modeling
+these failure patterns across various CPU platforms and ECC
+types is essential for accurate prediction of UEs. This gap in
+research motivates us to undertake the first study of DRAM
+failures comparing X86 and ARM systems, specifically the
+Intel Purley and Whitley platforms and the Huawei ARM
+K920 (anonymized to protect confidentiality) processor. By
+analyzing the relationship between UEs and fault patterns
+across these processor platforms, we aim to create targeted
+memory failure prediction algorithms. Additionally, we ac-
+knowledge the dynamic nature of server configurations, CPU
+architectures, memory types, and workloads. To address these
+variables, we introduce an MLOps framework designed to
+accommodate such changes, thereby continuously improving
+failure prediction throughout the lifecycle of the production
+environment.
+We make the main contributions of this paper are below:
+• We present the first memory failure study between X86
+and ARM systems, specifically focusing on Intel X86
+Purley and Whitley, as well as Huawei ARM K920
+processor platforms, in large-scale datacenters. Different
+fault modes within DRAM hierarchy are associated with
+memory failures across these platforms.
+• We develop ML-based algorithms for predicting memory
+failures, leveraging identified DRAM fault modes to
+anticipate UEs on these platforms.
+• We establish an MLOps framework of failure prediction,
+to facilitate the collaboration across teams within the
+organization and help manage production ML algorithms
+lifecycle.
+The organization of this paper is as follows: Section II
+provides the background of this work. Section III describes
+the dataset employed in our data analysis. Section IV details
+the problem formulation and performance metrics. Section V
+uncovers high-level fault modes within the DRAM hierarchy
+and their relationship to UEs across various platforms. Sec-
+tion VI demonstrates the use of machine learning techniques
+for memory failure prediction. Section VII introduces our
+MLOps framework for failure prediction. Related work is
+shown in Section VIII. Section IX concludes this paper.

@@ -1,0 +1,112 @@
+I. INTRODUCTION
+T
+Oday’s production network is composed of a large num-
+ber and variety of network elements including routers,
+switches, and middleboxes. In such a network, faults and errors
+may arise from any single or combination of these elements,
+therefore, how to monitor network health in real time is a
+critical problem in network management.
+With the advances of software-deﬁned networking (SDN)
+and data plane programmability, a number of measurement-
+based solutions have been proposed for troubleshooting net-
+works in recent years. Among them, one promising direction
+is In-band Network Telemetry (INT) [1] [2] [3] [4]. In INT, a
+programmable switch piggybacks measurement data in packet
+header, and sends them to end-host for analysis. The beneﬁt
+of INT is its accuracy, as per-packet information is collected.
+However, by carrying measurement data, INT consumes extra
+bandwidth, thus considerably impacts an INT ﬂow’s goodput
+and completion time [5] [6] [7] [8].
+Another promising direction is to develop measurement
+systems based on sketches [9] [10] [11] [12] [13] [14] [15] [16]
+[17]. In such a system, a probabilistic data structure, namely
+sketch, is maintained by switch for aggregating per-packet
+information. A sketch-based system is ﬂexible as it provides
+a tradeoff between accuracy and resource usage. However, to
+send sketches to analyzers, an out-of-band channel is required,
+which either demands a dedicated channel [9] [10], or is
+greatly impacted by the available shared bandwidth [11].
+Since both INT and sketch-based methods have pros and
+cons, people start to consider combining them and keep their
+advantages. There are two representative approaches. The ﬁrst
+approach, with SketchINT [18] as an example, is to “construct
+sketch at end-host”. In such an approach, a network switch
+piggybacks packet-level information using INT, and when
+receiving an INT packet, the end-host aggregates the data
+into a group of sketches. A beneﬁt of this approach is that
+unlike the switch with limited programmability, an end-host
+can maintain novel and complex sketch structures that are
+difﬁcult to be implemented on switch hardwares.
+The second approach, with LightGuardian [19] as an exam-
+ple, is to “reconstruct sketch at end-host”. In this approach, a
+sketch is maintained by a programmable switch, and exploits
+the switch’s visibility to trace per-ﬂow trafﬁc statistics. More-
+over, the switch splits the sketch structure into many small
+pieces, called sketchlets, and an INT ﬂow carries the sketchlets
+to end-host, which resembles them to reconstruct a sketch that
+has an identical structure as the one on the switch. By making
+use of INT, out-band channel is no long required, moreover,
+with the abundant computation and memory resources, an end-
+host can maintain many sketch instances for tracing trafﬁc
+characteristics over a long time, and provide computational-
+intensive query services.
+Unfortunately both approaches have their limitations. The
+“constructing sketch at end-host” approach achieves high ac-
+curacy, as end-host directly collects packet-level information,
+but it does not avoid the large network overhead of INT.
+The “reconstructing sketch at end-host” approach effectively
+reduces the INT bandwidth usage, as a sketchlet contains ﬂow-
+level statistics that have already been aggregated by the switch
+sketch. However, as we will see in this paper, the reconstructed
+sketch is not as accurate as the switch sketch, for the reason
+that the two sketches are not timely synchronized, and when
+data in the reconstructed sketch is invalid or stale, inaccuracies
+are introduced.
+In this paper, we present a sketch-INT network measurement
+system named DUNE. We have three design objectives:
+• Lightweight: The system should be lightweight regarding
+network overhead by following the “reconstructing sketch
+at end-host” approach in combining sketch with INT.
+• Accurate: The system should provide accurate measure-
+ment results by reducing the inaccuracies caused by
+invalid and stale data in the end-host reconstructed sketch.
+• Practical: The system should be practical regarding
+realization. In particular, the key components of the
+system should be designed under the constraints of
+the RMT (Reconﬁgurable Match-Action Tables) pro-
+grammable switches (e.g., the Intel Toﬁno switch) [20]
+[21].
+We make four contributions to fulﬁll the objectives in this
+paper:
+• We follow the “reconstructing sketch at end-host” ap-
+proach by using INT to send sketchlets to end-host.
+Moreover, we present a novel sketchlet design named
+scatter sketchlet, which allows a switch to select individ-
+ual sketch buckets to add to sketchlet. We prove in theory
+that the scatter sketchlet is more efﬁcient in transferring
+measurement data to end-host than the existing approach.
+• We develop data structures for tracing “freshness” of
+the sketch buckets, and present algorithms for selecting
+buckets that contain valuable measurement data to sketch-
+lets. We theoretically prove that our proposed methods
+achieve the desired property in selecting sketch buckets
+at the frequencies that are proportional to their update
+frequencies.
+• We realize our proposed data structures and algorithms
+on the P4 Toﬁno switch under the device’s strict register
+access constraints, and make our implementation open-
+source.
+• We carry out extensive evaluations on both the software
+and hardware implementations, and ﬁnd that DUNE
+signiﬁcantly improves measurement accuracy at negligi-
+ble cost. In particular, DUNE avoids 60% measurement
+errors, but only slightly reduces a Toﬁno switch’s for-
+warding rate less than 0.36%.
+The remainder part of this paper is organized as the fol-
+lowing. We discuss the related works in Sec. II. Sec. III
+explains our motivation and presents an overview of the DUNE
+system. Sec. IV presents the design and analysis of the scatter
+sketchlet. We present the sketch bucket selection algorithms
+in Sec. V and describe the prototype implementation in Sec.
+VI. Sec. VII discusses the evaluation results and we conclude
+in Sec. VIII.

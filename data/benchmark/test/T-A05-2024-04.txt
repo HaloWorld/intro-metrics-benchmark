@@ -1,0 +1,55 @@
+Introduction
+Data valuation is a pivotal concern in modern machine learning (ML) and data analytics, where the quality and worth
+of data have profound implications for decision-making, model performance, and data marketplace. Quantifying the
+worth of data plays an important role in data pricing and regulation compliance [1, 2], removing low-value/noisy
+data from the training set [3, 4], and incentivizing data sharing by personal data monetization [5, 6, 7, 8]. In a ML
+framework, the quality of data determines the effectiveness of the final model. Therefore, identifying high and low
+value data through data valuation would yield significant benefits for a wide range of machine learning applications.
+Background: In recent studies, a cooperative game theory concept, Shapley value [9] has been frequently used for
+data valuation in supervised ML [6, 5, 7]. It offers a desirable property of equitable reward allocation. The data
+Shapley and its extensions [6, 7, 10, 11] have empirically shown the effectiveness of Shapley value based valuation in
+a fixed dataset as well as in a particular distribution of data, allowing for out-of-time data valuation. The value of a data
+point in ML relies on its individual contribution to the model’s performance and its relationship with other data points
+utilized during training. The presence of similar data in the training set can dilute the significance of individual points.
+To account for these interactions, data Shapley methods evaluate the contribution of each point by determining how
+*These authors contributed equally to this work
+†Corresponding author
+its absence affects the overall performance of the model. This process usually involves repeatedly training the model
+with the selective exclusion of certain instances or subsets, thereby identifying those with the most substantial impact.
+The impact is measured by the observing the change in the performance score of the ML model. However, this incurs
+a high computational cost, typically requiring model training runs in the order of O(n2) in current methodologies,
+where n is the total number of data points in the dataset.
+Motivation: While offering insightful analyses of data point significance and alleviating the issue of poor discrimi-
+nation of data quality in leave-one-out (LOO) error methods, existing data Shapley based frameworks [6, 7, 12, 11]
+suffer from a high computational cost. The need for a higher number of repeated training sessions for a model, as
+required by these methods, leads to inefficiencies in both time and resource utilization. Furthermore, this inefficiency
+translates to an increased carbon footprint due to the energy requirements of training, thereby exacerbating climate
+change concerns [13]. The development of scalable algorithms capable of handling extensive datasets is essential for
+practical use of data valuation in real-world applications.
+Our Contribution: We adopt a two-step approach where the valuation is performed at cluster-level first and the
+value is further divided among the cluster members. The similar data points are represented through a cluster which
+significantly reduces the total number of data points to deal with during training phase of the valuation process. At
+cluster level, we can use a simple LOO error for valuation since there is minimal possibility (almost zero) of a similar
+datum to be found in other clusters. The difficulty however, is to divide the value at each cluster among the cluster
+members. To address this issue, a novel approach is proposed based on production functions in economics. Our two-
+step approach aims to significantly speed up the valuation process in comparison to the Truncated Monte Carlo (TMC)
+Shapley.
+In this paper, we introduce a a novel framework based on Leave Cluster Out (LCO) and production functions for data
+valuation in machine learning. The framework is computationally efficient, with theoretical and empirical verifications.
+The following are the key contributions of our work:
+Novel Framework: The intuition behind our framework is that we find a group of similar items and estimate this
+cluster’s marginal contribution. As similar data items are bound to have similar values, we extend this principle to
+estimate cluster-level value through Leave Cluster Out (LCO).
+We introduce a production function formulation representing the relation between the data and its utility in a model.
+We show that this formulation can be used to estimate the value of individual data based on the value of each cluster.
+Computational Efficiency: We estimate the intrinsic and extrinsic value of each data point to determine the individual
+data value. By checking only the marginal contribution of the representative data point of a cluster, we substantially
+reduce the overhead of creating multiple subsets containing similar data points. Our approach is scalable to large
+datasets without being limited by the presence of similar data points in the dataset.
+Theoretical Proof: We provide a theoretical proof of our data valuation method. We also show that the valuation
+obtained by our method has negligible error margin when compared with the vanilla Shapley value approximation
+method.
+Empirical Evaluation: We conduct experiments with machine learning models on MNIST, CIFAR10, and CIFAR100.
+We compare the value rankings of our method with the existing state-of-the-art data valuation approaches data Shap-
+ley [6], LOO error, and Distributional Shapley [7] and notice similar or better performance with significant speed-up
+in data valuation process.

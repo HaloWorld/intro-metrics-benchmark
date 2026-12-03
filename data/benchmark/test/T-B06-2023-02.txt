@@ -1,0 +1,181 @@
+Introduction
+A major goal of proof complexity is to show limits on the types of reasoning formalizable with
+concepts of small computational complexity, usually formalized as circuits from small circuit
+classes. This makes results in proof complexity analogous to (and often building on) results in
+circuit complexity. However, despite having strong lower bounds for the class AC0[p] since the
+1980’s, ([18, 19] ) it is still an open problem in proof complexity to establish superpolynomial
+(or even quadratic) lower bounds for the corresponding proof system AC0[p]-Frege.
+Motivated by the lack of progress towards proving AC0[p]-Frege lower bounds, [4] defined
+the Nullstellensatz (Nullsatz) proof system for refuting systems of unsolvable polynomial
+equations. Given a system of polynomial equations P = {P1 = 0, . . . , Pm = 0} in Boolean
+variables x1, . . . , xn (where we enforce the Boolean condition by adding the equations x2
+i −xi =
+0 to P), a Nullsatz refutation of P over a field F is a set of polynomials Q = {Q1, . . . , Qm}
+such that P
+i PiQi = 1. The degree of the refutation is the maximum degree of the PiQi’s,
+and the size is the sum of the sizes of the polynomials in P, Q. A dynamic version of Nullsatz,
+called the Polynomial Calculus (PC) was later defined in [10].
+While these and later papers showed strong lower bounds for these proof systems, often
+these lower bounds were brittle in that the tautologies where lower bounds were proved
+also had small upper bounds under changes of variables. Our work is intended to address
+© Russell Impagliazzo, Sasank Mouli, and Toniann Pitassi;
+licensed under Creative Commons License CC-BY 4.0
+38th Computational Complexity Conference (CCC 2023).
+Editor: Amnon Ta-Shma; Article No. 7; pp. 7:1–7:24
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+the issue of proving algebraic proof lower bounds that are more robust under changes of
+variables. This can be viewed as a small but significant step towards proving lower bounds
+for AC0[p]-Frege, since the latter can simulate such changes of variables.
+One reason for the brittleness of many of the earlier lower bounds is that these lower bounds
+were highly sensitive to the initial encoding. The known PC lower bounds hold for unsatisfiable
+CNF formulas which are converted to a corresponding system of unsolvable polynomial
+equations. Previous works established exponential PC lower bounds assuming a Boolean
+encoding, where the variables are Boolean, enforced by the initial equations x2
+i − xi = 0.
+Another natural encoding is the “Fourier” encoding which represents the constraints by
+polynomials over {−1, 1}-valued variables (by applying the linear transformation xi = 1−2xi
+to the Boolean encoding). However under this second encoding, the size lower bounds all
+break down. This is due to the proof method, where size lower bounds were obtained from
+degree lower bounds. Over {0, 1}-valued variables, this can be accomplished by applying
+known size-degree tradeoffs for PC or by a random restriction argument to kill offall large
+monomials. But over {−1, 1}-valued variables, these methods no longer work: a generic size-
+degree tradeoffno longer holds (there are polynomial sized proofs of the Tseitin tautologies,
+although they require linear degree [8]), and since the monomials now correspond to parity
+equations, they are resilient to random restrictions.
+However, recently, Sokolov [20] broke this barrier, and managed to prove exponential size
+lower bounds for PC refutations over the {−1, 1} encoding. We note that while this may seem
+like a minor improvement over the known lower bounds which held for the {0, 1}-encoding,
+Sokolov had to invent a new and ingenious technique for proving size lower bounds. In this
+work, we generalize the methods of Sokolov to prove exponential PC lower bounds with up to
+M = N2−ϵ extension variables which can depend on up to κ = O(log N) original variables
+(where N is the number of variables in the tautology). This shows that the Sokolov method
+can be used to prove highly robust lower bounds, that are not sensitive to local changes of
+variables. We state our result more precisely for two different choices of parameters, one
+that maximizes the size lower bound, and the other that maximizes the number of allowable
+extension variables.
+▶ Theorem 1 (high-end). For n sufficiently large, there is a family of CNF tautologies
+F SEL on O(n log n) variables with poly(n) clauses of width O(log n) such that for any
+M = npolylog(n) and κ = O(log log n), any PC refutation over Fp of F SEL, together with
+M κ-local extension axioms, requires size 2Ω(n/polylog(n)).
+▶ Theorem 2 (low-end). For the same family of tautologies as above, there are 0 < α, β, γ < 1
+so that, for M = n1+α, κ = βlogn, any PC refutation of F SEL together with any M κ-local
+extensions over Fp requires size 2Ω(nγ).
+We remark that our extension variables are only allowed to depend on the original
+variables, and not on previously defined extension variables. (In the more general case where
+extension variables are defined recursively, the proof system corresponds to AC0[p]-Frege,
+where the level of recursion corresponds to the AC0[p] circuit depth.) Thus our lower bound
+can be (roughly) seen as proving exponential lower bounds for the following restricted class of
+depth-2.5 PC refutations. First, the refutation is given a new set of M variables, z1, . . . , zM ,
+and is allowed to define a corresponding set of M κ-local polynomials Q1, . . . , QM (where
+each Qi can only depend on κ original variables). Lines in the refutation are polynomials
+over the original variables, plus the new extension variables (which are placeholders for the
+Qi’s). Substituting the Qi’s for the new variables gives a set of depth 2.5 algebraic circuits
+using a pre-specified set of κ-local functions at the bottom layer of the circuit.
+1.1
+Related Work
+The work that inspired us and that is most related to our result is the recent paper by
+Sokolov [20], proving exponential lower bounds on the size of PC refutations of CNF formulas,
+where the variables take on values in {1, −1}. We generalize Sokolov’s result to hold over any
+finite field, even with the addition of superlinear many extension variables, each depending
+arbitrarily on a small number of original variables. Thus our result can be alternatively viewed
+as making progress towards proving exponential lower bounds for depth-3 AC0[p]-Frege, for
+a family of CNF formulas.
+We note that for systems of polynomial equations over the rationals, a body of recent
+work establishes much stronger lower bounds. First, [13] proved lower bounds for subsystems
+of IPS over the rationals by restricted classes of circuits, including low-depth formulas,
+multilinear formulas and read-once oblivious branching programs. Secondly, Alekseev [2]
+proved exponential lower bounds on the bit complexity of PC proofs with an arbitrary number
+of extension variables of unbounded depth over the rationals. Andrews and Forbes [3] prove
+quasipolynomial lower bounds on the circuit size of constant-depth IPS proofs for a different
+family of polynomials over the rationals; however, their hard instances do not have small-size
+constant-depth circuits. Finally, [14] establish a similar lower bound as [3], but for hard
+instances that have small constant-depth circuits.
+We remark that these lower bounds are incomparable to ours for several reasons. First,
+they do not hold for finite fields, and secondly, the choice of hard polynomials are inherently
+nonboolean: [13, 2, 14] use the subset sum principle which when translated to a propositional
+statement is no longer hard, and the hard polynomials in [3] have logarithmic depth. Thus
+on the one hand they establish superpolynomial lower bounds for much stronger subsystems
+of IPS, but on the other hand, they do not translate to lower bounds for propositional proofs
+in the sense of Cook-Reckhow [11]. In particular, they don’t imply lower bounds for proof
+systems dealing with Boolean formulae.
+1.2
+Our Result: Proof Overview
+The standard way of proving size lower bounds for PC for an unsatisfiable formula F for
+Boolean-valued variables dates back to the celebrated superpolynomial lower bounds for
+Resolution [15, 7], where the basic tool is to reduce size lower bounds to degree lower bounds
+(or in the case of Resolution, size to clause-width) by way of either a general size-depth
+tradeoff, or by a more general random restriction argument. At a high level, both methods
+iteratively select a variable that occurs in a lot of high-degree terms, set this variable to
+zero (to kill offall high-degree terms containing it), while also ensuring (possibly by setting
+additional variables) that F remains hard to refute after applying the partial restriction.
+After applying this size-to-degree reduction, the main technical part is to prove degree lower
+bounds for the restricted version of F.
+As mentioned in the Introduction, over the {−1, 1} basis, the size to degree reduction
+breaks down. In fact, no generic reduction to degree can exist since random XOR instances
+over this basis require linear degree but have polynomial size PC refutations. Moreover,
+we lacked any method for proving PC lower bounds for unsatisfiable CNFs over the basis
+{−1, 1}, and more generally over an arbitrary linear transformation of the variables. In [16],
+we highlighted this as an open problem, noting that it is a necessary step toward proving
+superpolynomial AC0[2]-Frege lower bounds, a major open problem in proof complexity.
+Recently, Sokolov [20] made significant progress by proving exponential lower bounds for
+PC (as well as for SOS) for random CNF formulas over the domain {−1, 1}, by developing
+new formula-specific techniques to reduce size to degree over this domain. As this is the
+starting point for our work, we begin by describing the main method in [20] for reducing size
+to degree for certain families of formulas over {−1, 1}.
+Let Π be an alleged PC refutation of F of small size which includes the axioms w2 = 1 for
+all variables w. The first step in Sokolov’s argument is to show how to remove all high degree
+terms containing a particular variable w, provided that w is irrelevant – meaning that it
+does not occur in any of the initial polynomials other than the equation w2 = 1. Intuitively,
+we want to show that if our unsatisfiable system of polynomial equations doesn’t contain
+w, then we should be able to eliminate high degree terms containing w altogether from the
+refutation. To show this, Sokolov introduced a new operation termed Split where he writes
+each line q in the refutation as q0 + q1w, and proves by induction that if we replace each line
+q by the pair of lines q0, q1, then it is still a valid refutation of F (and no longer contains w).
+While the Split operation removes w from the proof, it doesn’t kill offhigh degree terms.
+The crucial insight is that although this doesn’t directly kill offhigh degree terms, a slightly
+different measure of degree (called Quadratic degree) can be used instead, since removing
+w via the Split operation removes all high Quadratic degree terms that w contributed to,
+and secondly low Quadratic degree implies low ordinary degree. The second and easier step
+in Sokolov’s argument uses specific expansion properties of F to show that for any variable
+w, there exists a small restriction ρ (to some of the other variables) such that w becomes
+irrelevant under ρ.
+Our main theorem significantly generalizes Sokolov’s lower bound by proving exponential
+lower bounds for an unsatisfiable CNF formulas F, even when we allow the axioms P to
+contain superlinear many extension axioms, provided that each extension axiom depends
+on a small number of original variables. Note that the variables of F are Boolean, but the
+extension variables are not restricted to being Boolean. In particular, it may be the case that
+zero is not in the support of an extension variable (i.e. the set of all possible values that can
+be assigned to it without violating any Boolean axioms), for example if extension variable
+z is defined by the equation z = x − 2, then z cannot be set to zero without falsifying the
+Boolean axiom x2 − x = 0 for x. Intuitively we will handle extension variables z that cannot
+be set to zero in a similar manner to Sokolov, by first isolating z, and then generalizing the
+Split operation in order to kill offall large Quadratic degree terms that contain z. However,
+dealing with a general set of extension axioms presents new technical challenges that we
+address next.
+Our first idea is to design the unsatisfiable formula F carefully so that we can force
+variables to be irrelevant in a more modular way. Specifically, let F(x1, . . . , xn) be an
+expanding unsatisfiable k-CSP formula with m = O(n) constraints, such that any subset of
+m′ = ϵm constraints is unsatisfiable and requires proofs of large PC degree. We define an
+unsatisfiable formula F SEL (based on F) that intuitively states that there is a subset S of
+m′ = ϵm constraints of F (as chosen by new selector variables y) that is satisfiable. We will
+prove lower bounds on the set of constraints F SEL even with the addition of an arbitrary set
+of extension axioms satisfying the conditions mentioned earlier. In order to make a variable
+of F SEL irrelevant, we will simply make sure that our eventual assignment to the selector
+variables (y) avoids constraints of F that contain this variable (we can also make a selector
+variable irrelevant in a slightly more complicated way, details are left to the relevant section).
+A second challenge that we face (that doesn’t come up in Sokolov’s proof) is that extension
+variables may be defined so that originally they can be consistently set to zero, but can
+change status after applying a restriction. For example, suppose the proof uses the extension
+axiom z = x1x2 + x1. Then zero is in the support of z (since we can set x1 = x2 = 0),
+but if we set x1 = 1, then zero is no longer in the support of z. In order to deal with this
+dynamically changing status of variables, our notion of Quadratic degree must pay attention
+to which category each of the extension variables is in at any particular time, and make
+sure that we do not lose progress that was made earlier due to variables changing from
+initially containing zero to disallowing zero in their support. Fortunately we observe that
+variables can only change unidirectionally, (since the support of a variable cannot increase
+under a restriction) and this is crucial for arguing that our measure of Quadratic degree
+always decreases so that we continually make progress.
+Finally, we also have to generalize Sokolov’s Split operation, which was previously defined
+only for {−1, 1} variables. We give a generalization of how to do the Split for arbitrary
+valued variables.

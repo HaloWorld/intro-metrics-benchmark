@@ -1,0 +1,38 @@
+Introduction
+Named Entity Recognition (NER) is the task of identifying and extracting speciﬁc entities from unstructured text, and
+labeling them into predeﬁned classes. Over the years, NER models for high-resource languages, like English, have seen
+noticeable improvements in task performance owing to model architecture advancements and the availability of large,
+labeled datasets. In sharp contrast, languages like French still lack openly available, large-scale, labeled, robust datasets
+free from biases, and have few general-domain language models, and barely any domain-speciﬁc ones. Creating large,
+robust NER datasets requires manual annotation and is prohibitively expensive, calling for less labeled data-reliant
+approaches, particularly for limited and low-resource languages.
+Over the years, a variety of deep learning-based NER approaches have been proposed [22]. Some of the older
+approaches made use of external texts, or gazetteers, for the disambiguation of input words [21]. Several works have
+used combinations of Recurrent Neural Networks like LSTMs and GRUs with Conditional Random Fields to improve
+model performance for a variety of NER tasks [7, 8, 9].
+Recent works have also incorporated the use of pre-trained contextualized language models for improved NER
+performance. Copara et al. [2] proposed an ensemble-based NER framework for Biomedical NER in French, using
+various combinations of French language models. Liu et al. [12] pre-trained a NER-BERT model on a large NER
+corpus to counter the underlying discrepancies between the language model and the NER dataset. They observed
+signiﬁcantly better performance than the standard BERT [3] Transformer model across nine domains.
+Researchers have also started incorporating various domain adaptation approaches for adapting NER models from high-
+resource domains to low-resource domains [25, 13]. Peng et al. [19] further proposed an entity-aware domain-adaptive
+framework using an attention layer to enable the improved transfer of features for models trained on one domain to
+another domain using adversarial learning. They observed noticeably better performance in cross-domain settings
+than without domain adaptation. However, due to the lack of robust and labeled datasets across multiple domains in
+limited-resource languages, these domain adaptive approaches are mostly restricted to high-resource languages. Wang
+et al. [26] further introduced an adversarial perturbation approach for reduced overﬁtting, while also proposing the use
+of Gated-CNN to fuse the spatial information between adjacent words. However, they tested their approach on English
+datasets and noticed marginal gains over baseline approaches.
+In this work, which follows our preliminary exploration [1], we incorporate the use of adversarial adaptation to improve
+the performance of NER models in in-domain settings for French. We propose a Transformer-based NER approach,
+which uses adversarial adaptation to counter the lack of large-scale labeled NER datasets in French. This helps us
+evaluate the use of adversarial adaptation in enabling a model to learn improved, generalized features by adapting
+them to large-scale unlabeled corpora that are readily available and easy to generate for even low-resource languages.
+We further train Transformer-based NER models on labeled source datasets and use larger corpora from similar or
+mixed domains as target sets for improved feature learning by the model. Our proposed approach helps outsource wider
+domain and general feature knowledge from easily available large unlabeled corpora. We limit the purview of our
+evaluation to the French language in this paper. However, our approach could further be applied to other limited and
+low-resource languages for improved NER performance, as well as for other downstream tasks. This paper is organized
+as follows: the proposed methodology is introduced in Section 2. Section 3 presents our experiments and discusses the
+obtained results while Section 4 concludes our ﬁndings.

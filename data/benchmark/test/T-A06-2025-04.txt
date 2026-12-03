@@ -1,0 +1,333 @@
+Introduction
+The approximability of constraint satisfaction problems (CSPs in short) has been a central point of
+study in complexity theory. By now, thanks to the theories of NP-hardness and of probabilistically
+checkable proofs, we have a fairly good understanding (though incomplete) of approximation ratios
+achievable by polynomial time algorithms. For example, for the Max-Cut problem—which is the
+focus of this paper—the best known approximation algorithm due to Goemans-Williamson [GW95]
+achieves approximation ratio of αGW ≈ 0.878, and furthermore this is best possible assuming the
+Unique-Games Conjecture [Kho02, KKMO07].
+In this paper we focus on the streaming model [AMS96], in which an input CSP instance is
+given to the algorithm as a stream. Namely, suppose that the instance is Ψ = (X, E) where X is
+a set of variables, and E = {C1, . . . , Cm} is a set of constraints. Then the stream consists of the
+constraints of Ψ given in some predetermined order, and the goal of the algorithm is to output a
+number that approximates the value of Ψ, which is defined as the largest number of constraints that
+can be simultaneously satisfied. Here, we think of the algorithm as space bounded (but otherwise it
+can carry out very costly computations), and the question is how much space is needed/ suffices to
+approximate CSPs of interest. Casting the Max-Cut problem in this lens, we think of the variables
+as nodes X = {x1, . . . , xn}, and of the constraints as corresponding to edges, specifying we want
+their endpoints to be on different sides of the cut. In other words, for each edge e = {i, j} in the
+graph, we have the constraints xi + xj = 1 (mod 2). The value of an instance is the maximum
+number of equations satisfied over all F2-labeling of the variables.
+The study of CSPs in the streaming model has received much attention over the last decade,
+see for example [KKS15, GVV17, KK19, CGV20, AKSY20, CGS+22, AN21, CGS+22, SSSV23a,
+SSSV23b, HSV24, CGSV24, SSSV25] (and [Sud22] for a survey). The starting point of this line
+of study is the Max-Cut problem, for which it was observed that one can get a 1/2-approximation
+streaming algorithm with O(log n) space. Indeed, the algorithm simply counts the number of edges
+in the graph and divides it by 2. Building on the work [GKK+07], the work of [KKS15] was the
+first to show that beating this trivial 1/2-approximation ratio requires a large amount of space.
+More specifically, they showed that for all ε > 0, any (1/2 + ε)-approximation streaming algorithm
+requires Ωε(√n) memory. This result was later improved in [KK19], who showed a lower bound of
+Ωε(n) for the same problem, which is tight up to logarithmic factors.
+Subsequent works have further developed both the algorithmic as well as the lower bound
+machinery, leading to non-trivial algorithms as well as hardness results for different CSPs. In a
+sense, the main goal is to determine, for each CSP, what is the best approximation ratio achievable
+by an efficient streaming algorithm. Here and throughout, an efficient streaming algorithm is one
+that uses poly-logarithmic space. For example, the work [CGSV24] considers a special sub-class
+of (single-pass) streaming algorithms known as sketching algorithms, and shows that they exhibit
+a dichotomy behavior. Namely, for each CSP there is an approximation ratio achievable by an
+efficient sketching algorithm, and doing any better than that (with a sketching algorithm) requires
+polynomial memory. The main open problem thus is to establish a similar dichotomy behavior for
+the more general class of streaming algorithms. While this challenge remains largely open, much
+progress has been made over the last decade.
+1.1
+Multi-pass Streaming Algorithms
+With a few exceptions that we soon mention, all of the above results are concerned with single-pass,
+worst case order streaming algorithm. By that, we mean that the algorithm views the input stream
+once, and furthermore that its order is predetermined by an adversary. This naturally leads one to
+consider other settings of streaming algorithms:
+1. Random order streaming model: what if the input stream is given in a random, uniformly
+chosen order?
+2. Multi-pass streaming algorithms: what if the algorithm is given mulitple passes on the stream,
+say k passes where k > 1?
+Indeed, these directions have been highlighted as two of the most interesting directions in which
+not much is known, see for example [Sud22]. The result of [KKS15], showing that any 1/2 + ε
+approximation streaming algorithm for Max-Cut must use Ωε(√n) space, also holds in the first
+model above. The focus of the current paper is on the second model, which we refer to as the
+multi-pass model. With this in mind, the results of [KKS15, KK19] only hold in the single-pass
+model. In fact, this is true for almost all of the known lower bounds for streaming algorithms.
+Exceptions to this assertion are the works [AKSY20, AN21, CKP+23], which address the
+multi-pass setting, and they do so using information theoretic techniques.
+In particular, the
+works [AKSY20, AN21] rule out arbitrarily good approximations for Max-Cut using sub-linear
+space and constantly many passes. Their proofs proceed by studying the associated cycle detec-
+tion problem/ cycle counting problem, and showing a communication complexity lower bound for
+them. In the cycle counting problem, each one of K-players is given some of the edges of an un-
+known graph, and their goal is to determine whether the graph has at least r cycles, or less than
+r cycles. These works prove communication complexity lower bounds for this problem, and use it
+(via standard reductions) to show hardness of approximation results for Max-Cut in the multi-pass
+streaming model. We refer the reader to [Ass23] for a more detailed discussion on the subject.
+The works [AKSY20, AN21] establish Ω(n1−O(kε)) lower bound for (1 − ε)-approximation of
+Max-Cut, where k is the number of passes, namely a near linear space lower bound provided that
+the number of passes is much smaller than 1/ε. While giving evidence towards the hardness of
+Max-Cut in the multi-pass setting, this result leaves open the possibility of, say, a polylog-space
+0.9-approximation using even two passes.
+The work [CKP+23] studies the search version of the associated cycle finding problem, and
+rules out o(log n)-pass, no(1)-space algorithms for it. To the best of our knowledge, it has no direct
+implications on the approximability of Max-Cut in the multi-pass model.
+1.2
+Main Result
+Our main result is a new space lower bound for multi-pass streaming algorithms for Max-Cut. Our
+lower bound works against any non-trivial (1/2 + ε)-approximations, and remains meaningful for
+even polynomially many passes on the stream.
+Theorem 1.1. For all ε > 0 and k ∈ N, any randomized, k-pass, (1/2 + ε)-approximation stream-
+ing algorithm for Max-Cut requires Ωε(n1/3/k) space.
+In words, Theorem 1.1 asserts that even if an algorithm takes, say, n1/6 many passes on the
+stream, it still requires polynomial space to achieve a non-trivial approximation for Max-Cut.
+Maximum Directed Cut:
+Theorem 1.1 has an interesting corollary for the directed version of
+Max-Cut. In the Maximum Directed Cut problem one is given a directed graph G = (V, E), and
+the goal is to find a partition V = L ∪ R of V maximizing the fraction of edges going from L
+to R. For this problem, the naive algorithm that counts the number of edges in the graph gives
+approximation ratio of 1/4. The work [CGV20] gives a single-pass, logarithmic space algorithm
+achieving approximation ratio 4/9, and furthermore shows that improving this ratio requires Ω(√n)
+space. It turns out that multi-pass algorithms can achieve strictly better approximation ratios
+for this problem, and the work [SSSV25] gives a logarithmic space, O(1/ε)-pass algorithm with
+approximation ratio 1/2−ε. The following result, which is a direct corollary of Theorem 1.1, shows
+that going beyond 1/2-approximation requires polynomial space.
+Theorem 1.2. For all ε > 0 and k ∈ N, any randomized k-pass (1/2+ε)-approximation streaming
+algorithm for Maximum Directed Cut requires Ωε(n1/3/k) space.
+Proof technique:
+The technique in the proof of Theorem 1.1 is fairly general, and it may apply
+to wider classes of predicates. Indeed, in contrast to the arguments in [AKSY20, AN21, CKP+23]
+which are all information theoretic and rely fairly heavily on the cycle detection problem and its
+connection to the Max-Cut problem, our proof is Fourier analytic, closer in spirit to the arguments
+in [KKS15, KK19]. We defer a detailed discussion of our techniques to Section 1.3. While we have
+put some effort into optimizing the quantitative aspects of Theorem 1.1, it seems that currently
+our techniques are unable to establish linear space lower bounds for Max-Cut, and we think that
+this is an interesting open challenge.
+1.3
+Streaming Lower Bounds via Communication Complexity
+As was done in prior works, our proof of Theorem 1.1 proceeds by establishing a communication
+complexity lower bound for a related problem.
+More specifically, the problem we study is the
+distributional implicit hidden partition problem (abbreviated as DIHP henceforth) from [KK19],
+which we define next.
+Definition 1.3. Fix a ground set U and an integer m ⩽ |U|/2. An element y ∈{−1, 0, 1}(U
+2) is
+n
+o
+␀U
+{u, v} ∈
+␁
+said to be a labeled matching over U if the edge set supp(y) :=
+: y{u,v}̸ = 0
+consists
+2
+of vertex disjoint edges. In that case, we think of the support of y as a graph, and of the label of
+an edge {u, v} as y{u,v}.
+Definition 1.4. The space of labeled matchings, denoted by ΩU,m ⊆{−1, 0, 1}(U
+2), is defined as
+ΩU,m :=
+n
+y ∈{−1, 0, 1}(U
+2) : supp(y) is a matching with m edges
+o
+.
+Throughout this paper we will mostly consider the case the ground set U is [n], and the matching
+size m is αn where α > 0 is a small absolute constant. When both the ground set and the matching
+size are clear from context, we often abbreviate notations and write Ωinstead of Ω[n],αn.
+In
+particular, we denote by ΩK the Cartesian product of K copies of Ω.
+With this in mind, in the DIHP problem we have K players, each receiving a labeled matching
+from Ω[n],αn as an input. Their goal is to be able to tell if the labels of their matchings are consistent,
+in the sense that there is a bipartition of the vertex set U so that edges that cross this bipartition
+are labeled by −1, and edges that stay within one side of the bipartition are labeled by 1. We
+stress here that each player only gets to see the edges they received, so while that player can find
+bipartitions of the vertices consistent with their edges, the challenge here is that the bipartition
+should be consistent with the edges of other players as well.
+Lower bounds for DIHP:
+To prove that this communication problem is hard, [KK19] introduce
+two distributions over the inputs of the players. In the YES distribution, all of the labels follow
+from one common bipartition of the vertices, whereas in the NO distribution each matching is
+labeled independently. Formally, we define these distributions as follows:
+Definition 1.5. Let K ∈ N be a constant. Define two distributions Dyes and Dno over ΩK:
+1. The no distribution: define Dno to be the uniform distribution over ΩK.
+2. The yes distribution: sample a uniformly random vector x ∈ Fn
+2 , then independently and
+uniformly sample K matchings M(1), M(2), . . . , M(K) of size αn. For each i ∈ [K], we let
+y(i) ∈ Ωhave support supp(y(i)) = M(i) and be defined as y(i)
+uv = (−1)xu+xv for {u, v} ∈ M(i).
+We define Dyes to be the joint distribution of (y(1), . . . , y(K)) obtained by this procedure.
+The work [KK19] shows an Ω(n) communication lower bound for this problem for protocols in
+which player 1 sends a message to player 2, which sends a message to player 3 and so on until its
+player K turn to speak. In that step, player K should decide whether to accept or reject. These
+type of restricted protocols suffice for establishing single-pass lower bounds, and are typically easier
+to prove.
+A subtle difference between the communication problem we consider here and the one used
+in [KK19], is that in our case each player only knows their matching. In contrast, in the setting
+of [KK19], player i knows all of the matchings M(1), . . . , M(i), and only the labels are private. This
+does not matter for [KK19], as their setting is specifically designed to facilitate their single-pass
+analysis. This distinction is crucial in the multi-pass setting, though, as without it the problem is
+no longer hard. The multi-pass setting corresponds to protocols similar to the above, except that
+in the end, player K sends a message to player 1, and then the protocol continues in the same way.
+Note that with high probability the matchings M(1), . . . , M(K) will not be edge-disjoint. Hence,
+if the matchings were public, the last player to act could announce a common edge to two of the
+matchings, and in the second pass the two corresponding players could broadcast their labels of
+that edge and compare it. In the no distribution, with probability 1/2 the labels would not match
+each other.
+In light of this, we will consider the version of this problem wherein both the matchings and
+the labels are private.
+Definition 1.6 (Distributional Implicit Hidden Partition Problem). We define DIHP(n, α, K) to
+be the K-player communication game in the number-in-hand (NIH) communication model where
+the i-th player gets as private input y(i) ∈ Ω, and their goal is to decide whether (y(1), . . . , y(K))
+comes from Dyes or Dno. For a protocol Π, we define its “advantage” to be
+i  .
+h
+␐
+y(1), . . . , y(K)␑
+i
+h
+␐
+y(1), . . . , y(K)␑
+adv(Π) :=
+Pr
+Π
+= 1
+−
+Pr
+Π
+= 1
+y(1),...,y(K)∼Dyes
+y(1),...,y(K)∼Dno
+Our main result regarding the DIHP(n, α, K) is the following communication complexity lower
+bound:
+Theorem 1.7. Let α ∈ (0, 10−7] be a constant. Any communication protocol Π for DIHP(n, α, K)
+n1/3K−2␁
+bits of communication1.
+with advantage at least 0.1 requires Ω
+␀
+Theorem 1.1 follows quickly from Theorem 1.7; see Appendix A for a formal argument. Our
+proof of Theorem 1.7 combines a type of “structure-vs-randomness” argument along with a global
+hypercontractive inequality.
+The structure-vs-randomness approach has achieved great success
+in proving lifting theorems and lower bounds for search problems in the area of communication
+complexity, see for example [RM97, GPW17, YZ24]. In our case, it refers to the fact that we are
+able to take any protocol for Theorem 1.7 and break it into a “structured” part, in which players
+fully expose information about edges, and a “pseudo-random” part, in which players do not expose
+too much information about any small set of individual edges. We refer to the last property as
+“globalness” of protocols, taking inspiration from the notion of globalness for sets/ functions in the
+context of discrete Fourier analysis.
+To analyze global protocols, we use global hypercontractive inequalities, a tool from discrete
+Fourier analysis that has its origins in the theory of PCPs [KMS17, DKK+18, DKK+21, KMS23] and
+by now has found applications throughout discrete mathematics [LM19, EKL22, KM22, KLLM23,
+MZ24, MZ23, KLM23, KLM24, LM23, KLLM24, GS24]. Most relevant to us is the result of Keller,
+Lifshitz and Marcus [KLM23] which establishes quantitatively optimal global hypercontractive
+inequalities for product spaces. At a high level, this is because we are concerned with functions
+over the space Ω[n],αn as per Definition 1.4, which is close in spirit to a product distribution over
+{−1, 0, 1}([n]
+2 ).
+In the next section, we provide a more detailed discussion of our techniques and an overview of
+the proof.
+1.4
+Proof Overview
+1.4.1
+The Discrepancy Method via Globalness
+As is often the case in communication complexity, we prove Theorem 1.7 using the discrepancy
+method, which we state below for convenience.
+Lemma 1.8. Let Π be a deterministic protocol for DIHP(n, α, K), and let R be the partition it
+induces over of ΩK into combinatorial rectangles. Then
+adv(Π) ⩽ 1
+X
+|Dyes(R) −Dno(R)|.
+2
+R∈R
+Proof. The proof follows from definitions quickly, after breaking down each one of the probabilities
+in the definition of adv(Π) according to the rectangle R ∈R the input lies in.
+A naive application of the discrepancy method:
+by Lemma 1.8, our result would follow if
+we were able to show that for any sizable rectangle R, we have that the probability masses Dyes(R)
+and Dno(R) are very close to each other. Indeed, if we were able to show that for any rectangle R
+such that Dno(R) ⩾ 2−nc (where c is a small constant), it holds that
+|Dyes(R) −Dno(R)| ⩽ 0.01 · Dno(R),
+(1.1)
+then we would get (by summing up) that the advantage of Π is at most 0.01+|R|2−nc, which quickly
+yields a Ω(nc) communication lower bound. Alas, there are sizable combinatorial rectangles R
+Indeed, consider the rectangle R = A(1) × . . . × A(K) where A(i) is the
+for which (1.1) fails.
+collection of labeled matchings containing the edge e = {1, 2} with label (−1)i. Then we have that
+Dno(R) ≈ (α/n)K meaning that R is sizable, but Dyes(R) = 0 so the gap between them is almost
+as big as it can be.
+Thus, we see that there are in fact rectangles violating (1.1). The example we have seen though
+is very special, and it heavily relies on knowing full information about one specific edge e. Given
+that a sizable rectangle cannot give a lot of information about many specific edges, there does
+not seem to be a way to use such rectangles to construct a protocol for DIHP. Can we prove that
+these are the only violations of (1.1)? If true, can we use such a result to prove a lower bound for
+DIHP(n, α, K) via (an appropriate adaptation of) the discrepancy method?
+Global rectangles:
+the observation above motivates us to define a certain type of sets called
+the global sets. Informally speaking, a set A ⊆ Ωis called global if no edge e is significantly more
+prevalent than others in members in A; we refer the reader to Definition 2.4 for a more precise
+definition. This notion naturally extend to rectangles: R = A(1) × · · · × A(K) is called a global
+rectangle if for every i, A(i) is a global set.
+With the notion of global rectangles, one may wonder if indeed the only rectangles violating (1.1)
+are not global. In other words, one may wonder if (1.1) holds for for every global rectangle R
+with Dno(R) ⩾ 2−O(nc).
+We show that this is indeed true for c = 1/3; see Lemma 2.11 for
+a precise statement.
+The proof of this uses discrete Fourier analysis, and in particular global
+hypercontractivity.
+Global protocols:
+having shown that (1.1) holds for global rectangles, one may wonder how
+to convert it into a communication complexity lower bound.
+Clearly, an arbitrary protocol Π
+need not induce a partition of ΩK into global rectangles. However, we prove a sort of regularity
+lemma, showing that Π can be modified to obtain this property while roughly keeping the same
+communication complexity and advantage. We refer to such protocols as global protocols. At a
+high level, if a protocol Π is not global and we take a rectangle R = A(1) × . . . × A(K) in its
+induced partition that is not global, and consider any i and a labeled edge (e, b) such that (e, b)
+is significantly more likely to appear in A(i). We then modify the protocol by saying that if the
+players reached rectangle R, then player i exposes the bit corresponding to (e, b). Since each time
+a player exposes a bit due to lack of globalness the relative density of A(i) increases by at least a
+constant factor, player i will overall expose at most log(|Ω|/|A(i)|) many edges before getting to
+the case their set is global. Thus, overall this operation leads to a protocol in which players expose
+on average only a few more edges compared to the original protocol (roughly O(n1/3) in our case),
+and besides that the rectangles produced in the rectangle partition of the protocol are all global.
+Finishing the proof:
+given a protocol Π that solves DIHP(n, α, K), we first transform it via our
+regularity lemma to a global protocol Πref that roughly has the same advantage and communication
+complexity. We then prove an variant of the assertion that (1.1) holds for global rectangles R,
+tailored to the case some edges are fixed. Indeed, in our setting we have to deal with rectangles
+R = A(1) ×. . .×A(K) where each A(i) lives inside a (possibly different) restriction of Ω. This setting
+is slightly more complicated compared to the (cleaner setting) of global rectangles R ⊆ ΩK, but we
+show that (1.1) still works. Morally speaking, combined with the fact that a protocol where each
+player exposes O(n1/3) of their edges fails, this shows that the advantage of Πref (and hence of Π)
+must be small.
+1.4.2
+Applying Global Hypercontractivity
+We now give some intuition as to the relevance of global hypercontractivity to us. Consider a global
+rectangle R = A(1)×. . .×A(K), fix some i ∈{1, . . . , K}, and let A = A(i). By reaching the rectangle
+R, player i has communicated the fact that their input belongs to the set A. It is natural to ask
+what sort of partitions x ∈{0, 1}n of the vertex set are consistent with that behavior. Indeed, if for
+i̸ = i′ the partitions consistent with A(i) are very different from the partitions that are consistent
+with A(i′), then the players may (rightfully) suspect that the input has been drawn from Dno.
+This line of thought leads to considering the induced distribution of the partition x conditioned
+on A. More precisely, suppose that we sample a bipartition x ∈{0, 1}n and a labeled matching
+y ∈ Ωconsistent with x. What is the distribution of x conditioned on y ∈ A? For any fixed y, the
+set of bipartitions x that are consistent with it is the affine subspace
+x ∈ Fn
+2 | ∀{u, v} ∈ supp(y), y{u,v} = (−1)xu+xv
+L(y) =
+␈
+Thus, the distribution of x conditioned on y is the uniform convex combination of the uniform
+distributions over L(y), over all y ∈ A. Intuitively, the fact that the set A is global means that for
+typical y, y′ ∈ A, the subspaces L(y) and L(y′) look “independent”, and we use this to show that the
+distribution of x is nearly uniform. A good model case to keep in mind is the case A is a randomly
+chosen set of some specified density, in which case this can be proved via standard concentration
+inequalities.
+While our actual case wherein A is global cannot be analyzed this way, intuition
+suggests that as no edge is too prevalent in elements in A, the intersection of supp(y), supp(y′) for
+typical y, y′ ∈ A behaves like in the random case, and that this determines the distribution of x.
+To formalize this argument, we consider the Fourier expansion of the function x 7→ Pr[x|y ∈ A],
+and relate its Fourier coefficients to Fourier coefficients of 1A : Ω →{0, 1}. The above assertions
+(morally) translate to proving that the Fourier mass on small degrees is small, and this is where
+global hypercontractivity and level d inequalities for global functions enters the picture.

@@ -1,0 +1,73 @@
+Introduction
+The development of cryptocurrencies, which began with the Bitcoin white paper [39] in 2009,
+has disrupted banking and financial processes across the globe. As of February 2023, Bitcoin’s
+market capitalization stands at 453 Billion USD [31]. However, the throughput of transactions
+involving cryptocurrencies is extremely low due to the high latency of transaction confirmation
+on the blockchain. For instance, the transaction processing speed of Bitcoin is 5-7 transac-
+tions per second and that of Ethereum is 15-30 transactions per second [60, 18, 8, 9]. This is
+in sharp contrast with traditional fiat currency’s throughput, e.g., Visa processes over 65,000
+*A short version of this work has been accepted to the 19th ACM ASIA Conference on Computer and Commu-
+nications Security (ACM ASIACCS 2024). This material is based upon work supported by the National Science
+Foundation under Award No. 2148358, 1914635, and the Department of Energy. Any opinions, findings and
+conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect
+the views of the National Science Foundation and the Department of Energy.
+transactions per second [57]. One of the most promising solutions to this problem is off-chain
+payment channels. Two parties create a payment channel on a blockchain with some initial bal-
+ance, following which they can send an unlimited number of payments to each other using that
+channel without writing anything to the blockchain. Access to the blockchain is only needed
+either if there is a dispute or the two parties involved decide to close the channel.
+This idea can be extended to enable transactions between two parties that may not have
+a payment channel currently open between them. Decentralized payment channel networks
+(PCNs) that enable transitive payments have been proposed such as [41, 30, 49, 36, 44], where
+two unconnected users can send/receive payments if there exists a path comprising of several
+users with payment channels between them. The first such network was the Lightning Network,
+which operates on top of the Bitcoin blockchain [41]. Lately, Lightning Network has become
+one of the fastest-growing PCNs. Between January 2021 and December 2021, there were a total
+of 28 Million unique channels opened in the Lightning Network, with an average of 73,733 new
+channels created every day. The number of unique nodes (unique public key pairs) involved in
+channel opening during this period was 6.5 Million [51]. The market capitalization of Lightning
+Network is USD 1 Million as of 2023. Several other payment channel networks and credit
+networks have been developed, which have later evolved into blockchain-based decentralized
+financial ecosystems, such as Ripple [47], which has a current market value of 20 Billion USD
+[32], (increased from 9.97 Billion USD in 2017 and peaked at 64 Billion USD in April 2021)
+and Stellar [42]. Between January 2021 to December 2021, there were a total of 15 Million
+transactions recorded on the Ripple ledger, with an average of 1 Million transactions recorded
+every month [6]. These numbers indicate the size and growth of PCNs.
+A major advantage of PCNs is that they facilitate micro-payments between users that can
+be as small as 10−7 BTC [37]. Apart from this, the fees charged by PCNs to route payments are
+a fraction of the on-chain transaction fees charged by the underlying blockchain. The problem
+of finding an efficient route between a sender and receiver in a PCN is challenging and has
+attracted considerable attention from the research community [43, 30, 45, 61, 22]. While there
+have been many elegant routing protocols developed recently for PCNs, each one comes with
+its own set of limitations. Some routing protocols do not provide security of transactions nor
+privacy of the users [49, 61, 62], while others do not support concurrent transactions [30, 52,
+61, 62, 28]. Some routing protocols need trusted entities to route payments [30], while others
+implement source routing, in which the network topology needs to be known to all nodes [61].
+In this paper, we present a novel routing mechanism called RACED that uses distributed hash
+tables (DHT) to route the payment from the sender to the receiver in PCNs.
+Current routing protocols for PCNs traverse the entire network in the worst case to route a
+payment from a sender to a receiver, with a maximum path length of n−1 hops, in a network of
+n nodes. Using DHTs will help us in reducing this path length since the complexity of locating
+any node in a DHT is logarithmic in the number of nodes in the DHT. This consequently reduces
+the overall pathfinding time (time taken to find paths between two nodes in the network) and
+routing time (time taken to route the payment). Due to space constraints we cover the usage of
+DHTs in file-sharing systems, MANETS (Mobile Ad-hoc Networks), and VANETS (Vehicular
+Ad-hoc Networks) in the Appendix A.
+All routing protocols have an overall routing complexity that is linear in the number of
+nodes in the PCN in the worst case. Reducing this bound to sub-linear while preserving the
+privacy of nodes and network topology and also ensuring the atomicity of the payments is a
+significant research challenge.
+Our contributions are:
+1) We design an efficient decentralized routing protocol, RACED with no trusted entities,
+using DHTs to reduce the routing time from O(n) to O(log r + u), where n is the total number
+of users/nodes in a PCN, r is the total number of routing helpers (untrusted nodes that aid
+transaction routing), and u is the number of non-routing helper nodes.
+2) RACED preserves the privacy of nodes and their channel balances, as well as maintains
+privacy of the network topology.
+3) We experimentally demonstrate the scalability and efficiency of RACED using transaction
+data from the Ripple network [6], and prove its security in the Universal Composability (UC)
+framework.
+Outline: In Section 2 we discuss relevant related work, in Sections 3 and 4, we explain our
+system and adversary models respectively. In Sections 5 and 6 we present the construction of
+RACED, in Section 7, we present our experimental evaluation. In Section 8 we analyze the
+security of RACED in the UC framework, and in Section 9 we conclude the paper.

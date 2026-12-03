@@ -1,0 +1,111 @@
+INTRODUCTION
+Video object segmentation (VOS) [43] aims to continuously segment
+specific object masks given in the first frame throughout the
+video sequence, which has numerous applications in autonomous
+driving [19, 23, 33], 3D reconstruction [20, 26, 44], surveillance [36,
+45].
+RGB VOS methods face various challenges in scenarios such
+as extreme illumination, complex backgrounds, and occlusion. To
+address these issues, RGB-Depth (RGB-D) VOS [46] introduces
+depth modality which offers additional spatial geometric clues
+∗Corresponding author.
+Ruichao Hou∗
+State Key Laboratory for Novel Software Technology,
+Nanjing University
+Nanjing, China
+rc_hou@smail.nju.edu.cn
+Gangshan Wu
+State Key Laboratory for Novel Software Technology,
+Nanjing University
+Nanjing, China
+gswu@nju.edu.cn
+for more robust segmentation. However, as shown in Figure 1(a),
+RGB-D VOS methods which use template to guide fusion and
+segmentation may encounter challenges in complex scenarios and
+initial template may not guide the subsequent segmentation in
+long-term videos, decreasing the robustness of segmentation.
+Memory mechanism is used to address these issues in RGB
+VOS [4, 5, 14, 21, 41, 42], which mine the spatio-temporal in-
+formation and appearance features from previous segmentation
+results to guide subsequent segmentation. Compared to traditional
+approaches, memory mechanism effectively addresses the problem
+of poor feature representation caused by continuous propagation
+relying solely on adjacent frames. Among all memory-based
+methods, XMem [4] achieves satisfactory results by constructing a
+multi-store memory network inspired by Atkinson-Shiffrin memory
+model [9]. It consists of sensory memory, working memory and
+long-term memory that significantly improves the robustness
+of segmentation through effective insertion of memory content.
+XMem effectively inserts memory content, significantly improving
+the robustness of segmentation.
+Inspired by XMem, we propose an enhanced multi-store memory
+network for RGB-D VOS. However, there are two challenges that
+need to be addressed: (1) How to adaptively fuse complementary
+information from RGB-D modalities? (2) How to estimate the
+quality and reliability of inserted segmentation results as guidance
+for accurate subsequent segmentation?
+As shown in Figure 1(b), the hierarchical modality selection
+and fusion (HMSF) is proposed to fuse RGB-D features under the
+guide of memory. HMSF is capable of extracting the complementary
+features from both modalities and selectively fusing multi-modal
+features, making it suitable for RGB-D feature fusion during
+segmentation and content encoding in a multi-store memory
+network. To enhance the reliability of segmentation results, we
+attempt to leverage the powerful segmentation capabilities of the
+Segment Anything Model (SAM) [18] for refinement. To the best
+of our knowledge, we are the first to introduce SAM into the
+RGB-D VOS. Specifically, we take the fused image and the mixed
+prompt as the input of SAM. This paper focuses on generating
+pixel-wise RGB-D fused images and effective prompts to reduce
+the false positive pixels or regions, thereby guiding more accurate
+segmentation. To this end, we propose spatio-temporal embedding
+Segmentation
+RGB-D
+Template
+Masks
+Sequence
+Fusion and
+Segmentation
+(a)
+RGB-D
+Sequence
+Memory-guide
+Guide
+Memory
+Fusion  and
+Bank
+Segmentation
+Segmentation
+Insert
+Masks
+Estimation and
+Memory
+Refinement
+Encoder
+(b)
+Figure 1: Comparison of the framework between different
+RGB-D VOS methods. (a) RGB-D VOS methods without mem-
+ory, which use template to guide fusion and segmentation.
+(b) The proposed method which use memory to guide fusion
+and segmentation.
+and modality embedding to further improve performance. The
+spatio-temporal embedding integrates historical information from
+the entire video segmentation process to provide prompts for
+SAM, while modality embedding effectively combines RGB-D
+images through a pixel-wise fusion strategy. The fused weights
+are calculated by the quality of modality from HMSF and the
+significance of the region to facilitate the segmentation performance
+and refine the memory content. Experimental results demonstrate
+that the proposed method achieves the best results on the latest
+RGB-D VOS dataset.
+The main contributions of this paper are summarized as follows:
+• We propose a novel RGB-D VOS method based on multi-store
+feature memory, enabling robust segmentation of RGB-D
+sequences in diverse and complex scenarios.
+• We present the HMSF to effectively fuse hierarchical and
+cross-modality features. Also, it can facilitate the encoding
+of memory.
+• We develop a segmentation refinement module that incorpo-
+rates spatio-temporal embedding and modality embedding
+with SAM, significantly enhancing the reliability of segmen-
+tation results.

@@ -1,0 +1,52 @@
+INTRODUCTION
+Since the BERT [10] era, Information Retrieval (IR) has gone through
+many changes. This paradigm shift has seen the rise of neural IR
+systems in the light of the performance of BERT-base models com-
+pared to previous state-of-the-art in almost all benchmarks. This
+huge improvement however came at the cost of the explainability,
+as Transformers (and thus BERT) are extremely complex models.
+Despite being widely adopted, the Transformers’ mechanisms re-
+main poorly understood and this limits the explainability of neural
+IR models. In parallel, with the mass adoption of BERT, research on
+explainability and interpretability (i.e., explainable AI) has also seen
+a rapid surge. Being able to understand how models make predic-
+tions or which mechanisms they rely on not only helps with their
+adoption by users but also unlocks the possibility for researchers
+to study edge cases where they might fail, providing room for im-
+provement. By improving our understanding of the mechanisms
+and signals involved when performing the IR task, we can also
+design new architectures or better-suited training algorithms, able
+to bridge actual gaps or correct misbehavior of existing systems,
+and better transfer techniques, targeting more precisely domain or
+language-specific parts of the models.
+As of today, Transformers-based models remain mostly "black
+boxes". Despite some successes in providing new insights about
+the different signals/features that neural models regard as impor-
+tant, their inner mechanism, i.e. how those signals are leveraged
+and/or combined by their different components, remains unclear.
+Different lines of work have emerged to address the challenge of un-
+derstanding the Transformers-based models’ machinery [9, 12, 16]
+such as probing [3], mechanistic interpretability [12] or attribu-
+tion methods. Within the latter, another distinction exists between
+perturbation-based methods [14, 35, 36] and backpropagation-based
+methods [2, 37, 39, 42]. If the literature is expanding quickly in Nat-
+ural Language Processing (NLP), it is scarcer in the specific domain
+of IR.
+This paper aims at filling this gap by studying the application
+of a gradient-based approach, namely Integrated Gradients [42], to
+understand the role of neurons within a cross-encoder model, here
+MonoBERT [32], in an IR task. Furthermore, we hope this work
+will pave the way for future ones aiming at improving IR systems.
+We believe that understanding better how IR models work is pri-
+mordial to help the field move forward and conceive new systems.
+As identifying these mechanisms is not trivial because of the com-
+plexity of language models, we explore the relative importance of
+neurons for different aspects of the IR task (notion of relevance and
+in-domain vs out-of-domain data). In particular, our study focuses
+on the following research questions:
+• RQ1 Is it possible to identify neurons involved in the classi-
+fication of a passage as "relevant" (or "non-relevant") for a
+given query?
+• RQ2 Is it possible to distinguish neurons involved with in-
+domain data from those involved with out-of-domain data?
+• RQ3 How important are those neurons for the IR task?

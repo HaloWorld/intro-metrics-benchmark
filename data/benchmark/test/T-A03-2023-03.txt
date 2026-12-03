@@ -1,0 +1,92 @@
+I. INTRODUCTION
+Since European Union released General Data Protection
+Regulation [68], data transfer has been strictly restricted
+more than before [60]. In order to utilize data stored in
+different parties with privacy preservation, secure multi-party
+computation (SMPC for short) based machine learning [51],
+[52], [65], referred to as MPL [63], is an important technology.
+Beneﬁting from the rigorous security guarantee provided by
+SMPC, through using MPL, data analysts can train machine
+learning models based on data from multiple sources without
+leaking any private information except for the trained models.
+However, many attacks [43], [61], e.g. membership inference
+attacks [61], on the machine learning models themselves have
+been proposed in recent years. These attacks only require access
+to the trained models (i.e. no raw data, even no intermediate
+results). For example, by using membership inference attacks,
+attackers can infer the membership of one data point by
+querying the target model [61]. As these attacks are missed
+by the threat models of SMPC, they would seriously break the
+security of MPL frameworks.
+Differential privacy (DP for short) is a widely-used tech-
+nology to defend against the above attacks with a rigorous
+privacy guarantee [32], which is different from the protections
+provided by current heuristic methods [34], [43]. Meanwhile,
+a recent user study [72] shows that users prefer to share their
+data when a rigorous privacy guarantee is provided. Hence,
+DP could be a more signiﬁcant defense than existing heuristic
+defenses. However, the DP noise would lead to signiﬁcant
+accuracy loss of trained models, especially for deep neural
+network models [1], [66]. In addition, even though there have
+been many studies on the efﬁciency optimization of MPL [51],
+[65], there is still a huge efﬁciency gap between plaintext
+training and secure training. Therefore, it is highly challenging
+to balance the 3-way trade-off between privacy, efﬁciency, and
+accuracy in the secure training of MPL. Concretely, (1) directly
+combining the plaintext data from all parties to efﬁciently train
+an accurate model would bring severe privacy concerns; (2)
+training an accurate model with existing MPL frameworks can
+partially protect privacy, but it requires a large amount of time
+to complete the training process; (3) while integrating DP into
+MPL frameworks without further optimizations can resolve the
+privacy concerns, the accuracy loss led by DP would cancel
+out the accuracy gain of combining multiple parties’ data.
+In this paper, we are motivated to resolve the above issue
+by proposing a solution, referred to as PEA (Private, Efﬁcient,
+Accurate), which consists of a secure differentially private
+stochastic gradient descent (DPSGD for short) protocol and
+two optimization methods. First, by designing a secure inverse
+of square root protocol, we enforce the DPSGD algorithm [1],
+[2], [64] in secret sharing-based MPL frameworks to enhance
+their privacy protection. Second, to reduce the accuracy loss
+led by DP and improve the efﬁciency of MPL, we propose
+two optimization methods: (1) extracting the features of input
+data with data-independent feature extractors; (2) initializing
+the global model by aggregating local models trained on local
+data from parties. With the ﬁrst optimization method, parties
+only need to securely train a differentially private simple model
+on extracted features, which can achieve similar, even higher
+accuracy than differentially private complex models, such as
+Resnet with tens of layers [27], trained on raw data. In addition,
+the second optimization method initializes a relatively accurate
+global model for the secure training process, thus signiﬁcantly
+speeding up the convergence of the model training process.
+We summarize our main contributions as follows:
+• We propose the secure DPSGD protocol to enforce the
+DPSGD algorithm in secret sharing-based MPL frame-
+works, thus defending against the membership inference
+attacks on machine learning models (Section IV).
+• We propose two optimization methods to reduce the
+accuracy loss brought by DP and improve the efﬁciency
+of MPL frameworks: (1) the data-independent feature
+extraction method (Section V-A); (2) the local data-based
+global model initialization method (Section V-B).
+• We implement PEA in two open-source MPL frameworks,
+namely TF-Encrypted [17] and Queqiao1. We refer
+to the differentially private versions of TF-Encrypted
+and Queqiao as TF-Encryptedϵ and Queqiaoϵ
+respectively. The experimental results on three widely-used
+datasets show that our proposed feature extraction method
+and model initialization method can signiﬁcantly improve
+the efﬁciency of MPL frameworks. In particular, under the
+LAN setting, when we set ϵ as 2, TF-Encryptedϵ and
+Queqiaoϵ can train a differentially private classiﬁcation
+model for CIFAR-10 with an accuracy of 88% within 7
+and 55 minutes, respectively. While CryptGPU [65], one
+state-of-the-art MPL framework, requires more than 16
+hours (about 137× and 17× of ours respectively) to train
+a non-private deep neural network model for CIFAR-10
+with the same accuracy (Section VI). Therefore, with our
+proposed PEA, TF-Encryptedϵ and Queqiaoϵ can
+balance privacy, efﬁciency, and accuracy in the secure
+model training of MPL.

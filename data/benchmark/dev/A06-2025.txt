@@ -1,0 +1,236 @@
+Introduction
+Fixpoints are fundamental in computer science as they arise as a natural way
+of providing a meaning to inductive and recursive deﬁnitions. When dealing
+with systems or programming languages embodying quantitative aspects, such
+as probability, time, or cost, we are often led to consider ﬁxpoints of functions
+associating states with real values. Fixpoints also occur in optimization methods
+Fig. 1.  A Markov decision process
+where one typically determines solutions that are stable under suitable trans-
+formations. For instance, in probabilistic systems such as ﬁnite Markov decision
+processes (MDPs) [5], the expected payoﬀ or the likelihood of satisfying a prop-
+erty can be characterized as a (least) ﬁxpoint, from which one can then derive
+optimal policies.
+The aim of this paper is to develop a theory of ﬁxpoints for functions that
+are not completely known but can be approximated. Estimating ﬁxpoints of
+unknown functions is a common task in computer science. In the aforementioned
+optimization setting, a standard framework is the one in which the parameters
+of a dynamic system of interest (e.g. probabilities, rewards, costs) are partially
+unknown and can only be estimated by experimenting with the system. This is
+exactly what happens in reinforcement learning, a branch of machine learning
+that is intended to provide methods for learning optimal policies for an agent in
+order to maximize rewards in an unknown dynamic environment.
+We exemplify our motivations by focusing on MDPs and (a variant of) the
+Dyna-Q algorithm [25,37,38]. Consider the MDP M in Fig.1 with state set
+S = {s1, s2, s3, s4}. In each state s ∈ S, the agent can choose an action a from
+an action set A = {b,c}. Performing an action a ∈ A in state s yields a successor
+state s with a probability T(s,a,s ) and results in reward R(s,a,s ) (in the
+picture, arrows are labelled T(s,a,s ) | R(s,a,s ); if a reward is 0, the vertical
+line and the number 0 are omitted). Rewards can be discounted by a factor
+γ < 1 so that rewards obtained in the future are valued less than immediate
+rewards.
+A typical aim is to determine a policy for the agent which maximises the
+expected return. The expected return (also called payoﬀ or total reward) q(s,a)
+at state s taking action a can be naturally expressed by means of a recursive
+equation, the so-called Bellman equation
+q(s,a) =
+T(s,a,s )(R(s,a,s ) + γ · max
+a ∈A q(s , a ))
+(1)
+s ∈S
+stating that q(s,a) coincides with the (discounted) expected returns based on
+the successor states. If we denote by gM : RS×A → RS×A the operator associ-
+ated with the MDP, deﬁned by gM (q)(s,a) =
+s ∈S T(s,a,s )(R(s,a,s ) + γ ·
+maxa ∈A q(s , a )), the equation reduces to q = gM (q) and the maximal expected
+reward is the least ﬁxpoint of gM (unique when γ < 1 and thus gM contractive).
+Various techniques have been devised for determining such ﬁxpoints. How-
+ever, in reinforcement learning, the MDP describes the interaction with an envi-
+ronment that is unknown or only partially known. In particular, the probabilities
+T(s,a,s ) of arriving in s after choosing action a in state s can only be esti-
+mated, e.g., by sampling. In fact, a natural approach consists in interacting with
+the model and record how many times one arrives in each state s , after choosing
+action a in s. If we denote by N(s,a,s ) this number, then T(s,a,s ) can be esti-
+mated as N(s,a,s )/
+s N(s,a,s ). Clearly, as we proceed and the number of
+interactions increases, we can expect to obtain better and better approximations
+of the MDP. For instance, the Dyna-Q algorithm starts from arbitrary values.
+At each step, the model is sampled and updated, and then also the values q(s,a)
+are updated by taking a weighted sum of the previously computed value and the
+(γ-discounted) expectation of the return according to Eq. (1) (either for selected
+pairs or for all pairs, the variant that we consider here) according to the following
+schema:
+q(s,a) := (1 − α) · q(s,a) + α ·
+T(s,a,s )(R(s,a,s ) + γ · max
+a ∈A q(s , a )) (2)
+s ∈S
+which, using function gM , becomes q := (1 − α) · q + α · gM (q). The weighted
+sum makes the update more conservative, with a value of α closer to 0 giv-
+ing more relevance to the past knowledge. As the number of samplings increases,
+better approximations of the MDP are obtained, leading to better q-values.
+Several other model-based algorithms use variations of this scheme, where
+the updates (determining the value vector and the optimal policy) and the
+exploration of the model are interleaved [25,31]. Model-free versions, such as
+Q-learning [40] or SARSA [36], do not explicitly build a model of the MDP.
+The schema (2) above resembles iteration algorithms for determining the
+ﬁxpoint of the function gM : RS×A → RS×A associated to the MDP. When
+α = 1, we obtain Kleene iteration which converges to the least ﬁxpoint for
+monotone functions over a complete lattice, starting the iteration from the least
+element. In general, it corresponds to a Mann iteration [6] which, under suitable
+hypotheses, converges to a ﬁxpoint of a continuous function starting from any
+initial state. The twist here is that the function f is not ﬁxed, but can only be
+approximated, since the probabilities T(s,a,s ) (and possibly also the rewards
+R(s,a,s )) change and will be updated during the iteration.
+Aim of the Paper. Our aim is to develop a ﬁxpoint theory of approximated func-
+tions of which the scenario above is a special case. There is a large body of work
+guaranteeing the existence of ﬁxpoints for certain classes of functions and provid-
+ing methods for computing them. This includes, for instance, Banach’s ﬁxpoint
+theorem for contractive functions over complete metric spaces [4], Knaster-Tarski
+theorem for monotone functions over complete lattices [39] that is frequently
+employed in computer science, and Kleene iteration [14].
+There is much less work on how to compute (least) ﬁxpoints for a function
+which is not known exactly, but can only be obtained by a sequence of sub-
+sequently better approximations. As we will see, developing such a theory is
+relatively simple when the functions of interest are contractions (or power con-
+tractions) whose (repeated) application decreases the distance of two vectors by
+Fig. 2.  Problems in determining least ﬁxpoints of approximated functions.
+a factor γ < 1. This happens, for instance, for reinforcement learning in the
+discounted case (cf. the proof of correctness of Q-learning [40] based on stochas-
+tic approximation theory [7]). However, in this paper, we are also and, actually,
+mostly interested in the non-discounted case (γ = 1) where the functions are just
+non-expansive (the distance of two vectors after function application is bounded
+by their original distance) and the aim is to determine their least ﬁxpoints. We
+remark that working on the non-discounted case is sometimes the only appropri-
+ate choice, e.g., when the reward represents the likelihood of eventually satisfying
+a given property.
+We will concentrate on functions that are monotone and non-expansive with
+respect to the supremum norm. Besides policy computation for MDPs, a num-
+ber of other applications consider value vectors which can be characterized as
+(least) ﬁxpoints of functions of this kind, e.g., computing bisimilarity metrics [1],
+solving (simple) stochastic games [12,26], or model-checking quantitative logics
+on probabilistic systems [24,30].
+Least Fixpoints of Simple Functions are not Easy to Compute. As a warm up, we
+consider some simple examples showing that computing the least ﬁxpoint of an
+approximated function is non-trivial. Let f : R≥0  → R≥0  be a non-expansive and
+monotone function over the non-negative reals. A non-expansive function is also
+continuous. Moreover, if it has a ﬁxpoint, it has a least ﬁxpoint μf which can be
+computed by Kleene iteration, that is, the sequence 0, f(0), f2(0), . . . converges
+to μf. Now, assume that f is not known exactly, but can only be approximated
+via a sequence of functions fn converging to f. One might think that Kleene
+iteration can be easily adapted to deal with this situation. We provide some
+examples showing that, instead, non-trivial problems arise.
+Example 1.1 (Non-continuity of the least ﬁxpoint operator). Take f,fn : [0,1] →
+[0,1], n ∈ N, with fn(x) = 1
+n + (1 − 1
+n ) · x, f(x) = x, as depicted in Fig.2a.
+The least (and only) ﬁxpoint of each approximation fn is 1, while the least
+ﬁxpoint of f is 0. Hence, limn→∞ μfn = 1 = 0 = μf, i.e., the least ﬁxpoint
+operator is non-continuous. In particular, trying to obtain an approximation of
+the least ﬁxpoint of f by naively performing a Kleene iteration on any ﬁxed
+approximation fn is doomed to fail, as we will always converge to 1 instead of 0.
+Example 1.2 (Kleene over improving approximations fails). Take g,gn : [0,1] →
+[0,1] with gn(x) = 1
+n if x ≤ 1
+n , gn(x) = x otherwise, and g(x) = x, as depicted
+in Fig.2b. In this case, limn→∞ μgn = 0 = μg, hence the sequence of least
+ﬁxpoints of the approximations will converge to the least ﬁxpoint of g. But
+imagine that we want to reuse intermediate results once we have obtained a
+better approximating function. This is what is done in reinforcement learning
+where one alternates sampling and iteration of the estimated value function. In
+this scenario, this would mean that we have already obtained an approximation
+of μg, based on a Kleene iteration with some gn. This will, however, over-estimate
+the least ﬁxpoint of g by 1/n and further iterating on the previously obtained
+approximation of μg with “better” functions gm (m > n) will never decrease it.
+Example 1.3 (Approximations might not have ﬁxpoints). Let h,hn : R≥0  → R≥0
+where hn(x) = x + 1/n and h(x) = x. Here, functions hn have no ﬁxpoint while
+the least ﬁxpoint of h is 0. We want to be able to compute μh even in such cases.
+A Fixpoint Theory for Approximated Functions. As a ﬁrst option, one could
+think of conﬁning the attention to contractive or power contractive functions,
+where the problem mentioned above do not occur. This, however, would restrict
+applicability to probabilistic systems that have some form of stopping condition
+which typically produce functions of this kind (e.g. MDPs without end compo-
+nents) or force the use of a discount factor.
+Another option would be to restart the (Kleene) ﬁxpoint iteration from
+scratch for each newly obtained approximation fn, a technique, called reset-
+ting in the paper, which resembles certainty equivalent methods in reinforce-
+ment learning [28]. Even when this approach is viable, it precludes the reuse
+of approximations obtained in a previous step, making it very ineﬃcient and
+inadequate in scenarios where live value estimates are required.
+We propose a solution that does neither: we allow non-expansive functions
+and interleave sampling and ﬁxpoint iteration, which allows us to continue from
+previously computed approximations. The central idea is to combine the ﬁxpoint
+iteration with a dampening factor that can be seen as a form of discount factor
+that “vanishes” over time. It is inspired by work in [27] which, however, does not
+apply to our setting since it does not deal with approximations. Furthermore, it
+puts stronger restrictions on the iteration parameters and the space where the
+functions are deﬁned, preventing its use for the applications we have in mind.
+To be more precise, given a function f over d-tuples of positive reals we
+propose what we call a dampened Mann iteration:
+xn+1  = (1 − βn) · (αn · xn + (1 − αn) · f(xn))
+(3)
+The genesis of this recursion scheme can be explained as follows: As a ﬁrst
+step the right-hand side of a simple Kleene-iteration is replaced, as in the case of
+Dyna-Q, with a weighted sum α · xn + (1 − α) · f(xn) for some parameter α.
+Next, we allow this parameter to be potentially diﬀerent in every step, i.e. for
+a ﬁxed sequence (αn) in the unit interval we consider the sequence generated
+by the recursion xn+1  := αn · xn + (1 − αn) · f(xn). Recursion schemes of this
+form are called Mann iterations and can in some cases be used to improve con-
+vergence properties of the generated sequence to a larger class of functions f
+than only contractive functions. Indeed, one of the more elementary results on
+Mann iterations states that if f : [a,b] → [a,b] is any continuous function on a
+bounded interval, then choosing a parameter sequence (αn) with αn → 1 and
+n(1 − αn) = ∞ guarantees that the corresponding Mann iteration always
+converges to some ﬁxed point of f for any choice of initial value x0  ∈ [a,b] [9].
+There are many results that guarantee the (weak) convergence of a Mann
+iteration in more general spaces under more restrictive assumptions on the func-
+tion f and/or other assumptions on the parameter sequences [6,16]. The existing
+results in the literature are, however, not directly applicable to the problem we
+want to solve since the assumptions on the surrounding space are often too
+restrictive and, more importantly, since we speciﬁcally want to ﬁnd the least
+ﬁxed point of a function. Note that a Mann iteration that starts on some ﬁxed
+point x0  of f which is not the least will get stuck there forever. For the notion
+of a least ﬁxed point to be well-deﬁned we, on the other hand, will – unlike most
+literature on Mann iterations we are aware of – always assume that the map f
+is monotone with respect to the pointwise order.
+To be able to always guarantee the convergence to the least ﬁxed point and
+also to deal with approximations later on, we add – as a last step – the dampening
+factor (1 − βn) to the iteration scheme.
+Depending on the setting, we will require conditions on the coeﬃcients αn,
+they must either converge to 0 (Mann-Kleene scheme) or to a value strictly
+less than 1 (relaxed Mann-Kleene scheme). This is combined with a sequence
+(1 − βn) of dampening factors such that limn→∞ βn = 0 and
+n βn = ∞.
+The ﬁrst condition ensures that we dampen less and less during the iteration
+so that we converge to a Mann iteration, while the second condition guarantees
+that the dampening factors always have enough “power” left to decrease an over-
+approximation to the least ﬁxpoint.
+We will show that, for a ﬁxed non-expansive and monotone function f, this
+form of iteration converges to the least ﬁxpoint of f starting from every point in
+the domain. We will also identify suﬃcient conditions so that the scheme works
+when in (3) function f is replaced by fn, a sequence of approximations converging
+to f. The resulting theory will allow to treat the case of MDPs, possibly non-
+discounted and with end-components.
+For more general probabilistic systems which can be explored by sampling,
+we will show how to iterate to the least ﬁxpoint by making sure that the func-
+tions are sampled “fast enough”: using the law of large numbers and Bernstein’s
+inequality, one can estimate the probability that the functions fn are close
+enough to f after some sampling. Then, based on the Borel-Cantelli lemma, we
+can give an algorithm which guarantees convergence to the least ﬁxpoint almost
+surely.
+In summary, the main contributions of our work are:
+– The deﬁnition of an iteration scheme, referred to as dampened Mann iteration,
+which converges to the least ﬁxpoint of a given non-expansive and monotone
+function f from any starting point (Sect.3).
+– The identiﬁcation of various suﬃcient conditions for applying such iteration
+scheme in a setting where the function f is unknown and can only be approx-
+imated via a sequence of functions fn converging to it (Sect.4).
+– The instantiation of dampened Mann iteration to the computation of the
+maximal expected return for MDPs where the model is unknown and explored
+via sampling (Sect.5).
+– The instantiation of dampened Mann iteration to systems where the function
+of interest can be approximated with given probabilistic error bounds (this
+includes various probabilistic systems which can be explored via sampling)
+(Sect.5.4).
+We view this work as an important step towards extending ﬁxpoint theory to
+deal with scenarios arising from machine learning and data-driven applications.
+An extended version of the paper with full proofs of the results and some
+additional material is available as [3].

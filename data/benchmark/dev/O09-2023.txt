@@ -1,0 +1,83 @@
+I. INTRODUCTION
+Advances in digital cameras, broadband internet, and dis-
+play technologies have made high-quality imaging feasible,
+desirable, and more accessible than ever before, opening
+up new possibilities for creative expression and scientiﬁc
+discovery. Image compression is essential in order to limit
+the storage resources, which have been constantly increasing
+over the years 1. Depending on the coding algorithm and
+desired compression ratio, image compression might introduce
+visible and undesirable artifacts to images, reducing their
+perceived visual quality. Recent image compression methods,
+e.g. JPEG XL [1], attempt to reach a high compression
+ratio without signiﬁcantly compromising the visual quality of
+the reconstructed images. Moreover, the Joint Photographic
+Experts Group (JPEG) is working, in the context of JPEG
+1https://photutorial.com/photos-statistics/, accessed on 2023.02.13
+Fig. 1: Reference images in the JPEG AIC-3 dataset
+AI 2, towards a method able to even enhance the quality of the
+reconstructed images thanks to embedded image processing
+operations such as denoising and super-resolution.
+The impact of compression artifacts on the visual quality
+of images may be measured through subjective quality as-
+sessment experiments, which consist in collecting multiple
+subjective visual quality scores from a variety of human
+observers. While these experiments are able to precisely
+estimate the visual quality under speciﬁc conditions, different
+subjective quality assessment methodologies might provide
+different results when compared to each other. For this reason,
+the approach used for presenting images and the speciﬁc
+task or question asked to test subjects must be thoughtfully
+selected.
+The JPEG AIC-3, initiated by the JPEG Committee in July
+2021, is the result of observations that the most frequently
+used subjective image quality assessment methodologies, e.g.
+the methods presented in [2], are more suitable for evaluating
+compression artifacts with low to high visual qualities. More-
+over, the methods standardized in the context of the JPEG
+AIC-2, e.g. ﬂicker test [3], are suitable for evaluating images
+2https://jpeg.org/jpegai/index.html
+Konstanzer Online-Publikations-System (KOPS)
+URL: http://nbn-resolving.de/urn:nbn:de:bsz:352-2-slqm50hhwxkh9
+TABLE I: Reference images in the JPEG AIC-3 dataset and crop information.
+IMAGE NUMBER
+CONTENT
+REFERENCE RESOLUTION
+Object
+Human portrait
+Food
+Computer generated
+00005
+Animal
+00006
+Scene with water
+00007
+Night scene
+00008
+Fabric
+00009
+Landscape
+00010
+Buildings
+with nearly lossless visual quality. It has also been observed
+that the quality range between high to nearly visually lossless
+still lacks a suitable and effective methodology for measuring
+the visual quality of images [4]. However, such a quality range
+was not rigorously deﬁned yet.
+The contributions of this paper are the following:
+• We present the JPEG AIC-3 dataset, i.e. a dataset of 500
+images with different contents and resolutions, in both
+their original and decoded forms, in the range from high
+quality to nearly visually lossless quality.
+• We provide the associated subjective visual scores in
+terms of JND units obtained through a subjective quality
+assessment experiment conducted in a crowdsourcing
+environment by expert viewers.
+• We propose a more deﬁnite description of the high to
+nearly visually lossless quality range, in terms of JND
+units, to facilitate the research towards novel subjective
+quality assessment methodologies or compression meth-
+ods effective in this range.
+The JPEG AIC-3 dataset, as well as the associated scores
+in JND units, are made publicly available to facilitate further
+research on the topic 3.

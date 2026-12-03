@@ -1,0 +1,171 @@
+Introduction
+The arithmetic matrix product of two 0-1 matrices is closely related to the
+Boolean one of the corresponding Boolean matrices. Both are basic tools in
+science and engineering. For square n × n matrices, both can be computed in
+⋆ A preliminary version of this article appeared in Proceedings of Frontiers of Algorith-
+mics - the 19th International Joint Conference (IJTCS-FAW 2025), Lecture Notes
+in Computer Science, Vol. 15828, pp. 92–102, Springer Nature, 2025.
+O(n2.372) time by using fast matrix multiplication algorithms based on algebra
+[2, 32]. Unfortunately, the latter algorithms suffer from huge overheads and no
+truly subcubic practical algorithms for any of these two problems is known.
+Therefore, many researchers studied the complexity of these products for special
+input matrices, e.g., sparse or structured matrices [5, 4, 7, 16, 21, 30, 33], providing
+faster and often more practical algorithms.
+The method of multiplying matrices with clustered rows or columns, proposed
+for Boolean matrix product in [7] and subsequently generalized in [16, 21] and
+used in [3], relies on the construction of an approximate minimum spanning tree
+of the rows of the first input matrix or the columns of the second input matrix
+in a Hamming space. Then, each column or each row of the product matrix is
+computed with the help of a traversal of the tree in time proportional to the total
+Hamming cost of the tree up to a logarithmic factor. Simply, the next entry in
+a column or a row in the product matrix can be obtained from the previous one
+in time roughly proportional to the Hamming distance between the consecutive
+(in the tree traversal) corresponding rows or columns of the first or the second
+input matrix, respectively. Thus, in case the entire tree cost is substantially
+subquadratic in n, the total running time of this method becomes substantially
+subcubic provided that a good approximation of a minimum spanning tree of
+the rows of the first input matrix or the columns of the second one can be
+constructed in substantially subcubic time. As for simplicity and practicality, a
+weak point of this method is that in order to construct such an approximation
+relatively quickly, it employs a rather involved randomized algorithm.
+Arslan and Chidri presented a simple algorithm for the Boolean matrix prod-
+uct of two input Boolean matrices with rows (in the first matrix) and columns (in
+the other matrix) within a small diameter d (in terms of the Hamming distance)
+in [6]. The basic idea is to compute the inner Boolean product of a represen-
+tative of the rows of the first matrix and a representative of columns of the
+second matrix and then relatively cheaply recover the entries of the Boolean
+product matrix from the inner product. Their algorithm runs in O(dn2) time for
+n×n matrices. They also presented a generalization of their algorithm to include
+grouping the rows of the first matrix as well as the columns of the second matrix
+into k clusters of maximum radius within 2 of the minimum s. They incorporate
+Gonzalez’s 2-approximation algorithm for the k-center problem [22] to achieve
+such a k-clustering. Their general algorithm runs in O((k + s)n2) time5.
+In case of the arithmetic matrix product of 0-1 matrices, in some cases, a
+faster approximate arithmetic matrix multiplication can be more useful [11, 30].
+Among other things, it can enable to identify largest entries in the product
+matrix and it can also be used to provide a fast estimation of the number of:
+the so called witnesses for the Boolean product of two Boolean matrices [20],
+5 They also claim that one can speed up their general algorithm by using the fast
+2-approximation algorithm for the k-center problem due to Feder and Greene [14]
+instead of Gonzalez’s one. Unfortunately, the former algorithm seems to have rather
+an exponential hidden dependence on the dimension (in this case n) in view of
+Lemmata 4.2 and 4.3 in [14] than a linear one as it is assumed in [6].
+2
+triangles in a graph, or more generally, subgraphs isomorphic to a small pattern
+graph [17] etc. There is a number of results on approximate arithmetic matrix
+multiplication, where the quality of approximation is expressed in terms of the
+Frobenius matrix norm || ||F (i.e., the square root of the sum of the squares of
+the entries of the matrix) [11, 30].
+Cohen and Lewis [11] and Drineas et al. [12] used random sampling to
+approximate arithmetic matrix product. Their articles provide an approxima-
+tion D of the matrix product AB of two n × n matrices A and B such that
+||AB − D||F = O(||AB||F /√c), for a parameter c > 1 (see also [30]). The
+approximation algorithm in [12] runs in O(n2c) time. Drineas et al. [12] also
+derived bounds on the entrywise differences between the exact matrix product
+and its approximation. Unfortunately, the best of these bounds is Ω(M2n/√c),
+where M is the maximum value of an entry in A and B. By using a sketch
+technique, Sarlós [31] obtained the same Frobenius norm guarantees, also in
+O(n2c) time. However, he derived stronger individual upper bounds on the ad-
+ditive error of each entry Dij of the approximation matrix D. They are of the
+form O(||Ai∗||2||B∗j||2/√c), where Ai∗ and B∗j stands for the i-th row of A
+and the j-th column of B, respectively, that hold with high probability. More
+recently, Pagh [30] presented a randomized approximation ˜O(n(n + c))-time al-
+gorithm for the arithmetic product of n × n matrices A and B such that each
+entry of the approximate matrix product differs at most by ||AB||F /√c from
+the correct one. His algorithm first compresses the matrix product to a prod-
+uct of two polynomials and then uses the fast Fourier transform to multiply
+the polynomials. Subsequently, Kutzkov [29] developed analogous deterministic
+algorithms employing different techniques. For approximation results related to
+sparse arithmetic matrix products, see [25, 30].
+1.1
+Our contributions
+In this article, we exploit the possibility of applying the classic simple 2-approxi-
+mation algorithm for the k center clustering problem [22] in order to derive
+efficient and practical deterministic algorithms for computing an approximate
+and the exact arithmetic matrix product of two 0-1 rectangular matrices A
+and B with clustered rows or columns, respectively. In addition, we consider
+the possibility of applying the recent faster randomized algorithm for k center
+clustering from [28] instead of that from [22].
+Most of our results are based on the idea of using cluster representatives /
+centers to compute faster a smaller matrix product and then relatively cheaply
+updating the small product to the target one. This natural idea has been used
+already in [6]6. Our approach conceptually extends that in [6] in several ways. We
+consider the more general problem of computing the arithmetic matrix product of
+0-1 rectangular matrices while [6] is concerned with the Boolean matrix product
+of square Boolean matrices. We also provide clustering-based approximation
+6 We came across this idea independently without knowing [6] before writing the
+preliminary conference version of this article.
+3
+and preprocessing for a query on the value of single entry of the aforementioned
+arithmetic product; no prior clustering-based explicit results of this kind seem
+to be known in the literature. In [6], the rows of the first matrix are grouped in
+the same number of clusters as the columns of the second matrix, while in our
+case the numbers are in general different. Also, in [6] representatives/centers of
+both row clusters and column clusters are used to compute the smaller product
+while we use in the basic deterministic version either the row ones or the column
+ones. We also provide a faster randomized cluster-based method of multiplying
+0-1 matrices relying on a fast randomized clustering.
+The k-center clustering problem in a Hamming space {0, 1}d is for a set
+P of n points in {0, 1}d to find a set T of k points in {0, 1}d that minimize
+maxv∈P minu∈T ham(v, u), where ham(v, u) stands for the Hamming distance
+between v and u (i.e., the number of coordinates where v and u differ). Each
+center in T induces a cluster consisting of all points in P for which it is the
+nearest center.
+Let λ(A, ℓ, row) and λ(B, k, col) denote the minimum maximum Hamming
+distance between a row of A or a column of B and the closest center in an ℓ-
+center clustering of the rows of A or in a k-center clustering of the columns of B,
+respectively. (Note that in extreme cases, λ(A, ℓ, row) or λ(B, k, col) can even
+be equal to 0.) In particular, when A and B are square matrices of size n × n,
+we obtain the following results.
+1. A simple deterministic algorithm that approximates each entry of the arith-
+metic matrix product of A and B within an additive error of at most
+2λ(A, ℓ, row) in O(n2ℓ) time or at most 2λ(B, k, col) in O(n2k) time. Sim-
+ilarly, a simple randomized algorithm that for any ϵ ∈ (0, 1
+2 ) approximates
+each entry of the product within an additive error of with high probability
+(w.h.p.) at most (2 + ϵ)(λ(A, ℓ, row) + λ(B, k, col)) in time O(n2 log n/ϵ2 +
+ℓnk).
+2. A simple deterministic preprocessing of the matrices A and B in O(n2ℓ)
+time or O(n2k) time after which every query asking for the exact value of an
+arbitrary entry of the arithmetic matrix product of A and B can be answered
+in O(λ(A, ℓ, row)+1) time or O(λ(B, k, col)+1) time, respectively. Similarly,
+a simple randomized preprocessing of the matrices in time O(n2 log n+ℓnk)
+after which every query asking for the exact value of an arbitrary entry of the
+product of the matrices can be answered in O(λ(A, ℓ, row)+λ(B, k, col)+1)
+time w.h.p.
+3. Simple deterministic algorithms for the exact arithmetic matrix product of
+A and B running in time O(n2 min{ℓ + λ(A, ℓ, row), k + λ(B, k, col)}). Al-
+ternatively, a simple randomized algorithm for the exact product running in
+time O(n2 log n + ℓnk + n2(λ(A, ℓ, row) + λ(B, k, col)) w.h.p.
+In the fully symmetric case, i.e., when the matrices A, B are square, ℓ = k, and
+λ(A, ℓ, row) = λ(B, k, col), the asymptotic running times of our deterministic
+algorithms for the arithmetic matrix product of 0-1 matrices A, B coincide with
+the asymptotic running time of the algorithm for the Boolean matrix product
+presented in [6].
+4
+1.2
+Techniques
+All our main deterministic results rely on the classical, simple 2-approximation
+algorithm for the k-center clustering problem (farthest-point clustering) due to
+Gonzalez [22], whose properties are summarized in Fact 1 below. Our results
+also rely on the idea of updating the inner product of two vectors a and b in
+{0, 1}q over the Boolean or an arithmetic semi-ring to that of two vectors a′
+and b′ in {0, 1}q, in time roughly proportional to ham(a, a′) + ham(b, b′). The
+idea has been used in [6, 7, 16, 21]. As in some of the aforementioned articles, in
+case of our alternative deterministic algorithm for 0-1 matrix multiplication, we
+combine it with a traversal of an approximate minimum spanning tree of the
+rows or columns of an input matrix in the Hamming space {0, 1}q, where q is
+the length of the rows or columns (see Lemma 1).
+1.3
+Article organization
+The next section contains basic definitions. Section 3 presents a hybrid algorithm
+for the arithmetic matrix product of 0-1 matrices combing clustering of the rows
+or columns of the input matrices with the technique of traversing an approximate
+minimum spanning tree of the rows or columns, respectively. Section 4 is devoted
+to our approximation algorithms for the arithmetic product of two 0-1 matrices.
+Section 5 presents preprocessing procedures enabling efficient answers to queries
+asking for the value of an arbitrary entry of the arithmetic product matrix. As
+a corollary, an upper time bound on the construction of the exact arithmetic
+matrix product of 0-1 matrices follows, it matches that yielded by the hybrid
+algorithm from Section 3. We conclude with a short discussion on potential
+extensions of our results.

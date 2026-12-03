@@ -1,0 +1,191 @@
+INTRODUCTION
+Over the past decade, the rapid digitization of health
+systems and the exponential growth of digital med-
+ical data have transformed the healthcare landscape.
+This evolution offers new opportunities to revolution-
+ize medical research and improve patient care deliv-
+ery. Machine learning (ML) algorithms provide re-
+searchers with new ways to efficiently analyze and
+manage medical data. These advances drive innova-
+tions that improve outcomes and streamline health-
+care processes.
+Such algorithms enable predictive,
+personalized, and cost-effective data management.
+They can analyze medical images and patient records
+to predict diseases and help healthcare providers de-
+velop effective treatment plans. Moreover, they help
+prevent complications by enabling early disease de-
+tection through advanced medical systems. For ex-
+a
+https://orcid.org/0000-0002-7393-5355
+b
+https://orcid.org/0000-0002-5748-155X
+c
+https://orcid.org/0000-0002-9528-0863
+Alrashed, B., Nanda, P., Dinh, H., Aldahiri, A., Alhosaini, H., Alghamdi and N.
+ample, (Riedel et al., 2023) employed ResNetFed, a
+modified ResNet50 model, to detect COVID-19 pneu-
+monia on chest radiographs. Similarly, (Mali et al.,
+2023) used artificial neural models to predict heart
+disease.
+The integration of ML algorithms into medical
+systems delivers significant benefits to healthcare
+providers, patients, and society. Despite their poten-
+tial, ML applications in medical research face signif-
+icant challenges. One key challenge is the distribu-
+tion of medical data.
+Privacy regulations, such as
+HIPAA and GDPR, restrict data sharing across health-
+care providers, preventing the creation of centralized
+repositories (Antunes et al., 2022). Hence, the data
+remain within organizational boundaries.
+In fact, patient records are distributed across mul-
+tiple healthcare providers or institutions rather than
+centralized in a single repository (Allaart et al., 2022).
+(Allaart et al., 2022) also believed that the distribu-
+tion of medical data generally follows two patterns:
+horizontal or vertical, as shown in Figure 1. The hor-
+izontal distribution involves sharing similar features
+PPVFL-SplitNN: Privacy-Preserving Vertical Federated Learning with Split Neural Networks for Distributed Patient Data.
+DOI: 10.5220/0013445300003979
+In Proceedings of the 22nd International Conference on Security and Cryptography (SECRYPT 2025), pages 13-24
+ISBN: 978-989-758-760-3; ISSN: 2184-7711
+(a) Horizontal.
+(b) Vertical.
+Figure 1: Data Distribution Types.
+across different population groups. In contrast, the
+vertical distribution involves sharing data about the
+same individuals, but with different attributes. For
+example, in the vertical distribution, a data provider
+might store attributes such as patient ID, gender, and
+heart attack status. Another might have details such
+as gender, age, and ST slope. This distributed nature
+of medical data highlights the need for a decentral-
+ized ML framework that enables collaborative model
+training without sharing raw data. This framework
+ensures the privacy of sensitive medical information.
+Therefore, (McMahan et al., 2017) introduced a
+new decentralized approach to collaboratively train
+the global model without compromising data privacy,
+known as federated learning (FL). FL has two main
+categories based on the data distribution: horizontal
+federated learning (HFL) and vertical federated learn-
+ing (VFL). In HFL, each training sample shares the
+same feature space. As a result, each data provider
+creates its own local model independently based on its
+local training samples. These local models are then
+used to iteratively train a global model. This kind
+of learning improves the performance of the global
+model and resolves the data-shortage problem when
+the data size is limited. Since HFL requires all data
+providers to access the same feature space, it cannot
+be directly applied to vertically distributed data.
+To address the limitations of HFL for vertically
+partitioned data, a VFL was introduced. Unlike HFL,
+VFL enables collaboration between institutions that
+hold different but complementary feature sets. To fa-
+cilitate deep learning in VFL, split neural networks
+were introduced (Vepakomma et al., 2018). This ar-
+chitecture partitions the neural network layers among
+participants, ensuring privacy by exchanging only in-
+termediate outputs and gradients instead of full neu-
+ral network updates.
+Since data providers possess
+distinct feature sets, this method allows collabora-
+tive model training without exposing raw data. Re-
+cent research has widely adopted this architecture as
+a baseline for VFL frameworks. For example, (Sun
+et al., 2023) optimized communication efficiency in
+split learning, while (Anees et al., 2024) explored its
+application in scenarios with limited overlap between
+participants, addressing real-world data sharing chal-
+lenges.
+These studies often ignore practical implementa-
+tion details. They also fail to evaluate split learning
+performance on diverse datasets, feature distributions,
+and overlap conditions, leaving key VFL challenges
+unresolved. Data heterogeneity is one of the main
+challenges in the VFL framework. It requires han-
+dling diverse feature distributions, which can degrade
+model performance. In addition, incomplete overlap
+between healthcare providers complicates the record
+linking and training process in the VFL framework.
+Moreover, none of the existing studies provides sys-
+tematic evaluations across diverse datasets and real-
+world scenarios.
+Therefore, to address these limitations, we pro-
+pose a novel privacy-preserving VFL framework us-
+ing split neural networks (PPVFL-SplitNN). It is
+designed to enable secure and efficient collabora-
+tion among healthcare providers while preserving pa-
+tient privacy.
+PPVFL-SplitNN incorporates three
+key stages. First, symmetric key generation estab-
+lishes a secure communication channel among par-
+ticipants, preventing unauthorized data access during
+the linking and training process. Next, record link-
+age uses privacy-preserving algorithms to accurately
+align overlapping patient records across institutions
+while enabling error-tolerant comparisons.
+Finally,
+split model training exchanges intermediate embed-
+dings and gradients instead of raw data to collabora-
+tively train a global model. These components ad-
+dress data heterogeneity, limited participant overlap,
+and strict privacy constraints, offering a practical so-
+lution for vertically partitioned medical data.
+The proposed framework has been evaluated on
+three diverse medical datasets under varying over-
+lap percentages and feature distributions. The results
+show that the framework achieves predictive perfor-
+mance comparable to centralized learning (CL) while
+preserving privacy. This makes it a robust and secure
+solution for collaborative model training. To the best
+of our knowledge, this is the first work to systemat-
+ically evaluate split learning across a broad range of
+distributed patient data scenarios. It highlights the po-
+tential of split learning to enable effective collabora-
+tive learning in real-world healthcare networks. The
+main contributions of this paper are summarized as
+follows:
+• Development of a Privacy-Preserving VFL
+Framework.
+The proposed framework trains
+split neural networks that are distributed among a
+server and a number of healthcare providers. This
+framework is significant as it enables collabora-
+tive model training on vertically partitioned med-
+ical data while preserving patient privacy. It en-
+sures compliance with data protection regulations
+and addresses challenges such as incomplete over-
+lap and data heterogeneity.
+• Implementation of Key Stages. The framework
+includes three core stages: symmetric key gen-
+eration, record linkage, and training split learn-
+ing model. These stages ensure secure commu-
+nication, accurate alignment of overlapping pa-
+tient records, and collaborative training without
+sharing raw data. Together, they address critical
+challenges such as privacy preservation, data het-
+erogeneity, and limited overlap. This enables se-
+cure and efficient model training on vertically par-
+titioned datasets.
+• Comprehensive Evaluation and Identification
+of Challenges.
+We evaluated the framework’s
+predictive performance on three diverse medical
+datasets with varying overlap percentages and fea-
+ture distributions. The results demonstrate its ro-
+bustness in real-world conditions.
+The results
+show that the framework achieves predictive ac-
+curacy and F1 scores comparable to CL while
+preserving privacy. However, the evaluation re-
+veals key challenges in current VFL frameworks,
+including communication overhead, suboptimal
+performance under limited overlap, and sensitiv-
+ity to heterogeneous feature distributions. These
+findings highlight areas for future research, such
+as improving record linkage algorithms, optimiz-
+ing communication efficiency, and enhancing ro-
+bustness against feature heterogeneity.

@@ -1,0 +1,293 @@
+Introduction
+We study the problem of learning halfspaces, a fundamental subject in learning theory [Ros58,
+CV95]. In the absence of noise, it is known that this problem can be eﬃciently solved via linear
+programming [MT94]. However, when some training samples are corrupted, developing eﬃcient
+algorithms that are resilient to noise becomes challenging. The study of this question has a long
+history in robust statistics [Hub64] and in learning theory [Val85, AL88]. In this work, we con-
+sider the malicious noise model [Val85, KL88], possibly the strongest noise, under the probably
+approximately correct (PAC) learning framework [Val84].
+Let X := Rd be the instance space and Y := {−1, 1} be the label space. The data distribution
+D is a joint probability distribution over X × Y. We denote by DX the marginal distribution of D
+on X. The hypothesis class that we aim to learn is the class of homogeneous halfspaces H := {hw :
+x 7→ sign(w · x), ∥w∥2 = 1}. Since any of such halfspace hw ∈H is uniquely parameterized by a
+vector w, we will often refer to a halfspace hw by the vector w. Given a distribution D, the error
+rate of a halfspace w is deﬁned as errD(w) := Pr(x,y)∼D(y̸ = sign(w · x)).
+Under the PAC learning framework, there is a learner and an adversary, and the learning
+problem under the malicious noise model is described as follows:
+Deﬁnition 1 (Learning with malicious noise). Let ǫ, δ ∈ (0, 1) be a target error rate and failure
+probability, respectively. The adversary EX(D, w∗, η) chooses D, w∗, and η ∈ [0, 1
+2) and ﬁxes them
+throughout the learning process, such that for all (x, y) ∼ D, y = sign(w∗ · x). Each time the
+learner requests a sample from the adversary, with probability 1 − η, the adversary draws a clean
+sample (x, y) from D and returns it to the learner; with probability η, the adversary may return
+an arbitrary dirty sample (x, y) ∈X × Y. The parameter η is referred to as noise rate. The goal of
+the learner is to ﬁnd a halfspace ˆw ∈H, such that with probability at least 1 − δ (over the random
+draws of samples and all internal randomness of the learning algorithm), it holds that errD( ˆw) ≤ ǫ
+for any D, w∗, and η.
+It should be noted that the adversary is assumed to have unlimited computational power to
+search for dirty samples and has full knowledge of the current state and history of the learning
+algorithm.
+A core quest of learning halfspaces with malicious noise is to characterize the noise tolerance
+of learning algorithms, namely, how large the noise rate η can be such that there is still some
+learning algorithm that PAC learns H.
+[KL88] showed that the information-theoretic limit of
+ǫ
+noise tolerance of any algorithm is
+1+ǫ if no restriction on D is imposed.
+They also designed
+an ineﬃcient algorithm with a near-optimal noise tolerance η = Ω(ǫ), and an eﬃcient algorithm
+with noise tolerance Ω(ǫ/d). A large body of subsequent works then investigated the possibility of
+achieving optimal noise tolerance with eﬃcient algorithms, usually under various conditions.
+Generally speaking, there are two types of conditions that are assumed in order to obtain
+improved noise tolerance: distributional assumptions and large-margin assumptions.
+In partic-
+ular, when the marginal distribution DX is uniform over the unit sphere, the noise tolerance
+was improved to η = eΩ(ǫ/d1/4) by [KKMS05], and this was further improved to eΩ(ǫ2/ log(d/ǫ))
+by [KLS09]. Beyond the uniform distribution, [KLS09] derived an algorithm that achieved noise
+tolerance Ω(ǫ3/ log2(d/ǫ)) for the family of isotropic log-concave distributions, a broad class that
+includes Gaussian, exponential, and logistic distributions, among others.
+However, even under
+ǫ
+distributional assumptions, the information-theoretic limit
+1+ǫ remained unattainable for a long
+time. In the seminal work of [ABL17], a soft outlier removal scheme was carefully integrated into
+an active learning framework that gave a near-optimal noise tolerance η = Ω(ǫ) under isotropic
+log-concave distributions. Such result was later obtained for a more general noise model, the nasty
+noise [BEK02], by [DKS18] under the standard Gaussian distribution, which was later relaxed to
+isotropic log-concave distributions in [She23].
+Another line of works assume that the clean samples are separable by the target halfspace with
+a margin γ > 0. [Ser03] developed a boosting algorithm, termed smooth boosting, that achieved
+p
+η = Ω(ǫγ) noise tolerance. Later, [LS11] improved the noise tolerance to η = Ω(ǫγ
+log 1/γ) and
+showed that any algorithm that minimizes a convex surrogate loss can only obtain η = O(ǫγ). One
+may have observed that when the margin parameter γ is small, for example γ = 1/d, such bounds
+on noise tolerance are not better than the Ω(ǫ/d) given by [KL88]. In fact, for the problem of
+learning large-margin halfspaces, though results established in the literature usually hold for any
+√
+γ > 0, it is known that the interesting regime is γ = Ω(1/
+d) in order to surpass the standard
+sample complexity bound from VC theory [SSBD14].
+Recently, [Tal20] showed that the vanilla support vector machines are indeed robust to the
+malicious noise with noise tolerance η = Ω(γ), as far as the γ-margin condition with γ = Ω(log(1/ǫ)
+√
+)
+d
+and a dense pancake condition are both satisﬁed, where the latter holds when the underlying
+distribution D is a mixture of log-concave distributions. This result is signiﬁcant, in the sense that
+it was the ﬁrst time that the large-margin and distributional assumptions are made compatible and
+are utilized to obtain improved noise tolerance.
+We note that in all prior works, the noise tolerance is inherently conﬁned by either the target
+ǫ
+error rate or the margin. On the other hand, the information-theoretic limit,
+1+ǫ, does not assert
+the optimality of the established results since it was obtained in a distribution- and margin-free
+sense. Indeed, the Ω(ǫγ) bound already suggested that the nature of the problem may change
+under structural assumptions on data. This raises a central research question: What is the real
+noise tolerance of eﬃcient algorithms under standard data assumptions? Since η must be less than
+Table 1: A comparison to state-of-the-art eﬃcient algorithms on learning halfspaces with malicious
+noise. We obtain the ﬁrst eﬃcient algorithm with constant noise tolerance.
+Work
+Margin
+Distribution
+Noise tolerance
+p
+γ ∈ (0, 1/7)
+[LS11]
+Not needed
+Ω(ǫγ
+log(1/γ))
+[ABL17]
+Not needed
+Isotropic log-concave
+Ω(ǫ)
+γ = Ω(log(1/ǫ)
+Theorem 24 of [Tal20]
+)
+Log-concave mixture
+Ω(γ)
+√
+d
+γ = Ω(log(1/ǫ)
+Our work (Theorem 2)
+√
+)
+Log-concave mixture
+Ω(1)
+d
+Our work (Theorem 5)
+Not needed
+Separable log-concave mixture
+Ω(1)
+1
+2, does there exist an eﬃcient algorithm with η = Ω(1)?
+1.1
+Main results
+In this work, following [Tal20], we assume that both large-margin and distributional conditions are
+satisﬁed, and propose an eﬃcient algorithm that achieves noise tolerance η = Ω(1).
+Assumption 1 (Large-margin). Any set SC of ﬁnite clean samples is γ-margin separable by the
+target halfspace w∗ for some γ > 0. That is, for all (x, y) ∈ SC, y · w∗ · x ≥ γ.
+Assumption 2 (Log-concave mixtures). DX is a uniform mixture of k distributions D1, . . . , Dk,
+Pk
+i.e., DX = 1
+j=1 Dj. In addition, for all 1 ≤ j ≤ k, Dj is a log-concave distribution with mean
+k
+µj and covariance matrix Σj, satisfying ∥µj∥2 ≤ r and Σj ⪯ 1
+dId for some r > 0.
+Theorem 2 (Main result). There exists an algorithm (Algorithm 1) satisfying the following. For
+any ǫ ∈ (0, 2
+3), δ ∈ (0, 1), if Assumptions 1 and 2 are satisﬁed with γ ≥ 16 log(2/ǫ)
+, r ≤ 2γ, k ≤ 64,
+√
+d
+232 , then by drawing n = 217·d·log4 8d
+1
+and if the malicious noise rate η ≤
+ǫδ samples from the adversary
+EX(D, w∗, η), with probability 1 − δ, Algorithm 1 returns a halfspace ˆw such that errD( ˆw) ≤ ǫ. In
+addition, Algorithm 1 runs in polynomial time.
+Remark 3 (Noise tolerance). This is the ﬁrst time that a constant noise tolerance is established.
+As we will see in Section 3, our algorithm simply integrates weights found by a linear program into
+the hinge loss minimization scheme. Yet, we present novel analysis showing that such paradigm
+enjoys the strongest robustness. We summarize the comparison to prior works in Table 1.
+Remark 4 (Condition on γ). We require that γ has a logarithmic dependence on 1/ǫ that appears
+√
+less natural. We believe that this condition can be improved to γ = Ω(1/
+d) by integrating our
+algorithm as a subroutine with ǫ = Θ(1) into the active learning framework [ABL17].
+A few more remarks are in order. First, our analysis does not require the distribution D to be
+centered at the origin. Thus the main result holds also for the class of non-homogeneous halfspaces
+H′ := {hw,b : x 7→ sign(w · x + b), w ∈ Rd, b ∈ R} by embedding instances x as (x, 1); see [Tal20] for
+a more detailed discussion. Second, we believe that it is possible to show the existence of a nearly
+linear-time algorithm by replacing the hinge loss in Algorithm 1 with a properly chosen smooth
+loss function; this is left as a future work. Third, it is known that when samples are γ-margin
+separable, one may project samples onto an O( 1
+γ2 log n)-dimensional space via random projection
+[AV99, Blu05] while maintaining the margin parameter up to a constant multiplicative factor; this
+would thus reduce our sample complexity to O( 1
+γ2 log5
+γǫδ ).
+Our PAC analysis essentially holds when the large-margin condition is empirically satisﬁed on
+the set of clean samples, rather than on D. Thus, we can alternatively impose a large-margin
+condition on the centers of the distributions, and show that with high probability, any ﬁnite clean
+sample set satisﬁes certain large-margin condition. This can also be thought of as an example of
+how large-margin and distributional assumptions can be made compatible.
+Assumption 3 (Separable log-concave mixtures). DX is a uniform mixture of k distributions
+Pk
+D1, . . . , Dk, i.e. DX = 1
+j=1 Dj. In addition, for all 1 ≤ j ≤ k, Dj is a log-concave distribution
+k
+µj
+w∗ · µj
+≥ ζ, and Σj ⪯ 1
+with mean µj and covariance matrix Σj, satisfying
+2 ≤ r,
+dId for some
+r, ζ > 0.
+Theorem 5. There exists an algorithm (Algorithm 1) satisfying the following.
+For any ǫ ∈
+(0, 2
+64
+d log2 d
+ǫδ , r ∈ [ζ, 3
+3), δ ∈ (0, 1), if Assumption 3 is satisﬁed with ζ ≥
+√
+2ζ], k ≤ 64, and if
+232 , then by drawing n = 217 · d · log4 8d
+1
+the malicious noise rate η ≤
+ǫδ samples from the adversary
+EX(D, w∗, η), with probability 1 − δ, Algorithm 1 returns a halfspace ˆw such that errD( ˆw) ≤ ǫ. In
+addition, Algorithm 1 runs in polynomial time.
+Our main results rely on two types of conditions, hence are more stringent than many prior
+ǫ
+works. Yet, in view of the information-theoretic limit of
+1+ǫ, it is clear that additional conditions
+must be assumed in order to obtain the constant rate, though it is largely open to what degree our
+conditions can be relaxed.
+Lastly, we note that little eﬀort was made to optimize the constants in the theorems.
+In
+1
+particular, the constant
+232 that upper bounds the noise rate can be slightly improved, but it
+1
+cannot be made close to the optimal breakdown point of
+2 due to inherent limitations of our
+approach. All omitted proofs can be found in the appendix.
+1.2
+Overview of our techniques
+The starting point of our algorithm is the work by [Tal20]. Though under the malicious noise model,
+they only obtained Ω(γ) noise tolerance, we observe that a technical barrier that prevents them
+from getting the Ω(1) noise tolerance roots in a failure to control the linear sum norm of the sample
+set, as in their approach, the adversary may construct dirty samples that largely deteriorate such
+norm. The linear sum norm, which we will describe formally in the next section (see Deﬁnition 6),
+upper bounds the gradient norm of the hinge loss on any sample set. Thus, the main idea of this
+work is to consider a reweighted hinge loss, so that the linear sum norm is reweighted in a similar
+way. As long as we are able to assign low weight to dirty samples and high weight to clean samples,
+the linear sum norm would be well controlled, which then implies a PAC guarantee following the
+framework of [Tal20]. Thus, our algorithm consists of two primary steps: ﬁnding proper weights
+for all samples, and minimizing a weighted hinge loss.
+1) Finding weights via soft outlier removal. While ﬁnding proper weights by directly minimiz-
+ing the linear sum norm of dirty samples turns out to be intractable as it requires the knowledge of
+the identity of dirty samples, we show that the linear sum norm is upper bounded by a reweighted
+empirical variance among the entire sample set via the Cauchy-Schwarz inequality (Lemma 8).
+Therefore, we turn to search for weights such that the reweighted empirical variance is properly
+bounded, which implies that the linear sum norm of the reweighted dirty samples cannot be large
+(Lemma 13). It is interesting to see that this algorithmic idea indeed coincides with the soft outlier
+removal scheme proposed by [ABL17] which runs in polynomial time. The diﬀerence between our
+work and theirs lies in how this scheme is utilized: [ABL17] iteratively incorporated it into an
+active learning framework and used the empirical variance to bound the objective value of hinge
+loss, while we invoke it only once and use it to bound the gradient norm (more precisely, the linear
+sum norm).
+2) Analysis on the reweighted hinge loss.
+We then analyze the gradient contributions from
+clean samples SC and dirty samples SD, respectively, at an optimal solution. Roughly speaking, we
+show that for any misclassiﬁed sample (x, y), the contribution from samples lying at the intersection
+of SC and the pancake of (x, y) is upper bounded by the sum of the weights multiplied by −γ,
+whereas that from SD is upper bounded by the linear sum norm. Since the gradient at a global
+optimal solution is 0, this shows that for such misclassiﬁed sample, the weights of samples in the
+pancake must be small. Conversely, if the weights are large compared to the linear sum norm,
+then the sample will be correctly classiﬁed. This gives our deterministic result (Theorem 9). Our
+main result (Theorem 2) follows by showing that after drawing suﬃcient samples, the soft outlier
+removal scheme always ﬁnds such weights where the linear sum norm is small, and that the weights
+of samples in the pancake are large provided that the pancake contains many clean samples, which
+is satisﬁed under proper distributional assumptions.
+1.3
+Related works
+Learning halfspaces in the presence of noise is a fundamental problem in learning theory. Without
+any assumptions, it is known that establishing PAC guarantees for eﬃcient algorithms is challenging.
+For example, it is known that even achieving weak PAC guarantees is hard for the agnostic noise
+[Hau92, KSS92, GR06, FGKP06, Dan16]. Likewise, little progress was made for the malicious noise
+if no assumption on the data is imposed [KL88, Bsh98].
+By assuming that the marginal distribution DX is uniform, Gaussian, or isotropic log-concave,
+a rich set of positive results were established for the malicious noise model. For example, [KKMS05,
+KLS09, ABL17, DKS18] developed eﬃcient algorithms with improved noise tolerance, [SZ21, She21b]
+investigated the sample complexity, and [She23] considered ﬁne-grained computational complexity.
+Notably, this series of works showed that it is possible to PAC learn the class of homogeneous
+halfspaces in near-linear time with near-optimal sample and label complexity.
+The large-margin condition was studied in a rather independent way. A seminal work by [Ser03]
+proposed the smooth boosting algorithm that prevents the algorithm from placing high weight to
+any sample, an idea that was explored earlier in [DW00]. A subsequent work of [LS11] improved
+the noise tolerance by a logarithmic factor. Interestingly, a very recent work of [BHKT24] settled
+that the known sample complexity bound from smooth boosting is near-optimal.
+To the best of our knowledge, [Tal20] is the ﬁrst work that studied the problem of learning
+halfspaces under both distributional and large-margin conditions. Technically speaking, these two
+conditions can be made compatible as far as the center of the distribution is far from the decision
+boundary of the target halfspace and the distribution satisﬁed certain concentration properties.
+[Tal20] showed that hinge loss minimization is robust against Ω(1) adversarial label noise, and is
+also robust against Ω(γ) malicious noise. While the main insight that controlling gradient norm
+implies robustness shares merit with prior works [DKK+21, PSBR20], the techniques are inherently
+diﬀerent since prior works relied on the smoothness of objective functions to check the spectral norm
+of certain gradient matrix. Such distinction extends to this work, as we largely follow the framework
+of [Tal20].
+Lastly, we note that our research falls into the broad area of algorithmic robustness, which
+receives a surge of interest in recent years.
+For example, a large body of works studied the
+Massart noise [ABHU15, YZ17, DGT19, ZSA20, DKTZ20, CKMY20, DKK+22], the adversarial
+noise [ABL17, She21a], outlier-robust mean estimation [DKK+16, LRV16, DHL19]. See references
+therein and a recent textbook [DK23] for a comprehensive review of the literature.
+1.4
+Roadmap
+In Section 2, we collect and deﬁne useful notations. Our main algorithms are presented in Section 3,
+and we provide theoretical analysis in Section 4. We conclude the paper and propose a few open
+questions in Section 5. The proof details are deferred to the appendix.

@@ -1,0 +1,102 @@
+I. INTRODUCTION
+In recent years, neuromorphic computing has gained traction
+across various applications, including event detection, classifi-
+cation, speech recognition, spatial navigation, and autonomous
+motor control [1]. Spiking Neural Networks (SNNs) are the
+primary algorithm for implementing biomimetic neuromorphic
+processing, aiming to emulate the architecture and efficiency
+of the human brain in silicon for energy-efficient comput-
+ing. Unlike traditional Artificial Neural Networks (ANNs)
+that rely on complex multiply-accumulate (MAC) operations
+and intensive data movement, SNNs employ stochastic spike
+train-based feature representations, enabling event-driven and
+asynchronous processing. This approach is well-suited for
+spatial accelerators capable of executing numerous neurons
+in parallel, unlike thread-parallel systems such as GPUs.
+Consequently, novel SNN accelerators have emerged for both
+ASICs and FPGAs [2], with commercial examples including
+Intel’s Loihi [3] and IBM’s TrueNorth [4]. Academic efforts
+have also led to ASIC-based accelerators like Seneca [5]
+and OpenSpike [6]. Field Programmable Gate Array (FPGA)-
+based accelerators, such as SyncNN [7], Gyro [8], [9], and
+RANC [10], focus on leveraging the FPGA’s Lookup Table
+(LUT)-based soft logic elements to achieve massive paral-
+lelism. However, the general-purpose nature of FPGA logic
+can limit the performance benefits that can be achieved specif-
+ically for neural network applications.
+Recent research has increasingly focused on adapting
+FPGAs for specific application domains through hardened
+IPs [12]. Since 2002, FPGAs have been augmented with DSP
+blocks optimized for floating-point arithmetic, providing im-
+proved performance for computationally intensive tasks. More
+recently, Zynq SoCs have integrated hardened processor IPs,
+enabling optimal hardware/software co-design within stand-
+alone FPGA chips for more efficient execution of complex
+algorithms. Additionally, Neural processing Units (NPUs)
+have been introduced in Xilinx’s Versal Adaptive SoCs to
+optimize AI acceleration, enhancing FPGAs’ ability to handle
+modern AI workloads. However, including such specialized
+IPs can significantly increase costs and reduce general-purpose
+reconfigurability, limiting the flexibility for broader use cases.
+Consequently, efforts have aimed at enhancing the complexity
+of LUT-based soft logic elements to improve performance
+without sacrificing reconfigurability. For example, carry-chain
+components in each Basic Logic Element (BLE) aid in
+efficient arithmetic implementation, optimizing fundamental
+operations. Mohamed et al. [13] modified the Configurable
+Logic Blocks (CLBs) for deep learning inference, leading to
+substantial performance gains. Similarly, Xiaowei et al. [14]
+added BRAMs with computational capabilities to reduce data
+movement, while Xinyu et al. [15] addressed logic redundancy
+by augmenting logic gates, thereby streamlining processing.
+Despite these advancements, many of these architectural im-
+provements primarily focus on MAC operations for ANN
+acceleration, which may not directly translate to significant
+performance gains for SNNs, given their unique event-driven
+and asynchronous processing requirements.
+For instance, Figure 1 shows the comparison of the logic
+cells and LUTs in different types of AI accelerators after
+logic synthesis and LUT-mapping respectively. The line plot
+shows the percentage of MUX cells in the accelerators’ post-
+synthesis gate-level netlist. As seen in the figure, the MUX
+cells dominate the logic for the SNN accelerator, unlike the
+other AI workloads. Similarly, the bars in Figure 1 show
+the disparity in the instantiation of various bit-width LUTs
+(LUT×) during LUT-mapping. Specifically, compared to other
+AI accelerators, the SNN workload shows relatively higher us-
+age of LUT1 functionality. Based on the observed differences
+in SNN accelerator implementation we posit: an exploration
+of the soft logic architecture in reconfigurable FPGAs for SNN
+workloads can lead to improved benefits than those optimized
+for traditional ANNs. To this end, we present SpiRec, a study
+of BLE architecture optimization for SNNs.
+Our novel contributions include:
+1) We propose two novel BLE architectures that focus on
+the compute elements required for implementing SNN
+workloads. With the proposed designs, we report up to
+23.6% and 12.9% lesser CLB usage compared to the Intel
+Stratix 10 and state-of-the-art design respectively.
+2) We characterized the proposed BLE designs with one
+of the most advanced technology nodes to estimate the
+overheads of the increased complexity. We report an
+average reduction in the effective CLB area of 8.30%
+and 7.30%, and reduction in critical path delay (CPD) by
+2.72% and 3.42% respectively with the two novel designs,
+compared to Intel Stratix10.
+3) When deploying benchmarks from other domains on the
+most advanced node with the two proposed architectures,
+the average change in CLB area was 3.38% lower and
+1.49% higher, respectively, while the average increase in
+critical path delay was only 1.81% and 2.36%. These
+changes represent acceptable overheads for generic work-
+loads, given the ANN-specific optimizations
+The rest of the article is organized as follows. Section
+II presents an overview of SNNs and FPGA architecture
+exploration, along with a brief discussion of related works.
+The workload model used in the analysis and evaluation is
+presented in Section III. Section IV presents a detailed descrip-
+tion of the proposed soft-logic architectures. The results from
+the experimental evaluation of the architectures are discussed
+in Section V. Finally, we conclude the article in Section VI
+with a summary and a brief discussion on the scope of related
+future works.

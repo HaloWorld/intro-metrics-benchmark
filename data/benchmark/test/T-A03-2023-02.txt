@@ -1,0 +1,95 @@
+INTRODUCTION
+The ability to transfer assets from one user’s account to another
+user’s account despite the potential presence of malicious parties
+comes naturally when the users are able to solve Byzantine fault-
+tolerant consensus [35] in order to reach an agreement on the
+evolution of the system state. They can simply agree on the or-
+der in which their transactions are executed. Indeed, for a long
+time consensus-based blockchain protocols [40, 47] have remained
+the de facto standard to implement asset transfer (also known as
+cryptocurrency).
+However, Byzantine fault-tolerant consensus is a notoriously
+hard synchronization problem. Not only is it impossible to solve
+deterministically in asynchronous systems [21], there are also harsh
+lower bounds on its costs even with stronger synchrony assump-
+tions: at least Ω(𝑓 2) messages [17] and Ω(𝑓 ) rounds of communi-
+cation [4, 18, 19], even in the synchronous model (i.e., when there
+is a known upper bound Δ on the time it takes for a message sent
+by a correct process to reach its destination). Despite the efforts
+∗Andrei Tonkikh and Pavel Ponomarev share first authorship.
+Pavel Ponomarev∗
+pavponn@gmail.com
+Georgia Institute of Technology
+USA
+Yvonne-Anne Pignolet
+yvonneanne@dfinity.org
+DFINITY
+Switzerland
+of many brilliant researchers and engineers, existing consensus-
+based blockchain implementations still struggle to achieve latency,
+throughput, and transaction fees acceptable for widely applicable
+payment systems.
+The good news is that consensus is not necessary to implement
+an asset transfer system [24, 25]. This observation led to a series
+of purely asynchronous, consensus-free cryptocurrencies [8, 16, 29,
+44]. Practical evaluations have confirmed that such solutions have
+significant advantages over consensus-based protocols in terms of
+scalability, performance, and robustness [8, 16].
+However, all existing consensus-free implementations share cer-
+tain limitations. In particular, they assume that each account is
+controlled by a single user that never issues multiple transactions
+in parallel. This assumption precludes sharing an account by mul-
+tiple users, e.g., by family members, or safely accessing it from
+multiple devices. If an honest user accidentally issues several con-
+current transactions, the existing implementations may block the
+account forever, without any possibility to recover it. Consensus-
+free systems based on the UTXO model [46], such as [44], share
+the same restriction.
+In this paper, we propose CryptoConcurrency, a hybrid protocol
+that combines the benefits of both approaches. It allows accounts
+to be shared by multiple users and avoids using consensus in most
+cases. Indeed, as demonstrated in [24], in certain cases, consensus
+is unavoidable. Therefore, the challenge is to minimize its use.
+Informally, in our implementation, if transactions concurrently
+issued on the same account can all be applied without exhausting
+the account’s balance, they are processed in parallel, in a purely
+asynchronous way (i.e., without invoking consensus). This property
+appears natural as such transactions can be ordered arbitrarily, and
+the order will not affect the resulting account’s state. In contrast,
+when the account balance does not allow for accepting all of the
+concurrent transactions, the account owners may use consensus
+to agree which transactions should be accepted and which ones
+should be considered failed due to the lack of funds.
+Our protocol dynamically detects the cases when consensus
+should be used. This distinguishes our approach from earlier work
+on combining weak and strong synchronization in one implementa-
+tion, where conflicts were defined in a static way, i.e., any potentially
+conflicting concurrent operations incur the use of consensus, both
+in general-purpose systems [9, 36, 37, 42] and in systems specialized
+for asset transfer [44].
+Interestingly, every account can be associated with distinct con-
+sensus instances that only need to be accessed by the account’s
+owners. In practice, consensus instances for different accounts can
+be implemented in different ways and on different hardware, de-
+pending on the trust assumptions of their owners.
+We believe that the results of this paper can be further gen-
+eralized to applications beyond asset transfer and that this work
+can be a step towards devising optimally-concurrent protocols that
+dynamically determine the cases when falling back to stronger
+synchronization primitives is unavoidable. Intuitively, it seems to
+be possible for an object with a sequential specification [27] to
+operate in a purely asynchronous manner without resorting to
+consensus in any executions where reordering of the concurrent
+operations does not affect their outcomes. This enables the develop-
+ment of lightweight, adaptive implementations that can avoid the
+costs of heavy synchronization primitives in most cases without
+compromising functionality or sacrificing liveness even in highly
+concurrent scenarios.
+Roadmap. The rest of this paper is organized as follows. We
+overview related work in Section 2. In Section 3, we introduce
+our system model. In Section 4, we overview the basic principles
+of our algorithm. We state the problem and the main theorem of
+the paper formally in Section 5, describe the key building blocks
+in Sections 6 and 7 and provide the complete protocol in Section 8.
+We conclude the paper in Section 10. Details on the algorithm and
+its proof of correctness are delegated to the appendix.

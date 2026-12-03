@@ -1,0 +1,210 @@
+Introduction
+Traditional cryptography is focused on security assumptions that assume an
+adversary’s computational budget is limited to some polynomial function of a
+security parameter, or some concrete number of operations (e.g. 2128). However,
+some exciting new applications of cryptography such as veriﬁable delay func-
+tions (VDFs) require sequential assumptions, which demand that adversaries
+cannot solve certain problems in less than a speciﬁed amount of time, even with
+substantial parallel computing resources.
+Informally, to say that a function is sequential we need to deﬁne a model of
+computation for an adversary, which we call MA, and a challenger, which we
+call MC. In general, we will assume that MA has more parallel computation
+power than MC. In this work, we will typically assume that MA and MC are
+essentially equivalent outside of parallel power. Although this is certainly not the
+case for many real-world applications where adversaries may have more powerful
+hardware than “honest” users, in most practical situations, we expect an adver-
+sary’s parallel advantage to be much greater than their sequential advantage
+over typical honest users. For example, a supercomputing cluster may be able
+to perform sequential operations faster than a desktop computer, but its real
+advantage over the desktop lies in its parallel processing abilities.
+We say that a function is (tC, tA)-sequential if a challenger can compute
+the function in time tC in the model MC, while no adversary can compute the
+function faster than time tA in the model MA. We note that it is far from trivial
+to even deﬁne a sequential function, and we use the deﬁnitions from [38] which
+generalize those of [17].
+Sequential functions are used in a wide variety of practical deployments. For
+instance, the Solana blockchain uses proof of history in its consensus layer [58],
+which relies on a veriﬁable delay function. The Chia network blockchain also
+relies on a VDF for its proof of space and time consensus protocol [26]. In fact,
+the Ethereum Foundation and a number of other blockchain entities are pushing
+towards building practical VDFs in order to better scale [25] and currently [39]
+plan on using a VDF based on using the Nova proof system [40] as a recursive
+SNARK. Potentially billions of dollars [1] will rely on a secure VDF construction
+in the near future, so it is important that we have conﬁdence in our constructions
+that rely on sequential assumptions.
+Sequential Assumptions. Despite this, almost all of the constructions (that
+are not based on random oracles) of sequential functions and VDFs with security
+proofs use essentially the same sort of assumption. The original construction of
+time-lock puzzles [49] makes the assumption that repeated squaring in a group of
+unknown order is sequential, and almost all other practical time-delay construc-
+tions [18,19,30,33,42,48,52,56] rely on variants of this assumption or eﬃcient
+CCA timed commitments in class groups [17,28]. Most of these constructions
+assume that with a description of a group G that does not include the order,
+and a generator g ∈ G, then it takes Ω (T) time to compute g2T .
+However, this assumption is false: Bernstein and Sorenson [15] proved that
+computing g2T in a group of unknown order can be parallelized with T 1+o(1)
+processors to a depth of O(T/ lg lg T), emphasizing that these assumptions could
+probably use more study. On the other hand, Rotem and Segev [50] showed that
+generically speeding up repeated squaring on generic groups is equivalent to
+factoring, but it is still not known how to tie repeated squaring to any sort
+of standard model assumption, even with some slack factor (which could be
+compatible with the attack from [15]). We additionally note that [51] showed
+that delay functions on groups require an unknown order, indicating that it is
+likely we will need to completely scrap group-based assumptions of sequentiality
+if quantum computing becomes viable.
+It has long been folklore that the repeated computation of a random ora-
+cle [14] is sequential, and more recent work has expanded on this idea [27,44].
+However, random oracle-based primitives have not typically been useful for build-
+ing cryptosystems that rely upon sequential assumptions because they lack any
+kind of structure, which is often useful for things like verifying computations.
+In fact, Mahmoody et al. show that VDFs satisfying perfect uniqueness and
+tight VDFs are impossible to construct in a black-box way solely from ideal
+hash functions [45], which may indicate some practical limitations of RO-based
+constructions.
+There are a handful of constructions (mostly focused on time-lock puzzles)
+that use indistinguishability obfuscation (iO) as a core assumption [16,46]. How-
+ever, these constructions typically require subexponential security, and while the-
+oretically appealing, are far from practical. Finally, we note that [38] construct a
+concrete sequential function assuming the existence of a sequential function and
+fully homomorphic encryption, but this construction does not fundamentally
+help us to understand what assumptions are required for sequential functions.
+The Complexity of Sequential Functions. Given the practical importance
+of sequential functions, we would like to understand more about sequential
+assumptions. This is especially true given that all of the known assumptions
+that imply sequentiality are either idealized (generic group or random oracle) or
+very impractical (iO with subexponential security). Can we characterize sequen-
+tial functions from a cryptographic perspective?
+We note that parallel complexity has been an important topic in complexity
+theory [9]. However, complexity theorists have typically not spent time on par-
+allel average-case complexity, which is what would be necessary for sequential
+assumptions. Some notable exceptions include Applebaum, Ishaii, and Kushile-
+vitz [8], who study cryptography in NC0, Alwen and Serbinenko, who study
+average-case parallel complexity with respect to memory hardness [7], and Bitan-
+sky et al. [16], who study time-locked puzzles. Notably, the authors of [16] show
+that time-lock puzzles imply one-way functions.
+On the other hand, ﬁne-grained complexity [20]-on which practical sequential
+functions critically rely1–has been extensively studied recently in the theory
+community [2–4,57]. However, it has received considerably less attention recently
+in the cryptographic community, and there are a comparatively smaller number
+of works on the subject [5,11,21,23,29,32,41,54,55].
+Ultimately we would like to be able to tie sequential functions to standard
+cryptographic assumptions. Unfortunately, this seems diﬃcult: it is easy to deﬁne
+a one-way function that is not a sequential function, and, in practice, most
+attacks on cryptographic primitives are parallelizable. It seems that sequential
+assumptions are, in fact, more powerful than standard cryptographic assump-
+tions. Could we, for instance, show that a sequential function implies a one-way
+function?
+Constructions from Sequential Functions. In addition to the major appli-
+cations listed above, there are a number of interesting and potentially practi-
+cal constructions that rely on sequential functions, including modern protocols
+that have blockchain applications like delay encryption [22] and short-lived zero
+knowledge proofs and signatures [10] as well as older things like time-locked
+commitments [18]. Is it possible to build these kinds of constructions on simpler
+assumptions, or only rely on sequentiality (and not one-wayness)?
+1.1
+Our Contributions
+In this paper, we show surprisingly that sequential functions do not imply one-
+way functions in a black-box way. Despite this fact, we show that it is still
+possible to build some ﬁne-grained cryptographic primitives. In particular, we
+show the following results:
+An Oracle Separation. Our main result is an oracle separation between one-way
+functions and sequential functions.2 More precisely, we show the existence of an
+oracle that implies a sequential function but does not imply a one-way function.
+Our construction and proof techniques here borrow from things as disparate
+as the Davies-Meyer construction and traditional black-box separations [12,37].
+This is a technically involved construction and we present a full overview of it
+in the next section, so we will omit further description for now.
+Worst-Case, Decisional Continuous Iterable Sequential Functions (CISFs) are
+PSPACE-Complete. A CISF is, roughly speaking, a sequential function that is
+deﬁned by a “round” function. This round function takes polynomial time and
+has identical input and output domains. A CISF can (approximately) be written
+in the form y = Roundk (x) for input x, output y, and k rounds of evaluation.
+1 If the reason why isn’t clear now, we explain it in considerably more detail in our
+deﬁnitions of sequential functions in the full version of the paper.
+2 We technically separate one-way functions and CISFs, which we explain shortly.
+We formally deﬁne a CISF in the full version. We deﬁne a class of functions
+that encapsulates natural worst-case, decisional versions of a CISF and show
+that this class is PSPACE-complete. This implies that “worst-case” sequential
+functions are seemingly in a diﬀerent complexity class than “worst-case” one-
+way functions, which would be in NP.
+More General Sequential Functions Are Not in PSPACE. In contrast to the pre-
+vious result, we next show that a more general kind of sequential function called
+a dynamic sequential function (DSF) is not in PSPACE relative to a random
+oracle. In particular, we give an example of a DSF that is not evaluatable in
+PSPACE assuming the existence of a random oracle. Our proof technique relies
+on a technique by Dwork, Naor, and Wee [31] that converts a graph to a func-
+tion in the random oracle model, while preserving space and time lower bounds.
+We note that this contrasts with our earlier result on CISFs, as it indicates
+that CISFs could have a completely diﬀerent complexity than general sequential
+functions.
+Cryptographic Implications. Our work here seems to imply that sequential func-
+tions and one-way functions have a more complicated relationship than a strictly
+hierarchical one: sequential functions do not appear to be strictly stronger than
+OWFs. Unfortunately, this also means that it may be diﬃcult to build crypto-
+primitives with sequential functionalities from standard assumptions. Our results
+also beg the following question: what sort of cryptographic primitives can we
+build based on functions that are sequential but not one-way? Since sequen-
+tial functions may not be incompatible with Pessiland [36], the implications of
+any cryptoprimitives from sequential but not one-way functions might be quite
+interesting.
+It turns out we can build a number of “ﬁne-grained” primitives from certain
+types of sequential functions where we only assume the function is sequential
+(and not one-way). By ﬁne-grained, we (informally) mean that security only
+holds for a certain (polynomial) amount of time against all PPT adversaries,
+but after this time period has elapsed, there are no security guarantees.3 These
+include the following:
+Symmetric-Key Encryption and MACs from Continuous Iterative Sequen-
+tial Functions (CISFs). We ﬁrst show that CISFs imply ﬁne-grained basic
+symmetric-key cryptoprimitives. Intuitively, these constructions are similar to
+their traditional cryptographic counterparts with the exception of the fact they
+only remain secure for some polynomial amount of time. More precisely, we show
+how to build ﬁne-grained symmetric-key encryption and MACs from CISFs. The
+constructions are limited in the sense that users can only encrypt or MAC an
+apriori-determined number of messages, but only require a shared secret that is
+of size independent of this number of messages.
+3 We note that this deﬁnition does also imply security against an adversary with a
+ﬁxed computational runtime, which is a more traditional way of viewing ﬁne-grained
+assumptions, assuming parameters are set correctly; we discuss the nuances of our
+deﬁnitions in more detail later.
+Public-Key Encryption from VDFs and Null iO. We next show how to build
+ﬁne-grained PKE from VDFs with some extra natural properties and iO for
+null circuits. In particular, we need the VDF we use in the construction to have
+unique accepting proofs and a property that we call proof indistinguishability,
+which means, informally speaking, that the VDF proofs look indistinguishable
+from random for an adversary that has not computed the ﬁnal output of the
+VDF. These extra requirements are not necessarily unreasonable in practice: for
+instance, the proof of the VDF in [56] is a single group element for which it seems
+very plausible (i.e. under what appear to be reasonable security assumptions)
+to achieve these properties, although of course this VDF immediately implies a
+one-way function.
+However, we note that VDFs are not known to imply PKE or even one-way
+functions4 and even “full” iO without the existence of OWFs does not appear
+to be a very powerful primitive5. This result intimates that VDFs might be
+the “ﬁne-grained public-key” equivalent of basic sequential functions, at least in
+some sense.
+Commutative Sequential Functions and Key Exchange. Finally, we show that
+ﬁne-grained key exchange can be built from what we deﬁne as a “commuta-
+tive” sequential function. Informally speaking, a commutative sequential func-
+tion allows two parties, Alice and Bob, to each compute a part of a sequential
+function, send it to the other party, and let the other party “ﬁnish” the compu-
+tation, while any eavesdropper Eve must start from the beginning.
+This allows us to more closely see the relationship between sequential func-
+tions and key exchange. Our deﬁnitions here are general enough to encapsu-
+late any sort of key exchange protocol, and we emphasize that traditional key
+exchange protocols can be viewed as extremely strong ﬁne-grained key exchange
+protocols and also, generally speaking, imply commutative sequential functions.
+Unfortunately, we know of no ﬁne-grained key exchange protocols that are built
+from assumptions that do not already imply key exchange, so we leave the prob-
+lem of ﬁnding these functions (or ruling them out) as interesting future work.
+1.2
+Paper Outline
+The rest of the paper proceeds as follows. In Sect. 2, we give an overview of main
+separation result. Then, in Sect. 3, we explain our other results at a high level.
+In Sect. 4, we highlight one of our theoretical results and show our construction
+of an oracle that implies a sequential function but not a one-way function. We
+refer the reader to the full version of the paper for detailed preliminary material,
+omitted proofs, and all the other technical results.
+4 Although [16] showed that time-lock puzzles imply one-way functions, it was pointed
+out in [38] that it remains an open problem to show whether or not a VDF implies
+a time-lock puzzle.
+5 In fact, if P = NP, then iO exists trivially.

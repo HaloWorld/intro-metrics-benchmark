@@ -1,0 +1,52 @@
+Introduction
+A key pillar of the scientific method is the synthesis of various research con-
+tributions in survey or review articles. The number of reviews claiming to be
+“comprehensive”, however, declined over the past two decades with the number
+of relevant publications rapidly increasing [28]. Larsen et al. [28] show that the
+current practice of authoring surveys does not scale to this increase in workload,
+is error-prone, and lacks reproducibility and reuse. Even in fields like medicine,
+where systematic protocols were established for meta-analysis, authors like Ioani-
+dis [21] conclude that there is mass production of redundant, misleading, and
+conflicting systematic reviews and meta-analyses.
+Systematic Review Automation (SRA) aims to utilize "computational assis-
+tance and automation to dramatically improve the process" while being "faster,
+with fewer resources" [50]. With software solutions becoming more accessible
+while data machine-readability increases, the future of scholarly knowledge dis-
+covery and distribution can be greatly improved [22]. Evidently, this productivity
+acceleration can reduce the required time from months to only two weeks, while
+apparently maintaining or even increasing scientific integrity [17]. Artificial In-
+telligence (AI) further promises to automate repetitive tasks and support others
+in so-called AI-based literature reviews (AILRs) [51].
+These advancements face reservations and doubts, as they further highlight
+the requirement of "human interpretation and insightful syntheses, as well as
+novel explanation and theory building." [51, p. 13]. With Large Language Mod-
+els (LLM) promising a new interface to digital libraries, information retrieval,
+and knowledge synthesis become more accessible to a broader user group. The
+Texas University Library specifically lists ChatGPT as an “AI-Based Literature
+Review Tool” [56]. These user groups may struggle to maintain their domain
+integrity when faced with unreliable results caused by the inherent hallucination
+of LLMs and misunderstood processes [7]. A transparent capability assessment
+is required, educating on capabilities and limits, specifically when using AI with
+hallucinating capabilities, where the user is not to be perceived as the author,
+but a commissioner [2].
+This inflation of problems, solutions, and requirements warrants an accessi-
+ble and efficient literature review workflow [43], specifying which tasks to solve
+through using which tools to satisfy defined requirements. When facing an ex-
+ponentially growing scholarly knowledge corpus [13], an SLR workflow should
+enable researchers across domains to collaboratively structure knowledge Find-
+able, Accessible, Interoperable, and Reusable (FAIR) [55]. With this work, we
+provide insights into how software tools can be used to systematically reduce in-
+consistency by streamlining an accessible literature review process toward crowd-
+or expert-sourced knowledge management.
+Our contributions include: (1) We synthesize SLR guidelines into 65 re-
+quirements for the Streamlined Workflow Automation for Machine-actionable
+Systematic Literature Reviews (SWARM-SLR requirements), allowing distributed
+collaboration and development of cohesive and comprehensive SRA. (2) We pro-
+pose the ready-to-use SWARM-SLR workflow spanning interoperable SRA from
+planning to reporting a review, demonstrating the usage of software tools situ-
+ated according to their strengths and weaknesses (SWARM-SLR tools).
+To achieve this, we define the scope of SWARM-SLR in section 2. With
+that groundwork laid out, we refine the requirement and toolsets in section 3
+to synthesize them into a workflow. The requirements, tools, and workflow are
+evaluated in section 4 and discussed in section 5, allowing us to draw a promising
+conclusion about the future of SWARM-SLR in section 6.

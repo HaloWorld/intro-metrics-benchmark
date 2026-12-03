@@ -1,0 +1,197 @@
+Introduction
+Goemans and Williamson [GW95], in their seminal paper, introduced the paradigm of obtaining
+approximation algorithms for Boolean Constraint Satisfaction Problems (CSPs) by ﬁrst obtaining a
+semideﬁnite programming (SDP) relaxation of the problem and then rounding an optimal solution
+of the relaxation. The ﬁrst, and perhaps biggest, success of this paradigm is a simple and elegant
+αGW-approximation algorithm, where αGW ≃ 0.87856, for the MAX CUT problem, i.e., the maximum
+cut problem in undirected graphs, improving for the ﬁrst time over the naive 1
+2-approximation al-
+gorithm. Goemans and Williamson [GW95] also obtained improved algorithms for the MAX DI-CUT,
+MAX 2-SAT and MAX SAT problems.
+Feige and Goemans [FG95], Matuura and Matsui [MM03] and Lewin, Livnat and Zwick [LLZ02]
+obtained improved approximation algorithms for the MAX 2-SAT and MAX DI-CUT problems. The
+best approximation ratios, obtained by [LLZ02], are 0.940 for MAX 2-SAT and 0.874 for MAX DI-CUT.
+Karloﬀand Zwick [KZ97] obtained an optimal (see below) 7
+8-approximation algorithm for MAX
+{1,2,3}-SAT and Zwick [Zwi98] obtained approximation algorithms, some of them optimal, for many
+other MAX 3-CSP problems, i.e., maximization versions of Boolean CSP problems in which each con-
+straint is on at most three variables. Andersson and Engebretsen [AE98], Zwick [Zwi99], Halperin
+and Zwick [HZ01], Asano and Williamson [AW02], Zhang, Ye and Han [ZYH04], and Avidor,
+Berkovitch and Zwick [ABZ05] obtained approximation algorithms for various versions of the MAX
+SAT and MAX NAE-SAT problems. It is a major open problem whether there is a 7
+8-approximation
+algorithm for the MAX SAT problem. [BHPZ21] showed that there is no 7
+8-approximation algo-
+rithm for the MAX NAE-SAT problem, assuming UGC. [AZBG+22] and [EN19] used “sticky Brownian
+motion” to obtain optimal, or close to optimal, algorithms for MAX CUT and related problems. For
+a survey of these and related results, see Makarychev and Makarychev [MM17].
+H˚astad [H˚as01], in a major breakthrough, extending the celebrated PCP theorem of [ALM+98],
+showed, among other things, that, for any ε > 0, it is NP-hard to obtain a (7
+8 + ε)-approximation
+of MAX 3-SAT and a (1
+2 + ε)-approximation of MAX 3-LIN, showing that the trivial algorithms for
+these two problems that just choose a random assignment are tight.
+[TSSW00] showed, using
+gadget reductions, that it is NP-hard to obtain a (16
+17 + ε)-approximation of MAX CUT and (12
+13 + ε)-
+approximation of MAX DI-CUT.
+Khot [Kho02] introduced the Unique Games Conjecture (UGC). Khot, Kindler, Mossel and
+O’Donnell [KKMO07] then showed that UGC implies that, for any ε > 0, obtaining an (αGW + ε)-
+approximation for MAX CUT is NP-hard, showing, quite remarkably, that the algorithm of Goemans
+and Williamson [GW95] is optimal, i.e., αCUT = αGW, assuming UGC. Austrin [Aus07] then showed
+that the MAX 2-SAT algorithm of Lewin, Livnat and Zwick [LLZ02] is essentially optimal, again
+modulo UGC. Austrin [Aus10] obtained some upper bounds on the the approximation ratio that
+can be achieved for MAX 2-AND in polynomial time. However, they do not match the approximation
+ratio obtained by the MAX DI-CUT algorithm of [LLZ02] which is in fact an approximation algorithm
+for MAX 2-AND.
+Raghavendra [Rag08, Rag09], in another breakthrough, showed that under UGC, the best
+approximation ratio that can be obtained for any MAX CSP problem, over a ﬁnite domain and
+with a ﬁnite number of constraint types, can be obtained using a canonical SDP relaxation of the
+problem and the rounding of an optimal solution of this relaxation using an appropriate rounding
+procedure taken from a speciﬁed family of rounding procedures. The approximation ratio obtained
+is then exactly the integrality gap of the relaxation. Approximating the integrality gap up to ε
+takes doubly exponential time in 1/ε, and a close to optimal algorithm can be obtained by trying
+discretized versions of all rounding procedures, up to some resolution.
+(See Raghavendra and
+Steurer [RS09] for more on ﬁnding almost optimal rounding schemes.)
+It might seem that these results resolve all problems related to the approximation of MAX
+CSP problems. Unfortunately, this is not the case. These results do give valuable guidance to the
+designers of approximation algorithms. In particular, it is clear which semideﬁnite programming
+relaxation should be used and the search for an optimal, or almost optimal, rounding procedure
+can be restricted to the family of rounding procedures speciﬁed by Raghavendra [Rag08]. However,
+these results give almost no concrete information on the integrality gap of the relaxation, which
+is also the best approximation ratio that can be obtained. Also, no practical information is given
+on how to obtain optimal, or almost optimal rounding procedures, other than the fact that they
+belong to a huge class of rounding procedures, as it is wildly impractical to implement and run a
+brute force algorithm whose running time is doubly exponential in 1/ε.
+In particular, Raghavendra’s results are unable2 to answer questions of the following form: Is
+there a 7
+8-approximation algorithm for MAX SAT, with clauses of all sizes allowed? Can MAX DI-CUT
+be approximated as well as MAX CUT? Can MAX 2-AND be approximated as well as MAX DI-CUT? In
+this paper we study the latter two questions and answer them in the negative, assuming UGC.
+1.1
+Our results
+Our main result is the following theorem.
+Theorem 1.1 (Main). Assuming UGC, α2AND < αDI-CUT < αCUT.
+To separate MAX 2-AND, MAX DI-CUT and MAX CUT, we obtain an improved upper bound and an
+improved lower bound (i.e., an approximation algorithms) for MAX DI-CUT. Our improved upper
+bound is:
+Theorem 1.2. Assuming UGC, αDI-CUT ≤ 0.87461.
+To obtain the new upper bound, we construct a distribution over MAX DI-CUT conﬁgurations
+that is hard for any rounding procedure from the family T HRESH− deﬁned by Lewin, Livnat
+and Zwick [LLZ02].
+Such hard distributions can then be converted into dictatorship tests and
+then Unique Games hardness by small modiﬁcations to the technique used by Austrin [Aus10] for
+distributions over MAX 2-AND conﬁgurations.
+It is more diﬃcult to obtain hard conﬁgurations for MAX DI-CUT than for MAX 2-AND, since in
+MAX 2-AND the functions used in the rounding scheme can be assumed, without loss of generality,
+to be odd. (A function f : [−1, 1] → R is odd if and only if f(−x) = −f(x) for every x ∈ [−1, 1].)
+Using an odd rounding function ensures that a variable and its negation are assigned opposite truth
+values. In MAX DI-CUT there is no such restriction as, in a sense, there are no negated variables.
+The possibility of using non-odd rounding functions gives the rounding scheme more power. (The
+improved rounding scheme that we obtain for MAX DI-CUT uses a distribution of rounding functions
+some of which are not odd.
+This is exactly what enables the separation of MAX DI-CUT from
+MAX 2-AND, as we discuss below.) We overcome this diﬃculty using a simple, symmetric construction
+for which the best rounding scheme is odd. Another interesting feature of our hard construction
+is that it contains a conﬁguration for which all the triangle inequalities, powerful constraints of
+the SDP relaxation, are not tight. This is in contrast to previous work on MAX 2-SAT [Aus07] and
+2In particular, if the answer to any of these questions is “yes” the Raghavendra-Steurer algorithm cannot certify
+these in ﬁnite time, and if the answer is “no” the ε needed for separation is so small that the algorithm would need
+to run over a galactic time scale.
+MAX 2-AND [Aus10], where hardness results are derived only from conﬁgurations in which one of the
+triangle inequalities is tight.
+Our construction yields an upper bound of αDI-CUT ≤ 0.87461, which together with αCUT ≥
+0.87856 exhibits a clear separation between MAX DI-CUT and MAX CUT. (Although the separation is
+clear, it is still perplexing that the approximation ratios of MAX CUT and MAX DI-CUT are so close,
+and yet not equal.) We believe that our upper bound can be slightly improved using a sequence of
+more and more complicated constructions that yield slightly better and better upper bounds.
+In addition to our improved upper bound for MAX DI-CUT, we also obtain two new lower bounds
+for MAX DI-CUT and MAX 2-AND.
+Theorem 1.3. αDI-CUT ≥ 0.87446.
+(In other words, there is an approximation algorithm for
+MAX DI-CUT with an approximation ratio of at least 0.87446.)
+Theorem 1.4. α2AND ≥ 0.87414.
+(In other words, there is an approximation algorithm for
+MAX 2-AND with an approximation ratio of at least 0.87414.)
+The new lower bounds improve on the previously best, and non-rigorous, bound of 0.87401 ob-
+tained by [LLZ02] for both MAX DI-CUT and MAX 2-AND. Despite the relatively small improvements,
+the improved approximation algorithms are interesting for at least two reasons. The ﬁrst is that
+the new approximation algorithm for MAX DI-CUT separates MAX DI-CUT from MAX 2-AND, refuting
+a conjecture of Austrin [Aus10]. The second is that the new algorithms show that taking a single
+rounding scheme from T HRESH−, as done by [LLZ02] and as shown by Austrin [Aus07, Aus10]
+to be suﬃcient for obtaining an optimal approximation algorithm for MAX 2-SAT, is not suﬃcient for
+obtaining optimal approximation algorithms for MAX DI-CUT and MAX 2-AND. Using insights gained
+from the upper bounds, we design an improved approximation algorithm for MAX DI-CUT that uses
+distributions of T HRESH− rounding procedures, i.e., rounding procedures belonging to the more
+general family T HRESH also deﬁned in [LLZ02]. Using a computer search, we ﬁnd a new round-
+ing procedure from this family3 which shows that αDI-CUT ≥ 0.87446. Our rigorous proof of this
+inequality is computer assisted.
+In [LLZ02], the authors discovered their T HRESH− procedures for MAX DI-CUT and MAX 2-AND
+using non-convex optimization. More precisely, they used a local descent procedure from random
+starting points to tune a single rounding function that performs well for all possible conﬁgurations
+simultaneously. However, this approach becomes impractical for ﬁnding an optimal probability
+distribution of T HRESH− functions (i.e., a “T HRESH scheme”). One potential reason why this
+would not work is that there would be a signiﬁcant local optimum where all the functions in the
+distribution identical to the one in [LLZ02].
+Instead, we cast the design of the T HRESH scheme for MAX DI-CUT and MAX 2-AND as inﬁnite
+zero-sum games played by two players. The ﬁrst player, Alice, selects a T HRESH− function and
+the second player, Bob, selects a conﬁguration of SDP vectors to round. (This conﬁguration may
+or may not correspond to an optimal solution of an SDP relaxation of an actual instance.) Alice’s
+value is then the approximation ratio achieved by her T HRESH− function on the SDP value of
+the conﬁguration. Bob’s value is the negative of Alice’s value. One can then show, that αDI-CUT (or
+α2AND) is precisely the value of this game, assuming UGC and the positivity conjecture in [Aus10].
+Computationally, we discretize this game and use a min-max optimization procedure to estimate
+the value of this game and ﬁnd an optimal, or almost optimal, strategy for Alice. This proceeds
+in a series of phases: Bob challenges Alice with a distribution of instances, and Alice computes a
+3Technically, we add in a tiny amount of independent rounding for veriﬁcation purposes but we believe this can
+be removed.
+nearly-optimal response using methods similar to that of [LLZ02]. Then, with Alice’s functions,
+Bob computes a new distribution of instances which Alice does the worst one. This latter step is
+done by solving a suitable LP (the dual variables tell us Alice’s optimal T HRESH scheme). As
+the “raw” T HRESH scheme produced by this procedure can be somewhat noisy, we subsequently
+manually simpliﬁed the T HRESH distribution.
+As mentioned, the proofs of the bounds αDI-CUT ≥ 0.87446 and α2AND ≥ 0.87414 are computer-
+assisted, using the technique of interval arithmetic. This technique has been previously used in
+7
+the study of approximation algorithms.
+For example, Zwick [Zwi02] used it to certify the
+8-
+approximation ratio for MAX {1,2,3}-SAT claimed by [KZ97]. The use of interval arithmetic in our
+setting is much more challenging, however, as the rounding procedures used for MAX DI-CUT are
+much more complicated than the simple random hyperplane rounding used for MAX {1,2,3}-SAT.
+In particular, we need to use rigorous numerical integration to compute two-dimensional normal
+probabilities.
+A computer-assisted veriﬁcation is probably necessary in our setting since fairly
+complicated distributions seem to be need for obtaining good approximation ratios, and it is hard
+to imagine that such distributions can be analyzed manually.
+Since Austrin [Aus10] showed that α2AND < 0.87435, assuming UGC, our new MAX DI-CUT
+approximation algorithm separates MAX 2-AND and MAX DI-CUT. This refutes Austrin’s conjecture
+that MAX 2-AND and MAX DI-CUT have the same approximation ratios. It also gives an interesting,
+non-trivial, example where a positive CSP (i.e., CSP that does not allow negated variables) is
+strictly easier to approximate than the CSP with the same predicate when negated variables are
+allowed.
+We believe that the fact that rounding procedures from T HRESH− do not yield optimal
+approximation algorithms for MAX DI-CUT is interesting in its own right. We conjecture that dis-
+tributions over such procedures, i.e., rounding procedures from T HRESH are enough to obtain
+optimal algorithms for MAX DI-CUT and MAX 2-AND. (A continuous distribution is probably needed
+to get the optimal algorithms.)
+We note that both T HRESH− and T HRESH are tiny subfamilies of the families shown by
+Raghavendra [Rag08] to be enough for obtaining optimal approximation algorithms for general
+In particular, T HRESH− and T HRESH use only one Gaussian random
+MAX CSP problems.
+vector while, in general, the families of Raghavendra [Rag08] may need an unbounded number of
+such random vectors to obtain optimal or close-to-optimal results.
+1.2
+Organization of paper
+The rest of the paper is organized as follows. In Section 2 we introduce the MAX CUT, MAX DI-CUT
+and MAX 2-AND problems and their SDP relaxations, we state the Unique Games Conjecture, and
+introduce the T HRESH− and T HRESH families of rounding procedures used throughout the
+paper. In Section 3 we derive our new upper bound on MAX DI-CUT which separates MAX DI-CUT
+from MAX CUT. The proof of this upper bound is completely analytical. In Section 4 we describe the
+computation techniques used to discover our improved MAX DI-CUT algorithm and the computation
+techniques used to rigorously verify the approximation ratio that it achieves.
+In Section 5 we
+obtain corresponding results for the MAX 2-AND problem. We end in Section 6 with some concluding
+remarks and open problems.

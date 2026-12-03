@@ -1,0 +1,197 @@
+Introduction
+Despite remarkable progress in scaling Large Language Models
+(LLMs) and their performance on established benchmarks, develop-
+ing advanced reasoning capabilities—particularly in domains such
+as mathematical problems and code generation—remains a criti-
+cal area of research [5, 9, 13, 21, 27, 47, 60, 61]. Chain-of-Thought
+(CoT) [48, 52] generation plays a critical role in facilitating such rea-
+soning by breaking down complex problems into intermediary steps,
+thus emulating human cognitive processes. Recent research has
+highlighted the success of prompting LLMs with CoT examples and
+finetuning them using question-CoT solution pairs [4, 24, 26, 54, 56],
+with the latter method proving particularly effective.
+Currently, with the release of O1/3-like models, there has been in-
+creasing attention on the viability of using reward models to provide
+supervisory signals within reinforcement learning [8, 18, 25, 32, 35],
+as a means to enhance the reasoning capabilities of LLMs, espe-
+cially in optimizing test-time computing [19, 37, 46]. Two main
+categories of reward models have been identified: Outcome Reward
+Models (ORMs) [10, 53], which deliver feedback solely at the con-
+clusion of the problem-solving process, and Process Reward Models
+Question: A robe takes 2 bolts of blue fiber and half that much white fiber.
+How many bolts in total does it take?
+Reasoning Path
+Ans: 4
+Math Problem
+Math Problem
+Ans: 3
+Reasoning Path N
+Process Reward
+(a) Mathematical Reasoning with Process Reward Model
+Question: Given a undirected graph... Output the total weight of the minimum
+spanning tree (MST) for this graph.
+Reasoning Path
+Graph Problem
+Graph Problem
+Graph Problem
+Graph Problem
+Math Problem
+Math Problem
+(b) Graph Reasoning with Process Reward Model
+Figure 1: Example of LLM reasoning with process supervision
+on mathematical problems and graph reasoning problems.
+(PRMs) [21, 25, 42, 45], which provide detailed feedback at every
+step of reasoning. The ORM evaluates the entire sequence to assign
+a score, while the PRM assesses each step of the reasoning process
+individually. PRMs have several unique advantages. They give de-
+tailed feedback by identifying where errors occur, which is crucial
+for reinforcement learning and correcting mistakes automatically.
+Moreover, PRMs mimic human evaluation processes, understanding
+that an intermediate error leads to a faulty conclusion, similar to hu-
+man judgment. To date, PRMs have shown exceptional performance
+on complex reasoning by offering fine-grained supervision.
+However, the exploration of PRMs has largely been confined
+to mathematical reasoning tasks [45, 50], as shown in Figure 1.
+This narrow focus limits the understanding of how reward-based
+enhancements can be applied across diverse reasoning domains.
+Moreover, training PRMs to help mathematical problem-solving of-
+ten involves constructing highly structured step-level data, which
+is challenging to automate due to the significant manual effort
+requirement [25, 59]. This scalability constraint, combined with
+the domain-specific nature of current PRM applications, raises im-
+portant questions about their broader applicability and practical
+implementation across different reasoning contexts.
+Graph computational problems (GCPs), by contrast, offer a
+promising avenue to overcome this limitation. GCP reasoning [4,
+22, 23, 34, 39, 51, 58] involves tackling challenges related to graph
+theory, a branch of mathematics concerned with the study of graph
+structures made up of nodes (vertices) connected by edges. GCP
+encompasses a wide range of complex tasks, including pathfinding,
+network analysis, and edge counts, which require sophisticated
+multi-step reasoning and the ability to navigate intricate relational
+structures. GCPs are intrinsically challenging for LLMs due to their
+dependence on spatial reasoning, the need to maintain and manip-
+ulate multiple interrelated nodes, and the requirement for precise
+logical deductions. Furthermore, many traditional graph algorithms
+already have well-established solutions. These can be leveraged
+to automatically generate step-level data, offering a unique oppor-
+tunity to build training data for LLMs that bypasses the need for
+manual annotation. This enables us to explore automated solu-
+tion paths for GCPs while utilizing reward models to refine the
+reasoning process.
+In light of these insights, this study explores the application
+of PRMs within GCP tasks to strengthen LLM. The investigation
+is guided by two primary research questions: First, can we train
+effective Graph Process Reward Models that significantly bolster LLMs’
+graph computational problem-solving capabilities? Second, do these
+GCP-specific reward models demonstrate versatility by improving
+LLM performance in other complex reasoning tasks? Addressing
+these questions will provide valuable insights into the scalability
+and cross-domain applicability of reward-based enhancements in
+LLMs, contributing to developing more versatile reasoning LLMs.
+To this end, we first introduce the GraphSilo dataset—the fore-
+most training dataset designed specifically for training PRMs in
+GCP tasks. GraphSilo represents the largest collection of GCPs
+with CoT solutions available, and it stands out as the sole process
+supervision dataset that incorporates detailed step-level correct-
+ness labels for GCPs. To build this dataset, we employ Monte Carlo
+Tree Search (MCTS) [29] alongside Task-oriented Trajectories, en-
+abling the automated generation of detailed reasoning steps (More
+details in Section 3.1). Building on GraphSilo, we then train the
+first process reward model tailored for GCP tasks, named Graph-
+PRM. We demonstrate the efficacy of GraphPRM in two main
+settings: 1) Inference-Time Scaling: GraphPRM is used to rank
+multiple responses generated by the base LLM, selecting the best
+answer during inference. 2) Reinforcement Learning: Graph-
+PRM helps to identify high-quality, step-wise reasoning solutions
+by distinguishing between correct and incorrect reasoning steps
+for GCPs. Positive-negative pairs are constructed based on these
+distinctions, with the correct reasoning steps serving as positive
+examples and the incorrect ones as negative examples. This pair-
+ing enables the creation of preference data for Direct Preference
+Optimization (DPO) [35]. DPO is then applied to further refine the
+model’s reasoning ability by optimizing the preference for high-
+quality solutions over suboptimal ones.
+Experimentally, with the help of GraphPRM, we observe signifi-
+cant improvements across three different backbone LLMs, including
+Qwen2.5 [41], Llama3.1 [1], and Gemma 2 [40]. For example, Graph-
+PRM helps Qwen2.5-7B achieve a 9% improvement across 13 GCP
+tasks during inference-time computation. Additionally, GraphPRM
+demonstrates impressive transferability: 1) GCP Dataset Trans-
+fer: In zero-shot settings, it enables different LLMs to achieve a
+20-30% improvement on the GraphWiz [4] test set across various
+GCP tasks, and 2) Reasoning Domain Transfer: Most notably,
+when applied to mathematical reasoning tasks, GraphPRM boosts
+LLM performance on four math datasets, such as GSM8K and Math-
+500, enhancing their mathematical reasoning capabilities. These
+results confirm that rewarding graph reasoning processes improve
+LLMs’ reasoning abilities, advancing both graph computational
+problem-solving and other reasoning domains like mathematical
+Level
+Definition
+Return the degree of node 𝑢 in a given graph G.
+# Degree
+Time Complexity
+Answer Type
+𝑂(|V|)
+Integer
+Calculate the ratio of actual edges to possible edges among node 𝑢’s neighbors in a graph G.
+# Clustering Coefficient
+Node
+Find the neighbors of node 𝑢 in a given graph G.
+# Neighbor
+𝑂(|V|2)
+Float
+𝑂(|V|)
+Node List
+Identify the node with the highest PageRank value in a given graph G.
+# Page Rank
+Return the list of predecessor nodes of 𝑢 in a given graph G
+# Predecessor
+𝑂(|V| + |E|)
+Integer
+𝑂(|V|)
+Node List
+Calculate the Jaccard Coefficient value 𝐽 between node 𝑢 and node 𝑣, where 𝐽 = |N(𝑢)∩N(𝑣)|
+# Jaccard
+𝑂(|V|)
+|N(𝑢)∪N(𝑣)| .
+Float
+Find the number of common neighbors of node 𝑢 and node 𝑣 in a given graph G.
+Node
+# Common Neighbor
+𝑂(|V|)
+Integer
+Determine if there is a path from node 𝑢 to node 𝑣 in a given in a given graph G.
+Pair
+# Connectivity
+𝑂(|V| + |E|)
+Boolean
+Calculate the maximum amount of flow from node 𝑢 to node 𝑣 in a given graph G.
+# Maximum Flow
+𝑂(|V|2√︁
+|E|)
+Integer
+Return the sequence of nodes in the order of a BFS traversal starting from node 𝑢.
+# Breadth First Search
+# Cycle
+Determine if there exists an cycle in a given graph G.
+Graph
+𝑂(|V| + |E|)
+Node List
+𝑂(|V| + |E|)
+Boolean
+Calculate the maximum distance over all pairs of nodes in a given graph G.
+# Diameter
+𝑂(|V|(|V| + |E|)log|V|)
+Integer
+Calculate the total weight of the minimum spanning tree in a given graph G.
+# Minimum Spanning Tree
+𝑂(|E|log|E|)
+Integer
+Table 1: Descriptions of graph tasks in GraphSilo with problem definition, time complexity of representative algorithms and
+answer type. |V| and |E| indicate the number of nodes and edges in the graph G.
+problem-solving. Ultimately, our findings show that integrating
+graph-based reward models like GraphPRM makes LLMs more
+versatile and effective across various reasoning tasks, bridging gaps
+between graph computation and general reasoning applications.

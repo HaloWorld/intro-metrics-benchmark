@@ -1,0 +1,53 @@
+I. INTRODUCTION
+In the contemporary landscape where the convergence of
+technology and entrepreneurship is not just a trend but a
+necessity [1], the integration of multidisciplinary approaches
+within higher education is paramount [2]. Furthermore, the
+development of engineering students’ professional skills is still
+highly sought after by future employers [3]. Hence, this paper
+provides details of a technopreneurship course, that aims to
+improve students professional skills. This course is distinctive
+in its amalgamation of engineering ability and entrepreneurial
+skills, aiming to cultivate a proactive and inventive mindset
+among students. The goal of this work is to understand do
+students perceive the course as improving their professional
+skills, as well as their overall perception of the course.
+Furthermore, does the multidisciplinary nature of the teams
+influence the technical work that is produced?
+Employing a project-based learning strategy, the course
+mandates participation from electrical and electronic engineer-
+ing (EEE) students, with an elective extension to computer
+engineering (CE) students, urging them to collaboratively en-
+gage in the development of a business pitch, a comprehensive
+business plan, a technical feasibility study, and a working
+demonstrative prototype. This novel educational approach not
+only promotes the acquisition of technical skills but signif-
+icantly emphasizes the enhancement of professional skills
+such as teamwork, problem identification, problem-solving,
+and creativity, which are increasingly deemed vital by industry
+[3].
+Through an exhaustive overview of the course’s structure,
+intended learning outcomes (ILOs), and assessment criteria,
+this paper explores the perceived benefits of this cross-
+disciplinary course as reported by the students. It further
+examines the role of the course in facilitating engagement with
+the local start-up ecosystem, thereby offering a pragmatic plat-
+form for the application of theoretical knowledge. Moreover,
+the study analyzes the outcomes of an online questionnaire
+conducted among the participants and the projects developed
+during the course, aiming to evaluate the impact of such
+an interdisciplinary approach on students’ development of
+professional skills and its influence on the nature of their
+project outputs. The findings affirm the effectiveness of the
+course in bolstering students’ readiness for the workforce
+and provide insights into the dynamics of cross-discipline
+collaboration in developing innovation.
+Incorporating theoretical learning with practical application,
+this paper underwrties the significance of the discussed techno-
+preneurship course as a model for future educational endeavors
+aimed at preparing students with a holistic skill set. To the best
+of our knowledge, there are very few works that specifically
+focus on student perception of what skills they benefit from
+technopreneurship courses. Furthermore, there is a lack of
+focus on the how cross-disciplinary team make up influences
+team outputs in technopreneurship courses.

@@ -1,0 +1,143 @@
+INTRODUCTION
+The end of Dennard scaling and Moore’s law have breathed new
+life into the computer architecture research field, with researchers
+looking for alternatives to overcome the inherent inefficiencies of
+traditional Load-Store Architectures (LSAs). Driven by the specific
+needs of application domains such as machine learning, various
+highly parallel computing platforms have recently been proposed
+to accelerate specific parts of, or even entire, computations. These
+devices come in the flavor of Domain-Specific Architecture (such as
+Google TPUs for machine learning workloads, [18]), devices with
+hardened logic but flexible datapaths (Configurable Corse Grain
+Array, CGRA, such as the Xilinx’s ACAP platform, [12]), and large
+chips (such as the Cerebras Wafer Scale Engine, [25]). They all are
+characterized by spatial parallelism, having tens to thousands of
+Processing Elements (PEs), and a fast Network-On-Chip (NoC) for
+efficient inter-PE communications.
+Scheduling an application on these devices poses challenges
+different from traditional LSAs. First, in these architectures, the
+computation can be performed both spatially, by taking advantage
+of a large number of computing units, and temporally, by time-
+multiplexing resources to perform the computation. This intro-
+duces a trade-off that must be understood to optimally schedule an
+application on a given device. Second, and strictly related, pipelin-
+ing can be crucial to fully exploit the device’s spatial parallelism.
+It allows for the concurrent execution of different program com-
+ponents, exploiting fast on-chip communication while reducing
+off-chip memory accesses.
+Pipelined
+Communication
+0
+0
+0
+10
+10
+10
+10
+10
+10
+10
+10
+10
+1
+2
+3
+1
+2
+3
+1
+2
+3
+4
+4
+20
+4
+4
+20
+4
+4
+20
+4
+4
+4
+Data
+20
+20
+20
+Buﬀered
+Volume
+Communication
+5
+5
+5
+20
+4
+20
+4
+20
+4
+6
+6
+6
+Spatial
+20
+Buﬀer
+7
+20
+7
+7
+20
+Block
+Space
+Spat. Block 0
+Partitioning
+Spat. Block 1
+Analysis
+FIFO Buffer Space
+PE0
+PE2
+PE3
+PE1
+Task 3
+Task 7
+4->7: 6
+PE2
+Task 2
+Task 6
+...
+NoC
+PE1
+Task 1
+Task 5
+PE0
+Task 0
+Task 4
+PE1
+PE3
+Execution
+Spat. Block 0
+time
+Schedule
+completes
+Figure 1: Overview of the proposed approach. Blue solid
+boxes identify the various scheduling steps. Dashed boxes
+identify user-provided inputs and final output.
+Synchronous DataFlow Graphs [23] and extensions, such as
+Cyclo-static Dataflow Graphs [10], have been proposed as models of
+computation for dataflow applications. However, these models focus
+on schedules that improve the throughput of multiple application
+iterations. In this work, instead, we tackle the issue of scheduling
+a direct acyclic task graph onto a dataflow device: we propose a
+methodology to analyze and optimize the application scheduling
+by explicitly considering the challenges described above, pipelining
+within a single application iteration and optimizing for latency. In
+particular, we:
+• introduce canonical task graphs: a dataflow-centric view of
+the computation to model and statically analyze the execu-
+tion of an application on an abstract dataflow architecture,
+taking pipelining into account;
+• propose algorithms for scheduling the application, consid-
+ering spatial and temporal multiplexing;
+• derive bounds on the parallel execution time of task graphs;
+• present algorithms to guarantee deadlock-free execution
+in the presence of pipelined tasks.

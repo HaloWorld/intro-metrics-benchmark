@@ -1,0 +1,117 @@
+I. INTRODUCTION
+Large Language Models (LLMs) such as LLaMA and
+DeepSeek [1]–[4], driven by breakthroughs in hardware capa-
+bilities and algorithmic innovations, have achieved unprece-
+dented performance in artificial general intelligence. Predom-
+inantly deployed on cloud platforms due to their substantial
+parameter sizes, LLMs necessitate substantial computational
+resources for inference. However, as LLM applications ex-
+pand, the increasing demands for real-time responsiveness and
+strict data privacy requirements have spurred efforts to migrate
+LLMs from centralized cloud infrastructures to distributed
+edge environments [5], [6].
+* These authors contributed equally.
+† Corresponding author.
+While cost-optimized edge LLMs with reduced model sizes
+improve efficiency, they inherently lack contextual awareness
+and specialized knowledge for domain-specific applications
+[7]–[9]. To alleviate these issues, Retrieval-Augmented Gener-
+ation (RAG) has emerged [10]–[12], which dynamically incor-
+porates external, domain-specific knowledge during inference
+without modifying model parameters. Specifically, RAG first
+retrieves the top-k relevant documents from a local vector
+database and integrates them into the model input, significantly
+improving contextual understanding and output relevance for
+subsequent inference. In contrast to computationally intensive
+fine-tuning approaches, RAG offers a lightweight, resource-
+efficient paradigm, which efficiently leverages edge data while
+preserving its privacy through local processing.
+Current research on edge-based RAG systems primarily
+focuses on single-node optimization, such as on-device infer-
+ence [13], [14] or cloud-assisted frameworks [15]–[17], which
+assume centralized data storage. However, real-world edge
+environments are inherently distributed and heterogeneous,
+rendering single-node RAG systems inadequate due to limited
+data coverage. As user expectations gradually shift toward
+real-time, personalized AI interactions, the transition from
+single-node to multi-node architectures becomes imperative.
+For instance, in smart healthcare [18], [19], multiple hospital
+nodes deploy specialized LLMs trained on localized private
+medical knowledge (e.g., for internal medicine or pediatrics)
+to support AI-assisted diagnostics. This distributed deployment
+enables dynamic query allocation to the most suitable node
+based on domain expertise. Furthermore, overlapping domains
+(e.g., cold symptom diagnosis) can facilitate adaptive workload
+distribution: during peak demand, such as flu season, queries
+can be intelligently routed to sub-optimal but capable nodes,
+alleviating bottlenecks while maintaining load balancing and
+system responsiveness. Thus, efficient query scheduling is
+essential, necessitating multidimensional awareness, including
+domain specialization, resource availability, and current load,
+to holistically optimize both response quality and latency.
+The multi-node RAG paradigm, while promising, intro-
+duces key challenges in practical deployment: First, due to
+privacy concerns, edge nodes typically handle multi-domain
+data with unknown distributions, posing significant challenges
+in discerning query intents and dynamically routing requests
+to domain-specific nodes without prior knowledge of data
+patterns. Second, query arrivals exhibit spatiotemporal het-
+erogeneity in volume and domain distribution, while edge
+nodes vary in resource capacities and model capabilities. Static
+heuristics for query allocation risk node overload, degrading
+real-time performance. Consequently, balancing load distri-
+bution across nodes while preserving LLM output quality
+remains an open challenge. Third, larger LLMs improve
+generation quality but increase inference latency. The diversity
+of model types across resource-constrained nodes creates a
+combinatorial optimization problem for batch query schedul-
+ing, requiring careful trade-offs between quality and latency.
+In this paper, we present CoEdge-RAG, a novel hierarchical
+scheduling framework designed for multi-node collaboration
+that jointly optimizes query scheduling, model deployment,
+and resource allocation to maximize generation quality under
+strict latency constraints. To enable efficient query-to-corpus
+matching without prior knowledge of data distributions, we
+propose an online intent-aware query identification mecha-
+nism, which leverages proximal policy optimization (PPO),
+an advanced deep reinforcement learning technique, to infer
+query-domain attributions and learn latent matching relation-
+ships between queries and edge nodes’ domain knowledge.
+Based on the derived probability distributions, we develop an
+adaptive inter-node scheduling policy that dynamically routes
+queries to heterogeneous edge nodes. This allocation adapts
+to real-time demands by incorporating the estimated node
+capacity function, ensuring balanced workload distribution
+and generation quality across the distributed edge network.
+To further optimize edge node efficiency, we transform the
+combination optimization of model deployment and resource
+allocation into an online convex optimization. We then develop
+an intra-node scheduling strategy to dynamically configure
+LLM model sizes and memory resources in real-time, comple-
+menting our inter-node allocation approach. This fine-grained
+optimization enables adaptive trade-offs between inference
+latency and generation quality while preserving computational
+efficiency. In summary, our hierarchical framework integrates
+these components to facilitate efficient, data-aware query pro-
+cessing in decentralized edge environments, simultaneously
+optimizing both resource utilization and RAG performance.
+The key contributions of this work include:
+• We focus on the emerging collaborative edge computing
+paradigm for retrieval-augmented LLMs, boosting LLM
+deployment towards ubiquitous edge intelligence.
+• We propose a lightweight online query identification
+mechanism that establishes latent correlation match-
+ing between user queries and local corpora, enhancing
+retrieval-augmented LLMs at the edge to produce more
+reliable responses.
+• Considering heterogeneous edge capacity, we propose a
+hierarchical scheduling framework to improve response
+quality within latency limitation. Specifically, centralized
+inter-node scheduling balances potential generation qual-
+ity and allocated workload, while distributed intra-node
+scheduling leverages diverse LLMs to exploit limited
+edge resources for more efficient LLM serving.
+• Through a comprehensive evaluation on QA benchmarks
+with diverse domains, our system demonstrated high
+effectiveness and efficiency, achieving 4.23% to 91.39%
+performance improvements over baseline methods.

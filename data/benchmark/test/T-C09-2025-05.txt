@@ -1,0 +1,75 @@
+Introduction
+Generative AI (GenAI) has increasingly become integrated into
+everyday life for blind and low vision (BLV) people [2, 4, 9, 21, 22,
+39, 74], supporting a wide range of tasks. For example, there has
+been recent growth in the number of available GenAI visual inter-
+pretation tools, such as those offered by Be My Eyes [3], Envision
+AI [2], and Seeing AI [4], as well as image generation tools, such
+as GenAssist [49], AltCanvas [54]. These tools are used for tasks
+such as recognizing objects, describing scenes, answering visual
+questions [72, 97], and supporting spatial navigation [45, 85].
+While these advances introduce new opportunities, they also
+raise concerns about visual privacy when BLV individuals leverage
+GenAI tools to manage, consume, and share visual content. Prior
+research has explored visual privacy risks in both intentionally and
+unintentionally sharing private content [8, 17, 23, 28, 41, 46, 70,
+82, 87, 102], human assistance versus visual assistive technologies
+(VATs) support [17, 82], as well as in context of concern BLV users
+have for sharing and managing contents of their own and others
+with VATs [11, 14, 83]. With GenAI introducing new ways of inter-
+acting with visual information, it is important to understand not
+only how existing visual privacy concerns may manifest differently
+or evolve with these emerging technologies, but also how GenAI
+might actively support BLV users in safeguarding visual privacy.1
+Despite significant commercial and public attention towards the
+successes of GenAI for blind and low vision people [2–4], we know
+little about how blind people use GenAI tools in managing their
+privacy [10, 11, 43, 89, 99]. Specifically, it is unclear how generative
+AI may be supplementing or replacing tasks traditionally supported
+by human assistants or VATs, and how users conceptualize and
+evaluate these tools in relation to their privacy concerns. Filling
+this gap, we explore two research questions: (RQ1:) How do blind
+and low vision people currently use Generative AI tools to manage
+visual privacy? and (RQ2:) What design opportunities do blind and
+low vision people envision in future Generative AI tools to support
+visual privacy management?
+To this end, we conducted semi-structured interviews with 21
+individuals from the United States who are blind and have low
+vision to understand their current practices and design expecta-
+tions for GenAI to manage visual privacy. Acknowledging the
+context-dependent nature of visual privacy management, through
+a scenario-driven inquiry, we grounded our interviews in six dif-
+ferent common scenarios2 where privacy concerns can occur. We
+investigate to what extent study participants manage privacy with
+GenAI tools in these scenarios and explore expectations for how
+GenAI should be designed to better support visual privacy.
+In summary, the main contributions of this work are as follows:
+(1) The first in-depth empirical analysis of how BLV individuals
+use GenAI tools to manage visual privacy. Our findings point to
+an emerging, yet complex, use of GenAI to retain emotional and
+informational privacy in sensitive situations, such as interpreting
+pregnancy tests and mammograms, despite limitations in accuracy.
+Participants often emphasized values of independence and personal
+privacy as key factors influencing their decision to choose GenAI
+over VATs or human assistance.
+(2) Our findings highlight the emerging use of GenAI for visual
+privacy management, shaped by participants’ current experiences,
+perceived limitations, and expectations for future design. For in-
+stance, using GenAI for self appearance is not limited to how the
+individual looks, but also to managing privacy involving bodily
+presentation or vulnerability to manage emotional agency. Our
+result also indicates privacy as institutional responsibilities where
+BLV professionals manage others’ content. These expectations of
+BLV users reflect how they negotiate trade-offs between autonomy,
+1Based on prior work, visual privacy refers to the safeguarding and management of
+sensitive visual information that could be shared or disclosed in everyday life [10, 82]
+2Six key use cases in which visual privacy can emerge: (1) Self Appearance and
+Impression Management, (2) Indoor Spatial Privacy, (3) Sharing Photos on Social
+Media, (4) Visual Privacy with Employers when Sharing Content, (5) Visual Privacy as
+BLV Professionals when Assessing Others’ Content, and (6) Outdoor Spatial Privacy.
+risk, and convenience, taking into account emotional vulnerability
+and the privacy of others.
+(3) We propose a set of privacy-preserving design interventions
+that are grounded in participants’ lived experiences, such as on-
+device processing, a compliance-aware secure toolkit for BLV pro-
+fessionals, and personalized appearance indicators.

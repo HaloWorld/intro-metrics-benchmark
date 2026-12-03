@@ -1,0 +1,59 @@
+Introduction
+Learning properties of unknown quantum systems is of fundamental importance for a wide range of
+applications, from benchmarking quantum devices to learning about the physical world. In this work we
+focus on a prototypical task in this vein:
+Problem 1 (Pauli shadow tomography). Let 𝐴 be a known subset of the Pauli group P𝑛. Given access to
+copies of an 𝑛-qubit unknown state 𝜌, learn the expectation values {tr(𝑃𝜌)}𝑃∈𝐴 to within additive error 𝜀.
+This problem first arose with the introduction of the variational quantum eigensolver [72], where a key
+step is to estimate expectation values tr(𝐻𝜌) for a given Hamiltonian 𝐻 and trial state 𝜌 by decomposing
+𝐻 into a linear combination of Pauli operators 𝑃 and estimating each tr(𝑃𝜌). This problem has also
+naturally emerged in other contexts like quantum resource theory, process tomography, and stabilizer
+state learning (see Section 4).
+In recent years, this task has played a central role in investigations into statistical overheads incurred
+by quantum learning protocols for states [19, 22, 48, 52] and channels [18, 20, 24] due to near-term
+constraints. Prior work in this direction showed that for protocols with enough quantum memory to
+measure two copies at a time, 𝑂(𝑛/𝜀4) copies of 𝜌 suffice to estimate | tr(𝑃𝜌)| for all 𝑃 ∈ P𝑛 to within
+additive error 𝜀, whereas for protocols that can only measure one copy at a time, Θ(2𝑛/𝜀2) copies are
+necessary and sufficient. In between these extremes, it is also known that with 𝑘 ≤ 𝑛 qubits of quantum
+memory, Ω(2(𝑛−𝑘)/3) copies are necessary. While these results shed significant light on the striking
+tradeoffs between sample complexity and quantum memory, they leave open a number of fundamental
+questions.
+(1) Bounds depending on 𝐴. The above bounds paint a nearly complete picture if one is interested
+in estimating all Pauli observables of a state. In physically relevant settings however, this is not the
+case. In the variational quantum eigensolver, the Pauli decomposition of the Hamiltonian 𝐻 often has
+very particular structure. For example, in quantum chemistry, the second-quantized electronic structure
+Hamiltonian decomposes into a particular collection of 𝑂(𝑛4) global Pauli operators. More generally, if
+one wants to find the ground state of a given molecular Hamiltonian 𝐻, it suffices to be able to estimate
+the Pauli observables that appear in the decomposition of 𝐻.
+An extensive line of work has revolved around finding efficient heuristics for partitioning the set
+𝐴 of Pauli operators that arise for physically relevant Hamiltonians into “compatible” sets that can
+be simultaneously measured (see Table 1 in [54] for an overview). While these works have obtained
+increasingly refined upper bounds for certain choices of 𝐴, it remains open to what extent these bounds
+are tight. In this work we take a step back and ask a more general question:
+Can we tightly characterize the sample complexity of Pauli shadow tomography for any subset 𝐴?
+In this work we give a complete answer in the affirmative to this, up to log |𝐴| factors– see Theorem 1.
+(2) Optimal 𝜀 dependence. While the upper bound showing that 𝑂(𝑛/𝜀4) copies suffice for two-copy
+measurements achieves optimal scaling in 𝑛, the 𝜀 dependence is far from ideal: to estimate all | tr(𝑃𝜌)|
+for a 20-qubit state to within error 0.1 would require hundreds of thousands of measurements. In
+contrast, the optimal single-copy measurement protocol does achieve 1/𝜀2 scaling, albeit at the cost of
+exponential dependence in 𝑛. We thus ask:
+Is there a protocol that achieves the best of both worlds, with sample complexity scaling as poly(𝑛)/𝜀2?
+This is a long-standing mystery even for general shadow tomography, where the best upper bounds either
+scale with polylog(|𝐴|)/𝜀4 [3, 10, 81] or with |𝐴|/𝜀2 via the naive estimator, and yet no lower bound is
+known showing that one cannot get the best of both worlds. A similar gap also appears in the context of
+quantum process learning [18].
+In this work, we answer the above in the negative and show that any protocol that makes poly(𝑛)-copy
+measurements (e.g., the protocols of [3, 10, 81]) must incur 1/𝜀4 scaling– see Theorem 5 below.
+(3) Optimal memory-sample tradeoffs. When 𝐴 = P𝑛, prior work resolved the dependence on 𝑛
+for single-copy and two-copy measurements. In the intermediate regime where one has 𝑘 qubits of
+quantum memory however, the optimal dependence on 𝑛 and 𝑘 remained open. In fact, to the best of
+our knowledge, it wasn’t known how to use this quantum memory to give a protocol improving upon
+the single-copy rate for any value of 0 < 𝑘 < 𝑛. This motivates us to ask:
+With bounded quantum memory, what is the optimal dependence on 𝑛 and 𝑘 for Pauli shadow tomography?
+We completely pin down the sample complexity in this setting for all bounded-memory protocols that
+can make poly(𝑛)-copy measurements (see Definition 4)– see Theorem 6.
+Our results stem from a fairly general characterization of the sample complexity for Pauli shadow
+tomography in a setting where we can not only plug in different choices of 𝐴 but also different families
+of measurements based on the resources available to the protocol. This framework and the techniques
+we develop to reason about it are flexible enough to provide tight characterizations for other learning
+problems as well, e.g. purity testing–see Theorem 7.

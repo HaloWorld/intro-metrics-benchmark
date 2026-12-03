@@ -1,0 +1,193 @@
+Introduction
+The reliability of fundamental software systems—particularly
+operating system (OS) kernels—hinges on robust defect detec-
+tion methodologies [10, 18, 19, 21, 36, 39, 45, 52, 55]. Among
+various techniques, static analysis [7] stands out for its ability
+to examine source code without execution, making it indis-
+pensable for scenarios involving hardware-dependent dri-
+vers, complex or rarely exercised paths, and configurations
+difficult to reproduce in real environments [18, 19, 21, 35,
+36, 45]. Compared to dynamic approaches such as fuzzing—
+which requires an execution environment and thus only tests
+actual runtime paths [3, 13, 53, 55]—static analysis can (in
+principle) cover all potential execution paths, including cor-
+ner cases that are seldom triggered in practice. While formal
+verification techniques [25, 43, 54] offer stronger correct-
+ness guarantees, their high manual overhead renders them
+impractical for large-scale systems like OS kernels, making
+static analysis a more scalable and feasible solution.
+The static analysis problem. Large-scale systems present
+a dual challenge for static analysis: addressing diverse bug
+patterns and managing enormous codebases, as illustrated
+in Figure 1. An ideal static analyzer should (i) detect a wide
+range of defects—including those related to nuanced, system-
+specific semantics—and (ii) efficiently process millions of
+Human
+Checker
+Learning
+Design
+Traditional Static Analysis
+Automated
+Direct
+Learning
+Scan
+Various
+Large
+Emerging LLM-Based Static Analysis
+Bug
+Codebase
+Patterns
+Scan
+Automated
+Checker
+Learning
+Design
+LLM-Synthesized Checkers
+Figure 1. Motivation. Static analysis should scale to ad-
+dress a diverse range of bug patterns and handle massive
+codebases. Traditional static analysis struggles with covering
+wide-ranging bugs, whereas LLM-based methods face hurdles
+in scaling to large codebases.
+lines of code. However, existing techniques typically com-
+promise on one of these critical objectives.
+Traditional static analysis. Traditional static analyzers are
+effective in identifying certain bug types, yet they fundamen-
+tally rely on pre-defined, rule-based, or formally modeled
+checks. This reliance necessitates extensive domain exper-
+tise and substantial engineering effort for their development
+and maintenance [2, 10, 21]. Consequently, these tools are
+often fine-tuned to a narrow subset of bug patterns, which
+not only limits their ability to detect unforeseen defects but
+also hampers their scalability in automatically addressing a
+broader spectrum of issues.
+Emerging LLM-based static analysis. On the other hand,
+Large Language Models (LLMs) are compelling tools for dis-
+covering bug patterns in part because they can learn directly
+from historical patch commits—a treasure trove of real fixes
+and associated bug contexts [11, 21, 31]. Their ability to parse
+both textual and code content [5, 20, 46] suggests that LLMs
+can adapt to new bug types without explicit rule-crafting.
+However, directly deploying LLMs on large-scale systems
+(e.g., the Linux kernel at over 30 million lines of code) con-
+fronts severe limitations. Their bounded context windows
+make it impossible to upload all relevant source code at once,
+and doing so repeatedly would also incur prohibitive compu-
+tational costs (potentially hundreds of dollars per thorough
+scan). In addition, LLMs can hallucinate [14, 22, 30], produc-
+ing plausible but incorrect outputs, especially when faced
+with the intricacies of large-scale systems [37].
+Insight. Can we scale and automate static analysis to han-
+dle both diverse bug patterns and enormous codebases? We
+answer this question by harnessing the strengths of tradi-
+tional static analysis alongside emerging LLMs. More specif-
+ically, we propose synthesizing static checkers using LLMs
+rather than applying LLM-based analysis directly to the en-
+tire codebase. In this paradigm, LLMs learn bug patterns
+from historical patches, and these insights are encoded into
+dedicated static analysis checkers. This method circumvents
+the prohibitive costs and context-length limitations of scan-
+ning vast codebases while maintaining the flexibility needed
+to address a wide spectrum of bugs. Moreover, by validat-
+ing each synthesized checker against the original patches,
+we mitigate hallucinations and produce transparent, human-
+readable logic that developers can trust and maintain.
+Technical challenges and our solutions. Although au-
+tomated checker synthesis holds significant promise, gen-
+erating complete static analysis logic remains a formidable
+challenge—even experts struggle with it. To address this, we
+introduce a multi-stage synthesis pipeline (§ 3.1) that decom-
+poses checker generation into manageable subtasks. Further-
+more, to enhance the quality of the synthesized checkers by
+reducing false positives, we develop a fully automated refine-
+ment pipeline (§ 3.2) that leverages bug report triage agents.
+Together, these pipelines yield checkers that are robust and
+practical for deployment in real-world scenarios.
+We implement our approach in a tool, KNighter, the first
+fully automated pipeline for synthesizing static analyzers,
+built upon the open-source Clang Static Analyzer (CSA) [12].
+While the methodology generalizes to different systems, we
+target the Linux kernel, one of the most fundamental soft-
+ware systems. In the evaluation of 61 diverse bug-fix patches,
+KNighter synthesized the high-quality checkers for 61% of
+them, achieving a false positive rate of about 35% aided by the
+triage agent. Demonstrating practical impact, KNighter has
+uncovered 92 new, long-latent vulnerabilities (average 4.3
+years) in the Linux kernel, resulting in 77 developer confirma-
+tions, 57 fixes, and 30 CVEs. Furthermore, the vulnerabilities
+detected are orthogonal to those found by existing expert-
+written analyzers [2]. These findings validate our approach’s
+efficacy and its contribution to system reliability.
+Our main contributions are summarized as follows:
+• Novelty. We introduce a pioneering approach for syn-
+thesizing static analyzers from patch commits. To our
+knowledge, KNighter is the first fully automated static
+analyzer generation system, establishing a new para-
+digm for LLM-based static analysis.
+• Approach. We implement KNighter with multi-stage
+synthesis and automated refinement pipelines for the
+Linux kernel. This design enables detection of diverse
+bug classes in large-scale systems.
+• Evaluation. We demonstrate that KNighter success-
+fully synthesizes effective checkers from the Linux
+kernel bug-fix patches across various bug categories,
+achieving practical false positive rates.
+• Real-world impact. KNighter-generated checkers
+have discovered 92 new, long-latent (average 4.3 years)
+bugs in the Linux kernel, with 77 confirmed, 57 fixed,
+and 30 assigned CVE numbers—demonstrating its prac-
+tical impact on system reliability and security.
+KNighter is available at ise-uiuc/KNighter.
+--- a/drivers/spi/spi-pci1xxxx.c
++++ b/drivers/spi/spi-pci1xxxx.c
+@@ -275,6 +275,8 @@ static int pci1xxxx_spi_probe
+spi_bus->spi_int[iter] = devm_kzalloc(&pdev->dev, ...);
++ if (!spi_bus->spi_int[iter])
++   return -ENOMEM;
+spi_sub_ptr = spi_bus->spi_int[iter];
+spi_sub_ptr->spi_host = devm_spi_alloc_host(...)
+(a) Patch for a Null-Pointer-Dereference bug. The pointer re-
+turned by devm_kzalloc should be checked.
+int asoc_qcom_lpass_cpu_platform_probe(...)
+{
+drvdata = devm_kzalloc(dev, ...);
++ if (!drvdata)
+Patch
++   return -ENOMEM;
+...
+Without NULL checking
+drvdata->variant = variant;
+(b) A new bug detected by KNighter with CVE-2024-50103.
+void checkPostCall(...) const {
+...
+if (!ExprHasName(OriginExpr, "devm_kzalloc", C))
+return;
+State = State->set<PossibleNullPtrMap>(MR, false);
+}
+void checkBranchCondition(...) const {
+// Pattern 1: if (!ptr)
+if (const UnaryOperator *UO =
+dyn_cast<UnaryOperator>(CondExpr)) {
+if (UO->getOpcode() == UO_LNot) {
+...
+State = markRegionChecked(State, MR);
+}
+}
+// Pattern 2: if (ptr == NULL) or if (ptr != NULL)
+...
+}
+void checkLocation(...) const {
+...
+// Look up the region in the PossibleNullPtrMap.
+const bool *Checked = State->get<PossibleNullPtrMap>(MR);
+// If the region is recorded as unchecked, warn.
+if (Checked && *Checked == false)
+reportUncheckedDereference(MR, S, C);
+}
+void checkBind(...) const {
+...
+// For pointer assignments, update the aliasing map.
+State = State->set<PtrAliasMap>(LHSReg, RHSReg);
+State = State->set<PtrAliasMap>(RHSReg, LHSReg);
+}
+(c) A checker synthesized by KNighter for the patch in Fig. 2a.
+Figure 2. A bug pattern related to devm_kzalloc.

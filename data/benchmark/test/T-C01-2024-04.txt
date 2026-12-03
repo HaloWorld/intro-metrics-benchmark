@@ -1,0 +1,96 @@
+I. INTRODUCTION
+Vision Transformers (ViTs) [1] have demonstrated superior
+performance in comparison to Convolutional Neural Networks
+(CNNs) in various vision tasks [2], [3], [4], [5], [6], [7], [8].
+The global self-attention in ViTs leads to a reduced local and
+image-specific inductive bias [1]; this results in ViTs requiring
+larger datasets and larger model sizes [9] to perform better
+than CNN. The Multi-head Self-Attention (MSA) of ViTs
+allows them to generalize better than CNNs on larger datasets
+[10]. However, their computational cost is usually significantly
+higher than CNNs due to the MSA mechanism, which scales
+quadratically with the number of input tokens [11], [12]. Their
+intensive computational requirements emphasize the need for
+efficient hardware acceleration.
+In addressing the computational challenge, pruning has been
+proven to be effective in reducing the computational cost of
+CNNs [13], [14], [15], [16]. However, explorations in self-
+attention-based pruning methods still need to be discovered
+[17], [18], [19]. Many existing works on efficient ViTs ex-
+plored block weight pruning and token pruning as two distinct
+strategies. Weight pruning, introduced in [20], [21], [22],
+[23], [17], [24], [18], [25], [25], [26], reduces the model
+size by pruning input parameters statically and selectively,
+thus feeding the neural network with sparse inputs to reduce
+computation. Token pruning removes tokens to reduce the
+computational complexity. The static approaches in [27], [28],
+[29], [30] drop tokens with a fixed ratio, often ignoring the
+redundancies between tokens; dynamic token pruning studies
+in [31], [32], [33] do not fully explore the token redundan-
+cies from different attention heads and simply discard non-
+informative tokens. [34], [35], [36], [37] dynamically reduce
+the number of tokens in ViT encoders during inference based
+on the inherent image characteristics. Moreover, only a few
+of these studies support efficient hardware implementations
+by the respective pruning algorithm. Both weight pruning
+and token pruning methods reduce the computational com-
+plexity independently, but the interaction between the two
+remains unexplored. A combined approach could bring further
+computational benefits. However, such integration poses two
+main challenges: (1) accuracy drop (algorithm level) and (2)
+increased computational pattern irregularities (hardware level).
+Many ViT acceleration works primarily focus on the CPU
+and GPU platforms [28], [36], [32], [29], [30]. However, the
+integration of block weight pruning and token pruning in ViTs
+effectively reduces the model size, thus making it possible to
+accommodate the compressed model onto FPGA. Comprehen-
+sively, we use FPGA to accelerate our pruned ViT models for
+these reasons: (1) FPGAs, with customized data path and on-
+chip memory organization, stand out as better choices than
+CPU/GPU to maximize the computation efficiency. (2) CPUs
+and GPUs cannot effectively handle the token shuffling process
+of our dynamic token pruning. We design a specific FPGA
+kernel to handle the token shuffling in the middle of model
+inferences. (3) CPUs and GPUs need complicated processes
+to address work-load imbalance, whereas on FPGA, we can
+design customized hardware modules for balancing work-load.
+In this paper, we propose an algorithm-hardware codesign
+for accelerating ViT inference. Different from existing ViT
+acceleration works, we utilize the combined power of static
+weight pruning and dynamic token pruning. We propose a
+simultaneous pruning algorithm to recover the model accuracy
+caused by two pruning approaches. Combining the two prun-
+ing approaches leads to more severe computational irregularity.
+Therefore, we develop a customized data path and memory
+organization on FPGA to execute the pruned model efficiently.
+While existing ViT accelerators on FPGA [35], [37] can
+handle the irregular patterns after pruning, they target either
+weight pruning or token pruning, but not both. Therefore,
+none of the existing FPGA ViT accelerators can support our
+integrated simultaneous pruning approach. We summarize our
+main contributions below:
+• We propose an algorithm-hardware codesign for efficient
+ViT inference based on FPGA. The design combines
+parameter (static) and token (dynamic) pruning to reduce
+both the ViT model size and computational complexity.
+• For the algorithm design, we systematically combine
+static block weight pruning and dynamic token pruning to
+reduce the computation complexity of ViTs. We propose
+a novel training algorithm to recover the accuracy drop
+led by the two pruning algorithms.
+• For the hardware design, we develop a novel hardware ac-
+celerator with multi-level parallelism and a load balancing
+strategy. This can efficiently deal with (1) load imbalance
+caused by the block pruning and (2) a changing number
+of tokens caused by token pruning. We also develop an
+efficient hardware mechanism for executing the on-the-fly
+token pruning algorithm.
+• We evaluate our codesign on DeiT models and deploy the
+proposed accelerator on a state-of-the-art FPGA board -
+Xilinx Alveo U250. The evaluation results show that the
+proposed algorithm can reduce computation complexity
+by up to 3.4× with ≈ 3% accuracy drop and a model
+compression ratio of up to 1.6×. Compared with state-
+of-the-art implementation on CPU, GPU, and FPGA, our
+codesign on FPGA achieves average latency reduction of
+12.8×, 3.2×, 0.7 − 2.1× respectively.

@@ -1,0 +1,113 @@
+Introduction
+Millions of people per year in the United States experience
+intimate partner violence (IPV) [57]. Increasingly, technol-
+ogy has been involved in IPV [19, 40, 41]. Abusers install
+spyware apps, send harassing messages, and take control
+of online accounts to spy on, intimidate, and isolate sur-
+vivors [15,23,65]. In a particularly worrying trend, abusers
+are using hidden surveillance devices such as cameras [2,13],
+audio recorders [29], and location trackers [52] to spy on sur-
+vivors. This intimate partner surveillance (IPS) often involves
+Figure 1: A photograph from a listing for a GPS tracker. The
+tracker explicitly claims to “catch cheating spouse.”
+devices designed for spying, but it can also involve “dual-use”
+devices which are not intended to be used for spying, yet in-
+advertently provide such functionalities. For instance, abusers
+hide AirTags in purses and vehicles to stalk intimate part-
+ners as well as strangers [14,34,39]. In addition to obvious
+violations of privacy, this unwanted tracking can escalate to
+violence, even resulting in homicide [21].
+Unfortunately, we find that devices intended for spying, as
+well as hideable dual-use devices, are available for purchase
+on large, online retailers in the US. Several online articles
+promoting the use of hidden surveillance devices for IPS and
+include links to spy devices for sale online, many for less than
+$25. Not only does this provide abusers with a quick, afford-
+able way to purchase surveillance tools, but it also implicitly
+(and sometimes explicitly) condones IPS using these tools. In
+fact, many of these articles and spy devices justify IPS as a
+way to catch a cheating spouse (an example of which is shown
+in Fig. 1). Despite this worrying evidence, prior studies fo-
+cused on researching IPS via IoT devices (e.g., [32,44,45,63])
+and have not looked into the ecosystem of commercial spy
+devices. As a result, we do not know what spy devices are out
+there for perpetrators of IPS.
+With hidden surveillance devices readily available to
+abusers, survivors urgently need reliable tools to detect hid-
+den devices. Unfortunately, it is unclear whether the available
+options work. Commercial detection apps [61,66] and hard-
+ware detectors [5] claim to detect a wide range of hidden
+devices including cameras, microphones, and listening bugs.
+However, there have been no studies assessing their efficacy,
+and customer reviews for these devices indicate they may not
+work as advertised [5]. On the other hand, some researchers
+(e.g., [36,53,54]) have built tools to identify hidden devices,
+but the effectiveness of these devices in real-world scenarios
+has not been evaluated. This leaves survivors with few reliable
+tools to combat IPS.
+Thus, in this work, we study the spy devices and detection
+tools that are commercially available. We begin by build-
+ing a taxonomy of available spy devices to clarify the threat
+we are facing. We search five large online retailers in the
+US—Amazon, Walmart, eBay, Best Buy, and Home Depot—
+for devices intended for spying and “dual-use” [15] devices
+that could be used for spying on other users. Out of 2,228
+commercially-available spy devices we gather, we analyze
+a random sample of 163 devices and find that 29% are ad-
+vertised for some form of covert surveillance and several
+are explicitly marketed for spying on an intimate partner. A
+screenshot of one such listing is shown in Fig. 1. Thus, an
+abuser looking for ways to spy on an intimate partner can find
+tailor-made tools on mainstream online retailers. Three of the
+reailers we searched allow third parties to list products for
+sale on their websites and none of these marketplaces forbid
+the sale of covert spy devices in their terms of service [4,6,7].
+The spy devices in our sample cover a range communica-
+tion mechanisms. For example, 50 devices (31%) use WiFi
+communications and could potentially be identified using ex-
+isting academic tools [53,54]. However, another 55 devices
+(34%) use Bluetooth or 4G, and 58 devices (35%) do not
+use any remote communication and instead rely on local stor-
+age. In order to best protect survivors, detection devices must
+be able to locate spy devices that use any of these types of
+communication.
+Having established a taxonomy of spy devices, we turn our
+attention to exploring commercial and academic detection
+tools. We first search on the same set of retailers for devices
+advertised for detecting spy devices. Then, we crawl Google
+Play and the Apple App Store looking for detection apps.
+These apps and tools claim to detect hidden devices using RF
+detection, magnetometers, and IR lens detectors. To verify
+their assertions, we purchase a subset of these devices and
+apps and evaluate them in a laboratory experiment. We find
+that these commercial detection tools are all but useless, even
+in a controlled lab environment. This fact is more dire consid-
+ering that these detectors could add to a survivor’s paranoia by
+raising false alarms, or worse, provide a false sense of security
+by failing to detect a hidden device. We additionally test the
+performance of two academic detection tools, SnoopDog [54]
+and Lumos [53]. Despite being grounded in promising the-
+ory, these tools require more refinement before they can help
+survivors of IPS.
+In summary, although commercial spy devices appear to
+be effective tools for IPS—and are often explicitly advertised
+for an IPS use case—commercial detection devices provide
+little recourse for survivors. Moving forward, tackling covert
+spying will require significant effort. Our study makes the fol-
+lowing contributions to combat covert IPS using spy devices:
+(1)
+We are the first to highlight the problem that spy devices
+used for IPS are available for purchase on popular online
+retailers in the US.
+(2)
+We taxonomize the spy devices and dual-use, hideable
+devices available for sale on online platforms. To direct
+future work, we also identify the challenges inherent in
+detecting these devices.
+(3)
+We examine the effectiveness and usability of existing
+apps, hardware tools, and academic systems which claim
+to detect hidden devices. Unfortunately, we show that
+none of the detection mechanisms work as promised.
+We hope that this work will provide guidance and motivation
+for future work in detecting covert spy devices.

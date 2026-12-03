@@ -1,0 +1,142 @@
+INTRODUCTION
+Legal case matching has played an important role in intelligent legal
+systems. For example, in legal case retrieval, the matching models
+help the system to determine the relevance between the query
+cases and the candidate cases. Traditionally, the task is formalized
+as matching two long-form text documents at the semantic level.
+General-purpose document matching models have been adapted
+to tackle the problem, including the heuristic methods [27, 48],
+network-based methods [7, 8], and text-based methods [29, 41].
+Though effective, simply considering the legal cases as general
+long-form text documents [45] still has spaces for improvement.
+One striking difference between legal cases and general documents
+is that legal cases usually cite a number of law articles1. These
+law articles are selected from the law book (e.g., Chinese Criminal
+Law) by the judges and provide essential knowledge of the legal
+case’s context and judgments. Existing studies have shown that law
+articles are beneficial to a number of legal-related tasks [34, 43, 49].
+1Law articles are the foundation of statutes or written laws which are usually enacted
+by the administration of justice (e.g., Criminal Law in China).
+Legal case pair
+PRC Criminal Law
+Case A:
+Article 163:
+Fact Description: The defendant, Zhou **，slandered Li ** for taking
+[The crime of Bribery]
+bribes out of revenge which made a huge negative impact on Li ** ‘s life
+Company and enterprise
+work personnel, who, in the
+and work ……
+course of economic contacts,
+Cited law article:  PRC Criminal Law, Article 246.
+receive personal kick-backs
+Case B:
+and commissions in various
+Fact Description: The defendant,  Hua ** took advantage of his position to
+forms in violation of state
+take bribes, making a profit of more than 1,000,000 YUAN during the
+rules …….
+period ......
+Article 246:
+Cited law article:  PRC Criminal Law, Article 163.
+[The crime of Libel]
+Those openly insulting
+Label: mismatch
+others using force or other
+methods or those fabricating
+stories to slander others, if
+Case C:
+the case is serious, are to be
+sentenced to three years in
+Fact Description: The defendant, Le **, for the purpose of profit,
+prison ......
+created chat groups to attract gambling participants to join, gambling
+activities using the games on Xingyue Mahjong APP ……
+Article 303:
+Cited law article: PRC Criminal Law, Article 303.
+[The crime of Gambling]
+Whoever, for the purpose of
+Case D:
+reaping profits, assembles a
+Fact Description: The defendant , Xu ** and Xu ** opened a gambling
+crow to engage in gambling,
+shop in the form of "small village" in Xu ** convenience store in Wenling
+opens a gambling house, or
+City, and called on gamblers to gamble in the shop ……
+makes an occupation of
+Cited law article: PRC Criminal Law, Article 303.
+gambling is to be sentenced
+to not more than three
+Label: match
+years …...
+Figure 1: Left: two pairs of legal cases; Right: three cited law
+articles in the legal cases. (translated from Chinese)
+Analysis shows that the law articles are also important in legal
+case matching. Figure 1 shows the snapshots of two real legal case
+pairs2. Contents of the cited law articles are listed in the right part of
+the figure. In the first legal case pair, Case A and Case B share a large
+number of words in their fact descriptions. However, the judges’
+decisions are: Case A is libel crime (PRC Criminal Law, Article
+246) while Case B is bribery crime (Article 163). The associated law
+articles are helpful in identifying the key information (highlighted)
+in the two cases [14]. By comparing the key information in the two
+cases, experts annotate the matching label as “mismatch” though
+they have relatively high semantic text similarity (measured by
+Lawformer [41]). In the second example of Figure 1, Case C and
+Case D have relatively lower semantic text similarity than the
+previous pair. However, both of them are judged as the gambling
+crime (Article 303). The law article helps to identify similar key
+information (highlighted) in these two legal cases. So the expert-
+annotated matching label is “match”.
+Usually, the key constitutive elements and the key circumstances
+provide important signals for the matching of two legal cases [19].
+The key constitutive elements are highly summative texts written
+in light of some law articles. The key circumstances, on the other
+hand, are detailed fact descriptions and are usually very different
+from case to case. They are not directly related to any law articles.
+Therefore, it is possible that law articles can help the matching
+model to identify and decompose these key information.
+From the causal sense, the matching of two legal cases is affected
+by the mediation effect from the law articles and the direct effect
+from the key circumstances part of legal cases. More specifically,
+the key constitutive elements in the legal cases mediate the law
+articles’ effect on the matching decision (i.e., the mediation effect).
+In contrast, the key circumstances directly affect the matching
+decision (i.e., the direct effect). As a result, the embedding of a legal
+case actually consists of two parts: the law-related part, which is
+the mediator of the mediation effect, and the law-unrelated part,
+which has direct effect. These two parts reflect different association
+2Crawled from http://faxin.cn and translated to English.
+mechanisms between the legal cases and the matching decisions. It
+is necessary to identify and treat them differently.
+To address the issue, this paper proposes a causal representa-
+tion learning framework tailored for legal case matching, called
+Law-Match. Specifically, Law-Match considers the legal cases as
+treatment and the corresponding law articles as instrument variables
+(IVs) [2, 9, 33, 38]. In the matching phase, after getting the embed-
+dings of the legal cases (i.e., treatments) and the related law articles
+(i.e., IVs), Law-Match first uses the IVs to regress the treatments,
+resulting in the fitted vector (law-related part) and the residuals
+(law-unrelated part). These two parts have different effects on the
+final matching. Law-Match then combines them into a newly recon-
+structed treatment vector with the attention mechanism. Finally, the
+reconstructed treatment is fed to the underlying matching model
+for making the final matching prediction. In the training phase,
+an alternative optimization procedure is developed to learn the
+parameters in the IV regression and matching models.
+We summarize the major contributions of the paper as follows:
+(1) We analyze the essential role of law articles in legal case
+matching from a causal view: the matching decisions are affected
+by the mediation effect of the law articles and the direct effect of
+the key circumstances in the legal cases.
+(2) We propose a novel model-agnostic causal learning frame-
+work which introduces the law articles into the process of legal case
+matching in a theoretically sound way. IV regression is adopted
+to decompose the mediation effect and direct effect from the legal
+case embeddings by considering law articles as IVs and legal cases
+as the treatments.
+(3) We conducted extensive experiments on three public datasets.
+Experimental results demonstrated that Law-Match could signifi-
+cantly improve the underlying models’ performance and outper-
+form the baselines, verifying the importance of the law articles in
+legal case matching.
