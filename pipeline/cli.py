@@ -1,7 +1,6 @@
 """Replayable versioned introduction extraction. Run python -m pipeline.cli --help."""
 
 import argparse
-import ctypes
 import os
 from pathlib import Path
 import re
@@ -12,23 +11,6 @@ import tempfile
 
 from . import corpus, sources
 from .models import render_intro_md, run_bundle_qa, write_bundle
-
-
-def replace_bundle(staged, destination):
-    if not destination.exists():
-        staged.rename(destination)
-        return
-    # os.replace cannot overwrite a nonempty directory. Both systems can swap the
-    # two names atomically, leaving the old bundle inside the temporary directory.
-    libc = ctypes.CDLL(None, use_errno=True)
-    src, dst = os.fsencode(staged), os.fsencode(destination)
-    if sys.platform == "darwin":
-        result = libc.renamex_np(src, dst, 2)  # RENAME_SWAP
-    else:
-        result = libc.renameat2(-100, src, -100, dst, 2)  # AT_FDCWD, RENAME_EXCHANGE
-    if result != 0:
-        error = ctypes.get_errno()
-        raise OSError(error, os.strerror(error), destination)
 
 
 def plaintext(spec, destination):
@@ -135,9 +117,12 @@ def ingest(spec, route, args, engines):
         with tempfile.TemporaryDirectory(dir=spec["path"].parent) as tmp:
             recovered = Path(tmp) / "source.pdf"
             download(spec["url"], recovered)
-            sources.check_source(recovered, spec["source_sha256"])
+            sources.check_source(recovered, spec.get("source_sha256"))
             recovered.replace(spec["path"])
-    sources.check_source(spec["path"], spec["source_sha256"])
+    if args.input is not None and spec.get("source_sha256") is None:
+        spec["source_sha256"] = sources.digest(spec["path"])
+    else:
+        sources.check_source(spec["path"], spec.get("source_sha256"))
     if spec["kind"] == "pdf_layout" and not spec.get("intro_pages"):
         raise ValueError(
             f"{key}: register the introduction page range before ingestion"
@@ -295,7 +280,10 @@ def ingest(spec, route, args, engines):
         # Check review quotes before publishing their primary extraction.
         primary = min(previous.keys() | {route}, key=corpus.route_priority)
         labels = corpus.annotations(bundle, m) if route == primary else []
-        replace_bundle(bundle, doc_dir / route)
+        destination = doc_dir / route
+        if destination.exists():
+            shutil.rmtree(destination)
+        bundle.rename(destination)
         print(key, route, m["qa"]["status"], m["qa"]["clean_word_count"], flush=True)
         return m["extraction_id"], labels
 

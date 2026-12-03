@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 import shutil
+import tarfile
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -276,6 +277,27 @@ A & B\\
 
 
 class CatalogTests(unittest.TestCase):
+    def test_source_archive_with_internal_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tex = root / "main.tex"
+            tex.write_text(r"\section{Introduction}")
+            archive = root / "paper.tar"
+            with tarfile.open(archive, "w") as tar:
+                tar.add(tex, arcname=tex.name)
+                for name, kind in (
+                    ("short.tex", tarfile.SYMTYPE),
+                    ("copy.tex", tarfile.LNKTYPE),
+                ):
+                    link = tarfile.TarInfo(name)
+                    link.type = kind
+                    link.linkname = tex.name
+                    tar.addfile(link)
+            out = root / "unpacked"
+            sources.unpack_source(archive, out)
+            for name in ("short.tex", "copy.tex"):
+                self.assertEqual((out / name).read_bytes(), tex.read_bytes())
+
     def test_incremental_batch_keeps_completed_documents(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -317,7 +339,7 @@ class CatalogTests(unittest.TestCase):
                 ["first", "second", "third"],
             )
 
-    def test_external_markdown_replay_and_atomic_failure(self):
+    def test_external_markdown_replay_and_source_checksum(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             root = base / "corpus"
@@ -331,7 +353,6 @@ class CatalogTests(unittest.TestCase):
                 path="draft.md",
                 kind="markdown",
                 url="local:draft.md",
-                source_sha256=sources.digest(md),
                 version_role="edited",
                 work={"work_id": "work:draft", "title": "Draft", "external_ids": {}},
             )
@@ -339,6 +360,11 @@ class CatalogTests(unittest.TestCase):
             args = ["ingest", "--input", str(spec), "--corpus", str(root)]
             main(args)
             body = root / "docs/draft-v1/markdown/prose_lines.txt"
+            manifest = sources.read(body.with_name("manifest.json"))
+            r["source_sha256"] = sources.digest(md)
+            self.assertEqual(manifest["source"]["input_sha256"], r["source_sha256"])
+            self.assertEqual(manifest["version_sha256"], r["source_sha256"])
+            corpus.put(spec, [r])
             self.assertEqual(
                 body.read_text().splitlines(),
                 [

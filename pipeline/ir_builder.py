@@ -12,7 +12,6 @@ from itertools import combinations
 import json
 import re
 from pathlib import Path
-import tempfile
 from typing import Any
 
 from .models import sha256_json, validate_against_schema
@@ -730,10 +729,7 @@ def build_intro_ir(bundle_dir: Path, nlp: Any, spacy_model_name: str) -> dict[st
         raise ValueError(
             f"IR schema validation failed for {content['doc_id']}: {errors[:3]}"
         )
-    with tempfile.TemporaryDirectory(dir=bundle_dir) as tmp:
-        result = Path(tmp) / "ir.json"
-        result.write_text(
-            json.dumps(ir, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
-        result.replace(bundle_dir / "ir.json")
+    (bundle_dir / "ir.json").write_text(
+        json.dumps(ir, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     return ir

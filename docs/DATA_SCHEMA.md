@@ -58,9 +58,9 @@ diff -qr data/corpus local/replay
 
 `ingest --id` 可接受多个登记 ID。`--group` 支持 `pilot`、`dev`、`test`、`historical`、`historical400` 和 `reviewer-grounded`。历史 400 入口需要原始归档，本地登记中 132 篇具备可核验版本，45 篇同时有审稿意见配对。研发清单有 53 篇登记了 arXiv 修订号，测试清单有 536 篇。原稿能否编译还需实际运行。600 篇在本次试点保持冻结。
 
-每篇论文的每条路线先写到临时目录，解析成功才替换对应目录。批次结束时统一刷新索引。如果后续论文解析失败，已完成的结果仍可使用，修正输入后可以单独重跑失败的论文。
+每篇论文的每条路线先写到临时目录，解析成功后移除旧目录，再把新结果移入原位。如果替换过程被中断，可单独重跑该篇。批次结束时统一刷新索引。如果后续论文解析失败，已完成的结果仍可使用。
 
-新稿用 `ingest --input records.json --corpus local/drafts`。每条记录填真实输入指纹，路径相对于 `records.json`。Markdown 原稿已含全文时，可另填 `heading` 和 `next_heading` 限定引言。PDF 需填 `intro_pages`，并可登记章节边界、`mentions` 和 `caption_pages`。[可运行的草稿例子](../tests/test_bundles.py)
+新稿用 `ingest --input records.json --corpus local/drafts`，路径相对于 `records.json`。省略 `source_sha256` 时，入库会计算原稿的 SHA-256 并记入 `manifest.json`。填写时，文件指纹须与给定值一致。Markdown 原稿已含全文时，可另填 `heading` 和 `next_heading` 限定引言。PDF 需填 `intro_pages`，并可登记章节边界、`mentions` 和 `caption_pages`。[可运行的草稿例子](../tests/test_bundles.py)
 
 ```json
 [{
@@ -69,8 +69,7 @@ diff -qr data/corpus local/replay
   "kind": "markdown",
   "version_role": "edited",
   "url": "local:draft.md",
-  "path": "draft.md",
-  "source_sha256": "<填写 draft.md 的 64 位 SHA-256>"
+  "path": "draft.md"
 }]
 ```
 

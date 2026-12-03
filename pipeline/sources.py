@@ -55,12 +55,8 @@ def check_source(path, expected):
 
 
 def unpack_source(archive, destination):
-    # Only regular files and directories; do not allow links outside the extraction.
     with tarfile.open(archive) as tar:
-        members = tar.getmembers()
-        if any(not (m.isfile() or m.isdir()) for m in members):
-            raise ValueError("archival links and special files are unsupported")
-        tar.extractall(destination, members=members, filter="data")
+        tar.extractall(destination, filter="data")
 
 
 def tex_archive(revision, cache, fetch):
