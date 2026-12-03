@@ -40,16 +40,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "2e1ddb4c7e34aa67f0932188b01f2a1730926f901efd27639713928dec8ebae6",
-  "intro_md_sha256": "b5f34d1e5a846ed84205f484b416d73c2030b381e57fcefd2c5c5bb39bce2724",
   "work": {
     "title": "COFS: COntrollable Furniture layout Synthesis.",
     "authors": [
@@ -73,21 +66,5 @@
   "version_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
   "extraction_id": "A07-2023/latex",
   "split": "stratified_dev",
-  "parent_doc_id": null,
-  "registered_mentions": [
-    "table:1"
-  ],
-  "file_sha256": {
-    "content.json": "0a3897eeb4ee16da586d18d3aedc135739a534c4ccd6b3267d7431331d3a79f6",
-    "intro.md": "b5f34d1e5a846ed84205f484b416d73c2030b381e57fcefd2c5c5bb39bce2724",
-    "nodes/citations.json": "a5a30f0d084b4f2fb43b967eeae5a1a84ee8cadf868cdec46b501f3bb6a0f143",
-    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "90537570d6d2bd2c8051d01288a4d581ddd707404d33739d202986918de26d4e",
-    "tables/table_1.json": "71fecd0dc9fc8ef8a9535636f1cf0d7b7649a4e6efc264348e0c4df6a8b5135d",
-    "tables/table_1.md": "dc7928f6baaea723694e64b44ec69b6aa6642121b1740042ad5ec0e2ff18b50e",
-    "tables/table_1.png": "df364601ae025910fe02e37a29924dc30ed939e3b04de0c3eac52189b6826e5b"
-  },
-  "ir_sha256": "4689c4cbfd033e37c948130f3bb088f0510403dddb1fe433ce6c6f7b0724eab4"
+  "parent_doc_id": null
 }

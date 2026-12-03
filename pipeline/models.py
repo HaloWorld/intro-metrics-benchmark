@@ -401,6 +401,9 @@ def run_bundle_qa(
     tables: list[dict[str, Any]],
     figures: list[dict[str, Any]],
     baseline_words: int | None = None,
+    *,
+    mentions=(),
+    plaintext: bool = False,
 ) -> dict[str, Any]:
     schema_errors = validate_against_schema(content, "bundle_content.schema.json")
     prose = render_plain_prose(content)
@@ -459,6 +462,20 @@ def run_bundle_qa(
     if unresolved_assets:
         warnings.append(
             f"assets_not_in_bundle_or_outside_intro: {sorted(set(unresolved_assets))}"
+        )
+    expected_assets = {
+        k.replace("figure:", "fig_").replace("table:", "table_") for k in mentions
+    }
+    missing = sorted(expected_assets - (table_ids | fig_ids))
+    if missing:
+        warnings.append("missing_registered_assets: " + ", ".join(missing))
+    if any(t.get("printed_cell_corrections") for t in tables):
+        warnings.append("native_cells_reassigned_from_reviewed_pdf_region")
+    if any(e.get("notation") == "pdf_text" for e in nodes.get("equations", [])):
+        warnings.append("display_equation_is_pdf_text; check original typography")
+    if plaintext:
+        warnings.append(
+            "plaintext_only: layout, figures and equation typography unavailable"
         )
 
     status = "fail" if schema_errors else ("warn" if warnings else "pass")
@@ -528,7 +545,6 @@ def write_bundle(
     )
 
     manifest["content_sha256"] = sha256_json(content)
-    manifest["intro_md_sha256"] = sha256_bytes(intro_md.encode("utf-8"))
     (bundle_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

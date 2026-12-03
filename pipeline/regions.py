@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-from .models import clean_ws, sha256_bytes, render_table_markdown
+from .models import clean_ws, render_table_markdown
 from .sources import DATA, read
 
 
@@ -148,7 +148,6 @@ def add_page_crops(
                 bbox=r["bbox"],
                 coord_origin="top-left",
                 png_relpath=path.as_posix(),
-                png_sha256=sha256_bytes((directory / path).read_bytes()),
                 origin=r.get("origin", "reviewed_same_version_pdf_crop"),
             )
             if r.get("component_bboxes"):

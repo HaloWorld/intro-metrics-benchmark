@@ -6,8 +6,7 @@
   "model_version": "3.8.0",
   "spacy_version": "3.8.18",
   "proxy_strategy_version": "grammatical-proxy-v2",
-  "content_sha256": "be79db1eb8b0b90c4986f52b5e4a121fe974d12b34971bfe6c4aac76de9f39c5",
-  "bundle_sha256": "f9b5d2594dc91877f9719c1f0486b386f6e73bbad85584184f2c94e7d86ec8d3"
+  "content_sha256": "be79db1eb8b0b90c4986f52b5e4a121fe974d12b34971bfe6c4aac76de9f39c5"
  },
  "layer1_structure": {
   "blocks": [

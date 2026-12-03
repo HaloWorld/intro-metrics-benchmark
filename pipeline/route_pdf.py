@@ -17,9 +17,9 @@ from .models import (
     join_wrapped_lines,
     render_table_markdown,
     run_bundle_qa,
-    sha256_bytes,
     write_bundle,
 )
+from .sources import digest
 from .route_markdown import tokenize_inline_nodes
 from .pdf_layout import (
     LayoutItem,
@@ -200,9 +200,6 @@ def _extract_docling_table(
         "page": page,
         "bbox": bbox,
         "png_relpath": png_relpath,
-        "png_sha256": sha256_bytes(out_png.read_bytes())
-        if png_relpath and out_png.is_file()
-        else None,
         "placement": "in_intro_pages",
     }
 
@@ -245,9 +242,6 @@ def _extract_docling_figure(
         "page": page,
         "bbox": bbox,
         "png_relpath": png_relpath,
-        "png_sha256": sha256_bytes(out_png.read_bytes())
-        if png_relpath and out_png.is_file()
-        else None,
         "origin": "docling_pdf_crop",
         "placement": "in_intro_pages",
     }
@@ -661,11 +655,18 @@ def ingest_pdf_intro(
         parser_engine="docling-" + version("docling"),
         source=dict(
             kind="pdf",
-            pdf_sha256=sha256_bytes(pdf_path.read_bytes()),
+            pdf_sha256=metadata.get("source_sha256") or digest(pdf_path),
             intro_pages=intro_pages,
         ),
         native_detections_in_reviewed_regions=native,
-        qa=run_bundle_qa(content, nodes, tables, figures, baseline_words),
+        qa=run_bundle_qa(
+            content,
+            nodes,
+            tables,
+            figures,
+            baseline_words,
+            mentions=metadata.get("mentions", ()),
+        ),
     )
     write_bundle(bundle_dir, manifest, content, nodes, tables, figures)
     return manifest

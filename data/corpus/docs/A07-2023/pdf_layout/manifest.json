@@ -53,16 +53,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "2c79d0ec0cdd69bb4455cefe89ff7db44c1f5ab398a6d6a4de97a5bcb0b0879e",
-  "intro_md_sha256": "9dd312797d3a0d72cff4afbaccb630e4b468cc95314450168e44986ba9a8958f",
   "work": {
     "title": "COFS: COntrollable Furniture layout Synthesis.",
     "authors": [
@@ -86,21 +79,5 @@
   "version_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
   "extraction_id": "A07-2023/pdf_layout",
   "split": "stratified_dev",
-  "parent_doc_id": null,
-  "registered_mentions": [
-    "table:1"
-  ],
-  "file_sha256": {
-    "content.json": "d31a40caffc63863b4f1e71456a9204e4d6d9744b7827e06b70f3524e4d94eef",
-    "intro.md": "9dd312797d3a0d72cff4afbaccb630e4b468cc95314450168e44986ba9a8958f",
-    "nodes/citations.json": "488008500feaee6bb50b06c3317271506c2b05340405d4263a512586c49d4744",
-    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "90537570d6d2bd2c8051d01288a4d581ddd707404d33739d202986918de26d4e",
-    "tables/table_1.json": "ac8858344a37a62617b8f13c33503e561d47d0f1dcb6b65567231bd5ea50b055",
-    "tables/table_1.md": "dc7928f6baaea723694e64b44ec69b6aa6642121b1740042ad5ec0e2ff18b50e",
-    "tables/table_1.png": "df364601ae025910fe02e37a29924dc30ed939e3b04de0c3eac52189b6826e5b"
-  },
-  "ir_sha256": "76d8053747ba87a48725c5ce32e9a8db1ee0b88f6e979382c88b68d20b68d229"
+  "parent_doc_id": null
 }

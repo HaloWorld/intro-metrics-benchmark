@@ -1,10 +1,10 @@
 # 9 篇引言的原页核查与写作提示实验
 
-9 篇原稿生成了 11 份结果，其中同版 LaTeX 与 PDF 双跑 2 篇。11 份均通过格式、文件指纹和原文位置校验。按原页核查后，9 份 QA 为 `pass`，2 份为 `warn`。从空目录重建后，四张索引及各篇正文、图片、IR 共 120 个文件逐字节一致。[版本索引](../data/corpus/documents.jsonl) · [复跑命令](DATA_SCHEMA.md)
+9 篇原稿生成了 11 份结果，其中 2 篇各用同版 LaTeX 与 PDF 解析。11 份均通过格式、原稿版本与原文位置校验。入库 QA 有 9 份 `pass`、2 份 `warn`。从空目录重建后，四张索引及各篇正文、图片、IR 共 120 个文件逐字节一致。[版本索引](../data/corpus/documents.jsonl) · [复跑命令](DATA_SCHEMA.md)
 
 ## 各篇核查了什么
 
-以下词数为 `prose_lines.txt` 按空白切分的结果，包括标题和列表项。双跑行按 LaTeX、PDF 的顺序列出。核查项来自对原页或原始 Markdown 的逐篇回读，覆盖已登记的顺序、易混入的内容及关键资产。结论的范围限于这些检查。[核查项](../data/pilot/page-checks.json) · [同版 PDF 裁图坐标](../data/pilot/page-regions.json)
+以下词数为 `prose_lines.txt` 按空白切分的结果，包括标题和列表项。双跑行按 LaTeX、PDF 的顺序列出。逐篇回读原页或原始 Markdown 后，把应保留的阅读顺序、应排除的内容，以及关键图表记录为回归测试。[核查项](../tests/fixtures/page-checks.json) · [同版 PDF 裁图坐标](../data/pilot/page-regions.json)
 
 | 原稿 | 路线 | 词数（基线） | QA | 原页证据 |
 |---|---|---:|---|---|

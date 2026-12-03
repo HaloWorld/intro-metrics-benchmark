@@ -46,16 +46,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "01b9154e2dbc1c13cdedd0c9c0fd649cf2722e0e14b26aa77dac1a8b159faac1",
-  "intro_md_sha256": "2be232f14faf8dcb9702ad83ffb7815e2982a2dd2e019f10f2e3dda2a881761d",
   "work": {
     "work_id": "work:historical/I035",
     "title": "Approximating subset sum ratio via partition computations",
@@ -73,17 +66,5 @@
   "version_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
   "extraction_id": "I035/pdf_layout",
   "split": "historical_校准",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "3e73e04b5a4e8c0d1a75ea2efec3058f393f8aa13b2139fdc416d18685b47aed",
-    "equations/e3.png": "def6c943d11d539c1cbf072a82ecb5d03c3a86ade69ceab18a431199ecd648e5",
-    "intro.md": "2be232f14faf8dcb9702ad83ffb7815e2982a2dd2e019f10f2e3dda2a881761d",
-    "nodes/citations.json": "b77f1b4f655f0dce6080c73cc4e4a8ff1c500c9c2d14703da084f41ea269cc8a",
-    "nodes/crossrefs.json": "661e2fba6f5a8372f6054423e58505af00ed18d419d6281df941c921ec15c540",
-    "nodes/equations.json": "a998033da508e745988b98065930836ddd488b3eaaf9c70a125c11c4b1b685d5",
-    "nodes/footnotes.json": "6067850116fb3ee0cf92933cabce612c0b468e7be927093c6ec37cfeb19e7cf5",
-    "prose_lines.txt": "639ca00e3c29943e3d1d2ce320711a10c25c0a23a33fdec612371da3b68d7625"
-  },
-  "ir_sha256": "8df2ccc40548cf6e4674ca2789535b6bf5c47f1b167421e682c66a45db2be8e1"
+  "parent_doc_id": null
 }

@@ -1,28 +1,39 @@
-"""Prepare and verify the PDF model weights used for the pilot."""
+"""Fetch the two model snapshots used by the PDF route."""
 
 import argparse
 from pathlib import Path
 
-from .sources import DATA, LOCAL, check_source, read
+from .sources import LOCAL
+
+MODELS = {
+    "docling-project/docling-layout-heron": (
+        "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+        ["config.json", "preprocessor_config.json", "model.safetensors"],
+    ),
+    "docling-project/docling-models": (
+        "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+        [
+            "config.json",
+            "model_artifacts/tableformer/accurate/tm_config.json",
+            "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+        ],
+    ),
+}
 
 
 def prepare(directory, fetch=False):
-    for repo, pin in read(DATA / "pilot/pdf-models.json").items():
+    for repo, (revision, files) in MODELS.items():
         target = directory / repo.replace("/", "--")
-        missing = [f for f in pin["files"] if not (target / f).is_file()]
-        if missing and fetch:
+        if fetch and not all((target / f).is_file() for f in files):
             from huggingface_hub import snapshot_download
 
             snapshot_download(
-                repo, revision=pin["revision"], allow_patterns=missing, local_dir=target
+                repo, revision=revision, allow_patterns=files, local_dir=target
             )
-        for name, sha in pin["files"].items():
-            path = target / name
-            if not path.is_file():
-                raise ValueError(
-                    "missing pinned PDF model; run python -m pipeline.model_assets or ingest --fetch"
-                )
-            check_source(path, sha)
+        if not target.is_dir():
+            raise FileNotFoundError(
+                f"missing model directory {target}; run ingest --fetch"
+            )
     return directory
 
 

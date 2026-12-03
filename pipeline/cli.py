@@ -1,8 +1,7 @@
 """Replayable versioned introduction extraction. Run python -m pipeline.cli --help."""
 
 import argparse
-from contextlib import contextmanager
-import fcntl
+import ctypes
 import os
 from pathlib import Path
 import re
@@ -12,49 +11,24 @@ import tarfile
 import tempfile
 
 from . import corpus, sources
-from .models import run_bundle_qa, write_bundle
+from .models import render_intro_md, run_bundle_qa, write_bundle
 
 
-@contextmanager
-def transaction(destination):
-    destination = destination.resolve()
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    # The parent directory is a stable advisory lock, even across a directory swap.
-    lock = os.open(destination.parent, os.O_RDONLY)
-    backup = destination.with_name("." + destination.name + ".previous")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        if backup.exists() and not (backup / "documents.jsonl").is_file():
-            raise ValueError("unrecognized recovery directory: " + str(backup))
-        if backup.exists() and not destination.exists():
-            backup.rename(destination)
-        if destination.exists() and not (destination / "documents.jsonl").is_file():
-            raise ValueError("output exists and is not a corpus: " + str(destination))
-        if backup.exists():
-            shutil.rmtree(backup)
-        with tempfile.TemporaryDirectory(
-            dir=destination.parent, prefix=".corpus-stage-"
-        ) as tmp:
-            stage = Path(tmp) / "corpus"
-            if destination.is_dir():
-                shutil.copytree(destination, stage)
-            else:
-                stage.mkdir()
-            yield stage
-            corpus.write_indexes(stage)
-            corpus.verify(stage)
-            if destination.exists():
-                destination.rename(backup)
-            try:
-                stage.rename(destination)
-            except BaseException:
-                if backup.exists():
-                    backup.rename(destination)
-                raise
-            if backup.exists():
-                shutil.rmtree(backup)
-    finally:
-        os.close(lock)
+def replace_bundle(staged, destination):
+    if not destination.exists():
+        staged.rename(destination)
+        return
+    # os.replace cannot overwrite a nonempty directory. Both systems can swap the
+    # two names atomically, leaving the old bundle inside the temporary directory.
+    libc = ctypes.CDLL(None, use_errno=True)
+    src, dst = os.fsencode(staged), os.fsencode(destination)
+    if sys.platform == "darwin":
+        result = libc.renamex_np(src, dst, 2)  # RENAME_SWAP
+    else:
+        result = libc.renameat2(-100, src, -100, dst, 2)  # AT_FDCWD, RENAME_EXCHANGE
+    if result != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), destination)
 
 
 def plaintext(spec, destination):
@@ -106,7 +80,15 @@ def plaintext(spec, destination):
             for i, (text, span) in enumerate(blocks, 1)
         ],
     )
-    qa = run_bundle_qa(content, nodes, [], [], spec.get("baseline_words"))
+    qa = run_bundle_qa(
+        content,
+        nodes,
+        [],
+        [],
+        spec.get("baseline_words"),
+        mentions=spec.get("mentions", ()),
+        plaintext=True,
+    )
     m = dict(
         schema_version="bundle-v1",
         doc_id=spec["doc_id"],
@@ -121,7 +103,7 @@ def plaintext(spec, destination):
     return m
 
 
-def ingest(spec, route, stage, args, engines):
+def ingest(spec, route, args, engines):
     key = spec["doc_id"]
     if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", key):
         raise ValueError("invalid document ID")
@@ -169,15 +151,19 @@ def ingest(spec, route, stage, args, engines):
     }
     if spec.get("arxiv_revision") and spec["version_role"] != "preprint":
         raise ValueError(f"{key}: arXiv source requires an exact preprint edition")
-    existing = [
-        sources.read(path)["work"]
-        for path in sorted((stage / "docs").glob("*/*/manifest.json"))
-    ]
-    work = corpus.reconcile_work(spec["work"], existing)
-    spec = {**spec, "work": work}
-    wid = work["work_id"]
+    wid = spec["work"]["work_id"]
+    doc_dir = args.corpus / "docs" / key
+    doc_dir.mkdir(parents=True, exist_ok=True)
+    version_sha = (
+        spec.get("pdf_sha256")
+        or spec.get("source_extra", {}).get("manuscript_sha256")
+        or spec["source_sha256"]
+    )
+    previous = {p.parent.name: sources.read(p) for p in doc_dir.glob("*/manifest.json")}
+    if any(m["version_sha256"] != version_sha for m in previous.values()):
+        raise ValueError(f"{key}: source version changed; register a new document ID")
     reason = None
-    with tempfile.TemporaryDirectory(dir=stage) as temp:
+    with tempfile.TemporaryDirectory(dir=doc_dir, prefix=".ingest-") as temp:
         work = Path(temp)
         bundle = work / "bundle"
         bundle.mkdir()
@@ -223,10 +209,7 @@ def ingest(spec, route, stage, args, engines):
                 if (
                     args.route != "auto"
                     or spec["kind"] != "pdf_layout"
-                    or (
-                        args.group == "pilot"
-                        and spec.get("arxiv_revision") in sources.TEX_PINS
-                    )
+                    or args.group == "pilot"
                 ):
                     raise
                 reason = (
@@ -273,14 +256,11 @@ def ingest(spec, route, stage, args, engines):
             m = plaintext(spec, bundle)
         m.update(
             work=spec["work"],
-            version_sha256=spec.get("pdf_sha256")
-            or spec.get("source_extra", {}).get("manuscript_sha256")
-            or spec["source_sha256"],
+            version_sha256=version_sha,
             extraction_id=key + "/" + route,
             split=spec.get("split"),
             parent_doc_id=spec.get("parent_doc_id"),
         )
-        m["registered_mentions"] = spec.get("mentions", [])
         m["source"].update(
             url=spec["url"],
             input_sha256=spec["source_sha256"],
@@ -292,33 +272,32 @@ def ingest(spec, route, stage, args, engines):
             m["source"].update(spec["source_extra"])
         if reason:
             m["fallback"] = {"from": "latex", "reason": reason}
-        from .quality import assess
-
-        assess(bundle, m, spec)
         if m["qa"]["status"] == "fail":
             raise ValueError(f"{key}: " + str(m["qa"]))
-        m["file_sha256"] = corpus.file_hashes(bundle)
+        if any(
+            corpus.version_identity(old) != corpus.version_identity(m)
+            for other, old in previous.items()
+            if other != route
+        ):
+            raise ValueError(f"{key}: extraction routes disagree on document version")
+        if (
+            route == "latex"
+            and route in previous
+            and (
+                m["source"]["source_archive_sha256"]
+                != previous[route]["source"]["source_archive_sha256"]
+            )
+        ):
+            raise ValueError(
+                f"{key}: source archive differs from the registered extraction"
+            )
         corpus.put(bundle / "manifest.json", m)
-        previous_dir = stage / "docs" / key
-        for previous in previous_dir.glob("*/manifest.json"):
-            old = sources.read(previous)
-            if old["version_sha256"] != m["version_sha256"]:
-                raise ValueError(
-                    f"{key}: source version changed; register a new document ID"
-                )
-            if route == old["ingest_route"] == "latex" and (
-                old["source"]["source_archive_sha256"]
-                != m["source"]["source_archive_sha256"]
-            ):
-                raise ValueError(
-                    f"{key}: source archive differs from the registered extraction"
-                )
-        dest = previous_dir / route
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.parent.mkdir(exist_ok=True, parents=True)
-        bundle.rename(dest)
+        # Check review quotes before publishing their primary extraction.
+        primary = min(previous.keys() | {route}, key=corpus.route_priority)
+        labels = corpus.annotations(bundle, m) if route == primary else []
+        replace_bundle(bundle, doc_dir / route)
         print(key, route, m["qa"]["status"], m["qa"]["clean_word_count"], flush=True)
+        return m["extraction_id"], labels
 
 
 def select_route(spec, requested):
@@ -399,18 +378,28 @@ def main(argv=None):
         specs = sources.select(args.id, args.group, args.input)
         if not specs:
             raise ValueError("empty selection")
-        with transaction(args.corpus) as stage:
-            engines = {}
+        works_path = args.corpus / "works.jsonl"
+        works = sources.rows(works_path) if works_path.exists() else []
+        engines = {}
+        updated_labels = {}
+        try:
             for registered in specs:
                 with sources.materialize(registered) as spec:
-                    route = select_route(spec, args.route)
-                    ingest(spec, route, stage, args, engines)
+                    spec = {**spec, "work": corpus.reconcile_work(spec["work"], works)}
+                    routes = [select_route(spec, args.route)]
                     if (
                         args.group == "pilot"
                         and args.route == "auto"
                         and spec["doc_id"] in sources.DUAL
                     ):
-                        ingest(spec, "pdf_layout", stage, args, engines)
+                        routes.append("pdf_layout")
+                    for route in routes:
+                        eid, labels = ingest(spec, route, args, engines)
+                        updated_labels[eid] = labels
+                    works.append(spec["work"])
+        finally:
+            if updated_labels:
+                corpus.write_indexes(args.corpus, updated_labels)
     elif args.cmd == "verify-corpus":
         print("Verified documents and extractions:", corpus.verify(args.corpus))
         if args.require_pass and any(
@@ -438,25 +427,23 @@ def main(argv=None):
         e = next((e for e in row["extractions"] if e["extraction_id"] == eid), None)
         if not e:
             raise ValueError("unknown extraction")
-        sys.stdout.write(
-            corpus.render_intro_md(*corpus.pieces(args.corpus / e["bundle_dir"]))
-        )
+        sys.stdout.write(render_intro_md(*corpus.pieces(args.corpus / e["bundle_dir"])))
     else:
         import spacy
         from .ir_builder import build_intro_ir
 
         nlp = spacy.load("en_core_web_trf", exclude=["ner"])
-        with transaction(args.corpus) as stage:
-            found = set()
-            for path in sorted((stage / "docs").glob("*/*/manifest.json")):
-                m = sources.read(path)
-                if args.id and m["doc_id"] not in args.id:
-                    continue
-                build_intro_ir(path.parent, nlp, "en_core_web_trf")
-                found.add(m["doc_id"])
-                print(m["extraction_id"], flush=True)
-            if not found or set(args.id or []) - found:
-                raise ValueError("requested documents missing")
+        docs = sources.rows(args.corpus / "documents.jsonl")
+        if not docs or set(args.id or []) - {row["doc_id"] for row in docs}:
+            raise ValueError("requested documents missing")
+        for row in docs:
+            if args.id and row["doc_id"] not in args.id:
+                continue
+            for extraction in row["extractions"]:
+                build_intro_ir(
+                    args.corpus / extraction["bundle_dir"], nlp, "en_core_web_trf"
+                )
+                print(extraction["extraction_id"], flush=True)
 
 
 if __name__ == "__main__":

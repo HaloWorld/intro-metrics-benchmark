@@ -441,7 +441,9 @@ def ingest_markdown_intro(
         "stripped_noise": stripped_noise,
     }
     baseline_words = len(" ".join(intro_lines).split())
-    qa = run_bundle_qa(content, nodes, [], [], baseline_words=baseline_words)
+    qa = run_bundle_qa(
+        content, nodes, [], [], baseline_words, mentions=metadata.get("mentions", ())
+    )
     manifest = {
         "schema_version": "bundle-v1",
         "doc_id": doc_id,
@@ -452,7 +454,7 @@ def ingest_markdown_intro(
         "source": {
             "kind": "markdown",
             "filename": md_path.name,
-            "sha256": sha256_bytes(raw_bytes),
+            "sha256": metadata.get("source_sha256") or sha256_bytes(raw_bytes),
             **metadata.get("source_extra", {}),
         },
         "qa": qa,

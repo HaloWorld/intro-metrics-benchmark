@@ -12,9 +12,10 @@ from itertools import combinations
 import json
 import re
 from pathlib import Path
+import tempfile
 from typing import Any
 
-from .models import sha256_bytes, sha256_json, validate_against_schema
+from .models import sha256_json, validate_against_schema
 
 PROXY_STRATEGY_VERSION = "grammatical-proxy-v2"
 
@@ -683,9 +684,6 @@ def build_intro_ir(bundle_dir: Path, nlp: Any, spacy_model_name: str) -> dict[st
             "spacy_version": version("spacy"),
             "proxy_strategy_version": PROXY_STRATEGY_VERSION,
             "content_sha256": sha256_json(content),
-            "bundle_sha256": sha256_json(
-                json.loads((bundle_dir / "manifest.json").read_text())["file_sha256"]
-            ),
         },
         "layer1_structure": {
             "blocks": l1_blocks,
@@ -732,12 +730,10 @@ def build_intro_ir(bundle_dir: Path, nlp: Any, spacy_model_name: str) -> dict[st
         raise ValueError(
             f"IR schema validation failed for {content['doc_id']}: {errors[:3]}"
         )
-    serialized = (json.dumps(ir, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
-    (bundle_dir / "ir.json").write_bytes(serialized)
-    path = bundle_dir / "manifest.json"
-    manifest = json.loads(path.read_text())
-    manifest["ir_sha256"] = sha256_bytes(serialized)
-    path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    with tempfile.TemporaryDirectory(dir=bundle_dir) as tmp:
+        result = Path(tmp) / "ir.json"
+        result.write_text(
+            json.dumps(ir, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+        result.replace(bundle_dir / "ir.json")
     return ir

@@ -40,16 +40,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "292f79ac2ce96e21c3955bbb7b4d909f32aed10d79b38ea2bbf0b00bd8539e04",
-  "intro_md_sha256": "531aff692e8bc1ece0d70619715ecf3bf544ae314092d08e256bc52dfd7bf702",
   "work": {
     "title": "SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction.",
     "authors": [
@@ -74,16 +67,5 @@
   "version_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
   "extraction_id": "A08-2025/pdf_layout",
   "split": "stratified_dev",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "22767d446503cf49ab7bd37f0fa64740f2c7c47d4c2c9edbb9a5569c24648611",
-    "intro.md": "531aff692e8bc1ece0d70619715ecf3bf544ae314092d08e256bc52dfd7bf702",
-    "nodes/citations.json": "982203204ebd183841688527c88a594169a5f73b784b27b97e01c12edd466a60",
-    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "afd0ece541e3cca583a16f3a748f1a76d9b8d0dd9faab549c3c8ac309be3d4a1"
-  },
-  "ir_sha256": "12dc5e9dddc3ccf8a8f376ff81b2f4b87a128cfc3d2195df5ca7311a353eede9"
+  "parent_doc_id": null
 }

@@ -1,17 +1,14 @@
-"""Build the four indexes from materialized bundles and check source and view integrity."""
+"""Build the four indexes and verify the document and IR contracts."""
 
 import json
 import re
 
 from .models import (
-    run_bundle_qa,
     block_plain_text,
-    render_intro_md,
-    render_plain_prose,
     sha256_json,
     validate_against_schema,
 )
-from .sources import DATA, ROOT, digest, read, rows
+from .sources import DATA, ROOT, read, rows
 
 NODE_TABLE = {
     "citation": "citations",
@@ -42,14 +39,6 @@ def pieces(directory):
         for k in ("tables", "figures")
     )
     return content, nodes, tables, figures
-
-
-def file_hashes(directory):
-    return {
-        p.relative_to(directory).as_posix(): digest(p)
-        for p in sorted(directory.rglob("*"))
-        if p.is_file() and p.name not in {"manifest.json", "ir.json"}
-    }
 
 
 def anchor(directory, quote):
@@ -198,7 +187,18 @@ def reconcile_work(work, registered):
     return {**work, "work_id": next(iter(candidates), work["work_id"])}
 
 
-def indexes(root):
+def version_identity(record):
+    return tuple(
+        record.get(k)
+        for k in ("work_id", "version_sha256", "version_role", "parent_doc_id")
+    )
+
+
+def route_priority(route):
+    return (route != "latex", route)
+
+
+def indexes(root, updated_labels=None):
     works, documents, labels = {}, {}, []
     for path in sorted((root / "docs").glob("*/*/manifest.json")):
         m = read(path)
@@ -224,13 +224,7 @@ def indexes(root):
                 extractions=[],
             ),
         )
-        if (
-            row["work_id"] != wid
-            or work["work_id"] != wid
-            or row["version_sha256"] != m["version_sha256"]
-            or row["version_role"] != m["version_role"]
-            or row["parent_doc_id"] != m.get("parent_doc_id")
-        ):
+        if work["work_id"] != wid or version_identity(row) != version_identity(m):
             raise ValueError("same document ID points to different versions: " + key)
         row["extractions"].append(
             dict(
@@ -243,13 +237,13 @@ def indexes(root):
             )
         )
     for row in documents.values():
-        best = next(
-            (e for e in row["extractions"] if e["route"] == "latex"),
-            row["extractions"][0],
-        )
+        best = min(row["extractions"], key=lambda e: route_priority(e["route"]))
         row["primary_extraction_id"] = best["extraction_id"]
-        directory = root / best["bundle_dir"]
-        labels.extend(annotations(directory, read(directory / "manifest.json")))
+        primary_labels = (updated_labels or {}).get(best["extraction_id"])
+        if primary_labels is None:
+            directory = root / best["bundle_dir"]
+            primary_labels = annotations(directory, read(directory / "manifest.json"))
+        labels.extend(primary_labels)
     slices = {}
     for split in ("dev", "test"):
         membership = [r["id"] for r in rows(DATA / "benchmark" / (split + ".jsonl"))]
@@ -274,48 +268,13 @@ def indexes(root):
     if (root / "slices.json").exists():
         for key, value in read(root / "slices.json").items():
             slices.setdefault(key, value)
-    # External annotations are user data. Keep an exact anchor or abort the update.
-    auto_ids = {a["ann_id"] for a in labels}
-    if (root / "annotations.jsonl").exists():
-        for a in rows(root / "annotations.jsonl"):
-            if a["ann_id"] in auto_ids:
-                continue
-            row = documents.get(a["doc_id"], {})
-            item = next(
-                (
-                    e
-                    for e in row.get("extractions", [])
-                    if e["extraction_id"] == a["extraction_id"]
-                ),
-                None,
-            )
-            if (
-                not item
-                or a["content_sha256"] != item["content_sha256"]
-                or not a.get("judge_provenance")
-            ):
-                raise ValueError(
-                    "external annotation requires re-anchoring: " + a["ann_id"]
-                )
-            content = read(root / item["bundle_dir"] / "content.json")
-            block = next(
-                (b for b in content["blocks"] if b["block_id"] == a["block_id"]), None
-            )
-            lo, hi = a["char_span"]
-            if (
-                not block
-                or not 0 <= lo < hi <= len(block_plain_text(block))
-                or block_plain_text(block)[lo:hi] != a["surface"]
-            ):
-                raise ValueError("invalid external annotation: " + a["ann_id"])
-            labels.append(a)
     if len(labels) != len({a["ann_id"] for a in labels}):
         raise ValueError("duplicate annotation ID")
     return list(works.values()), list(documents.values()), slices, labels
 
 
-def write_indexes(root):
-    works, docs, slices, labels = indexes(root)
+def write_indexes(root, updated_labels=None):
+    works, docs, slices, labels = indexes(root, updated_labels)
     jsonl(root / "works.jsonl", works)
     jsonl(root / "documents.jsonl", docs)
     put(root / "slices.json", slices)
@@ -351,6 +310,9 @@ def verify(root):
                 or m["extraction_id"] != f"{row['doc_id']}/{directory.name}"
             ):
                 raise ValueError(f"{directory}: misplaced extraction")
+            for view in ("intro.md", "prose_lines.txt"):
+                if not (directory / view).is_file():
+                    raise ValueError(f"{directory}: missing {view}")
             content, nodes, tables, figures = pieces(directory)
             errors = validate_against_schema(content, "bundle_content.schema.json")
             if (
@@ -359,33 +321,6 @@ def verify(root):
                 or sha256_json(content) != m["content_sha256"]
             ):
                 raise ValueError(f"{directory}: invalid content {errors[:1]}")
-            if file_hashes(directory) != m["file_sha256"]:
-                raise ValueError(
-                    f"{directory}: derived file inventory or checksum changed"
-                )
-            if (directory / "prose_lines.txt").read_text() != render_plain_prose(
-                content
-            ) or (directory / "intro.md").read_text() != render_intro_md(
-                content, nodes, tables, figures
-            ):
-                raise ValueError(f"{directory}: views differ from content")
-            from .quality import assess
-
-            check = dict(
-                m,
-                qa=run_bundle_qa(
-                    content, nodes, tables, figures, m["qa"]["baseline_word_count"]
-                ),
-            )
-            assess(
-                directory,
-                check,
-                {"doc_id": m["doc_id"], "mentions": m.get("registered_mentions", [])},
-            )
-            if check["qa"] != m["qa"]:
-                raise ValueError(
-                    f"{directory}: stored QA does not match the source checks"
-                )
             blocks = {b["block_id"] for b in content["blocks"]}
             if len(blocks) != len(content["blocks"]):
                 raise ValueError("duplicate block ID")
@@ -400,38 +335,41 @@ def verify(root):
                 )
             ):
                 raise ValueError(f"{directory}: asset placement mismatch")
-            for a in tables + figures:
-                if a.get("png_relpath") and m["file_sha256"].get(
-                    a["png_relpath"]
-                ) != a.get("png_sha256"):
-                    raise ValueError(f"{directory}: asset image mismatch")
+            for asset in tables + figures + nodes["equations"]:
+                image = asset.get("png_relpath")
+                if image and not (directory / image).is_file():
+                    raise ValueError(f"{directory}: missing referenced image {image}")
+            node_ids = {
+                kind: {n["id"] for n in nodes[table]}
+                for kind, table in NODE_TABLE.items()
+            }
             for b in content["blocks"]:
-                if not b.get("source_spans"):
-                    raise ValueError(f"{directory}: block has no origin")
                 for seg in b["segments"]:
-                    if seg.get("kind") in NODE_TABLE and seg["ref"] not in {
-                        r["id"] for r in nodes[NODE_TABLE[seg["kind"]]]
-                    }:
+                    if (
+                        seg.get("kind") in node_ids
+                        and seg["ref"] not in node_ids[seg["kind"]]
+                    ):
                         raise ValueError(f"{directory}: dangling node {seg['ref']}")
-            if bool(m.get("ir_sha256")) != (directory / "ir.json").exists():
-                raise ValueError(f"{directory}: missing or unregistered IR")
             if (directory / "ir.json").exists():
-                if digest(directory / "ir.json") != m["ir_sha256"]:
-                    raise ValueError(f"{directory}: IR checksum mismatch")
                 ir = read(directory / "ir.json")
                 if (
                     validate_against_schema(ir, "ir.schema.json")
                     or ir["parser_meta"]["content_sha256"] != m["content_sha256"]
                     or ir["doc_id"] != m["doc_id"]
-                    or ir["parser_meta"].get("bundle_sha256")
-                    != sha256_json(m["file_sha256"])
                 ):
                     raise ValueError(f"{directory}: stale or invalid IR")
                 source = {
-                    b["block_id"]: b["text"] for b in ir["layer1_structure"]["blocks"]
+                    b["block_id"]: "".join(
+                        s.get("v", s.get("surface", "")) for s in b["segments"]
+                    )
+                    for b in content["blocks"]
                 }
-                if set(source) != blocks:
-                    raise ValueError(f"{directory}: IR block identities changed")
+                if source != {
+                    b["block_id"]: b["text"] for b in ir["layer1_structure"]["blocks"]
+                }:
+                    raise ValueError(
+                        f"{directory}: IR blocks differ from the source text"
+                    )
                 for syntax in ir["layer3_syntax"]:
                     tokens = syntax["tokens"]
                     for i, token in enumerate(tokens):

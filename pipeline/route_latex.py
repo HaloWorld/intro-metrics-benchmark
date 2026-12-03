@@ -19,7 +19,6 @@ from .models import (
     extract_math_symbols,
     render_table_markdown,
     run_bundle_qa,
-    sha256_bytes,
     write_bundle,
 )
 
@@ -432,9 +431,6 @@ def _extract_figure_asset(
         "page": page_num,
         "bbox": None,
         "png_relpath": png_relpath,
-        "png_sha256": sha256_bytes(out_png.read_bytes())
-        if png_relpath and out_png.is_file()
-        else None,
         "origin": origin,
         "placement": placement,
     }
@@ -1089,7 +1085,14 @@ def ingest_latex_intro(
             metadata.get("regions", []),
             intro_pages_set,
         )
-    qa = run_bundle_qa(content, nodes, tables, figures, baseline_words=baseline_words)
+    qa = run_bundle_qa(
+        content,
+        nodes,
+        tables,
+        figures,
+        baseline_words,
+        mentions=metadata.get("mentions", ()),
+    )
     manifest = {
         "schema_version": "bundle-v1",
         "doc_id": doc_id,

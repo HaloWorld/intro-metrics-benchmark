@@ -112,10 +112,7 @@ def evaluate(root):
                 ],
             )
             # These excerpts use the same plain text for both methods and do not enter the corpus.
-            manifest = {}
-            write_bundle(work, manifest, content, nodes, [], [])
-            manifest["file_sha256"] = corpus.file_hashes(work)
-            corpus.put(work / "manifest.json", manifest)
+            write_bundle(work, {}, content, nodes, [], [])
             ir = build_intro_ir(work, nlp, "en_core_web_trf")
             a, b = case["claim"]
             plain = block_plain_text(content["blocks"][0])

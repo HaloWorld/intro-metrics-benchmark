@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -16,6 +17,68 @@ ROOT = sources.DATA / "corpus"
 
 
 class PilotTests(unittest.TestCase):
+    def test_original_page_readings(self):
+        def normalized(text):
+            return re.sub(r"[\W_]+", "", text.casefold())
+
+        expected = sources.read(Path(__file__).parent / "fixtures/page-checks.json")
+        docs = sources.rows(ROOT / "documents.jsonl")
+        self.assertEqual(set(expected), {row["doc_id"] for row in docs})
+        for row in docs:
+            checks = expected[row["doc_id"]]
+            for extraction in row["extractions"]:
+                with self.subTest(extraction=extraction["extraction_id"]):
+                    content, nodes, tables, figures = corpus.pieces(
+                        ROOT / extraction["bundle_dir"]
+                    )
+                    blocks = [
+                        normalized(block_plain_text(b)) for b in content["blocks"]
+                    ]
+                    text = "".join(blocks)
+                    offset = 0
+                    for quote in checks["in_order"]:
+                        start = text.find(normalized(quote), offset)
+                        self.assertGreaterEqual(start, 0, quote)
+                        offset = start + len(normalized(quote))
+                    for quote in checks.get("exclude", []):
+                        self.assertNotIn(normalized(quote), text)
+                    for phrases in checks.get("same_block", []):
+                        self.assertTrue(
+                            any(
+                                all(normalized(p) in block for p in phrases)
+                                for block in blocks
+                            ),
+                            phrases,
+                        )
+                    self.assertEqual(
+                        {a["id"] for a in figures + tables}, set(checks["assets"])
+                    )
+                    if "list_items" in checks:
+                        self.assertEqual(
+                            sum(b["type"] == "list_item" for b in content["blocks"]),
+                            checks["list_items"],
+                        )
+                    if "inline_equation_nodes" in checks:
+                        self.assertEqual(
+                            sum(e["mode"] == "inline" for e in nodes["equations"]),
+                            checks["inline_equation_nodes"][extraction["route"]],
+                        )
+                    by_id = {t["id"]: t for t in tables}
+                    if grid := checks.get("table_cells"):
+                        table = by_id[grid["id"]]
+                        self.assertEqual(
+                            (table["headers"], table["rows"]),
+                            (grid["headers"], grid["rows"]),
+                        )
+                    if refs := checks.get("reference_column"):
+                        self.assertEqual(
+                            [
+                                sorted(map(int, re.findall(r"\d+", r[refs["index"]])))
+                                for r in by_id[refs["id"]]["rows"]
+                            ],
+                            refs["rows"],
+                        )
+
     def test_complete_bundle_indexes_and_views(self):
         self.assertEqual(corpus.verify(ROOT), (9, 11))
         docs = sources.rows(ROOT / "documents.jsonl")
@@ -48,12 +111,8 @@ class PilotTests(unittest.TestCase):
         ]
         self.assertEqual(*words)
         self.assertIn("size of an object at the given location", " ".join(words[0]))
-        grid = sources.read(sources.DATA / "pilot/page-checks.json")["A07-2023"][
-            "table_cells"
-        ]
         for r in ("latex", "pdf_layout"):
             t = sources.read(base / r / "tables/table_1.json")
-            self.assertEqual((t["headers"], t["rows"]), (grid["headers"], grid["rows"]))
             self.assertEqual(t["page"], 2)
         for previous in ("paragraph", "list_item"):
             self.assertTrue(
@@ -101,10 +160,9 @@ class PilotTests(unittest.TestCase):
         )
         self.assertIsNone(f["latex"])
         self.assertTrue((ROOT / "docs/I035/pdf_layout" / f["png_relpath"]).is_file())
-        checks = sources.read(pdf / "manifest.json")["qa"]["source_page_checks"]
-        self.assertEqual(
-            checks["inline_equation_nodes"], {"expected": 4, "observed": 0}
-        )
+        prose = (pdf / "prose_lines.txt").read_text()
+        self.assertEqual(prose.count("×"), 3)
+        self.assertIn("> 30 FPS", prose)
 
     def test_cross_reference_and_proxy_offsets(self):
         nodes = {k: [] for k in corpus.NODE_TABLE.values()}
@@ -204,14 +262,61 @@ A & B\\
         )
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "corpus"
-            shutil.copytree(ROOT, path)
-            file = path / "docs/A07-2023/latex/tables/table_1.png"
-            file.write_bytes(file.read_bytes() + b"changed")
-            with self.assertRaisesRegex(ValueError, "checksum"):
+            bundle = path / "docs/A07-2023/latex"
+            shutil.copytree(ROOT / "docs/A07-2023/latex", bundle)
+            corpus.write_indexes(path)
+            ir = sources.read(bundle / "ir.json")
+            ir["parser_meta"]["content_sha256"] = "0" * 64
+            corpus.put(bundle / "ir.json", ir)
+            with self.assertRaisesRegex(ValueError, "stale or invalid IR"):
+                corpus.verify(path)
+            (bundle / "tables/table_1.png").unlink()
+            with self.assertRaisesRegex(ValueError, "missing referenced image"):
                 corpus.verify(path)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_incremental_batch_keeps_completed_documents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "corpus"
+            md = base / "draft.md"
+            md.write_text("# Introduction\n\nA paragraph from the draft.\n")
+            spec = base / "records.json"
+            args = ["ingest", "--input", str(spec), "--corpus", str(root)]
+
+            def record(key):
+                return dict(
+                    doc_id=key,
+                    path=md.name,
+                    kind="markdown",
+                    url="local:draft.md",
+                    source_sha256=sources.digest(md),
+                    version_role="edited",
+                    work={"work_id": key, "title": key, "external_ids": {}},
+                )
+
+            corpus.put(spec, [record("first"), record("second")])
+            main(args)
+            untouched = root / "docs/first/markdown/content.json"
+            original_inode = untouched.stat().st_ino
+            bad = dict(
+                record("first"),
+                peer_review={
+                    "quote": "absent from this draft",
+                    "review": {"note_id": "note", "url": "local:review"},
+                },
+            )
+            corpus.put(spec, [record("second"), record("third"), bad])
+            with self.assertRaisesRegex(ValueError, "annotation has 0 locations"):
+                main(args)
+            self.assertEqual(untouched.stat().st_ino, original_inode)
+            self.assertEqual(corpus.verify(root), (3, 3))
+            self.assertEqual(
+                [r["doc_id"] for r in sources.rows(root / "documents.jsonl")],
+                ["first", "second", "third"],
+            )
+
     def test_external_markdown_replay_and_atomic_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

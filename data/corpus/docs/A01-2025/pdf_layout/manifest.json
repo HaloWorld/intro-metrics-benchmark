@@ -77,7 +77,6 @@
     "status": "warn",
     "schema_errors": [],
     "warnings": [
-      "source_page_checks_need_review",
       "native_cells_reassigned_from_reviewed_pdf_region"
     ],
     "clean_word_count": 782,
@@ -100,21 +99,9 @@
       "figures": 1
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "split_passages": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": [],
-      "inline_equation_nodes": {
-        "expected": 4,
-        "observed": 0
-      }
-    }
+    "broken_ends": []
   },
   "content_sha256": "9b2e4a640a4717878e8473e90de847bcba3264650206c111de29705e26e62936",
-  "intro_md_sha256": "35838b91764700dce2a9addd3d9997e7a0404cd34e94cd5100c7c7fc0a67f44f",
   "work": {
     "title": "Uni-Render: A Unified Accelerator for Real-Time Rendering Across Diverse Neural Renderers.",
     "authors": [
@@ -139,23 +126,5 @@
   "version_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
   "extraction_id": "A01-2025/pdf_layout",
   "split": "stratified_dev",
-  "parent_doc_id": null,
-  "registered_mentions": [
-    "figure:1"
-  ],
-  "file_sha256": {
-    "content.json": "304279974306eb76eac92b0713ea22cea4f0575a6da9b2d3b22961290468a997",
-    "figures/fig_1.json": "b372866d838c1793eb60ff23f809b2e7083c39d89be2ac1e9079e70c2b2ff462",
-    "figures/fig_1.png": "a875ff8c66d8578b014818ccfcffdfc6a14a07a5cb9349f28914444ba4c28b77",
-    "intro.md": "35838b91764700dce2a9addd3d9997e7a0404cd34e94cd5100c7c7fc0a67f44f",
-    "nodes/citations.json": "fa710950517bb737fa162b0a8a2aa6f5a5c99a7ac322321159693b68f7efa2cd",
-    "nodes/crossrefs.json": "1972c20f5e0a4848167038c9efe9fba0c29fef500796b0cd8f90b5b33e242bb4",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "ea0d22ad5e04740477d490edc944307f3f37a408ad23d5ad1e39b6b4099fa0b9",
-    "tables/table_I.json": "5b5faebca4e88fbfd02f01ae194abbf6189ffb2b77c81b2bc0721350493b0058",
-    "tables/table_I.md": "f6f4c9848c6a3210b0a2ce23d6649440aab2a29937fe25bacda29d32df9feb74",
-    "tables/table_I.png": "c1799b39f204e7ecf67c3cfef3e52c8e0006f73eb7b300de2dc94e4505a833c9"
-  },
-  "ir_sha256": "83a5be4dc33954f359dd7ce70c47c3927088507c8b82e24071b40dd1942b17b0"
+  "parent_doc_id": null
 }

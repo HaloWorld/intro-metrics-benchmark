@@ -40,16 +40,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "bb134fb83bf33069f75a096b7d8b73484ffc111446bcc0331d75fc723a6f821a",
-  "intro_md_sha256": "a490d94b441f911921200f4ed6c6e56fde824c1a69f21e22708af93babcf6496",
   "work": {
     "work_id": "work:openreview/cCFqcrq0d8",
     "title": "A Unified Framework for Soft Threshold Pruning",
@@ -66,16 +59,5 @@
   "version_sha256": "808abd9f9115db28c09fcdf71231cb304e74577650fdd5b7845c48dee49709a7",
   "extraction_id": "cCFqcrq0d8/markdown",
   "split": "reviewer_grounded",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "084c2b2930ebc3004d78ac471281f239ea99028a883516e53645256a1e4bfb62",
-    "intro.md": "a490d94b441f911921200f4ed6c6e56fde824c1a69f21e22708af93babcf6496",
-    "nodes/citations.json": "619233e775a4201ebbe8791d6315e7d04b76d47679b110e252fcc95aa776f930",
-    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/equations.json": "922fbb5f4b7a926b581ad5cbbdcf493a565223964dacb213a9a783c8cd1e5e9b",
-    "nodes/footnotes.json": "750e22fc6ea1d61aaab8505bb5d000005ae0c21294b5954d615043b5b3b01cac",
-    "prose_lines.txt": "500f741e475b1ea8bf819745e9a25a8ad4867760553545613d2c5fbdf36e301d"
-  },
-  "ir_sha256": "0d2374e8de5fc9e985a7acec6ad7cc641533cb83142d65b8ef3072feba14231a"
+  "parent_doc_id": null
 }

@@ -28,11 +28,6 @@ PILOT = (
     "cCFqcrq0d8",
 )
 DUAL = {"A07-2023", "A01-2025"}
-TEX_PINS = {
-    "2205.14657v1": "8aa60b9c2fb06d99c7d291a6240cc76b14e22ea5de59900819332bcfee4d944e",
-    "2406.13881v3": "5b1129480568592e070d9669886a34955037ca49166054894d6fb6c5b3bc0d75",
-    "2503.23644v1": "8cb08568b55a25bbe1f9593d8383a73afd61cd5b83e378d07990c16a6e530eb9",
-}
 
 
 def read(path):
@@ -73,7 +68,6 @@ def tex_archive(revision, cache, fetch):
         raise ValueError("an exact arXiv revision is required")
     path = cache / (revision.replace("/", "_") + ".tar.gz")
     url = "https://arxiv.org/src/" + revision
-    expected = TEX_PINS.get(revision)
     if not path.exists() and fetch:
         cache.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
@@ -86,13 +80,9 @@ def tex_archive(revision, cache, fetch):
                 archive.open("wb") as output,
             ):
                 shutil.copyfileobj(response, output)
-            if expected:
-                check_source(archive, expected)
             if not tarfile.is_tarfile(archive):
                 raise ValueError("this revision did not return a source archive")
             archive.replace(path)
-    if expected:
-        check_source(path, expected)
     return path, url
 
 

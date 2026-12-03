@@ -40,16 +40,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "ad8c81ee89bcc4d2877fe096dad718884252b66962e46117cef2116c129949e7",
-  "intro_md_sha256": "f9682fb59ed910e276a201297eccf62fac2f3b18f0e605428c11e697014e4d38",
   "work": {
     "title": "Static Generation of Efficient OpenMP Offload Data Mappings.",
     "authors": [
@@ -72,16 +65,5 @@
   "version_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
   "extraction_id": "A01-2024/latex",
   "split": "stratified_dev",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "5f6444bd3244efb8ee89c175cce8b9f43da2d0281a9590dd4d450b2a06afe04e",
-    "intro.md": "f9682fb59ed910e276a201297eccf62fac2f3b18f0e605428c11e697014e4d38",
-    "nodes/citations.json": "f614a59e448b0cffc71c033942019c1ee0cc894ef7d397060370c90e6aafa7ca",
-    "nodes/crossrefs.json": "f21a44900497701e06c0cd765a108883c18efd14139c665bed44320ceb4d93c4",
-    "nodes/equations.json": "3d597b03696805be85be069ef7120ffe3037c96e81440f9d89a31e500c77a671",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "ef299c4eb09d09ba38d9fc22f510960994078f914f422c9b19a9f379cbac732c"
-  },
-  "ir_sha256": "b0116fd46c7222e74d04ecfa5191cb3f3f87222fdf4f5160e5243272131aa217"
+  "parent_doc_id": null
 }

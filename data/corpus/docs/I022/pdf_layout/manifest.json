@@ -41,16 +41,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "bde9f3b1e4c520968466223d246c7500ec7e1610144914fa1f65168493350a93",
-  "intro_md_sha256": "ce88a87d9d9861ce2581995d34d0dec90af76adae5e8b11605f632a58acb3c36",
   "work": {
     "work_id": "work:historical/I022",
     "title": "Last Iterate Convergence in Monotone Mean Field Games",
@@ -68,16 +61,5 @@
   "version_sha256": "8487087b9414237542da59cb321e2958999c5e849a756f38aa860f53a547a86f",
   "extraction_id": "I022/pdf_layout",
   "split": "historical_校准",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "5ceae4c9401e3453e9831a428a2d589da04edef4e00ee01e464c2e77b384d2e3",
-    "intro.md": "ce88a87d9d9861ce2581995d34d0dec90af76adae5e8b11605f632a58acb3c36",
-    "nodes/citations.json": "f5b5a2c7285658632ece09d55587cc333596e03958d68c33c03567d823924fa5",
-    "nodes/crossrefs.json": "70a79c083e58c4b49dae4fd6604e4d413b8b092494b4cf060dad2d3161c7296f",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "129439a1f68fd794e985b323d2a227e9576d4a46610d0d5b997384e21f0c46f1"
-  },
-  "ir_sha256": "2759440eb96c0f5f3eefddb96a7ee31b0d42315ee9c9ea23b552ac0837ac2bfd"
+  "parent_doc_id": null
 }

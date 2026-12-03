@@ -26,8 +26,7 @@
         "proxy_strategy_version",
         "content_sha256",
         "model_version",
-        "spacy_version",
-        "bundle_sha256"
+        "spacy_version"
       ],
       "properties": {
         "spacy_model": {
@@ -37,10 +36,6 @@
           "type": "string"
         },
         "content_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "bundle_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         }

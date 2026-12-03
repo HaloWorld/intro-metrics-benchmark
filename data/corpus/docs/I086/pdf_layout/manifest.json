@@ -42,16 +42,9 @@
       "figures": 0
     },
     "broken_starts": [],
-    "broken_ends": [],
-    "source_page_checks": {
-      "missing_or_out_of_order": [],
-      "unexpected_prose": [],
-      "missing_assets": [],
-      "unexpected_assets": []
-    }
+    "broken_ends": []
   },
   "content_sha256": "c5c257d4266298bbebb308c495d70cc738e860d8f992b0332b61d321b5c2d4b2",
-  "intro_md_sha256": "048dea9e72947b9573b69e4c07a9a171a5a3fc31fc84ce04bee52aa643b9bb6d",
   "work": {
     "work_id": "work:historical/I086",
     "title": "Aligned Textual Scoring Rule",
@@ -69,16 +62,5 @@
   "version_sha256": "c1ae0a1240eb42319cc92d69ba037bb7264faf73b742449540c40eaff18146d5",
   "extraction_id": "I086/pdf_layout",
   "split": "historical_校准",
-  "parent_doc_id": null,
-  "registered_mentions": [],
-  "file_sha256": {
-    "content.json": "5f6c54e66ee3c8ae7c3e15c48b434977af33758618448bd9c3bd2d12edca7bc8",
-    "intro.md": "048dea9e72947b9573b69e4c07a9a171a5a3fc31fc84ce04bee52aa643b9bb6d",
-    "nodes/citations.json": "ea98d2ea031acca6e5a60b8e23ac089caeaac3e923827f80c9edaac8e40ac7ce",
-    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "prose_lines.txt": "af2bf54455ac2bd0686d11a77eae7e7353577418677b9ea9d151fbb3f36a2aa7"
-  },
-  "ir_sha256": "401bf529d78844b649c64287beb5770f6a44ed78909d219751a3551a480334b7"
+  "parent_doc_id": null
 }

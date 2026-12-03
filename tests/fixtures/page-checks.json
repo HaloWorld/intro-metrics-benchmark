@@ -88,7 +88,7 @@
       "table_I"
     ],
     "list_items": 4,
-    "inline_equations": 4,
+    "inline_equation_nodes": {"latex": 4, "pdf_layout": 0},
     "reference_column": {
       "id": "table_I",
       "index": 6,
