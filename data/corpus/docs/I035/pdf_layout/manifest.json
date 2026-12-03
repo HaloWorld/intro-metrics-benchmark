@@ -1,0 +1,70 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "I035",
+  "work_id": "work:historical/I035",
+  "version_role": "published",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+    "intro_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "url": "https://link.springer.com/content/pdf/10.1007/s00236-023-00451-7.pdf",
+    "input_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+    "source_role": "published"
+  },
+  "native_detections_in_reviewed_regions": [],
+  "qa": {
+    "status": "warn",
+    "schema_errors": [],
+    "warnings": [
+      "equation_text_unavailable",
+      "display_equation_is_pdf_text; check original typography"
+    ],
+    "clean_word_count": 1409,
+    "baseline_word_count": 1401,
+    "word_ratio": 1.006,
+    "block_counts": {
+      "heading": 3,
+      "paragraph": 13,
+      "list_item": 0,
+      "display_equation": 1
+    },
+    "node_counts": {
+      "citations": 48,
+      "equations": 3,
+      "crossrefs": 7,
+      "footnotes": 1
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "broken_ends": []
+  },
+  "content_sha256": "01b9154e2dbc1c13cdedd0c9c0fd649cf2722e0e14b26aa77dac1a8b159faac1",
+  "work": {
+    "work_id": "work:historical/I035",
+    "title": "Approximating subset sum ratio via partition computations",
+    "authors": [],
+    "year": 2024,
+    "venue": null,
+    "venue_series": null,
+    "rank": null,
+    "area": null,
+    "external_ids": {
+      "historical_id": "I035",
+      "source_page": "https://link.springer.com/article/10.1007/s00236-023-00451-7"
+    }
+  },
+  "version_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+  "extraction_id": "I035/pdf_layout",
+  "split": "historical_校准",
+  "parent_doc_id": null
+}

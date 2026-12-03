@@ -1,0 +1,261 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "[24]",
+    "items": [
+      {
+        "raw_label": "24"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "paren",
+    "surface": "[57]",
+    "items": [
+      {
+        "raw_label": "57"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "paren",
+    "surface": "[7, 29, 31, 36, 37, 45, 54]",
+    "items": [
+      {
+        "raw_label": "7"
+      },
+      {
+        "raw_label": "29"
+      },
+      {
+        "raw_label": "31"
+      },
+      {
+        "raw_label": "36"
+      },
+      {
+        "raw_label": "37"
+      },
+      {
+        "raw_label": "45"
+      },
+      {
+        "raw_label": "54"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "paren",
+    "surface": "[52]",
+    "items": [
+      {
+        "raw_label": "52"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "style": "paren",
+    "surface": "[56]",
+    "items": [
+      {
+        "raw_label": "56"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "style": "paren",
+    "surface": "[25, 38, 56, 62]",
+    "items": [
+      {
+        "raw_label": "25"
+      },
+      {
+        "raw_label": "38"
+      },
+      {
+        "raw_label": "56"
+      },
+      {
+        "raw_label": "62"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "style": "paren",
+    "surface": "[63]",
+    "items": [
+      {
+        "raw_label": "63"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "style": "paren",
+    "surface": "[52]",
+    "items": [
+      {
+        "raw_label": "52"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "style": "paren",
+    "surface": "[52]",
+    "items": [
+      {
+        "raw_label": "52"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "style": "integral",
+    "surface": "[54]",
+    "items": [
+      {
+        "raw_label": "54"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "style": "paren",
+    "surface": "[10, 13, 29, 36, 37, 45, 54, 55]",
+    "items": [
+      {
+        "raw_label": "10"
+      },
+      {
+        "raw_label": "13"
+      },
+      {
+        "raw_label": "29"
+      },
+      {
+        "raw_label": "36"
+      },
+      {
+        "raw_label": "37"
+      },
+      {
+        "raw_label": "45"
+      },
+      {
+        "raw_label": "54"
+      },
+      {
+        "raw_label": "55"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "style": "paren",
+    "surface": "[22, 43, 49]",
+    "items": [
+      {
+        "raw_label": "22"
+      },
+      {
+        "raw_label": "43"
+      },
+      {
+        "raw_label": "49"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "style": "paren",
+    "surface": "[61]",
+    "items": [
+      {
+        "raw_label": "61"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "style": "paren",
+    "surface": "[29, 37, 45]",
+    "items": [
+      {
+        "raw_label": "29"
+      },
+      {
+        "raw_label": "37"
+      },
+      {
+        "raw_label": "45"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "style": "paren",
+    "surface": "[49]",
+    "items": [
+      {
+        "raw_label": "49"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "style": "paren",
+    "surface": "[22, 43, 49]",
+    "items": [
+      {
+        "raw_label": "22"
+      },
+      {
+        "raw_label": "43"
+      },
+      {
+        "raw_label": "49"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "style": "paren",
+    "surface": "[45]",
+    "items": [
+      {
+        "raw_label": "45"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "style": "paren",
+    "surface": "[8, 54]",
+    "items": [
+      {
+        "raw_label": "8"
+      },
+      {
+        "raw_label": "54"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "style": "paren",
+    "surface": "[52]",
+    "items": [
+      {
+        "raw_label": "52"
+      }
+    ]
+  }
+]

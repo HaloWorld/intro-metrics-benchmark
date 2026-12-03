@@ -1,0 +1,170 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "(Han et al., 2015; 2016; Wen et al., 2016; Liu et al., 2017)",
+    "items": [
+      {
+        "raw_label": "Han et al., 2015"
+      },
+      {
+        "raw_label": "2016"
+      },
+      {
+        "raw_label": "Wen et al., 2016"
+      },
+      {
+        "raw_label": "Liu et al., 2017"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "paren",
+    "surface": "(Qi et al., 2018; Chen et al., 2021; Yin et al., 2021; Deng et al., 2021; Kundu et al., 2021; Kim et al., 2022b)",
+    "items": [
+      {
+        "raw_label": "Qi et al., 2018"
+      },
+      {
+        "raw_label": "Chen et al., 2021"
+      },
+      {
+        "raw_label": "Yin et al., 2021"
+      },
+      {
+        "raw_label": "Deng et al., 2021"
+      },
+      {
+        "raw_label": "Kundu et al., 2021"
+      },
+      {
+        "raw_label": "Kim et al., 2022b"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "integral",
+    "surface": "Natarajan (1995)",
+    "items": [
+      {
+        "raw_label": "Natarajan (1995)",
+        "authors": "Natarajan",
+        "year": "1995"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "paren",
+    "surface": "(Ge et al.,2011)",
+    "items": [
+      {
+        "raw_label": "Ge et al.,2011"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "style": "paren",
+    "surface": "(Donoho, 2006; Candès et al., 2006)",
+    "items": [
+      {
+        "raw_label": "Donoho, 2006"
+      },
+      {
+        "raw_label": "Candès et al., 2006"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "style": "paren",
+    "surface": "(Candès,2008)",
+    "items": [
+      {
+        "raw_label": "Candès,2008"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "style": "paren",
+    "surface": "(Zhuang et al., 2020)",
+    "items": [
+      {
+        "raw_label": "Zhuang et al., 2020"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "style": "paren",
+    "surface": "(Kusupati et al., 2020)",
+    "items": [
+      {
+        "raw_label": "Kusupati et al., 2020"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "style": "paren",
+    "surface": "(Chen et al., 2022)",
+    "items": [
+      {
+        "raw_label": "Chen et al., 2022"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "style": "paren",
+    "surface": "(Tibshirani,1996)",
+    "items": [
+      {
+        "raw_label": "Tibshirani,1996"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "style": "paren",
+    "surface": "(Daubechies et al., 2004; Elad, 2006)",
+    "items": [
+      {
+        "raw_label": "Daubechies et al., 2004"
+      },
+      {
+        "raw_label": "Elad, 2006"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "style": "paren",
+    "surface": "(Bioucas-Dias & Figueiredo, 2007; Beck & Teboulle, 2009; Bayram & Selesnick, 2010)",
+    "items": [
+      {
+        "raw_label": "Bioucas-Dias & Figueiredo, 2007"
+      },
+      {
+        "raw_label": "Beck & Teboulle, 2009"
+      },
+      {
+        "raw_label": "Bayram & Selesnick, 2010"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "style": "paren",
+    "surface": "(Xiao & Zhang, 2012)",
+    "items": [
+      {
+        "raw_label": "Xiao & Zhang, 2012"
+      }
+    ]
+  }
+]

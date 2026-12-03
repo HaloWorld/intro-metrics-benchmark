@@ -1,0 +1,426 @@
+[
+  {
+    "case": "offline-versus-online",
+    "paper": "I012",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p2:L13–p2:L14"
+    },
+    "quote": "We empirically demonstrate that our method outperforms state-of-the-art methods in offline settings and improves on TD3 in online training in HVAC control environments.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "outperforms",
+        "comparator_np": "state-of-the-art methods",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      },
+      {
+        "predicate": "improves",
+        "comparator_np": "TD3",
+        "resolution": "named_opponent_in_np",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "three-axes-unspecified-opponent",
+    "paper": "I021",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p2:L59–p2:L61"
+    },
+    "quote": "Extensive experiments on multiple real-world datasets demonstrate that STBP significantly outperforms state-of-the-art baselines in terms of forecasting accuracy, adaptability, and scalability.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "outperforms",
+        "comparator_np": "state-of-the-art baselines",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "old-guarantees-in-relative-clause",
+    "paper": "I022",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "block_id": "b07",
+      "spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.53,
+            386.46,
+            505.24,
+            493.19
+          ],
+          "coord_origin": "top-left"
+        }
+      ]
+    },
+    "quote": "This result is a significant improvement over previous studies that only showed the convergence of the time-averaged policy or convergence at a polynomial rate.",
+    "prose_prompt": true,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "improvement",
+        "comparator_np": "previous studies",
+        "resolution": "prior_guarantee_in_relcl",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "named-author-after-of",
+    "paper": "I035",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "block_id": "b13",
+      "spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.19,
+            299.69,
+            393.03,
+            445.38
+          ],
+          "coord_origin": "top-left"
+        }
+      ]
+    },
+    "quote": "improving upon the recent work of Mucha et al. [28]",
+    "prose_prompt": true,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "improving",
+        "comparator_np": "the recent work of Mucha et al.",
+        "resolution": "cited_in_extended_np",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "cited-preliminary-version",
+    "paper": "I035",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "block_id": "b17",
+      "spans": [
+        {
+          "page": 4,
+          "bbox": [
+            47.2,
+            184.99,
+            393.03,
+            204.79
+          ],
+          "coord_origin": "top-left"
+        }
+      ]
+    },
+    "quote": "we improve upon the results of the preliminary version [2], by using approximate and exact Partition algorithms instead of Subset Sum computations.",
+    "prose_prompt": true,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "improve",
+        "comparator_np": "the results of the preliminary version",
+        "resolution": "cited_in_extended_np",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "polynomial-sos-or-wider-class",
+    "paper": "I036",
+    "cohort": "calibration",
+    "expected": null,
+    "source": {
+      "original": "p2:L39–p2:L40"
+    },
+    "quote": "In practical applications, we are able to provide certificates for functions in moderate dimensions, which surpasses the capabilities of current state-of-the-art techniques.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "surpasses",
+        "comparator_np": "current state-of-the-art techniques",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "margin-without-opponent",
+    "paper": "I072",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p2:L52–p2:L53"
+    },
+    "quote": "Finally, we empirically validate our proposed method on a wide range of tasks, and outperform state-of-the-art approaches by a large margin.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "outperform",
+        "comparator_np": "state-of-the-art approaches",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "accuracy-without-opponent",
+    "paper": "I084",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p2:L22–p2:L24"
+    },
+    "quote": "The best results are achieved with the MFCC-based ML model, with an accuracy of 96.39% with testing data, outperforming state of the art.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "outperforming",
+        "comparator_np": "state of the art",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "comparators-later-in-same-paragraph",
+    "paper": "I086",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "block_id": "b08",
+      "spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.53,
+            239.76,
+            505.25,
+            325.02
+          ],
+          "coord_origin": "top-left"
+        }
+      ]
+    },
+    "quote": "Results show that ASR fits the reference scores effectively and outperforms baselines.",
+    "prose_prompt": true,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "outperforms",
+        "comparator_np": "baselines",
+        "resolution": "same_para_antecedent(s005)",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "comparators-in-preceding-sentence",
+    "paper": "I086",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "block_id": "b08",
+      "spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.53,
+            239.76,
+            505.25,
+            325.02
+          ],
+          "coord_origin": "top-left"
+        }
+      ]
+    },
+    "quote": "Our ASR outperforms baseline methods in both metrics.",
+    "prose_prompt": true,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "outperforms",
+        "comparator_np": "baseline methods",
+        "resolution": "same_para_antecedent(s005)",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "nominal-superiority",
+    "paper": "I023",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p2:L75–p2:L75"
+    },
+    "quote": "The results consistently demonstrated the superiority of our approach.",
+    "prose_prompt": false,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "superiority",
+        "comparator_np": null,
+        "resolution": "unresolved_missing_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "two-gains-distant-comparator",
+    "paper": "I067",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p3:L5–p3:L7"
+    },
+    "quote": "For example, MIGA achieves a 15.4% absolute Hit@10 gain in graph-image retrieval task and a 4.0% absolute AUC improvement in clinical outcome predictions, respectively, over existing state-of-the-art methods.",
+    "prose_prompt": false,
+    "syntax_prompt": false,
+    "evidence": []
+  },
+  {
+    "case": "top-open-source-for-two-gains",
+    "paper": "I054",
+    "cohort": "calibration",
+    "expected": true,
+    "source": {
+      "original": "p3:L29–p3:L31"
+    },
+    "quote": "which significantly improves the overall dialogue evaluation score by 9.41% and the streaming evaluation score by 3.30% on our SVBench, compared to the top-performing open-source LVLMs",
+    "prose_prompt": false,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "improves",
+        "comparator_np": "the top-performing open-source LVLMs",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "named-online-control",
+    "paper": "I012",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "original": "p2:L14–p2:L14"
+    },
+    "quote": "improves on TD3 in online training in HVAC control environments.",
+    "prose_prompt": false,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "improves",
+        "comparator_np": "TD3",
+        "resolution": "named_opponent_in_np",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "named-convergence-control",
+    "paper": "I044",
+    "cohort": "calibration",
+    "expected": false,
+    "source": {
+      "original": "p2:L16–p2:L16"
+    },
+    "quote": "achieve faster convergence speeds than MCCFR.",
+    "prose_prompt": false,
+    "syntax_prompt": false,
+    "evidence": []
+  },
+  {
+    "case": "dev-A08-2023",
+    "paper": "A08-2023",
+    "cohort": "development",
+    "expected": false,
+    "source": {
+      "txt_lines": [
+        78,
+        81
+      ]
+    },
+    "predicate_offset": 77,
+    "quote": "We propose MixPHM, a redundancy-aware parameter-efficient tuning method that outperforms full finetuning in adapting pre-trained VLMs to low-resource VQA.",
+    "prose_prompt": false,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "outperforms",
+        "comparator_np": "full finetuning",
+        "resolution": "specified_procedure",
+        "should_prompt": false
+      }
+    ]
+  },
+  {
+    "case": "dev-B07-2024",
+    "paper": "B07-2024",
+    "cohort": "development",
+    "expected": true,
+    "source": {
+      "txt_lines": [
+        67,
+        72
+      ]
+    },
+    "predicate_offset": 127,
+    "quote": "Experimental results exhibit the superiority of our anchor-aware approach, achieving substantial performance enhancements, and outperforming state-of-the-art models in AV-CMR tasks by 3.0% on large dataset VEGAS and by 45.6% on small dataset AVE in terms of mean average precision (MAP), respectively.",
+    "prose_prompt": true,
+    "syntax_prompt": true,
+    "evidence": [
+      {
+        "predicate": "outperforming",
+        "comparator_np": "state-of-the-art models",
+        "resolution": "unresolved_generic_opponent",
+        "should_prompt": true
+      }
+    ]
+  },
+  {
+    "case": "dev-B08-2024",
+    "paper": "B08-2024",
+    "cohort": "development",
+    "expected": false,
+    "source": {
+      "txt_lines": [
+        65,
+        69
+      ]
+    },
+    "predicate_offset": 8,
+    "quote": "Exo2Ego surpasses single-view translation baselines based on GANs [61,62] and latent diffusion models [38], a recent cross-view synthesis approach [30], as well as a NeRF-based method [70], demonstrating superior generation quality and a marked improvement in generalization capability to new actions.",
+    "prose_prompt": false,
+    "syntax_prompt": false,
+    "evidence": [
+      {
+        "predicate": "surpasses",
+        "comparator_np": "single-view translation baselines",
+        "resolution": "cited_comparator_modifier",
+        "should_prompt": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,1174 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "I035",
+  "blocks": [
+    {
+      "block_id": "b01",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            47.2,
+            322.94,
+            118.31,
+            333.19
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 1,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1 Introduction"
+        }
+      ]
+    },
+    {
+      "block_id": "b02",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            47.2,
+            348.01,
+            393.03,
+            367.68
+          ],
+          "coord_origin": "top-left"
+        },
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            59.09,
+            393.04,
+            136.04
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "One of Karp's 21 NP-complete problems "
+        },
+        {
+          "t": "node",
+          "ref": "c1",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[20]"
+        },
+        {
+          "t": "text",
+          "v": ", Subset Sum has seen astounding progress over the last few years. Koiliaris and Xu "
+        },
+        {
+          "t": "node",
+          "ref": "c2",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[23]"
+        },
+        {
+          "t": "text",
+          "v": ", Bringmann "
+        },
+        {
+          "t": "node",
+          "ref": "c3",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[10]"
+        },
+        {
+          "t": "text",
+          "v": " and Jin and Wu "
+        },
+        {
+          "t": "node",
+          "ref": "c4",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[19]"
+        },
+        {
+          "t": "text",
+          "v": " have"
+        },
+        {
+          "t": "text",
+          "v": " "
+        },
+        {
+          "t": "text",
+          "v": "presented pseudopolynomial algorithms resulting in substantial improvements over the longstanding standard approach of Bellman "
+        },
+        {
+          "t": "node",
+          "ref": "c5",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[7]"
+        },
+        {
+          "t": "text",
+          "v": " and the improvement by Pisinger "
+        },
+        {
+          "t": "node",
+          "ref": "c6",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[31]"
+        },
+        {
+          "t": "text",
+          "v": ". Moreover, the latter two algorithms "
+        },
+        {
+          "t": "node",
+          "ref": "c7",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[10, 19]"
+        },
+        {
+          "t": "text",
+          "v": " match the SETH-based lower bounds proved in "
+        },
+        {
+          "t": "node",
+          "ref": "c8",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[1]"
+        },
+        {
+          "t": "text",
+          "v": ". Additionally, recently there has been progress in the approximation scheme of Subset Sum, the first such improvement in over 20 years, with a new algorithm introduced by Bringmann and Nakos "
+        },
+        {
+          "t": "node",
+          "ref": "c9",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[8]"
+        },
+        {
+          "t": "text",
+          "v": ", as well as corresponding lower bounds obtained through the lens of fine-grained complexity."
+        }
+      ]
+    },
+    {
+      "block_id": "b03",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            139.29,
+            393.03,
+            204.79
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "A thoroughly studied special case of Subset Sum is the Partition problem, which asks for a partition of the input set to two subsets such that the difference of their sums is minimum. Any algorithm solving the first applies to the latter, though recent progress "
+        },
+        {
+          "t": "node",
+          "ref": "c10",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[8, 16, 28]"
+        },
+        {
+          "t": "text",
+          "v": " has shown that Partition may be solved more efficiently in the approximation setting. On the other hand, regarding exact solutions, no better algorithm has been developed, therefore Subset Sum algorithms remain the state of the art."
+        }
+      ]
+    },
+    {
+      "block_id": "b04",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            208.03,
+            393.03,
+            262.07
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "The Equal Subset Sum problem, which, given an input set, asks for two disjoint subsets of equal sum, is closely related to Subset Sum and Partition. It finds applications in multiple different fields, ranging from computational biology "
+        },
+        {
+          "t": "node",
+          "ref": "c11",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[12, 13]"
+        },
+        {
+          "t": "text",
+          "v": " and computational social choice "
+        },
+        {
+          "t": "node",
+          "ref": "c12",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[24]"
+        },
+        {
+          "t": "text",
+          "v": ", to cryptography "
+        },
+        {
+          "t": "node",
+          "ref": "c13",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[32]"
+        },
+        {
+          "t": "text",
+          "v": ", to name a few. In addition, it is related to important theoretical concepts such as the complexity of search problems in the class TFNP "
+        },
+        {
+          "t": "node",
+          "ref": "c14",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[30]"
+        },
+        {
+          "t": "text",
+          "v": "."
+        }
+      ]
+    },
+    {
+      "block_id": "b05",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            265.32,
+            393.02,
+            297.4
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "The centerpiece of this paper is the Subset Sum Ratio problem, the optimization version of Equal Subset Sum, which asks, given an input set "
+        },
+        {
+          "t": "node",
+          "ref": "e1",
+          "kind": "equation",
+          "role": "term",
+          "surface": "$S ⊆ N$"
+        },
+        {
+          "t": "text",
+          "v": ", for two disjoint subsets S1, "
+        },
+        {
+          "t": "node",
+          "ref": "e2",
+          "kind": "equation",
+          "role": "term",
+          "surface": "$S2 ⊆ S$"
+        },
+        {
+          "t": "text",
+          "v": ", such that the following ratio is minimized"
+        }
+      ]
+    },
+    {
+      "block_id": "b06",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            162.31,
+            304.73,
+            273.14,
+            341.84
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "display_equation",
+      "segments": [
+        {
+          "t": "node",
+          "ref": "e3",
+          "kind": "equation",
+          "role": "standalone",
+          "surface": "[display equation e3]"
+        }
+      ]
+    },
+    {
+      "block_id": "b07",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            350.02,
+            393.04,
+            472.8
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "This problem is known to be NP-hard, and many FPTASes have been proposed over the years "
+        },
+        {
+          "t": "node",
+          "ref": "c15",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[6, 25, 29]"
+        },
+        {
+          "t": "text",
+          "v": ", all of which rely on some kind of scaling of the input elements. The current state of the art "
+        },
+        {
+          "t": "node",
+          "ref": "c16",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[25]"
+        },
+        {
+          "t": "text",
+          "v": " achieves a running time of O(n 4 /ε), leaving a significant gap in comparison with known approximation algorithms for the closely related Subset Sum and Partition problems, especially with respect to n. This leads to the natural question of whether we can improve this performance and achieve an FPTAS with a running time O(n c1 /ε c2 ), where either c1 < 4 or c1 + c2 < 5. We manage to answer both questions in the affirmative, by presenting a novel approximation scheme which utilizes exact or approximate Partition algorithms and achieves running time 1 ̃O(n 2.3 /ε 2.6 ) or ̃O(n 2 /ε 3 ) respectively. Our proposed algorithm significantly differs from previous approaches while it is the first to associate these closely related problems."
+        }
+      ]
+    },
+    {
+      "block_id": "b08",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            491.92,
+            117.8,
+            500.73
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 2,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1.1 Related work"
+        }
+      ]
+    },
+    {
+      "block_id": "b09",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            47.2,
+            515.35,
+            393.04,
+            592.3
+          ],
+          "coord_origin": "top-left"
+        },
+        {
+          "page": 3,
+          "bbox": [
+            47.2,
+            58.93,
+            393.03,
+            90.22
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Equal Subset Sum as well as its optimization version called Subset Sum Ratio"
+        },
+        {
+          "t": "node",
+          "ref": "c17",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[6]"
+        },
+        {
+          "t": "text",
+          "v": " are closely related to problems appearing in many scientific areas. Some examples include the Partial Digest problem, which comes from computational biology "
+        },
+        {
+          "t": "node",
+          "ref": "c18",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[12, 13]"
+        },
+        {
+          "t": "text",
+          "v": ", the allocation of individual goods "
+        },
+        {
+          "t": "node",
+          "ref": "c19",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[24]"
+        },
+        {
+          "t": "text",
+          "v": ", tournament construction "
+        },
+        {
+          "t": "node",
+          "ref": "c20",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[22]"
+        },
+        {
+          "t": "text",
+          "v": ", and a variation of Subset Sum, called Multiple Integrated Sets SSP, which finds applications in the field of cryptography "
+        },
+        {
+          "t": "node",
+          "ref": "c21",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[32]"
+        },
+        {
+          "t": "text",
+          "v": ". Furthermore, it is related to important concepts in theoretical computer science; for example, a restricted version of Equal Subset Sum lies in a subclass of the complexity class TFNP, namely in PPP "
+        },
+        {
+          "t": "node",
+          "ref": "c22",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[30]"
+        },
+        {
+          "t": "text",
+          "v": ", a class consisting of search problems that always have a solution due to some pigeonhole argument, and no polynomial time algorithm is known for this restricted version."
+        }
+      ]
+    },
+    {
+      "block_id": "b10",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.2,
+            93.46,
+            393.04,
+            158.96
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Equal Subset Sum has been proven NP-hard by Woeginger and Yu "
+        },
+        {
+          "t": "node",
+          "ref": "c23",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[33]"
+        },
+        {
+          "t": "text",
+          "v": " (see also the full version of "
+        },
+        {
+          "t": "node",
+          "ref": "c24",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[27]"
+        },
+        {
+          "t": "text",
+          "v": " for an alternative proof) and several variations have been proven NP-hard by Cieliebak et al. "
+        },
+        {
+          "t": "node",
+          "ref": "c25",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[11, 14]"
+        },
+        {
+          "t": "text",
+          "v": ". A 1.324-approximation algorithm has been proposed for Subset Sum Ratio in "
+        },
+        {
+          "t": "node",
+          "ref": "c26",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[33]"
+        },
+        {
+          "t": "text",
+          "v": " and several FPTASes appeared in "
+        },
+        {
+          "t": "node",
+          "ref": "c27",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[6, 25, 29]"
+        },
+        {
+          "t": "text",
+          "v": ", the fastest so far being the one in "
+        },
+        {
+          "t": "node",
+          "ref": "c28",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[25]"
+        },
+        {
+          "t": "text",
+          "v": " of complexity O(n 4 /ε), the complexity of which also applies to various meaningful special cases, as shown in "
+        },
+        {
+          "t": "node",
+          "ref": "c29",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[26]"
+        },
+        {
+          "t": "text",
+          "v": "."
+        }
+      ]
+    },
+    {
+      "block_id": "b11",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.2,
+            162.21,
+            393.03,
+            193.33
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "As far as exact algorithms are concerned, recent progress has shown that Equal Subset Sum can be solved probabilistically in O⋆ (1.7088 n ) time "
+        },
+        {
+          "t": "node",
+          "ref": "c30",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[27]"
+        },
+        {
+          "t": "text",
+          "v": ", faster than a standard \"meet-in-the-middle\" approach yielding an O⋆ (3 n/2 ) ≤ O⋆ (1.7321 n ) time algorithm."
+        }
+      ]
+    },
+    {
+      "block_id": "b12",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.19,
+            196.58,
+            393.04,
+            296.44
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "These problems are tightly connected to Subset Sum, which has seen impressive advances recently, due to Koiliaris and Xu "
+        },
+        {
+          "t": "node",
+          "ref": "c31",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[23]"
+        },
+        {
+          "t": "text",
+          "v": " who gave a deterministic ̃O(√nt) algorithm, where n is the number of input elements and t is the target, and Bringmann "
+        },
+        {
+          "t": "node",
+          "ref": "c32",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[10]"
+        },
+        {
+          "t": "text",
+          "v": " who gave a ̃O(n +t) randomized algorithm, which is essentially optimal under SETH "
+        },
+        {
+          "t": "node",
+          "ref": "c33",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[1]"
+        },
+        {
+          "t": "text",
+          "v": ". See also "
+        },
+        {
+          "t": "node",
+          "ref": "c34",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[3]"
+        },
+        {
+          "t": "text",
+          "v": " for an extension of these algorithms to a more general setting. Jin and Wu subsequently proposed a simpler randomized algorithm "
+        },
+        {
+          "t": "node",
+          "ref": "c35",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[19]"
+        },
+        {
+          "t": "text",
+          "v": " achieving the same bounds as "
+        },
+        {
+          "t": "node",
+          "ref": "c36",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[10]"
+        },
+        {
+          "t": "text",
+          "v": ", which however seems to only solve the decision version of the problem. Recently, Bringmann and Nakos "
+        },
+        {
+          "t": "node",
+          "ref": "c37",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[9]"
+        },
+        {
+          "t": "text",
+          "v": " have presented an O ( |St (Z)| 4/3 poly(log t) ) algorithm, where St (Z) is the set of all subset sums of the input set Z that are smaller than t, based on top-k convolution."
+        }
+      ]
+    },
+    {
+      "block_id": "b13",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.19,
+            299.69,
+            393.03,
+            445.38
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Partition shares the complexity of Subset Sum regarding exact solutions, where the meet-in-the-middle approach "
+        },
+        {
+          "t": "node",
+          "ref": "c38",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[18]"
+        },
+        {
+          "t": "text",
+          "v": " from the 70's remains the state of the art as far as algorithms dependent on n are concerned. On the other hand, one can approximate Partition more efficiently than Subset Sum unless the min-plus convolution conjecture "
+        },
+        {
+          "t": "node",
+          "ref": "c39",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[15]"
+        },
+        {
+          "t": "text",
+          "v": " is false. In particular, Bringmann and Nakos "
+        },
+        {
+          "t": "node",
+          "ref": "c40",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[8]"
+        },
+        {
+          "t": "text",
+          "v": " have presented the first improvement for the latter in over 20 years, since the scheme of "
+        },
+        {
+          "t": "node",
+          "ref": "c41",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[21]"
+        },
+        {
+          "t": "text",
+          "v": " had remained the state of the art. Moreover, in their paper they have shown that developing a significantly better algorithm would contradict said conjecture. Furthermore, they develop an approximation scheme for Partition utilizing min-plus convolution computations, improving upon the recent work of Mucha et al. "
+        },
+        {
+          "t": "node",
+          "ref": "c42",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[28]"
+        },
+        {
+          "t": "text",
+          "v": " and circumventing the lower bounds established for Subset Sum in their work. Very recently, Deng, Jin and Mao "
+        },
+        {
+          "t": "node",
+          "ref": "c43",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[16]"
+        },
+        {
+          "t": "text",
+          "v": " presented an even faster approximation algorithm for Partition, further widening the gap between the complexities of both problems in the approximation setting."
+        }
+      ]
+    },
+    {
+      "block_id": "b14",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.2,
+            464.52,
+            132.72,
+            473.33
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 2,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1.2 Our contribution"
+        }
+      ]
+    },
+    {
+      "block_id": "b15",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            47.2,
+            487.93,
+            393.05,
+            610.71
+          ],
+          "coord_origin": "top-left"
+        },
+        {
+          "page": 4,
+          "bbox": [
+            47.2,
+            57.22,
+            393.04,
+            124.59
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "We present a novel approximation scheme for the Subset Sum Ratio problem, which, depending on the relationship between n and ε, improves upon the best existing approximation scheme of "
+        },
+        {
+          "t": "node",
+          "ref": "c44",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "[25]"
+        },
+        {
+          "t": "text",
+          "v": ". Our algorithm significantly differs from previous approaches, which in most cases rely on some kind of scaling of the input elements, and instead makes use of either exact or approximation algorithms for Partition. In particular, we first partition the input elements into small and large, and then prove that we can either easily find an approximate solution involving only large elements or there are at most log(n/ε 2 ) of them. In the latter case, in order to approximate Subset Sum Ratio it suffices to solve instances of Partition on all the subsets of large elements, i.e., polynomially many instances, each of size at most log(n/ε 2 ). By leveraging known Partition algorithms in the second case, we manage to improve upon previous FPTASes. In the case of exact computations, we show that by employing such a Partition algorithm of complexity O⋆ (2 αn ), our proposed scheme runs in time ̃O(n · (n/ε 2 ) log(1+2 α ) ), for some constant α > 0. It is already known that such an algorithm exists for α = 1/2 "
+        },
+        {
+          "t": "node",
+          "ref": "c45",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[18]"
+        },
+        {
+          "t": "text",
+          "v": ", and any further improvements will positively affect our FPTAS. On the other hand, using the approximation algorithm of Kellerer et al. "
+        },
+        {
+          "t": "node",
+          "ref": "c46",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[21]"
+        },
+        {
+          "t": "text",
+          "v": " we achieve a running time of ̃O(n 2 /ε 3 ), while any improvement over it (e.g., "
+        },
+        {
+          "t": "node",
+          "ref": "c47",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[8, 16]"
+        },
+        {
+          "t": "text",
+          "v": ") will only affect polylogarithmic factors of our scheme, as is further discussed in "
+        },
+        {
+          "t": "node",
+          "ref": "r1",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.5"
+        },
+        {
+          "t": "text",
+          "v": "."
+        }
+      ]
+    },
+    {
+      "block_id": "b16",
+      "source_spans": [
+        {
+          "page": 4,
+          "bbox": [
+            47.2,
+            127.84,
+            393.04,
+            181.87
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "We start by presenting some necessary background in "
+        },
+        {
+          "t": "node",
+          "ref": "r2",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.2"
+        },
+        {
+          "t": "text",
+          "v": ". Afterward, in "
+        },
+        {
+          "t": "node",
+          "ref": "r3",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.3"
+        },
+        {
+          "t": "text",
+          "v": " we introduce an FPTAS for a restricted version of the problem. Then, in "
+        },
+        {
+          "t": "node",
+          "ref": "r4",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.4"
+        },
+        {
+          "t": "text",
+          "v": ", we explain how to make use of the algorithm presented in "
+        },
+        {
+          "t": "node",
+          "ref": "r5",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.3"
+        },
+        {
+          "t": "text",
+          "v": ", in order to obtain an approximation scheme for the Subset Sum Ratio problem. The complexity of the final scheme is thoroughly analyzed in "
+        },
+        {
+          "t": "node",
+          "ref": "r6",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.5"
+        },
+        {
+          "t": "text",
+          "v": ", followed by some possible directions for future research in "
+        },
+        {
+          "t": "node",
+          "ref": "r7",
+          "kind": "crossref",
+          "role": "section_ref",
+          "surface": "Sect.6"
+        },
+        {
+          "t": "text",
+          "v": "."
+        }
+      ]
+    },
+    {
+      "block_id": "b17",
+      "source_spans": [
+        {
+          "page": 4,
+          "bbox": [
+            47.2,
+            184.99,
+            393.03,
+            204.79
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Prior work In the current paper we improve upon the results of the preliminary version "
+        },
+        {
+          "t": "node",
+          "ref": "c48",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[2]"
+        },
+        {
+          "t": "text",
+          "v": ", by using approximate and exact Partition algorithms instead of Subset Sum computations."
+        }
+      ]
+    }
+  ],
+  "asset_positions": [],
+  "stripped_noise": [
+    {
+      "kind": "footer",
+      "text": "B Aris Pagourtzis pagour@cs.ntua.gr",
+      "page": 1,
+      "bbox": [
+        46.77,
+        405.34,
+        121.83,
+        421.47
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "Giannis Alonistiotis ialonistiotis@corelab.ntua.gr",
+      "page": 1,
+      "bbox": [
+        61.37,
+        428.57,
+        153.39,
+        444.7
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "Antonis Antonopoulos aanton@corelab.ntua.gr",
+      "page": 1,
+      "bbox": [
+        61.37,
+        451.79,
+        137.45,
+        467.92
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "Nikolaos Melissinos nikolaos.melissinos@fit.cvut.cz",
+      "page": 1,
+      "bbox": [
+        61.37,
+        475.01,
+        162.69,
+        491.14
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "Stavros Petsalakis spetsalakis@corelab.ntua.gr",
+      "page": 1,
+      "bbox": [
+        61.37,
+        498.24,
+        150.72,
+        514.37
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "Manolis Vasilakis emmanouil.vasilakis@dauphine.eu",
+      "page": 1,
+      "bbox": [
+        61.37,
+        521.46,
+        172.98,
+        537.59
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "1 School of Electrical and Computer Engineering, National Technical University of Athens, 15780 Zografou, Greece",
+      "page": 1,
+      "bbox": [
+        47.2,
+        547.19,
+        369.77,
+        565.42
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "2 Department of Theoretical Computer Science, Faculty of Information Technology, Czech Technical University in Prague, Prague, Czech Republic",
+      "page": 1,
+      "bbox": [
+        47.2,
+        570.51,
+        378.86,
+        588.74
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "3 Archimedes Unit, Athena Research Center, 15125 Marousi, Greece",
+      "page": 1,
+      "bbox": [
+        47.2,
+        593.84,
+        276.49,
+        602.86
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "4 Université Paris-Dauphine, CNRS UMR7243, LAMSADE, PSL University, 75016 Paris, France",
+      "page": 1,
+      "bbox": [
+        47.2,
+        607.95,
+        369.54,
+        616.96
+      ],
+      "coord_origin": "top-left"
+    }
+  ]
+}

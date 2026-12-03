@@ -1,0 +1,71 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A08-2025",
+  "work_id": "work:conf/nips/ZhouLLHW25",
+  "version_role": "published",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
+    "intro_pages": [
+      2
+    ],
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/8d8cd154b01f5eb9ba3c2f2aad9b730a-Paper-Conference.pdf",
+    "input_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
+    "source_role": "published"
+  },
+  "native_detections_in_reviewed_regions": [],
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 606,
+    "baseline_word_count": 611,
+    "word_ratio": 0.992,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 4,
+      "list_item": 4,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 5,
+      "equations": 0,
+      "crossrefs": 0,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "broken_ends": []
+  },
+  "content_sha256": "292f79ac2ce96e21c3955bbb7b4d909f32aed10d79b38ea2bbf0b00bd8539e04",
+  "work": {
+    "title": "SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction.",
+    "authors": [
+      "Yixiao Zhou",
+      "Xiaoqing Lyu",
+      "Hongxiang Lin",
+      "Huiying Hu",
+      "Tuo Wang"
+    ],
+    "year": 2025,
+    "venue": "NeurIPS",
+    "venue_series": "conf/nips",
+    "area": "人工智能",
+    "rank": "A",
+    "work_id": "work:conf/nips/ZhouLLHW25",
+    "external_ids": {
+      "dblp_key": "conf/nips/ZhouLLHW25",
+      "doi": null,
+      "arxiv": null
+    }
+  },
+  "version_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
+  "extraction_id": "A08-2025/pdf_layout",
+  "split": "stratified_dev",
+  "parent_doc_id": null
+}

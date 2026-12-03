@@ -1,0 +1,291 @@
+[
+  {
+    "id": "c1",
+    "style": "integral",
+    "surface": "Lasry and Lions (2007)",
+    "items": [
+      {
+        "raw_label": "Lasry and Lions (2007)",
+        "authors": "Lasry and Lions",
+        "year": "2007"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "integral",
+    "surface": "Huang et al. (2006)",
+    "items": [
+      {
+        "raw_label": "Huang et al. (2006)",
+        "authors": "Huang et al.",
+        "year": "2006"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "paren",
+    "surface": "(Cardaliaguet and Hadikhanloo 2017; Lavigne and Pfeiffer 2023; Inoue et al. 2023)",
+    "items": [
+      {
+        "raw_label": "Cardaliaguet and Hadikhanloo 2017"
+      },
+      {
+        "raw_label": "Lavigne and Pfeiffer 2023"
+      },
+      {
+        "raw_label": "Inoue et al. 2023"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "integral",
+    "surface": "Bertsekas and Shreve (1978)",
+    "items": [
+      {
+        "raw_label": "Bertsekas and Shreve (1978)",
+        "authors": "Bertsekas and Shreve",
+        "year": "1978"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "style": "integral",
+    "surface": "Puterman (1994)",
+    "items": [
+      {
+        "raw_label": "Puterman (1994)",
+        "authors": "Puterman",
+        "year": "1994"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "style": "paren",
+    "surface": "(Gomes et al. 2010)",
+    "items": [
+      {
+        "raw_label": "Gomes et al. 2010"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "style": "paren",
+    "surface": "(Yang et al. 2018; Guo et al. 2019; Angiuli et al. 2022; Zeman et al. 2023; Angiuli et al. 2024)",
+    "items": [
+      {
+        "raw_label": "Yang et al. 2018"
+      },
+      {
+        "raw_label": "Guo et al. 2019"
+      },
+      {
+        "raw_label": "Angiuli et al. 2022"
+      },
+      {
+        "raw_label": "Zeman et al. 2023"
+      },
+      {
+        "raw_label": "Angiuli et al. 2024"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "style": "paren",
+    "surface": "(Gao and Caines 2017; Caines and M. Huang 2019)",
+    "items": [
+      {
+        "raw_label": "Gao and Caines 2017"
+      },
+      {
+        "raw_label": "Caines and M. Huang 2019"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "style": "paren",
+    "surface": "(Yardim et al. 2024)",
+    "items": [
+      {
+        "raw_label": "Yardim et al. 2024"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "style": "paren",
+    "surface": "(Q. Xie et al. 2021; Anahtarci et al. 2023; Yardim et al. 2023)",
+    "items": [
+      {
+        "raw_label": "Q. Xie et al. 2021"
+      },
+      {
+        "raw_label": "Anahtarci et al. 2023"
+      },
+      {
+        "raw_label": "Yardim et al. 2023"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "style": "paren",
+    "surface": "(Cui and Koeppl 2021)",
+    "items": [
+      {
+        "raw_label": "Cui and Koeppl 2021"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "style": "integral",
+    "surface": "Pérolat et al. (2022)",
+    "items": [
+      {
+        "raw_label": "Pérolat et al. (2022)",
+        "authors": "Pérolat et al.",
+        "year": "2022"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "style": "integral",
+    "surface": "Zhang et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Zhang et al. (2023)",
+        "authors": "Zhang et al.",
+        "year": "2023"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "style": "integral",
+    "surface": "Yardim and He (2024)",
+    "items": [
+      {
+        "raw_label": "Yardim and He (2024)",
+        "authors": "Yardim and He",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "style": "paren",
+    "surface": "(Pérolat et al. 2022; Cui and Koeppl 2022; Laurière et al. 2022; Fabian et al. 2023)",
+    "items": [
+      {
+        "raw_label": "Pérolat et al. 2022"
+      },
+      {
+        "raw_label": "Cui and Koeppl 2022"
+      },
+      {
+        "raw_label": "Laurière et al. 2022"
+      },
+      {
+        "raw_label": "Fabian et al. 2023"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "style": "paren",
+    "surface": "(Yang and Wang 2020; K. Zhang et al. 2021; Cui et al. 2022)",
+    "items": [
+      {
+        "raw_label": "Yang and Wang 2020"
+      },
+      {
+        "raw_label": "K. Zhang et al. 2021"
+      },
+      {
+        "raw_label": "Cui et al. 2022"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "style": "paren",
+    "surface": "(Brown 1951; Perrin et al. 2020)",
+    "items": [
+      {
+        "raw_label": "Brown 1951"
+      },
+      {
+        "raw_label": "Perrin et al. 2020"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "style": "integral",
+    "surface": "Mertikopoulos et al. (2018)",
+    "items": [
+      {
+        "raw_label": "Mertikopoulos et al. (2018)",
+        "authors": "Mertikopoulos et al.",
+        "year": "2018"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "style": "integral",
+    "surface": "Piliouras et al. (2022)",
+    "items": [
+      {
+        "raw_label": "Piliouras et al. (2022)",
+        "authors": "Piliouras et al.",
+        "year": "2022"
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "style": "integral",
+    "surface": "Abe et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Abe et al. (2023)",
+        "authors": "Abe et al.",
+        "year": "2023"
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "style": "integral",
+    "surface": "Abe et al. (2024)",
+    "items": [
+      {
+        "raw_label": "Abe et al. (2024)",
+        "authors": "Abe et al.",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "style": "integral",
+    "surface": "Zhang et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Zhang et al. (2023)",
+        "authors": "Zhang et al.",
+        "year": "2023"
+      }
+    ]
+  }
+]

@@ -1,0 +1,395 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "[103, 102]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "tewari2022advances",
+        "raw_label": "103",
+        "bbl_entry": "A.~Tewari, J.~Thies, B.~Mildenhall, P.~P. Srinivasan, E.~Tretschk, Y.~Wang, C.~Lassner, V.~Sitzmann, R.~Martin{-}Brualla, S.~Lombardi, T.~Simon, C.~Theobalt, M.~Nie{ }ner, J.~T. Barron, G.~Wetzstein, M.~Zollh{\\\"{o}}fer, and V.~Golyanik, ``"
+      },
+      {
+        "key": "tewari2020state",
+        "raw_label": "102",
+        "bbl_entry": "A.~Tewari, O.~Fried, J.~Thies, V.~Sitzmann, S.~Lombardi, K.~Sunkavalli, R.~Martin{-}Brualla, T.~Simon, J.~M. Saragih, M.~Nie{ }ner, R.~Pandey, S.~R. Fanello, G.~Wetzstein, J.~Zhu, C.~Theobalt, M.~Agrawala, E.~Shechtman, D.~B. Goldman, and"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "paren",
+    "surface": "[66, 6]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "questpro",
+        "raw_label": "66",
+        "bbl_entry": "{Meta}, ``{Quest Pro},'' 2023, , accessed 2023-11-21."
+      },
+      {
+        "key": "vision_pro",
+        "raw_label": "6",
+        "bbl_entry": "{Apple Inc.}, ``{Apple Vision Pro},'' 2023, , accessed 2023-11-21."
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "paren",
+    "surface": "[11]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "meta_telepresence",
+        "raw_label": "11",
+        "bbl_entry": "M.~Q. Blog, ``Tackling telepresence: 'spatial' delivers collaborative computing on oculus quest,'' , 2020."
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "paren",
+    "surface": "[90]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "sharpr3d",
+        "raw_label": "90",
+        "bbl_entry": "{Sharpr3D Zrt.}, ``{Sharpr3D},'' 2023, , accessed 2023-11-21."
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "style": "paren",
+    "surface": "[45]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "kwon2023xrbench",
+        "raw_label": "45",
+        "bbl_entry": "H.~Kwon, K.~Nair, J.~Seo, J.~Yik, D.~Mohapatra, D.~Zhan, J.~Song, P.~Capak, P.~Zhang, P.~Vajda, C.~R. Banbury, M.~Mazumder, L.~Lai, A.~Sirasao, T.~Krishna, H.~Khaitan, V.~Chandra, and V.~J. Reddi, ``Xrbench: An extended reality (xr) machin"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "style": "paren",
+    "surface": "[103, 102]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "tewari2022advances",
+        "raw_label": "103",
+        "bbl_entry": "A.~Tewari, J.~Thies, B.~Mildenhall, P.~P. Srinivasan, E.~Tretschk, Y.~Wang, C.~Lassner, V.~Sitzmann, R.~Martin{-}Brualla, S.~Lombardi, T.~Simon, C.~Theobalt, M.~Nie{ }ner, J.~T. Barron, G.~Wetzstein, M.~Zollh{\\\"{o}}fer, and V.~Golyanik, ``"
+      },
+      {
+        "key": "tewari2020state",
+        "raw_label": "102",
+        "bbl_entry": "A.~Tewari, O.~Fried, J.~Thies, V.~Sitzmann, S.~Lombardi, K.~Sunkavalli, R.~Martin{-}Brualla, T.~Simon, J.~M. Saragih, M.~Nie{ }ner, R.~Pandey, S.~R. Fanello, G.~Wetzstein, J.~Zhu, C.~Theobalt, M.~Agrawala, E.~Shechtman, D.~B. Goldman, and"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "style": "paren",
+    "surface": "[33, 93, 3, 67]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "hedman2018deep",
+        "raw_label": "33",
+        "bbl_entry": "P.~Hedman, J.~Philip, T.~Price, J.-M. Frahm, G.~Drettakis, and G.~Brostow, ``Deep blending for free-viewpoint image-based rendering,'' , vol.~37, no.~6, pp. 1--15, 2018."
+      },
+      {
+        "key": "sitzmann2019deepvoxels",
+        "raw_label": "93",
+        "bbl_entry": "V.~Sitzmann, J.~Thies, F.~Heide, M.~Nie{ }ner, G.~Wetzstein, and M.~Zollhofer, ``Deepvoxels: Learning persistent 3d feature embeddings,'' in , 2019, pp. 2437--2446."
+      },
+      {
+        "key": "aliev2020neural",
+        "raw_label": "3",
+        "bbl_entry": "K.-A. Aliev, A.~Sevastopolsky, M.~Kolos, D.~Ulyanov, and V.~Lempitsky, ``Neural point-based graphics,'' in . 1em plus 0.5em minus 0.4em Springer, 2020, pp. 696--712."
+      },
+      {
+        "key": "mildenhall2020nerf",
+        "raw_label": "67",
+        "bbl_entry": "B.~Mildenhall, P.~P. Srinivasan, M.~Tancik, J.~T. Barron, R.~Ramamoorthi, and R.~Ng, ``Nerf: Representing scenes as neural radiance fields for view synthesis,'' in , 2020."
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "style": "paren",
+    "surface": "[64, 79, 96, 115]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "meka2019deep",
+        "raw_label": "64",
+        "bbl_entry": "A.~Meka, C.~H{\\\"{a}}ne, R.~Pandey, M.~Zollh{\\\"{o}}fer, S.~R. Fanello, G.~Fyffe, A.~Kowdle, X.~Yu, J.~Busch, J.~Dourgarian, P.~Denny, S.~Bouaziz, P.~Lincoln, M.~Whalen, G.~Harvey, J.~Taylor, S.~Izadi, A.~Tagliasacchi, P.~E. Debevec, C.~Theo"
+      },
+      {
+        "key": "philip2019multi",
+        "raw_label": "79",
+        "bbl_entry": "J.~Philip, M.~Gharbi, T.~Zhou, A.~A. Efros, and G.~Drettakis, ``Multi-view relighting using a geometry-aware network.'' , vol.~38, no.~4, pp. 78--1, 2019."
+      },
+      {
+        "key": "sun2019single",
+        "raw_label": "96",
+        "bbl_entry": "T.~Sun, J.~T. Barron, Y.-T. Tsai, Z.~Xu, X.~Yu, G.~Fyffe, C.~Rhemann, J.~Busch, P.~Debevec, and R.~Ramamoorthi, ``Single image portrait relighting,'' , vol.~38, no.~4, pp. 1--12, 2019."
+      },
+      {
+        "key": "zhou2019deep",
+        "raw_label": "115",
+        "bbl_entry": "H.~Zhou, S.~Hadap, K.~Sunkavalli, and D.~W. Jacobs, ``Deep single-image portrait relighting,'' in , 2019, pp. 7194--7202."
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "style": "paren",
+    "surface": "[60, 28, 116, 57]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "ma2021pixel",
+        "raw_label": "60",
+        "bbl_entry": "S.~Ma, T.~Simon, J.~Saragih, D.~Wang, Y.~Li, F.~De~La~Torre, and Y.~Sheikh, ``Pixel codec avatars,'' in , 2021, pp. 64--73."
+      },
+      {
+        "key": "grassal2022neural",
+        "raw_label": "28",
+        "bbl_entry": "P.-W. Grassal, M.~Prinzler, T.~Leistner, C.~Rother, M.~Nie{ }ner, and J.~Thies, ``Neural head avatars from monocular rgb videos,'' in , 2022, pp. 18\\,653--18\\,664."
+      },
+      {
+        "key": "zielonka2023instant",
+        "raw_label": "116",
+        "bbl_entry": "W.~Zielonka, T.~Bolkart, and J.~Thies, ``Instant volumetric head avatars,'' in , 2023, pp. 4574--4584."
+      },
+      {
+        "key": "lombardi2021mixture",
+        "raw_label": "57",
+        "bbl_entry": "S.~Lombardi, T.~Simon, G.~Schwartz, M.~Zollhoefer, Y.~Sheikh, and J.~Saragih, ``Mixture of volumetric primitives for efficient neural rendering,'' , vol.~40, no.~4, pp. 1--13, 2021."
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "style": "paren",
+    "surface": "[61, 55, 94]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "ma2019accurate",
+        "raw_label": "61",
+        "bbl_entry": "X.~Ma, Z.~Wang, H.~Li, P.~Zhang, W.~Ouyang, and X.~Fan, ``Accurate monocular 3d object detection via color-embedded 3d reconstruction for autonomous driving,'' in , 2019, pp. 6851--6860."
+      },
+      {
+        "key": "liu2023mv",
+        "raw_label": "55",
+        "bbl_entry": "Y.~Liu, K.~Zhu, G.~Wu, Y.~Ren, B.~Liu, Y.~Liu, and J.~Shan, ``Mv-deepsdf: Implicit modeling with multi-sweep point clouds for 3d vehicle reconstruction in autonomous driving,'' in , 2023, pp. 8306--8316."
+      },
+      {
+        "key": "song2019apollocar3d",
+        "raw_label": "94",
+        "bbl_entry": "X.~Song, P.~Wang, D.~Zhou, R.~Zhu, C.~Guan, Y.~Dai, H.~Su, H.~Li, and R.~Yang, ``Apollocar3d: A large 3d car instance understanding benchmark for autonomous driving,'' in , 2019, pp. 5452--5462."
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "style": "paren",
+    "surface": "[56, 62, 77]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "lombardi2019neural",
+        "raw_label": "56",
+        "bbl_entry": "S.~Lombardi, T.~Simon, J.~Saragih, G.~Schwartz, A.~Lehrmann, and Y.~Sheikh, ``Neural volumes: Learning dynamic renderable volumes from images,'' , vol.~38, no.~4, jul 2019. [Online]. Available:"
+      },
+      {
+        "key": "martin2018lookingood",
+        "raw_label": "62",
+        "bbl_entry": "R.~Martin-Brualla, R.~Pandey, S.~Yang, P.~Pidlypenskyi, J.~Taylor, J.~Valentin, S.~Khamis, P.~Davidson, A.~Tkach, P.~Lincoln, A.~Kowdle, C.~Rhemann, D.~B. Goldman, C.~Keskin, S.~Seitz, S.~Izadi, and S.~Fanello, ``Lookingood: Enhancing perf"
+      },
+      {
+        "key": "pandey2019volumetric",
+        "raw_label": "77",
+        "bbl_entry": "R.~Pandey, A.~Tkach, S.~Yang, P.~Pidlypenskyi, J.~Taylor, R.~Martin{-}Brualla, A.~Tagliasacchi, G.~Papandreou, P.~L. Davidson, C.~Keskin, S.~Izadi, and S.~R. Fanello, ``Volumetric capture of humans with a single rgbd camera via semi-parame"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "style": "paren",
+    "surface": "[83]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "qualcomm-8g2",
+        "raw_label": "83",
+        "bbl_entry": "{Qualcomm Inc.}, ``{Snapdragon 8 Gen 2 Mobile Platform},'' 2023, , accessed 2022-06-01."
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "style": "paren",
+    "surface": "[75]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "xnx",
+        "raw_label": "75",
+        "bbl_entry": "{NVIDIA Inc.}, ``{Jeston Xavier NX Series Modules},'' 2022, , accessed 2022-06-01."
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "style": "paren",
+    "surface": "[17]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "mobilenerf",
+        "raw_label": "17",
+        "bbl_entry": "Z.~Chen, T.~Funkhouser, P.~Hedman, and A.~Tagliasacchi, ``Mobilenerf: Exploiting the polygon rasterization pipeline for efficient neural field rendering on mobile architectures,'' in , 2023."
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "style": "paren",
+    "surface": "[88]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "reiser2023merf",
+        "raw_label": "88",
+        "bbl_entry": "C.~Reiser, R.~Szeliski, D.~Verbin, P.~Srinivasan, B.~Mildenhall, A.~Geiger, J.~Barron, and P.~Hedman, ``Merf: Memory-efficient radiance fields for real-time view synthesis in unbounded scenes,'' , vol.~42, no.~4, pp. 1--12, 2023."
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "style": "paren",
+    "surface": "[32, 50, 52]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "han2023metavrain",
+        "raw_label": "32",
+        "bbl_entry": "D.~Han, J.~Ryu, S.~Kim, S.~Kim, and H.-J. Yoo, ``2.7 metavrain: A 133mw real-time hyper-realistic 3d-nerf processor with 1d-2d hybrid-neural engines for metaverse on mobile devices,'' in , 2023, pp. 50--52."
+      },
+      {
+        "key": "li2022rt",
+        "raw_label": "50",
+        "bbl_entry": "C.~Li, S.~Li, Y.~Zhao, W.~Zhu, and Y.~Lin, ``Rt-nerf: Real-time on-device neural radiance fields towards immersive ar/vr rendering,'' in , ser. ICCAD '22. 1em plus 0.5em minus 0.4em New York, NY, USA: Association for Computing Machinery, 2"
+      },
+      {
+        "key": "li2023instant",
+        "raw_label": "52",
+        "bbl_entry": "S.~Li, C.~Li, W.~Zhu, B.~Yu, Y.~Zhao, C.~Wan, H.~You, H.~Shi, and Y.~Lin, ``Instant-3d: Instant neural radiance field training towards on-device ar/vr 3d reconstruction,'' in , ser. ISCA '23. 1em plus 0.5em minus 0.4em Orlando, FL, USA: As"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "style": "paren",
+    "surface": "[103]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "tewari2022advances",
+        "raw_label": "103",
+        "bbl_entry": "A.~Tewari, J.~Thies, B.~Mildenhall, P.~P. Srinivasan, E.~Tretschk, Y.~Wang, C.~Lassner, V.~Sitzmann, R.~Martin{-}Brualla, S.~Lombardi, T.~Simon, C.~Theobalt, M.~Nie{ }ner, J.~T. Barron, G.~Wetzstein, M.~Zollh{\\\"{o}}fer, and V.~Golyanik, ``"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "style": "paren",
+    "surface": "[51, 47, 108, 25, 68, 5]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "li2024mixrt",
+        "raw_label": "51",
+        "bbl_entry": "C.~Li, B.~Wu, P.~Vajda, and Y.~Lin, ``Mixrt: Mixed neural representations for real-time nerf rendering,'' in , 2024."
+      },
+      {
+        "key": "lee2023compact",
+        "raw_label": "47",
+        "bbl_entry": "J.~C. Lee, D.~Rho, X.~Sun, J.~H. Ko, and E.~Park, ``Compact 3d gaussian representation for radiance field,'' , 2023."
+      },
+      {
+        "key": "adaptiveshells2023",
+        "raw_label": "108",
+        "bbl_entry": "Z.~Wang, T.~Shen, M.~Nimier-David, N.~Sharp, J.~Gao, A.~Keller, S.~Fidler, T.~M\\\"uller, and Z.~Gojcic, ``Adaptive shells for efficient neural radiance field rendering,'' , vol.~42, no.~6, 2023. [Online]. Available:"
+      },
+      {
+        "key": "franke2024trips",
+        "raw_label": "25",
+        "bbl_entry": "L.~Franke, D.~R{\\\"u}ckert, L.~Fink, and M.~Stamminger, ``Trips: Trilinear point splatting for real-time radiance field rendering,'' 2024."
+      },
+      {
+        "key": "morgenstern2023compact",
+        "raw_label": "68",
+        "bbl_entry": "W.~Morgenstern, F.~Barthel, A.~Hilsmann, and P.~Eisert, ``Compact 3d scene representation via self-organizing gaussian grids,'' 2023."
+      },
+      {
+        "key": "chen2023dictionary",
+        "raw_label": "5",
+        "bbl_entry": "C.~Anpei, X.~Zexiang, W.~Xinyue, T.~Siyu, S.~Hao, and G.~Andreas, ``{Dictionary Fields: Learning a Neural Basis Decomposition},'' 2023."
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "style": "paren",
+    "surface": "[67]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "mildenhall2020nerf",
+        "raw_label": "67",
+        "bbl_entry": "B.~Mildenhall, P.~P. Srinivasan, M.~Tancik, J.~T. Barron, R.~Ramamoorthi, and R.~Ng, ``Nerf: Representing scenes as neural radiance fields for view synthesis,'' in , 2020."
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "style": "paren",
+    "surface": "[8]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "barron2022mip",
+        "raw_label": "8",
+        "bbl_entry": "J.~T. Barron, B.~Mildenhall, D.~Verbin, P.~P. Srinivasan, and P.~Hedman, ``Mip-nerf 360: Unbounded anti-aliased neural radiance fields,'' in , 2022, pp. 5470--5479."
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "style": "paren",
+    "surface": "[83, 86]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "qualcomm-8g2",
+        "raw_label": "83",
+        "bbl_entry": "{Qualcomm Inc.}, ``{Snapdragon 8 Gen 2 Mobile Platform},'' 2023, , accessed 2022-06-01."
+      },
+      {
+        "key": "raspi4",
+        "raw_label": "86",
+        "bbl_entry": "{Raspberry Pi Limited.}, ``{Raspberry 4},'' , accessed 2020-09-01."
+      }
+    ]
+  }
+]

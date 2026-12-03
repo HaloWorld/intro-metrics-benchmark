@@ -1,0 +1,70 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A07-2023",
+  "work_id": "work:conf/siggraph/ParaGMW23",
+  "version_role": "preprint",
+  "ingest_route": "latex",
+  "parser_engine": "latexml (LaTeXML version 0.8.8)",
+  "source": {
+    "kind": "arxiv_latex",
+    "main_tex": "main.tex",
+    "arxiv_revision": "2205.14657v1",
+    "pdf_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+    "source_archive_sha256": "8aa60b9c2fb06d99c7d291a6240cc76b14e22ea5de59900819332bcfee4d944e",
+    "source_archive_url": "https://arxiv.org/src/2205.14657v1",
+    "url": "https://arxiv.org/pdf/2205.14657v1",
+    "input_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+    "source_role": "author_preprint"
+  },
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 662,
+    "baseline_word_count": 750,
+    "word_ratio": 0.883,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 6,
+      "list_item": 0,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 4,
+      "equations": 0,
+      "crossrefs": 0,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 1,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "broken_ends": []
+  },
+  "content_sha256": "2e1ddb4c7e34aa67f0932188b01f2a1730926f901efd27639713928dec8ebae6",
+  "work": {
+    "title": "COFS: COntrollable Furniture layout Synthesis.",
+    "authors": [
+      "Wamiq Reyaz Para",
+      "Paul Guerrero 0001",
+      "Niloy J. Mitra",
+      "Peter Wonka"
+    ],
+    "year": 2023,
+    "venue": "SIGGRAPH",
+    "venue_series": "conf/siggraph",
+    "area": "计算机图形学与多媒体",
+    "rank": "A",
+    "work_id": "work:conf/siggraph/ParaGMW23",
+    "external_ids": {
+      "dblp_key": "conf/siggraph/ParaGMW23",
+      "doi": "10.1145/3588432.3591561",
+      "arxiv": "2205.14657"
+    }
+  },
+  "version_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+  "extraction_id": "A07-2023/latex",
+  "split": "stratified_dev",
+  "parent_doc_id": null
+}

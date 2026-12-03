@@ -1,0 +1,21 @@
+[project]
+name = "intro-metrics-benchmark"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["jsonschema==4.26.0"]
+
+[project.optional-dependencies]
+ingest = [
+    "docling==2.156.0",
+    "pymupdf==2.2",
+    "pillow>=10",
+]
+syntax = [
+    "spacy==3.8.18",
+    "thinc>=8.3.4,<8.4",
+    "spacy-curated-transformers>=0.3.0,<0.4",
+    "en-core-web-trf @ https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl",
+]
+
+[tool.uv]
+package = false

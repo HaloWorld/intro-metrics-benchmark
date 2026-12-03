@@ -1,0 +1,252 @@
+{
+  "id": "table_1",
+  "number": "1",
+  "labels": [],
+  "caption": "Table 1: Comparison of our proposed model to other state-of-the art models: Our model is the only model that can perform non-autoregressive sampling, has a set representation, is lightweight, can estimate the likelihood of an existing scene and also allows for arbitrary conditioning on any object parameter.",
+  "headers": [
+    "",
+    "Generative Model",
+    "Sampling",
+    "Representation",
+    "Throughput",
+    "Likelihood Estimation",
+    "Arbitrary Conditioning"
+  ],
+  "rows": [
+    [
+      "FastSynth",
+      "CNN+VAE",
+      "AR",
+      "Set+Sequence",
+      "Low",
+      "No",
+      "✗"
+    ],
+    [
+      "SceneFormer",
+      "Transformer",
+      "AR",
+      "Sequence",
+      "Low",
+      "Yes",
+      "✗"
+    ],
+    [
+      "ATISS",
+      "Transformer",
+      "AR",
+      "Set",
+      "High",
+      "Yes",
+      "✗"
+    ],
+    [
+      "Ours",
+      "Transformer",
+      "NAR/AR",
+      "Set",
+      "High",
+      "Yes",
+      "✓"
+    ]
+  ],
+  "source_cells": [
+    [
+      {
+        "text": "",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Generative Model",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Sampling",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Representation",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Throughput",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Likelihood Estimation",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Arbitrary Conditioning",
+        "rowspan": 1,
+        "colspan": 1
+      }
+    ],
+    [
+      {
+        "text": "FastSynth",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "CNN+VAE",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "AR",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Set+Sequence",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Low",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "No",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "✗",
+        "rowspan": 1,
+        "colspan": 1
+      }
+    ],
+    [
+      {
+        "text": "SceneFormer",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Transformer",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "AR",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Sequence",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Low",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Yes",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "✗",
+        "rowspan": 1,
+        "colspan": 1
+      }
+    ],
+    [
+      {
+        "text": "ATISS",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Transformer",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "AR",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Set",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "High",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Yes",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "✗",
+        "rowspan": 1,
+        "colspan": 1
+      }
+    ],
+    [
+      {
+        "text": "Ours",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Transformer",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "NAR/AR",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Set",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "High",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "Yes",
+        "rowspan": 1,
+        "colspan": 1
+      },
+      {
+        "text": "✓",
+        "rowspan": 1,
+        "colspan": 1
+      }
+    ]
+  ],
+  "markdown": "|  | Generative Model | Sampling | Representation | Throughput | Likelihood Estimation | Arbitrary Conditioning |\n| --- | --- | --- | --- | --- | --- | --- |\n| FastSynth | CNN+VAE | AR | Set+Sequence | Low | No | ✗ |\n| SceneFormer | Transformer | AR | Sequence | Low | Yes | ✗ |\n| ATISS | Transformer | AR | Set | High | Yes | ✗ |\n| Ours | Transformer | NAR/AR | Set | High | Yes | ✓ |",
+  "page": 2,
+  "bbox": [
+    105,
+    70,
+    507,
+    202
+  ],
+  "png_relpath": "tables/table_1.png",
+  "placement": "floated_onto_intro_page",
+  "coord_origin": "top-left",
+  "origin": "reviewed_same_version_pdf_crop"
+}

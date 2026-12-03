@@ -1,0 +1,64 @@
+{
+  "id": "table_1",
+  "number": "1",
+  "caption": "Table 1: Comparison of our proposed model to other state-of-the art models: Our model is the only model that can perform non-autoregressive sampling, has a set representation, is lightweight, can estimate the likelihood of an existing scene and also allows for arbitrary conditioning on any object parameter.",
+  "headers": [
+    "",
+    "Generative Model",
+    "Sampling",
+    "Representation",
+    "Throughput",
+    "Likelihood Estimation",
+    "Arbitrary Conditioning"
+  ],
+  "rows": [
+    [
+      "FastSynth",
+      "CNN+VAE",
+      "AR",
+      "Set+Sequence",
+      "Low",
+      "No",
+      "✗"
+    ],
+    [
+      "SceneFormer",
+      "Transformer",
+      "AR",
+      "Sequence",
+      "Low",
+      "Yes",
+      "✗"
+    ],
+    [
+      "ATISS",
+      "Transformer",
+      "AR",
+      "Set",
+      "High",
+      "Yes",
+      "✗"
+    ],
+    [
+      "Ours",
+      "Transformer",
+      "NAR/AR",
+      "Set",
+      "High",
+      "Yes",
+      "✓"
+    ]
+  ],
+  "markdown": "|  | Generative Model | Sampling | Representation | Throughput | Likelihood Estimation | Arbitrary Conditioning |\n| --- | --- | --- | --- | --- | --- | --- |\n| FastSynth | CNN+VAE | AR | Set+Sequence | Low | No | ✗ |\n| SceneFormer | Transformer | AR | Sequence | Low | Yes | ✗ |\n| ATISS | Transformer | AR | Set | High | Yes | ✗ |\n| Ours | Transformer | NAR/AR | Set | High | Yes | ✓ |",
+  "page": 2,
+  "bbox": [
+    105,
+    70,
+    507,
+    202
+  ],
+  "png_relpath": "tables/table_1.png",
+  "placement": "floated_onto_intro_page",
+  "coord_origin": "top-left",
+  "origin": "reviewed_same_version_pdf_crop"
+}

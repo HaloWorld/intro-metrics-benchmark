@@ -1,0 +1,71 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A01-2025",
+  "work_id": "work:conf/hpca/LiLJZL25",
+  "version_role": "preprint",
+  "ingest_route": "latex",
+  "parser_engine": "latexml (LaTeXML version 0.8.8)",
+  "source": {
+    "kind": "arxiv_latex",
+    "main_tex": "main.tex",
+    "arxiv_revision": "2503.23644v1",
+    "pdf_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+    "source_archive_sha256": "8cb08568b55a25bbe1f9593d8383a73afd61cd5b83e378d07990c16a6e530eb9",
+    "source_archive_url": "https://arxiv.org/src/2503.23644v1",
+    "url": "https://arxiv.org/pdf/2503.23644v1",
+    "input_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+    "source_role": "author_preprint"
+  },
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 780,
+    "baseline_word_count": 919,
+    "word_ratio": 0.849,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 4,
+      "list_item": 4,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 21,
+      "equations": 4,
+      "crossrefs": 3,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 1,
+      "figures": 1
+    },
+    "broken_starts": [],
+    "broken_ends": []
+  },
+  "content_sha256": "2e5dc92d1d74c9cc68002f1c735434e770d80f21701c55ca36009e2483f93043",
+  "work": {
+    "title": "Uni-Render: A Unified Accelerator for Real-Time Rendering Across Diverse Neural Renderers.",
+    "authors": [
+      "Chaojian Li",
+      "Sixu Li",
+      "Linrui Jiang",
+      "Jingqun Zhang",
+      "Yingyan Celine Lin"
+    ],
+    "year": 2025,
+    "venue": "HPCA",
+    "venue_series": "conf/hpca",
+    "area": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "work_id": "work:conf/hpca/LiLJZL25",
+    "external_ids": {
+      "dblp_key": "conf/hpca/LiLJZL25",
+      "doi": "10.1109/HPCA61900.2025.00029",
+      "arxiv": "2503.23644"
+    }
+  },
+  "version_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+  "extraction_id": "A01-2025/latex",
+  "split": "stratified_dev",
+  "parent_doc_id": null
+}

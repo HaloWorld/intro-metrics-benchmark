@@ -1,0 +1,8 @@
+[
+  {
+    "id": "fn1",
+    "marker": "1",
+    "text": "For example, STR (Kusupati et al.,2020) is the first to achieve $> {50}\\%$ Top-1 accuracy of ImageNet on ResNet-50 under $> {99}\\%$ sparsity. STDS (Chen et al.,2022) is the first pruning algorithm achieving acceptable performance degradation ( $\\sim 3\\%$ under ${88.8}\\%$ sparsity) for spiking neural networks with 18+ layers.",
+    "source_line": 19
+  }
+]
