@@ -1,0 +1,344 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "(McCarthy, 1956; Savage, 1971)",
+    "items": [
+      {
+        "raw_label": "McCarthy, 1956"
+      },
+      {
+        "raw_label": "Savage, 1971"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "paren",
+    "surface": "(Abernethy & Frongillo, 2012)",
+    "items": [
+      {
+        "raw_label": "Abernethy & Frongillo, 2012"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "paren",
+    "surface": "(Danz et al., 2022; Hossain & Okui, 2013; M ̈obius et al., 2022)",
+    "items": [
+      {
+        "raw_label": "Danz et al., 2022"
+      },
+      {
+        "raw_label": "Hossain & Okui, 2013"
+      },
+      {
+        "raw_label": "M ̈obius et al., 2022"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "paren",
+    "surface": "(Zheng et al., 2023; Fu et al., 2024)",
+    "items": [
+      {
+        "raw_label": "Zheng et al., 2023"
+      },
+      {
+        "raw_label": "Fu et al., 2024"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "style": "paren",
+    "surface": "(Wu & Hartline, 2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline, 2024"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "style": "integral",
+    "surface": "Kimpara et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Kimpara et al. (2023)",
+        "authors": "Kimpara et al.",
+        "year": "2023"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "style": "integral",
+    "surface": "Lu et al. (2024)",
+    "items": [
+      {
+        "raw_label": "Lu et al. (2024)",
+        "authors": "Lu et al.",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "style": "integral",
+    "surface": "Lu et al. (2024)",
+    "items": [
+      {
+        "raw_label": "Lu et al. (2024)",
+        "authors": "Lu et al.",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "style": "integral",
+    "surface": "Wu & Hartline (2024)",
+    "items": [
+      {
+        "raw_label": "Wu & Hartline (2024)",
+        "authors": "Wu & Hartline",
+        "year": "2024"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "style": "integral",
+    "surface": "Kwiatkowski et al. (2019)",
+    "items": [
+      {
+        "raw_label": "Kwiatkowski et al. (2019)",
+        "authors": "Kwiatkowski et al.",
+        "year": "2019"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "style": "integral",
+    "surface": "Schneider et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Schneider et al. (2023)",
+        "authors": "Schneider et al.",
+        "year": "2023"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "style": "paren",
+    "surface": "(Conitzer & Sandholm, 2003a;b; Sandholm et al., 2007; Conitzer & Sandholm, 2004)",
+    "items": [
+      {
+        "raw_label": "Conitzer & Sandholm, 2003a"
+      },
+      {
+        "raw_label": "b"
+      },
+      {
+        "raw_label": "Sandholm et al., 2007"
+      },
+      {
+        "raw_label": "Conitzer & Sandholm, 2004"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "style": "paren",
+    "surface": "(Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024)",
+    "items": [
+      {
+        "raw_label": "Shen et al., 2019"
+      },
+      {
+        "raw_label": "D ̈utting et al., 2024"
+      },
+      {
+        "raw_label": "Curry et al., 2024"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "style": "paren",
+    "surface": "(Curry et al., 2022; Duan et al., 2023; Wang et al., 2024)",
+    "items": [
+      {
+        "raw_label": "Curry et al., 2022"
+      },
+      {
+        "raw_label": "Duan et al., 2023"
+      },
+      {
+        "raw_label": "Wang et al., 2024"
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "style": "paren",
+    "surface": "(McCarthy, 1956; Savage, 1971)",
+    "items": [
+      {
+        "raw_label": "McCarthy, 1956"
+      },
+      {
+        "raw_label": "Savage, 1971"
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "style": "integral",
+    "surface": "Li et al. (2022)",
+    "items": [
+      {
+        "raw_label": "Li et al. (2022)",
+        "authors": "Li et al.",
+        "year": "2022"
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "style": "integral",
+    "surface": "Hartline et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Hartline et al. (2023)",
+        "authors": "Hartline et al.",
+        "year": "2023"
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "style": "integral",
+    "surface": "Li et al. (2022)",
+    "items": [
+      {
+        "raw_label": "Li et al. (2022)",
+        "authors": "Li et al.",
+        "year": "2022"
+      }
+    ]
+  },
+  {
+    "id": "c24",
+    "style": "integral",
+    "surface": "Neyman et al. (2021)",
+    "items": [
+      {
+        "raw_label": "Neyman et al. (2021)",
+        "authors": "Neyman et al.",
+        "year": "2021"
+      }
+    ]
+  },
+  {
+    "id": "c25",
+    "style": "integral",
+    "surface": "Papireddygari & Waggoner (2022)",
+    "items": [
+      {
+        "raw_label": "Papireddygari & Waggoner (2022)",
+        "authors": "Papireddygari & Waggoner",
+        "year": "2022"
+      }
+    ]
+  },
+  {
+    "id": "c26",
+    "style": "integral",
+    "surface": "Chen & Yu (2021)",
+    "items": [
+      {
+        "raw_label": "Chen & Yu (2021)",
+        "authors": "Chen & Yu",
+        "year": "2021"
+      }
+    ]
+  },
+  {
+    "id": "c27",
+    "style": "integral",
+    "surface": "Chen et al. (2023)",
+    "items": [
+      {
+        "raw_label": "Chen et al. (2023)",
+        "authors": "Chen et al.",
+        "year": "2023"
+      }
+    ]
+  }
+]

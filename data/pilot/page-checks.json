@@ -1,0 +1,215 @@
+{
+  "A07-2023": {
+    "in_order": [
+      "Automatic generation of realistic assets",
+      "A main limitation",
+      "size of an object at the given location",
+      "The main technical difficulty",
+      "In our experiments"
+    ],
+    "exclude": [
+      "Preprint. Under review",
+      "FastSynth"
+    ],
+    "assets": [
+      "table_1"
+    ],
+    "table_cells": {
+      "id": "table_1",
+      "headers": [
+        "",
+        "Generative Model",
+        "Sampling",
+        "Representation",
+        "Throughput",
+        "Likelihood Estimation",
+        "Arbitrary Conditioning"
+      ],
+      "rows": [
+        [
+          "FastSynth",
+          "CNN+VAE",
+          "AR",
+          "Set+Sequence",
+          "Low",
+          "No",
+          "✗"
+        ],
+        [
+          "SceneFormer",
+          "Transformer",
+          "AR",
+          "Sequence",
+          "Low",
+          "Yes",
+          "✗"
+        ],
+        [
+          "ATISS",
+          "Transformer",
+          "AR",
+          "Set",
+          "High",
+          "Yes",
+          "✗"
+        ],
+        [
+          "Ours",
+          "Transformer",
+          "NAR/AR",
+          "Set",
+          "High",
+          "Yes",
+          "✓"
+        ]
+      ]
+    }
+  },
+  "A01-2025": {
+    "in_order": [
+      "The rapid advancements",
+      "Despite the excitement",
+      "AR/VR avatar generation",
+      "autonomous driving",
+      "The challenge of achieving",
+      "The aforementioned barriers",
+      "To echo",
+      "Benchmarking experiments"
+    ],
+    "exclude": [
+      "Examples of typical application scenarios",
+      "A comparative overview of typical rendering pipelines"
+    ],
+    "assets": [
+      "fig_1",
+      "table_I"
+    ],
+    "list_items": 4,
+    "inline_equations": 4,
+    "reference_column": {
+      "id": "table_I",
+      "index": 6,
+      "rows": [
+        [
+          17,
+          54,
+          100,
+          113
+        ],
+        [
+          67,
+          99,
+          104,
+          105
+        ],
+        [
+          14,
+          15,
+          88,
+          107
+        ],
+        [
+          9,
+          43,
+          72,
+          78
+        ],
+        [
+          40,
+          41,
+          59,
+          112
+        ]
+      ]
+    }
+  },
+  "A01-2024": {
+    "in_order": [
+      "High-performance heterogeneous computing architectures",
+      "OpenMP is a portable parallel programming model",
+      "In this paper",
+      "Improved the performance",
+      "The remainder of this paper"
+    ],
+    "assets": [],
+    "list_items": 5
+  },
+  "A01-2023": {
+    "in_order": [
+      "Non-volatile memory",
+      "In our previous work",
+      "Ensuring recoverability",
+      "We observe that",
+      "We specify a GPU persistency model",
+      "We detail a GPU architecture"
+    ],
+    "exclude": [
+      "Permission to make digital"
+    ],
+    "assets": []
+  },
+  "A08-2025": {
+    "in_order": [
+      "In the digital society",
+      "Despite progress",
+      "These limitations",
+      "To address these challenges",
+      "Scalable Subgraph Training",
+      "Directed SignFlow Passing",
+      "Feature Distillation",
+      "Theoretical and Empirical Complexity"
+    ],
+    "assets": [],
+    "list_items": 4
+  },
+  "I022": {
+    "in_order": [
+      "Mean Field Games",
+      "In this context",
+      "The applicability of MFGs",
+      "Theoretically",
+      "We further propose",
+      "previous studies that only showed",
+      "The organization of this paper"
+    ],
+    "assets": []
+  },
+  "I035": {
+    "in_order": [
+      "One of Karp",
+      "have presented pseudopolynomial algorithms",
+      "The centerpiece",
+      "Mucha et al.",
+      "Our contribution",
+      "preliminary version"
+    ],
+    "exclude": [
+      "ntua.gr",
+      "Department of Electrical"
+    ],
+    "assets": []
+  },
+  "I086": {
+    "in_order": [
+      "The theory of proper scoring rules",
+      "The recent development",
+      "The goal of our paper",
+      "Results show that ASR",
+      "Wu",
+      "Our ASR outperforms",
+      "Optimization of Scoring Rules"
+    ],
+    "assets": []
+  },
+  "cCFqcrq0d8": {
+    "in_order": [
+      "Pruning has been",
+      "In essence",
+      "Despite STDS",
+      "In this work",
+      "Learning rate adapted threshold scheduler",
+      "performance-sparsity"
+    ],
+    "assets": []
+  }
+}

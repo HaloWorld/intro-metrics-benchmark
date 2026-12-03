@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intro-metrics-benchmark/schemas/bundle-content-v1.json",
+  "title": "Document Bundle content.json Schema v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "doc_id",
+    "blocks",
+    "asset_positions",
+    "stripped_noise"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "bundle-v1"
+    },
+    "doc_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "block_id",
+          "type",
+          "segments",
+          "source_spans"
+        ],
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "pattern": "^b[0-9]{2,}$"
+          },
+          "type": {
+            "enum": [
+              "heading",
+              "paragraph",
+              "list_item",
+              "display_equation"
+            ]
+          },
+          "level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "list_group_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "list_marker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "segments": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "t",
+                    "v"
+                  ],
+                  "properties": {
+                    "t": {
+                      "const": "text"
+                    },
+                    "v": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "t",
+                    "ref",
+                    "kind",
+                    "role",
+                    "surface"
+                  ],
+                  "properties": {
+                    "t": {
+                      "const": "node"
+                    },
+                    "ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "enum": [
+                        "citation",
+                        "equation",
+                        "crossref",
+                        "footnote_ref",
+                        "url"
+                      ]
+                    },
+                    "role": {
+                      "enum": [
+                        "paren",
+                        "integral",
+                        "term",
+                        "clause",
+                        "standalone",
+                        "asset_ref",
+                        "section_ref",
+                        "footnote",
+                        "url"
+                      ]
+                    },
+                    "surface": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "source_spans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "anyOf": [
+                {
+                  "required": [
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "line"
+                  ]
+                },
+                {
+                  "required": [
+                    "xml_id"
+                  ]
+                }
+              ],
+              "properties": {
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "xml_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bbox": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "list_item"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "list_group_id",
+                "list_marker"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "asset_positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "kind",
+          "placement",
+          "after_block"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "table",
+              "figure"
+            ]
+          },
+          "after_block": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "in_intro_pages": {
+            "type": "boolean"
+          },
+          "placement": {
+            "enum": [
+              "in_intro_source",
+              "referenced_by_intro",
+              "floated_onto_intro_page",
+              "in_intro_pages",
+              "teaser_before_intro"
+            ]
+          }
+        }
+      }
+    },
+    "stripped_noise": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "header",
+              "footer",
+              "page_number",
+              "line_number",
+              "footnote_raw",
+              "artifact"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

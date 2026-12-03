@@ -1,0 +1,36 @@
+[
+  {
+    "id": "fn1",
+    "marker": "1",
+    "text": "∗ Both authors contributed equally to this work.",
+    "source_spans": [
+      {
+        "page": 1,
+        "bbox": [
+          53.8,
+          587.15,
+          188.37,
+          594.88
+        ],
+        "coord_origin": "top-left"
+      }
+    ]
+  },
+  {
+    "id": "fn2",
+    "marker": "2",
+    "text": "† The author contributed toward this work when he was a research assistant at the Indian Institute of Science.",
+    "source_spans": [
+      {
+        "page": 1,
+        "bbox": [
+          53.8,
+          595.93,
+          294.04,
+          611.63
+        ],
+        "coord_origin": "top-left"
+      }
+    ]
+  }
+]

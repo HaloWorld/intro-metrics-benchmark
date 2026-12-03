@@ -1,0 +1,270 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A08-2025",
+  "blocks": [
+    {
+      "block_id": "b01",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            108.0,
+            73.71,
+            190.81,
+            84.46
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 1,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1 Introduction"
+        }
+      ]
+    },
+    {
+      "block_id": "b02",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            108.0,
+            105.47,
+            505.74,
+            223.11
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "In the digital society nowadays, the diversity of evaluations among individuals is prevalent and manifests significant complexity. This phenomenon spans various domains such as social network interactions "
+        },
+        {
+          "t": "node",
+          "ref": "c1",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[4, 17, 29]"
+        },
+        {
+          "t": "text",
+          "v": ", personalized feedback in recommendation systems "
+        },
+        {
+          "t": "node",
+          "ref": "c2",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[19, 20, 21]"
+        },
+        {
+          "t": "text",
+          "v": ", and peer review in academic research "
+        },
+        {
+          "t": "node",
+          "ref": "c3",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[9, 32]"
+        },
+        {
+          "t": "text",
+          "v": ". To fully analyze such social phenomena, researchers frequently employ the signed bipartite graph model. In a signed bipartite graph, nodes are partitioned into two disjoint sets, e.g., users and commodities, or reviewers and papers. Links between these sets are represented by edges with positive or negative signs, where positive edges signify favorable connections or ratings and negative edges denote unfavorable ones. Predicting the signs of these links, known as the link sign prediction task, is a fundamental problem in signed bipartite graph research. Existing methods can generally be categorized into two types: feature-based and subgraph-based approaches."
+        }
+      ]
+    },
+    {
+      "block_id": "b03",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.64,
+            230.94,
+            505.25,
+            315.86
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Despite progress in the field "
+        },
+        {
+          "t": "node",
+          "ref": "c4",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[24, 25, 9, 32, 6]"
+        },
+        {
+          "t": "text",
+          "v": ", link sign prediction in signed bipartite graphs remains challenging. First, feature-based approaches commonly leverage balance theory to model node interactions. However, such methods often suffer from growth in space complexity as the size of the dataset increases. Furthermore, balance theory cannot model all signed graph formation patterns"
+        },
+        {
+          "t": "node",
+          "ref": "c5",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "[18]"
+        },
+        {
+          "t": "text",
+          "v": ", leading to substantial information loss. Second, subgraph-based approaches have recently emerged, extracting and encoding subgraphs for each query during training and inference. Although this strategy offers local structural advantages, it faces limitations in scalability and inference speed, which significantly restrict its applicability in large-scale scenarios."
+        }
+      ]
+    },
+    {
+      "block_id": "b04",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.69,
+            323.7,
+            504.0,
+            386.79
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "These limitations become even more pronounced in real-world scenarios, such as user preferences on e-commerce platforms and user ratings on video streaming sites, where both the number of nodes in each set and the number of edges grow to massive scales. Performing message passing and feature learning directly on the entire bipartite graph becomes infeasible, resulting in prohibitive computational costs. The scalability of current models is thus severely hindered by their high resource demands, limiting their applicability in practical, large-scale settings."
+        }
+      ]
+    },
+    {
+      "block_id": "b05",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.69,
+            394.63,
+            504.0,
+            414.09
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "To address these challenges, we propose a link sign prediction method, the SignFlow Bipartite Subgraph Network (SBSN), to accomplish the prediction task:"
+        }
+      ]
+    },
+    {
+      "block_id": "b06",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            131.41,
+            430.62,
+            505.25,
+            515.92
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "list_item",
+      "list_group_id": "lg1",
+      "list_marker": "1.",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Scalable Subgraph Training: To tackle the rapid growth of space complexities with increasing dataset size, we transform global node feature training into local subgraph feature training. Unlike traditional methods that sample k-hop neighbors of nodes u and v separately, our subgraph sampling ensures each node lies on a simple path connecting u and v, greatly improving information efficiency. By leveraging the properties of bipartite graphs, our subgraph sampling strategy establishes a topological structure to facilitate subsequent subgraph feature learning. Such a subgraph training design ensures that the space complexity of our model scales sublinearly with the size of the dataset."
+        }
+      ]
+    },
+    {
+      "block_id": "b07",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            131.41,
+            532.06,
+            505.65,
+            595.55
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "list_item",
+      "list_group_id": "lg1",
+      "list_marker": "2.",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Directed SignFlow Passing: To effectively capture the structural information of subgraphs, we propose the SignFlow Aggregator within SBSN. This module aggregates all path information connecting source nodes and target nodes within the topological subgraph, enabling comprehensive structural representation. The edge-feature-based SignFlow Aggregator further enriches the subgraph representation, surpassing node-feature-based methods such as GCN in information richness."
+        }
+      ]
+    },
+    {
+      "block_id": "b08",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            131.41,
+            611.68,
+            505.25,
+            664.26
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "list_item",
+      "list_group_id": "lg1",
+      "list_marker": "3.",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Feature Distillation for Efficient Inference: To overcome the inference inefficiencies of subgraph-based models compared to feature-based models, we introduce a node feature distillation module. This additional training step distills subgraph features into node features, allowing our model to achieve better inference efficiency. Also, node features serve a broad range of downstream tasks, including node clustering and node classification."
+        }
+      ]
+    },
+    {
+      "block_id": "b09",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            131.41,
+            680.4,
+            505.66,
+            722.07
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "list_item",
+      "list_group_id": "lg1",
+      "list_marker": "4.",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Theoretical and Empirical Complexity Analysis: We provide both theoretical and empirical analyses of the model's complexity, demonstrating how computational and memory costs scale with dataset size E. Extensive experiments on medium- and large-scale datasets further validate the scalability and accuracy of our approach."
+        }
+      ]
+    }
+  ],
+  "asset_positions": [],
+  "stripped_noise": []
+}

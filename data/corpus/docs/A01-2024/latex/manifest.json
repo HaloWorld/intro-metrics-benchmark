@@ -1,0 +1,86 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A01-2024",
+  "work_id": "work:conf/sc/MarzenDJ24",
+  "version_role": "preprint",
+  "ingest_route": "latex",
+  "parser_engine": "latexml (LaTeXML version 0.8.8)",
+  "source": {
+    "kind": "arxiv_latex",
+    "main_tex": "main.tex",
+    "arxiv_revision": "2406.13881v3",
+    "pdf_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
+    "source_archive_sha256": "5b1129480568592e070d9669886a34955037ca49166054894d6fb6c5b3bc0d75",
+    "source_archive_url": "https://arxiv.org/src/2406.13881v3",
+    "url": "https://arxiv.org/pdf/2406.13881v3",
+    "input_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
+    "source_role": "author_preprint"
+  },
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 562,
+    "baseline_word_count": 581,
+    "word_ratio": 0.967,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 5,
+      "list_item": 5,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 1,
+      "equations": 1,
+      "crossrefs": 7,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": []
+    }
+  },
+  "content_sha256": "ad8c81ee89bcc4d2877fe096dad718884252b66962e46117cef2116c129949e7",
+  "intro_md_sha256": "f9682fb59ed910e276a201297eccf62fac2f3b18f0e605428c11e697014e4d38",
+  "work": {
+    "title": "Static Generation of Efficient OpenMP Offload Data Mappings.",
+    "authors": [
+      "Luke Marzen",
+      "Akash Dutta",
+      "Ali Jannesari"
+    ],
+    "year": 2024,
+    "venue": "SC",
+    "venue_series": "conf/sc",
+    "area": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "work_id": "work:conf/sc/MarzenDJ24",
+    "external_ids": {
+      "dblp_key": "conf/sc/MarzenDJ24",
+      "doi": "10.1109/SC41406.2024.00041",
+      "arxiv": "2406.13881"
+    }
+  },
+  "version_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
+  "extraction_id": "A01-2024/latex",
+  "split": "stratified_dev",
+  "parent_doc_id": null,
+  "registered_mentions": [],
+  "file_sha256": {
+    "content.json": "5f6444bd3244efb8ee89c175cce8b9f43da2d0281a9590dd4d450b2a06afe04e",
+    "intro.md": "f9682fb59ed910e276a201297eccf62fac2f3b18f0e605428c11e697014e4d38",
+    "nodes/citations.json": "f614a59e448b0cffc71c033942019c1ee0cc894ef7d397060370c90e6aafa7ca",
+    "nodes/crossrefs.json": "f21a44900497701e06c0cd765a108883c18efd14139c665bed44320ceb4d93c4",
+    "nodes/equations.json": "3d597b03696805be85be069ef7120ffe3037c96e81440f9d89a31e500c77a671",
+    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prose_lines.txt": "ef299c4eb09d09ba38d9fc22f510960994078f914f422c9b19a9f379cbac732c"
+  },
+  "ir_sha256": "0d9fc8a6f13e31bba5ff6ec4ead2b074afd6459c3ad13039fd41f5b7ea7dd3f7"
+}

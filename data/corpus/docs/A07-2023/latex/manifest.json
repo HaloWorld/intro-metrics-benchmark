@@ -1,0 +1,92 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A07-2023",
+  "work_id": "work:conf/siggraph/ParaGMW23",
+  "version_role": "preprint",
+  "ingest_route": "latex",
+  "parser_engine": "latexml (LaTeXML version 0.8.8)",
+  "source": {
+    "kind": "arxiv_latex",
+    "main_tex": "main.tex",
+    "arxiv_revision": "2205.14657v1",
+    "pdf_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+    "source_archive_sha256": "8aa60b9c2fb06d99c7d291a6240cc76b14e22ea5de59900819332bcfee4d944e",
+    "source_archive_url": "https://arxiv.org/src/2205.14657v1",
+    "url": "https://arxiv.org/pdf/2205.14657v1",
+    "input_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+    "source_role": "author_preprint"
+  },
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 662,
+    "baseline_word_count": 750,
+    "word_ratio": 0.883,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 6,
+      "list_item": 0,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 4,
+      "equations": 0,
+      "crossrefs": 0,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 1,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": []
+    }
+  },
+  "content_sha256": "2e1ddb4c7e34aa67f0932188b01f2a1730926f901efd27639713928dec8ebae6",
+  "intro_md_sha256": "b5f34d1e5a846ed84205f484b416d73c2030b381e57fcefd2c5c5bb39bce2724",
+  "work": {
+    "title": "COFS: COntrollable Furniture layout Synthesis.",
+    "authors": [
+      "Wamiq Reyaz Para",
+      "Paul Guerrero 0001",
+      "Niloy J. Mitra",
+      "Peter Wonka"
+    ],
+    "year": 2023,
+    "venue": "SIGGRAPH",
+    "venue_series": "conf/siggraph",
+    "area": "计算机图形学与多媒体",
+    "rank": "A",
+    "work_id": "work:conf/siggraph/ParaGMW23",
+    "external_ids": {
+      "dblp_key": "conf/siggraph/ParaGMW23",
+      "doi": "10.1145/3588432.3591561",
+      "arxiv": "2205.14657"
+    }
+  },
+  "version_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+  "extraction_id": "A07-2023/latex",
+  "split": "stratified_dev",
+  "parent_doc_id": null,
+  "registered_mentions": [
+    "table:1"
+  ],
+  "file_sha256": {
+    "content.json": "0a3897eeb4ee16da586d18d3aedc135739a534c4ccd6b3267d7431331d3a79f6",
+    "intro.md": "b5f34d1e5a846ed84205f484b416d73c2030b381e57fcefd2c5c5bb39bce2724",
+    "nodes/citations.json": "a5a30f0d084b4f2fb43b967eeae5a1a84ee8cadf868cdec46b501f3bb6a0f143",
+    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prose_lines.txt": "90537570d6d2bd2c8051d01288a4d581ddd707404d33739d202986918de26d4e",
+    "tables/table_1.json": "71fecd0dc9fc8ef8a9535636f1cf0d7b7649a4e6efc264348e0c4df6a8b5135d",
+    "tables/table_1.md": "dc7928f6baaea723694e64b44ec69b6aa6642121b1740042ad5ec0e2ff18b50e",
+    "tables/table_1.png": "df364601ae025910fe02e37a29924dc30ed939e3b04de0c3eac52189b6826e5b"
+  },
+  "ir_sha256": "cadd2d7eb1bc55c76ab761c807621a6700b107ef364c6b4482089d610c2e2108"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "r1",
+    "ref_type": "figure",
+    "number": "1",
+    "labelref": "LABEL:fig:traditional_vs_neural_rendering",
+    "surface": "Fig. 1",
+    "target_id": "fig_1"
+  },
+  {
+    "id": "r2",
+    "ref_type": "section",
+    "number": "II",
+    "labelref": "LABEL:sec:preliminaries",
+    "surface": "Sec. II",
+    "target_id": null
+  },
+  {
+    "id": "r3",
+    "ref_type": "section",
+    "number": "III",
+    "labelref": "LABEL:sec:benchmark",
+    "surface": "Sec. III",
+    "target_id": null
+  }
+]

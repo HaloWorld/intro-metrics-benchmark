@@ -1,0 +1,28 @@
+{
+  "id": "fig_1",
+  "number": "1",
+  "labels": [
+    "LABEL:fig:traditional_vs_neural_rendering"
+  ],
+  "caption": "Figure 1: Illustrating the impact of neural rendering: (a) demonstrates how neural rendering facilitates the creation of photo-realistic images with reduced manual input compared to traditional rendering; and (b) highlights examples of various applications that can significantly benefit from neural rendering.",
+  "subcaptions": [
+    "(a) Neural rendering [103, 102] incorporates neural networks into rendering pipelines to learn the physical parameters through gradient descents, alleviating the necessity of extensive manual inputs by 3D artists and enabling the generation of photo-realistic images.",
+    "(b) Examples of typical application scenarios of neural rendering [64, 79, 96, 115, 60, 28, 116, 57, 61, 55, 94, 65, 34]."
+  ],
+  "source_graphics": [
+    "figures/1-Introduction/neural_rendering_v3.pdf",
+    "figures/1-Introduction/neural_rendering_applications.pdf"
+  ],
+  "page": 1,
+  "bbox": [
+    309,
+    175,
+    566,
+    461
+  ],
+  "png_relpath": "figures/fig_1.png",
+  "png_sha256": "a875ff8c66d8578b014818ccfcffdfc6a14a07a5cb9349f28914444ba4c28b77",
+  "origin": "reviewed_same_version_pdf_crop",
+  "placement": "in_intro_source",
+  "coord_origin": "top-left"
+}

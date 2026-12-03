@@ -1,0 +1,87 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A01-2023",
+  "work_id": "work:conf/asplos/PandeyKB23",
+  "version_role": "unspecified",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "3dda1ba5a578b8403eb1cb5cb3a7c644622718ba081e042c8a9c9b6f1096a175",
+    "intro_pages": [
+      1,
+      2
+    ],
+    "url": "https://akkamath.github.io/files/ASPLOS23_SBRP.pdf",
+    "input_sha256": "3dda1ba5a578b8403eb1cb5cb3a7c644622718ba081e042c8a9c9b6f1096a175",
+    "source_role": "author_hosted_copy"
+  },
+  "native_detections_in_reviewed_regions": [],
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 1253,
+    "baseline_word_count": 1272,
+    "word_ratio": 0.985,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 18,
+      "list_item": 3,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 19,
+      "equations": 0,
+      "crossrefs": 1,
+      "footnotes": 2
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": []
+    }
+  },
+  "content_sha256": "be79db1eb8b0b90c4986f52b5e4a121fe974d12b34971bfe6c4aac76de9f39c5",
+  "intro_md_sha256": "db3ab94d6cd64cbca1bb4cf7bd6407d9ce768f77a452a049d02f903bb2220e54",
+  "work": {
+    "title": "Scoped Buffered Persistency Model for GPUs.",
+    "authors": [
+      "Shweta Pandey 0001",
+      "Aditya K. Kamath",
+      "Arkaprava Basu"
+    ],
+    "year": 2023,
+    "venue": "ASPLOS",
+    "venue_series": "conf/asplos",
+    "area": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "work_id": "work:conf/asplos/PandeyKB23",
+    "external_ids": {
+      "dblp_key": "conf/asplos/PandeyKB23",
+      "doi": "10.1145/3575693.3575749",
+      "arxiv": null
+    }
+  },
+  "version_sha256": "3dda1ba5a578b8403eb1cb5cb3a7c644622718ba081e042c8a9c9b6f1096a175",
+  "extraction_id": "A01-2023/pdf_layout",
+  "split": "stratified_dev",
+  "parent_doc_id": null,
+  "registered_mentions": [],
+  "file_sha256": {
+    "content.json": "f7f863266a2dc48f7955977a8ca75efe112ceed10b9eb4ff19ad6b1de718c72b",
+    "intro.md": "db3ab94d6cd64cbca1bb4cf7bd6407d9ce768f77a452a049d02f903bb2220e54",
+    "nodes/citations.json": "350655553f138c4c57002c7f30ad5b78b53c52dd023d56e60a47e8cf6a228b1e",
+    "nodes/crossrefs.json": "9fd9162438d1dd3964ec31abb5012e4ddfd3a8a2443a0446c6a7332f137147f9",
+    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/footnotes.json": "a2c8c7970c0d354ffd5b015bcfdd7c24c7d2ccb068b2d5b2dfb75e6c838fdb17",
+    "prose_lines.txt": "6decb7d6215605c1b86656dd6edab58a9ed3497ed82c2fea667c06931a0218dd"
+  },
+  "ir_sha256": "60f926dde836adb40bdb3e57571f0ef4f47a27a3ed741620c6ace3fdd41e5915"
+}

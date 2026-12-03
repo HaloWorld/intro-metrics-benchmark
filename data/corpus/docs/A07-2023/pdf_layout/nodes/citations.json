@@ -1,0 +1,48 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "[24]",
+    "items": [
+      {
+        "raw_label": "24"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "style": "paren",
+    "surface": "[37]",
+    "items": [
+      {
+        "raw_label": "37"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "style": "paren",
+    "surface": "[26]",
+    "items": [
+      {
+        "raw_label": "26"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "style": "paren",
+    "surface": "[30, 37, 26]",
+    "items": [
+      {
+        "raw_label": "30"
+      },
+      {
+        "raw_label": "37"
+      },
+      {
+        "raw_label": "26"
+      }
+    ]
+  }
+]

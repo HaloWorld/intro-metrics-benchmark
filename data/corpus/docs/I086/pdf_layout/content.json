@@ -1,0 +1,1890 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "I086",
+  "blocks": [
+    {
+      "block_id": "b01",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            108.3,
+            340.81,
+            205.99,
+            351.08
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 1,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1 INTRODUCTION"
+        }
+      ]
+    },
+    {
+      "block_id": "b02",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            107.67,
+            365.72,
+            505.25,
+            450.98
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "The theory of proper scoring rules is well established for elicitation of numerical information, such as the probability of a random state "
+        },
+        {
+          "t": "node",
+          "ref": "c1",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(McCarthy, 1956; Savage, 1971)"
+        },
+        {
+          "t": "text",
+          "v": ", the mean of a distribution "
+        },
+        {
+          "t": "node",
+          "ref": "c2",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Abernethy & Frongillo, 2012)"
+        },
+        {
+          "t": "text",
+          "v": ", and is widely used in practice "
+        },
+        {
+          "t": "node",
+          "ref": "c3",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Danz et al., 2022; Hossain & Okui, 2013; M ̈obius et al., 2022)"
+        },
+        {
+          "t": "text",
+          "v": ". Proper scoring rules score the quality of a probabilistic prediction by comparing to the ground truth random state. By scoring a strategic agent, proper scoring rules are mechanisms that incentivize truthful prediction. Information Elicitation is an important area of research that has recent practical importance due to the reliance of data-driven algorithms and AI systems on high-quality input."
+        }
+      ]
+    },
+    {
+      "block_id": "b03",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            107.67,
+            459.37,
+            504.0,
+            511.75
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "For example, in peer grading, students report predictions about their peers' homework correctness (the random state). The instructor spot-checks homework submissions and reveals the ground truth correctness. The student's prediction is then scored in comparison to the ground truth. A scoring rule is proper (a.k.a. truthful) if, from the peer's perspective, truthfully reporting her belief about the correctness maximizes expected score."
+        }
+      ]
+    },
+    {
+      "block_id": "b04",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            107.69,
+            520.14,
+            505.25,
+            605.4
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "The recent development of large language models (LLM) has enabled the evaluation of textual information. Textual reports can encode richer information than numerical predictions. For peer grading, answering open-ended review questions facilitates the students' learning process better than checking pre-specified numerical rubrics. One approach to incentivize high-quality textual review from students is to score peer reviews by querying LLM to compare student reviews with the ground truth instructor review. Moreover, studies on language-model-generated evaluation systems, i.e., LLM-as-Judge "
+        },
+        {
+          "t": "node",
+          "ref": "c4",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Zheng et al., 2023; Fu et al., 2024)"
+        },
+        {
+          "t": "text",
+          "v": ", have demonstrated that language models often align closely with human judgments when scoring text quality."
+        }
+      ]
+    },
+    {
+      "block_id": "b05",
+      "source_spans": [
+        {
+          "page": 1,
+          "bbox": [
+            108.0,
+            613.79,
+            505.24,
+            731.93
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Language-model-generated evaluations offer scalability but, unfortunately, lack provable guarantees such as truthfulness, leaving them vulnerable to strategic manipulation. For example, when language models score peer reviews, fabricated comments may receive a higher expected score "
+        },
+        {
+          "t": "node",
+          "ref": "c5",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Wu & Hartline, 2024)"
+        },
+        {
+          "t": "text",
+          "v": ". To address this issue, "
+        },
+        {
+          "t": "node",
+          "ref": "c6",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": " propose a reduction from textual elicitation problem to numerical elicitation problem. "
+        },
+        {
+          "t": "node",
+          "ref": "c7",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": " views a language model as an oracle accepting summarization and question-answering queries, where summarization identifies a scoring rubric with states for elicitation, and question-answering maps text to numerical reports and states. By implementing any numerical scoring rule over the identified space of rubrics, the scoring mechanism inherits provable properness when the language oracle is perfect and achieves adversarial robustness when the language oracle has errors. However, the scoring rules might not be aligned with preferences."
+        }
+      ]
+    },
+    {
+      "block_id": "b06",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.69,
+            85.34,
+            505.75,
+            159.64
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "The goal of our paper is to align a provably proper textual proper scoring rule with preferences, e.g. human preferences. With the reduction framework in "
+        },
+        {
+          "t": "node",
+          "ref": "c8",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": ", we optimize proper scoring rules to align with an exogenously given score that reflects a preference or a scoring rubric. For the peer grading application, we align the scoring rule to two reference scores: 1) the instructor score of peer reviews, and 2) the LLM-Judge score, by quering LLM to compare a peer review with the ground truth. While neither of these reference scores are proper, our optimization framework converts the reference scores into a proper score."
+        }
+      ]
+    },
+    {
+      "block_id": "b07",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            108.0,
+            168.03,
+            504.0,
+            231.38
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Our Aligned Scoring Rule (ASR) is simple, provably truthful, and interpretable. We minimize the Mean Squared Error (MSE) of ASR with the reference score. We optimize over the space of separate scoring rules, which applies a single-dimensional scoring rule to each summary point and averages across single-dimensional scores. The hypothesis space induces a convex optimization problem with efficient algorithms. The separate scoring rules allow us to interpret and identify the important rubric points from reference scores, by the convexity of each single-dimensional scoring rule."
+        }
+      ]
+    },
+    {
+      "block_id": "b08",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.53,
+            239.76,
+            505.25,
+            325.02
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "We evaluate our Aligned Scoring Rule (ASR) on peer grading datasets. Results show that ASR fits the reference scores effectively and outperforms baselines. We first present the result of a linear regression that predicts the reference scores from ASR. The regression is nearly the identity function, showing our ASR aligns with reference scores. Then we present the MSE and the Pearson correlation between ASR and the reference score, in comparison with baseline methods including the best constant score and the method in "
+        },
+        {
+          "t": "node",
+          "ref": "c9",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": ". Our ASR outperforms baseline methods in both metrics. Finally, we show the interpretability of ASR by a case demonstration in the appendix, where ASR identifies reasonably important and non-important rubric points for scoring."
+        }
+      ]
+    },
+    {
+      "block_id": "b09",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            108.25,
+            346.19,
+            202.46,
+            354.74
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "heading",
+      "level": 2,
+      "segments": [
+        {
+          "t": "text",
+          "v": "1.1 RELATED WORK"
+        }
+      ]
+    },
+    {
+      "block_id": "b10",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.61,
+            368.2,
+            504.67,
+            464.81
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Textual Elicitation Several recent papers design scoring mechanisms to elicit textual information from language models. "
+        },
+        {
+          "t": "node",
+          "ref": "c10",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Kimpara et al. (2023)"
+        },
+        {
+          "t": "text",
+          "v": " models LLM as a distribution that generates independent and identical (i.i.d.) textual samples. The paper designs a scoring rule that scores the distribution with access to samples, to incentivize a truthful report of the distribution, while our work directly scores the quality of a text. "
+        },
+        {
+          "t": "node",
+          "ref": "c11",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Lu et al. (2024)"
+        },
+        {
+          "t": "text",
+          "v": " designs truthful peer prediction mechanisms that score text without ground truth, by comparing the textual report of multiple peers. "
+        },
+        {
+          "t": "node",
+          "ref": "c12",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": " designs proper scoring rules that score text with ground truth. The main goal of "
+        },
+        {
+          "t": "node",
+          "ref": "c13",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Lu et al. (2024)"
+        },
+        {
+          "t": "text",
+          "v": "; "
+        },
+        {
+          "t": "node",
+          "ref": "c14",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Wu & Hartline (2024)"
+        },
+        {
+          "t": "text",
+          "v": " is truthfulness (a.k.a. properness), which does not consider optimization. On the contrary, our work optimizes over the space of proper scoring rules for alignment."
+        }
+      ]
+    },
+    {
+      "block_id": "b11",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            108.0,
+            484.24,
+            505.74,
+            558.94
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Grading with LLMs Recent work studies the use of LLMs in grading textual reports from students. "
+        },
+        {
+          "t": "node",
+          "ref": "c15",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Kwiatkowski et al. (2019)"
+        },
+        {
+          "t": "text",
+          "v": " studies grading via similarity between the vector embedding of the student report and ground truth. They show that the vector embedding approach works well for simple binary questions, but not for multiple-choice and more complex questions. "
+        },
+        {
+          "t": "node",
+          "ref": "c16",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Schneider et al. (2023)"
+        },
+        {
+          "t": "text",
+          "v": " prompts a language model to compare student reports to ground truth, which is shown to have low Pearson correlation with instructor scores. Instead of directly prompting, our approach identifies scoring rubrics and optimizes for alignment while maintaining properness, thus having more favorable results."
+        }
+      ]
+    },
+    {
+      "block_id": "b12",
+      "source_spans": [
+        {
+          "page": 2,
+          "bbox": [
+            107.67,
+            578.36,
+            505.66,
+            729.77
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Automated Mechanism Design and Differentiable Economics Automated mechanism design (AMD) is the use of computational techniques to search for good mechanisms on specific problem instances. The earliest works in this area use linear programming "
+        },
+        {
+          "t": "node",
+          "ref": "c17",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Conitzer & Sandholm, 2003a;b; Sandholm et al., 2007; Conitzer & Sandholm, 2004)"
+        },
+        {
+          "t": "text",
+          "v": "; others frame the problem in terms of learning theory, where the goal is to choose a high-performing mechanism from some class given access to samples from the type distribution (Roughgarden & Schrijvers, 2016; Morgenstern & Roughgarden, 2016; 2015; Balcan et al., 2008; Feldman et al., 2014; Hsu et al., 2016; Balcan et al., 2016; 2018b;a). A body of work sometimes called \"differentiable economics\" applies the tools of modern deep learning to learn good mechanisms, either using neural networks as general function approximators (D ̈utting et al., 2024), or using specially-designed architectures which guarantee strategyproofness in singleagent "
+        },
+        {
+          "t": "node",
+          "ref": "c18",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Shen et al., 2019; D ̈utting et al., 2024; Curry et al., 2024)"
+        },
+        {
+          "t": "text",
+          "v": " and multi-agent settings "
+        },
+        {
+          "t": "node",
+          "ref": "c19",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(Curry et al., 2022; Duan et al., 2023; Wang et al., 2024)"
+        },
+        {
+          "t": "text",
+          "v": ". Like early work on AMD, we solve a convex optimization to minimize expected loss from few samples. With more training data, applying differentiable economics' flexible function approximators is a promising future work."
+        }
+      ]
+    },
+    {
+      "block_id": "b13",
+      "source_spans": [
+        {
+          "page": 3,
+          "bbox": [
+            107.67,
+            84.95,
+            505.25,
+            203.48
+          ],
+          "coord_origin": "top-left"
+        }
+      ],
+      "type": "paragraph",
+      "segments": [
+        {
+          "t": "text",
+          "v": "Optimization of Scoring Rules There is an extensive literature that characterizes proper scoring rules for numerical elicitation "
+        },
+        {
+          "t": "node",
+          "ref": "c20",
+          "kind": "citation",
+          "role": "paren",
+          "surface": "(McCarthy, 1956; Savage, 1971)"
+        },
+        {
+          "t": "text",
+          "v": ". Recently, a line of literature works on the optimization of scoring rules subject to normalization constraints such as boundedness. "
+        },
+        {
+          "t": "node",
+          "ref": "c21",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Li et al. (2022)"
+        },
+        {
+          "t": "text",
+          "v": " optimizes to incentivize a binary effort in peer grading, where a peer either exerts effort to refine her posterior belief or not. As a generalization, "
+        },
+        {
+          "t": "node",
+          "ref": "c22",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Hartline et al. (2023)"
+        },
+        {
+          "t": "text",
+          "v": " considers incentivizing a multi-dimensional effort. Our paper adopts the computation framework of the optimal scoring rule in "
+        },
+        {
+          "t": "node",
+          "ref": "c23",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Li et al. (2022)"
+        },
+        {
+          "t": "text",
+          "v": ". Additionally, "
+        },
+        {
+          "t": "node",
+          "ref": "c24",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Neyman et al. (2021)"
+        },
+        {
+          "t": "text",
+          "v": " incentivizes sequential and discrete effort, "
+        },
+        {
+          "t": "node",
+          "ref": "c25",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Papireddygari & Waggoner (2022)"
+        },
+        {
+          "t": "text",
+          "v": " connects proper scoring rules to contract theory, "
+        },
+        {
+          "t": "node",
+          "ref": "c26",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Chen & Yu (2021)"
+        },
+        {
+          "t": "text",
+          "v": " considers robust scoring rule design that relaxes the knowledge of the prior of the designer, and "
+        },
+        {
+          "t": "node",
+          "ref": "c27",
+          "kind": "citation",
+          "role": "integral",
+          "surface": "Chen et al. (2023)"
+        },
+        {
+          "t": "text",
+          "v": " designs optimal scoring rules in the online setting where the information structure and the cost of signals are unknown."
+        }
+      ]
+    }
+  ],
+  "asset_positions": [],
+  "stripped_noise": [
+    {
+      "kind": "footer",
+      "text": "054",
+      "page": 2,
+      "bbox": [
+        73.13,
+        81.44,
+        86.43,
+        88.93
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "055",
+      "page": 2,
+      "bbox": [
+        73.13,
+        93.4,
+        86.43,
+        100.88
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "056",
+      "page": 2,
+      "bbox": [
+        73.13,
+        105.35,
+        86.43,
+        112.84
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "057",
+      "page": 2,
+      "bbox": [
+        73.13,
+        117.31,
+        86.43,
+        124.79
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "058",
+      "page": 2,
+      "bbox": [
+        73.13,
+        129.26,
+        86.43,
+        136.75
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "059",
+      "page": 2,
+      "bbox": [
+        73.13,
+        141.22,
+        86.43,
+        148.7
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "060",
+      "page": 2,
+      "bbox": [
+        73.13,
+        153.17,
+        86.43,
+        160.66
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "061",
+      "page": 2,
+      "bbox": [
+        73.13,
+        165.13,
+        86.43,
+        172.61
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "062",
+      "page": 2,
+      "bbox": [
+        73.13,
+        177.08,
+        86.43,
+        184.57
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "063",
+      "page": 2,
+      "bbox": [
+        73.13,
+        189.04,
+        86.43,
+        196.52
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "064",
+      "page": 2,
+      "bbox": [
+        73.13,
+        200.99,
+        86.43,
+        208.48
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "065",
+      "page": 2,
+      "bbox": [
+        73.13,
+        212.95,
+        86.43,
+        220.43
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "066",
+      "page": 2,
+      "bbox": [
+        73.13,
+        224.9,
+        86.43,
+        232.39
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "067",
+      "page": 2,
+      "bbox": [
+        73.13,
+        236.86,
+        86.43,
+        244.34
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "068",
+      "page": 2,
+      "bbox": [
+        73.13,
+        248.82,
+        86.43,
+        256.3
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "069",
+      "page": 2,
+      "bbox": [
+        73.13,
+        260.77,
+        86.43,
+        268.25
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "070",
+      "page": 2,
+      "bbox": [
+        73.13,
+        272.73,
+        86.43,
+        280.21
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "071",
+      "page": 2,
+      "bbox": [
+        73.13,
+        284.68,
+        86.43,
+        292.16
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "072",
+      "page": 2,
+      "bbox": [
+        73.13,
+        296.64,
+        86.43,
+        304.12
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "073",
+      "page": 2,
+      "bbox": [
+        73.13,
+        308.59,
+        86.43,
+        316.08
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "074",
+      "page": 2,
+      "bbox": [
+        73.13,
+        320.55,
+        86.43,
+        328.03
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "075",
+      "page": 2,
+      "bbox": [
+        73.13,
+        332.5,
+        86.43,
+        339.99
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "076",
+      "page": 2,
+      "bbox": [
+        73.13,
+        344.46,
+        86.43,
+        351.94
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "077",
+      "page": 2,
+      "bbox": [
+        73.13,
+        356.41,
+        86.43,
+        363.9
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "078",
+      "page": 2,
+      "bbox": [
+        73.13,
+        368.37,
+        86.43,
+        375.85
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "079",
+      "page": 2,
+      "bbox": [
+        73.13,
+        380.32,
+        86.43,
+        387.81
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "080",
+      "page": 2,
+      "bbox": [
+        73.13,
+        392.28,
+        86.43,
+        399.76
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "081",
+      "page": 2,
+      "bbox": [
+        73.13,
+        404.23,
+        86.43,
+        411.72
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "082",
+      "page": 2,
+      "bbox": [
+        73.13,
+        416.19,
+        86.43,
+        423.67
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "083",
+      "page": 2,
+      "bbox": [
+        73.13,
+        428.14,
+        86.43,
+        435.63
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "084",
+      "page": 2,
+      "bbox": [
+        73.13,
+        440.1,
+        86.43,
+        447.58
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "085",
+      "page": 2,
+      "bbox": [
+        73.13,
+        452.05,
+        86.43,
+        459.54
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "086",
+      "page": 2,
+      "bbox": [
+        73.13,
+        464.01,
+        86.43,
+        471.49
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "087",
+      "page": 2,
+      "bbox": [
+        73.13,
+        475.96,
+        86.43,
+        483.45
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "088",
+      "page": 2,
+      "bbox": [
+        73.13,
+        487.92,
+        86.43,
+        495.4
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "089",
+      "page": 2,
+      "bbox": [
+        73.13,
+        499.87,
+        86.43,
+        507.36
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "090",
+      "page": 2,
+      "bbox": [
+        73.13,
+        511.83,
+        86.43,
+        519.31
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "091",
+      "page": 2,
+      "bbox": [
+        73.13,
+        523.78,
+        86.43,
+        531.27
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "092",
+      "page": 2,
+      "bbox": [
+        73.13,
+        535.74,
+        86.43,
+        543.22
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "093",
+      "page": 2,
+      "bbox": [
+        73.13,
+        547.69,
+        86.43,
+        555.18
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "094",
+      "page": 2,
+      "bbox": [
+        73.13,
+        559.65,
+        86.43,
+        567.13
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "095",
+      "page": 2,
+      "bbox": [
+        73.13,
+        571.6,
+        86.43,
+        579.09
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "096",
+      "page": 2,
+      "bbox": [
+        73.13,
+        583.56,
+        86.43,
+        591.04
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "097",
+      "page": 2,
+      "bbox": [
+        73.13,
+        595.52,
+        86.43,
+        603.0
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "098",
+      "page": 2,
+      "bbox": [
+        73.13,
+        607.47,
+        86.43,
+        614.95
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "099",
+      "page": 2,
+      "bbox": [
+        73.13,
+        619.43,
+        86.43,
+        626.91
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "100",
+      "page": 2,
+      "bbox": [
+        73.13,
+        631.38,
+        86.43,
+        638.86
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "101",
+      "page": 2,
+      "bbox": [
+        73.13,
+        643.34,
+        86.43,
+        650.82
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "102",
+      "page": 2,
+      "bbox": [
+        73.13,
+        655.29,
+        86.43,
+        662.78
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "103",
+      "page": 2,
+      "bbox": [
+        73.13,
+        667.25,
+        86.43,
+        674.73
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "104",
+      "page": 2,
+      "bbox": [
+        73.13,
+        679.2,
+        86.43,
+        686.69
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "105",
+      "page": 2,
+      "bbox": [
+        73.13,
+        691.16,
+        86.43,
+        698.64
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "106",
+      "page": 2,
+      "bbox": [
+        73.13,
+        703.11,
+        86.43,
+        710.6
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "107",
+      "page": 2,
+      "bbox": [
+        73.13,
+        715.07,
+        86.43,
+        722.55
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "108",
+      "page": 3,
+      "bbox": [
+        73.13,
+        81.44,
+        86.43,
+        88.93
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "109",
+      "page": 3,
+      "bbox": [
+        73.13,
+        93.4,
+        86.43,
+        100.88
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "110",
+      "page": 3,
+      "bbox": [
+        73.13,
+        105.35,
+        86.43,
+        112.84
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "111",
+      "page": 3,
+      "bbox": [
+        73.13,
+        117.31,
+        86.43,
+        124.79
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "112",
+      "page": 3,
+      "bbox": [
+        73.13,
+        129.26,
+        86.43,
+        136.75
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "113",
+      "page": 3,
+      "bbox": [
+        73.13,
+        141.22,
+        86.43,
+        148.7
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "114",
+      "page": 3,
+      "bbox": [
+        73.13,
+        153.17,
+        86.43,
+        160.66
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "115",
+      "page": 3,
+      "bbox": [
+        73.13,
+        165.13,
+        86.43,
+        172.61
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "116",
+      "page": 3,
+      "bbox": [
+        73.13,
+        177.08,
+        86.43,
+        184.57
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "117",
+      "page": 3,
+      "bbox": [
+        73.13,
+        189.04,
+        86.43,
+        196.52
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "118",
+      "page": 3,
+      "bbox": [
+        73.13,
+        200.99,
+        86.43,
+        208.48
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "119",
+      "page": 3,
+      "bbox": [
+        73.13,
+        212.95,
+        86.43,
+        220.43
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "120",
+      "page": 3,
+      "bbox": [
+        73.13,
+        224.9,
+        86.43,
+        232.39
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "121",
+      "page": 3,
+      "bbox": [
+        73.13,
+        236.86,
+        86.43,
+        244.34
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "122",
+      "page": 3,
+      "bbox": [
+        73.13,
+        248.82,
+        86.43,
+        256.3
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "123",
+      "page": 3,
+      "bbox": [
+        73.13,
+        260.77,
+        86.43,
+        268.25
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "124",
+      "page": 3,
+      "bbox": [
+        73.13,
+        272.73,
+        86.43,
+        280.21
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "125",
+      "page": 3,
+      "bbox": [
+        73.13,
+        284.68,
+        86.43,
+        292.16
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "126",
+      "page": 3,
+      "bbox": [
+        73.13,
+        296.64,
+        86.43,
+        304.12
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "127",
+      "page": 3,
+      "bbox": [
+        73.13,
+        308.59,
+        86.43,
+        316.08
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "128",
+      "page": 3,
+      "bbox": [
+        73.13,
+        320.55,
+        86.43,
+        328.03
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "129",
+      "page": 3,
+      "bbox": [
+        73.13,
+        332.5,
+        86.43,
+        339.99
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "130",
+      "page": 3,
+      "bbox": [
+        73.13,
+        344.46,
+        86.43,
+        351.94
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "131",
+      "page": 3,
+      "bbox": [
+        73.13,
+        356.41,
+        86.43,
+        363.9
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "132",
+      "page": 3,
+      "bbox": [
+        73.13,
+        368.37,
+        86.43,
+        375.85
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "133",
+      "page": 3,
+      "bbox": [
+        73.13,
+        380.32,
+        86.43,
+        387.81
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "134",
+      "page": 3,
+      "bbox": [
+        73.13,
+        392.28,
+        86.43,
+        399.76
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "135",
+      "page": 3,
+      "bbox": [
+        73.13,
+        404.23,
+        86.43,
+        411.72
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "136",
+      "page": 3,
+      "bbox": [
+        73.13,
+        416.19,
+        86.43,
+        423.67
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "137",
+      "page": 3,
+      "bbox": [
+        73.13,
+        428.14,
+        86.43,
+        435.63
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "138",
+      "page": 3,
+      "bbox": [
+        73.13,
+        440.1,
+        86.43,
+        447.58
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "139",
+      "page": 3,
+      "bbox": [
+        73.13,
+        452.05,
+        86.43,
+        459.54
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "140",
+      "page": 3,
+      "bbox": [
+        73.13,
+        464.01,
+        86.43,
+        471.49
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "141",
+      "page": 3,
+      "bbox": [
+        73.13,
+        475.96,
+        86.43,
+        483.45
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "142",
+      "page": 3,
+      "bbox": [
+        73.13,
+        487.92,
+        86.43,
+        495.4
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "143",
+      "page": 3,
+      "bbox": [
+        73.13,
+        499.87,
+        86.43,
+        507.36
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "144",
+      "page": 3,
+      "bbox": [
+        73.13,
+        511.83,
+        86.43,
+        519.31
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "145",
+      "page": 3,
+      "bbox": [
+        73.13,
+        523.78,
+        86.43,
+        531.27
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "146",
+      "page": 3,
+      "bbox": [
+        73.13,
+        535.74,
+        86.43,
+        543.22
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "147",
+      "page": 3,
+      "bbox": [
+        73.13,
+        547.69,
+        86.43,
+        555.18
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "148",
+      "page": 3,
+      "bbox": [
+        73.13,
+        559.65,
+        86.43,
+        567.13
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "149",
+      "page": 3,
+      "bbox": [
+        73.13,
+        571.6,
+        86.43,
+        579.09
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "150",
+      "page": 3,
+      "bbox": [
+        73.13,
+        583.56,
+        86.43,
+        591.04
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "151",
+      "page": 3,
+      "bbox": [
+        73.13,
+        595.52,
+        86.43,
+        603.0
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "152",
+      "page": 3,
+      "bbox": [
+        73.13,
+        607.47,
+        86.43,
+        614.95
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "153",
+      "page": 3,
+      "bbox": [
+        73.13,
+        619.43,
+        86.43,
+        626.91
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "154",
+      "page": 3,
+      "bbox": [
+        73.13,
+        631.38,
+        86.43,
+        638.86
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "155",
+      "page": 3,
+      "bbox": [
+        73.13,
+        643.34,
+        86.43,
+        650.82
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "156",
+      "page": 3,
+      "bbox": [
+        73.13,
+        655.29,
+        86.43,
+        662.78
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "157",
+      "page": 3,
+      "bbox": [
+        73.13,
+        667.25,
+        86.43,
+        674.73
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "158",
+      "page": 3,
+      "bbox": [
+        73.13,
+        679.2,
+        86.43,
+        686.69
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "159",
+      "page": 3,
+      "bbox": [
+        73.13,
+        691.16,
+        86.43,
+        698.64
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "160",
+      "page": 3,
+      "bbox": [
+        73.13,
+        703.11,
+        86.43,
+        710.6
+      ],
+      "coord_origin": "top-left"
+    },
+    {
+      "kind": "footer",
+      "text": "161",
+      "page": 3,
+      "bbox": [
+        73.13,
+        715.07,
+        86.43,
+        722.55
+      ],
+      "coord_origin": "top-left"
+    }
+  ]
+}

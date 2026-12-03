@@ -1,0 +1,19 @@
+{
+  "forum_id": "cCFqcrq0d8",
+  "venue": "ICLR",
+  "year": 2023,
+  "title": "A Unified Framework for Soft Threshold Pruning",
+  "archive_url": "https://huggingface.co/datasets/Daoze/ReviewRebuttal/blob/0171bacee24a9d405792a32231dabcdb3788b365/papers.zip",
+  "member": "papers/ICLR/ICLR 2023/ICLR 2023 Conference/cCFqcrq0d8/Initial_manuscript_md/Initial_manuscript.md",
+  "sha256": "808abd9f9115db28c09fcdf71231cb304e74577650fdd5b7845c48dee49709a7",
+  "start": "## 1 INTRODUCTION",
+  "next": "## 2 RELATED WORKS",
+  "excerpt_sha256": "310acda27580127f1f502f112f059ee2748c2b92baa52ae8eeb196723b722f2c",
+  "source_first_line": 11,
+  "review": {
+    "note_id": "T1boEnLTKfq",
+    "url": "https://openreview.net/forum?id=cCFqcrq0d8&noteId=T1boEnLTKfq",
+    "excerpt": "- On page 2, what do the authors mean by \"the rationality of training threshold\"?"
+  },
+  "quote": "Despite STDS undertaking an abecedarian analysis on the scheduling of threshold and providing a preliminary result that the threshold scheduler acts similar to the iterative step of ISTA, many issues have not been fully addressed in previous soft threshold pruning literature, such as 1) the exact correspondence between ISTA and the manner of growing threshold, 2) the rationality of training threshold, 3) the underlying optimization problem, and 4) the way to improve existing methods without exhaustively trying different tricks for scheduling threshold."
+}

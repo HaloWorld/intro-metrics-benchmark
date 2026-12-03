@@ -1,0 +1,19 @@
+[
+  {
+    "id": "fn1",
+    "marker": "1",
+    "text": "1 Standard O⋆ and ̃O notation is used to hide polynomial and polylogarithmic factors respectively.",
+    "source_spans": [
+      {
+        "page": 2,
+        "bbox": [
+          47.2,
+          607.95,
+          363.46,
+          616.96
+        ],
+        "coord_origin": "top-left"
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "I035",
+  "work_id": "work:historical/I035",
+  "version_role": "published",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+    "intro_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "url": "https://link.springer.com/content/pdf/10.1007/s00236-023-00451-7.pdf",
+    "input_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+    "source_role": "校准"
+  },
+  "native_detections_in_reviewed_regions": [],
+  "qa": {
+    "status": "warn",
+    "schema_errors": [],
+    "warnings": [
+      "equation_text_unavailable",
+      "display_equation_is_pdf_text; check original typography"
+    ],
+    "clean_word_count": 1409,
+    "baseline_word_count": 1401,
+    "word_ratio": 1.006,
+    "block_counts": {
+      "heading": 3,
+      "paragraph": 13,
+      "list_item": 0,
+      "display_equation": 1
+    },
+    "node_counts": {
+      "citations": 48,
+      "equations": 3,
+      "crossrefs": 7,
+      "footnotes": 1
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": []
+    }
+  },
+  "content_sha256": "bf1f5783ee61b171cf3ed9c4b5b280c756d2098cee60c441b60e0214af646794",
+  "intro_md_sha256": "1db0ca9380b33a77d53c84a5fa5eca5117cef2ad9f608497aaed0ca33168f29c",
+  "work": {
+    "work_id": "work:historical/I035",
+    "title": "Approximating subset sum ratio via partition computations",
+    "authors": [],
+    "year": 2024,
+    "venue": null,
+    "venue_series": null,
+    "rank": null,
+    "area": null,
+    "external_ids": {
+      "historical_id": "I035",
+      "source_page": "https://link.springer.com/article/10.1007/s00236-023-00451-7"
+    }
+  },
+  "version_sha256": "bf1efda660266dac2aa7e5a5562a35241a792d16392729916592118872ca1d23",
+  "extraction_id": "I035/pdf_layout",
+  "split": "historical_校准",
+  "parent_doc_id": null,
+  "registered_mentions": [],
+  "file_sha256": {
+    "content.json": "4ea47a4e27129be7f328af2ca4f2a5c6ec930c03ea139f2cffe0d736381e49c6",
+    "equations/e3.png": "def6c943d11d539c1cbf072a82ecb5d03c3a86ade69ceab18a431199ecd648e5",
+    "intro.md": "1db0ca9380b33a77d53c84a5fa5eca5117cef2ad9f608497aaed0ca33168f29c",
+    "nodes/citations.json": "b77f1b4f655f0dce6080c73cc4e4a8ff1c500c9c2d14703da084f41ea269cc8a",
+    "nodes/crossrefs.json": "661e2fba6f5a8372f6054423e58505af00ed18d419d6281df941c921ec15c540",
+    "nodes/equations.json": "a998033da508e745988b98065930836ddd488b3eaaf9c70a125c11c4b1b685d5",
+    "nodes/footnotes.json": "6067850116fb3ee0cf92933cabce612c0b468e7be927093c6ec37cfeb19e7cf5",
+    "prose_lines.txt": "385490fe49c98c2282142bd39feee165f993d083c6f659130a8afbbc617f8aff"
+  },
+  "ir_sha256": "e0ecdd9db910538adeeefe3d70c0668f9c89162ad968f8e97aedc17732d5c476"
+}

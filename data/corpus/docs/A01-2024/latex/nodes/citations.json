@@ -1,0 +1,15 @@
+[
+  {
+    "id": "c1",
+    "style": "paren",
+    "surface": "[1]",
+    "macro": "ltx_citemacro_cite",
+    "items": [
+      {
+        "key": "top500",
+        "raw_label": "1",
+        "bbl_entry": "``{TOP500 List},'' Nov. 2023. [Online]. Available:"
+      }
+    ]
+  }
+]

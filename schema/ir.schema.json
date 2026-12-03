@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intro-metrics-benchmark/schemas/intro-ir-v1.json",
+  "title": "Multimodal Intro IR Schema v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "doc_id",
+    "parser_meta",
+    "layer1_structure",
+    "layer2_entities",
+    "layer3_syntax",
+    "layer4_graph"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "intro-ir-v1"
+    },
+    "doc_id": {
+      "type": "string"
+    },
+    "parser_meta": {
+      "type": "object",
+      "required": [
+        "spacy_model",
+        "proxy_strategy_version",
+        "content_sha256",
+        "model_version",
+        "spacy_version",
+        "bundle_sha256"
+      ],
+      "properties": {
+        "spacy_model": {
+          "type": "string"
+        },
+        "proxy_strategy_version": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bundle_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "layer1_structure": {
+      "type": "object",
+      "required": [
+        "blocks",
+        "sentences",
+        "assets"
+      ],
+      "properties": {
+        "blocks": {
+          "type": "array"
+        },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sid",
+              "block_id",
+              "text",
+              "char_span",
+              "source_spans"
+            ],
+            "properties": {
+              "char_span": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "assets": {
+          "type": "object",
+          "required": [
+            "tables",
+            "figures",
+            "footnotes"
+          ]
+        }
+      }
+    },
+    "layer2_entities": {
+      "type": "object",
+      "required": [
+        "citations",
+        "equations",
+        "crossrefs",
+        "quant_values",
+        "acronym_defs",
+        "method_terms"
+      ]
+    },
+    "layer3_syntax": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sid",
+          "block_id",
+          "text",
+          "tokens",
+          "noun_chunks",
+          "clauses"
+        ],
+        "properties": {
+          "sid": {
+            "type": "string"
+          },
+          "block_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "i",
+                "kind",
+                "text",
+                "lemma",
+                "pos",
+                "dep",
+                "head",
+                "char_start",
+                "char_end"
+              ]
+            }
+          },
+          "noun_chunks": {
+            "type": "array"
+          },
+          "clauses": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "layer4_graph": {
+      "type": "object",
+      "required": [
+        "edges"
+      ],
+      "properties": {
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "src",
+              "dst"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "REFERS_TO_ASSET",
+                  "DEFINES_ACRONYM",
+                  "SHARES_CITATION",
+                  "LIST_PARALLEL",
+                  "DISCOURSE_CUE",
+                  "CITE_MOD"
+                ]
+              },
+              "src": {
+                "type": "string"
+              },
+              "dst": {
+                "type": "string"
+              },
+              "meta": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

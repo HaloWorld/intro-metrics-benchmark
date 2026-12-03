@@ -1,0 +1,83 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "I086",
+  "work_id": "work:historical/I086",
+  "version_role": "unspecified",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "c1ae0a1240eb42319cc92d69ba037bb7264faf73b742449540c40eaff18146d5",
+    "intro_pages": [
+      1,
+      2,
+      3
+    ],
+    "url": "https://huggingface.co/datasets/weathon/iclr_2026/resolve/7a02654128d0ecb559ae5ef9b670dcaa564ad199/pdfs/HwyYpLxY0G.pdf",
+    "input_sha256": "c1ae0a1240eb42319cc92d69ba037bb7264faf73b742449540c40eaff18146d5",
+    "source_role": "校准"
+  },
+  "native_detections_in_reviewed_regions": [],
+  "qa": {
+    "status": "pass",
+    "schema_errors": [],
+    "warnings": [],
+    "clean_word_count": 1323,
+    "baseline_word_count": 1297,
+    "word_ratio": 1.02,
+    "block_counts": {
+      "heading": 2,
+      "paragraph": 11,
+      "list_item": 0,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 27,
+      "equations": 0,
+      "crossrefs": 0,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 0,
+      "figures": 0
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": []
+    }
+  },
+  "content_sha256": "378eb5ba364e2393592c678ea26c6a199099a2a8d0f4b97c057b879f241455a5",
+  "intro_md_sha256": "bbd743df74a77b78be3f4af434b3dd3bfd0e8d061e77a77992ea082f092a64c0",
+  "work": {
+    "work_id": "work:historical/I086",
+    "title": "Aligned Textual Scoring Rule",
+    "authors": [],
+    "year": 2026,
+    "venue": null,
+    "venue_series": null,
+    "rank": null,
+    "area": null,
+    "external_ids": {
+      "historical_id": "I086",
+      "source_page": "https://openreview.net/forum?id=HwyYpLxY0G"
+    }
+  },
+  "version_sha256": "c1ae0a1240eb42319cc92d69ba037bb7264faf73b742449540c40eaff18146d5",
+  "extraction_id": "I086/pdf_layout",
+  "split": "historical_校准",
+  "parent_doc_id": null,
+  "registered_mentions": [],
+  "file_sha256": {
+    "content.json": "9819c756cacfbee64410abb31d1b40018a7d0c76049a062ef1a46bbda5aab407",
+    "intro.md": "bbd743df74a77b78be3f4af434b3dd3bfd0e8d061e77a77992ea082f092a64c0",
+    "nodes/citations.json": "ea98d2ea031acca6e5a60b8e23ac089caeaac3e923827f80c9edaac8e40ac7ce",
+    "nodes/crossrefs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prose_lines.txt": "aeaac04c7bb287ced097d3be4b8af920c8da8851e822778b0dffb17bd860206a"
+  },
+  "ir_sha256": "f14b1d6f5b42573e9aaa700a3792450fdcd5a1ff13869be33e2974ed861df0a2"
+}

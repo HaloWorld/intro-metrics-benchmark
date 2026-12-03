@@ -1,0 +1,19 @@
+{
+  "id": "fig_1",
+  "number": "1",
+  "caption": "Fig. 1. Illustrating the impact of neural rendering: (a) demonstrates how neural rendering facilitates the creation of photo-realistic images with reduced manual input compared to traditional rendering; and (b) highlights examples of various applications that can significantly benefit from neural rendering.",
+  "placement": "in_intro_source",
+  "extraction": "reviewed_crop_only",
+  "subcaptions": [],
+  "page": 1,
+  "bbox": [
+    309,
+    175,
+    566,
+    461
+  ],
+  "coord_origin": "top-left",
+  "png_relpath": "figures/fig_1.png",
+  "png_sha256": "a875ff8c66d8578b014818ccfcffdfc6a14a07a5cb9349f28914444ba4c28b77",
+  "origin": "reviewed_same_version_pdf_crop"
+}

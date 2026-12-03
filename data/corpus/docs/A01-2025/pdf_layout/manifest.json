@@ -1,0 +1,159 @@
+{
+  "schema_version": "bundle-v1",
+  "doc_id": "A01-2025",
+  "work_id": "work:conf/hpca/LiLJZL25",
+  "version_role": "preprint",
+  "ingest_route": "pdf_layout",
+  "parser_engine": "docling-2.156.0",
+  "source": {
+    "kind": "pdf",
+    "pdf_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+    "intro_pages": [
+      1,
+      2
+    ],
+    "url": "https://arxiv.org/pdf/2503.23644v1",
+    "input_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+    "source_role": "author_preprint"
+  },
+  "native_detections_in_reviewed_regions": [
+    {
+      "observed": "figure",
+      "page": 1,
+      "bbox": [
+        312.98,
+        181.66,
+        562.25,
+        247.29
+      ],
+      "matched_region": "fig_1"
+    },
+    {
+      "observed": "figure",
+      "page": 1,
+      "bbox": [
+        312.03,
+        303.19,
+        392.96,
+        384.99
+      ],
+      "matched_region": "fig_1"
+    },
+    {
+      "observed": "figure",
+      "page": 1,
+      "bbox": [
+        396.35,
+        303.33,
+        478.06,
+        384.73
+      ],
+      "matched_region": "fig_1"
+    },
+    {
+      "observed": "figure",
+      "page": 1,
+      "bbox": [
+        480.64,
+        303.17,
+        563.12,
+        384.76
+      ],
+      "matched_region": "fig_1"
+    },
+    {
+      "observed": "table",
+      "page": 3,
+      "bbox": [
+        51.11,
+        119.66,
+        560.45,
+        268.87
+      ],
+      "matched_region": "table_I"
+    }
+  ],
+  "qa": {
+    "status": "warn",
+    "schema_errors": [],
+    "warnings": [
+      "source_page_checks_need_review",
+      "native_cells_reassigned_from_reviewed_pdf_region"
+    ],
+    "clean_word_count": 782,
+    "baseline_word_count": 919,
+    "word_ratio": 0.851,
+    "block_counts": {
+      "heading": 1,
+      "paragraph": 5,
+      "list_item": 4,
+      "display_equation": 0
+    },
+    "node_counts": {
+      "citations": 45,
+      "equations": 0,
+      "crossrefs": 3,
+      "footnotes": 0
+    },
+    "asset_counts": {
+      "tables": 1,
+      "figures": 1
+    },
+    "broken_starts": [],
+    "source_page_checks": {
+      "missing_or_out_of_order": [],
+      "unexpected_prose": [],
+      "missing_assets": [],
+      "unexpected_assets": [],
+      "inline_equation_nodes": {
+        "expected": 4,
+        "observed": 0
+      }
+    }
+  },
+  "content_sha256": "8fb0f493ca7941c232a12a99cbffcf1aa7ff883c1630159fd55f01665d66d16b",
+  "intro_md_sha256": "081dec6c641599af6d8a029323b34c3ebf9aef8a3c48dfe0545138cb415c23e0",
+  "work": {
+    "title": "Uni-Render: A Unified Accelerator for Real-Time Rendering Across Diverse Neural Renderers.",
+    "authors": [
+      "Chaojian Li",
+      "Sixu Li",
+      "Linrui Jiang",
+      "Jingqun Zhang",
+      "Yingyan Celine Lin"
+    ],
+    "year": 2025,
+    "venue": "HPCA",
+    "venue_series": "conf/hpca",
+    "area": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "work_id": "work:conf/hpca/LiLJZL25",
+    "external_ids": {
+      "dblp_key": "conf/hpca/LiLJZL25",
+      "doi": "10.1109/HPCA61900.2025.00029",
+      "arxiv": "2503.23644"
+    }
+  },
+  "version_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+  "extraction_id": "A01-2025/pdf_layout",
+  "split": "stratified_dev",
+  "parent_doc_id": null,
+  "registered_mentions": [
+    "figure:1"
+  ],
+  "file_sha256": {
+    "content.json": "9d4960df5468ab82659abfcd3a13653a80cf2697495d3e90b240eff0682a3d2b",
+    "figures/fig_1.json": "16a0810c01c96589bdf1f5b24139ce2720e154ffb58ffd35ac613950ae00e715",
+    "figures/fig_1.png": "a875ff8c66d8578b014818ccfcffdfc6a14a07a5cb9349f28914444ba4c28b77",
+    "intro.md": "081dec6c641599af6d8a029323b34c3ebf9aef8a3c48dfe0545138cb415c23e0",
+    "nodes/citations.json": "fa710950517bb737fa162b0a8a2aa6f5a5c99a7ac322321159693b68f7efa2cd",
+    "nodes/crossrefs.json": "1972c20f5e0a4848167038c9efe9fba0c29fef500796b0cd8f90b5b33e242bb4",
+    "nodes/equations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "nodes/footnotes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prose_lines.txt": "f2c9dd0f0df7334ecd0bb3f7001ba2fd1edae89780c7523675bc35a02c518adc",
+    "tables/table_I.json": "5b5faebca4e88fbfd02f01ae194abbf6189ffb2b77c81b2bc0721350493b0058",
+    "tables/table_I.md": "f6f4c9848c6a3210b0a2ce23d6649440aab2a29937fe25bacda29d32df9feb74",
+    "tables/table_I.png": "c1799b39f204e7ecf67c3cfef3e52c8e0006f73eb7b300de2dc94e4505a833c9"
+  },
+  "ir_sha256": "22c40d2acca2bfc530e5ff4ee24b45eb23590319f92eac5789f5004bc615d1f9"
+}

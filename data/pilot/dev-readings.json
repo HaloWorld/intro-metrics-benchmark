@@ -1,0 +1,38 @@
+[
+  {
+    "paper": "A08-2023",
+    "lines": [
+      78,
+      81
+    ],
+    "start": "We propose MixPHM",
+    "end": "low-resource VQA.",
+    "predicate": "outperforms",
+    "should_prompt": false,
+    "reason": "同一项低资源 VQA 比较明确指向完整微调。"
+  },
+  {
+    "paper": "B07-2024",
+    "lines": [
+      67,
+      72
+    ],
+    "start": "Experimental results",
+    "end": "respectively.",
+    "predicate": "outperforming",
+    "should_prompt": true,
+    "reason": "两个数据集和增幅都写明了，原句仍只说最先进模型，读者无法逐项认出对手。"
+  },
+  {
+    "paper": "B08-2024",
+    "lines": [
+      65,
+      69
+    ],
+    "start": "Exo2Ego surpasses",
+    "end": "to new actions.",
+    "predicate": "surpasses",
+    "should_prompt": false,
+    "reason": "对手按模型类别展开，每一类后面都给了对应引文。"
+  }
+]
