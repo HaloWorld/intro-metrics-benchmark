@@ -27,6 +27,26 @@ def title_key(s):
 def records(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
+def verify_reviewed_columns(layout):
+    reviewed = json.loads((DATA / "dev-columns.json").read_text(encoding="utf-8"))
+    for paper_id, review in reviewed.items():
+        paper = layout[paper_id]
+        require(paper["source_sha256"] == review["source_sha256"], f"{paper_id}: column review is for a different PDF")
+        lines = iter(paper["lines"])
+        for column in review["columns"]:
+            x0, y0, x1, y1 = column["bbox"]
+            last_top = y0
+            for _ in range(column["line_count"]):
+                line = next(lines, None)
+                require(line is not None, f"{paper_id}: missing lines in reviewed column")
+                page, _, (left, top, right, bottom) = line
+                require(page == column["page"] and x0 <= left <= right <= x1 and last_top <= top <= bottom <= y1,
+                        f"{paper_id}: line outside reviewed column or out of reading order")
+                last_top = top
+        require(next(lines, None) is None, f"{paper_id}: extra lines after reviewed columns")
+        text = (DATA / "dev" / (paper_id + ".txt")).read_text(encoding="utf-8").splitlines()
+        require(text[-1] == review["last_line"], f"{paper_id}: wrong end of introduction")
+
 def verify(pdf_directory=None):
     catalog = json.loads((DATA / "sampling/venues.json").read_text())
     venues = {("outside" if v["rank"] == "O" else v["rank"], v["area"] + 1, v["series"], v["venue"])
@@ -122,6 +142,7 @@ def verify(pdf_directory=None):
     for r in dev:
         require(layout[r["id"]]["source_sha256"] == r["source"]["sha256"] and
                 len(layout[r["id"]]["lines"]) == r["txt_lines_by_pdf_page"][-1][2], r["id"] + ": layout mismatch")
+    verify_reviewed_columns(layout)
     decisions = records(DATA / "sampling/test-draw.jsonl")
     accepted = Counter((row["cell"], row["position"], row["dblp_key"]) for row in decisions if row["result"] == "accepted")
     expected = Counter((r["id"][2:-3], r["draw_position"], r["dblp_key"]) for r in split_rows["test"])
