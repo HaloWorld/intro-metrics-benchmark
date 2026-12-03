@@ -1,6 +1,7 @@
 """Replayable versioned introduction extraction. Run python -m pipeline.cli --help."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -8,6 +9,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+from xml.etree.ElementTree import ParseError
 
 from . import corpus, sources
 from .models import render_intro_md, run_bundle_qa, write_bundle
@@ -179,6 +181,8 @@ def ingest(spec, route, args, engines):
                     spec["path"] if spec["kind"] == "pdf_layout" else None,
                     spec.get("baseline_words"),
                 )
+                if m["qa"]["status"] == "fail":
+                    raise ValueError("LaTeX bundle failed QA: " + str(m["qa"]["schema_errors"][:2]))
                 m["source"].update(
                     source_archive_sha256=sources.digest(archive),
                     source_archive_url=archive_url,
@@ -187,7 +191,9 @@ def ingest(spec, route, args, engines):
                     m["source"].update(kind="native_latex", pdf_sha256=None)
             except (
                 OSError,
+                EOFError,
                 tarfile.TarError,
+                ParseError,
                 ValueError,
                 subprocess.SubprocessError,
             ) as err:
@@ -301,12 +307,24 @@ def select_route(spec, requested):
     return requested
 
 
+def log_failure(args, doc_id, route, error):
+    args.corpus.mkdir(parents=True, exist_ok=True)
+    record = dict(stage=args.cmd, doc_id=doc_id, route=route,
+                  error=f"{type(error).__name__}: {error}")
+    with (args.corpus / "failures.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+    print(doc_id, route, record["error"], file=sys.stderr, flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     def command(name):
         p = sub.add_parser(name)
+        if name in ("ingest", "build-ir"):
+            p.add_argument("--continue-on-error", action="store_true",
+                           help="log individual failures, finish the batch, then exit nonzero")
         p.add_argument(
             "--corpus",
             type=Path,
@@ -357,6 +375,7 @@ def main(argv=None):
     p.add_argument("doc_id")
     p.add_argument("--route")
     args = parser.parse_args(argv)
+    failed = 0
     if args.cmd == "ingest":
         if args.corpus is None:
             args.corpus = sources.DATA / "corpus"
@@ -367,24 +386,28 @@ def main(argv=None):
         if not specs:
             raise ValueError("empty selection")
         works_path = args.corpus / "works.jsonl"
-        works = sources.rows(works_path) if works_path.exists() else []
+        works = corpus.WorkIndex(sources.rows(works_path) if works_path.exists() else ())
         engines = {}
         updated_labels = {}
         try:
             for registered in specs:
-                with sources.materialize(registered) as spec:
-                    spec = {**spec, "work": corpus.reconcile_work(spec["work"], works)}
-                    routes = [select_route(spec, args.route)]
-                    if (
-                        args.group == "pilot"
-                        and args.route == "auto"
-                        and spec["doc_id"] in sources.DUAL
-                    ):
-                        routes.append("pdf_layout")
-                    for route in routes:
-                        eid, labels = ingest(spec, route, args, engines)
-                        updated_labels[eid] = labels
-                    works.append(spec["work"])
+                route = args.route
+                try:
+                    route = select_route(registered, route)
+                    with sources.materialize(registered) as spec:
+                        spec = {**spec, "work": corpus.reconcile_work(spec["work"], works)}
+                        routes = [route]
+                        if args.group == "pilot" and args.route == "auto" and spec["doc_id"] in sources.DUAL:
+                            routes.append("pdf_layout")
+                        for route in routes:
+                            eid, labels = ingest(spec, route, args, engines)
+                            updated_labels[eid] = labels
+                            works.add(spec["work"])
+                except Exception as err:
+                    if not args.continue_on_error:
+                        raise
+                    log_failure(args, registered["doc_id"], route, err)
+                    failed += 1
         finally:
             if updated_labels:
                 corpus.write_indexes(args.corpus, updated_labels)
@@ -428,10 +451,17 @@ def main(argv=None):
             if args.id and row["doc_id"] not in args.id:
                 continue
             for extraction in row["extractions"]:
-                build_intro_ir(
-                    args.corpus / extraction["bundle_dir"], nlp, "en_core_web_trf"
-                )
+                try:
+                    build_intro_ir(args.corpus / extraction["bundle_dir"], nlp, "en_core_web_trf")
+                except Exception as err:
+                    if not args.continue_on_error:
+                        raise
+                    log_failure(args, row["doc_id"], extraction["route"], err)
+                    failed += 1
+                    continue
                 print(extraction["extraction_id"], flush=True)
+    if failed:
+        raise ValueError(f"{failed} failed; see {args.corpus / 'failures.jsonl'}")
 
 
 if __name__ == "__main__":

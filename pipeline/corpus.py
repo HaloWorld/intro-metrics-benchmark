@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import defaultdict
 
 from .models import (
     block_plain_text,
@@ -145,12 +146,34 @@ def identity(work):
     return ids, title
 
 
+class WorkIndex:
+    def __init__(self, works=()):
+        self.by_key = defaultdict(set)
+        self.records = []
+        for work in works:
+            self.add(work)
+
+    def add(self, work):
+        ids, title = identity(work)
+        for key in [("work_id", work["work_id"]), ("title", title), *ids.items()]:
+            self.by_key[key].add(len(self.records))
+        self.records.append(work)
+
+    def candidates(self, work, ids, title):
+        matches = set()
+        for key in [("work_id", work["work_id"]), ("title", title), *ids.items()]:
+            matches.update(self.by_key.get(key, ()))
+        return (self.records[i] for i in matches)
+
+
 def reconcile_work(work, registered):
     ids, title = identity(work)
+    if not isinstance(registered, WorkIndex):
+        registered = WorkIndex(registered)
     candidates = set()
     ambiguous_title = False
     authors, year = work.get("authors"), work.get("year")
-    for candidate in registered:
+    for candidate in registered.candidates(work, ids, title):
         other, other_title = identity(candidate)
         shared = ids.keys() & other.keys()
         agree = any(ids[k] == other[k] for k in shared)
@@ -200,11 +223,12 @@ def route_priority(route):
 
 def indexes(root, updated_labels=None):
     works, documents, labels = {}, {}, []
+    identities = WorkIndex()
     for path in sorted((root / "docs").glob("*/*/manifest.json")):
         m = read(path)
         wid, key = m["work_id"], m["doc_id"]
         work = m["work"]
-        if reconcile_work(work, works.values())["work_id"] != wid:
+        if reconcile_work(work, identities)["work_id"] != wid:
             raise ValueError(f"duplicate work identity under different work IDs: {wid}")
         if wid in works:
             works[wid]["external_ids"].update(
@@ -212,6 +236,7 @@ def indexes(root, updated_labels=None):
             )
         else:
             works[wid] = {**work, "external_ids": dict(work["external_ids"])}
+        identities.add(works[wid])
         row = documents.setdefault(
             key,
             dict(
@@ -245,8 +270,11 @@ def indexes(root, updated_labels=None):
             primary_labels = annotations(directory, read(directory / "manifest.json"))
         labels.extend(primary_labels)
     slices = {}
-    for split in ("dev", "test"):
-        membership = [r["id"] for r in rows(DATA / "benchmark" / (split + ".jsonl"))]
+    dev = [r["id"] for r in rows(DATA / "benchmark/dev.jsonl")]
+    # The frozen registry reserves five numbered slots per development stratum.
+    # Materializing the slot IDs does not require opening any held-out record.
+    frozen = [f"T-{cell}-{n:02d}" for cell in dev for n in range(1, 6)]
+    for split, membership in (("dev", dev), ("test", frozen)):
         slices[f"stratified_{split}_{len(membership)}"] = dict(
             frozen=split == "test", registered_doc_ids=membership
         )

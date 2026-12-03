@@ -47,7 +47,7 @@ def verify_reviewed_columns(layout):
         text = (DATA / "dev" / (paper_id + ".txt")).read_text(encoding="utf-8").splitlines()
         require(text[-1] == review["last_line"], f"{paper_id}: wrong end of introduction")
 
-def verify(pdf_directory=None):
+def verify(pdf_directory=None, dev_only=False):
     catalog = json.loads((DATA / "sampling/venues.json").read_text())
     venues = {("outside" if v["rank"] == "O" else v["rank"], v["area"] + 1, v["series"], v["venue"])
               for v in catalog["venues"]}
@@ -60,6 +60,8 @@ def verify(pdf_directory=None):
     seen_keys, seen_text, seen_ids = set(), set(), set()
     split_rows = {}
     for split, per_cell in (("dev", 1), ("test", 5)):
+        if dev_only and split == "test":
+            continue
         rows = records(DATA / (split + ".jsonl"))
         split_rows[split] = rows
         counts = Counter()
@@ -143,6 +145,8 @@ def verify(pdf_directory=None):
         require(layout[r["id"]]["source_sha256"] == r["source"]["sha256"] and
                 len(layout[r["id"]]["lines"]) == r["txt_lines_by_pdf_page"][-1][2], r["id"] + ": layout mismatch")
     verify_reviewed_columns(layout)
+    if dev_only:
+        return split_rows
     decisions = records(DATA / "sampling/test-draw.jsonl")
     accepted = Counter((row["cell"], row["position"], row["dblp_key"]) for row in decisions if row["result"] == "accepted")
     expected = Counter((r["id"][2:-3], r["draw_position"], r["dblp_key"]) for r in split_rows["test"])
@@ -153,11 +157,15 @@ def verify(pdf_directory=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf-directory", type=Path, help="also hash the local originals, named <manifest ID>.pdf")
+    parser.add_argument("--dev-only", action="store_true", help="verify development records without opening the frozen split")
     args = parser.parse_args()
     try:
-        result = verify(args.pdf_directory)
+        result = verify(args.pdf_directory, dev_only=args.dev_only)
     except (KeyError, OSError, ValueError) as error:
         sys.exit(f"Verification failed: {error}")
     for split, rows in result.items():
         print(f"{split}: {len(rows)} verified TXT files, {len({r['venue_series'] for r in rows})} conference series")
-    print("Verified 120 strata, source/page maps, split separation, historical exclusions, and the test draw.")
+    if args.dev_only:
+        print("Verified 120 development strata, source/page maps and historical exclusions.")
+    else:
+        print("Verified 120 strata, source/page maps, split separation, historical exclusions, and the test draw.")

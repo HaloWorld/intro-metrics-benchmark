@@ -355,6 +355,10 @@ def select(ids, group=None, external=None):
         ids = PILOT
     specs = []
     for split in ("dev", "test"):
+        if group != split and not any(
+            key.startswith("T-") == (split == "test") for key in ids
+        ):
+            continue
         for row in rows(DATA / "benchmark" / (split + ".jsonl")):
             if row["id"] in ids or group == split:
                 specs.append(benchmark(row))
