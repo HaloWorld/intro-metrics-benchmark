@@ -46,9 +46,16 @@ def anchor(directory, quote):
     content = read(directory / "content.json")
     # Keep offsets into the rendered block, including when the PDF adds spacing.
     form = lambda s: re.sub(r"\s+", "", s).casefold()
-    wanted = form(quote)
     matches = []
     for block in content["blocks"]:
+        surface_quote = quote.strip()
+        marker = block.get("list_marker")
+        if marker and surface_quote.startswith(marker + " "):
+            surface_quote = surface_quote[len(marker) :].lstrip()
+        # Only hyphens at an actual line break in the source quotation may
+        # disappear in the clean reading view. Preserve numbers and punctuation.
+        parts = re.split(r"(?<=\w)-\s+(?=\w)", surface_quote)
+        wanted = re.compile("-?".join(re.escape(form(part)) for part in parts))
         text = block_plain_text(block)
         chars = []
         indices = []
@@ -58,11 +65,11 @@ def anchor(directory, quote):
                 chars.extend(folded)
                 indices.extend([i] * len(folded))
         normalized = "".join(chars)
-        start = normalized.find(wanted)
-        if start >= 0:
-            if normalized.find(wanted, start + 1) >= 0:
+        match = wanted.search(normalized)
+        if match and match.end() > match.start():
+            if wanted.search(normalized, match.start() + 1):
                 raise ValueError(f"ambiguous annotation within {block['block_id']}")
-            a, b = indices[start], indices[start + len(wanted) - 1] + 1
+            a, b = indices[match.start()], indices[match.end() - 1] + 1
             matches.append(
                 dict(
                     block_id=block["block_id"],

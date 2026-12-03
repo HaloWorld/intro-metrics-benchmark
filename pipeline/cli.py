@@ -33,6 +33,13 @@ def plaintext(spec, destination):
                 raise ValueError("registered page boundary outside archive")
             text = join_lines([(pg, i, source[i - 1]) for i in range(lo, hi + 1)]).text
             blocks.append((text, dict(page=pg, line_start=lo, line_end=hi)))
+    elif spec.get("text_ranges"):
+        # Reconstruct the archive's registered segments from the hashed manuscript.
+        # A PDF text-layer line is often only a fraction of a sentence.
+        lines = raw.splitlines()
+        for lo, hi in spec["text_ranges"]:
+            text = " ".join(line.strip() for line in lines[lo - 1 : hi])
+            blocks.append((text, dict(line=lo, end_line=hi)))
     else:
         lines = raw.splitlines()
         if spec.get("heading") and spec.get("next_heading"):
@@ -87,7 +94,7 @@ def plaintext(spec, destination):
     return m
 
 
-def ingest(spec, route, args, engines):
+def ingest(spec, route, args, engines, attempt=None):
     key = spec["doc_id"]
     if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", key):
         raise ValueError("invalid document ID")
@@ -213,6 +220,8 @@ def ingest(spec, route, args, engines):
                 shutil.rmtree(bundle)
                 bundle.mkdir()
                 route = "pdf_layout"
+                if attempt is not None:
+                    attempt.update(route=route, fallback={"from": "latex", "reason": reason})
         if route == "pdf_layout":
             from .route_pdf import ingest_pdf_intro, make_docling_converter
 
@@ -307,10 +316,15 @@ def select_route(spec, requested):
     return requested
 
 
-def log_failure(args, doc_id, route, error):
+def log_failure(args, doc_id, route, error, **details):
     args.corpus.mkdir(parents=True, exist_ok=True)
-    record = dict(stage=args.cmd, doc_id=doc_id, route=route,
-                  error=f"{type(error).__name__}: {error}")
+    record = dict(
+        stage=args.cmd,
+        doc_id=doc_id,
+        route=route,
+        error=f"{type(error).__name__}: {error}",
+        **details,
+    )
     with (args.corpus / "failures.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     print(doc_id, route, record["error"], file=sys.stderr, flush=True)
@@ -323,8 +337,11 @@ def main(argv=None):
     def command(name):
         p = sub.add_parser(name)
         if name in ("ingest", "build-ir"):
-            p.add_argument("--continue-on-error", action="store_true",
-                           help="log individual failures, finish the batch, then exit nonzero")
+            p.add_argument(
+                "--continue-on-error",
+                action="store_true",
+                help="log individual failures, finish the batch, then exit nonzero",
+            )
         p.add_argument(
             "--corpus",
             type=Path,
@@ -382,8 +399,19 @@ def main(argv=None):
             if args.group and args.group != "pilot":
                 args.corpus = sources.LOCAL / ("corpus-" + args.group)
                 print("Corpus:", args.corpus)
-        specs = sources.select(args.id, args.group, args.input)
-        if not specs:
+
+        def selection_error(doc_id, error):
+            nonlocal failed
+            log_failure(args, doc_id, args.route, error)
+            failed += 1
+
+        specs = sources.select(
+            args.id,
+            args.group,
+            args.input,
+            on_error=selection_error if args.continue_on_error else None,
+        )
+        if not specs and not failed:
             raise ValueError("empty selection")
         works_path = args.corpus / "works.jsonl"
         works = corpus.WorkIndex(sources.rows(works_path) if works_path.exists() else ())
@@ -392,21 +420,35 @@ def main(argv=None):
         try:
             for registered in specs:
                 route = args.route
+                attempt = {}
                 try:
                     route = select_route(registered, route)
                     with sources.materialize(registered) as spec:
-                        spec = {**spec, "work": corpus.reconcile_work(spec["work"], works)}
+                        spec = {
+                            **spec,
+                            "work": corpus.reconcile_work(spec["work"], works),
+                        }
                         routes = [route]
-                        if args.group == "pilot" and args.route == "auto" and spec["doc_id"] in sources.DUAL:
+                        if (
+                            args.group == "pilot"
+                            and args.route == "auto"
+                            and spec["doc_id"] in sources.DUAL
+                        ):
                             routes.append("pdf_layout")
                         for route in routes:
-                            eid, labels = ingest(spec, route, args, engines)
+                            eid, labels = ingest(spec, route, args, engines, attempt)
                             updated_labels[eid] = labels
                             works.add(spec["work"])
                 except Exception as err:
                     if not args.continue_on_error:
                         raise
-                    log_failure(args, registered["doc_id"], route, err)
+                    log_failure(
+                        args,
+                        registered["doc_id"],
+                        attempt.pop("route", route),
+                        err,
+                        **attempt,
+                    )
                     failed += 1
         finally:
             if updated_labels:
@@ -452,7 +494,9 @@ def main(argv=None):
                 continue
             for extraction in row["extractions"]:
                 try:
-                    build_intro_ir(args.corpus / extraction["bundle_dir"], nlp, "en_core_web_trf")
+                    build_intro_ir(
+                        args.corpus / extraction["bundle_dir"], nlp, "en_core_web_trf"
+                    )
                 except Exception as err:
                     if not args.continue_on_error:
                         raise

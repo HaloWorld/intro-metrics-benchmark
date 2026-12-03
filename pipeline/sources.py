@@ -234,7 +234,7 @@ def markdown_spec():
     )
 
 
-def review_archive(ids, group):
+def review_archive(ids, group, collect):
     directory = LOCAL / "historical400"
     inventory = directory / "results/manuscripts.jsonl"
     if not inventory.is_file():
@@ -242,88 +242,111 @@ def review_archive(ids, group):
             raise ValueError(
                 "the version-verified historical400 source archive is required"
             )
-        return []
-    records = []
+        return
     verified = set(read(DATA / "pilot/reviewer-ids.json"))
     reviews = {
         r["forum_id"]: r for r in rows(directory / "results/verified-pairs.jsonl")
     }
+    proofs = {}
     for row in rows(inventory):
         key = row["forum_id"]
-        if key == PILOT[-1] or not (
+        if (key == PILOT[-1] and group != "reviewer-grounded") or not (
             key in ids
             or group == "historical400"
             or group == "reviewer-grounded"
             and key in verified
         ):
             continue
-        w = dict(
-            work_id="work:openreview/" + key,
-            title=row["title"],
-            year=row["year"],
-            authors=[],
-            venue=row["venue"],
-            venue_series=OPENREVIEW_SERIES.get(row["venue"]),
-            area=None,
-            rank=None,
-            external_ids={"openreview_forum": key},
+        collect(key, archived_spec, row, directory, verified, reviews, proofs)
+
+
+def archived_spec(row, directory, verified, reviews, proofs):
+    key = row["forum_id"]
+    w = dict(
+        work_id="work:openreview/" + key,
+        title=row["title"],
+        year=row["year"],
+        authors=[],
+        venue=row["venue"],
+        venue_series=OPENREVIEW_SERIES.get(row["venue"]),
+        area=None,
+        rank=None,
+        external_ids={"openreview_forum": key},
+    )
+    spec = dict(
+        doc_id=key,
+        source_sha256=row["sha256"],
+        version_role="submitted",
+        url=row["archive_url"],
+        heading=row["start"].strip(),
+        next_heading=row["next"].strip(),
+        source_extra={"archive_member": row["member"]},
+        split="reviewer_grounded" if key in verified else "historical400",
+        work=w,
+    )
+    if key in reviews:
+        r = reviews[key]
+        spec["peer_review"] = dict(
+            quote=r["introduction"]["excerpt"],
+            review={
+                k: r["review"][k]
+                for k in (
+                    "note_id",
+                    "url",
+                    "field",
+                    "field_sha256",
+                    "start",
+                    "end",
+                    "excerpt",
+                )
+            },
         )
-        spec = dict(
-            doc_id=key,
-            source_sha256=row["sha256"],
-            version_role="submitted",
-            url=row["archive_url"],
-            heading=row["start"].strip(),
-            next_heading=row["next"].strip(),
-            source_extra={"archive_member": row["member"]},
-            split="reviewer_grounded" if key in verified else "historical400",
-            work=w,
+    if row["kind"] == "Re2_deadline_manuscript":
+        spec.update(kind="markdown", path=directory / "work/re2" / (key + ".md"))
+        return spec
+    year = row["year"]
+    fed = row["kind"] == "ICLR23_blind_record_Oct26"
+    filename = "orig-fed.json" if fed else "orig-" + str(year)[-2:] + ".json"
+    archive = directory / "work" / filename
+    if archive not in proofs:
+        proofs[archive] = read(archive)
+    segments = proofs[archive][key]["segments"]
+    if fed:
+        spec.update(
+            kind="plaintext",
+            path=directory / "work/fed-pdf-120.json",
+            archive_text_member=key,
         )
-        if key in reviews:
-            r = reviews[key]
-            spec["peer_review"] = dict(
-                quote=r["introduction"]["excerpt"],
-                review={k: r["review"][k] for k in ("note_id", "url", "excerpt")},
-            )
-        if row["kind"] == "Re2_deadline_manuscript":
-            spec.update(kind="markdown", path=directory / "work/re2" / (key + ".md"))
-        elif row["kind"] == "ICLR23_blind_record_Oct26":
+    else:
+        path = (
+            directory
+            / "work"
+            / ("earlypdf25" if year == 2025 else "earlypdf")
+            / (key + ".pdf")
+        )
+        # Most 2024 evidence uses archived full text. A matching fixed PDF is
+        # also available; its independent checksum identifies the binary input.
+        pages = sorted({b["page"] for b in segments if b.get("page")})
+        if not pages:
+            source = directory / "work/hfrows" / (key + ".jer.json")
             spec.update(
-                kind="plaintext",
-                path=directory / "work/fed-pdf-120.json",
-                archive_text_member=key,
+                kind="plaintext", path=source, archive_text_member="full_text"
             )
         else:
-            year = row["year"]
-            proof = read(directory / "work" / ("orig-" + str(year)[2:] + ".json"))[key]
-            path = (
-                directory
-                / "work"
-                / ("earlypdf25" if year == 2025 else "earlypdf")
-                / (key + ".pdf")
+            spec.update(
+                kind="pdf_layout",
+                path=path,
+                source_sha256=row["binary_sha256"],
+                intro_pages=pages,
+                url=row["fixed_pdf_url"],
+                source_extra={
+                    "archive_url": row["binary_source"],
+                    "member": row["binary_member"],
+                },
             )
-            # Most 2024 evidence uses archived full text. A matching fixed PDF is
-            # also available; its independent checksum identifies the binary input.
-            pages = sorted({b["page"] for b in proof["segments"] if b.get("page")})
-            if not pages:
-                source = directory / "work/hfrows" / (key + ".jer.json")
-                spec.update(
-                    kind="plaintext", path=source, archive_text_member="full_text"
-                )
-            else:
-                spec.update(
-                    kind="pdf_layout",
-                    path=path,
-                    source_sha256=row["binary_sha256"],
-                    intro_pages=pages,
-                    url=row["fixed_pdf_url"],
-                    source_extra={
-                        "archive_url": row["binary_source"],
-                        "member": row["binary_member"],
-                    },
-                )
-        records.append(spec)
-    return records
+    if spec["kind"] == "plaintext":
+        spec["text_ranges"] = [(s["line"], s["end_line"]) for s in segments]
+    return spec
 
 
 @contextmanager
@@ -343,17 +366,31 @@ def materialize(spec):
         yield spec
 
 
-def select(ids, group=None, external=None):
+def select(ids, group=None, external=None, on_error=None):
+    specs, selected = [], set()
+
+    def collect(key, loader, *args):
+        selected.add(key)
+        try:
+            specs.append(loader(*args))
+        except Exception as err:
+            if on_error is None:
+                raise
+            on_error(key, err)
+
     if external:
         inputs = read(external)
         if not isinstance(inputs, list):
             raise ValueError("input file must contain an array of versioned records")
+
+        def resolve(row):
+            return {**row, "path": (external.parent / row["path"]).resolve()}
+
         for row in inputs:
-            row["path"] = (external.parent / row["path"]).resolve()
-        return inputs
+            collect(row["doc_id"], resolve, row)
+        return specs
     if group == "pilot":
         ids = PILOT
-    specs = []
     for split in ("dev", "test"):
         if group != split and not any(
             key.startswith("T-") == (split == "test") for key in ids
@@ -361,7 +398,7 @@ def select(ids, group=None, external=None):
             continue
         for row in rows(DATA / "benchmark" / (split + ".jsonl")):
             if row["id"] in ids or group == split:
-                specs.append(benchmark(row))
+                collect(row["id"], benchmark, row)
     papers = read(DATA / "papers.json")
     sections, recovery = historical.sections(), read(DATA / "recovery.json")
     stats = {
@@ -370,18 +407,18 @@ def select(ids, group=None, external=None):
     }
     for row in papers:
         if row["id"] in ids or group == "historical":
-            specs.append(historical_spec(row, sections, recovery, stats))
-    if PILOT[-1] in ids or group in {"reviewer-grounded", "historical400"}:
-        specs.append(markdown_spec())
-    if group in {"historical400", "reviewer-grounded"} or set(ids) - {
-        s["doc_id"] for s in specs
-    }:
-        specs.extend(review_archive(ids, group))
-    missing = set(ids) - {s["doc_id"] for s in specs}
+            collect(row["id"], historical_spec, row, sections, recovery, stats)
+    if PILOT[-1] in ids or group == "historical400":
+        collect(PILOT[-1], markdown_spec)
+    if group in {"historical400", "reviewer-grounded"} or set(ids) - selected:
+        review_archive(ids, group, collect)
+    missing = set(ids) - selected
     if group == "historical400":
         print(f"{len(specs)} verified manuscript versions among 400 registered forums")
-    if missing:
+    if missing and on_error is None:
         raise ValueError(
             "no registered same-version input for " + ", ".join(sorted(missing))
         )
+    for key in sorted(missing):
+        on_error(key, ValueError("no registered same-version input for " + key))
     return specs

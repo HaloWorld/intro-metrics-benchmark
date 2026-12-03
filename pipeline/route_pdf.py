@@ -65,6 +65,57 @@ def _is_intro_start(text: str, expected_heading: str | None) -> bool:
     return bool(re.fullmatch(r"(?:[1i]+\.?\s*)?introduction(?:\s+and\s+.*)?", t, re.I))
 
 
+def restore_intro_column(items, page, width, expected):
+    """Docling sometimes emits the right column before the left-column abstract."""
+    middle = width / 2
+    intro = next(
+        (
+            i
+            for i, (item, spans, text) in enumerate(items)
+            if spans[0]["page"] == page
+            and spans[0]["bbox"][2] <= middle
+            and item.label in (DocItemLabel.SECTION_HEADER, DocItemLabel.TITLE)
+            and _is_intro_start(text, expected)
+        ),
+        None,
+    )
+    if intro is None:
+        return items
+    top = min(
+        (
+            s[0]["bbox"][1]
+            for _, s, t in items[: intro + 1]
+            if s[0]["page"] == page
+            and s[0]["bbox"][2] <= middle
+            and _norm_heading(t) == "abstract"
+        ),
+        default=items[intro][1][0]["bbox"][1],
+    )
+    moved = [
+        i
+        for i, (_, s, _) in enumerate(items[:intro])
+        if s[0]["page"] == page
+        and s[0]["bbox"][0] >= middle
+        and s[0]["bbox"][1] >= top - 6
+    ]
+    if not moved:
+        return items
+    end = next(
+        (
+            i
+            for i in range(intro + 1, len(items))
+            if items[i][1][0]["page"] != page or items[i][1][0]["bbox"][0] >= middle
+        ),
+        len(items),
+    )
+    displaced = set(moved)
+    return (
+        [item for i, item in enumerate(items[:end]) if i not in displaced]
+        + [items[i] for i in moved]
+        + items[end:]
+    )
+
+
 def _is_next_section(text: str, expected_next: str | None, label: Any) -> bool:
     t = text.strip()
     nt = _norm_heading(t)
@@ -349,6 +400,8 @@ def ingest_pdf_intro(
             LayoutItem(item.label.value, tuple(box), text, cap)
         )
         items.append((item, spans, text))
+    first_page = min(intro_pages)
+    items = restore_intro_column(items, first_page, doc.pages[first_page].size.width, metadata.get("heading"))
     candidates = []
     for page, page_items in layout.items():
         for group_region in panel_regions(page, page_items):
@@ -528,7 +581,12 @@ def ingest_pdf_intro(
             DocItemLabel.SECTION_HEADER,
             DocItemLabel.TEXT,
         ) and _is_next_section(text, metadata.get("next_heading"), label):
-            finished = True
+            # A page number plus the short author line can look like section 2.
+            # The registered span still has introduction text on later pages.
+            if page == max(intro_pages):
+                finished = True
+            else:
+                noise.append(dict(kind="header", text=text, **spans[0]))
             continue
         if not text and label != DocItemLabel.FORMULA:
             continue

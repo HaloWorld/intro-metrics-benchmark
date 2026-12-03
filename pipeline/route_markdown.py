@@ -382,7 +382,7 @@ def ingest_markdown_intro(
 
         # Only repair obvious mid-morpheme PDF line-wrap hyphens (e.g. reparameteriza-tion)
         s = re.sub(
-            r"\b([a-z]+(?:iza|isa|ica|ura|ola|ula|era|ora|ata|ita|ina|ona))-([a-z]{2,})\b",
+            r"\b([a-z]+(?:iza|isa|ica|ula|ita))-(tions?)\b",
             r"\1\2",
             s,
         )
@@ -433,6 +433,41 @@ def ingest_markdown_intro(
                 }
             )
 
+    # Page footnotes can follow the next section in a text export.
+    defined = {n["id"] for n in nodes["footnotes"]}
+    referenced = {
+        s["ref"]
+        for b in blocks
+        for s in b["segments"]
+        if s.get("kind") == "footnote_ref"
+    }
+    unresolved = []
+    for ref in sorted(referenced - defined):
+        marker = ref.removeprefix("fn")
+        prefix = "${}^{" + marker + "}$"
+        definitions = [
+            (i, line.strip()[len(prefix) :].strip())
+            for i, line in enumerate(lines)
+            if line.strip().startswith(prefix) and line.strip()[len(prefix) :].strip()
+        ]
+        if len(definitions) == 1:
+            i, text = definitions[0]
+            nodes["footnotes"].append(
+                dict(
+                    id=ref,
+                    marker=marker,
+                    text=text,
+                    source_line=i
+                    + metadata.get("source_extra", {}).get("source_first_line", 1),
+                )
+            )
+        else:
+            # Keep the original marker as text when no unique note is available.
+            unresolved.append(ref)
+            for b in blocks:
+                for i, seg in enumerate(b["segments"]):
+                    if seg.get("kind") == "footnote_ref" and seg["ref"] == ref:
+                        b["segments"][i] = dict(t="text", v=seg["surface"])
     content = {
         "schema_version": "bundle-v1",
         "doc_id": doc_id,
@@ -444,6 +479,12 @@ def ingest_markdown_intro(
     qa = run_bundle_qa(
         content, nodes, [], [], baseline_words, mentions=metadata.get("mentions", ())
     )
+    if unresolved:
+        qa["warnings"].append(
+            "footnote_definition_unavailable: " + ", ".join(unresolved)
+        )
+        if qa["status"] == "pass":
+            qa["status"] = "warn"
     manifest = {
         "schema_version": "bundle-v1",
         "doc_id": doc_id,
