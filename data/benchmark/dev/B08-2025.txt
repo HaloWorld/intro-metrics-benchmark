@@ -1,0 +1,144 @@
+INTRODUCTION
+Supervised learning traditionally involves access to a train-
+ing dataset whose instances are assumed to be independently
+sampled from a true data-generating distribution (Bishop,
+2006; Hastie et al., 2017). Optimizing an expected loss for
+the empirical distribution constructed from such a train-
+ing set, also known as empirical risk minimization (ERM),
+enjoys several desirable properties in relatively generic set-
+tings, including convergence to the true risk minimization
+problem as the number of training samples increases (Vap-
+nik, 1999, Chapter 2). In real-world applications, however,
+various challenges, such as data scarcity and the existence
+of adversarial attacks, lead to deteriorated out-of-sample
+performance for models trained via ERM.
+One of the key limitations of ERM, particularly as it is
+designed to minimize an expected loss for the empirical dis-
+tribution, emerges from the finite nature of data in practice.
+This leads ERM to suffer from the ‘optimism bias’, also
+known as overfitting (Murphy, 2022), or the optimizer’s
+curse (DeMiguel and Nogales, 2009; Smith and Winkler,
+2006), causing deteriorated out-of-sample performance. A
+popular approach to prevent this phenomenon, distribution-
+ally robust optimization (DRO; Delage and Ye 2010), op-
+timizes the expected loss for the worst-case distribution
+residing within a pre-specified ambiguity set.
+Another key challenge faced by ERM in practice is adver-
+sarial attacks, where an adversary perturbs the observed
+features during the testing or deployment phase (Szegedy
+et al., 2014; Goodfellow et al., 2015), also known as eva-
+sion corruption at test time (Biggio et al., 2013). For neural
+networks, the paradigm of adversarial training (AT; Madry
+et al. 2018) is thus designed to provide adversarial robust-
+ness by simulating such attacks in the training stage. Several
+successful variants of AT, specialized to different losses
+and attacks, have been proposed in the literature to achieve
+adversarial robustness without significantly reducing perfor-
+mance on training sets (Shafahi et al., 2019; Zhang et al.,
+2019; Gao et al., 2019; Pang et al., 2022). Some studies
+(Uesato et al., 2018; Carlini et al., 2019; Wu et al., 2020)
+investigate the adversarial robustness guarantees of various
+training algorithms, leading to a research direction focused
+on heuristic improvements to such models (e.g., Rade and
+Moosavi-Dezfooli 2022). Our work aligns with another re-
+cent line of research (Xing et al., 2022a; Bennouna et al.,
+2023) on adversarially robust optimization (ARO), which
+constrains ERM to guarantee an exact, pre-specified level of
+adversarial robustness while maximizing training accuracy.
+Recently, it has been observed that the two aforementioned
+notions of robustness can be at odds, as adversarially robust
+(AR) models suffer from severe overfitting (robust over-
+fitting; Raghunathan et al. 2019; Yu et al. 2022; Li and
+Spratling 2023). Indeed, it is observed that robust overfitting
+is even more severe than traditional overfitting (Rice et al.,
+2020). To this end, some works address robust overfitting by
+revisiting AT algorithms and adding adjustments for better
+generalization (Chen et al., 2020; Li and Li, 2023). In a
+recent work, Bennouna et al. (2023, Thm 3.2) decompose
+the error gap of robust overfitting into the statistical error of
+estimating the true data-generating distribution via the em-
+pirical distribution and an adversarial error resulting from
+the adversarial attacks, hence proposing the simultaneous
+adoption of DRO and ARO.
+In this work, we study logistic regression (LR) for bi-
+nary classification that is adversarially robust against ℓp-
+attacks (Croce et al., 2020). To address robust overfitting
+faced by the adversarially robust LR model, we employ a
+DRO approach where distributional ambiguity is modeled
+with the type-1 Wasserstein metric. We base our work on an
+observation that the worst-case logistic loss under adversar-
+ial attacks can be represented as a Lipschitz continuous and
+convex loss function. This allows us to use existing Wasser-
+stein DRO machinery for Lipschitz losses, and derive an
+exact reformulation of the Wasserstein DR counterpart of
+adversarially robust LR as a tractable convex problem.
+Our main contribution lies in reducing the size of the Wasser-
+stein ambiguity set in the DRO problem mentioned above, in
+order to create a less conservative problem while preserving
+the same distributional robustness guarantees. To accom-
+plish this, we draw inspiration from recent work on ARO
+that leverages auxiliary datasets (e.g., Gowal et al. 2021;
+Xing et al. 2022a) and revise our DRO problem by intersect-
+ing its ambiguity set with another ambiguity set constructed
+using an auxiliary dataset. Examples of auxiliary data in-
+clude synthetic data generated from a generative model (e.g.,
+privacy-preserving data release), data in the presence of dis-
+tributional shifts (e.g., different time periods/regions), noisy
+data (e.g., measurement errors), or out-of-domain data (e.g.,
+different source); any auxiliary dataset is viable as long as
+its instances are sampled independently from an underly-
+ing data-generating distribution whose Wasserstein distance
+to the true data-generating distribution is known or can be
+estimated. Figure 1 illustrates our framework.
+The paper unfolds as follows. In Section 2, we review re-
+lated literature on DRO and ARO, with a focus on their
+interactions. We examine the use of auxiliary data in ARO
+and the intersection of Wasserstein balls in DRO. We dis-
+cuss open questions for LR to motivate our loss function
+choice in this work. Section 3 gives preliminaries on ERM,
+ARO, and type-1 Wasserstein DRO. In Section 4, we discuss
+that the adversarial logistic loss can be reformulated as a
+Lipschitz convex function, enabling the use of Wasserstein
+PN
+Bε(PN)
+ε
+Qmix
+bP
+bP b
+Bbε(bP b
+N)
+N
+(2)
+(3)
+P0
+bε
+Figure 1: Traditional ARO optimizes the expected adversar-
+ial loss over the empirical distribution PN constructed from
+N i.i.d. samples of the (unknown) true data-generating dis-
+tribution P0. Replacing PN with a worst-case distribution in
+the ball Bε(PN ) gives us its DR counterpart. To reduce the
+size of this ball, we intersect it with another ball Bbε( bP b
+N )
+while ensuring P0 is still included with high confidence. The
+latter ball is centered at an empirical distribution bPN con-
+structed from b
+N i.i.d. samples of some auxiliary distribution
+bP. Recent works using auxiliary data in ARO propose opti-
+mizing the expected adversarial loss over a mixture Qmix
+of PN and bP b
+N ; we show that this distribution resides in
+Bε(PN ) ∩ Bbε(bP b
+N ) under some conditions.
+DRO machinery for Lipschitz losses. Our main contribution
+(cf. Figure 1) is in Section 5, where we provide an explicit
+reformulation of the distributionally and adversarially robust
+LR problem over the intersection of two Wasserstein balls,
+prove the NP-hardness of this problem, and derive a convex
+relaxation of it. Our work is mainly on optimization where
+we focus on how to solve the underlying problems upon
+cross-validating Wasserstein ball radii, however, in Sec-
+tion 6 we discuss some preliminary statistical approaches
+to set such radii. We close the paper with numerical exper-
+iments on standard benchmark datasets in Section 7. We
+borrow the standard notation in DR machine learning, which
+is elaborated on in our Appendices.

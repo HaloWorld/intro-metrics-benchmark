@@ -1,0 +1,139 @@
+I. INTRODUCTION
+Web Application Programming Interfaces (APIs) enable
+systems to communicate across a network [1], [2]. REpresen-
+tational State Transfer (REST) APIs have become the de facto
+standard for modern web applications [3]. This style enables
+clients and services to exchange information over HTTP. Large
+companies like Google, Amazon, and Apple expose services
+through REST APIs, including large enterprise services like
+Google Drive and Apple Authentication, as well as simpler
+services like REST Countries,1 for querying information about
+a country.
+REST APIs are commonly described using OpenAPI spec-
+ifications [4]: one survey of communication service providers
+found that 73% of companies and 75% of suppliers use
+OpenAPI to describe their APIs.2 OpenAPI specifications
+formalize the contract between API developer and API user,
+describing the structure of API requests and responses. Tools
+1https://restcountries.com
+2https://inform.tmforum.org/features-and-opinion/
+the-status-of-open-api-adoption/
+Jason Tsay
+IBM Research
+United States
+Jason.Tsay@ibm.com
+Martin Hirzel
+IBM Research
+United States
+hirzel@us.ibm.com
+such as Redoc3 and SwaggerUI4 can automatically convert
+OpenAPI specifications into human-readable webpages, allow-
+ing developers to better understand these APIs. Additionally,
+specifications are commonly used in input validation [5], [6]
+and testing [7], [8].
+Common downstream clients of OpenAPI specifications
+leverage realistic examples of OpenAPI parameters (when
+they exist) as a part of their workflow. Fuzzers [9], [10]
+use examples to guide API testing, producing fewer invalid
+requests and covering deeper code paths. Chat-bots [11], [12],
+[13] first build an underlying model of a system and then
+derive API calls from the natural language utterance. Recently-
+developed large language models (LLMs), like ChatGPT [14]
+and GPT-4 [15], benefit from using API parameter examples,
+and other LLMs use them for fine-tuning, as evaluated on
+dialog benchmarks [16]. API parameter examples can also
+improve human understanding, especially for novice users
+[17], [18].
+However, despite their widespread adoption, most OpenAPI
+specifications lack API parameter examples (only 1,953 out
+of a dataset of 13,346 mined OpenAPI parameters have
+any examples). There has been some research on generating
+examples for OpenAPI specifications. Prior work follows two
+approaches: (i) extracting examples from API descriptions [10]
+or (ii) mining examples from knowledge bases [9], [19]. The
+goal of both approaches is to generate diverse and correct
+examples. Example correctness is important, as these examples
+serve as input to software testing and dialog systems. Con-
+versely, example diversity is also important, as examples that
+differ from one another help testing increase its coverage and
+help chat-bots generalize their natural-language understanding.
+Both approaches to example generation are limited: mining
+examples only works for examples present in knowledge bases,
+while extracting examples from descriptions only works when
+the description explicitly enumerates parameter examples.
+3https://github.com/Redocly/redoc
+4https://github.com/swagger-api/swagger-ui
+We present ICICL, which combines retrieval-based prompt-
+ing [20] with iterated calls to in-context learning (ICL) to
+generate diverse and correct API parameter examples. ICICL
+leverages the ability of LLMs to generate realistic examples
+based on their pretraining. Unlike knowledge bases, LLMs
+are pretrained on large swaths of the internet, and thus have a
+strong prior of the world around them. We take as input the
+OpenAPI specification without examples and generate exam-
+ples for all API parameters, regardless of whether examples
+exist on the internet or the descriptions specify example values.
+For correctness, we use greedy decoding (taking the highest
+probability token at each step) to generate one (likely) correct
+example. We perform postprocessing to only keep examples
+that are similar to our (likely) correct example. For diversity,
+we both increase temperature, and, unlike vanilla ICL, use
+iterated calls with multiple prompt contexts. One can increase
+temperature (smoothing the distribution of next token proba-
+bilities) to generate different model outputs. Additionally, we
+observe that the problem of example diversity is similar to
+the challenge of generating different model outputs, which is
+solved by ensembles [21] of different models. This observation
+leads us to use multiple prompt contexts, where each context
+consists of a different set of few-shot examples.
+We evaluate ICICL, finding that it generates diverse, cor-
+rectly typed examples. We further manually annotate a sample
+of 385 parameters and show that 75% of the generated
+examples are correct. We then demonstrate the usefulness of
+the generated examples in three downstream settings: fuzzing,
+dialogue benchmarks, and human API understanding, which
+we assess via an exploratory developer pilot. Our examples
+significantly improve performance in these tasks, improving
+branch coverage by 116%, dialog intent recognition by 3%,
+and dialog slot filling by 5%, compared to the original speci-
+fications.
+To summarize, our core contributions are as follows:
+• We identify adding examples as a single improvement to
+API specifications that benefits several downstream use
+cases (understanding, fuzzing, chat-bots).
+• Inspired by how ensembles use multiple models to im-
+prove results, we introduce ICICL, a new technique for
+using LLMs to generate API examples. We combine
+retrieval-based prompting, multiple prompt contexts, and
+post-processing to produce diverse yet correct examples.
+• We include an extensive experimental evaluation that
+quantifies the value of the generated examples for several
+use-cases. These include fuzz testing, chat-bots, and an
+exploratory study of developers’ API understanding.
+Our
+prompting,
+intrinsic,
+fuzzing,
+and
+exploratory
+study evaluation and code are at https://figshare.com/s/
+8eec881ddf8e6573f43f,
+including
+detailed
+reproduction
+instructions. We elide calls to internal company services
+in the prompting code, but release all other code. We are
+unfortunately unable to release our API parameter bank,
+intrinsic evaluation dataset, and SeqATIS dataset, as they
+are internal to the large technology company at which this
+Listing 1: Illustrative OpenAPI parameter from the Rest Countries
+API. Prior approaches struggle to generate correct examples for this
+API parameter; knowledge bases contain many false positives, and
+the description contains no examples.
+description: Search by ISO 4217 currency code
+in: path
+required: true
+schema:
+type: string
+work was conducted, but hope that the other elements of the
+artifact are informative for subsequent research.

@@ -1,0 +1,98 @@
+I. INTRODUCTION
+Configuration translation has become an increasingly criti-
+cal task in modern network operations and maintenance. As
+networks evolve, outdated or faulty devices are often replaced
+with more advanced and efficient alternatives [14], [28], mak-
+ing configuration translation essential to ensure continuity and
+compatibility. The adoption of Software Defined Networking
+(SDN) and Network Function Virtualization (NFV) further
+drives the need to integrate traditional network devices into
+SDN architectures or migrate their configurations to NFV
+environments [7], [13]. This often entails translating tradi-
+tional command line interface (CLI) configurations into SDN
+controller-based or NFV-oriented representations.
+Translating configurations across different network plat-
+forms is a complex and challenging task. This paper takes
+cross-vendor CLI configuration translation as a representative
+example to illustrate the inherent difficulties of configuration
+translation. Network engineers need to interpret the func-
+tionality and intent of complex source device configurations
+accurately [4] and translate them into semantically equivalent
+configurations for target devices. The vendor-specific nature
+of CLI syntax further complicates this process, requiring
+deep expertise in the configuration models of multiple vendor
+devices. This requirement imposes substantial training costs on
+network engineers, as they must acquire in-depth knowledge of
+diverse vendor-specific configurations. Such expertise is time-
+consuming to develop and difficult to maintain as network
+technologies and device models continue to evolve.
+Both industry and academia are actively exploring au-
+tomated methods for configuration translation. NAssim [7]
+constructs device configuration models and uses NetBERT to
+recommend target commands. ConfigTrans [28] takes a step
+further by combining heuristic rules with Large Language
+Models (LLMs) to translate diverse types of commands.
+However, both approaches still require much manual work
+and struggle to generalize across diverse scenarios. General
+programming language translation methods [34], [38] also fall
+short of meeting the requirements for this task due to the di-
+versity of network device configuration syntax and the scarcity
+of configuration corpora. We summarize the challenges of
+automated configuration translation into three core aspects:
+(1) correctly understanding the logic and intent of the source
+configurations, (2) accurately retrieving and interpreting the
+target device manuals, and (3) generating configurations that
+are both syntactically correct and semantically consistent.
+The rapid development of LLMs has brought novel op-
+portunities for automated network configuration translation.
+Recent successful applications of LLM-based multi-agent sys-
+tems [15], [36] have demonstrated their potential for task un-
+derstanding and solution generation. In this paper, we propose
+INTA, an Intent-based framework for Network configuration
+Translation with LLM Agents. Inspired by prior research on
+intent-driven approaches [3], [23], INTA introduces intent as
+an intermediate representation that bridges the gap between
+cross-vendor device configurations. INTA comprises four key
+components: a parser that parses the source configuration
+and extracts corresponding command manuals, an intent-
+based manual retriever that analyzes configuration intents
+and retrieves relevant target-vendor device manuals through
+a two-stage retrieval and voting mechanism, a syntax-guided
+incremental translator that incrementally generates the target
+configuration with syntactic guidance, and an LLM-based
+semantic verifier that checks and refines the translation to en-
+sure semantic consistency. INTA ultimately produces a target-
+device-specific configuration and a detailed report evaluating
+its syntactic correctness and semantic consistency, thereby
+assisting network engineers in verification and deployment.
+We implement INTA and evaluate it on a real-world config-
+uration dataset collected from industry sources. In the router
+configuration translation scenario from Nokia to Huawei,
+INTA achieved 98.15% accuracy on view and syntactic cor-
+rectness, and a command-level match rate of 84.72% com-
+pared to reference translations. We also conduct ablation
+studies on multiple components of INTA to validate their
+effectiveness. To provide deeper insight into INTA’s workflow,
+we present a representative case study that demonstrates the
+end-to-end processing of a complete example. In addition, we
+validated INTA in a switch scenario from Cisco to Huawei,
+achieving a syntactic correctness of 96.50%. These results
+demonstrate the effectiveness and generalizability of INTA
+across different migration scenarios. In addition, we manu-
+ally verify the accuracy of the semantic consistency report,
+revealing INTA’s practical value.
+The main contributions of this paper are as follows:
+1) We analyze the difficulties and challenges in cross-vendor
+network configuration translation, and propose INTA, an
+intent-based configuration translation framework leverag-
+ing LLM agents to address these challenges.
+2) We design an intent-based target device manual retrieval
+module to retrieve target device manuals accurately.
+3) We develop a syntax-guided incremental translation mod-
+ule and a semantic refinement module to enhance the
+syntactic correctness and semantic consistency.
+4) We implement INTA and evaluate it on real-world
+keywords, parameters, and the view or operational context
+datasets across different network migration scenarios.
+in which the command is executed. A single CLI command
+line usually consists of keywords, parameters, and many

@@ -1,0 +1,95 @@
+Introduction
+The long-standing objective of the IR community has been to design intelligent
+agents, whether web-based or mobile-based, that can engage in eloquent inter-
+Table 1: An example of information-seeking conversation. The relevant terms in
+the conversational history are shown in boldface.
+Topic: Jal-The band
+ID
+Conversation
+Q1
+Who founded Jal?
+A1
+Goher Mumtaz and Atif Aslam.
+Q2
+Where was Atif Aslam born?
+A2
+Wazirabad
+Q3
+When was the band founded?
+A3
+2002.
+Q4
+What was their first album?
+A4
+Aadat.
+Q5
+When was it released?
+action with humans iteratively [1,2,3]. The IR community has come closer to the
+realization of the dream owing to the rapid progress in conversational datasets
+and pre-trained language models [3]. These advancements have resulted in the
+birth of the field of conversational question answering (ConvQA). ConvQA pro-
+vides a simplified but strong setting for conversational search [4] where the user
+initiates the conversation with a specific information need in mind. The sys-
+tem attempts to find relevant information pertinent to the question at hand
+iteratively based on a user’s response or follow-up questions [4,5,6]. When an-
+swering the follow-up questions, the model needs to take the previous conversa-
+tional turns into account to comprehend the context [7,8]. Selecting the relevant
+context that helps the model in building a clear and strong understanding of
+the current question is, therefore, a very critical challenge in ConvQA [6,9,10].
+Adding the entire conversational history may bring the noise to the system with
+irrelevant context. This hinders the model’s capability to correctly interpret the
+context of the conversation [11,10], thus resulting in a decline in the accuracy of
+the predicted answer.
+Limitations of state-of-the-art. The process of selecting the relevant con-
+versational turns and predicting the correct answer span is based on a number
+of factors. The flow of conversation keeps on changing because of the presence
+of dialog features like dialog shift, topic return, drill down, and clarification [12].
+Therefore, prepending k immediate turns, as suggested in [4,13,14,15], won’t be
+able to capture the gist of what the current question is about. Table 1 shows
+an example of a conversational excerpt. Q2 shows a topic shift, whereas, Q3
+represents topic return. Q4 and Q5 are examples of topic drill. The topic of Q4
+is related to the band. Adding Q2, which inquires about the singer, to it would
+introduce noise within the input.
+Another factor is of incomplete or vague follow-up questions that impede the
+model from fully interpreting the conversation to be able to select the relevant
+conversational turns. The literature [16,17,18,19] suggests the task of question
+rewriting (QR) to address the issue where QR refers to rewriting the current
+question by adding missing information pieces or resolving co-references, thereby,
+making it context-independent [16]. However, taking questions out of the con-
+versational context results in losing important cues from the conversational flow.
+Also, the rewritten questions might be lengthy and verbose which, in turn, adds
+difficulty in selecting relevant conversational history [20]. The model requires
+the resolution of ‘it’ and information about missing context (i.e., the band) to
+extract the correct answer span of Q4 from Table 1.
+Approach. We study and propose a framework, DHS-ConvQA (Dynamic
+H istory Selection in Conversational Question Answering), that focuses on se-
+lecting the relevant conversational turns by ensuring the changing conversational
+flow and incomplete information requirement expressed in the query in view. The
+model first generates the context entities and question entities for the entire con-
+versational history using distant supervision learning. The context entity refers
+to the entity mentioned from the conversational context whereas question entity
+is the entity targeted in the current question. Once the entities are generated,
+the turns containing non-similar context entities and question entities as com-
+pared to the current question are pruned. The remaining conversational turns
+are then re-ranked on the basis of their relevance to the current question. Their
+relevance is measured via the weightage assigned to them using the history at-
+tention mechanism. In the end, to further aid the answer prediction process, we
+utilize a binary classification task to highlight the key terms within the conver-
+sation history as 1 and 0. This particularly helps the model with the incomplete
+questions by providing hints about what the current question is about. We also
+compare our proposed framework to the standard question rewriting module to
+evaluate its effectiveness.
+Contributions: Our main contributions are as the following:
+– We utilize a distant supervision approach to generate context and question
+entities for conversational turns. The turns that do not share similar context
+and question entities to the current question are pruned. The remaining
+turns are then re-ranked on the basis of their relevance to the question.
+– We use binary term classification to highlight the important information
+from the conversational history. This helps in adding the missing information
+to the current incomplete question so that the model gets a better picture
+of the conversational flow.
+– We demonstrate by our experimental setup that the dynamic history selec-
+tion works better than question rewriting and that the presence of negative
+samples or irrelevant turns results in a decline in the model’s performance.
+We conclude our paper with two possible research challenges for the IR com-
+munity.

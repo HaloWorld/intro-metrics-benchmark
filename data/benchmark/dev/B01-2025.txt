@@ -1,0 +1,64 @@
+I. INTRODUCTION
+With the rapid advancement of artificial intelligence (AI),
+Deep Neural Networks (DNNs) have been widely applied
+in fields such as image recognition and natural language
+processing [1]. However, traditional computing platforms are
+constrained by the ”memory wall” bottleneck [2], facing
+significant energy consumption challenges when processing
+large-scale neural networks. To address this issue, researchers
+have proposed CiM, a computing paradigm that integrates
+computation units directly within non-volatile memory, allow-
+ing for in-situ computation without data movement and thereby
+significantly reducing the energy overhead associated with
+data transfer. Among various emerging memory technologies,
+ReRAM has become the preferred device for accelerating
+DNN computations due to its low power consumption, high-
+speed operations, high endurance, and strong compatibility
+with CMOS technology [3].
+In traditional ReRAM accelerators, as shown in Fig. 1,
+the multiply-accumulate (MAC) operations in neural networks
+are performed on crossbar arrays, while nonlinear activations
+are executed in digital CMOS logic units [4], [5]. During
+a single computation cycle, the input vector is converted to
+analog voltages through DACs and applied to the crossbar
+array, where MAC operations are carried out based on Ohm’s
+and Kirchhoff’s laws [6], [7], [8]. The results are then read
+via ADCs, and nonlinear activations are applied in the digital
+domain. In this process, DACs and ADCs serve as signal
+conversion bridges between the digital and analog domains.
+However, data from previous prototype verification systems
+indicate that DACs and ADCs account for up to 72% of the
+total energy consumption and occupy as much as 81% of the
+area [9], with similar figures reported in other studies [10],
+[11]. This suggests that optimizing ADCs or rethinking the
+hardware architecture is crucial to reducing energy consump-
+tion.
+DAC
+DAC
+DAC
+DAC
+DAC
+DAC
+Activation Unit
+Input
+(CMOS Logic)
+ADC
+ADC
+Shift & Adder
+Shift & Adder
+Fig. 1. The conventional CiM architecture.
+To address the above challenges, we propose a novel ac-
+celerator architecture, RACA, and its corresponding hardware
+implementation. RACA consists of ReRAM crossbar arrays
+and hardware-implemented Sigmoid and SoftMax activation
+circuits. The Sigmoid function utilizes noise current from
+ReRAM devices as a random number generator, while each
+layer’s output is activated through stochastic binarization. The
+SoftMax function follows a Winner-Takes-All (WTA) [12]
+rule, deriving classification results based on the cumulative
+probability distribution of multiple trials per neuron. Acting
+as simplified and efficient readout circuits, these activation
+circuits eliminate the need for costly DACs, ADCs, and
+explicit Sigmoid and SoftMax calculations, significantly re-
+ducing hardware complexity. Experimental results show that
+this design approach does not compromise inference accuracy.

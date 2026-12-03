@@ -1,0 +1,50 @@
+Introduction
+The machine learning pipeline typically involves the iterative process of (1) col-
+lecting the data, (2) preparing the data, (3) learning a model, and (4) evaluating
+a model. While the machine learning literature primarily focuses on learning al-
+gorithms, there is still substantial interest in the steps to prepare or transform
+the data prior to applying a learning algorithm. Practitioners also recognize the
+importance of this step in terms of both the time it requires [1] and its impact
+on the quality of the learned model [2, 3].
+During the data preparation phase, signiﬁcant attention is often paid to ma-
+nipulating the feature set. There are three broad categories of operations that
+are typically considered. First, a variety of techniques exist for transforming an
+individual feature’s values. These approaches range from simple ideas such as
+standardization or min-max normalization to more complex domain-dependent
+operations such as removing unwanted biases [4, 5]. Second, there has been signif-
+icant work in areas such as feature selection [6] and dimensionality reduction [7].
+Third, there is work on automatically transforming the given input space to a
+more optimal representation by applying techniques such as automated feature
+construction [8, 9], representation learning [10, 11], or manifold learning [12,
+13]. The relevance of the data preparation is also reinforced by the fact that
+there have been signiﬁcant eﬀorts made to automate this part of the machine
+learning pipeline: many automated machine learning toolkits explicitly consider
+including these operations when trying to search for the best conﬁguration of
+a learning algorithm [10, 14]. For example, Auto-sklearn [14, 15] automatically
+decides whether to include scaling, imputation, balancing, or PCA factorization.
+Interestingly, transforming the target variable can also play a crucial role in
+facilitating learning a model. As an illustrative example, consider the task of
+predicting a ship’s arrival time at a lock based on historical arrival time data.
+Using the historical arrival time as the target variable is bad because it strongly
+depends on the departure time, which in turn is inﬂuenced by factors like the
+crews’ shifts and the availability of equipment. Instead, one should transform the
+target variable by computing the ship’s travel time and predict that instead [16].
+Similarly, one of the most practically impactful insights from the Netﬂix chal-
+lenge was the importance of isolating the user-movie interaction component of a
+rating by deriving a new variable that controlled for factors related to the user,
+the movie, and time [17, 18]. The necessity of deriving a new target variable
+has also arisen in Kaggle competitions [19] and problems like predicting running
+fatigue [20].
+Despite the importance of selecting the appropriate form of the target vari-
+able, it has received a much more cursory treatment in existing literature. With a
+few exceptions (e.g., [21]), existing work typically mentions manipulations to the
+target variable brieﬂy (if at all) without an attempt to understand the general
+task properties that lead to the need for the transformation [17, 20, 22, 23]. Con-
+sequently, we lack a systematic description of the problem characteristics that
+indicate when a transformation may be useful and what transformations should
+be considered. The goal of this paper is to ﬁll this gap. Speciﬁcally, our contribu-
+tions are: (1) providing a set of “rules of thumb” for when a given target variable
+might be unsuitable, (2) describing possible mathematical transformations that
+can be useful in each situation, (3) conducting a set of experiments that demon-
+strate the utility of the transformation, and (4) providing open-source code for
+performing them.1

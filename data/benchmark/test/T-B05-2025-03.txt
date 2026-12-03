@@ -1,0 +1,48 @@
+INTRODUCTION
+Machine learning models are pervasively used and are often consid-
+ered intellectual property of the legitimate parties who have trained
+them. This is often a consequence of the incredible number of com-
+putational resources required for model training. For example, it
+has been estimated that even a relatively small model like GPT-3
+might cost around 5M dollars for training on the cloud [9]. This
+motivated a significant amount of research on model watermarking,
+Lorenzo Cazzaro
+lorenzo.cazzaro@unive.it
+Università Ca’ Foscari Venezia
+Venice, Italy
+Salvatore Orlando
+orlando@unive.it
+Università Ca’ Foscari Venezia
+Venice, Italy
+in particular for deep neural networks [2, 10, 17]. A watermark
+is a piece of identifying information which is embedded into the
+model to claim copyright, without affecting model accuracy too
+much. Different watermarking schemes have been proposed with
+different properties, e.g., the literature distinguishes between zero-
+bit watermarking [1, 8, 11–13, 15, 18] and multi-bit watermark-
+ing [4, 6, 7, 12, 14, 16, 17], based on the amount of information
+embedded in the watermark.
+Although watermarking received a great deal of attention in
+the field of deep neural networks, it was not carefully investigated
+for other types of machine learning models for different reasons.
+First, some models are shallow in the sense that they are not over-
+parameterized and redundant, lacking room to effectively embed
+watermarks. Moreover, traditional machine learning models require
+way less computational resources for training than deep neural
+networks. Yet, the process of collecting high-quality training data,
+cleaning them and in some cases even manual labeling them should
+be performed for any type of supervised learning algorithm. This
+process is generally time-consuming and expensive, thus making
+copyright protection of highly effective models trained over high-
+quality datasets an urgent practical need.
+Contributions. In this paper, we present the first watermarking
+scheme designed for decision tree ensembles, which are a state-of-
+the-art model for classification tasks on non-perceptual data. We
+discuss watermark creation and verification, presenting a thorough
+security analysis with respect to possible attacks, including water-
+mark detection, watermark suppression and watermark forgery.
+In particular, we prove that the watermark forgery problem is NP-
+hard, thus providing a theoretical guarantee about the effectiveness
+of the proposed method. We finally perform an experimental evalu-
+ation of the proposed scheme, showing excellent results in terms
+of accuracy and security against the most relevant threats.

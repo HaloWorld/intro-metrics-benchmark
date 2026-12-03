@@ -1,0 +1,74 @@
+Introduction
+Weakly-supervised learning (WSL) [79, 80, 100] is a crucial com-
+ponent of machine learning. It is particularly valuable in tasks
+where strong supervision is difficult to annotate due to the high
+cost of data labeling [14–17, 20, 52, 60]. Due to the massive de-
+mand for annotated data in visual perception, WSL is essential
+in developing a label-efficient recognition system. In the standard
+weakly-supervised visual perception paradigm [5, 8, 57, 62, 66, 69,
+70, 81, 82, 86, 94, 96], training commences with inexact supervision,
+such as image-level labels. Subsequently, the trained WSL network
+is employed to generate pseudo ground truth (PGT), which serves
+as a form of refined, albeit still inaccurate supervision. Finally, the
+PGT is used as inaccurate supervision to launch WSL retraining.
+Although the iterative WSL process achieves significant progress, it
+is still limited by the lack of external knowledge, which restricts the
+performance of WSL and hinders it from matching fully-supervised
+learning (FSL).
+Nowadays, foundation models are gaining increasing attention
+because of their transferable pre-learned world knowledge, which
+can be regarded as powerful external knowledge for WSL. As a
+vision foundation model, SAM [37] achieves outstanding perfor-
+mance in interactive, class-agnostic segmentation. SAM owes its
+success to promptable training on a large-scale dataset. However,
+there are two main drawbacks to SAM: First, SAM requires interac-
+tive operations as input, which means it cannot work automatically
+without human prompts. Second, SAM produces class-agnostic seg-
+ments and cannot assign class labels. These drawbacks severely
+restrict the application of SAM as a direct and generic visual frame-
+work. As a strong complement, WSL is good at mining classification
+clues through inexact supervision, which can provide automatic
+prompts for SAM. Subsequently, WSL with SAM’s knowledge can
+further bring class-aware perception.
+This motivates us to assimilate SAM within the WSL paradigm.
+The WeakSAM framework is designed to harness transferable knowl-
+edge from SAM, thereby enriching the WSL process. Simultane-
+ously, it offers the capability to deliver automatic classification
+clues to SAM. This bidirectional enhancement constructs a promis-
+ing foundation-model-based weakly-supervised visual perception
+framework. Specifically, in a weakly-supervised object detection
+(WSOD) setting, WeakSAM uses classification clues as SAM prompts
+to produce proposals automatically. These proposals are then used
+in WSOD training for class-aware perception.
+Within the scope of the WeakSAM framework, our analysis iden-
+tifies two prevailing limitations in the iterative WSOD retraining
+approach: the issue of pseudo ground truth (PGT) incompleteness
+and the presence of noisy PGT instances. The former, PGT incom-
+pleteness, refers to the tendency of WSOD-generated PGT to omit
+some objects or categories, leading to insufficient training for these
+categories. The latter, noisy PGT instances, pertain to the preva-
+lent presence of noise within the PGT, which adversely impacts
+the retraining process. To effectively mitigate these challenges, we
+introduce two key strategies: adaptive PGT generation to address
+the PGT incompleteness problem, and Region of Interest (RoI) drop
+regularization to counteract the noise in PGT instances. Moreover,
+WeakSAM’s capability enables the extension in the realm of weakly-
+supervised instance segmentation (WSIS). In this context, SAM is
+employed to further refine WeakSAM-PGT, enabling the generation
+of pseudo instance segmentation labels. This approach exempli-
+fies WeakSAM is promising to build a unified weakly-supervised
+instance-level recognition framework.
+The main contributions of this paper are as follows:
+• We propose a weakly-supervised instance-level recognition
+framework (WeakSAM), which automatically prompts SAM
+by classification clues for proposals. The WeakSAM propos-
+als reduce the generation time by 65.5% and improve the
+recall (IoU=0.9) by 22.9%, compared to Selective Search [75].
+• We analyze the weaknesses in traditional WSOD retraining,
+and propose adaptive PGT generation and RoI drop regular-
+ization to address them, respectively. After the WeakSAM-
+WSOD is complete, the proposed WeakSAM can be easily
+applied to WSIS further.
+• The proposed WeakSAM achieves state-of-the-art (SOTA)
+results on the WSOD and WSIS benchmarks, significantly
+surpassing previous SOTA methods as shown in Fig. 1.

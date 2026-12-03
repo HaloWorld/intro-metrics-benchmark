@@ -1,0 +1,202 @@
+Introduction
+The All-Pairs Shortest Paths (APSP) problem asks to compute the shortest distance between each pair of
+vertices on an n-vertex graph, called the distance matrix. Despite being one of the most widely studied
+problems in theoretical computer science, on graphs with general weights the fastest algorithm still runs in
+n3/2Ω(√log n) time [Wil14], and thus it has been conjectured that an algorithm running in O(n3−ε) time is
+impossible for any ε > 0. However, under many dynamic settings of the APSP problem where the graph
+undergoes modiﬁcations such as vertex/edge insertion/deletions, the distance matrix can be updated in a
+faster time than a cubic re-computation from scratch.
+The Problem.
+In this paper, we study the fully dynamic setting under vertex insertion/deletions with a faster
+worst-case time. Formally, we are given a graph G := ⟨V, E⟩ with |V | = n that undergoes vertex insertions
+and deletions where each vertex is inserted/deleted together with its incident edges. Our goal is to minimize
+the update time, which is the time needed to refresh the distance matrix. Speciﬁcally, since APSP without
+any updates already takes eO(n3) time, we allow a preprocessing procedure that takes place before the ﬁrst
+update whose running time is not part of the update time since it does not “refresh” the distance matrix. We
+measure the worst-case update time which is opposed to amortized update time. In the randomized setting,
+the worst-case update time is a time bound under which every update can ﬁnish with the correct answer with
+a probability of 1 − n−c for some constant c > 0.
+We point out that in the fully dynamic setting, vertex updates are always more general than edge updates
+since any edge update can be easily simulated by a deletion and a re-insertion of one of the two incident
+vertices.
+Previous Work.
+Algorithms for dynamic All-Pairs Shortest Path Problem have been known since the
+1960s, the earliest partially dynamic algorithm was the well-known Floyd-Warshall Algorithm [Flo62, War62]
+from as early as 19622 that can be easily extended to handle vertex insertion for O(n2) time per update given
+the distance matrix of the current n-vertex graph. It was not until the end of that century that the ﬁrst fully
+dynamic algorithm was given by King [Kin99], with eO(n2.5√W log n) amortized update time per edge
+insertion/deletion where W is the largest edge weight. Their algorithm was based on a classic data struc-
+ture for decremental Single-Source Shortest Paths by Even and Shiloach [ES81]. Later, King and Thorup
+[KT01] improved the space bound from eO(n3) to eO(n2.5√
+W). The follow-up work by Demetrescu and
+Italiano [DI02, DI06] generalized the result to real edge weights from a set of size S. In 2004, a break-
+through by Demetrescu and Italiano [DI04] gave an algorithm with eO(n2) amortized update time per vertex
+insertion/deletion using eO(n3) space. Thorup [Tho04] simpliﬁed their approach, shaved some logarithmic
+factors, and extended it to handle negative cycles. Based on his approach, he developed the ﬁrst fully dynamic
+algorithm with a better worst-case update time for vertex insertion/deletions than recomputation from scratch
+with eO(n2+3/4) time per update, using a space super-cubic in n. In 2017, Abraham, Chechik and Krinninger
+[ACK17] improved the space to O(n3) and designed a randomized algorithm with eO(n2+2/3) worst-case
+update time per vertex update against an adaptive adversary. The current state-of-the-art algorithms are by
+Gutenberg and Wulﬀ-Nilsen in 2020 [GWN20b]. They achieved eO(n2+4/7) deterministic update time but
+failed to improve the randomized update time and instead only managed to improve space usage to eO(n2).
+Interestingly, their algorithm is a Las Vegas algorithm while both our algorithm and Abraham, Chechik
+2The algorithm is essentially the same as earlier algorithms from 1959 by Bernard Roy [Roy59].
+and Krinninger’s algorithm are Monte Carlo algorithms3. For deterministic algorithms, Chechik and Zhang
+recently proposed a deterministic algorithm that runs in eO(n2+41/61) time [CZ]. The history of the fully
+dynamic APSP problem is further summarized in Table 1.
+C−
+Time
+Space
+VU
+WC
+Type
+Authors
+Year
+eO(n2.5√
+eO(n3)
+W)
+N
+N
+Det
+N
+King [Kin99]
+1999
+eO(n2.5√
+√
+eO(n
+W)
+W)
+N
+N
+Det
+N
+King and Thorup [KT01]
+2001
+eO(n2.5√
+√
+eO(n
+S)
+S)
+N
+N
+Det
+Y
+Demetrescu and Italiano [DI02]
+2002
+eO(n2)
+eO(n3)
+Y
+N
+Det
+N
+Demetrescu and Italiano [DI04]
+2004
+eO(n2)
+eO(n3)
+Y
+N
+Det
+Y
+Thorup [Tho04]
+2004
+eO(n2+3/4)
+ω(n3)
+Y
+Y
+Det
+N
+Thorup [Tho05]
+2005
+eO(n2+3/4)
+O(n3)
+Y
+Y
+Det
+N
+Abraham, Chechik and Krinninger [ACK17]
+2017
+eO(n2+2/3)
+O(n3)
+Y
+Y
+MC
+N
+Abraham, Chechik and Krinninger [ACK17]
+2017
+eO(n2+5/7)
+eO(n3)
+Y
+Y
+Det
+Y
+Gutenberg and Wulﬀ-Nilsen [GWN20b]
+2020
+eO(n2+2/3)
+eO(n2)
+Y
+Y
+LV
+Y
+Gutenberg and Wulﬀ-Nilsen [GWN20b]
+2020
+eO(n2+41/61)
+eO(n3+5/61)
+Y
+Y
+Det
+Y
+Chechik and Zhang [CZ]
+2023
+eO(n2.5)
+O(n2)
+Y
+Y
+MC
+N
+This paper
+Table 1: Fully dynamic APSP algorithms, where “VU” stands for “vertex updates” (as opposed to edge up-
+dates), “WC” stands for “worst-case” (as opposed to amortized), “Det/MC/LV” stands for “deterministic/Las
+Vegas/Monte Carlo,” and “C−” stands for “(allow) negative cycles.”
+It has been observed by Abraham, Chechik and Krinninger that eO(n2.5) seems to be a natural barrier
+for the worst-case update time [ACK17]. It is a natural question whether there is an algorithm that meets
+this natural barrier and whether there are impossibility results. Our result gives an algorithm that meets this
+natural barrier while preserving the quadratic space usage.
+Our Result.
+Suppose that the graph does not contain a negative cycle at any time. Our main result is a
+randomized algorithm with a running time that meets the natural barrier of eO(n2.5).
+Theorem 1.1. Let G be an n-vertex edge-weighted directed graph undergoing vertex insertions and deletions
+with no negative cycles at any time. There exists a Monte-Carlo data structure that can maintain distances in
+G between all pairs of vertices in randomized worst-case update time eO(n2.5) with high probability4, using
+eO(n2) space, against an adaptive adversary.
+Related Results
+Partially Dynamic Algorithms.
+In the partially dynamic model only one type of update is allowed. The
+incremental model is restricted to insertions and the decremental model is restricted to deletions. The amor-
+tized update time bounds for partially dynamic algorithms often depend on the size of the graph rather than
+the number of updates. Thus it is often convenient to report the total update time, which is the sum of the indi-
+vidual update times. In the incremental setting, the earliest partially dynamic algorithm was the well-known
+3The diﬀerence between Monte Carlo algorithms and Las Vegas algorithms is that although both types of algorithms may have
+randomized running times, the former may be incorrect with a small probability while the latter are always correct.
+4In this paper, the term “high probability” implies a probability of at least 1 − n−c for any constant c > 0.
+Floyd-Warshall Algorithm [Flo62, War62] from as early as 1962 that can be easily extended to handle vertex
+insertion for O(n2) time per update, which means O(n3) total update time for n-node graphs. Apart from
+this, there is an algorithm by Ausiello, Italiano, Spaccamela and Nanni [AISN90] for edge insertions that has
+a total update time of O(n3W log (nW)) where W is the largest edge weight. In the decremental setting, the
+fastest algorithm for vertex deletions runs in O(n3 log n) total update time [DI04], while the fastest algorithm
+for edge deletions runs in randomized O(n3 log2 n) total update time for unweighted graphs [BHS03], and
+O(n3S log3 n) total update time for weighted graphs [DI06] if edge weights are chosen from a set of size S.
+Approximation Algorithms.
+The problem of dynamic All-Pairs Shortest Paths in the approximate setting
+has been studied in various dynamic graph settings [BHS02, DI04, RZ04b, Ber09, RZ04a, AC13, Ber16,
+HKN16, Che18, vdBN19, KL19, GWN20a, KL, Chu21, EFHGWN21, BGS22]. In the setting of (1 + ε)-
+approximate shortest paths on an n-vertex, m-edge graph, although many algorithms achieve amortized
+update time eO(m/ε), for the worst-case running time, the only of these algorithms that give a better guarantee
+than the trivial eO(mn/ε) bound is the one in [vdBN19] with a running time of eO(n2.045/ε2) on digraphs
+with positive edge weights based on fast matrix multiplication. There is also a work studying the related
+problem of fully dynamic minimum weight cycle under vertex updates in the approximate settings [Kar21].
+Special Graphs.
+There are also many results on fully dynamic algorithms for planar [KS98, HKRS97,
+FR06, ACG12] and undirected graphs [RZ04a, Ber09, Ber16, ACT14, HKN16, Chu21]. For sparse graphs.
+recently, Karczmarz and Sankowski developed a fully dynamic algorithm for vertex updates on a n-vertex
+m-edge graph with real weights with eO(mn4/5) worse case update time and eO(n4/5) time for a single s-t
+distance query [KS23].

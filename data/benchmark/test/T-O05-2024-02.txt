@@ -1,0 +1,139 @@
+INTRODUCTION
+In the last decade, artificial intelligence (AI) has seen remarkable
+growth, starting from significant milestones such as the introduc-
+tion of AlexNet in 2012 for image processing challenges [20] and the
+advent of transformers in 2017 to address text and natural language
+processing tasks [45]. These pivotal moments, while propelling AI
+forward, have also unveiled an array of technical debts and chal-
+lenges, notably in data collection and preparation [37]. This pivotal
+observation underscores a fundamental aspect of AI’s evolution:
+the intricate balance between the innovation’s requirements and
+∗Corresponding author
+Daniel R. Herber
+daniel.herber@colostate.edu
+Colorado State University
+Fort Collins, Colorado, USA
+the complexities it harbors.
+The success of AI and machine learning initiatives is deeply rooted
+in their ability to harness vast datasets, necessitating considerable
+investment in data labeling across diverse modalities, such as text,
+images, and others, tailored to the demands of specific downstream
+tasks. This requirement accentuates an inherent challenge: as AI
+solutions evolve to address more complex and varied tasks, the in-
+tricacies of managing and integrating these diverse data modalities
+escalate. The leap from addressing technical debts to mastering the
+nuances of multimodal data underscores the need for advanced
+methodologies and tools that are capable of navigating this multi-
+faceted landscape effectively.
+Despite longstanding theories that language is a fundamental as-
+pect of consciousness [38] and discussions on its limits of percep-
+tion [49], applications of natural language in Computer Science
+before the era of GPTs were less sophisticated [30]. Researchers in
+academia and industry have recognized the impact and capabilities
+of these technologies [7, 9], and they have started to integrate this
+technique across a broad spectrum of problems, enhancing their
+approach to incorporating various data modalities.
+Naturally, from that perspective, the integration of NLP techniques
+—especially transformers—with document engineering has emerged
+as a pivotal field for advancing the capabilities of automated doc-
+ument analysis. In this regard, particularly in the realm of design
+engineering, there is great promise because of the potential meta-
+data that engineering documents possess to interconnect the writ-
+ten specifications for function, behavior, and structure [12] to the
+design of the system and the realization based on its physical fea-
+tures (e.g., geometry and material). As a starting point, this paper
+introduces DocumentLabeler, a semiautomatic multi-modal data
+annotation tool specifically crafted to bridge the gap between tex-
+tual data and product information within engineering documents.
+To leverage digitally born catalogs in the Portable Document For-
+mat (PDF), we take advantage of open-source tools, models, and AI
+frameworks to extract product information. This approach not only
+enhances traditional data labeling but also addresses the critical
+limitations associated with manually entered repositories and the
+interoperability of metadata for further design software integration.
+We categorize our contributions in twofold. First, we present part
+of the CatalogBank dataset, emphasizing its creation from digitally
+born catalogs. Second, we introduce an open-source tool for multi-
+modal labeling and discuss the broader implications of the dataset
+for the document engineering domain using open-source libraries
+and frameworks (e.g., PyTorch) as the application of baseline mod-
+els for efficient information extraction. We envision that this tool
+will not only support various downstream tasks, contributing to
+Figure 1: Evolution of engineering design from mechanical to generative tools [27, 40, 46].
+the advancement of document engineering, but also serve as a com-
+prehensive resource for researchers and practitioners alike. This
+endeavor aims to foster the development of more sophisticated and
+efficient tools for document analysis, thereby enriching the design
+engineering domain and beyond.
+1.1
+Background
+The design process in engineering has evolved significantly over the
+decades. Initially, engineers relied predominantly on mechanical
+tools, progressing to electro-mechanical instruments, and eventu-
+ally embracing digital tools with the rise of computers and spe-
+cialized software, as shown in Fig. 1 [46]. Each technological leap
+has enabled more precise and efficient design workflows while
+requiring certain cognitive effort. However, the state-of-the-art ap-
+proaches aim to offer a way to reduce this cognitive workload for
+the design of complex systems, potentially allowing engineers to
+explore broader and deeper aspects of design space while enhanc-
+ing the efficiency of the process [6].
+As the engineering design process evolves, future advancements
+will increasingly rely on computational power to generate solutions.
+This progress depends heavily on a comprehensive understanding
+of interdisciplinary concepts and the ability to synthesize them
+into practical applications[28]. As a result, the impact of these ad-
+vanced computational techniques on engineering highlights the
+need for comprehensive multimodal datasets to support advanced
+data-driven computational methods [31, 32].
+Despite progress in developing geometry-based datasets [19, 48],
+the lack of large, structured, and multimodal datasets continues
+to hinder the generalizability and performance of deep learning
+models in engineering design. Textual information, in particular, is
+one of the essential facets for bridging this gap. As noted in various
+studies, textual data extracted from large corpus (e.g., Wikipedia)
+provides the semantic context needed for effective knowledge rep-
+resentation and automation. For example, Cheong et al. [5] im-
+plemented natural language processing techniques, including syn-
+tactic parsing, lexical knowledge bases, and extraction rules, to
+automatically extract system structure knowledge (e.g., objects’
+function) from text and compared their results against repositories
+with manually entered information, such as [42] and [3]. Cheong et.
+al. highlighted that the repositories with manually entered informa-
+tion have a limitation in terms of scalability. Other research studies
+on natural language processing, such as WordNet [25], ConceptNet
+[41], BLine [39], and TechNet [35], focus on successfully forming a
+semantic network and design representation without incorporating
+the spatial information like 2D or 3D geometry for design, planning,
+or manufacturing purposes [34].
+From this point, one of the ideas to consider is the utilization of
+knowledge extraction methods to combine the spatial information
+(image, 3D geometry, 2D technical drawing, etc.) of an object and
+relevant information related to this object from external references.
+However, there is a lack of ground truth for generating knowl-
+edge from a scalable external reference and injecting extracted
+knowledge to the point where it makes sense to use with spatial
+information for its designed purpose.
+Similar to [5]—in terms of targeting textual information—Williams
+[47] aims to collect the attribute- and form-based information with
+the associated geometry data from the web. However, their ap-
+proach is specific to the vendor’s page layout and is not general-
+izable enough to translate to other vendors. Although there are
+a plethora of libraries and web platforms, such as Beautiful Soup,
+Selenium, and browse.ai, for web scraping, the main issue is the
+complexity of dynamic web pages (e.g., JavaScript-based) or us-
+ing third-party services that website owners employ to prevent
+data mining. Even workarounds such as those using sitemap files
+(e.g., XML, .xfm, etc.) from robot.txt of the web pages, utilization of
+residential IP proxies or UI-based automation tools (e.g., Autokey,
+Autohotkey, Autoit, etc.) still complicate the potential for general-
+izing the method to extract information from the web.
+As we can see from the literature, significant efforts have been
+made to improve the modality, quality, and quantity of engineer-
+ing design datasets, much work remains to be done to address the
+limitations of existing ones. The integration of new tools, such as
+DocumentLabeler, with the standards (e.g., ISO 10303) will be bene-
+ficial for advancing the use of other modalities with the geometry
+in engineering system design and new approaches to knowledge
+extraction and natural language processing will be essential for
+realizing the full potential of these tools.

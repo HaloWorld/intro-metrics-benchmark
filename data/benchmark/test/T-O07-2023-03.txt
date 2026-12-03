@@ -1,0 +1,19 @@
+1. INTRODUCTION
+Right ventricular systolic (RV) dysfunction is a powerful and independent mortality predictor [1] which may occur
+from a large variety of cardiovascular disorders that result in inability to pump enough blood for oxygenation. Machine
+learning methods have recently shown [2] great potential in quantifying RV volumes using tabular data (such as area
+measurements, age, gender and cardiac phase information) obtained from the widely available and highly portable two-
+dimensional echocardiography (2DE). However, for clinical deployment where patient safety is at stake, it is crucial to
+complement these RV volume predictions with uncertainty scores that reflect the degree of trust in these predictions.
+The goal of this paper is to present an uncertainty quantification framework when predicting RV volumes through the
+use of ensemble models, in particular Gradient-Boosted Regression Trees (GBRTs), on 2DE-derived tabular data. GBRTs
+are regarded [3] the method of choice for tabular data. To get an estimate of the prediction uncertainty, we propose to make
+use of a k-nearest neighbour method [4] that relies on a supervised tree kernel [5,6]. Unlike other state-of-the-art (SOTA)
+gradient-boosted algorithms [7–9] that provide probabilistic predictions, this method performs well on both probabilistic
+and point performances, and can also use a number of distribution types to more flexibly model the output. It can also be
+applied to any GBRT model, adding further flexibility.
+The probabilistic and point-prediction performances of our framework are evaluated on a relatively small-scale dataset,
+comprising 100 end-diastolic (ED) and end-systolic (ES) RV volumes. The reference values for point performance were
+obtained from cardiovascular MRI (CMR). Our pipeline is also compared to other SOTA methods. Lastly, we provide
+conditional output distributions and the respective confidence intervals for a couple of high and low accuracy (test set)
+predictions.

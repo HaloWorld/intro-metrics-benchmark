@@ -1,0 +1,121 @@
+INTRODUCTION
+In the Memory Reallocation Problem an allocator must assign
+a dynamic set of items to non-overlapping contiguous chunks of
+memory. Given an set of items with sizes 𝑥1,𝑥2, . . . ,𝑥𝑛, and given
+a memory represented by the real interval [0, 1], a valid allo-
+cation of these items to memory locations is a set of locations
+𝑦1, . . . ,𝑦𝑛 ∈[0, 1] so that the intervals (𝑦𝑖,𝑦𝑖 + 𝑥𝑖) ⊂[0, 1] are
+all disjoint. As objects are inserted/deleted over time, the job of
+the allocator is rearrange items in memory so that, at any given
+moment, there is a valid allocation. The allocator is judged by two
+metrics: the maximum load factor that it can support; and the
+reallocation overhead that it induces. The allocator is said to sup-
+port load factor 1 −𝜀 if it can handle an arbitrary sequence of item
+insertions/deletions, where the only constraint is that the sum of
+the sizes of the items present, at any given moment, is never more
+than 1 − 𝜀; and the allocator is said to achieve overhead (or cost) 𝑐
+on a given insertion/deletion, if the sum of the sizes of the items
+that are rearranged is at most a 𝑐-factor larger than the size of the
+item that is inserted/deleted. We remark that all of the allocators in
+this work will be resizable, meaning that if 𝐿 ≤ 1 − 𝜀 is the total
+size of items present at any time then, then all the items are placed
+in the interval [0, 𝐿 + 𝜀].
+The Memory Reallocation Problem, and its variations, have been
+studied in a variety of different settings, ranging from history in-
+dependent data structures [5, 9], to storage allocation in databases
+[4], to allocating time intervals to a dynamically changing set of
+parallel jobs [2, 3, 6]. The version considered here [3, 5, 9] is notable
+for its choice of cost function: if we model the time needed to alloca-
+tion/deallocate/move an object of size 𝑠 as 𝑂(𝑠), then an overhead
+of 𝑂(𝑐) implies that the total time spent moving objects around
+is at most an 𝑂(𝑐)-factor larger than the time spent simply allo-
+cating/deallocating objects. The problem of minimizing movement
+overhead is especially important in systems with many parallel
+readers, since objects may need to be locked while they are being
+moved.
+Past Work. Most early work on memory allocation focused on
+the setting in which items cannot be moved after being allocated
+(i.e., the 0-cost case) [7, 10, 11]. However, it is known that such
+allocators necessarily perform very poorly on their space usage –
+they cannot, in general, achieve a load factor better than e
+𝑂(1/log𝑛))
+[7, 10, 11]. The main goal in studying memory reallocation [4, 5] is
+therefore to determine how much item movement is necessary to
+achieve a load factor of 1 − 𝜀.
+The folklore algorithm [4, 5] for the Memory Reallocation
+Problem is based on the observation that whenever an item of size
+𝑘 must be inserted we can, by the pigeon-hole principle, find an
+interval of size 𝑂(𝑘𝜀−1) which has 𝑘 free space. Thus it is possible
+to handle inserts at cost 𝑂(𝜀−1) and handle deletes for free.
+In recent work at FOCS’23 [5], Kuszmaul shows how to handle
+the case where all items have size smaller than 𝜀4 with expected
+update cost 𝑂(log𝜀−1). However, Kuszmaul conjectures that, in
+general, the 𝑂(𝜀−1) folklore bound should be optimal. He proposes,
+in particular, that the special case in which objects have sizes in the
+range (𝜀, 2𝜀) should require Ω(𝜀−1) overhead per insertion/deletion.
+This Paper: Beating the Folklore Bound. In this work we disprove
+Kuszmaul’s conjecture. In fact, we prove a stronger result: that it is
+possible to beat the folklore 𝑂(𝜀−1) bound without any constraints
+on object sizes.
+We begin by considering the specialized setting in which items
+have sizes in the range (𝜀, 2𝜀)—this, in particular, was the setting
+that Kuszmaul conjectured to be hard. We give in Section 3 a rel-
+atively simple allocator that achieves 𝑂(𝜀−2/3) amortized update
+cost in the case where all items have sizes in (𝜀, 2𝜀). Although this
+allocator does not solve the full problem that we care about, it
+does introduce an important algorithmic idea that will be useful
+throughout the paper: the idea of having a special small set of items
+stored as a suffix of memory which are each “responsible” for a
+large number of items in the main portion of memory. Whenever an
+item from the main portion of memory is deleted, it gets “replaced”
+with an item that was responsible for it from the small suffix of
+memory. By using this notion of responsibility in the right way,
+we can imbue enough combinatorial structure into our allocation
+algorithm that it is able to beat the folklore 𝑂(𝜀−1) bound.
+The construction of Section 3 is a good start, but does not imme-
+diately generalize to handle arbitrary item sizes. In Section 4 we give
+several new ideas to handle the case of items with sizes in [𝜀5, 1].
+Then, we show how to combine this allocator with Kuszmaul’s
+allocator from [5] to achieve:
+Corollary 4.10. There is a resizable allocator for arbitrary items
+with expected update cost ˜𝑂(𝜀−1/2) = 𝑂(𝜀−1/2 polylog𝜀−1).
+At a high level, the algorithm in Corollary 4.10 takes the basic
+idea from Section 3 (a small suffix of items that take responsibility
+for items in the main array), and applies it in a nested structure.
+This nested “responsibility” structure is not simply a recursive
+application of the technique—rather, it is carefully constructed so
+that items of a given size can only appear some levels of the nest.
+This ends up being what enables us to beat the folklore bound with
+an arbitrary combination of item sizes.
+We conclude the paper with two additional results that are of
+independent interest. The first is a lower bound, showing that 𝑂(1)
+update cost is not, in general, possible. And the second is an upper
+bound for a special case where the input sequence is generated by
+a simple stochastic process.
+Until now, the only non-trivial lower bounds for the Memory
+Reallocation Problem have been for very restricted sets of allocation
+algorithms [5]. In Section 5, we give a lower bound that applies to
+any (even offline) allocator. In fact, the update sequence which we
+use to establish the lower bound is remarkably simple, involving
+just two item sizes.
+Theorem 5.1. There exist sizes 𝑠1,𝑠2 ∈ Θ(𝜀1/2) and an update
+sequence 𝑆 consisting solely of items of sizes 𝑠1,𝑠2 such that any
+resizable allocator (even one that knows 𝑆) must have amortized
+update cost at least Ω(log𝜀−1) on 𝑆.
+Finally, in Section 6, we consider a setting where item arrivals
+and departures follow a simple stochastic assumption. Define a
+𝜹-random-item sequence as one where memory is first filled with
+items of sizes chosen randomly from [𝛿, 2𝛿], and then the allocator
+receives alternating deletes of random items and inserts of items
+with sizes chosen randomly from [𝛿, 2𝛿]. In this setting we are able
+to achieve 𝑂(log𝜀−1) overhead:
+Theorem 6.1. For any 𝛿 = poly(𝜀), there is a resizable alloca-
+tor that handles 𝛿-random-item sequences with worst-case expected
+update cost 𝑂(log𝜀−1).
+We note that the algorithm for Theorem 6.1 uses very different
+techniques from the other algorithms proposed in the paper. In
+fact, because of this, the algorithm in Theorem 6.1 ends up being
+quite nontrivial to implement time-efficiently. We give an imple-
+mentation that decides which items to move in worst-case expected
+time 𝑂(𝜀−1/2) per update. The time bound is due to a technically
+interesting lemma about subset sums of random sets.

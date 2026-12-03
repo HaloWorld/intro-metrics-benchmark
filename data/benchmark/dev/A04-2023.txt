@@ -1,0 +1,158 @@
+INTRODUCTION
+Binary code similarity approaches identify similarities or differ-
+ences [31] between pieces of assembly code (e.g., basic blocks, bi-
+nary functions or whole programs). We focus on program-level
+similarities (coined program similarity in the following), that is,
+computing a similarity index between whole programs which is
+capable of telling at which degree two programs are similar – with
+potential applications in terms of reverse engineering, program
+clustering, malware lineage and software theft detection.
+Program clone search. Given a query composed of a target pro-
+gram and a repository, the program clone search ranks repository
+programs by their program similarity to the target program. The
+search is successful if the most similar program is a clone of the
+target program. These clones may be (i) compiled with slightly
+different compiler chains, or (ii) produced from a slightly different
+version of the source code, or (iii) altered by slight obfuscations.
+Applications. Searching program clones between x86 or ARM bi-
+naries over a large program repository is necessary when the origi-
+nal program written in source code is unavailable, which happens
+with commercial off-the-shelf (COTS), legacy programs, firmware
+or malware. For example, detecting malware clones is a major is-
+sue [4, 18, 57, 73], as most malware are actually variants of a few
+major families active for more than five years1. Another applica-
+tion is the identification of libraries [3, 20, 32, 36, 69, 70], which is
+both a software engineering issue and a cybersecurity issue due to
+vulnerabilities inside dynamically linked libraries. The problem of
+library identification, while in between programs and functions in
+terms of size, is much closer to the case of program clones by its
+nature, as libraries are not arbitrary collections of functions and
+require inter-procedural analysis. The situation is similar for patch
+and firmware analysis [75], or software theft detection [20, 32, 58],
+which also need to consider a global view of the code.
+In all these cases, we see function clone search as only a proxy to a
+problem that is by nature at the level of programs.
+Prior work. Given its potential applications and challenges, the
+field of similarity detection has been extremely active over the
+last two decades, starting from the pioneering work of Dullien
+in 2004 [22, 23] on call-graph isomorphisms and the popular Bin-
+Diff tool for recognizing similar binary functions among two re-
+lated executables. Other approaches include for example symbolic
+methods [28], graph edit distances [34, 44] and matching tech-
+niques [4, 73]. Interestingly, the last five years have seen a strong
+trend toward machine learning based approaches to binary function
+similarity [19, 52, 55, 74, 77]. Overall, most prior work focuses on
+function clone search and function-level similarity.
+The challenges. Program clone search presents specific challenges
+compared to standard function similarity. (1) As already stated, it re-
+quires comparing programs, i.e. much larger objects than functions,
+hence similarity checks must be scalable in typical program sizes;
+(2) We do not consider two programs taken in isolation, but a target
+program and a (possibly large) program repository, hence the need
+for very efficient similarity checks that will be iterated over all the
+programs in the repository; (3) The repository could contain similar
+but slightly different programs, due to variations in compilers or
+code versions. Clone search must be robust to such variations; (4)
+Finally, the technique must work equally well on stripped binary
+codes (where symbols have been removed at compile time), han-
+dle the case where external function names are unavailable (for
+example IoT device firmware), and handle lightweight obfuscations
+(such as adding deadcode, or hiding literal identifiers).
+All these constraints do not fit well with prior work on similarity,
+as state-of-the-art is increasingly focused on function-level simi-
+larities2, with unclear scalability toward the program-level case.
+For example, we found in our experiments that SMIT [34] takes
+more than 43 hours to compute a similarity index between the main
+library of Geany and the cp command, while DeepBinDiff [21] is
+1https://www.cisa.gov/uscert/ncas/alerts/aa22-216a
+2According to Haq and Caballero [31], since 2014, among 40 binary code similarity
+approaches, only 7 approaches have taken programs as input.
+reported to take 10 minutes to compute basic bloc matching on
+small binaries from the Coreutils package.
+Goal. From the program clone search point of view, there is a strong
+need for a binary-level program-level similarity technique that is
+precise, robust to slight variation, and fast enough to operate over
+large code bases. This is exactly what we want to address in this paper.
+Our proposal. We explore the application of spectral graph analy-
+sis [14] to the problem of program clone search. It seems a very good
+starting point as, on graphs, it is both affordable and competitive
+against graph edit distances (GED) [66] in terms of precision, while
+GED is arguably a very good (but expensive to compute) notion of
+graph similarity. Yet, programs are not standard graphs: on the one
+hand programs seen as graphs can be very large (especially at the
+binary level), while on the other hand they are highly structured
+due to their function hierarchy.
+We take advantage of this specificity and propose Program
+Spectral Similarity (PSS), the first spectral analysis tailored to
+program similarity. The techniques extract eigenvalues related fea-
+tures from both function call graphs and control flow graphs, and
+take advantage of a preprocessing step (done once for the whole
+program repository) to achieve similarity checks in time linear in
+the number of functions of the program (done for each program in
+the repository), making it a perfect fit for program clone search –
+most prior works have at least a quadratic runtime.
+We experimentally show that PSS outperforms state-of-the-art
+approaches and is resilient to code variations as well as lightweight
+obfuscations (e.g., instruction substitution, bogus control flow, con-
+trol flow flattening). Moreover, PSS does not rely on literal identi-
+fiers (e.g., function names, constant string values), making it robust
+against a range of basic obfuscations. In our experiments, a program
+clone search with PSS (optimized version) takes on average less
+than 3s (0.3s and 0.4s for Linux and IoT benchmarks) where, as a
+comparison, the function embedding Gemini [74] requires roughly
+2 minutes per clone search.
+We set up a strong comprehensive evaluation framework (14 com-
+petitors and 3 baselines) to systematically compare PSS with state-of-
+the-art methods, covering string based methods [69, 70], graph edit
+distance [27, 34], N-grams [33], vector embedding [19, 52, 55, 74],
+standard spectral methods [27] and matching algorithms [4, 73].
+Our experiments cover our own dataset of diverse open-source
+projects along with classical Coreutils, Diffutils, Findutils, and Binu-
+tils packages along two dimensions (optimization levels and code
+versions) for a total of 950 programs. Moreover, we consider part of
+the BinKit dataset [43] (98K samples), covering four optimization
+levels, 9 compilers, 8 architectures and 4 obfuscations. Finally, we
+gather 19, 959 IoT malware and 84, 992 Windows goodware.
+Contribution. As a summary, we claim the following:
+• A novel technique named PSS (together with its optimiza-
+tion 𝑃𝑆𝑆𝑂) for code similarity (Section 4), tailored to pro-
+gram clone search over large repositories. PSS is the first
+spectral technique tailored to program-level similarity. Es-
+pecially, PSS takes advantage of a preprocessing step to
+perform latter similarity checks in time linear w.r.t. the
+number of functions in the program, making it a perfect fit
+for program clone search over large repositories;
+• A comprehensive evaluation framework for program clone
+search (Section 5), encompassing (1) 97,760 programs from
+BinKit [43], 19,959 IoT malware, 84,992 Windows programs
+and a smaller Linux dataset of 950 programs, and (2) three
+baselines and 14 state-of-the-art methods – 10 of them being
+reimplemented. The complete framework is available online,
+which is rare in this field [54];
+• Experimental evidence (Sections 5) that PSS reaches a sweet
+spot in terms of speed, precision and robustness, making it
+a perfect fit for program clone search, where prior works
+in the field are more specialized to function-level similarity
+evaluation. Especially, PSS appears to scale well and to
+retain good precision in demanding clone search scenarios
+(cross-compilers, cross-architecture or obfuscation);
+• Finally, as another notable result, we show that prior work
+targeting function clones cannot cope with program clones
+due to scalability issues.
+Besides providing a novel and efficient method for program
+clone search, our results also shed new light on prior work on code
+similarity. First, we make the case for the program clone search
+application scenario and show that it behaves differently enough
+than the well-studied pairwise function similarity setting, requiring
+dedicated methods. Second, we are the first to pinpoint the sepa-
+ration in prior work between techniques using literal identifiers
+and those that do not. As a side result, during our experiments,
+we identify two simple methods based on literal identifiers (string
+values and external function names), which despite their simplic-
+ity, appear to perform well when these identifiers are available.
+These methods came from the simplification of ideas coming from
+the state-of-the-art in library identification by using literal iden-
+tifiers [20, 32, 69, 73]. Third, we show the potential of dedicated
+spectral methods for program clone search. Overall, we believe that
+these results pave the way for novel research directions in the field.
+Research artifacts are available on Zenodo [9].

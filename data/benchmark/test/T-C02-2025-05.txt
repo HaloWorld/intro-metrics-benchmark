@@ -1,0 +1,71 @@
+I. INTRODUCTION
+The increasing reliance on high-speed data services for
+aviation has spurred the need for robust and efficient commu-
+nication systems capable of supporting diverse operational and
+passenger demands [1]. Satellite-based communication systems
+have emerged as a vital solution for avionic communication,
+offering global coverage and high data throughput, even in
+remote or transoceanic regions [2]. However, ensuring optimal
+performance in such systems is a complex challenge due to
+multiple interdependent factors such as the flight path, satel-
+lite beam availability, signal-to-noise ratio (SNR), Maximum
+Information Rate (MIR), congestion, flight maneuvers, weather
+conditions, seasonal trends, and fluctuating user demands. This
+challenge is especially significant in business aviation, where
+unpredictable traffic patterns and fluctuating user demands add
+further complexity compared to commercial flights.
+Currently, network performance prediction for avionic com-
+munication lacks established methodologies, largely due to the
+complexity and variability of satellite-based communication
+systems. This lack of established approaches necessitates the
+exploration of ML techniques, which offer the ability to model
+complex dependencies, learn patterns from diverse datasets
+Melike Erol-Kantarci
+IEEE Fellow
+Dept. of Electrical &
+Computer Engineering
+University of Ottawa
+Ottawa, Ontario
+melike.erolkantarci@uottawa.ca
+and adapt to dynamic conditions. Our previous work in [3]
+investigated the use of ML techniques for air traffic value
+and user demand predictions within a satellite beam. That
+study demonstrated that Variational Auto-encoder Generative
+Adversarial Networks (VAEGANs) achieved good prediction
+performance and were capable of capturing sudden fluctuations
+in trends for both high-traffic and low-traffic beams. However, a
+limitation of this approach was that the number of output nodes
+in the model increased with the number of beams, making it
+difficult to scale for real-world applications.
+In this paper, we build upon that work by proposing the
+use of a Long Short Term Memory (LSTM) model to predict
+network performance along a given flight path, irrespective of
+the number of beams. The model takes positional and network-
+related information as input and outputs the predicted perfor-
+mance for each position along the path, addressing scalability
+challenges. This approach enables proactive decision-making,
+such as selecting a flight path with optimal performance,
+before the flight begins, by leveraging the LSTM model’s
+ability to capture temporal dependencies and predict network
+performance at various flight positions. Additionally, we extend
+this problem to use a K-Nearest Neighbors (KNN) model.
+We also benchmark our LSTM and KNN based approaches
+against a non-ML, rule-based network performance prediction
+method to provide a comprehensive evaluation. We use a real-
+world dataset derived from a geostationary Earth orbit (GEO)
+network in the business aviation sector, leveraging historical
+and real-time data on flight paths, signal quality, satellite beam
+metrics, and user demands. Through the use of ML techniques,
+this paper aims to demonstrate the potential of data-driven
+approaches to revolutionize satellite-based communication sys-
+tems in aviation. Our contributions are summarized below:
+• We design a scoring system to evaluate network perfor-
+mance, with scores from 1 to 10, where 1 represents the
+poorest performance and 10 indicates the best
+• We use a clustering algorithm to determine the probability
+of handovers in various regions
+• We propose the use of ML models for predicting network
+performance along a specified flight path prior to the flight,
+namely LSTM and KNN models
+• We benchmark our models against a rule-based approach
+to validate their effectiveness

@@ -1,0 +1,187 @@
+I. INTRODUCTION
+Processing big collections of data series is of paramount
+importance for a wide spectrum of applications, across many
+domains, such as: operation health monitoring in data cen-
+ters, vehicles and manufacturing processes, internet of things
+data analysis, environmental and climate monitoring, energy
+consumption analysis, decision taking in financial markets,
+telecommunications traffic analysis, detection of medical and
+health problems, improvement of web-search results, identifi-
+cation of pests invading agricultural crops, etc. [1]–[3].
+In
+the heart of analyzing such collections lies the process of
+similarity search. Given a query series Q, similarity search
+returns a set of data series from the collection that have the
+closest distance to Q. Similarity search comes at consider-
+able cost, due to very large size of data series collections,
+and the high dimensionality (i.e., length) of the data series
+that modern applications need to analyze. To address these
+challenges, current state-of-the-art data series indexes [4]–
+[13] are based on data series summarization. They develop
+a tree index containing data series summaries used to prune
+the series collection in order to restrict the execution of costly
+computations only to a small subset of it.
+State-of-the-art data series indexes [4], [7], [9]–[12], [14]
+exploit the parallelism supported by modern multicore ma-
+chines, but are largely lock-based to achieve synchronization.
+Using locks results in blocking implementations: if a thread
+that holds a lock delays, other threads block, without making
+Themis Palpanas
+George Paterakis
+ICS-FORTH &
+University of Crete
+themis@mi.parisdescartes.fr
+csdp1311@csd.uoc.gr
+any progress, until the lock is released. Such thread delays can
+degrade performance. Some applications (eg, operation health-
+monitoring in nuclear plants, or gravitational-wave detection in
+astrophysics), are sensitive to delays, and would benefit from
+our approach. Locks may also result in known problems, such
+as deadlock, priority inversion, and lock convoying [15].
+Lock-freedom [16] is a widely-studied property when de-
+signing concurrent trees [17]–[20] and other data struc-
+tures [15], [16], [21]. It avoids the use of locks, ensuring
+that the system, as a whole, makes progress, independently
+of delays (or failures) of threads. The relative performance
+of lock-free vs. lock-based algorithms depends on the setting:
+when threads are pinned to distinct cores, algorithms using
+fine-grained locks do well. However, in oversubscribed set-
+tings (more threads than cores), lock-based algorithms can
+suffer due to threads getting de-scheduled while holding a
+lock. Lock-free algorithms address these issues, but may be
+complicated and result in worse performance in settings with
+no delays/failures. Designing lock-free data series indexes,
+which exhibit good performance, is the focus of this paper: we
+develop a lock-free data-series index, which always produces
+the correct output, while maintaining the good performance of
+state-of-the-art lock-based indexes.
+Challenges. To achieve lock-freedom, some form of helping
+is usually employed. That is, appropriate mechanisms are
+provided to make threads aware of the work that other threads
+perform, so that a thread may help others to complete their
+work whenever needed. Unfortunately, conventional helping
+mechanisms are rather expensive and often introduce high
+overheads [15], [16], [22], [23]. For this reason, the vast
+majority of the software stack is still based on locks. Ensuring
+lock-freedom while maintaining the good performance of
+existing data series indexes is a major challenge.
+State-of-the-art indexes are designed to (a) maintain some
+form of data locality, and (b) avoid synchronization as much as
+possible. For instance, they often separate the data into disjoint
+sets, and have a distinct thread manipulate the data of each
+set [8], [10], [11]. This processing pattern enables threads to
+work in parallel and independently from each other, resulting
+in reduced synchronization and communication costs. These
+principles for reduced communication and synchronization
+are easily achieved when locks (or barriers) are utilized [7],
+[9]–[11]. However, the way helping works in conventional
+lock-free data structures is inherently incompatible to these
+principles, thus making it challenging to implement helping on
+top of such indexes without sacrificing them. Providing lock-
+freedom while maintaining load-balancing among threads, and
+ensuring good data pruning are further challenges to address.
+State-of-the-art data series indexes encompass several data
+processing phases, which often employ different data struc-
+tures to accomplish their efficient processing. Coming up with
+lock-free versions of these data structures, while respecting
+the communication and synchronization cost principles that
+govern existing indexes, is another major challenge to address.
+In order to develop a generalized approach for supporting
+lock-freedom on top of data series indexes in a systematic
+way, we need to study and understand the design decisions
+of state-of-the-art indexes and the performance principles that
+govern them. Then, we need appropriate abstractions for the
+data series processing stages and their properties, as well as a
+set of design principles that need to be respected for efficiency.
+Accomplishing these goals leads to additional challenges.
+Our approach. We propose FreSh, a novel lock-free data
+series index, that efficiently addresses all of the above chal-
+lenges. Our experimental analysis shows that the performance
+of FreSh is as good as that of MESSI [10], the state-of-the-
+art concurrent data-series index, which is lock-based. This
+attests to the high efficiency of the helping scheme we propose
+for FreSh. Moreover, in many cases, FreSh performs better
+than MESSI, as it allows for increased parallelism when
+constructing the tree index. Note that if threads crash, MESSI
+(and all other lock-based approaches [7], [10]–[12]) never
+terminate (so, we do not provide experiments for this case).
+FreSh always successfully and correctly terminates.
+To get FreSh, we developed a generic approach, called
+Refresh, which can be applied on top of a family of state-
+of-the-art blocking indexes to provide lock-freedom without
+adding any cost. Refresh introduces the concept of locality-
+aware lock-freedom which encompasses the properties of data
+locality, high parallelism, low synchronization cost, and load
+balancing met in the designs of many existing parallel data
+series indexes. None of the conventional lock-free techniques
+we are aware of has been designed with the goal of respecting
+these properties. Indeed, our experiments show that such con-
+ventional techniques result in significantly lower performance.
+Refresh respects the workload and data separation of the
+underlying data series index, in order to not hurt the degrees of
+parallelism and load balancing of the index. Moreover, it pro-
+vides a mechanism for threads to determine whether a specific
+part of a workload has been processed, and help only whenever
+necessary. Refresh introduces two modes of execution for each
+thread: (i) expeditive and (ii) standard. A thread executing
+in standard mode may incur synchronization overhead, as it
+needs to synchronize with helper threads; a thread executing in
+expeditive mode executes a code that avoids synchronization
+altogether. A thread starts by processing its assigned workload
+in expeditive mode. Helping is performed only after a thread
+has finished processing its own workload. Then, threads have
+to synchronize to execute on standard mode. This way, Refresh
+maintains the synchronization and communication costs as low
+as that of the underlying index.
+Refresh can be applied on top of any locality-aware al-
+gorithm (Section IV) to get a lock-free version of it. FreSh
+(Section V) follows the design decisions of locality-aware
+iSAX-based indexes [10], [14] (see Section II). However, to
+develop FreSh, we had to replace all data structures of the
+original index [10] with corresponding locality-aware lock-
+free versions; we present lock-free implementations of several
+concurrent data structures, such as binary trees and priority
+queues (Section V). The proposed lock-free tree contains
+several new ideas. Previous solutions [17], [19], [24], [25]
+require that when a key is inserted in a leaf ℓ, ℓ is copied
+and updated locally, and then replaced in the shared tree.
+This results in bad performance. Instead, we designed a
+novel algorithm for updating leaves, which provides enhanced
+parallelism compared to existing algorithms. Another novelty
+is the support of the new implementations for the expeditive
+and standard execution modes, which was a challenge by itself,
+as synchronisation is needed to transfer from one mode to
+the other. We believe that these implementations, as well as
+Refresh, could be employed to get highly-efficient lock-free
+versions of several other big data-processing solutions.
+To be able to apply Refresh in a systematic way throughout
+all processing stages of an iSAX-based index, we introduce
+the abstraction of a traverse object (Section III). The tra-
+verse object is an abstract data type that leads to a generic
+methodology for designing an iSAX-based index in a modular
+way. It abstracts the main processing pattern used during the
+operation of iSAX-based indexes. Specifically, the iSAX-based
+index can be implemented via traverse object operations. The
+introduction of the traverse object is one of the novelties of
+our work.
+Contributions. Our contributions are summarized as follows.
+• We develop a theoretical framework for supporting lock-
+freedom in a systematic way on top of highly-efficient data
+series indexes. In particular, we present Refresh, a novel
+generic approach that can be applied on top of any locality-
+aware data series algorithm to ensure lock-freedom.
+• Based on Refresh, we develop FreSh, the first lock-free, effi-
+cient iSAX-based data series index. To get FreSh, we present
+new lock-free implementations of several data structures which
+support the needed functionality.
+• Our experiments, with large synthetic and real datasets,
+demonstrate that FreSh performs as good as the state-of-the-
+art blocking index, thus paying no penalty for providing lock-
+freedom (and in many cases achieves better performance).
+• Experiments show that by providing lock-freedom with-
+out jeopardizing locality-awareness, FreSh outperforms by
+far several lock-free baselines we have designed, based on
+conventional approaches for ensuring lock-freedom.
+• We present a theoretical framework, which introduces the
+traverse object, and utilizes it to enable the development of
+locality-aware data series indexes in a modular way.

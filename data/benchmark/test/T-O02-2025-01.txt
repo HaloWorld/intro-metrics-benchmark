@@ -1,0 +1,95 @@
+I. INTRODUCTION
+Intersections are nodes where two or more traffic streams
+converge and conflict, making them an essential component
+in the road infrastructure network. They often become bot-
+tlenecks [1], leading to congestion and safety concerns due
+to their limited capabilities in terms of movements (left,
+right, and through) and in managing various transportation
+mediums, including but not limited to pedestrians, cars, buses,
+trucks, and bikes. Accurate modeling of intersections can offer
+valuable insights into improving and devising new algorithms
+for various traffic control methods. One of the most frequently
+researched methods is traffic signals optimization [2], where
+Machine Learning (ML) based methods are proven to be
+performing better than regular [3] due to how they adapt to
+This work was supported by the Natural Sciences and Engineering Research
+Council (NSERC) of Canada.
+Richard W. Pazzi
+Faculty of Business & IT
+Ontario Tech University
+Oshawa, Canada
+richard.pazzi@ontariotechu.ca
+data in real-time, but they require realistic modeling of the
+traffic scenario, which depends on using the right tools along
+with quality real-world data which depict variable driving
+conditions [4]. For instance, while optimizing traffic signals
+using Reinforcement Learning (RL), the data quality used to
+train the agent is directly proportional to how well it adapts
+when deployed in the real world [5]. Traditionally, however, a
+significant challenge in simulation studies has been obtaining
+quality input data that depict real-world scenarios. Many
+researchers resort to synthetic data, generally random trips due
+to lack of better data, to devise and test their algorithm. This
+may result in unrealistic scenarios [6] [7] [8], resulting in good
+results while testing but subpar results during implementation.
+In traffic engineering, the “garbage-in, garbage-out” principle
+applies [9]: random or oversimplified input will result in
+random or unreliable output. This is especially true for critical
+input data like traffic volumes, movement data, and origin-
+destination patterns.
+In this work, we present a novel tool, CrossFlow, that uses
+real-world turning movement counts (TMC) data from the City
+of Toronto 1 to streamline the process of generating intersec-
+tion traffic scenarios in SUMO. The proposed tool automates
+the conversion of raw empirical data into simulation-ready
+inputs, simplifying what is typically a tedious manual process.
+The simulation reflects authentic demand patterns by using
+actual vehicle turn volume (vehicle turning right, left, and
+going through) aggregated into 15-minute bins. This study
+aims to demonstrate that synthetic data can be replaced with
+real-world data and depict close to actual traffic conditions.
+Using real turn count data also allows direct verification: if the
+simulation is properly set up, the number of vehicles passing
+through the intersection in the simulation should correspond
+closely to the observed counts within the expected variability.
+The data-driven approach presented in this paper via this
+tool improves the fidelity of results and makes the simulation
+setup more accessible and efficient for practitioners as they can
+more quickly generate scenarios reflective of realistic scenarios
+1https://open.toronto.ca
+without advanced programming knowledge. Such ease of use
+and the accuracy of using real-world data in virtual scenarios
+enhance the approach’s applicability in real-world planning. To
+the best of our knowledge, this is the first work that proposes a
+tool to integrate real TMC data from Toronto into SUMO via
+an automated and user-friendly interface. The contributions of
+this paper are threefold:
+1) We propose a methodology for converting intersection
+movement data into a format usable by a microscopic
+simulator, ensuring that all approach and turn movements
+are represented accurately.
+2) A Python-based tool is proposed with an easy-to-use
+graphical user interface (GUI) that streamlines the pro-
+cess of scenario creation, network configuration, and
+running SUMO simulations for individual or multiple
+intersections. The source code for CrossFlow is made
+publicly available on GitHub2 for any researcher and
+practitioner to use and develop.
+3) We evaluate CrossFlow using real data from Toronto,
+comparing simulated traffic volumes with the original
+turn counts to assess accuracy. We also present poten-
+tial use cases to illustrate how traffic engineers and
+researchers can apply this tool for intersection analysis
+and planning.
+The remainder of this paper is organized as follows: Section
+II briefs about urban traffic simulation tools, discusses the
+need for using real data in simulations, and reviews related
+works. Section III outlines the process followed to convert
+TMC data into SUMO-compatible data. Section IV details the
+tool’s architecture and features, including the GUI and how
+it interfaces with SUMO. Section V presents various traffic
+simulation scenarios and discusses the tool’s capabilities in
+generating those scenarios. Section VI describes multiple use
+cases and applications that can be explored with this tool.
+Section VII wraps up the paper with key findings and future
+directions in Urban Traffic Simulation.

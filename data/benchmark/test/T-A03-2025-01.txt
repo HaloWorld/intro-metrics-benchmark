@@ -1,0 +1,255 @@
+Introduction
+It is well known that computational assumptions are necessary for almost all modern classical
+and quantum cryptographic tasks. The minimal assumption that is useful for classical cryptog-
+raphy is the existence of one-way functions (OWF). This assumption is known to be equivalent
+to the existence of many other cryptographic applications, such as pseudorandom number gener-
+ators, pseudorandom functions, digital signatures, symmetric-key encryption, and commitments
+(see, e.g., [Gol01, Gol04]).
+The quantum setting presents a drastically different picture: a variety of quantum primitives
+are known that are sufficient to build cryptography, but are potentially weaker than one-way func-
+tions. Recently, Tomoyuki Morimae coined the term Microcrypt, as an addition to Impagliazzo’s
+five worlds [Imp95], to refer to such quantum primitives (and their cryptographic applications)2.
+One of the tenants of Microcrypt are pseudorandom states (PRS), first introduced by Ji, Liu, and
+Song [JLS18]. This is a family of efficiently generatable quantum states {|ϕk⟩}k∈{0,1}n such that it
+is computationally hard to distinguish between polynomially many copies of (a) |ϕk⟩ sampled uni-
+formly from the family, and (b) a uniformly (Haar) random quantum state. Ji, Liu, and Song also
+provided a black-box construction of PRS from a OWF. Subsequent to [JLS18], many other tenants
+of Microcrypt have been introduced, such as pseudorandom function-like states (PRFS) [AGQY22],
+efficiently samplable statistically far-but-computationally-indistinguishable pairs of (mixed) quan-
+tum states (EFI pairs) [Yan22, BCQ23], one-way state generators [MY22b], and pseudorandom
+states with proof of destruction [BBSS23].
+Many cryptographic applications are known based on Microcrypt assumptions. By now, variants
+2As far as we know, Morimae introduced the term in a talk https://www.youtube.com/live/PKfYJlKD3z8?
+feature=share&t=1048, though he did not provide a precise definition, so our definition might be slightly differ-
+ent than his original intention.
+of all of the main Minicrypt3 primitives have been shown to be in Microcrypt, including symmetric-
+key encryption, commitments (recently, also commitments to quantum states [GJMZ23]), PRGs,
+PRFs, garbled circuits, message authentication codes, and digital signatures. Perhaps more surpris-
+ingly, Microcrypt also contains some tasks in Cryptomania, namely, secure multi-party computa-
+tion [MY22b, BCKM21, GLSV21] and public-key encryption with quantum public keys [BGHD+23].
+The key factor contributing to the surprise is Impagliazzo and Rudich’s separation between one-
+way functions (Minicrypt) and public-key encryption4 and oblivious transfer (Cryptomania) [IR89].
+The new constructions circumvent classical impossibilities because they involve quantum states,
+e.g. commitments and multiparty computation rely on quantum communication, and encryption
+schemes have quantum ciphertexts.
+The evidence that these quantum primitives are weaker than Minicrypt comes from Kretschmer’s
+quantum oracle separation of PRS and OWFs [Kre21]. The separating oracle consists of a family
+{Un}n∈N, where Un is a list of exponentially many Haar random n-qubit unitaries {Uk}k∈{0,1}n.
+Relative to this oracle, there is a simple construction of a PRS: for k ∈{0, 1}n, let |ϕk⟩ := Uk |0n⟩.
+Note that, if we just consider the action of the unitaries Uk on the standard basis states, i.e. the set
+of states Uk |x⟩ for x ∈{0, 1}n, then, for each n, Kretschmer’s oracle can be viewed as providing
+22n “essentially Haar random” states5. In another work, Bouland, Fefferman and Vazirani [BFV19]
+show6 a PRS construction relative to a family {Un}n∈N, where Un = (U, U−1) for a Haar random
+n-qubit U. By considering the action of U on the standard basis states, this oracle can be viewed
+as providing 2n essentially Haar random states. This raises a natural question. What can be done
+with much fewer Haar random states? We look at the most extreme case and ask:
+What are the cryptographic implications of having oracle access to a single Haar random state?7
+We put forward the common Haar random state (CHRS) model, where all parties (including the
+adversary) have access to an arbitrary polynomial number of copies of a single Haar random state.
+We find that this model sheds light on several aspects of quantum pseudorandomness. First of all,
+is quantum pseudorandomness possible in this model? In the classical setting, having access to a
+fixed (random) string, which can be used both by the algorithm and the adversary, is not enough
+to construct pseudorandomness (e.g., pseudorandom generators). In the quantum setting, one may
+naturally expect that, similarly, a single Haar random state is not enough to construct quantum
+pseudorandomness.
+The PRS variant that is most relevant for this work is single-copy pseudorandom states (1PRS),
+introduced by Morimae and Yamakawa [MY22a]. They differ from (multi-copy) pseudorandom
+states (PRS) in two important ways (see Definition 3.2 for a formal definition):
+1. The adversary needs to distinguish between a single copy of the pseudorandom state and a
+single copy of a Haar random state.
+2. The construction has to be “stretching”: the number of output qubits has to be greater than
+the key size (for this to be a non-trivial object).
+3Minicrypt primitives are those that are equivalent to one-way functions. The term was introduced by Impagliazzo
+[Imp95].
+4Note that this classical separation does not apply for public key encryption with quantum public keys.
+5The states are Haar random subject to the constraint that they should be pairwise orthogonal (for each fixed k).
+6Modulo a technical gap in their proof [BFV19, p. 19]: "We expect the same result would apply . . . but we do not
+prove this fact."
+7Or, more precisely, one n-qubit Haar random state for each value of n (which is accessed by providing the input
+1n).
+Our results
+Our first result is that, perhaps surprisingly, single-copy pseudorandom states exist in this model:
+Theorem 1.1 (Informal). 1PRS exist in the CHRS model.
+The 1PRS is statistically secure as long as the number of copies of the Haar random state that
+the adversary receives is polynomial. This result is shown in Section 4. One of the main technical
+ingredients that we introduce to prove Theorem 1.1 is a certain “stretching” result for quantum
+pseudorandomness in the CHRS model (Theorem 2.2 in the technical overview, and Theorem 4.6
+in the main text), which may find application elsewhere.
+As a result, we show that the statistical 1PRS above can be used to achieve a surprisingly strong
+form of bit-commitment:
+Theorem 1.2 (Informal). In the CHRS model, a non-interactive quantum bit-commitment exists
+that is statistically hiding and binding.
+The hiding property holds against a computationally unbounded adversary that receives any
+polynomial number of copies of the Haar random state. In contrast, the binding property holds
+against a computationally unbounded adversary with an unbounded number of copies. Such a
+statistically binding and hiding commitment cannot exist in the standard model [LC97, May97].
+The proof of the theorem follows the approach of Morimae and Yamakawa [MY22a] to construct
+commitments from a 1PRS. The subtlety is that the construction of [MY22a] utilizes the inverse of
+the generator of the 1PRS, something that is in general infeasible in the CHRS model. We settle the
+issue by showing a weak equivalence between the CHRS oracle and a corresponding unitary oracle,
+which is self-inverse (see Section 2.3 for a technical overview). Thanks to Theorem 14 in [Qia23],
+the commitment scheme that we obtain in the CHRS model can be compiled into an ϵ-simulation
+secure one, using an adaption of the compiler from [BCKM21]. This version of commitment is
+sufficient to build secure multiparty computation via the construction in [BCKM21].
+Even though plenty of relations involving Microcrypt primitives are known, the only black-box
+separations involving Microcrypt are the following: Kretschmer [Kre21] separated post-quantum
+OWF from PRS, via a quantum oracle.
+Ananth, Qian and Yuen [AQY22] observed that this
+separation also separates OWF from PRFS.
+Kretschmer et al. [KQST23] separated OWF from
+1PRS via a classical oracle. However, when we zoom in on Microcrypt, almost nothing is known
+about whether different Microcrypt primitives are equivalent to each other, or whether there is a
+hierarchy. The only known non-trivial8 separation is between short output and long output PRS
+(with the former being potentially stronger). This separation is an immediate consequence of the
+works of Barhoush et al. [BBO+24] (which gives a construction of quantum digital signatures from
+PRS with short output) and Coladangelo and Mutreja [CM24] (which shows an oracle separation
+between quantum digital signatures and PRS with long output), and was also shown in a concurrent
+work of Bouaziz–Ermann and Muguruza [BEM24].
+In this work, building on our Theorem 1.1, we show a second black-box separation within
+Microcrypt:
+Theorem 1.3 (Informal). There is an isometry oracle relative to which 1PRS exist, but PRS with
+output length at least log n + 10 (where n is the seed length) do not. Additionally, there exists a
+8[BS20] (see also [ALY23, p.3]) show that PRS with very short output (c · log(n) for c ≪ 1, where n is the length
+of the key) exist unconditionally. Hence, they are trivially black-box separated from all of the other Microcrypt
+primitives which require computational assumptions.
+“parametrized” 9 unitary oracle relative to which 1PRS exist, but PRS with output length at least
+ω(log n) do not.
+This yields one of the first black-box separations between central notions of quantum pseudo-
+randomness. The separation relative to the isometry oracle is essentially tight in terms of output
+length, since PRS with very short output (c·log(n) for c ≪ 1) exist unconditionally [BS20]. We show
+this result in Section 5. The upgrade to a “parametrized” unitary oracle is inspired by techniques
+by Ji, Liu, and Song [JLS18] and Zhandry [Zha24], with some differences.10
+Taken together, our contributions introduce a new framework that seems very well-suited to
+study black-box separations between various inherently quantum primitives, particularly between
+“single-copy” and “multi-copy” primitives. Our framework has already been fruitful, and has been
+utilized in the works of Bostanci, Chen, and Nehoran [BCN24], and Behera et al. [BMM+24]11.
+Finally, for the reader’s benefit, we include in Section 5.3 a formal discussion of various notions
+of black-box oracle separations and their implications in terms of the impossibility of black-box
+constructions.
+Related work.
+In this work, we introduce the common Haar random state (CHRS) model, in
+which both the generation algorithm and the adversary have access to polynomially many copies
+of a Haar random state over n qubits. There are two related models. The first, which our work
+is a particular case of, was called the quantum auxiliary input model (where the quantum state
+is sometimes referred to as the quantum advice) by [MNY23], in which the parties are provided
+with polynomially many copies of a quantum state, which need not be efficiently generatable12.
+Chailloux, Kerenidis, and Rosgen [CKR16] showed that quantum commitments with quantum
+auxiliary input exist under a computational assumption. They provide two schemes, where either
+the hiding or binding properties are computational. Morimae, Nehoran, and Yamakawa [MNY23]
+and Qian [Qia23] recently proved, unconditionally, the existence of a computationally hiding and
+statistically binding commitment in the quantum auxiliary input model. This improves on the
+result of [CKR16], in the sense that the computational assumption is removed.
+The second related model is the common reference quantum state (CRQS) model, in which the
+quantum state needs to be efficiently generatable. Note that, in the classical setting, the common
+reference string represents a model with a trusted setup. In this model, [MNY23] show a statistically
+hiding and binding commitment with similar properties to ours. The difference is in the order of
+quantifiers of the hiding property: in our work, the scheme is hiding against an adversary that is
+9A “parametrized” oracle is a family of oracles {On}.
+Existence relative to {On} means that, for a security
+parameter n, both the construction and the adversary are only allowed to query On. An oracle of this kind does not
+rule out the most general kind of black-box construction (which can make use of an arbitrary unitary implementation
+of primitive A, and its inverse, in order to build primitive B), but only rules out black-box constructions of primitive
+B that, for a fixed security parameter n, only make use of a unitary implementation of A for the same fixed security
+parameter n. We clarify that, while our unitary oracle separation is “parametrized”, our isometry oracle separation
+is not.
+10As mentioned earlier, a previous version of this paper claimed to lift the isometry oracle to a standard unitary
+oracle (rather than a “parametrized” one). However, the proof of this contained a mistake, pointed out to us by Mark
+Zhandry. A separation relative to a standard unitary oracle (in the full parameter regime) can still be obtained via
+different techniques, as in [BMM+24] or [GZ25].
+11We clarify that, while [BCN24] and [BMM+24] are subsequent to the original version of our paper (which
+introduces the CHRS model, and proves the first black-box separation of 1PRS and PRS), our isometry-to-unitary
+oracle upgrade appears in a later version of our paper, which is concurrent to [BCN24] and [BMM+24].
+12We prefer not to use the term “quantum auxiliary input” since in most other works we are aware of (see [DGK+10]
+and references therein), a quantum auxiliary input typically represents a setting in which the adversary may have
+information that may depend on the honest parties’ inputs, and in particular, the secret key. In contrast, in our
+setting and that of [MNY23], the “auxiliary” state is fixed, independently of any honest parties’ input.
+allowed to have any polynomial number of copies of the quantum (Haar-random) state; in their
+construction (see [MNY23, Theorem 1.4]), they first pick a polynomial t(n) and show a construction
+which is hiding against adversaries which receive t(n) copies of the CRQS13. Of course, the main
+disadvantage of our work is that a Haar random state cannot be efficiently generated, whereas
+the state they use is efficiently generatable. However, note that if one is satisfied with security
+against some fixed polynomial t(n) of copies, the Haar random state can be replaced efficiently by
+a quantum t(n)-design.
+We emphasize the features that differentiate our work:
+(i) Our common random state is structure-less: it is a Haar random state.
+(ii) We show how to achieve quantum pseudorandomness in this model. The related works con-
+struct commitments directly, but their constructions do not have any implications with regard
+to quantum pseudorandomness. We find it quite surprising that a Haar random state alone
+can yield quantum pseudorandomness. It is also thanks to this connection that we are able
+to separate different flavors of quantum pseudorandomness, namely 1PRS and PRS.
+Finally, in the past few years, many results regarding Microcrypt have been discovered—at this
+point, too many to cover in detail. A diagram showing the different Microcrypt primitives, their
+relations, applications, and separations are depicted in Fig. 1 on Page 7.
+Concurrent work.
+We point out the independent and concurrent work of Ananth, Gulati, and
+Lin [AGL24b], which appeared shortly after the first version of our paper, and was subsequently
+expanded in [AGL24a]. We refer to the two works collectively as AGL. We briefly discuss how our
+work and AGL relate to each other. In short, AGL has stronger feasibility results, while our work
+has arguably stronger negative results.
+AGL improves upon our 1PRS construction, by presenting a strictly simpler 1PRS construction
+that achieves arbitrary stretch, with a simpler elementary analysis. AGL also provides a construc-
+tion of PRS that are secure against adversaries that receive a fixed (slightly less than linear) number
+of copies of the PRS state.
+Our work gives an oracle separation between 1PRS and PRS in the CHRS model, whereas AGL
+only separates 1PRS from PRS that are limited to using one copy of the common Haar state (and
+thus it is a bit unclear what the implication of the latter is in terms of impossibility of black-box
+constructions). The more recent version of AGL includes a construction of O(n0.99)-copy secure
+pseudorandom function-like states (PRFS) and an impossibility result for certain primitives beyond
+Microcrypt (like interactive key-agreement and commitments) in the CHRS model. Before our
+present work, all of the mentioned separations treated the CHRS oracle as an isometry14. This
+was slightly unsatisfactory for the following reason: a separation of primitive A from primitive B
+relative to an isometry oracle only rules out black-box constructions of B from A that use “isometry”
+implementations of the procedures from A (i.e. when running an implementation of a procedure
+from A, the construction of B is not allowed to set the auxiliary qubits to anything but all zeros,
+and it is not allowed to use the inverse of the algorithms of A – we refer the reader to Section 5.3
+for a formal discussion of this point).
+We also point out the work by Bostanci, Chen, and Nehoran [BCN24], and by Behera et
+al. [BMM+24] (subsequent to the first version of our paper, but concurrent to the second), who
+13Even though this was not formally claimed in [MNY23], we believe that the construction mentioned in the
+previous paragraph, with (inefficiently generatable) auxiliary quantum inputs, satisfies the same statistical security
+guarantees as ours.
+14One can view an input-less oracle that provides a state as an isometry.
+Figure 1: Diagram of the known relations and applications in Microcrypt, as of September 2024.
+Regular arrows indicate implications, and dotted arrows indicate black-box separations. Nodes
+that share a color are equivalent. An interactive version of this diagram is available at https:
+//sattath.github.io/microcrypt-zoo/, with additional features, such as “mouseover a node”
+reveals additional details, and “mouseover an edge” shows a clickable source for that relation. The
+website is updated periodically, therefore, the online version may differ from the one above as new
+results are published.
+also contain techniques to lift separations in this framework from isometry to unitary oracles. In
+particular, the lifting result from [BMM+24] is stronger than ours, as it applies to the full parameter
+regime of PRS output length, and, more importantly, lifts an isometry oracle to a standard unitary
+oracle (rather than a “parametrized” one). The results of [BCN24] and [BMM+24] also leverage
+our framework and extend our results to separate 1PRS and one-way state generators (a “multi-
+copy” notion of quantum “one-wayness” introduced in [MY22a, MY22b]). Additionally, both of
+these works also study the recently introduced notion of “one-way puzzles” [KT24], and separate
+its efficient and inefficient verifier variants. All of our other contributions (introducing the CHRS
+model itself, and showing that it is useful for separating notions of quantum pseudorandomness)
+are unique to our paper and [AGL24a].
+Open problems.
+This work opens up several directions for further research.
+• Our separation result (Theorem 1.3) holds relative to a quantum oracle. Can it be shown
+relative to a classical oracle? We note that Krethschmer et al. [KQST23] show a classical
+oracle relative to which 1PRS and commitments exist, but one-way functions do not.
+• There are examples of primitives that we know can be constructed from PRS, but are
+not known to be implied by 1PRS.
+The main examples are one-time digital signatures
+with quantum public keys [MY22a], private quantum coins [JLS18], and quantum pseudo-
+encryption [AQY22]. Currently, we do not have a separation between those applications15
+and 1PRS. Understanding whether any of these applications are separated from 1PRS would
+be interesting.
+Acknowledgments
+AC and OS thank NTT research and Mark Zhandry for organizing the quantum money workshop,
+as well as the participants of the workshop, where this research was initiated. BC thanks Xingjian
+Li for helpful discussions. The authors also thank Mark Zhandry for pointing out an error in our
+first proof upgrading our oracle separation from isometry to unitary.
+BC acknowledges supported by National Key Research and Development Program of China
+(Grant No. 2023YFA1009403) and National Natural Science Foundation of China (Grant No.
+12347104).
+This research was supported by the Israel Science Foundation (grant No. 2527/24).
+OS was funded by the European Union (ERC-2022-COG, ACQUA,
+101087742).
+Views and opinions expressed are however those of the au-
+thor(s) only and do not necessarily reflect those of the European Union or
+the European Research Council Executive Agency. Neither the European
+Union nor the granting authority can be held responsible for them.

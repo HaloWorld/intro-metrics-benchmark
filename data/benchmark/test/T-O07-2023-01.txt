@@ -1,0 +1,71 @@
+Introduction
+Object detection is one of the fundamental tech-
+nologies in the field of machine vision.
+Its perfor-
+mance has been improved by Convolutional Neural
+Networks (CNN) [4, 5, 6, 7] and Vision Transformers
+(ViT) [8, 9, 10]. The performance of the object detec-
+tion task is evaluated in several huge datasets such as
+COCO [11] and PASCAL VOC [12]. Compared with
+1Challenge site [1]: https://www.mva-org.jp/mva2023/challenge
+2Dataset: https://drive.google.com/drive/u/2/folders/1vTHiIe
+lagbzPO795yhOdNUFh9u2XxZP-
+3Baseline code [2]: https://github.com/IIM-TTIJ/MVA2023SmallOb
+jectDetection4SpottingBirds
+4Codalab [3] site: https://codalab.lisn.upsaclay.fr/competiti
+ons/9594
+Yuki Kondo, Norimichi Ukita and Takayuki Yamaguchi are the
+MVA2023 Small Object Detection Challenge for Spotting Birds or-
+ganizers. The other authors participated in the challenge.
+Appendix.A contains the authors’ team names and affiliations.
+Variety of Scenes
+Many Types of Small Birds
+SOD4SB
+dataset
+Change of
+Occlusion & Crowd
+39,070 images
+Object Appearance
+137,121 birds
+𝑡
+Figure 1:
+Overview of the Small Object Detection
+for Spotting Birds (SOD4SB) dataset. The SOD4SD
+dataset contains a wide variety of small bird types and
+a variety of scenes. In addition, the flight behavior of
+the birds and the movements of the UAVs as they film
+the scene can significantly change bird appearance, and
+flocking behavior can cause birds to occlude each other,
+which makes the SOD task even more challenging.
+common object detection tasks, SOD [13, 14, 15] is
+still challenging due to the noisy, blurred, and less-
+informative image appearances of small objects. One
+of the reasons of the immatureness of SOD is a limited
+amount and variety of SOD datasets [16, 17, 18, 19, 20]
+and evaluation platforms [21, 22].
+Considering the aforementioned issues in SOD, we
+organized the SOD challenge, Small Object Detection
+Challenge for Spotting Birds, with our new dataset
+of SOD for spotting birds. Compared with visually-
+simple objects that are targeted in the previous SOD
+datasets (e.g., pedestrians [17, 23] and rigid objects
+such as vehicles and ships [19, 18, 16, 22] captured
+from bird-eye views), wild birds (i) change their moving
+paces and silhouettes, (ii) freely fly not on the ground
+plane but three-dimensionally, (iii) are often crowded,
+and (iv) are observed in front of a variety of background
+regions (e.g., sky, clouds, trees, mountains, and so on)
+in images.
+These properties make SOD for spotting
+birds difficult. Furthermore, various real-world appli-
+cations use SOD for spotting birds, as mentioned in
+Sec. 2.
+The contributions of this paper are as follows:
+• The Distant Bird Detection dataset [24] is ex-
+tended so that more amount and variety of wild
+birds are observed, as shown in Fig. 1. This ex-
+tended dataset is called the Small Object Detec-
+tion for Spotting Birds (SOD4SB) dataset. The
+baseline code is also provided with the dataset.
+• The challenge-winning methods (five methods) are
+briefly introduced.

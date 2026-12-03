@@ -1,0 +1,163 @@
+Introduction
+1.1
+General Factor Problem
+Matching in graphs is one of the most well-studied topics in combinatorial optimization. Since a
+maximum matching algorithm was proposed by Edmonds [6] in 1960s, a lot of generalizations of
+the matching problem have been proposed and studied in the literature. Among them, we focus
+on the general factor problem, which contains several important problems as special cases. In the
+general factor problem (or also called the B-factor problem), we are given a graph G = (V, E)
+and a set B(v) ⊆ Z of integers for each v ∈ V . The objective is to ﬁnd an edge subset F ⊆ E
+such that dF (v) ∈ B(v) for any v ∈ V if it exists, where dF (v) denotes the number of edges in
+F incident to v. Such an edge set is called a B-factor.
+Since the general factor problem is NP-hard in general (e.g. it contains the 3-edge-coloring
+problem [12]), polynomially solvable special cases have attracted attention. A B-factor amounts
+to a perfect matching if B(v) = {1} for each v ∈ V , and it is called a b-factor if B(v) = {b(v)}
+for each v ∈ V , where b: V → Z. For a, b: V → Z, if B(v) = {a(v), a(v) + 1, a(v) + 2, . . . , b(v) −
+1, b(v)} (resp, B(v) = {a(v), a(v) + 2, a(v) + 4, . . . , b(v) − 2, b(v)}) for v ∈ V , then a B-factor is
+called an (a, b)-factor (resp. an (a, b)-parity factor). It is well-known that, in the above cases,
+we can ﬁnd a B-factor in polynomial time by using a maximum matching algorithm; see [12]
+and [22, Section 35]. Note that the parity constraint can be dealt with by adding 1
+2(b(v)−a(v))
+self-loops to each v ∈ V and modifying B(v). Another special case is the antifactor problem, in
+which B(v) = {0, 1, 2, . . . , dE(v)} \ {αv} for some αv ∈{0, 1, 2, . . . , dE(v)}, that is, exactly one
+value is forbidden for each v ∈ V . Graphs with an antifactor were characterized by Lov´asz [13].
+The edge-and-triangle partitioning problem is to cover all the vertices in a graph by edges and
+triangles that are mutually disjoint, which can be easily reduced to the general factor problem
+with B(v) = {1}, {0, 2}, or {0, 2, 3}. The edge-and-triangle partitioning problem is known to
+be solvable in polynomial time [4].
+∗Kyoto University. E-mail: yusuke@kurims.kyoto-u.ac.jp
+All the above polynomially solvable cases have a property that each B(v) has no gap of
+length more than one. Here, B(v) ⊆ Z is said to have a gap of length p if there exists α ∈ B(v)
+such that α + 1, α + 2, . . . , α + p̸ ∈ B(v) and α + p + 1 ∈ B(v). It turns out that this is a
+key property to design a polynomial-time algorithm. Indeed, Cornu´ejols [3] gave a polynomial-
+time algorithm for the general factor problem with this property and Seb˝o [23] gave a good
+characterization.
+An optimization variant of the general factor problem has also attracted attention, which
+we call the optimal general factor problem (or the optimal general matching problem). In the
+problem, given a graph G = (V, E) and a set B(v) ⊆ Z of integers for each v ∈ V , we seek
+for a B-factor of maximum cardinality. It is the maximum matching problem if B(v) = {0, 1},
+and is the maximum b-matching problem if B(v) = {0, 1, . . . , b(v)}, both of which can be
+solved in polynomial time. In the same way as the search problem described above, we can
+ﬁnd a maximum (a, b)-factor (or (a, b)-parity factor) in polynomial time; see [22, Section 35].
+The optimization variant of the edge-and-triangle partitioning problem was studied with the
+name of the simplex matching problem, and a polynomial-time algorithm was designed for this
+problem [1]; see also [21].
+Recently, Dudycz and Paluch [5] showed that the optimal general factor problem can be
+solved in polynomial time if each B(v) has no gap of length more than one. This is deﬁnitely
+a crucial result in this area, because it is a generalization of all the above results. While their
+algorithm is very simple, its correctness proof is quite complicated.
+1.2
+Jump System Intersection
+In this paper, we introduce an abstract form of the optimal general factor problem by using
+the concept of jump systems introduced by Bouchet and Cunningham [2] (see also [9, 16]).
+Let V be a ﬁnite set. For x, y ∈ ZV , we say that s ∈ ZV is an (x, y)-step if ∥s∥1 = 1 and
+∥(x + s) −y∥1 = ∥x −y∥1 −1. A non-empty subset J ⊆ ZV is called a jump system if it satisﬁes
+the following property:
+(JUMP) For any x, y ∈ J and for any (x, y)-step s, either x + s ∈ J or there exists an
+(x + s, y)-step t such that x + s + t ∈ J.
+Typical examples of jump systems include matroids, delta-matroids, integral polymatroids (or
+submodular systems [7]), and degree sequences of subgraphs. When J ⊆ Z is one-dimensional,
+one can see that J is a jump system if and only if it has no gap of length more than one. One
+can also see that the direct product of one-dimensional jump systems is also a jump system.
+We consider the optimization problem over the intersection of two jump systems, where one is
+the direct product of one-dimensional jump systems.
+Jump System Intersection
+A jump system J ⊆ ZV , a ﬁnite one-dimensional jump system B(v) ⊆ Z for
+Input:
+each v ∈ V , and a vector c ∈ ZV .
+Find a vector x ∈ J ∩B maximizing c⊤x, where B ⊆ ZV is the direct product
+Question:
+of B(v)’s.
+If J consists of degree sequences of subgraphs, i.e., J = {dF ∈ ZV | F ⊆ E}, and c(v) = 1 for
+v ∈ V , then the problem amounts to the optimal general factor problem, which can be solved
+in polynomial time [5]. On the other hand, if J is a 2-polymatroid and B(v) = {0, 2} for each
+v ∈ V , then the problem amounts to the matroid matching problem [14] or the matroid parity
+problem [11]. This implies that the problem cannot be solved in polynomial time if J is given
+as a membership oracle [8, 15]; see also [17].
+A similar problem is to determine whether the intersection of two jump systems J1 and J2 is
+empty or not, which is also hard in general. This problem was studied in [16] as a membership
+problem of J1 − J2 := {x − y | x ∈ J1, y ∈ J2}, because J1 ∩ J2̸ = ∅ if and only if 0 ∈ J1 − J2.
+1.3
+Our Contribution: Jump System with SBO Property
+A natural question is why the optimal general factor problem can be solved eﬃciently, while the
+general setting of Jump System Intersection is hard. In this paper, we answer this question
+by revealing the properties of J that are essential in the argument in [5].
+For a positive integer ℓ, we denote {1, 2, . . . , ℓ} by [ℓ]. For x, y ∈ ZV , we say that a multiset
+{p1, . . . , pℓ} of vectors is a 2-step decomposition of y−x if pi ∈ ZV and ∥pi∥1 = 2 for each i ∈ [ℓ],
+i∈[ℓ] pi. A non-empty subset J ⊆ ZV is called a jump system with
+∥y − x∥1 = 2ℓ, and y − x = P
+SBO property1 if it satisﬁes the following property:
+(SBO-JUMP) For any x, y ∈ J, there exists a 2-step decomposition {p1, . . . , pℓ} of y −x such
+that x + P
+i∈I pi ∈ J for any I ⊆ [ℓ].
+We can see that (SBO-JUMP) implies (JUMP). To see this, for given x, y ∈ J, suppose that
+there exist vectors p1, . . . , pℓ ∈ ZV satisfying the conditions in (SBO-JUMP). Then, for any
+(x, y)-step s, there exists an (x + s, y)-step t such that s + t = pi for some i ∈ [ℓ], and hence
+x + s + t = x + pi ∈ J. Therefore, if J is a jump system with SBO property, then it is a jump
+system such that P
+v∈V x(v) has the same parity for any x ∈ J, which is called a constant parity
+jump system. See [20] for a characterization of constant parity jump systems.
+We now give a few examples of jump systems with SBO property.
+Example 1.1. A matroid M = (S, B) with a ground set S and a base family B is called strongly
+base orderable if, for any bases B1, B2 ∈B, there exists a bijection f : B1 \ B2 → B2 \ B1 such
+that (B1 \ X) ∪{f(x) | x ∈ X} ∈B for any X ⊆ B1 \ B2 (see e.g., [22, Section 42.6c]). By
+deﬁnition, the characteristic vectors of the bases of a strongly base orderable matroid satisfy
+(SBO-JUMP).
+Note that the characteristic vectors of the bases do not satisfy (SBO-JUMP) if the matroid
+is not strongly base orderable, which implies that the class of jump systems with SBO property
+is strictly smaller than that of constant parity jump systems. By merging some elements in
+Example 1.1, we obtain the following example, which was studied for linear matroids in a
+problem similar to Jump System Intersection [24].
+Example 1.2. Let M = (S, B) be a strongly base orderable matroid and let (S1, S2, . . . , Sn) be a
+partition of S. Then, J = {x ∈ Zn | B ∈B, x(i) = |B ∩ Si| for i ∈ [n]} satisﬁes (SBO-JUMP).
+Another example is the set of the degree sequences of subgraphs.
+Example 1.3. Let G = (V, E) be a graph and let J be the set of the degree sequences of
+subgraphs, i.e., J = {dF | F ⊆ E}. Then, J satisﬁes (SBO-JUMP). To see this, for x, y ∈ J,
+let M, N ⊆ E be edge sets with dM = x and dN = y. Then, the symmetric diﬀerence of M
+and N can be decomposed into alternating paths P1, . . . , Pℓ and alternating cycles such that
+{dN∩Pi − dM∩Pi | i ∈ [ℓ]} is a 2-step decomposition of y − x. Note that each Pi is regarded as
+an edge subset. Let pi := dN∩Pi − dM∩Pi for i ∈ [ℓ]. For any I ⊆ [ℓ], x + P
+i∈I pi is the degree
+sequence of the symmetric diﬀerence of M and S
+i∈[I] Pi, and hence it is in J.
+1SBO stands for strongly base orderable (see Example 1.1).
+Our contribution is to introduce the jump system with SBO property and show that (SBO-
+JUMP) is crucial when we apply the algorithm in [5] for Jump System Intersection. For
+α, β ∈ Z with α ≤ β that have the same parity, a set {α, α + 2, . . . , β − 2, β} is called a parity
+interval. The main result in this paper is stated as follows.
+Theorem 1.4. There is an algorithm for Jump System Intersection whose running time is
+polynomial in P
+P
+α∈B(v) log(|α| + 1) + P
+v∈V log(|c(v)| + 1) if the following properties hold:
+v∈V
+(C1) a feasible solution x0 ∈ J ∩ B is given,
+(C2) J satisﬁes (SBO-JUMP), and
+(C3) for any direct product B′ ⊆ ZV of parity intervals, there is an oracle for ﬁnding a vector
+x ∈ J ∩ B′ maximizing c⊤x.
+Note that no explicit representation of J is required in this theorem. We only need the oracle
+in Condition (C3). Note also that Condition (C3) implies the existence of the membership oracle
+of J.
+When J is the set of the degree sequences of subgraphs, we see that J satisﬁes (C1)–(C3)
+as follows. It was shown by Cornu´ejols [3] that a feasible solution x0 ∈ J ∩ B in (C1) can be
+found in polynomial time, and (C2) holds by Example 1.3. The subproblem in (C3) is to ﬁnd
+a maximum (a, b)-parity factor, which can be solved in polynomial time.
+Our proof for Theorem 1.4 is based on the argument of Dudycz and Paluch [5]. While their
+algorithm is very simple, the correctness proof is quite complicated. In particular, an involved
+case analysis is required to prove a key lemma [5, Lemma 2]. Our technical contribution in this
+paper is to give a new simpler proof of this lemma in a slightly diﬀerent form (Lemma 3.1). In our
+proof, we use several properties that are peculiar to our problem formulation (see Section 4.1),
+which is an advantage of introducing the abstract form of the optimal general factor problem.
+As a byproduct of our analysis, we show that a scaling technique used in [5] is not required in
+the algorithm, which is another contribution of this paper.
+We also introduce a quantitative extension of (SBO-JUMP), and extend Theorem 1.4 to a
+valuated variant of Jump System Intersection; see Theorem 5.1.
+1.4
+Organization
+The rest of this paper is organized as follows. We ﬁrst give some preliminaries in Section 2.
+In Section 3, we describe our algorithm and prove its correctness by using a key technical
+lemma (Lemma 3.1). A proof of Lemma 3.1 is given in Section 4, where properties shown in
+Section 4.1 play important roles to simplify the argument. In Section 5, we extend our results
+to the valuated case. Then, in Section 6, we show that a polynomial-time algorithm for the
+weighted general factor problem is derived from these results. Finally, in Section 7, we conclude
+this paper by giving some remarks.

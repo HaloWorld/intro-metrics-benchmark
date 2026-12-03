@@ -1,0 +1,152 @@
+INTRODUCTION
+Nowadays, vehicle detection with roadside sensors plays a
+vital role in intelligent transportation systems, which enables
+real-time monitoring of traffic flows and supports accident
+response. Among various road types, tunnels represent a
+critical yet underexplored environment. The enclosed na-
+ture of tunnels heightens the risk of severe crash injuries
+and complicates rescue operations [2]. Therefore, achieving
+accurate vehicle detection in tunnels is an urgent task that
+demands immediate attention.
+Some researchers have developed effective vehicle detec-
+tion systems using roadside cameras or LiDARs [14, 18, 26,
+27, 32, 47], but these systems still have limitations. Camera-
+based systems, in particular, struggle to provide accurate
+depth information for detected targets [24] and are highly
+sensitive to lighting conditions [28]. Meanwhile, LiDAR-
+based systems are expensive and have a limited sensing
+range. For instance, an 80-line LiDAR (RS-Ruby Lite [29])
+costs over 15,000 dollars, yet its effective sensing range is
+limited to 120 meters. Moreover, the existing works only fo-
+cus on open roads and lack research in tunnel environments.
+In response to these limitations, this study explores the use
+of millimeter-wave (mmWave) radar to develop a low-cost
+roadside system capable of far-range vehicle detection in
+tunnels, with a detection range exceeding 300 meters.
+The mmWave radar, due to its high ranging accuracy,
+long detection range, and all-weather reliability [23], has
+gained increasing attention in the research community for
+detection [3, 21, 22, 33, 45, 46, 52, 53]. However, radar also
+has limitations. As radar signals propagate, they reflect off
+surfaces like the ground and walls, altering their propaga-
+tion paths. This phenomenon is known as the multi-path
+effect [20, 37, 38, 41]. The reflected signals generate ghost
+points, which appear outside the roadway (as illustrated in
+Figure 1), potentially leading to localization errors and false
+alarms. In previous studies, ghost points were traditionally
+regarded as interference [6, 9, 25]. One intuitive and practical
+solution is to define the drivable region and filter out ghost
+Figure 1: Ghost phenomena in tunnels and difficulty in ghost correction. (a) Radar signals reflected from a vehicle may
+follow numerous 3D reflection paths. (b) Ghost points of the same vehicle appearing at different positions in nearby frames. (c)
+The absence of height information results in multiple possible reflection paths for a detected ghost.
+Figure 2: Indirect reflection paths of signals create
+ghost targets, which can be used to localize the fully
+occluded vehicles.
+points outside it, but this exacerbates the sparse nature of
+radar points, leaving insufficient data for accurate detection.
+In this work, we propose a novel perspective: ghost points
+matter for better detection. Our key idea is that ghost points
+are not randomly generated. Instead, they result from multi-
+ple reflections of radar signals involving vehicles and tunnel
+surfaces, carrying critical clues about the true positions of
+vehicles. By modeling the tunnel and tracing the specular
+reflection process of radar signals between vehicles and tun-
+nel surfaces, we can reconstruct the reflection paths of ghost
+points. This allows the ghost points to be corrected to their
+true positions, thereby improving vehicle detection.
+Additionally, we observe that the limited ceiling height of
+the tunnel reduces the allowable sensor installation height to
+approximately 5 meters, compared to previous roadside sys-
+tems typically installed on poles 7-10 meters high [50]. This
+lower installation height increases the likelihood of vehicle
+occlusion. Nonetheless, occluded vehicles can still generate
+ghost points, as the radar signals can bypass the blocking
+vehicle via indirect reflection paths, as shown in Figure 2.
+By leveraging these ghost points, we can accurately localize
+vehicles in tunnels, even when they are fully occluded.
+However, significant challenges arise due to the inherent
+properties of the tunnel environment and radar limitations.
+(1) Complex 3D reflections. Unlike the previous works [9, 30]
+that only consider 2D plane reflections between radar signals
+and the ground or vertical walls, the enclosed and narrow
+tunnel environments lead to more complex 3D reflections.
+(2) Limited 2D radar points. Commercial traffic mmWave
+radars typically generate only 2D points and lack height
+information. As illustrated in Figure 1(a), radar signals re-
+flected from a vehicle can follow numerous 3D reflection
+paths, resulting in ghost targets appearing at various posi-
+tions. This analysis is further supported by experimental
+results: Figure 1(b) depicts radar points (shown in red) from
+nearby frames, indicating that ghost points of the same vehi-
+cle appear at different positions outside the driving lanes, and
+the radar points provide only top-view coordinates without
+heights. These limitations lead to two main challenges. First,
+the limited 2D radar data makes it infeasible to directly deter-
+mine the 3D reflection paths from numerous possibilities due
+to the absence of height-related constraints. As illustrated
+in Figure 1(c), the detected ghost points can correspond to
+multiple possible heights, each associated with different re-
+flection paths and true positions, making the accurate correc-
+tion of ghost points highly challenging. Second, the curved
+tunnel surfaces significantly increase computational com-
+plexity when tracing reflection paths, requiring the solution
+of equations that cannot be solved analytically (detailed in
+Section 2.3). The use of numerical methods introduces sig-
+nificant delays, making real-time processing impractical.
+This paper presents mmTunnel, a roadside radar system
+designed to achieve far-range vehicle detection in tunnels,
+even for occluded vehicles. Our core idea is to correct ghost
+points, which appear outside the lane due to wall reflections,
+to the true positions by recovering their signal reflection
+paths. Specifically, we first propose a curve-to-plane seg-
+mentation method for modeling the 3D curved surface of a
+tunnel. By approximating the tunnel surface as a series of
+adjacent planes, we simplify the complex curved surface re-
+flection problem into manageable planar reflection scenarios.
+To balance modeling accuracy and computing efficiency, we
+optimize the segmentation parameters by ensuring that the
+localization error introduced by this approximation remains
+Figure 3: The mmTunnel system involves three main steps: (1) tunnel modeling, (2) ghost point correction, and (3)
+vehicle detection.
+within the radar’s resolution limit. This approach ensures
+detection accuracy while enabling real-time processing.
+Further, to recover signal reflection paths without height-
+related constraints, we propose a weakly constrained gen-
+eration, multi-criteria selection framework, inspired by the
+hypothesize-and-verify paradigm in computer vision [1].
+First, by leveraging the prior knowledge that vehicles must
+drive on the ground plane as a weak constraint, we recon-
+struct 3D reflection paths from 2D radar data through geo-
+metric ray tracing. This generates a set of candidate reflection
+paths for each ghost point. Second, we identify the most prob-
+able reflection path by minimizing signal path loss and spatial
+distance. The selected path enables accurate correction of
+ghost points to their true positions, significantly enhancing
+vehicle detection. Finally, we perform point clustering and
+target tracking using the corrected radar points, achieving
+real-time detection of all vehicles in the tunnel.
+In summary, we make the following contributions:
+• We propose mmTunnel, a far-range vehicle detection
+system with a single traffic mmWave radar in the tunnel. To
+the best of our knowledge, this is the first roadside system
+capable of accurately detecting vehicles in tunnels, even
+when the vehicles are fully occluded.
+• We devise a curve-to-plane segmentation-based tunnel
+modeling method that simplifies the complex 3D curved
+surface reflection problem into manageable planar reflec-
+tion scenarios. We also design a two-stage ghost correction
+method that leverages the ground plane constraint and re-
+covers the most probable signal reflection paths, thereby
+accurately correcting ghost points to their true positions.
+• We extensively evaluated mmTunnel in both controlled
+scenarios and real-world traffic scenarios. In a straight tunnel
+and a curved tunnel, we conducted controlled experiments
+across various scenarios with cars and trucks. Our system
+achieves an average F1 score of 93.7% for vehicle detection
+with 10 FPS. Even in the challenging congestion scenario
+(inter-vehicle spacing < 2 m) and occlusion scenario (a car
+fully occluded by a truck), the F1 score remains above 91%.
+Moreover, we collected over 36,000 frames of data from a
+public tunnel, with up to 12 vehicles simultaneously within
+the radar’s sensing range. Our system achieves an F1 score of
+91.5%, showing its robustness in complex real-world traffic.

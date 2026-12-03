@@ -1,0 +1,51 @@
+Introduction
+An important way that humans grow their knowledge of the world is by experimentation and other
+forms of active learning. This process is most clearly present in the experimental sciences, but similar
+processes of active inference begin in infancy through early childhood [1, 2, 3, 4, 5]. Within everyday
+adult cognition, active experimentation helps us quickly learn to use new devices and tools.
+A basic framework for modeling experimentation is to alternate between conducting a good experi-
+ment, and updating one’s beliefs based on those experimental results [6]. These beliefs concern a
+latent hypothesis about the regularity or trend the experimenter is investigating. This leaves open at
+least two computational questions. First, we need to define a hypothesis space. Second, we need
+efficient algorithms for belief updates and experiment generation. Such algorithms should reason
+about probabilistic beliefs—considering many hypotheses and their associated probabilities—in order
+to find experiments that optimally resolve different competing hypothesis.
+Here we will introduce a model that represents hypotheses in natural language—even for problems
+that do not intrinsically involve human language. We do this for two reasons. First, natural language
+can index many human concepts, and can recursively combine them, giving an expressive hypothesis
+space. Second, it allows using Large Language Models (LLMs) to aid the inference task of updating
+beliefs after each experiment, giving tractable, approximate probabilistic inference when we view the
+LLM as a proposal distribution for a Monte Carlo estimator.
+We are especially interested in comparing our model to human behavior, given the long legacy of
+probabilistic modeling within cognitive science [7, 8]. We find a nuanced picture: vanilla LLMs are
+not humanlike on our active learning tasks (and underperform humans); our full model outperforms
+humans; but a simple change—switching from deterministic to probabilistic hypotheses—allows
+matching humans in overall performance, and agreement with humans on more fine-grained metrics.
+From a technical perspective, our work needs to infer natural-language hypotheses in an online setting,
+so that it can cycle between experimentation and hypothesis formation. This differs from recent
+∗Corresponding author: wp237@cornell.edu
+38th Conference on Neural Information Processing Systems (NeurIPS 2024).
+batched approaches for hypothesis formation [9, 10, 11]. To allow online inference, we hybridize
+LLMs with Sequential Monte Carlo Samplers (SMC-S: [12]). In SMC-S, one tracks a modest number
+of hypotheses that serve as (approximate) samples from the posterior. Meanwhile, the LLM focuses
+the sampler on a small set of candidate hypotheses that it deems relevant, given the data. The resulting
+sampler facilitates active learning by choosing an experiment which optimally “splits” the candidate
+hypotheses. With strategies that do not use probabilistic framing, such as tracking a single best-guess
+hypothesis, the active learner would have little guidance on what experiment to do next.
+We will focus here on active inference of basic symbolic concepts expressible in natural language, as
+we believe these are tractable first targets of study. Concretely, we consider tasks in the spirit of the
+boardgame ‘Zendo’, a challenging but accessible game where human players actively learn binary
+rules combining logical and spatial relations [13, 14, 15], as well as ‘Blicket test’ style tasks, inspired
+by studies in developmental psychology [16, 2, 17] that investigate how children learn the causal
+mechanism behind the activation of a machine. See Figure 1.
+We contribute the following:
+1. An algorithm for probabilistic inference of latent natural language hypotheses. This derives from
+SMC-S, but uses an LLM proposal distribution to allow tractable inference over natural language
+strings, essentially using the LLM to suggest ways of revising the belief state.
+2. Model-Human/Model-Baseline comparisons, finding that (1) we get a better fit to human data
+using natural language, instead of formal languages; (2) the model can be further made more
+humanlike by considering fuzzy (probabilistic) rules, and (3) that our online inference also yields
+better accuracy at the actual task relative to recent work [10, 9, 11].
+3. Empirical findings about the ability of LLMs to revise hypotheses and propose experiments. On
+the domains we consider, we find that LLMs are effective for proposing and revising hypotheses,
+but do not consistently outperform random guessing when proposing experiments.

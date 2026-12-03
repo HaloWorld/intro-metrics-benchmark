@@ -1,0 +1,97 @@
+1 INTRODUCTION
+While sharing control of our bodies might seem unfamiliar, tra­
+ditional social games often embrace this concept by encourag­
+ing players to engage in inter-body interactions (IBIs) that are
+intrinsic to the gameplay [128, 152]. Drawing on the concept of
+inter-corporeality [7, 77], we defne IBIs as physical interactions
+between two or more individuals where players directly infuence
+each other’s actions through shared bodily control, creating a core
+element of the playful experience. In games like “Tag” and "Twister"
+[86], individual movements become intertwined, demonstrating
+how gameplay centres on using the body to engage with others’
+bodies. Research suggests IBIs are essential to traditional play, serv­
+ing as a form of communication [124], facilitating playful gestures
+[124], developing camaraderie [46], fostering shared experiences
+[151], advancing leadership skills [62], and promoting social aware­
+ness [62].
+Inspired by the benefts of IBIs, both the HCI game design com­
+munity (e.g., [36, 62, 75, 97, 99, 103]) and the games industry [63,
+143] have embraced movement-sensing technologies [1, 40, 148].
+While some systems use players’ bodies as input, these explorations
+mostly attempt to emulate IBIs with virtual, screen-based output
+[76, 103, 119]. Other systems require physical touch and movement
+of each other’s bodies to infuence on-screen avatars [26, 60]. How­
+ever, we fnd that merely sensing player movements as input limits
+the direct, reciprocal nature of IBIs found in traditional games, po­
+tentially reducing the opportunities for players to proft from the
+aforementioned benefts.
+To address this, we propose the “Shared Bodily Fusion” approach,
+where players fuse their bodies through a mediating computer to
+create a shared input and output system, making IBIs intrinsic to
+gameplay (Figure 1). Our initial focus is on body-actuating tech­
+nologies (BATs), specifcally electrical muscle stimulation (EMS),
+due to its ability to transform the body into both input and output
+Figure 2: A group playing Hidden Touch. One Insider (left)
+looks under the table and decides where to touch, while the
+other shares a bonding moment with the Decoder (right)
+during gameplay.
+of the interaction [81, 123]. This approach presents an opportunity
+to explore IBIs within digital games in a way that closely aligns
+with the embodied experiences found in traditional play. While
+our current work focuses on EMS, our approach could inspire fu­
+ture investigations with other BATs, such as exoskeletons [74] or
+pneumatics [109, 123, 129–131], to facilitate shared bodily control
+within co-located social play [133]. This could include scenarios
+like collaborative haptic exploration with exoskeletons, physical
+redirection with pneumatic actuators, or even the transformation
+of classic games like tug-of-war or playground activities through
+BAT-enabled playful mediation, introducing elements of shared
+control, surprise, and physical collaboration.
+We showcase this approach through “Hidden Touch”, a three-
+player game inspired by the traditional “Footsies” game [8, 150]
+through a novel social electrical muscle stimulation (EMS) system.
+Deviating from prior HCI work that enables only single-user EMS
+experiences [64, 81, 82], our game connects two players’ bodies via
+a social EMS system. The game comprises a “Decoder” (wearing the
+reference electrode on their forearm) and two “Insiders” (wearing
+active electrodes). An Insider’s stealthy touch on the Decoder’s
+barefoot acts as the input, completing the circuit and triggering a
+muscle contraction in both players’ arms as the output, demonstrat­
+ing how IBIs can be intrinsic to digital gameplay.
+Hidden Touch was iteratively designed and playtested [69] using
+the Research through Design (RtD) [157] approach. The University
+Ethics Board approved the study, which was conducted with 27
+participants divided into nine groups. Given the intimate nature
+of our game involving skin-to-skin contact (<0.5 meters) between
+people [55], we recruited participants who were already familiar
+with each other. We gathered insights through semi-structured
+interviews [27, 78]. Through thematic analysis [20–22] of our data,
+we identifed three player experience themes. Additionally, we
+used the trajectories method [16, 17], to map the fndings from our
+themes across three experiential spaces: 1) Threshold, 2) Tolerance,
+and 3) Precision, which refect the journeys of players’ subjective
+experiences. These spaces collectively form the framework of our
+"Shared Bodily Fusion" approach. Our work makes the following
+contributions:
+• A novel game: We introduce “Hidden Touch”, a novel game,
+to HCI’s growing catalogue of unique systems [155]. Be­
+yond inspiring game developers to utilise body-actuating
+technologies [123], such as EMS, for creating social, bod­
+ily play experiences, this could also motivate non-gaming
+sectors, such as motor rehabilitation, to investigate playful,
+immersive EMS applications.
+• Reporting player experiences: From the analysis of our
+study data, we articulate three player experience themes
+[20–22]. They can serve as a resource for interaction design
+researchers to create systems aimed at crafting social bodily
+play experiences.
+• Presenting a framework & design implications: Based
+on our themes and the craft knowledge of designing our
+game, we present three experiential spaces that ofer a means
+to anticipate and understand the user experiences of IBIs.
+Each space is complemented by a design implication, provid­
+ing concrete guidance for practitioners interested in design­
+ing social bodily play experiences.
+With our work, we aim to support game designers in creating a
+broader range of play experiences to facilitate the many benefts of
+traditional social play.

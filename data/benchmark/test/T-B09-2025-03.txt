@@ -1,0 +1,35 @@
+Introduction
+Large Language Models (LLMs) serve many natural lan-
+guage processing tasks, consistently surpassing their super-
+vised, neural network predecessors across a suite of bench-
+mark challenges (Touvron et al. 2023). However, the domain
+of stance detection, defined as identifying an entity’s opinion
+regarding a particular target (Ng and Carley 2022a), remains
+relatively uncharted in LLM research. Stance detection is
+particularly pertinent in analyzing viewpoints on public fig-
+ures or policies, which are often imbued with significant po-
+litical implications: most people take stances around politi-
+cally contentious targets making the task of stance detection
+intimately tied with politics.
+Despite the advancements LLMs have brought to natural
+language processing, they are not without their shortcom-
+ings, including ingrained biases. These biases stem from the
+vast and varied datasets on which they are trained and can
+manifest in a variety of contexts biases (Koo et al. 2023;
+Navigli, Conia, and Ross 2023). These biases also extend to
+the political context, where LLMs have shown political bi-
+ases in their responses to political orientation tests (Rozado
+2023).
+This study delves into the influence of political biases on
+LLMs’ stance detection capabilities. Our contributions are
+as follows.
+1. We evaluated the disparities in how LLMs clas-
+sify stances with political orientations, considering the
+dataset, LLMs, and prompting methods. Statistical tests
+were conducted to illustrate the performance differences
+between stances favoring the left and the right.
+2. It was noted that informing the LLM of a statement’s po-
+litical bias and altering the phrasing of the statement’s
+target does not reduce performance bias and may even
+impair performance when the target’s phrasing is more
+ambiguous.

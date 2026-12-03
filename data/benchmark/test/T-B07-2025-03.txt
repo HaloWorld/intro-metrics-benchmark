@@ -1,0 +1,96 @@
+Introduction
+Unlike supervised video object tracking learning, self-supervised
+methods alleviate the need for fine pixel-level annotation of video
+objects and can quickly and cheaply build mature and usable mod-
+els, which has significant advantages. Due to the inherent temporal
+and spatial consistency of natural video sequences, utilizing unla-
+beled natural videos for self-supervised video object tracking has
+become a feasible solution. Furthermore, rich natural video infor-
+mation enhances the generalization ability of models, potentially
+surpassing supervised methods in terms of information availability
+and applicability.
+It’s worth noting that the Temporal Correspondence Learning
+method has gained popularity through extensive practical use. How-
+ever, some researchers have overlooked a fundamental issue: pixel
+correspondence is not limited to a single or static reference frame
+similar to the query frame; it spans the entire video sequence.
+Admittedly, some researchers have recognized that the quality
+of frame reconstruction can be improved by using more reference
+frames, which is usually achieved through methods such as tempo-
+ral attention mechanisms. While this approach allows for the use of
+multiple reference frames, it also poses a number of challenges: loss
+of pixel information during secondary coding, increased training
+costs, and additional memory overhead. These issues undermine
+the practical advantages of the approach. Therefore, we design
+a framework that allows multiple reference frames to participate
+directly and efficiently in frame reconstruction. The framework
+STCN[3]
+EGMN[20]
+STM[22]
+80
+Ours
+Fasttan[7]
+MHP-VOS[28]
+75
+MASK-VOS[15]
+AFB-URR[19]
+LIIR[16]
+DINO[2]
+CLTC[9]
+70
+AGAME[11]
+CRW[8]
+VFS[26]
+RGMP[21]
+MAST[13]
+65
+101
+102
+103
+104
+105
+106
+107
+0
+Number of pixel-level annotations (log scale)
+Figure 1: Performance comparison over DAVIS17[23]val. The
+self-supervised method is positioned on the far left of
+the figure, while the supervised method is located on the
+right side. Ours surpasses all existing self-supervised meth-
+ods (J&F (𝑀𝑒𝑎𝑛) : 76.4), and is on par with many fully-
+supervised ones trained with massive annotations.
+encodes a sequence of video frames uniformly once (encoder only),
+and then enables the model to heuristically select a sufficient num-
+ber of reference frames in real-time and dynamically during the
+reconstruction process.
+In order to make up for the neglect of multi-frame reference in
+previous works and enable the model to make full and appropriate
+use of reference frames, we propose a new frame reconstruction
+framework, including:
+• we propose Reference Frame Memory Engine, which
+manages two memory banks: a Short-Term Memory bank
+comprising reference frames temporally proximate to the
+current query frame and exhibiting high similarity to it, and
+a Long-Term Memory bank storing reference frames tem-
+porally distant from the query frame but containing crucial
+initial target pixel information for tracking. Both memories
+are updated dynamically.
+• we propose Bidirectional Target Prediction Network
+to handle both long-term and short-term reference frames
+separately. This approach through building cluster models
+to establish region correspondence between different frames.
+For short-term reference frames, we distinguish pixels of
+different targets through backward-to-forward matching
+to achieve more precise affinity calculations. For long-term
+reference frames, we constrain the range of candidate regions
+for query pixels through forward-to-backward matching,
+helping to suppress offset during label propagation.
+Overall, we propose a new framework for self-supervised video
+correspondence learning named DMP (Dynamic Memory Predic-
+tion). This method introduces rich tracking object pixel information
+through the Reference Frame Memory Engine, and makes good
+use of this information through the Bidirectional Target Prediction
+Network. This allows our framework to show excellent accuracy
+and robustness, surpassing other methods in the same field. And
+in certain cases, it shows comparable or adaptable performance to
+fully supervised methods, as shown in Figure 1.

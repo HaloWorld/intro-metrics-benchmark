@@ -1,0 +1,140 @@
+INTRODUCTION
+The Web has evolved into an universal data repository, linking
+an expansive array of entities to create vast and intricate graphs.
+Mining such widespread graph data has fueled a myriad of Web
+applications, ranging from Web mining [1, 54] and social network
+analysis [63, 65] to content recommendation [35, 66]. Contempo-
+rary techniques for graph analysis predominantly rely on graph
+representation learning, particularly graph neural networks (GNNs)
+[12, 13, 23, 43, 60]. Most GNNs operate on a message-passing
+framework, where each node updates its representation by iter-
+atively receiving and aggregating messages from its neighbors
+[2, 3, 25, 26, 44–46], while more recent approaches have also ex-
+plored transformer-based architectures [21, 52, 62].
+Pre-training. GNNs are conventionally trained in an end-to-end
+manner, which heavily depends on the availability of large-scale,
+task-specific labeled data. To reduce the dependency on labeled
+data, there has been a growing emphasis on pre-training GNNs
+[19, 20, 31, 34, 58], following the success of pre-training in natu-
+ral language and computer vision domains [4, 8, 10]. Pre-training
+GNNs involves optimizing self-supervised pretext tasks on graphs
+without task-specific labels. Such pretext tasks are designed to cap-
+ture intrinsic graph properties, such as node and edge features
+[19, 20, 56], node connectivity [17, 20, 31, 56], and local or global
+graph patterns [19, 31, 34, 43, 56]. Hence, pre-training yields a
+task-agnostic foundation that can be subsequently fine-tuned to
+a specific downstream task with a limited amount of labeled data.
+To further mitigate the inconsistency between pre-training and
+fine-tuning objectives [27], prompt-based learning has been first
+proposed in language models [6]. A prompt acts as an intermediary
+that reformulates the downstream task to align with pre-training,
+without the need to update the parameters of the pre-trained model.
+As a prompt entails much fewer parameters than the pre-trained
+model, it is especially amenable to few-shot settings where there
+are very limited task-specific labels.
+𝒍𝒐𝒔𝒔𝟏
+𝑷𝒓𝒆𝒕𝒆𝒙𝒕 tokens1
++
+𝒍𝒐𝒔𝒔𝟐
+𝑷𝒓𝒆𝒕𝒆𝒙𝒕 tokens2
++
+𝒍𝒐𝒔𝒔
+encoder
++
+𝒍𝒐𝒔𝒔𝐊
+𝑷𝒓𝒆𝒕𝒆𝒙𝒕tokensK
+Initialize
+Initialize
+Tuned
+Frozen
+𝑪𝒐𝒎𝒑𝒐𝒔𝒆𝒅
+prompts
+Pre-trained
+Loss
+graph
+encoder
+Pre-trained
+𝑶𝒑𝒆𝒏 prompts
+𝒑𝒓𝒆𝒕𝒆𝒙𝒕 tokens
+Figure 1: Illustration of MultiGPrompt. (a) Multi-task pre-
+training on graphs. (b) Prompting on downstream tasks.
+Following the success of prompt-based learning, researchers
+have also begun to explore prompt-based or related parameter-
+efficient learning on graph data [14, 24, 30, 40–42, 61]. However,
+most existing research in prompt-based graph learning only utilizes
+a single pretext task in pre-training. Not surprisingly, different pre-
+text tasks capture different self-supervised signals from the graph.
+For example, link prediction tasks are more concerned with the
+connectivity or relationship between nodes [40], node/edge feature-
+based tasks focus more on the feature space [42], and subgraph-
+based tasks focus more on local or global information [30, 55]. To
+cater to diverse downstream tasks, the pre-training step should
+aim to broadly extract knowledge from various aspects, such as
+node connectivity, node or edge features, and local or global graph
+patterns. Hence, it is ideal to incorporate multiple pretext tasks in
+pre-training in order to cover a comprehensive range of knowledge.
+Challenges. To address the limitation of a single pretext task, in this
+work we study multi-task pre-training for graphs and the effective
+transfer of multi-task knowledge to downstream few-shot tasks.
+The problem is non-trivial due to the following two challenges.
+First, in the pre-training stage, how can we leverage diverse pre-
+text tasks for graph models in a synergistic manner? A straightfor-
+ward way is to sum the losses of multiple pretext tasks directly,
+which have been explored in language [7, 38, 50], vision [16, 33] and
+graph data [11, 18, 20, 31]. However, several works on multi-task
+learning [49, 51, 57] observe frequent task interference when tasks
+are highly diverse, resulting in suboptimal pre-training. A recent
+work [49] sheds light on more synergistic multi-task pre-training
+in language models via an improved transformer design, using
+an attention mask and weighted skip connection to reduce task
+interference. It largely remains an open problem for graph models.
+Second, in the adaptation stage, how can we transfer both task-
+specific and global pre-trained knowledge to downstream tasks? Mul-
+tiple pretext tasks further complicates the alignment of downstream
+objectives with the pre-trained model. On one hand, recent prompt-
+based learning on graphs [14, 30, 40] only focus on the downstream
+adaptation to a single pretext task. On the other hand, for language
+models a prompt-aware attention module has been incorporated
+into the transformer architecture [49] to focus on extracting task-
+specific information from pre-training, lacking a global view of the
+pre-trained knowledge.
+Contributions. To address the above two challenges, we propose a
+novel framework called MultiGPrompt for multi-task pre-training
+and prompting for few-shot learning on graphs.
+Toward the first challenge, we draw inspiration from multi-task
+prompt-aware language models [49], and design a series of pretext
+tokens to synergize the pretext tasks during pre-training. As illus-
+trated in Fig. 1(a), we associate each pretext task with one (or more)
+task-specific pretext tokens, which are used to reformulate the in-
+put of the pretext task. A pretext token is simply a learnable vector,
+and thus yields a learnable reformulation in a task-specific fashion.
+The reformulation guides multiple pretext tasks into a synergis-
+tic integration that enables collaboration, rather than interference,
+among the diverse tasks.
+Towards the second challenge, we propose a dual-prompt mech-
+anism, employing both a composed prompt and an open prompt to
+harness task-specific and global pre-training knowledge, respec-
+tively, as shown in Fig. 1(b). More specifically, a composed prompt is
+a learnable composition (e.g., a linear or neural network-based com-
+bination) of the pre-trained (frozen) pretext tokens, similar to the
+approach in language models [49]. As the composed prompt builds
+upon the pretext tokens, it is designed to query the pre-trained
+model for a precise mixture of information specific to each pretext
+task, focusing on task-specific pre-trained knowledge. However,
+it falls short of a global view to extract relevant inter-task knowl-
+edge (e.g., the relations or interactions between pretext tasks) from
+the whole pre-trained model. Hence, we propose the concept of
+open prompt, which aims to transfer global inter-task knowledge to
+complement the task-specific knowledge of the composed prompt.
+To summarize, we make the following contributions in this work.
+(1) To the best of our knowledge, for the first time we propose
+MultiGPrompt, a multi-task pre-training and prompting frame-
+work for few-shot learning on graphs. (2) In pre-training, we in-
+troduce pretext tokens to reduce task interference, optimizing mul-
+tiple pretext tasks in synergy. (3) In downstream adaptation, we
+propose a dual-prompt design with a composed prompt to extract
+task-specific pre-trained knowledge, as well as an open prompt
+to extract global inter-task knowledge. (4) We conduct extensive
+experiments on six public datasets, and the results demonstrate
+the superior performance of MultiGPrompt in comparison to the
+state-of-the-art approaches.

@@ -1,0 +1,99 @@
+Introduction
+DNN models continue to become larger [49]. Many recent
+advances in deep learning have been attributed to significant
+increases in model size to hundreds of billions of parameters
+and training on ever-growing datasets [5, 31, 32, 45]. Recent
+studies suggest that a trillion-parameter model would require
+at least 2TB of memory simply to store model parameters,
+and tens or hundreds of TB for training [18, 24, 37, 38, 42].
+Naturally, scaling large model training has received intense
+attention over the past few years [3, 11, 29, 45, 53]. Dis-
+tributed hybrid-parallel training [30, 56] that combines model
+and data parallelism has emerged as the primary approach
+to training such large models.
+Unfortunately, the likelihood of experiencing failures also
+increases with the scale and duration of training [12, 17, 50].
+The effect is further amplified by the synchronous nature of
+DNN training, which causes all participating devices to idle
+until the failed one has recovered, causing massive underuti-
+lization. Indeed, teams from Meta, HuggingFace, and LAION
+report significant underutilization from failures when train-
+ing large models [2, 3, 53]. Failure rates are even higher for
+training jobs that use spot instances in the cloud [1, 48].
+Existing frameworks have little systematic support for
+fault tolerance during hybrid-parallel training. Ensuring con-
+tinuous operation in the presence of failures fundamentally
+requires redundancy in one form or another. Model state re-
+dundancy in data-parallel training is the only form of “free”
+redundancy, because each worker already has a copy of the
+model states. Most solutions harness the inherent redun-
+dancy provided by data parallelism and utilize its embar-
+rassingly parallel nature to elastically change the number
+of GPUs while dynamically changing the global batch size
+[16, 21, 34, 54]. However, they are unable to extend these
+benefits to hybrid parallelism and are limited only to data-
+parallel training.
+In contrast, fault tolerance approaches tailored toward
+hybrid parallelism struggle to leverage any inherent redun-
+dancy. Instead, they introduce additional redundancy in var-
+ious forms; e.g., having a pool of standby GPUs [3], using
+checkpoints to reconfigure and restart [1], and performing
+redundant computations in anticipation of a possible fail-
+ure [48]. Essentially, they consider overhead during training
+vs. overhead to recover from failure(s), and choose one of
+the two extremes (§2.2): if failures are infrequent, amortized
+overhead for reconfiguration would also be low [1]; if fail-
+ures are more frequent, then incurring some overhead during
+training may be more preferable than spending significant
+time in recovery [48].
+In this paper, we present Oobleck, a fault-tolerant hybrid-
+parallel training framework. It provides high training through-
+put, guaranteed fault tolerance, and fast recovery without
+introducing additional overhead. Pipeline templates are at the
+core of Oobleck’s design. A pipeline template is a specifica-
+tion of pipeline execution for a given number of nodes. They
+are designed during the planning phase by Oobleck’s tem-
+plate generator and reused during execution by Oobleck’s
+execution engine. All pipeline templates are logically equiva-
+lent yet physically heterogeneous; each has a different num-
+ber of nodes and associated configurations that can be used
+to instantiate a pipeline for a given model. Oobleck uses
+one or more pipeline templates to create pipeline replicas
+to exploit the inherent model states redundancy across the
+replicas. Pipelines affected by failures can reconstruct model
+states by copying missing layers from other replicas without
+having to restart from a checkpoint.
+More specifically, given a training job starting with the
+number of maximum simultaneous failures to tolerate 𝑓 ,
+Oobleck’s execution engine instantiates at least 𝑓 + 1 het-
+erogeneous pipelines from the generated templates. The
+fixed global batch is distributed proportionally to the com-
+puting capability of heterogeneous pipelines such that all
+pipeline replicas train roughly at the same rate. Upon fail-
+ures, Oobleck avoids demanding analysis of finding a new
+optimal configuration by simply reinstantiating pipelines
+from the precomputed pipeline templates while achieving
+maximum node utilization. This is always possible for 𝑓 or
+fewer failures because Oobleck provably guarantees that a
+combination of pipelines generated from those precomputed
+templates can fully utilize all the remaining nodes.
+We have implemented Oobleck on top of PyTorch and
+HuggingFace Transformers [51] using components from
+DeepSpeed [40] and Merak [19]. We evaluate Oobleck and
+compare its performance against Bamboo and Varuna across
+large models like GPT-3 with billions of parameters. Oobleck
+outperforms the state-of-the-art solutions by up to 29.6× as
+we consider different frequencies of failures, spot instance
+traces, and models of different sizes and computation com-
+plexity.
+Overall, we make the following contributions in this paper.
+• We present Oobleck, a novel framework for resilient dis-
+tributed training that provides guaranteed fault tolerance
+and maximizes throughput.
+• Oobleck introduces pipeline templates to (re)instantiate
+pipelines. Pipeline templates allow quick failure recovery
+and utilization of all available GPUs.
+• We implement and evaluate Oobleck with several large
+models, e.g., variants of GPT-3, to demonstrate large im-
+provements in terms of throughput and failure recovery.
+Oobleck is open-source and available on GitHub.1

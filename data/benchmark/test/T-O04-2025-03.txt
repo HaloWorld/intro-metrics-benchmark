@@ -1,0 +1,78 @@
+I. INTRODUCTION
+The automotive industry is undergoing a significant transfor-
+mation, driven by the rapid development of electric vehicles
+(EVs), autonomous driving systems, and increasingly sophisti-
+cated driver assistance features [1]. These changes impact the
+complexity of vehicle architectures, and require robust design
+methodologies that allow for early validation, rapid iteration,
+and reliable system integration [2].
+In parallel, the industry is embracing the Software-Defined
+Vehicle (SDV) paradigm, where software functionality plays a
+central role in vehicle capabilities [3], [4]. This transformation
+requires comprehensive system validation strategies [5], [6]. In
+this context, co-simulation is crucial, as it enables:
+• the joint simulation of different subsystems, when the
+physical prototypes are not yet available;
+• the analysis of complex systems under realistic operating
+conditions, with each subsystem being simulated in its
+native simulation environment;
+• the synchronized simulation of software modules along-
+side physical components and control hardware, ensuring
+that embedded software meets performance and safety
+requirements under diverse operating conditions [7].
+To ensure the effectiveness of co-simulation in large, mul-
+tidisciplinary projects, standardization of simulation interfaces
+is crucial, as a mean to promote tool interoperability, improve
+scalability, and enhance maintainability throughout the devel-
+opment lifecycle. Additionally, the increasing role of collabo-
+rative development among original equipment manufacturers,
+suppliers, and software vendors, implies a growing need to
+protect Intellectual Property (IP), as sharing detailed source
+models between parties often poses confidentiality and com-
+petitive risks. Therefore, simulation approaches that encapsulate
+models, while allowing at the same time their simulation, are
+highly desirable.
+Many existing co-simulation solutions are proprietary plat-
+forms [8], [9]. These platforms often come with limitations
+regarding licensing, extensibility, and interoperability. To ad-
+dress these limitations, there is increasing momentum toward
+open-source solutions that offer transparency, customizability,
+and a lower entry barrier.
+In this context, the Functional Mock-up Interface (FMI)
+standard has gained wide adoption [10]. FMI defines a tool-
+agnostic interface for exchanging and co-simulating dynamic
+systems. The standard allows models to be exported as pack-
+aged containers encapsulating compiled code, metadata, and
+interface specifications. This makes FMI a promising solution
+for scenarios that require standardized communication and safe
+IP model sharing. FMI currently supports many languages
+and frameworks in the context of automotive design flows,
+including Modelica, Simulink, and Dymola [11].
+The SDV paradigm shift is on the other hand increasing
+the relevance of hardware/software co-design methodologies
+and languages. In particular, SystemC has established itself
+as a leading modeling language for embedded systems and
+hardware architectures [12], [13], as its event-driven simulation
+capabilities and high-level abstraction make it well-suited for
+modeling complex digital systems and their timing behavior.
+SystemC models are often used to describe components such
+as ECUs, sensors, and controllers, which are central to modern
+vehicle platforms [14], [15]. However, SystemC lacks native
+support for standardized co-simulation interfaces, making its
+integration into broader system simulations challenging. Some
+research efforts tried to integrate SystemC in the FMI flows,
+but with limitations in terms of support for synchronization,
+interrupt modeling, and automation [16]–[24].
+To bridge this gap, we propose an approach that automati-
+cally wraps SystemC models by using the FMI standard. This
+hybrid solution combines the modeling precision of SystemC
+with the interoperability and encapsulation benefits of FMI. By
+doing so, we aim at creating a portable and secure modeling
+interface that can be easily integrated into larger co-simulation
+environments, still supporting IP protection and providing a
+standardized interface for simulation.
+The paper is structured as follows: Section II provides the
+necessary background and state of the art. Section III focuses
+on the methodology and its automation, that is then applied
+to case studies in Section IV. Finally, Section V draws our
+concluding remarks.

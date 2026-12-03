@@ -1,0 +1,78 @@
+INTRODUCTION
+Augmented reality (AR) has become an effective medium for de-
+livering step-by-step instructions in various domains, from object
+assembly [24, 52] to machine operations [16]. By overlaying in-
+formation directly in the user’s field of view, AR guidance can
+significantly reduce cognitive load [36], lower error rates [38], and
+provide a more engaging learning experience [54]. Recent advances
+in large language models (LLMs) further enhance AR instruction by
+automatically generating on-demand guidance that adapts to individ-
+ual tasks and contexts [14, 43]. This approach shows great promise
+as it removes the need for manually authored or pre-defined in-
+struction content, offering significant flexibility and scalability for
+diverse real-world use.
+Despite these advancements, most current LLM-based AR guid-
+ance systems [43, 45, 46] lack the ability to generate rich visual
+augmentations—a variety of spatially embedded graphical cues such
+as animated 3D overlays, diverse hand gestures, tool interactions,
+and highlighted motion paths. Prior research shows that these
+rich visual augmentations could significantly improve users’ under-
+standing and task performance [16, 19, 27], but existing LLM-driven
+AR guidance often limited to the generation of basic spatial high-
+lights [14, 45] or limited motion guidance [43].
+In this paper, we present Guided Reality, a fully automated AR
+system that generates and embeds visually rich, spatially grounded
+task guidance. For example, consider a user cleaning the scanning
+area of an office printer (Figure 1): our system translates step-
+by-step textual instructions into animated and contextual visual
+guidance—1) a motion cue for opening the automatic document
+feeder, 2) an animated cloth cleaning the surface, 3) a hook hand
+gesture to release the lever, 4) a highlighted area to push to close
+the opening and closing guide, and 5) a contextual widget to count-
+down the time. As shown in Figure 1, Guided Reality enables to
+generate and embed expressive and situated visual instructions.
+To achieve this level of guidance, the system must determine
+the appropriate type of visual guidance for each instruction step,
+generate visual content tailored to the physical task, and embed
+this content within the user’s environment in real-time. These
+challenges map to two key research goals: 1) Defining a visual
+guidance strategy that identifies what kind of visuals should ac-
+company each instruction step; and 2) Automatically generating
+and placing those visuals in AR, without manual intervention.
+To address the first goal, we conducted an analysis of existing
+user manuals to study how visual elements are used to support task
+instructions. From this, we identified five common types of visual
+guidance: 1) highlighting a key component, 2) indicating movement,
+3) demonstrating a hand gesture, 4) showing a 3D tool with motion,
+and 5) displaying a contextual widget like a timer. We use this
+framework to guide system design and to cover a wide range of
+applications domains, including household appliance operation, lab
+equipment, and recreational activities.
+To address the second goal, we developed a fully automated AR
+pipeline. We use ChatGPT to interpret user queries and generate a
+structured task plan as JSON, including textual instructions, iden-
+tified visual guidance types, and descriptions of key components.
+Based on the visual type of each step, we extract a curated collec-
+tion of 3D tools or produce on-the-fly visual content using Segment
+Anything [41]. Finally, we localize and render these visuals in space
+by combining 2D bounding box of the key component from Google
+Gemini with spatial data from the device. This allows us to place the
+guidance accurately within the 3D scene and anchor it to real-world
+objects, enabling seamless task execution.
+We evaluated our system through two user studies. The first
+study involved 16 participants and consisted of two parts: a con-
+trolled study assessing the effectiveness of our visual guidance
+strategy, and an in-the-wild session to examine how the system
+performs in real-world scenarios. The second study consisted of
+expert interviews with four instructors, which provided deeper
+insights into the benefits and limitations of our approach from a
+teaching and training perspective. Together, the results indicate
+that Guided Reality enhances user learning experiences and reveal
+future directions for generated AR task guidance.
+In summary, our contributions include:
+(1) Guided Reality, a fully automated AR system that generates
+and embeds visually rich, spatially grounded task guidance.
+(2) A visual guidance analysis and strategy that identifies ap-
+propriate visual guidance type given a text instruction.
+(3) Insights from the two user evaluations from both learners
+(N=16) and instructors (N=4).

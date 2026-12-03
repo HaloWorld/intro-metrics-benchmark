@@ -1,0 +1,44 @@
+Introduction
+Despite great potential benefit through applied machine learning, access to sensitive personal information requires
+lengthy approval processes and often comes with stringent governing rules [1,2]. Synthetic data is a privacy-enhancing
+technology (PET) that provides additional protection of sensitive information for data sharing and enables findable,
+accessible, interoperable, and reusable (FAIR) data standards [3]. Generative artificial intelligence methods such as
+GAN [4], VAE [4], and DDPMs [5] have shown great potential in generating high-quality synthetic data with high
+utility and fidelity while enhancing privacy protection when compared to the real data.
+However, it is well known that machine learning models can overfit their training data. When overfitting occurs, a
+synthetic record may closely resemble a real individual from the original dataset. As a result, if synthetic data is shared
+or released publicly, there is a risk that personal information could be inadvertently disclosed [6]. Regardless of well
+defined and established metrics for evaluating the utility and fidelity of synthetic data [7], there is a lack of established
+open framework and fair metrics for the evaluation of privacy risks, such as re-identification, membership attack and
+attribute inference attack [6,8]. Given the primary concern of synthetic data in health applications is privacy, the lack of
+an open framework for privacy evaluations hinders the adoption of synthetic data technologies [3]. A key challenge for
+privacy evaluations is the lack of open data for benchmarking of privacy evaluation metrics for synthetic data generation
+(SDG) due to the difficulty to access original data [6,9,10]. Open datasets are typically fully de-identified or contain
+minimal identifiable information, making them unsuitable to benchmark SDG methods for privacy risk evaluation [11].
+Conversely, studies that conduct privacy evaluations for their SDG methods often rely on proprietary or private datasets
+containing identifying information which makes it challenging to compare and benchmark their SDG model against
+22nd Annual International Conference on Privacy, Security, and Trust (PST2025), Fredericton, Canada
+Figure 1: SynQP workflow and framework for simulated data generation and synthetic data evaluation.
+other models [6]. Consequently, SDG publications frequently omit privacy evaluations, despite privacy being a critical
+aspect, or a main motivation for synthetic data generation [4,5,12]. Omitting such key indicators makes it hard for
+decision-makers for the adoption of synthetic data as a viable PET [10,13].
+A secondary challenge is the translational discordance between governance, privacy, and legal requirements to technical
+requirements and vice versa. Strict privacy regulation with vague legal language, complex institutional governance,
+and lengthy approval processes all contribute to highly risk-averse organizations and equally as challenging to define
+technical requirements [3, 14]. A lack of common understanding and clear translation between complex policy
+requirements and technical requirements hinder AI innovation, slow research progress, and limits improvements in
+patient care [3].
+We introduce SYNQP, an open framework designed for benchmarking privacy evaluations of synthetic data using
+simulated pseudo-identifiable data constructed from non-identifiable real data. This open framework enables AI
+researchers to benchmark their SDG models in privacy risk evaluation, making SDG models more comprehensive
+and actionable for policy- and decision-makers. Beyond benchmarking metrics, the SYNQP framework is also highly
+extensible and adaptable to different datasets, quasi-identifiers, and evaluation metics; enabling SYNQP to be used as
+an easy-to-use translational tool between policy and regulatory requirements to technical requirements and vice versa.
+By leveraging SDG as a PET, administrative data holders can safely liberalize their data, thereby accelerating research,
+collaboration and innovation. This is especially beneficial for AI innovations in healthcare.
+Our main contributions are as follows:
+• We propose a novel benchmark framework SYNQP standardizing the evaluation of privacy risk of synthetic
+data generation models.
+• We define a novel concept of synthetic data identity disclosure risk and membership attack to more accurately
+evaluate the privacy risks of synthetic data.
+• We demonstrate empirical evidence of applying SYNQP and synthetic data identity disclosure risk to CTGAN.

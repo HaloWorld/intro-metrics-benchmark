@@ -1,0 +1,40 @@
+Introduction
+Plug-and-Charge (PnC), e.g., using the standard ISO 15118, enables Electric
+Vehicles (EVs) to charge without user interaction at public Charge Points (CPs)
+operated by a Charge Point Operator (CPO). The EV stores relevant data such
+as contract credentials and automatically performs all necessary steps to start a
+charging session, e.g., authentication, authorization, and negotiation of charging
+parameters. No RFID cards or smartphone apps are required anymore. To enable
+this, ISO 15118 defines a complex Public Key Infrastructure (PKI) and uses a
+unique identifier to identify the user or actually the user’s personal charging
+contract. The charging contract is the basis for billing of PnC sessions and is
+concluded between an EV user and an e-Mobility Service Provider (eMSP).
+The complex PKI architecture of ISO 15118 requires all entities to operate
+central (sub-) Certificate Authorities (CAs). These entities include CPOs and
+eMSPs but also Original Equipment Manufacturers (OEMs) and a Contract
+Clearing House (CCH). OEMs produce EVs and the CCH enables roaming ser-
+vices for charging at CPs from different operators. Furthermore, the Root CAs
+are possible single points of failure. The unique identifier of the charging contract,
+called e-Mobility Account Identifier (eMAID), enables user tracking which raises
+privacy issues. By analyzing movement profiles, user habits or even the health
+status may be deduced, e.g., if the vehicle is regularly charged at a hospital.
+To overcome the issues of centralized systems such as PKIs or identity pro-
+viders, Self-Sovereign Identities (SSIs) gained a lot of attention in the last years.
+SSI provides a digital identity and enables users to control the information they
+disclose to prove their identity and to protect their privacy.
+In this paper, we propose an approach for using SSIs as trusted credentials for
+EV charging authentication and authorization. Our approach solves the issues
+of complex centralized PKI and protects against linking multiple authentication
+processes. The contributions of this paper are as follows: (i) Concept for the
+secure integration of SSI into ISO 15118 with privacy-preserving charging au-
+thentication/authorization. (ii) Proof-of-concept implementation showing minor
+additional overhead and easy integration into existing systems. (iii) Formal se-
+curity and privacy analysis in the symbolic model using the Tamarin prover [28].
+(iv) Publishing the used Tamarin models (cf. Section 7.2) for reproducibility of
+the automated proofs and reusability of used modeling concepts in related work.
+The remainder of the paper is structured as follows: Section 2 describes nec-
+essary background to understand our approach. Related work is discussed in
+Section 3. In Section 4, we present identified requirements for our concept which
+is introduced in Section 5. Our prototypical implementation is described in Sec-
+tion 6, followed by the security, privacy, and practical evaluations in Section 7.
+Finally, we conclude the paper and discuss future work in Section 8.

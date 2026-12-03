@@ -1,0 +1,61 @@
+INTRODUCTION
+Voice assistants have become very popular in recent years, turning
+what was once science fiction into an everyday reality. As voice
+assistants have matured, they have started to be used in cases of
+growing complexity and nuance, like helping researchers perform
+procedures in the lab [9] and individuals with cognitive disabilities
+perform self-care activities at home [10]. In many cases, voice assis-
+tants have the potential to make information more accessible, but
+they remain used primarily for simple tasks: Ammari et al. [3] found
+that the predominant uses of Amazon Alexa and Google Home are
+centered around features like music, hands-free search, and control
+of internet-of-things devices. Furthermore, voice assistants have
+been critiqued for their limited ability to carry on conversations
+with the same flexibility that we expect from conversations with
+people [42]. It seems like we have not yet discovered the recipe for
+supporting longer-form interactions with a voice assistant.
+In this paper, we explore how voice assistants can effectively
+support one kind of longer-form interaction: guiding users through
+complex tasks. From lab procedures to recipes, people frequently
+work on tasks that could benefit from hands-free, eyes-free guid-
+ance. Most voice assistants currently guide users through complex
+tasks by reading aloud written instructions one step at a time with
+few modifications. This approach benefits from the widespread
+availability of written instructions, but instructions written for the
+page do not always transfer well directly to audio. Adapting in-
+structions into audio-friendly forms is important for all intelligent
+agents that communicate through spoken conversation, even those
+with smart displays or other visual output modalities.
+To learn more about the limitations of this approach to complex
+task guidance, we conducted an observational study of 12 individu-
+als using recipes as an example. These participants, representing
+a range of cooking skill and enthusiasm for experimenting with
+voice assistants, worked with Amazon Alexa to prepare recipes
+of varying complexity. The results of this study are an account
+of 9 challenges users face when following a recipe with Alexa:
+missing the big picture, information overload, fragmentation, time
+insensitivity, missing details, discarded context, failure to listen,
+uncommunicated affordances, and limitations of audio (see Table 2).
+The core source of these challenges seemed to be the inability to
+navigate through a recipe with Alexa as easily as they would have
+been able to skim through a written one. Since Alexa dictated steps
+one at a time, some crucial details further along in the recipe were
+nearly impossible to find or anticipate. Alexa did not surface these
+details to the participants or answer questions well, either. It even
+failed to respond to participants’ attempts to interact with it on
+many occasions, whether or not they used the wake word.
+We suggest addressing these challenges by designing voice as-
+sistants to “rewrite the script”: adapt written instructions into a
+form that is easier to follow in hands- and eyes-free settings. In our
+discussion, we outline a set of capabilities involved in rewriting
+the script: summarize, signpost, split, elaborate, volunteer, reorder,
+redistribute, and visualize (see Table 3). These capabilities revolve
+around ways that voice assistants can rearrange information to
+communicate more effectively with their users. Furthermore, many
+of these capabilities are already possible with the current state of
+natural language processing research, especially in task-oriented
+dialogue, event reasoning, and commonsense reasoning. Given
+the complementary advances in natural language processing and
+human-computer interaction, science fiction continues to become
+a reality at a fast pace. We conclude with a vision of what it might
+mean for this kind of voice assistant to become part of that reality.

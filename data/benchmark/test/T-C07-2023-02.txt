@@ -1,0 +1,38 @@
+Introduction
+Recently, 3D virtual human technology has become increasingly popular with
+the rise of the metaverse. To provide natural and relatable characters, one main
+task is to implement non-verbal(co-speech) gestures that look natural and match
+the verbal ones that communicate like humans. To date, despite motion capture
+systems meeting this task, they require particular hardware, space, and actors,
+which can be expensive. Automatic generation is the cheapest way to generate
+gestures, which does not require human eﬀort at production time. Speech-driven
+gesture generation is one considerable potential solution. However, the primary
+challenge for generating relevant and well-timed gestures from input speech is the
+inherent cross-modal one-to-many mapping between speech and gesture. That
+is, it is questioning to model the connection, which is that the same utterance is
+often accompanied by signiﬁcantly diﬀerent gestures at diﬀerent times, even for
+the same or other speakers[16].
+Under the assumption of one-to-one mapping, previous rule-based or deter-
+ministic deep learning methods fail to achieve this task. The former limited to the
+provided gesture units results in repetitive movements, and the latter, trained
+by minimizing a mean square error, is prone to mean pose. Thus, the present
+research has shifted to probabilistic generative models(such as GANs, VAEs,
+and Normalizing Flow). Despite that, most synthetic gestures are still signiﬁ-
+cantly less natural compared with the original motion-capture dataset[31]. Dif-
+fusion models which can generate high-quality and diverse samples have shown
+tremendously impressive results on various generation tasks. Nevertheless, dif-
+fusion models have yet gained little attention in speech-driven gesture synthesis
+tasks.
+This paper proposes DiﬀMotion, a novel diﬀusion-based probabilistic archi-
+tecture for speech-driven gesture generation. The model learns on sizable sets of
+unstructured gesture data with zero manual annotation. Furthermore, as shown
+in Fig.1, our method can estimate natural, various gestures, even those not
+present in the dataset. Our contributions are as follows:
+(1) We propose DiﬀMotion, the ﬁrst instance of the Diﬀusion-based generative
+model, to solve the cross-modal speech-driven gesture synthesis.
+(2) We innovatively integrated an Autoregressive Temporal Encoder and a De-
+noising Diﬀusion Probabilistic Module, which can learn the complex regular-
+ities between gestures and the accompanying speech and generate realistic,
+various motions which match the rhythm of the speech.
+(3) Experiments show that DiﬀMotion outperforms state-of-the-art baselines,
+objectively and subjectively.

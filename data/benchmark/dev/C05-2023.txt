@@ -1,0 +1,132 @@
+I. INTRODUCTION
+In recent years, many studies focused on the association
+between human mobility and the changes in air quality,
+together with the implication of their relation to COVID-19
+or other airborne disease transmissions [1]–[4]. Governments
+introduced various measures to limit people’s mobility to
+protect public health, such as restricted road and air travel. The
+curtailment of personal travel and various economic activities
+contributes to the reductions in the atmospheric levels of
+outdoor air pollutants in many countries, such as particulate
+matter (PM), nitrogen dioxide (NO2), carbon monoxide (CO),
+sulfur dioxide (SO2), and volatile organic compounds (VOCs)
+[1]. Air quality is closely related to the risk of COVID-19
+infection because the body’s immunity could be affected by
+aerosols that carry the virus [5]. The study on air quality
+patterns can help to understand the association of human
+mobility with virus infection [2]. Compared with the outdoor
+environments, the emissions of PM and VOCs from intensive
+indoor activities carried out by the occupants could potentially
+expose residents to more harm [1], [6]. Nowadays, indoor air
+quality (IAQ) has become an increasingly important concern
+for human health, which is often linked to allergies and airway
+infections [7]–[9].
+Heretofore, various systems based on the Internet of Things
+(IoT) techniques have been established for indoor air quality
+monitoring purposes [10]–[15]. IAQ monitoring is challeng-
+ing because indoor air pollutants concentration and human
+motion patterns vary spatially and temporally within the
+buildings. In the previous studies, researchers primarily built
+IAQ monitoring systems with stationary air quality monitoring
+sensors, which can provide accurate readings with effective
+periodic calibrations [11], [14]. Modern IAQ monitoring sys-
+tems typically integrate onsite air quality detectors which send
+sensor data to an interactive platform or cloud via nearby
+gateways [15]–[20]. However, stationary sensors are usually
+more expensive for large-scale and fine-grained deployment,
+and the maintenance cost is relatively high and lacks certain
+flexibility of deployment [13]. More recent works rely on
+mobile sensing networks for IAQ monitoring, requiring mobile
+communication modules and measurement instruments [10],
+[12], [13], [21]. Mobile sensors are more susceptible to
+drift error (inaccurate reading) than stationary sensors due to
+difficulties in frequently calibrating the sensors, mainly when
+non-specialists use them.
+The research on indoor localization aims to infer human
+positions in indoor environments. Modern localization tech-
+nologies can be classified into Satellite-Based Navigation [22],
+Magnetic Based Navigation [23], Optical Based Navigation
+[24], Sound-Based Technologies [25], and Radio Frequency
+(RF) Based Navigation [26]. RF-based systems are adopted
+mostly for indoor localization, which can cover a broader
+area with low-cost hardware required. They often perform
+better than optical-based and ultrasonic-based navigations, as
+RF waves can penetrate materials such as walls and human
+bodies. RF-based navigation systems are commonly built with
+WiFi [27], [28], Bluetooth [29], [30], Zigbee [31], and Radio
+Frequency Identification (RFID) [32]. The popular localization
+detection methods include proximity-based techniques [33],
+dead reckoning [34], triangulation [35], and fingerprinting
+Data Cloud for IAQ
+IAQ Analysis
+Correlation
+Analysis &
+Prediction
+Data Cloud for BLE
+Human Trajectory
+Beacons
+Inference
+Fig. 1. The overview of the integrated system for monitoring and analyzing IAQ with indoor human mobility.
+[36], [37]. In addition, some works can also utilize the RSSI
+follows:
+of sensors to predict the occupancy patterns of areas in
+indoor environments [38], [39], which is significant for energy
+efficiency in the buildings.
+The existing literature indicated that the spatiotemporal
+changes in air quality and individual movement patterns
+play an essential role in health risk assessment [40]. Human
+activities can significantly affect indoor airflow patterns as
+human-induced movements quickly lead to the transport of
+contaminants [41]. The published works examine the airflow
+fields around the moving body. They tend to concentrate on
+the tentative pattern of airflow characteristics with a moving
+human subject in an experimental environment with limited
+behaviors. In contrast, we intend to monitor and analyze the
+patterns of indoor air quality and real-time human movements
+in different workplaces. In this study, we designed an inte-
+grated system to monitor and analyze the IAQ and human mo-
+bility simultaneously in different sites, including a large work
+II provides a high-level system overview. Section III describes
+office and a factory workshop. Two surveillance modules were
+the details of the experiments and the analysis results. The
+set up for data collection of the IAQ and human trajectories.
+conclusion is given in Section IV.
+Several stationary sensors were chosen for deployment in the
+study areas to gain a long-term observation of IAQ. Mean-
+while, an anonymous mode is applied to detect participants’
+positions via Bluetooth Low Energy (BLE) beacon technology
+collect raw data for IAQ analysis and to track indoor partici-
+parallel to the running of IAQ sensors. Data collected from
+pants in a work office and a factory workshop. In this stage, a
+both modules were transmitted to the corresponding cloud
+specialized sensor network was set up for data collection, con-
+platforms via nearby gateways in real time. In the analysis
+tinuously detecting indoor air conditions. Meanwhile, another
+stage, we first infer the trajectories of anonymous participants
+monitoring module is responsible for scanning the signals of
+by the fingerprinting approaches, which require the attendees
+BLE beacons carried by participants for movement inference.
+to carry BLE beacons in monitoring spaces during working
+During the data collection, the IAQ data and BLE beacon
+hours. In the following, relationship analytics were carried out
+signals will be transferred to their data clouds, respectively.
+on human trajectories and indoor air quality patterns.
+After that, we present a method for constructing indoor human
+Overall, the contributions of this work are summarized as
+trajectories of the participants. Based on the patterns of IAQ
+• We designed a new integrated system based on two-type
+sensor networks to monitor and analyze the patterns of
+IAQ and human indoor movements. The system enables
+the inference of indoor human trajectories on anonymous
+participants during the monitoring stage.
+• The study’s observation across multiple real-world work-
+places, including a large work office and a factory work-
+shop.
+• Intensive analysis was conducted on the flow patterns of
+the IAQ with the observed and inferred human displace-
+ment during working hours. The experimental results pro-
+vide insights into the correlation between IAQ and indoor
+human mobility. A learning model has been established
+for analyzing the changes in air quality based on the shift
+characteristics of the participants.
+The remainder of the paper is organized as follows. Section

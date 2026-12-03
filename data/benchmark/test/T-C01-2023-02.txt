@@ -1,0 +1,77 @@
+I. INTRODUCTION
+Artiﬁcial Neural Networks (ANNs) have enabled complex
+computations but require signiﬁcant computational resources
+for both training and inference [1]. The main bottleneck in
+these networks is the transfer of large amounts of data to
+support different tasks. However, the trend in computing is
+moving towards edge devices, such as the Internet of Things
+(IoT), to improve security and reduce power consumption
+and latency [2]. Furthermore, there is a growing demand for
+powerful yet energy-efﬁcient accelerators in various ﬁelds,
+including fault detection in microprocessors [3] and intrusion
+detection systems [4].
+The design space for ANNs is vast, and it involves choices
+in four fundamental aspects: the neuron model, the architecture
+This project has received funding from the European Union’s Horizon
+Europe research and innovation programme under grant agreement No.
+101070238. Views and opinions expressed are however those of the author(s)
+only and do not necessarily reﬂect those of the European Union. Neither the
+European Union nor the granting authority can be held responsible for them.
+It was also partially supported by the ANR within the EMINENT Project
+ANR-19-CE24-0001
+structure, the information encoding, and the training method
+[5]. These choices can signiﬁcantly impact the hardware de-
+sign and optimization process. Convolutional Neural Networks
+(CNNs), Deep Neural Networks (DNNs), and Spiking Neural
+Networks (SNNs) are three popular types of ANNs, each with
+unique characteristics and applications.
+CNNs are commonly used in image recognition and pro-
+cessing tasks, and they rely on convolutional layers to extract
+spatial features from input images [6]. DNNs, on the other
+hand, are used in a wide range of applications, from speech
+recognition to natural language processing and game playing
+[7]. They are characterized by multiple layers of neurons that
+learn increasingly abstract features of the input data.
+The limitations of traditional computing architectures, par-
+ticularly the communication bottleneck between memory and
+processor and the latency of information propagation and
+manipulation, have highlighted the need for alternative ap-
+proaches to ANNs. While software approaches for ANNs
+offer advantages when implemented on specialized hardware
+such as Graphical Processing Units (GPUs), these limitations
+persist [8].
+SNNs have emerged as the next generation of ANNs that
+exchange information in spikes, inspired by the behavior of bi-
+ological brains [9]. This allows for more efﬁcient computation
+and reduced power consumption and is particularly interesting
+when working with time sequences such as audio, video, and
+electrical signals [10], [11]. The model complexity and internal
+parameters determine the model’s suitability to the input
+data, with shorter time constants detecting shorter temporal
+correlations and higher values catching more prolonged time
+effects.
+Eventually, the resilience of the ANN is crucial when
+designing the entire system and cannot be ignored [12],
+[13]. Retaking inspiration from biology, the human brain is
+intrinsically resilient to malfunctioning and faults. It loses ap-
+proximately 50000 neurons daily but can still perform complex
+tasks and learn new ones, creating connections between the
+remaining neurons. ANNs have inherited this characteristic at
+a certain level, but they still need to improve signiﬁcantly,
+particularly in mission-critical and safety-critical applications.
+Therefore, a deeper study of ANNs from this perspective is
+required.
+Neuromorphic computing, which merges memory and pro-
+cessing units within neurons and synapses and maps com-
+puting architectures more closely to Neural Networks (NNs)
+models, offers a promising solution to address the limitations
+of traditional computing architectures [14]. Various technolo-
+gies, including CMOS, memristors, and optoelectronics/all-
+optical approaches, have been explored to develop neuro-
+morphic hardware. This paper provides an overview of these
+approaches, highlighting their advantages and limitations.
+Background on ANNs is given in section II, while section III
+discusses the design and performance of the digital version of
+ANNs, with a focus on the SNNs. section IV discusses the
+potential of silicon photonics for ANNs, and section V covers
+reliability challenges in the usage of ANNs.

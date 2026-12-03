@@ -1,0 +1,56 @@
+Introduction
+New concepts appear as they are discovered in the real world, for example, new
+diseases, species, events, etc. Ontologies are inherently incomplete and require
+evolution by enriching with new concepts. A main source for concepts is corpora,
+e.g., new publications that contain mentions of concepts not in an ontology.
+In this work, we focus on the problem of placing a new concept into an
+ontology by inserting it into an edge which corresponds to a subsumption rela-
+tionship between two atomic concepts, or between one atomic concept and one
+complex concept constructed with logical operators like existential restriction
+(∃r.C). Distinct from previous work in taxonomy completion (e.g., [30,33,34]),
+the task allows natural language contexts together with the mention as an in-
+put and also considers logically complex concepts by Web Ontology Language
+(OWL). Distinct from previous work in new entity discovery (e.g., [8]), the task
+places the new entity into the ontology, a step further to their discovery from
+the texts. The task is more challenging than entity linking from a mention to
+a concept, considering that there are many more edges than already the large
+number of concepts and axioms in an ontology (of a form much more complex
+than a tree), even by limiting the edges to only those having one-hop or two-hop.
+Recently, machine learning, neural network based methods, and especially
+pre-trained language models (PLM), have been applied to ontology engineering
+tasks. For new entity discovery tasks, typically, the entity linking or retrieval
+tasks comprise two steps, the first is to search relevant entities by narrowing
+down the candidates, and the second is to select the correct one. Previous studies
+on entity linking and new entity discovery mostly use BERT-based fine-tuning
+methods [31,8]. We differ Large Language Models (LLMs) from PLMs by their
+vast difference in scale and language generation capabilities. There is a recent
+growth of studies using LLMs, e.g., for entity linking [29] and ontology matching
+[14], but the experimental results are yet to be confirmed and their advantages
+and drawbacks for concept placement are not clear. A more detailed investigation
+is needed to compare the methods for the representation, and a framework is
+needed for their comparison. In the texts below, we use LMs as a general term
+for both PLMs and LLMs and use more specific terms where necessary.
+For concept placement, we propose a framework that extends the two-step
+process, with another edge enrichment step. After the edge search to narrow
+the edge candidates to a limited number, we enrich the edges by walking in the
+ontological graph by extending the parents and children to another layer. Then
+this enriched set of edges is re-ranked through the edge selection part (which
+can be modelled as a multi-label classification task). Using this framework, we
+are able to compare different data representation methods, including traditional
+inverted index, fixed embedding based similarity, contrastive learning based PLM
+fine-tuning, and instruction-tuning and prompting of LLMs.
+The evaluation is based on the recent datasets in [7], created by using an on-
+tology versioning strategy (i.e., comparing two versions of an evolving ontology)
+to synthesise new concepts and their gold edges to be placed w.r.t. the older
+version of the ontology. The ontology is SNOMED CT, under Disease and CPP
+(Clinical Finding, Procedure, and Pharmaceutical / biologic products) branches.
+Results indicate that edge enrichment by leveraging the structure of ontology
+greatly improves the performance of new concept placement. Also, among the
+data representation methods, contrastive learning based PLM fine-tuning gen-
+erally performed the best in all settings. The inadequate yet encouraging results
+of LLMs under our experimental setting may be related to the input length re-
+striction and the inherent knowledge deficiencies of LLMs for nuanced concept
+relations of domain specific ontologies. Instruction-tuning, especially with au-
+tomated explainable prompts, improves over the zero-shot prompting (i.e., no
+further instruction-tuning) of LLMs. Our results suggest the potential of LLMs
+and motivate future studies to leverage them for ontology concept placement.5

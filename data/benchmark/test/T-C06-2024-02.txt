@@ -1,0 +1,93 @@
+Introduction
+In recent years, more and more interest in the programming language community has been directed
+towards the study of quantitative properties of programs like e.g. the number of computation steps
+or the probability of convergence, as opposed to purely qualitative properties like termination
+or program equivalence. Notably, a signiﬁcant eﬀort has been made to extend, or adapt, well-
+established qualitative methods, like type systems, relational logics or denotational semantics, to
+account for quantitative properties. We can mention, for example, intersection type systems aimed
+at capturing time or space resources [3,29] or convergence probabilities [9,20], relational logics to
+account for probabilistic properties like e.g. diﬀerential privacy [13] or metric preservation [25,69],
+as well as the study of denotational models for probabilistic [34,46] or diﬀerential [37] extensions
+of the λ-calculus. The main reason to look for methods relying on (quantitative extensions of)
+type-theory or denotational semantics is that these approaches yield modular and compositional
+techniques, that is, allow one to deduce properties of complex programs from the properties of
+their constituent parts.
+Two approaches to quantitative semantics
+Among such quantitative approaches, two
+have received considerable attention.
+On the one hand one one could mention the approach of program metrics [10, 11, 69] and
+quantitative equational theories [59]: when considering probabilistic or approximate computation,
+rather than asking whether two programs compute the same function, it makes more sense to
+ask whether they compute functions which do not diﬀer too much. This has motivated the study
+of denotational frameworks in which types are endowed with a metric, measuring similarity of
+behavior; this approach has found applications in e.g. diﬀerential privacy [69] and coinductive
+methods [12], and was recently extended to account for the full λ-calculus [26,42,67].
+On the other hand, there is the approach based on diﬀerential [37] or resource-aware [19]
+extensions of the λ-calculus, which is well-connected to the so-called relational semantics [31,51,57]
+and has a syntactic counterpart in the study of non-idempotent intersection types [29, 60]. This
+family of approaches have been exploited to account for higher-order program diﬀerentiation [37],
+to establish reasonable cost-models for the λ-calculus [2], and have also been shown suitable to the
+probabilistic setting [9,20,51].
+In both approaches the notion of linearity, in the sense of linear logic [43] (i.e. of using inputs ex-
+actly once), plays a crucial role. In metric semantics, linear programs correspond to non-expansive
+maps, i.e. to functions that do not increase distances, and the possibility of duplicating inputs
+leads to interpret programs with a ﬁxed duplication bound as Lipschitz-continuous maps [10]. By
+contrast, in the standard semantics of the diﬀerential λ-calculus, linear programs correspond to lin-
+ear maps, in the usual algebraic sense, while the possibility of duplicating inputs leads to consider
+functions deﬁned as power series.
+A natural question, at this point, is whether these two apparently unrelated ways of interpret-
+ing linearity and duplication can be somehow reconciled. At a ﬁrst glance, there seems to be a
+“logarithmic” gap between the two approaches: in metric models a program duplicating an input
+n times yields a linear (hence Lipschitz) function nx, whereas in diﬀerential models it would lead
+to a polynomial function xn, thus not Lipschitz. The fundamental idea behind this work is the ob-
+servation that this gap is naturally overcome once we interpret these functions in the framework of
+tropical mathematics, where, as we will see, the monomial xn precisely reads as the linear function
+nx.
+Tropical mathematics and program semantics
+Tropical mathematics was introduced in
+the seventies by the Brazilian mathematician Imre Simon [73] as an alternative approach to algebra
+and geometry where the usual ring structure of numbers based on addition and multiplication is
+replaced by the semiring structure given, respectively, by “min” and “`”.
+For instance, the
+polynomial ppx, yq “ x2 ` xy2 ` y3, when interpreted over the tropical semiring, translates as the
+piecewise linear function ϕpx, yq “ mint2x, x ` 2y, 3yu. In the last decades, tropical geometry
+evolved into a vast and rich research domain, providing a combinatorial counterpart of usual
+algebraic geometry, with important connections with optimisation theory [56]. Computationally
+speaking, working with min and ` is generally easier than working with standard addition and
+multiplication; for instance, the fundamental (and generally intractable) problem of ﬁnding the
+roots of a polynomial admits a linear time algorithm in the tropical case (and, moreover, the
+tropical roots can be used to approximate the actual roots [63]). The combinatorial nature of
+several methods in tropical mathematics explains why these are so widely applied in computer
+science, notably for convex analysis and machine learning (see [58] for a recent survey).
+Coming back to our discussion on program semantics, tropical mathematics seems to be just
+what we look for, as it turns polynomial functions like xn into Lipschitz maps like nx. At this
+point, it is worth mentioning that a tropical variant of the usual relational semantics of linear
+logic and the λ-calculus has already been considered [51], and shown capable of capturing best-case
+quantitative properties, but has not yet been studied in detail. Furthermore, connections between
+tropical linear algebra and metric spaces have also been observed [39] within the abstract setting
+of quantale-enriched categories [47,75]. However, a thorough investigation of the interpretation of
+the λ-calculus within tropical mathematics and of the potentialities of its applications has not yet
+been undertaken.
+In this paper we make a ﬁrst step in such direction, by demonstrating that the relational
+interpretation of the λ-calculus based on tropical mathematics does indeed provide the desired
+bridge between diﬀerential and metric semantics, and suggests new combinatorial methods to
+study probabilistic and non-deterministic programs.
+Contributions and outline of the paper
+Our contributions in this paper are the following:
+• We ﬁrst show that tropical polynomials naturally arise in the best-case analysis of proba-
+bilistic and non-deterministic programs, turning the study of quantitative program behavior
+into a purely combinatorial problem. This is in Sections 3 and 4.
+• We study the relational model over the tropical semiring, which provides a semantics of
+eﬀectful extensions of the simply typed λ-calculus (STLC in the following) and PCF [68].
+Notably, we show that higher-order programs are interpreted by a generalizations of tropical
+power series [62], and we show that these functions are locally Lipschitz-continuous, thus
+yielding a full-scale metric semantics. This is in Sections 5 and 6.
+• We exploit the diﬀerential structure of the relational model to study the tropical Taylor
+expansion of a λ-term, which can be seen as an approximation of the term by way of Lipschitz-
+continuous maps, and we show that it can be used to compute approximated Lipschitz-
+constants for higher-order programs. This is in Section 7.
+• We conclude by framing the connection between the tropical, diﬀerential and metric view-
+points at a more abstract level. We recall a well-known correspondence between Lawvere’s
+generalized metric spaces [52,75] and modules over the tropical semi-ring [70] and we show
+that it yields a model of the diﬀerential λ-calculus which extends the tropical relational
+model. This is in Section 8.

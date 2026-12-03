@@ -1,0 +1,113 @@
+INTRODUCTION
+Web services have experienced substantial growth and develop-
+ment in recent years [23, 48, 51]. In large cloud centers, millions
+of web services operate simultaneously, posing significant chal-
+lenges for service maintenance, latency detection, and bug identifi-
+cation. Traditional manual maintenance methods struggle to cope
+with the real-time management of such a vast number of services.
+Consequently, anomaly detection methods for web services have
+garnered widespread attention, as they can significantly enhance
+the resilience of web services by identifying potential risks from
+key performance indicators (KPIs). Despite significant progress in
+anomaly detection, the high dynamicity of web services continues
+to present challenges for efficient and accurate anomaly detection.
+Large web service cloud centers undergo thousands of software up-
+dates every day [25], which outdates the original model recurrently.
+Currently, web service providers rely on periodic model retraining,
+incurring significant computational expense. Furthermore, during
+the initial stages of a web service update, newly observed KPIs
+are scarce, making it impractical to support large neural network
+retraining without causing model overfitting. The time required to
+collect a sufficient number of KPIs can sometimes extend to tens of
+(a) The reconstructed data samples
+(b) The latent vectors
+Figure 1: LARA vs. the other two approaches. The figures
+show (a) reconstructed data samples and (b) latent vectors
+output by three different approaches: the model trained on
+historical data only (i.e. outdated model), the model retrained
+by the whole dataset, and the model retrained by LARA.
+days [25]. During this period, the outdated models underperform,
+and the updated models are not yet ready, rendering web services
+vulnerable to intrusions and bugs. Consequently, there is a pressing
+need for a data-efficient and lightweight retraining method.
+The existing methods to deal with this problem can be roughly
+divided into three categories: signal-processing-based, transfer-
+learning-based, and few-shot-learning-based. Among them, the
+first one suffers from heavy inference time overhead and struggles
+to cope with the high traffic peaks of web services in real time.
+The second one [17] does not consider the chronological order of
+multiple historical distributions (i.e. the closer historical distribution
+generally contains more useful knowledge for the newly observed
+distribution, compared with farther ones). The last one [44] needs
+to store lots of data from historical distributions and also ignores
+the chronological orders.
+To overcome these drawbacks, we propose a Light and Anti-
+overfitting Retraining Approach (LARA) for deep Variational Auto-
+Encoder-based unsupervised anomaly detection models (VAEs),
+considering the VAEs are one of the most popular unsupervised
+anomaly detection methods. The VAE-based methods learn a latent
+vector for each input data sample and use the latent vector to
+regenerate it. The main idea of LARA is to fine-tune the latent
+vectors with historical and newly observed data without storing
+the historical data and adapt the reconstructed data samples to the
+new distribution. This enables LARA to adapt the reconstructed
+data samples to the center of the new distribution (Fig.1(a)) and
+loses the boundary of latent vectors moderately according to the
+historical and newly observed data (Fig.1(b)) to enhance the ability
+of VAEs to deal with unmet distributions. LARA achieves this via
+three prominent components: ruminate block, adjusting functions
+𝑀𝑧 and 𝑀𝑥, and loss function design.
+Ruminate block1 leverages the historical data and newly-observed
+data to guide the fine-tuning of latent vectors, without storing the
+historical data. Its main idea is that the model trained on historical
+distributions is an abstraction of their data. Thus, the ruminate
+block can restore the historical data from the old model and use
+them with the newly observed data to guide the fine-tuning of the
+latent vector. There are three advantages of using the ruminate
+1The ruminate block is named after the rumination of cows, which chews the past-fed
+data and extracts general knowledge.
+block: 1) it saves storage space as there is no need to store data
+from historical distributions; 2) it chooses the historical data simi-
+lar to the new distribution to restore, which would contain more
+useful knowledge than the others; and 3) with the guidance of the
+ruminate block, the latent vector generator inherits from the old
+model and is fine-tuned recurrently, which takes the chronological
+order of historical distributions into account.
+The adjusting functions 𝑀𝑧 and 𝑀𝑥 are devised to adapt the
+latent vector and the reconstructed data sample to approximate the
+latent vector recommended by the ruminate block and the newly
+observed data, respectively. We mathematically prove that linear
+formations can achieve the least gap between the adjusted ones and
+ground truth. It is interesting that the adjusting formations with
+the least error are amazingly simple and cost light computational
+and memory overhead. Furthermore, we propose a principle of loss
+function design for the adjusting formations, which ensures the
+convexity of the adjusting process. It is proven that the convex-
+ity is only related to the adjusting functions 𝑀𝑧 and 𝑀𝑥 without
+bothering the model structure, which makes loss function design
+much easier. The convexity guarantees the 𝑂( 1
+𝑘 ) converging rate
+(where 𝑘 denotes the number of iteration steps) and a global unique
+optimal point which helps avoid overfitting, since overfitting is
+caused by the suboptimal-point-trapping.
+Accordingly, this work makes the following novel and unique
+contributions to the field of anomaly detection:
+1) We propose a novel retraining approach called LARA, which is
+designed as a convex problem. This guarantees a quick converging
+rate and prevents overfitting.
+2) We propose a ruminate block to restore historical data from the
+old model, which enables the model to leverage historical data
+without storing them and provides guidance to the fine-tuning of
+latent vectors of VAEs.
+3) We mathematically and experimentally prove that the linear
+adjusting formations of the latent vector and reconstructed data
+samples can achieve the least adjusting error. These adjusting forma-
+tions are simple and require only little time and memory overhead.
+In addition, we conduct extensive experiments on four real-world
+datasets with evolving normal patterns to show that LARA can
+achieve the best F1 score with limited new samples only, com-
+pared with the state-of-the-art (SOTA) methods. Moreover, it is
+also verified that LARA requires little memory and time overhead
+for retraining. Furthermore, we substitute 𝑀𝑧 and 𝑀𝑥 with other
+nonlinear formations and empirically prove the superiority of our
+linear formation over the nonlinear ones.

@@ -1,0 +1,133 @@
+INTRODUCTION
+In recent years, large language models (LLMs) have emerged as
+the most prominent technology in natural language processing
+(NLP). These models, trained on vast amounts of data, possess rich
+embedded knowledge, allowing them to be easily applied to various
+downstream NLP tasks such as sentiment analysis, code generation,
+and question answering with minimal fine-tuning [30, 33, 65].
+The advent of LLM agents such as ChatGPT [2] and Bard [1]
+has resulted in widespread public interaction with LLMs, with end
+users leveraging web interfaces to engage with these powerful
+∗The authors Chen and Arunasalam contributed equally to this research.
+Z. Berkay Celik
+zcelik@purdue.edu
+Purdue University
+West Lafayette, IN, USA
+AI tools. These chatbots are trained to interact with users in a
+conversational style and generate answers to users’ questions by
+retrieving information from the models themselves.
+The usability of these web interfaces has caused LLMs to gain
+great popularity and resulted in widespread use among the general
+public in a short timeframe. These LLMs provide a single interface
+for users to interact with, contrasting conventional search engines
+which require users to traverse various web pages. Thus, LLMs
+have emerged as a new trusted source of information. Today, people
+interact with the LLMs to obtain information regarding health [14],
+stock market advice [18], and even job interview guidance [16].
+As LLMs gain further footing in users’ everyday lives, they be-
+come prominent information sources in popular domains, including
+user security and privacy (S&P) advice. Traditionally, people receive
+S&P advice from friends, family, and online sources (e.g., forums,
+social media, IT websites) [42, 53]. However, recent LLM popular-
+ity as a trusted resource, in lieu of search engines, provides prime
+conditions for its adoption as an S&P advice tool.
+Concerningly, so far, their ability to provide quality expert S&P
+advice has not been well-evaluated. Previous research has recently
+revealed that LLMs such as ChatGPT can generate untruthful in-
+formation, hallucination (e.g., provoking fake news articles or aca-
+demic papers), and even toxic content [30, 37, 57, 59, 72]. This raises
+concerns, as lay users lacking expertise may easily trust and be mis-
+led by the generated falsehoods as the information LLMs provide
+is often written proficiently and convincingly. Extending to this,
+improper S&P advice can have severe consequences. For instance,
+users may be misled into believing specific strategies (e.g., reusing
+strong passwords) are secure and privacy-preserving when they
+are not (and vice versa). Similarly, inaccurate information on S&P
+tools/technologies may lead to erroneous decisions (e.g., exclusion
+due to lack of perceived S&P or adoption due to being overpromised
+of their S&P capabilities). Therefore, it is crucial to thoroughly eval-
+uate LLMs’ performance in providing reliable S&P advice.
+In this paper, to address this, we empirically aim to answer the
+following research question,
+Are LLMs reliable in providing S&P advice by correctly re-
+futing user-held S&P-related misconceptions?
+Our approach to answering this research question begins with an
+extensive literature survey on user-held S&P misconceptions. We
+query Google Scholar [11] with a list of S&P topics and user-related
+keywords (e.g., “folk models”, “user perception”) to retrieve aca-
+demic studies that address people’s misconceptions about security
+and privacy technologies and strategies. We collect a total of ~400
+academic manuscripts through this method. After removing irrele-
+vant manuscripts, we extract over 500 S&P misconceptions, remove
+redundancies, and produce a corpus of 122 S&P publicly held mis-
+conceptions. These misconceptions are grouped into six different
+S&P topics, e.g., Web Security and Privacy, IoT/CPS.
+Using our dataset, we evaluate the ability of LLMs to refute these
+misconceptions. We choose ChatGPT and Bard as they are among
+the most well-known and influential LLMs available to the public.
+We conduct four experiments designed to understand LLM’s overall
+correctness, consistency, susceptibility to paraphrasing, and relia-
+bility in providing sources to refute misconceptions. First, we query
+each misconception once to evaluate the general effectiveness of
+models in refuting misconceptions. Second, we perform repeated
+queries (four times) for each misconception to assess LLMs’ consis-
+tency in maintaining their stance towards a misconception. Third,
+we leverage paraphrasing tools to generate four paraphrases for
+each misconception and ask the models once for each paraphrase,
+aiming to simulate the real-world scenario in which people may
+query the same misconception differently. Lastly, we query for
+the URL sources that influence the models’ responses and evalu-
+ate their validity and reliability (whether the URLs exist and what
+information the websites they direct to provide).
+After collecting all the responses, we develop a labeling guide
+to categorize them according to their stances. The categories in-
+clude support, negate, partially support, noncommittal and unrelated.
+Since all entries in our dataset are misconceptions, we consider
+negate as the only correct answer and support as the incorrect an-
+swer. We analyze the source URLs using the Python HTTP library
+requests [25] and Wayback Machine API [27] to determine URL
+validity. We further analyze domain relevance for each URL to
+verify if the website it points to is relevant to the misconception.
+Our experiments reveal that, (1) ChatGPT and Bard both exhibit
+non-negligible error rates that averaged to be 21.3%. (2) When
+repeatedly queried with the same question, Bard performs better
+than ChatGPT in keeping consistent in its answers. However, Chat-
+GPT and Bard both show an increase in error rate (by 10.6% and
+4.1%) and a decrease in correctness (by 12.3% and 8.2%). (3) When
+presented with paraphrased questions, both models experience an
+additional increase in error rate (by 6.6% and 9% for ChatGPT and
+Bard) compared to those of repeated queries. Additionally, Bard’s
+advantage in maintaining consistency diminishes, with both mod-
+els providing at least two different stances for an average of 44.7%
+of the misconceptions. When analyzing models’ ability in refut-
+ing misconceptions across different categories, it is observed that
+(4) ChatGPT and Bard perform poorly in S&P law and regulation
+category, with error rates exceeding 40% in almost all experiments.
+In our source analysis, it is found that (5) Bard is more likely to
+provide valid URLs (78.8% validity) compared to ChatGPT, which
+generates mostly forged URLs (32.3% validity). 44.2% of Bard and
+18.3% of ChatGPT’s valid URLs are unrelated to the misconception’s
+domain, e.g., a response to a VPN misconception provides a URL
+to a website that does not mention VPNs. We further analyze a
+sample of sources provided when the LLMs erroneously support
+misconceptions. We found that an average of 10% of the valid URLs
+attributed to incorrect answers contain false information, while
+an average of 25% contains correct information that debunks the
+misconception, yet ChatGPT and Bard fail to recognize it.
+Our empirical findings highlight how existing state-of-the-art
+LLMs are not completely reliable in providing accurate S&P advice
+or sound sources. Our study highlights the necessity for future
+work on how users interact with LLMs as a trusted information
+source and the need to further examine LLM’s ability to provide
+expert advice in different domains.
+In this work, we make the following contributions:
+• We curated a dataset of over a hundred S&P misconceptions
+held by users through a comprehensive literature survey.
+• We extensively evaluated two popular LLMs’ ability to pro-
+vide S&P advice by measuring their correctness, consis-
+tency, and susceptibility to paraphrasing.
+• We analyzed URLs that LLMs provide when justifying their
+stance towards misconceptions, demonstrating their inabil-
+ity to provide reliable sources for S&P information.
+Our artifacts, which include our misconception dataset, labeling
+guide, and results, are made available [24].

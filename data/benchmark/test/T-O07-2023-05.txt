@@ -1,0 +1,68 @@
+I. INTRODUCTION
+Crowd density estimation is a task in computer vision that
+aims to estimate crowd density and counting using crowd
+images and videos. Crowd counting has applications in several
+domains such as public safety, event planning, transportation,
+security & surveillance, resource allocation, urban planning,
+healthcare, and environmental monitoring. Although several
+methods have been applied traditionally [1]–[4], convolution
+neural network (CNN) is the most widely used and effective
+approach. A CNN-based crowd-counting model is trained
+using a dataset of annotated crowd images. The images are
+point annotated by placing a dot on all head positions in the
+image. This produces a sparse localization map i.e., a matrix
+of zeros and ones where one represents the head position.
+To train the model, the localization map is transformed into
+a density map by applying a Gaussian kernel to the head
+position. The crowd model then regresses the target density
+maps. Over the years, several state-of-the-art crowd-counting
+CNN architectures are proposed [5]. Some examples include
+CrowdCNN [6], MCNN [7], CMTL [8], CSRNet [9], TEDnet
+[10], SANet [11], SASNet [12], MobileCount [13], LCDnet
+[14], and DroneNet [15]. These models are developed using
+This publication was made possible by the PDRA award PDRA7-0606-
+21012 from the Qatar National Research Fund (a member of The Qatar
+Foundation) and Qatar University Internal Grant No. IRCC-2023-237. The
+statements made herein are solely the responsibility of the authors.
+numerous architectural improvements and training methods,
+resulting in incremental gains in counting accuracy over
+benchmark crowd counting datasets.
+Nevertheless, the prediction performance of these models
+degrades when the crowd images are blurry and noisy. Noisy
+crowd images are common in many practical scenarios such as
+during rain, fog, dust storms, object motion, etc. When high
+accuracy is desired, it is inevitable that the crowd model is
+highly robust against such image distortions. To provide highly
+accurate counting performance, this work proposes to enhance
+the crowd image prior to passing it through the counting
+model. Although traditional image enhancement methods can
+be used for image denoising, more powerful methods such
+as generative adversarial networks (GANs) [16] offer supe-
+rior capabilities for image enhancement over several image
+attributes (such as brightness, pixel distortion, illumination,
+contrast, etc.) and produces a clearer and enhanced version
+of the noisy crowd image. Pix2Pix [17] is a general-purpose
+image translation GAN model used in many tasks such as
+map-to-aerial photos, black and white-to-color photos, sketch-
+to-color photos, day-to-night photos, thermal-color, semantic-
+to-photos, etc. This paper proposes the use of Pix2Pix GANs
+for crowd image denoising and enhancement prior to passing
+to the crowd model for density estimation. Pix2Pix GANs
+have been applied previously in various image translation tasks
+[18]–[20] with significant improvements in results.
+The contribution of this paper is as follows:
+• A two-stage crowd density estimation method is proposed
+for applications requiring high accuracy and robustness
+against extreme weather and environmental conditions
+using integrating a Pix2Pix GAN and a density estimation
+model.
+• A general-purpose Pix2Pix GAN network is trained over
+crowd datasets of pairs of (clear and noisy) images. We
+synthetically added several noise and distortion effects to
+mimic real-world harsh weather scenarios.
+• The pretrained generator of the Pix2Pix GAN model is
+then used as a preprocessor in several crowd density
+estimation models. The prediction performance of the
+GAN-aided crowd-counting models is compared with the
+standard counting crowd models to validate the signifi-
+cance of the proposed scheme.

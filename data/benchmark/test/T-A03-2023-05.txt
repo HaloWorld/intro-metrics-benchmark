@@ -1,0 +1,274 @@
+INTRODUCTION
+Decentralized Finance (DeFi) has attracted a recent surge in popu-
+larity with more than 40B USD total locked value [10]. Since trans-
+actions broadcasted in the underlying P2P network of blockchain
+are globally visible, opportunistic traders can strategically adjust
+the gas price to prioritize their transactions and earn extra revenue
+from DeFi, which is known as the generic term Miner Extractable
+Value (MEV) [40, 44, 47, 72, 82, 96, 98].
+MEV competition undermines both the security and efficiency
+of blockchain systems. First, it incentivizes financially rational val-
+idators (miners in the context of PoW) to fork the chain, thereby
+deteriorating the blockchain’s consensus security [40, 72]. Second,
+∗Corresponding authors
+University of Electronic Science and
+Technology of China, China
+it aggravates network congestion (i.e., P2P network load) and chain
+congestion (i.e., block space usage) because opportunistic traders
+who compete for MEV opportunities prioritize their transactions
+at the cost of considerable time delay for other transactions [40].
+The Flashbots organization proposed the bundle mechanism
+which enables opportunistic traders to design more sophisticated
+MEV extraction for profits, because it allows traders to submit a se-
+quence of self-constructed and/or selected transactions as a bundle,
+which can even include unconfirmed transactions broadcasted on
+the P2P network. It was reported that compared to the vanilla Sand-
+wich attacks, the bundle-based variants were more profitable [20].
+However, little is known about DeFi MEV activities conducted
+through the bundle mechanism. To demystify the status quo of
+DeFi MEV activities in bundles, we aim at answering the following
+questions, namely how prevalent are known DeFi MEV activities
+in bundles? Are there new DeFi MEV activities that are unreported
+before in bundles? If that is the case, how did they behave and how
+prevalent are they? What are the differences between DeFi MEV
+activities in bundles and other DeFi MEV activities? The answers
+to these questions can help researchers have an in-depth under-
+standing of DeFi MEV activities, e.g., the features of various MEV
+activities and the robustness of today’s MEV mitigation techniques.
+In this paper, we conduct the first systematic study on DeFi MEV
+activities performed through Flashbots bundle. A DeFi MEV activity
+usually consists of several DeFi actions, each of which refers to an
+interaction between a trader and an individual function provided
+by the contracts of DeFi applications. For example, a contract of
+AMM (Automated Market Maker) should support the swap DeFi
+action for exchanging different assets [91]. A cyclic arbitrage [82]
+MEV activity involves multiple swap actions in different contracts
+of AMMs with different prices for profits.
+To characterize DeFi MEV activities, we need to first recog-
+nize them according to their DeFi actions. Although existing stud-
+ies [2, 18, 70–72, 82, 84, 85, 89] examined DeFi MEV activities and
+their DeFi actions, they cannot conduct a systematic study on DeFi
+MEV activities in Flashbots bundle because they suffer from two
+limitations. First, the majority of them [18, 70–72, 82, 84, 85] focus
+on a few DeFi applications and could not be easily extended to cover
+other DeFi applications because they rely on considerable manual
+efforts to derive the rules for recognizing DeFi actions according
+to the specific events emitted by the contracts of DeFi applications
+and their arguments (cf. Table 1). Thus, they will miss many DeFi
+validators/
+bundles
+DeFi actions in bundles
+bundley
+miners
+bundley
+bundley
+transactionx
+transactionx
+transactionx DeFi actions
+…
+…
+bundle
+relays
+query
+ActLifter
+ActCluster
+Figure 1: Workflow of discovering DeFi MEV activities in
+bundles. ActLifter collects the bundles constructed by bun-
+dle arbitrageurs and identifies DeFi actions in transactions
+of each bundle. Inspecting DeFi actions in each bundle, Act-
+Cluster facilitates us to discover DeFi MEV activities.
+actions in bundles. Although DeFiRanger [89] intends to address
+this limitation by adopting an automated approach to recognize
+DeFi actions, it suffers from inaccurate recognition of DeFi actions
+as shown in §5.3. Second, none of them can recognize DeFi MEV
+activities with unknown patterns of DeFi actions.
+To address the aforementioned limitations, we design a new ap-
+proach shown in Fig. 1 to discover known and unknown DeFi MEV
+activities in bundles. We first collect bundles constructed by bundle
+arbitrageurs via querying Flashbots’ APIs [15]. Then, to address the
+first limitation, we propose ActLifter (§3), a novel automated tool
+for accurately identifying DeFi actions in the transactions of each
+bundle. ActLifter first recognizes the contracts that operate the
+DeFi actions, the type of the DeFi actions, and the asset transfers
+involved in the DeFi actions according to the captured events (§3.3),
+then identifies DeFi actions according to the asset transfer patterns
+of DeFi actions (§3.4). It is worth noting that only a one-off small
+amount of manual effort is needed to collect events that will be
+emitted while executing DeFi actions, and we provide scripts to
+automate the process as much as possible (§3.2).
+To address the second limitation, it is inevitable to involve man-
+ual inspection to uncover new DeFi MEV activities. To reduce man-
+ual efforts, we propose ActCluster (§4), a new approach that uses
+representation learning [67] to derive distinguishable feature vec-
+tors of bundles according to DeFi actions recognized by ActLifter,
+and leverages iterative clustering analysis [60] and our pruning
+strategies to facilitate us to discover new DeFi MEV activities.
+We conduct extensive experiments (§5) to evaluate the perfor-
+mance of ActLifter and use ActCluster to discover DeFi MEV
+activities from 6,641,481 bundles (from the launch of the bundle
+mechanism on Feb. 11, 2021 to Dec. 1, 2022). More precisely, we
+evaluate the effectiveness of ActLifter in identifying ten kinds
+of common DeFi actions and compare it with two state-of-the-art
+techniques, i.e., Etherscan [2] and DeFiRanger [89]. For a fair and
+convincing comparison with ethical consideration, we spent more
+than six months in collecting 1,358,122 transactions from Etherscan
+to mitigate potential risks or negative effects. We queried one page
+of Etherscan per 10 seconds, which is slower than the human click
+speed, and manually solved the reCAPTCHA human authentica-
+tion. The experimental results show that ActLifter outperforms
+existing techniques and achieves nearly 100% precision and recall.
+Moreover, we discovered 17 new kinds of DeFi MEV activities and
+three known DeFi MEV activities in bundles with the help of Act-
+Cluster, which reduced at least 24.2%, 97.8% and 98.8% of manual
+efforts than three baseline strategies.
+We further demonstrate how our approach (i.e., ActLifter and
+ActCluster) can enhance relays’ MEV countermeasures (§6.1),
+Table 1: Comparison of ActLifter and other methods
+Methods
+SW
+AL
+RL
+NM
+NB
+LE
+BO
+AI
+RE
+✓
+✗
+✗
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+Qin et al. [72]
+✗
+✗
+✗
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+Qin et al. [71]
+✗
+✗
+✗
+✓
+✗
+✗
+✓
+✓
+✗
+✗
+Wang et al. [84]
+Wang et al. [82]
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+✗
+✗
+✗
+✓
+✗
+✗
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+Mev-explore [18]
+✓
+✓
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+✗
+Piet et al. [70]
+✓
+✗
+✗
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+Weintraub et al. [85]
+✓
+✓
+✓
+✓
+✓
+✓
+✗
+✓
+✗
+✗
+Etherscan [2]
+✓
+✓
+✓
+✗
+✗
+✗
+✗
+✗
+✗
+✗
+DeFiRanger [89]
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+ActLifter
+DeFi actions. SW: Swap, AL: AddLiquidity, RL: RemoveLiquidity, LI: Liquidation, NM: NFT-
+Minting, NB: NFT-Burning, LE: Leverage, BO: Borrowing, AI: Airdrop, RE: Rebasing.
+evaluate forking and reorganization (abbr. reorg) risks caused by
+bundle MEV activities (§6.2), and evaluate the impact of bundle MEV
+activities on blockchain users’ economic security (§6.3). Moreover,
+we discuss three feasible usages of our approach in MEV studies,
+supported by our experimental results and observations (§6.4).
+In summary, this work makes the following contributions.
+• First systematic analysis of DeFi MEV activities in bundles. To our
+best knowledge, our work constitutes the first effort toward a
+systematic analysis of DeFi MEV activities conducted through
+Flashbots bundle mechanism after tackling two limitations.
+• Novel approach for identifying DeFi actions. We propose ActLifter,
+a novel approach for automatically identifying DeFi actions
+from transactions, which outperforms existing techniques and
+achieves nearly 100% precision and recall.
+• New approach for discovering bundle MEV activities. We propose
+ActCluster, a new approach facilitating us to discover bundle
+MEV activities with much less manual efforts. In particular, it
+empowers us to discover 17 new kinds of DeFi MEV activities.
+• New applications. We demonstrate the usages of our approach (i.e.,
+ActLifter and ActCluster), including enhancing relays’ MEV
+countermeasures, evaluating forking and reorg risks caused by
+bundle MEV activities, and evaluating the impact of bundle MEV
+activities on blockchain users’ economic security. Additionally,
+we discuss three feasible usages of our approach in MEV studies,
+supported by our experimental results and observations.
+We refer readers to [29] for our full paper version with the appendix.

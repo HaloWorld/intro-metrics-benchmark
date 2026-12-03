@@ -1,0 +1,31 @@
+Introduction
+In this work, we deal with the automated adaptation of regions of interest (ROI) and areas of interest (AOI). AOIs
+are areas in the stimulus which are marked by researchers to analyze eye tracking data. This can be an algorithmic
+analysis as for example in driver observation [59] but also a qualitative analysis as it is the case in art history [42]. In
+these two application areas, one can already see the ﬁrst challenge, since AOIs do not always have to be static over the
+entire time course. This is the case, for example, with driver observation. Here the driver moves his head and the usual
+AOIs at the speedometer and the center console move in the scene image of the eye tracker. Of course there are other
+challenges like the initial setting of the AOIs. Here, art history provides an excellent example with abstract art. Art
+historians would like to compare and analyze the gaze behavior of several people on the stimulus (abstract artwork)
+but how do you deﬁne the AOIs [47, 15] on such a stimulus. In the literature there are already several approaches
+like overlaying a grid [46, 50], clustering the eye tracking data itself [6], gradient-based splitting of the eye tracking
+heatmap [21] or using the salinecy value of the stimulus [22]. All of these methods have found their way into applications
+and research, and these areas are diverse. An increasingly important area is eye tracking analysis in medicine [26] and
+self-diagnostic systems [39], in research for cognitive load [51], human attention [57, 23], eye movement prediction for
+foveated rendering [45, 17, 12], monitoring people in safety-critical applications (autonomous driving [40], piloting [1],
+military [52]), for understanding human behavior such as in programming [49], determining a person’s expertise [24], in
+teaching [30], and many more. Another challenge involves the eye tracking data itself, and this concerns the accuracy.
+From the point of view of the analyst of the data, it is easy to deﬁne clear AOIs depending on the stimulus, but the
+computed eye-tracking data do not necessarily lie in this region even though the subject is looking at this region. In
+this case, there are already solutions like moving the data [61], smoothing the eye tracking signals [58] but of course
+also the already mentioned calculation of the AOIs on the data itself.
+In this paper, we present a new method which adapts already deﬁned AOIs to the eye tracking data. For this, we
+use the usual statistics computed together with the AOIs and the eye tracking data (ﬁxation count, ﬁxation duration,
+saccade velocity etc.) in combination with the feature importance. In addition, one or more target variables have to
+be selected for which the AOIs should be optimized. This would be e.g. classiﬁcation of expertise, optimal diagnosis,
+identiﬁcation of a person based on the data and much more. The statistics, themselves, can be freely chosen by the
+analyst and our algorithm works with any number of values. At each step, our algorithm trains an arbitrary machine
+learning procedure, calculates the feature importance, maps the feature importance to the AOIs, calculates a gradient
+with respect to an optimal change in the AOIs, and then adapts the AOIs. In addition, we tested our algorithm with
+several methods for automated AOI computation and in all experiments, the classiﬁcation accuracy was signiﬁcantly
+improved.

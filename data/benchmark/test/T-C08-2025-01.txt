@@ -1,0 +1,44 @@
+I. INTRODUCTION
+Autonomous driving is one of the most significant techno-
+logical advancements of the last decade, with the potential to
+radically transform transportation and urban mobility.
+This progress has been driven by rapid developments in
+artificial intelligence, machine learning, and computer vision,
+aiming to reduce accidents, enhance traffic efficiency, and
+provide mobility access to individuals with disabilities or those
+without access to traditional vehicles.
+Despite these promising advancements, autonomous driv-
+ing systems face several critical challenges that hinder their
+implementation and widespread adoption [1].
+Among these challenges, adverse weather conditions stand
+out as a critical area for improvement due to their impact
+on sensor reliability and overall safety. This article focuses
+on enhancing the performance of artificial vision systems in
+Intelligent Vehicles (IV), specifically those responsible for
+detecting objects on the road (for example, vehicles, traffic
+lights, and road signs), to ensure robust functionality under
+adverse weather conditions.
+Currently, object detection systems can be categorized into
+two main types: one-stage models and two-stage models
+(also named region-based models). The most well-known
+Fig. 1. Example of a Prompting Strategy to Simulate Rain Effect on an Image
+Using Two Sequentially Applied Prompts.
+examples are Faster Region-Based Convolutional Neural Net-
+works (Faster-RCNN) [2] and the recent You Only Look
+Once (YOLO) version 10 [3]. However, these models face
+challenges due to the unpredictable and complex nature of
+everyday driving scenarios, especially those caused by adverse
+weather conditions. One reason for this, as highlighted in [1],
+is the difficulty in collecting datasets that accurately represent
+these conditions.
+To address these challenges, previous studies have proposed
+strategies such as data augmentation to improve dataset diver-
+sity. In this article, we present a data augmentation technique
+based on a sequential prompting strategy using diffusion mod-
+els, particularly the Instruct Pix2Pix model [4]. We propose
+a novel augmentation method that generates realistic weather
+conditions while preserving spatial and semantic consistency,
+which is essential for building effective object models. In
+addition, we provide a comprehensive quantitative evaluation
+showing that our approach improves the robustness of object
+detection systems under adverse weather scenarios.

@@ -1,0 +1,70 @@
+1. Introduction
+Banks and Financial organizations provide various payment services to their customers, thereby making
+their life easier while making daily transactions. Among them, Automated Teller Machine (ATM) is one of
+the most popular modes of payment service. Over the past two decades, consumers across the globe have
+come to depend on and trust ATMs to conveniently meet their banking needs. Since then, ATMs have been
+facing a massive menace from fraudsters, and there is an increasing concern over these financial frauds.
+These fraudulent transactions inflict severe financial losses amounting to billions of dollars. These financial
+frauds incur a massive loss to loyal customers. Also, this will decrease the customers’ empathy for the
+respective banks. Hence, there is a huge necessity to identify and prevent these financial frauds.
+Of late, financial fraud, including credit/debit (ATM) card fraud, corporate fraud, and money
+laundering, has attracted the attention of all stakeholders. Across the globe, several financial companies lost
+billions of dollars. The Oxford English Dictionary1 defines fraud as “wrongful or criminal deception
+intended to result in financial or personal gain.” Phua et al. (2005) describe fraud as abusing a profit
+organization's system without necessarily leading to direct legal consequences. Although there is no
+universally accepted definition of financial fraud, Wang et al. (2006) define it as “a deliberate act that is
+1 Oxford Concise English Dictionary, Tenth ed, Publisher, 1999
+contrary to law, rule, or policy with the intent to obtain an unauthorized financial benefit.” Technology-
+induced frauds, such as debit (ATM)/credit card-related frauds which are particularly significant.
+Nowadays, none can imagine life without these financial instruments as they bring in many conveniences
+to customers and service providers, i.e., banks.
+Owing to the importance of ATM fraud detection, in recent past years, there are various methods
+have been implemented. These mechanisms are not straightforward and involve multiple challenges in
+implementing a sophisticated ATM fraud detection methodology. One of the critical challenges these
+financial organisations face is that they lack end-to-end visibility into payment applications. Moreover, in
+today’s digital world, day-to-day transactions increased enormously, resulting in millions of transactions
+processed monthly. Along with the above, there are a few more challenges involved. They are as follows:
+(i) there is a change in the fraudulent behaviour which demands a robust technique to be employed, (ii) the
+transactions are highly skewed/imbalanced datasets.
+The challenges mentioned above can be mitigated by employing various data mining techniques
+and following the Cross-industry standard process for data mining (CRISP-DM) methodology2. There is a
+well-known fact that “Data is the fuel”. Hence, to mitigate ATM fraud detection problems, one can analyze
+the ATM transaction history. The following scenarios can be flagged as fraudulent transactions: (i) A
+customer card might be stolen, and then the fraudster can initiate an abnormal sequence of transactions. (ii)
+Performing transactions at an unusual time. (iii) Performing transactions at an unusual location. (iv)
+Performing transactions with a bulk amount of money simultaneously. (v) A sequence of failed transactions
+initiated by the fraudster. Performing such analysis in real-time within a fraction of a second imposes an
+immense challenge. Hence, the following process has to be automated by employing various machine
+learning techniques.
+Performing ATM fraud detection is indeed a classification task. Classification can be performed in
+various ways: (i) One class Classification: where the respective models will be trained on the negative
+sample data and tested on the positive class. E.g: One Class Support Vector Machine (OCSVM), Isolation
+Forest (IF); Whenever, there is a huge rarity of one class, one has to employ the one class classifiers. (ii)
+Binary Classification: where the classifier is trained in such a way that it can able discriminate a set of
+samples into two classes. As we are aware, these fraudulent datasets are highly imbalanced in nature. Hence,
+the imbalance in the ATM transactions data remains a scourge for almost all of the machine learning
+models. The same applies to other similar applications such as credit card fraud detection, churn prediction,
+the telecom industry, etc., where there is a hugely disproportionate between the majority class and minority
+class. This can be handled by employing the following techniques: (i) resampling methods, (ii) algorithmic
+adaptations, and (iii) cost-sensitive techniques.
+In the current study, we analyzed the ATM transactions fraud detection data collected from India.
+There is a vast significance of this problem in real life which made us work towards this problem. In this
+study, we performed fraud detection using the OCC and binary classification tasks. All the acronyms used
+in the current study were incorporated in Table 1. We have employed several machine learning techniques
+to accomplish binary classification tasks: NB, LR, SVM, DT, RF, GBT, and MLP. The data imbalance is
+handled by employing the following techniques: SMOTE and its variants (SMOTE-ENN, SMOTE-
+Tomek), and ADASYN. Further, we employed the GAN variants (i.e., V-GAN and W-GAN) to achieve
+the oversampling. For the OCC, we employed the following techniques: OCSVM, IForest, VAE etc.; all
+these models and techniques were discussed in detail (refer to Section 4). Further, recently explainable
+2 CRISP DM : https://www.the-modeling-agency.com/crisp-dm.pdf
+artificial intelligence (XAI) occupied its prominence, especially in the sectors like healthcare, finance etc.
+This leverages to understand the models’ behaviour, how the transactions are classified etc. Hence, we
+integrated XAI using SHAP into the proposed fraud detection framework. Here, we studied the features’
+importance, redundancy and impact on the predictions. We also employed CI and analysed the
+counterfactuals, which give more insights into the nature of data, which features and conditions critically
+entail the predictions etc., using various methods.
+The remainder of the paper is sorted out as follows: Section 2 discusses the literature review.
+Section 3 presents the proposed framework for ATM transactional data using binary and OCC modelling.
+Section 4 presents the background theory of machine learning and the balancing techniques employed.
+Section 5 describes the dataset. Section 6 discusses the results of various techniques, XAI analysis, and
+counterfactuals. Finally, section 7 concludes the paper.

@@ -1,0 +1,190 @@
+INTRODUCTION
+1.1
+Domain Shift Caused Model
+Degradation in Aerial Image
+Aerial Image Segmentation (AIS) is an essential
+task for various city monitoring purposes, such as en-
+vironmental surveillance, target localization, and dis-
+aster response (Pi et al., 2020; Wang et al., 2022;
+Liang et al., 2023).
+With semantic segmentation
+models trained on large-scale annotated data, humans
+can easily extract abundant geo-spatial information
+from aerial images captured by drones or satellites (Li
+et al., 2021; Wang et al., 2024a; Toker et al., 2024).
+However, while the performance of semantic seg-
+mentation algorithms has surged on common bench-
+marks, progress in handling the domain shift of un-
+seen environmental conditions is still stagnant (Dai
+and Van Gool, 2018; Michaelis et al., 2019; Sun
+et al., 2022). We demonstrate that the aerial segmen-
+tation performance of algorithms is prone to signifi-
+cant degradation due to Domain Shift, i.e., the trans-
+fer from one domain to another. In Figure 1, we illus-
+trate this phenomenon by comparing the original data
+in the ISPRS datasets (Gerke, 2012; Rottensteiner
+et al., 2014) with our generated domain-shifted ver-
+sions.
+Wang, Y., Wen, R., Ishii, H. and Ohya, J.
+LAST: Utilizing Synthetic Image Style Transfer to Tackle Domain Shift in Aerial Image Segmentation.
+DOI: 10.5220/0013145000003905
+Figure 2 illustrates that even within the same
+scene, changing weather conditions and varying light-
+ing levels pose challenges for aerial image segmenta-
+tion algorithms. Specifically, we evaluated nine state-
+of-the-art segmentation models on the ISPRS dataset
+and its domain-shifted version.
+The results show
+that after transferring the data from its original, in-
+tact domain to a shifted fog domain, there is an av-
+erage mIoU deterioration of -3.46% on the Vaihingen
+dataset (398 RGB images at 512×512 resolution) and
+-5.22% on the Potsdam dataset (2016 RGB images
+at 512 × 512 resolution). Notably, compared to the
+original intact data, the illumination in the shifted fog
+images is significantly reduced, and the weather con-
+ditions have changed from clear skies to foggy, rep-
+resenting a typical domain shift. However, the image
+content, layout, and geo-spatial information between
+the original and foggy data remain unchanged.
+Closing the gap between model performance in
+the original domain and the shifted domain is a valu-
+able problem to address. An intuitive solution is to
+incorporate multi-domain data into the model training
+process. The performance of aerial image segmen-
+tors significantly relies on the availability of training
+data. Although data from adverse domains is essen-
+tial to improve the robustness of aerial image segmen-
+tation models, such data—including aerial images
+Figure 1: Examples of domain shift in aerial image , in
+which the up row are the original aerial image from IS-
+PRS Vaihingen and Potsdam (Gerke, 2012; Rottensteiner
+et al., 2014), while the bottom are the corresponding do-
+main shifted imagery in Foggy condition. Notably, the im-
+age information including scene, target remained the same,
+on the contrary, the weather and illumination changed.
+captured under low illumination and harsh weather
+conditions—are lacking in the current aerial image
+benchmarks (Waqas Zamir et al., 2019; Gerke, 2012;
+Rottensteiner et al., 2014).
+1.2
+Recent Development on Image
+Generation and Synthesis
+Recently, significant triumph has been achieved by
+generative model, which aims to mimic human’s abil-
+ity on yielding various modalities, such as GPT-series
+(Brown, 2020) in Natural Language Processing and
+stable-diffusion (Rombach et al., 2022) in Computer
+Vision. Prior methodologies like Generative adver-
+sarial network (GAN)-based methods (Goodfellow
+et al., 2014; Zhu et al., 2017; Zhang et al., 2017;
+Brock, 2018; Karras et al., 2019; Zhang et al., 2019)
+and Variational autoencoder (VAE)-based methods
+(Kingma, 2013; Vahdat and Kautz, 2020) demon-
+strate remarkable performance in yielding realistic
+samples. Despite the sccess, training instability is a
+well-known issue, as GANs require a delicate balance
+between the generator and discriminator, which can
+lead to problems like mode collapse—where the gen-
+erator produces limited diversity in outputs.
+In addition, instead of traditional diffusion models
+(DMs) that denoise the input x in image-scale (Sohl-
+Dickstein et al., 2015; Ho et al., 2020), current La-
+tent diffusion model (LDMs) (Ramesh et al., 2022;
+Rombach et al., 2022; Zhang et al., 2023; Luo et al.,
+2023) adopt a VAE-like Encoder E and Decoder D
+structure. LDMs first compress the input into a la-
+tent representation z = E(x), afterwards deploy dif-
+fusion process within latent space, such that decoder
+outputs ˜x is the reconstructed input x. With the hall-
+mark of achieving a favorable trade-off between re-
+ducing computational and memory costs and main-
+taining high resolution and quality synthesis, operat-
+ing on smaller spatial latent representations of the in-
+put has become a popular framework for recent gen-
+erative models (Li et al., 2023; Khanna et al., 2023;
+Peebles and Xie, 2023), i.e., LDMs. However, the
+tedious sampling step of the diffusion model renders
+it highly inefficient for use with large-scale datasets
+(Song et al., 2020; Wang et al., 2024b; Karras et al.,
+2024; Gong et al., 2024).
+Image Style Transfer.
+(Gatys et al., 2016; Deng
+et al., 2022; Brooks et al., 2023; Wang et al., 2023;
+Sohn et al., 2024; Chung et al., 2024) is a practi-
+cal generative task that aims to extract the style tex-
+ture information of one reference image and merge it
+with the content from another semantic image. The
+prior methods can synthesise vivid and diverse re-
+sults, such as converting a landscape photo into a
+painterly oil artwork or creating a cartoon version of
+a person’s portrait.
+However, for de-facto domain
+shifts in aerial imagery, performance aforementioned
+methods (Rombach et al., 2022; Deng et al., 2022;
+Zhang et al., 2023; Sohn et al., 2024) are limited due
+to the following reasons: 1) Lacking the style refer-
+ence imagery for various domain; 2) Being prone to
+altering the original semantic content of the images,
+such as shifts in the positions of small objects, defor-
+mations of large objects, and distortions of edge con-
+tours, in which preserving the geo-spatial information
+of semantic images is vital for environmental moni-
+toring and disaster response; 3) Time-consuming and
+computation capacity-consuming for aerial image at
+512×512 resolution) or higher.
+1.3
+Essence and Contributions of this
+Work
+To address the challenges of domain adaptation in
+current aerial image segmentation, we proposed the
+Latent Aerial Style Transfer model (LAST). This
+model transfers domain information from synthetic
+data, generated using a game engine, to enhance real
+aerial images. Specifically, we first utilize a VAE en-
+coder to simultaneously compress both the style refer-
+ence image and the semantic content image into latent
+space. The interaction between the style and content
+is then processed through transformer blocks in this
+latent space. Finally, the transformed output is de-
+coded back into image scale using the VAE decoder.
+To complement existing datasets and address
+their limitations, we developed the Aerial Weather
+Synthetic Dataset (AWSD), which introduces con-
+Figure 2: Domain Shift in ISPRS (Gerke, 2012; Rottensteiner et al., 2014) Vaihingen (left) and Potsdam (right) dataset.
+As the first step, we pre-trained 9 prevalent Segmentors: Deeplabv3+(Chen et al., 2018), UperNet(Xiao et al., 2018), PSP-
+Net(Zhao et al., 2017), DANet(Fu et al., 2019), SETR(Zheng et al., 2021), SegFormer(Xie et al., 2021), SegNext(Guo et al.,
+2022), PointRend(Kirillov et al., 2020) with varied backbones: ResNet(He et al., 2016), ViT(Dosovitskiy et al., 2020), Swin-
+Transformer(Liu et al., 2021) in original training set under the same setting. Afterwards, we tested them on intact validation
+set (blue-curve in figure) and our generated fog validation set (green, red-curve in figure) respectively. The preliminaries
+demonstrates the model performance deterioration caused by domain shift from original to fog condition. Precisely -3.46%
+mIoU in Vaihingen and -5.22% mIoU in Potsdam respectively. Zoom in for the best view.
+trolled variations in weather and lighting. This dataset
+provides an ideal benchmark for evaluating the ro-
+bustness of segmentation models in diverse environ-
+mental conditions. Leveraging this dataset, we gener-
+ated realistic foggy domain data, which supplements
+existing aerial image segmentation datasets like IS-
+PRS Vaihingen and Potsdam (Gerke, 2012; Rotten-
+steiner et al., 2014).
+We focused specifically on foggy weather, a typ-
+ical domain shift scenario where dense fog reduces
+illumination and obscures scene elements. This al-
+lowed us to demonstrate the effects of domain shift
+and present domain adaptation results step by step. In
+summary, our work contributes the following:
+1) We developed AWSD using a game engine
+(Unreal, 2024), offering a variety of domain condi-
+tions (e.g., fog, snow, night) to tackle the scarcity of
+domain-specific data in aerial image segmentation.
+2) We introduced LAST, a style transfer model
+that operates in latent space, enabling the transfor-
+mation of synthetic styles into existing ISPRS aerial
+datasets (Gerke, 2012; Rottensteiner et al., 2014).
+3) We benchmarked state-of-the-art segmenta-
+tion models on multi-domain datasets generated via
+AWSD and LAST. Extensive experiments reveal the
+performance degradation caused by domain shifts,
+and we successfully adapted model performance in
+the shifted domain while maintaining its effectiveness
+in the source domain.

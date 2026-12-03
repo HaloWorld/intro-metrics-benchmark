@@ -1,0 +1,83 @@
+I. INTRODUCTION
+Bipolar disorder (BD) is a severe mental illness charac-
+terized by recurring manic and depressive cycles, affecting
+mood, energy, and thought patterns [1]. Approximately 40
+million people worldwide suffered from bipolar disorder in
+2019 [1], and it is a serious public health concern. Besides
+the intrapersonal suffering of mood swings, bipolar disorder
+is associated with high disability rates and elevated risk
+of suicide. Unfortunately, diagnosis is usually delayed: on
+average, individuals with bipolar disorder wait nearly a decade
+for an accurate diagnosis, frequently receiving misdiagnoses
+(e.g., as unipolar depression) [2]. During this prolonged lost
+decade, patients are likely to experience deteriorating symp-
+toms and even life-threatening crises. A recent study found that
+DOI reference number: 10.18293/SEKE2025-083
+Jamil Saquer
+Department of Computer Science
+Missouri State University
+Springfield, MO, USA
+jamilsaquer@missouristate.edu
+approximately 34% of individuals with undiagnosed bipolar
+disorder had attempted suicide while waiting for a proper
+diagnosis [2]. These statistics underscore the urgent need for
+early intervention.
+In the digital era, many turn to social media and on-
+line forums to express emotional struggles and seek mental
+health support. Social websites like Reddit have forums (e.g.,
+r/bipolar) where individuals with personal histories of coping
+with bipolar disorder connect and exchange information. These
+user-generated posts offer a valuable opportunity: if we can
+correctly detect linguistic indicators of bipolar symptoms in
+these posts, we might be able to assist in flagging vulnerable
+individuals or initiating earlier clinical evaluation.
+Natural language processing (NLP) techniques have already
+shown promise for related tasks such as detecting depression
+and suicidal ideation from text [3]. Previous research has
+shown that deep learning models, such as the transformer-
+based BERT, perform better than typical machine learning
+practices in detecting mental health [3], [4]. However, nu-
+merous issues have arisen in modeling such data properly:
+do we acquire more from more complex contextual embed-
+dings or the highly complex architectural designs? Will less
+sophisticated models with good embeddings catch up to end-
+to-end transformers? Our objective in this study is to conduct
+a systematic, pragmatic comparison of existing advanced NLP
+models for the binary prediction of bipolar disorder.
+In particular, we focus on two dimensions: embedding
+strategy (i.e., static vs. contextual text embeddings) and
+model framework (LSTM-based vs. Transformer-based clas-
+sifiers). To support this study, we curated a large dataset of
+Reddit posts annotated for bipolar disorder markers (pres-
+ence/absence). We trained and tested a range of classifiers:
+state-of-the-art transformers, and multiple LSTM/BiLSTM
+variants (with and without attention mechanisms), using
+different word embeddings (pre-trained BERT, GloVe, and
+Word2Vec). We used standardized training and testing pro-
+tocols to ensure result comparability. Our findings provide
+actionable guidance for practitioners seeking an approach that
+balances performance against resource consumption.
+In brief, our contributions are as follows:
+• We establish a new dataset of social media posts for bipo-
+lar disorder detection and perform extensive experiments
+comparing state-of-the-art transformer models to LSTM-
+based models with diverse embeddings. The dataset is
+available to researchers upon request.
+• We conduct an in-depth study of the embedding pro-
+cedures: demonstrating that contextual BERT-based em-
+beddings significantly outperform static word vectors in
+detecting mental health signals, and provide reasons why
+static embeddings fail to detect nuanced bipolar disorder
+indicators.
+• We contrast the impact of model structure and design
+choices: transformer versus LSTM, bi-directional mod-
+els, and attention mechanism. Our results reveal that
+a hybrid LSTM architecture with BERT embeddings
+achieves comparable performance to full transformer
+models, whereas LSTMs with fixed embeddings exhibit
+substantially inferior results.
+• We evaluate empirical factors such as training time,
+demonstrating that lighter transformers (DistilBERT) of-
+fer faster training with minimal performance trade-offs
+compared to static embedding-based models requiring
+longer training times, yet yield poor outcomes.

@@ -1,0 +1,96 @@
+I. INTRODUCTION
+MicroRNAs (miRNAs) are endogenous, non-coding, and
+single-stranded small RNA molecules composed of ap-
+proximately 22 ribonucleotides. They serve as the post-
+transcriptional mediators by binding to the 3’ UTRs of the
+target mRNAs, thereby inducing mRNAs degradation or in-
+hibiting mRNA translation [14]. MiRNA are implicated in
+almost all biological processes in human cells [2; 6]. Their
+dysregulation can affect gene regulatory programs ultimately
+leading to diseases including cancers [3]. Therefore, accurate
+prediction of miRNA-target interactions (MTIs) is of great
+significance for revealing the complex diseases regulatory
+mechanism and for designing miRNA-based therapy [9].
+While traditional experimental methods were developed to
+detect MTIs [13], they are limited to a specific miRNA. High-
+throughput sequencing of RNAs isolated by cross-linking
+immunoprecipitation (HITS-CLIP) or crosslinking, ligation,
+and sequencing of hybrids (CLASH) are costly and biased
+towards strongly bound MTIs [27]. Therefore, computational
+MTI prediction methods are cost-effective ways to prioritize
+candidate MTIs for experimental validation.
+The computational algorithms of MTI predictions can be
+divided into two categories: rule-based methods and machine
+learning (ML)-based methods. The former utilize hand-crafted
+features. For instance, PITA [12] leveraged site accessibility to
+calculate thermodynamic stability-based scores. miRanda [5]
+utilized the sequence complementarity to assess the likelihood
+of MTI. TargetScan [1] prioritized the miRNA-candidate target
+site (CTS) using seed region matching rule. Although these
+rule-based methods provide putative MTIs, they depend on the
+design of hand-crafted feature engineering strategies, resulting
+in inconsistent predictions and high false positive rates.
+ML-based methods train a supervised classification method
+to predict MTIs using a set of features. For instance, DeepTar-
+get [15] adopted four types of sequence-based seed-matching
+features along with learned sequence-based features from
+LSTM-based autoencoder to predict CTSs. miRAW [22] ap-
+plied multi-layer perceptron (MLP) to predict binding site
+accessibility energies. TargetNet [20] utilized a ResNet-based
+deep learning framework with a miRNA–CTS sequence en-
+coding scheme to incorporate alignment of extended seed-
+region and mRNA sequences. Although these methods use
+CTS to narrow the search space, they rely solely on RNA
+sequence information and fail to incorporate the miRNA-
+mediated gene regulatory network (GRN) information.
+Meanwhile, with the expansion of CTS databases like
+mirRTarBase [11] and TargetScan [1], it has become feasible
+to use graph neural networks to extract relational information
+between miRNA and mRNA species. MRMTI [18] utilized the
+multi-relational graph convolutional module and the Bi-LSTM
+module to incorporate both network topology and sequential
+information. SRG-Vote [28] leveraged Doc2Vec and Graph
+Convolutional Network (GCN) to separately generate sequen-
+tial and geometrical embeddings from molecular sequences
+and relational network. Both methods operate on k-mers
+embeddings (i.e., k = 3 nucleotides). Specifically, they split
+a gene sequence into k-mer segments treated as “words” and
+then maps them to real-valued embeddings via a pre-trained
+word2vec-based model. In addition to the above shortcomings,
+there is currently a lack of MTI prediction methods for extract-
+ing node features from heterogeneous networks by modeling
+structural and relational data. Moreover, while considering
+edge and node information simultaneously in heterogeneous
+graph networks has proven to be beneficial [23; 19], their
+applications on MTI prediction remains unexplored.
+In this study, we present a novel transformer-based deep
+learning framework named MiRGraph, which learn the
+MTI from a comprehensive miRNA-mRNA network and
+mRNA+miRNA sequence information (Fig. 1). Our contri-
+butions are two-fold. As the first contribution, our method
+utilizes the entire raw sequences of mature miRNA and the
+3’UTRs of target mRNAs to learn the sequence features.
+This is in contrast to most existing methods that rely on
+short k-mer to represent sequences. To efficiently learn fea-
+tures from the entire 3’UTR sequences, we design a hybrid
+CNN and transformer architecture (TransCNN). As the second
+contribution, we construct a comprehensive heterogeneous
+graph network consisting of miRNA-miRNA from miRNA
+family information, gene-gene interaction from protein-protein
+interaction (PPI) network and MTI from TargetScan [1]
+and miRTarbase [11]. To efficiently learn the relational and
+topological information from the heterogeneous interactome
+network, we utilize a heterogeneous graph transformer (HGT)
+module. The concatenated sequence-based and graph-based
+feature embeddings are then fed to an MLP layer followed
+by a bilinear transformation function to compute the MTI
+prediction scores. As groundtruth, we use the experimentally
+validated MTIs from miRTarBase for classification task and in-
+vitro log-fold-change (LFC) of gene expression upon miRNA
+transfections for regression task. Comprehensive experiments
+show that MiRGraph outperforms the state-of-the-art methods
+in MTIs prediction tasks. In a case study, we use MiRGraph
+to prioritize de novo target genes of the oncomir hsa-miR-122-
+5p and de novo miRNAs associated with the oncogene BRCA1
+in breast cancer and find hits that are supported by existing
+literatures and databases.

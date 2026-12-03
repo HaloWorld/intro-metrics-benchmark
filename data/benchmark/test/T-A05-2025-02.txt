@@ -1,0 +1,129 @@
+Introduction
+With the advancement of digitalization across various industries,
+substantial amounts of structured knowledge are stored in tabu-
+lar formats. This structured knowledge, often containing domain-
+specific information closely tied to different downstream tasks,
+complements the general knowledge acquired by Large Language
+Models (LLMs) during pre-training, thereby enhancing their capa-
+bility to support downstream queries and reasoning [7, 35].
+LLMs, leveraging their sophisticated linguistic capabilities and
+extensive knowledge base, have been widely utilized as one-/few-
+shot learners in various structured tasks [12, 13, 19, 50]. Currently,
+the approaches for applying LLMs on structured knowledge, includ-
+ing tables, fall into two primary categories: serialization-based [13,
+16, 25] and operation-based methods [17, 24, 39, 42]. Serialization-
+based methods convert structured knowledge into sequences of
+tokens, enabling the model to process the structured data in conjunc-
+tion with task descriptions [25, 33]. For example, Hegselmann et
+al. [13] utilize a Table-to-Text model or a LLM as the serializer to con-
+vert tables into natural language strings, which are then fed into the
+LLM along with task descriptions. However, serializing structured
+data can undermine the inherent structural relationships, especially
+in larger tables, potentially leading to serve knowledge forgetting
+and diminished logical coherence during reasoning [21, 47]. Addi-
+tionally, the serialized formats critically influenced the performance
+of LLMs [34]. The operation-based methods extract relevant infor-
+mation from structured data using SQL-like operations based on
+task requirements, and then incorporate this knowledge into LLMs
+to generate responses. While the SQL-like operations account for
+structural relationships, these methods fail to fully harness the ex-
+tensive knowledge base of LLMs for effective reasoning [50]. As
+[Caption] United States House of Representatives Elections, 1972
+Incumbent
+Candidates
+John Moss
+Moss (d) 69.9% Mcfall (r) 30.1%
+George Miller
+Pete (d) 52.9% Lew (r) 47.1%
+John Mcfall
+Mcfall (d) unopposed
+i) Semantic Consistency
+ii) Hierarchical Dependencies
+Incumbent
+Personal
+names
+[Caption]
+John Moss
+John Mcfall
+Incumbent
+Candidates
+George Miller
+…
+…
+iii) Order Invariance
+iv) Data Sparsity
+non-exist
+SQL SELECT  Parties FROM …
+J. Moss
+Moss (d) 69.9%...
+In this table, (d) denotes
+G. Miller
+Pete (d) 52.9%...
+LLM
+the Democratic Party, and
+J. Mcfall
+Mcfall (d) unop...
+(r) the Republican Party…
+Figure 1: An example illustrates the three aspects of the struc-
+tural relationships in tables: i) Semantic Consistency, ii) Hi-
+erarchical Dependencies, and iii) Order Invariance. Addition-
+ally, it highlights the data sparsity issue iv), where incomplete
+data affects SQL queries over the table .
+shown in Figure 1 d), the “(d)” and “(r)” represent the Democratic
+and Republican parties, respectively. Since the parties are not ex-
+plicitly listed in a separate column, retrieving information about the
+political affiliations of incumbents via SQL queries is challenging.
+However, LLMs can easily interpret this information due to their
+advanced in-context learning abilities and knowledge base. There-
+fore, structural relationships and data sparsity are two critical
+challenges that current methods are not fully account for when
+reasoning over structured knowledge, which differs fundamentally
+from the unstructured text inputs LLMs typically handle [10].
+Graphs are structure-aware, making them a natural choice for
+modeling structural relationships. However, traditional graphs re-
+main insufficient in effectively capturing the group relationships
+between rows and columns. Unlike traditional graphs, where an
+edge connects only two nodes, a hyperedge in a hypergraph can
+connect multiple cells nodes in an unordered manner. Hypergraphs
+consider the structural relationships within tabular data from
+three aspects: i) Semantic Consistency. Data in the cells of the same
+row or column in a table generally correspond to a consistent seman-
+tic category, allowing LLMs to identify and infer implicit semantic
+relationships. As illustrated in Figure 1 i), the cells in the “Incum-
+bent” column are all personal names. ii) Hierarchical Dependencies.
+Hyperedges are capable of capturing intricate, higher-order depen-
+dencies within structured knowledge, such as the dependencies of
+the captions, headers, and cells. iii) Order Invariance. Changing
+word order in natural language can alter meaning, but rearranging
+rows or columns in a table, e.g., swapping the Moss and McFall rows
+in Figure 1 iii), does not affect the overall semantics. To address
+the sparsity issue such as the incomplete parties in Figure 1 iv),
+hypergraphs facilitate high-order information propagation between
+nodes and hyperedges, thereby supplementing the representations
+of incomplete cells with information from their neighbors. In addi-
+tion, the extensive general knowledge embedded in LLMs can be
+leveraged to address sparse data issues.
+To enhance LLMs’ capabilities on structured knowledge, we pro-
+pose a novel Hypergraph-based Generation framework, namely
+HyperG, to facilitate seamless integration of knowledge from struc-
+ture learning with hypergraph neural networks into LLMs, without
+losing focus on task-specific requirements. Specifically, HyperG
+explicitly guide the LLMs to augment sparse table cells with con-
+textual information. We then construct semantics hypergraphs
+with the augmented table and introduce a novel Prompt-Attentive
+Hypergraph Learning (PHL) module that propagates task-specific
+inquiries in prompts along with embedded semantic knowledge
+across structures, and train this module jointly with the LLM. Our
+contributions are concluded as follows:
+• Towards structural relationship. We propose HyperG, which
+uses hypergraphs to capture the semantic consistency, order in-
+variance, and hierarchical dependencies within structured knowl-
+edge, thereby enhancing the LLM’s capability to understand and
+reason over structured knowledge.
+• Towards data sparsity. We design a novel hypergraph neural
+network to tackle the sparsity issue in tabular knowledge by
+utilizing the generative abilities of LLMs and then facilitates
+information propagation through hyperedges.
+• Experiments. We conduct extensive experiments on various
+downstream tasks involving structured data to validate the effec-
+tiveness of our proposed HyperG framework.

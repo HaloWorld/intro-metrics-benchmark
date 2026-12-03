@@ -1,0 +1,124 @@
+Introduction
+Values of structured data types are a key for programming above the level of as-
+sembly. To transmit structured data across a communication channel, programs
+need to serialize data into bits on one side and deserialize it on the other side.
+Writing serialization and deserialization of protocols requires great expertise
+and is error-prone. Buffer overflows during deserialization may result in secu-
+rity exploits [9,18]. Data corruption and loss may also arise due to hard-to-test
+implementation errors in serialization or deserialization. Automated code gen-
+eration mitigates these issues by letting protocol designers define the messages
+rather than writing the encoders and decoders by hand. However, bugs may still
+arise in such an approach due to errors in the code generator or bugs in the used
+base libraries. We aim to prevent such errors using formal verification.
+We use ASN.1 [17], an interface description language (IDL) that specifies pro-
+tocol messages, as well as their serialization and deserialization. ASN.1 describes
+messages using a declarative specification similar in purpose to algebraic data
+types, JSON or XML schemas. ASN.1 is widely used in many applications, for
+example, to define the format of HTTPS certificates [12] or 5G network packets.
+In contrast to other general message formats, such as Protocol Buffers [11]
+or Apache Thrift [26], ASN.1 supports the serialization of messages in multiple
+concrete representations. While this design introduces additional complexity, it
+also means that users can optimize the wire format for each use case. Out of
+all ASN.1 wire formats, ACN [19] is the most flexible one because it gives users
+granular control of most aspects of serialization. This flexibility means that most
+existing and legacy protocols can be described with ASN.1/ACN.
+In this paper, we present the development of an automated generator
+for verifiable serializers and deserializers for messages conforming to a given
+ASN.1/ACN specification. The generator emits code in Scala along with induc-
+tive specifications in such a way that the generated code automatically verifies
+using the Stainless verifier [15]. Stainless is non-interactive: if it times out during
+verification, the programmer needs to update the source code with additional
+assertions, preconditions, and postconditions and re-run the verification.
+We can consider several levels of verification, depending on the level of prop-
+erties we expect from code given to the Stainless verifier:
+Level 1. The generated subset of Scala corresponds to what Stainless accepts
+in terms of syntactic constructs and types. This implies the absence of null
+dereferences, which are ruled out by construction, thanks to use of case class
+constructors and required declaration-time initialization.
+Level 2. Stainless proves all automatically generated verification conditions
+for generated Scala programs. These conditions guarantee function termina-
+tion and the absence of run-time errors such as pattern matching failures,
+array out-of-bounds accesses, division by zero, or unsafe casts. As the verifi-
+cation processes each function individually, in practice, this requires adding
+appropriate preconditions and postconditions as part of generated functions.
+Level 3. Verifying additional partial specification properties. A particularly
+interesting property verified at this level is the exact number of bits encoded
+and decoded by each function.
+Level 4. Verification of key functional correctness characterization proper-
+ties, such as the fact that decoding an encoded value (with an appropriate
+position of the decoder) recovers the original value.
+In our work, we first developed an executable Scala backend and a suite of unit
+tests. The test suite checks whether the generated Scala code produces bit-wise
+identical results as other ASN.1 serializers. To achieve the first verification level,
+we needed to modify the code generator to ensure that the initialization of data
+structures is compositional. Due to limitations regarding nested mutable types in
+Stainless, we moved to immutable vectors instead of arrays to make verification
+more feasible. For level 2, we enhanced the code generator to emit sufficient
+preconditions and postconditions that ensure the absence of run-time errors. To
+ensure verification succeeds in a reasonable amount of time, we modified the code
+generator to be more compositional in the generated code. We also automatically
+generate the declarations and uses of lemmas for inductive properties needed to
+establish the absence of errors. Moving to level 3 required stronger postconditions
+and additional lemmas. These lemmas are parametric in the data types that are
+being generated, so they also need to be automatically generated, as opposed to
+being developed once and for all.
+We completed level 3 for generated code, ensuring no run-time errors and
+that the expected amount of data is written. We also made significant progress
+towards level 4: our base library has full specifications of invertibility that are
+proven by Stainless. Furthermore, we generate verifiable code with specifications
+that preserve the invertibility properties for records that are encoded serially.
+This development required additional lemmas about encoding in array buffers.
+We believe that extending the invertibility proof for the remaining recursive
+cases is feasible. During the verification effort, we also identified and fixed errors
+in the existing code generator.
+1.1
+Contributions
+This paper makes the following contributions:
+– We extend the ASN1SCC compiler with a Scala backend alongside a run-
+time library for encoding and decoding primitive ASN.1/ACN constructs
+and provide a testing framework to test the interoperability of the newly
+developed Scala backend with the existing C backend.
+– We discover and address bugs in existing and new parts of the code generator
+and library, in part thanks to formal verification (Section 8.2).
+– We prove the runtime safety of the serialization for primitives and the safety
+of the generated code. Furthermore, we prove strong properties such as in-
+vertibility for all library functions except for floating point and string-related
+operations.
+– We evaluate the automation of our approach by generating encoding and
+decoding functions for the PUS-C format that is of practical interest in
+aerospace applications. We prove invertibility for records in the generated
+code. For all of the generated code, Stainless obtains our proofs automatically
+because the generated code contains sufficient assertions and other proof
+hints for Stainless to succeed (see Table 3).
+Our code generator that produces verifiable Stainless code is available as part
+of the ASN1SCC generator written in F #:
+https://github.com/maxime-esa/asn1scc
+Generated Scala serializers and desearializers for packets defined by the PUS-C
+standard [10] are available at:
+https://github.com/epfl-lara/fovcom
+1.2
+Related Work
+Narcissus project [8] developed flexible and trustworthy combinators for parsing
+and unparsing within the Coq proof assistant, showing that the approach works
+well enough to replace packet processors for a full Internet protocol stack in
+the Mirage operating system. Our approach is based on a code generator and
+starts from ASN.1 and ACN as existing definition languages. We consider it a
+promising yet challenging future work to develop verified invertible combinators
+that could express ACN constructs.
+The authors of EverParse [28] present a formally verified library and frame-
+work for binary formats in F∗. This framework supports proofs for non-
+malleability (unique representation of values), safety and inversion of encoding.
+EverParse can then emit high-performance C code from the formally proven F∗.
+Based on EverParse and related to ASN.1 is ASN1* [23], which supports
+the Distinguished Encoding Rule (DER) format. This encoding ensures non-
+malleability, a characteristic that is, for instance, particularly desired in cryp-
+tography. The ASN1* authors formalized the DER semantics in F∗ within the
+EverParse framework and proved its non-malleability. The parser combinators
+are non-malleable and correct by construction. In contrast to DER, our work
+supports serialization in the highly flexible ACN [19] format, more intended to-
+wards legacy protocols or complex binary format where non-malleability is not
+required.
+Promiwag [20] is a library to generate protocol deserialization code. The
+authors prove that the generated code will terminate and is free of out-of-bounds
+memory accesses. Our work proves stronger invariants for the generated code,
+for example, invertibility, and also covers serialization.

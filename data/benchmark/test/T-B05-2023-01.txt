@@ -1,0 +1,60 @@
+I. INTRODUCTION
+In recent years, researchers have proposed integrity con-
+straints (e.g., keys [1] and functional dependencies (FDs) [2])
+for property graphs to specify various data semantics, and
+to address graph data quality and management issues. Graph
+entity dependencies (GEDs) [3], [4] represent a new set of
+fundamental constraints that unify keys and FDs for prop-
+erty graphs. A GED ϕ over a property graph G is a pair,
+ϕ = (Q[¯u], X → Y ), specifying the dependency X → Y
+over homomorphic matches of the graph pattern Q[¯u] in G.
+Intuitively, since graphs are schemaless, the graph pattern Q[¯u]
+identiﬁes the set of entities in G on which the dependency
+X → Y should hold.
+GEDs have various practical applications in data quality and
+management (cf. [3], [4] for more details). For example, they
+have been extended for use in: fact checking in social media
+networks [5], entity resolution in graphs and relations [6], [7],
+consistency checking [8], amongst others.
+Like other data integrity constraints, the automatic discovery
+of GEDs is paramount for their adoption and practical use.
+Indeed, there is a growing literature [9]–[11] on the discovery
+*Correspondence: Zaiwen.Feng@mail.hzau.edu.cn
+problems of GKeys [9], GFDs [10], and GEDs [11]. However,
+these existing works focus on the discovery of dependencies
+that fully hold. Unfortunately, the existence of errors, excep-
+tions and ambiguity in real-world data inhibits the discovery
+of semantically meaningful and useful graph data rules.
+Thus, in this paper, we investigate the automatic mining
+of GEDs that almost hold – a well-suited rule discovery
+problem for real-world property graphs. The main contri-
+butions are summarised as follows. First, we introduce and
+formalise the approximate GED discovery problem via a new
+measure of error for GEDs based on its semantics. Second,
+we propose a novel and efﬁcient algorithm, FASTAGEDS,
+to ﬁnd approximate GEDs in large graphs. We introduce a
+new characterisation of GED satisfaction by extending the
+notions of disagree and necessary sets to graph dependencies;
+and we develop an efﬁcient depth-ﬁrst search strategy for
+effective traversal of the space of candidate GEDs, enabling
+fast discovery of both full and approximate GEDs. Third,
+we perform extensive experiments on real-world graphs to
+demonstrate the feasibility and scalability of our discovery
+solution in large graphs.
+A. Related Works
+The discovery of approximate data dependencies is not new
+in the database and data mining communities, particularly,
+in the relational data setting. Volumes of work exist on the
+discovery of approximate functional dependencies (FDs) [16],
+[17], [21], [35]–[38] and its numerous extensions (e.g., con-
+ditional FDs [39]–[41], distance-based FDs [15], [20], [31]–
+[34], etc). The general goal is to ﬁnd a reduced set of valid
+dependencies that (almost) hold over the given input data.
+However, this is a challenging and often intractable problem
+for most dependencies, including GEDs. The difﬁculties, in the
+GED case, arise due to four factors: a) the presence of graph
+patterns as topological constraints; b) the LHS/RHS sets of
+GEDs have three possible literals; and c) the implication and
+validation analyses of GEDs are shown to be NP-complete
+and co-NP-complete(see [3] for details); and d) the data may
+contain errors and inconsistencies.

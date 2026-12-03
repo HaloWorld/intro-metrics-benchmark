@@ -1,0 +1,83 @@
+INTRODUCTION
+In physically-based differentiable rendering, one is interested in
+differentiating the rendering equation [Kajiya 1986]
+∫
+𝐿𝑜 (p, 𝝎) = 𝐿𝑒 (p, 𝝎) +
+S2 𝐿𝑖 (p, 𝝎𝑖) 𝑓 (p, 𝝎, 𝝎𝑖) d𝝎⊥
+𝑖 ,
+(1)
+where 𝐿𝑒 is the emitted radiance from a surface point p into a
+direction 𝝎, 𝑓 is the bidirectional scattering distribution function
+(BSDF), and the integral is over the sphere S2, with 𝝎⊥
+𝑖 denoting a
+projected solid angle. The outgoing radiance 𝐿𝑜 and the incoming
+radiance 𝐿𝑖 are related via the transport relation
+𝐿𝑖 (p, 𝝎) = 𝐿𝑜 (r(p, 𝝎), −𝝎),
+(2)
+and r(p, 𝝎) is the nearest surface point from p in direction 𝝎.
+The derivative is typically computed w.r.t. an arbitrary scene
+parameter 𝜋. If 𝜋 alters the scene geometry, its variation is often
+discussed in the context of discontinuity handling, as changes in
+geometry may alter occlusion relations. While 𝜋 is explicitly allowed
+to affect geometry, discontinuity handling is orthogonal to the main
+aim of this work. A scene may well have occlusion boundaries that
+do not affect the integrand, or that only marginally contribute to the
+derivatives when the geometry moves. For now, we assume such
+scenes and defer a discussion of discontinuities.
+∗Equal contribution.
+Authors’ addresses: Markus Worchel, Technische Universität Berlin (TU Berlin), Berlin,
+Germany, m.worchel@tu-berlin.de; Ugo Finnendahl, Technische Universität Berlin (TU
+Berlin), Berlin, Germany, finnendahl@tu-berlin.de; Marc Alexa, Technische Universität
+Berlin (TU Berlin), Berlin, Germany, marc.alexa@tu-berlin.de.
+Gradient-based optimization of scene parameters commonly re-
+lies on reverse-mode derivatives. Nimier-David et al. [2020] and
+Stam [2020] observe that these can be computed using the adjoint
+method, leading to radiative backpropagation (RB): instead of build-
+ing a complex computation graph for automatic differentiation (AD),
+derivatives are explicitly computed by simulating the transport of
+differential radiance. First, differentiating both sides of the rendering
+equation (1) yields differential scattering:
+𝜕𝜋𝐿𝑜 (p, 𝝎) = 𝜕𝜋𝐿𝑒 (p, 𝝎)
+| {z }
+Term 1
+∫
++
+␂
+𝜕𝜋𝐿𝑖 (p, 𝝎𝑖)𝑓 (p, 𝝎, 𝝎𝑖)
+S2
+| {z }
+Term 2
++ 𝐿𝑖 (p, 𝝎𝑖)𝜕𝜋 𝑓 (p, 𝝎, 𝝎𝑖)
+␃
+d𝝎⊥
+𝑖 .
+(3)
+| {z }
+Term 3
+The three terms are interpreted as follows:
+• Term 1: Differential radiance is emitted by light sources if
+𝜋 affects the emission (e.g. if 𝜋 is the brightness).
+• Term 2: Differential radiance scatters like normal radiance
+according to the BSDF 𝑓
+• Term 3: Differential radiance is emitted when the BSDF
+changes with 𝜋 (e.g. if 𝜋 affects the albedo of a surface).
+Second, differentiating the transport equation (2) yields differential
+transport, presented by Nimier-David et al. [2020] as
+𝜕𝜋𝐿𝑖 (p, 𝝎) = 𝜕𝜋𝐿𝑜 (r(p, 𝝎), −𝝎),
+(4)
+i.e., differential radiance is transported like normal radiance.
+This differential transport relation, however, holds only for the
+case of static geometry, i.e., the scene geometry is unaffected by
+𝜋, yet this assumption and the consequences are not commonly
+discussed. In fact, we derive the differential transport equation for
+non-static geometry and show, with simple experiments, that ex-
+isting RB implementations consider only a subset of the arising
+derivatives (Section 2). This behavior can be traced back to the the-
+ory of RB with “detached sampling”, which, however, is incomplete
+in the sense that it only considers sampling of directions with static
+geometry. We derive the theory for non-static geometry and show
+that RB with detached sampling leads to non-local derivatives, de-
+pending on how the rendering integral is parameterized (Section 3).
+We verify our theory and implementation on several examples and
+show that it leads to an RB approach for the interior derivatives in
+path-space differentiable rendering (Section 4).

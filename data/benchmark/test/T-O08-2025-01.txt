@@ -1,0 +1,66 @@
+Introduction
+Optimization algorithms are often confronted with various challenges, such as becoming trapped
+in a local optimum or very long runtimes. Restart strategies have proven to be an eﬀective way
+to overcome these obstacles. They can signiﬁcantly enhance the performance and robustness of
+optimization algorithms.
+In restart strategies, the current search process is regularly stopped and the optimization al-
+gorithm is restarted. Often a diﬀerent starting point is chosen, or an algorithmic parameter is
+changed. The speciﬁc implementation of restart strategies can vary considerably, ranging from
+simple random restarts to more sophisticated techniques that adapt to the particular algorithm
+and problem characteristics. In general, it is not clear what the optimal implementation of a
+restart strategy is. Obviously, this question cannot be answered in a general way for each type of
+optimization algorithm. Therefore, assumptions and constraints must be made.
+The optimal implementation of a restart strategy has already been studied for Las Vegas
+algorithms, which are always successful, but whose running time is a random variable. In [1] it was
+possible to derive an optimal restart strategy under the assumption that the distribution of the
+running time is known. In the case where the running time is unknown [1] also presents an universal
+restart strategy, whose performance is worse than the optimal strategy by only a logarithmic factor.
+This topic was also explored in [2] within the context of a continuous setting. An optimal restart
+strategy was derived for a restricted class of continuous probability distributions. In [3] the optimal
+strategy from [1] was applied in a (1+1)-EA (Evolutionary Algorithm). The results demonstrated
+that this restart strategy can identify the optimum in polynomial time, whereas the conventional
+(1+1)-EA requires an exponential runtime. Furthermore, it was also demonstrated that restarting
+the (1+1)-EA outperforms the (µ+1)-EA.
+The following investigations are limited to optimization algorithms whose success depends on
+a certain parameter λ. This parameter can be, for example, the population size in Evolutionary
+Algorithms (EA) or particle swarm optimization, or a predeﬁned runtime. An additional assump-
+tion is that the optimization algorithm is successful1 if λ exceeds some unknown threshold and
+is unsuccessful otherwise. This means that there is an optimal choice ˆλ for this parameter. The
+Las Vegas algorithms mentioned above generally do not satisfy this assumption. It is possible that
+the algorithm will not terminate after waiting for a certain time t. However, if the algorithm is
+repeated, it may terminate after a time shorter than t.
+As for the scenario considered in this work, it is provided that if the λ parameter is equal
+to or greater than the (unknown) ˆλ the EA terminates successfully, i.e., it approaches the global
+optimizer with success probability one. However, if λ < ˆλ the success probability drops quickly
+with decreasing λ. This scenario is observed in Evolution Strategies (ES) [4] optimizing certain
+highly multimodal objective functions such as the Rastrigin, Bohachevsky, and Ackley to name
+a few. The λ parameter in ES refers to the oﬀspring population size. On the basis of several
+multimodal test functions, it has already been shown [5] that the λ interval of global convergence
+uncertainty is rather small. Therefore, a tractable model for a theoretical analysis of these restart
+strategies assumes a ﬁxed population size λ = ˆλ that must be reached by the restart algorithm in
+an eﬃcient manner.
+As for all EA, the population size and the generations are natural numbers. Therefore λ ∈ N
+is assumed. The condition that an optimal ˆλ exists also implies that it makes no sense to restart
+the algorithm with the same or a smaller value for λ. The parameter must therefore be increased
+for each restart.
+A restart strategy deﬁnes a start value λ0 and determines how λ is changed after each restart.
+Thus, the restart strategy can be deﬁned as R = (λ0, λ1, λ2, . . .). R∗ =
+␀
+λ0, λ0ρ, λ0ρ2, λ0ρ3, . . .
+␁2
+is often used for such problems where ρ > 1. In [6] this was applied to ES where the population size
+was increased after each restart with the above scaling rule using an restart parameter of ρ = 2.
+It was mentioned that experiments indicate that the optimal value for the restart parameter ρ
+is between 2 and 3. In [7] the above restart strategy was applied to the (1 + 1)-EA where the
+maximum number of generations was increased after each restart. Also in this study, an restart
+parameter of 2 was chosen. Besides R∗, an additive restart strategy was also considered, where
+the restart parameter was added after each restart, i.e., R+ = (λ0, λ0 + ρ, λ0 + 2ρ, λ0 + 3ρ, . . .).
+The goal of this investigation is to ﬁnd the optimal choice of the restart parameter ρ for diﬀerent
+restart strategy types.
+This paper is organized as follows: The general deﬁnition of a restart strategy is given in
+Section 2 and the diﬀerent types of restart strategies are introduced. Section 3 introduces the loss
+function, which indicates how much computational resources are wasted compared to the optimal
+strategy. Upper and lower bounds for the loss function will be derived for each strategy type. A
+relative loss function is introduced in Section 4. Being based on this relative loss function the
+optimal choice of the restart parameters that minimizes the maximal relative loss is examined.
+Finally, in Section 5, a summary of the results and an outlook on future research are given.

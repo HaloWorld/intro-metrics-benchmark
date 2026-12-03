@@ -1,0 +1,114 @@
+I. INTRODUCTION
+With the rapid development of aerospace technology, recently
+we have witnessed the vigorous deployment of satellite Internet
+mega-constellations such as SpaceX’s Starlink [1], Amazon’s
+Kuiper [2] and Telesat [3]. These constellations will deploy
+thousands of broadband satellites in low earth orbit (LEO), and
+each satellite can be equipped with high-speed inter-satellite
+links (ISLs) [4] as well as ground-satellite links (GSLs) [5]
+to interconnect with other satellites and ground facilities,
+extending the boundary of today’s Internet and constructing
+an integrated space and terrestrial network (ISTN).
+Upon the IP-based infrastructure [6], future ISTNs will
+support heterogeneous access technologies (e.g., Ka-/Ku-/E-
+band [5] or personal communications services for phone-direct-
+to-satellite access [7]) for global Internet services. ISTN users
+include not only residential customers who leverage fixed
+satellite terminals deployed on rooftops [1] to access satellites,
+¶ Hewu Li and Zeqi Lai are the corresponding authors.
+but also global mobile users in airplanes [8] and maritime
+cruises [9] which can roam globally over time. In practice,
+Starlink has recently released its global roaming services to
+enable Internet services all around the world [10]. How to
+efficiently manage the mobility of mobile users (e.g., tracking
+the location of users and coping with handovers) and keep users’
+connections active is an important issue for ISTN operators.
+Network-layer mobility management (MM) has always been
+an important technique for managing user mobility, especially
+for heterogeneous mobile networks because it does not rely
+on or make any assumption about the underlying wireless
+access technologies. The network community has a long
+history studying on network-layer MM solutions such as IETF
+MIP [11], [12] and its variations [13]–[15]. The core idea
+behind existing solutions is to deploy anchor points at certain
+fixed nodes in the network. Each mobile node first registers
+with a certain anchor point and then informs the anchor of its
+location updates during the roaming process. In addition, each
+mobile node is identified by its home address allocated by
+its corresponding anchor, which further allows users to move
+from one network to another while maintaining a permanent
+address to keep connections active.
+However, as our quantitative analysis shows in §III, directly
+applying existing MM solutions in emerging ISTNs may suffer
+from low connection uninterrupted ratio or high user-perceived
+latency. The root cause relies on a unique characteristic
+differentiating ISTNs from other traditional mobile networks:
+not only the end users are mobile, but also the global network
+infrastructures (i.e., LEO satellite routers) which participate in
+route calculation are frequently changing their locations in the
+network. In an ISTN, if we directly follow existing solutions
+and deploy anchors on the ground (e.g., at ground stations), the
+combination of space-ground handovers and routing fluctuations
+can exacerbate service interruptions when users are roaming
+around the world. Moreover, as both users and satellites are
+moving, the user-to-anchor path may be lengthened, causing a
+significant increase in user-perceived latency over time.
+To facilitate seamless and low-latency satellite Internet
+service, in this paper we present SKYCASTLE, a novel network-
+layer global mobility management mechanism for futuristic
+IP-based ISTNs. At a high level, SKYCASTLE divides all
+satellites into multiple clusters, and exploits a collection of
+distributed satellite anchors to manage the mobility of the users
+LEO Constellation
+···
+Router
+Server
+Bent-pipe
+Aviatic User
+Ground
+Maritime User
+User
+Terrestrial Internet
+Station
+Global Roam
+Fig. 1: A typical architecture of ISTN.
+and the core network infrastructures. In particular, SKYCASTLE
+incorporates two techniques for global mobility management.
+First, SKYCASTLE adopts a dynamic-anchor-based MM
+scheme, together with a convergence-free route mechanism to
+efficiently track the location of mobile nodes, while providing
+available forwarding paths when the ISTN topology changes.
+For users covered by the same cluster and managed by the same
+satellite anchor, they register with the anchor when they connect
+to the current cluster, and inform the anchor of their location
+updates if their locations change. Moreover, the location updates
+of a ground station are additionally sent to all other anchors
+in the ISTN to avoid route convergence.
+Second, SKYCASTLE employs an anchor manager inte-
+grating a series of algorithms to judiciously decide how a
+satellite operator can distribute anchor functionalities from a
+constellation perspective to reduce the number of interruptions,
+bound latencies to satisfy various user requirements, and reduce
+the deployment cost of satellite anchors.
+To evaluate the effectiveness of SKYCASTLE, we build an ex-
+perimental ISTN environment based on a recent simulator [16]
+for satellite networks, and implement a prototype containing
+all core functionalities of SKYCASTLE. Through trace-driven
+evaluations combining real constellation information, mobile
+user trajectories (e.g., popular flight routes) and network
+simulation, we demonstrate that for representative global
+roaming scenarios in ISTNs, SKYCASTLE can: (i) improve the
+connection uninterrupted time by up to 55.8% and by 34.5% on
+average; (ii) decrease the user-perceived latency by up to 47.8%
+and by 21.5% on average, as compared to existing solutions.
+Contributions of this paper can be concluded as follows.
+• We expose and analyze the challenges for global mobility
+management in emerging ISTNs, where both end users and
+network infrastructures are inherently mobile (§III).
+• We propose SKYCASTLE, a novel global mobility manage-
+ment mechanism exploiting dynamic and distributed satellite
+anchors to facilitate seamless and low-latency satellite
+Internet services globally (§IV,§V,§VI).
+• We build a SKYCASTLE prototype and conduct trace-driven
+simulations to show its effectiveness on improving network
+availability for global roaming in ISTNs (§VII).

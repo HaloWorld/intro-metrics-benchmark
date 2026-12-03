@@ -1,0 +1,131 @@
+INTRODUCTION
+In program verification, one typically verifies a single program. However, there are settings in which
+one would wish to verify a possibly infinite set of programs (i.e., a language). That is, given some
+program property 𝜙 and a set of programs 𝑆, one wants to show ∀𝑠 ∈ 𝑆. 𝜙(𝑠). When reasoning
+about dynamically-loaded code (e.g., code run via Eval in JavaScript and Python), analyzing a
+single program is insufficient because the program changes as it executes [4]—the problem is better
+treated as analysis of a set of programs. Verification of safety properties of all programs in a given
+programming language (or subset of a language) also falls into the same paradigm.
+Authors’ addresses: Shaan Nagy, University of Wisconsin-Madison, USA, sanagy@wisc.edu; Jinwoo Kim, Seoul National
+University, Republic of Korea, jinwoo.kim@sf.snu.ac.kr; Thomas Reps, University of Wisconsin-Madison, USA, reps@cs.
+wisc.edu; Loris D’Antoni, University of California San Diego, USA, ldantoni@ucsd.edu.
+Pruning in Enumerative Synthesis. As an illustrative example, consider the task of pruning in
+enumerative synthesis. Enumerative synthesis is an approach to program synthesis in which one
+enumerates programs in a search space (represented by a grammar) until a satisfying program is
+found. Because the search space is often large, one hopes to identify and discard/prune regions in
+which no solution can be found. Consider the following simple synthesis problem:
+Example 1.1. Given the following grammar, which describes 𝐿(𝑆), the set of programs derivable
+from 𝑆, synthesize a program 𝑠 ∈ 𝐿(𝑆) that always sets 𝑥 to 5 (i.e., satisfies the specification property
+𝜙(𝑠) = ∀𝜎. ⟦𝑠⟧(𝜎)[𝑥] = 5):
+𝑆 ↦→ 𝑥 := 𝐸 | 𝑥 := 𝐸 + 1 | 𝑥 := 𝐸 + 2
+𝐸 ↦→ 0 | 𝐸 + 3
+To find such a program 𝑠, an enumerative synthesizer considers the programs that can be
+generated from 𝑆, one by one. An efficient synthesizer will observe that no program generated
+from 𝑥 := 𝐸 or 𝑥 := 𝐸 + 1 will satisfy the specification. This observation holds because 𝐸 only
+generates natural numbers divisible by 3 (∀𝑒 ∈ 𝐿(𝐸). 𝑒 = 0 (mod 3)). We say that 𝑒 = 0 (mod 3) is
+a “nonterminal summary” of 𝐸, denoted by 𝑄𝐸, because it is a formula true of every 𝑒 ∈ 𝐸 (and
+captures important semantic information about 𝐸). Thus, 𝑥 := 𝐸 sets 𝑥 to a multiple of 3, and
+𝑥 := 𝐸 + 1 sets 𝑥 to a natural number equal to 1 modulo 3. However, our specification demands that
+𝑥 be set to 5, which equals 2 modulo 3. So, an efficient synthesizer can immediately discard/prune
+the two productions 𝑥 := 𝐸 and 𝑥 := 𝐸 + 1, reducing the search space substantially.
+To prune these productions, one must prove that the specification is false on every program in
+𝐿(𝑥 := 𝐸) or 𝐿(𝑥 := 𝐸 + 1)—i.e. one must prove that (i) ∀𝑠 ∈ 𝐿(𝑥 := 𝐸). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5, and
+(ii) ∀𝑠 ∈ 𝐿(𝑥 := 𝐸 + 1). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5 hold.
+When we prove such properties, we say that we are proving that a synthesis (sub-)problem is
+unrealizable. Such unrealizability verification problems (∀𝑠 ∈ 𝑆. ¬𝜙(𝑠)) are expressible in a logic
+for verification of sets of programs (addressing verification problems of the form ∀𝑠 ∈ 𝑆. 𝜓(𝑠)) as
+long as the logic in which properties such as 𝜙 and 𝜓 are expressed is closed under complement.
+This paper presents a technique for automatically verifying a property of a set of programs.
+The main vein of prior related work is on proofs of unrealizability; thus, our benchmarks and
+comparisons—and many of our examples—are posed as unrealizability problems.
+Limitations of Existing Work. Existing unrealizability techniques [12, 13, 17] would reduce the
+query ∀𝑠 ∈ 𝐿(𝑥 := 𝐸).¬𝜙(𝑠) directly to a problem for a third-party verifier (e.g., a CHC solver),
+assuming 𝜙 and 𝐿(𝑥 := 𝐸) are suited to the technique’s capabilities. However, this closed-box use
+of external verifiers means that, beyond a yes/no answer to the question of unrealizability, it is
+very difficult to learn anything about the structure of 𝐿(𝑥 := 𝐸) or 𝐿(𝐸). Moreover, we have no
+way to apply knowledge of 𝑥 := 𝐸 or 𝐸 we may have on hand. In other words, when the query
+∀𝑠 ∈ 𝐿(𝑥 := 𝐸 + 1). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5 is posed, we cannot use anything we have learned from the
+previous query to help us answer it, even though the two queries share a common element.
+Instead, a more efficient technique would discover the summary𝑄𝐸 when checking unrealizability
+of the first template 𝑥 := 𝐸 (i.e., ∀𝑠 ∈ 𝐿(𝑥 := 𝐸). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5). Then, when proving
+∀𝑠 ∈ 𝐿(𝑥 := 𝐸 + 1). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5, the summary 𝑄𝐸 could be reused without having to
+rediscover or reprove it. The net effect could be a faster decision for checking unrealizability of the
+second template 𝑥 := 𝐸 + 1 (i.e., ∀𝑠 ∈ 𝐿(𝑥 := 𝐸 + 1). ∃𝜎. ⟦𝑠⟧(𝜎)[𝑥] ≠ 5), resulting in faster overall
+synthesis. As an added benefit, discovering 𝑄𝐸 would provide insight into the cause of a query’s
+truth/falsehood. Furthermore, users would be able to manually provide summaries like 𝑄𝐸 to help
+the technique answer hard queries on which existing techniques fail.
+There are many applications beyond program synthesis for which such reusable summaries
+would be useful. If one is verifying properties of programs with a common function that dynamically
+loads external code, having a summary over the set of possible external functions would save the
+work of reverifying properties of the function for each program. Similarly, if one has a language
+for which one would like to verify multiple safety properties (e.g., 𝑥 cannot fall below a certain
+value and 𝑥 cannot exceed a certain value), then it can be helpful to reuse summaries learned while
+verifying one property to verify the next. Finally, in any context in which one must verify a set of
+programs, it is helpful to be able to change some small feature of that set (e.g., fixing a bug in a
+program featuring dynamically-loaded code) but reuse summaries from the original set.
+Summaries via Unrealizability Logic. In this paper, we propose an automated proof synthesizer
+for verification of sets of programs that is based on a preexisting proof system, Unrealizability
+Logic (UL), and can take advantage of the aforementioned summaries [16]. UL is a sound and
+(for loop-free programs) relatively-complete1 Hoare-style strongest-postcondition proof system for
+reasoning about sets of programs, where the set of programs we want to verify is expressed with a
+regular-tree grammar (RTG)—i.e., the most common formalism for describing a set of programs.
+UL is based on the unfortunately named unrealizability triple {|𝑃|} 𝑆 {|𝑄|}, which states that
+for every individual program 𝑠 ∈ 𝑆, the Hoare triple {𝑃} 𝑠 {𝑄} holds—essentially lifting Hoare
+logic to sets of programs. These triples capture verification-style properties of sets of programs,
+including “infinite” hyperproperties (those which require infinitely many examples to falsify) and
+properties {|𝑃|} 𝑆 {|𝑄|} where infinitely many states satisfy 𝑃, both of which are beyond the reach
+of existing automated unrealizability techniques. With some cleverness, these triples can express
+unrealizability properties as well (§ 2.2). For example, when 𝑃 admits only one state, 𝑠 ∈ 𝑆.{𝑃}𝑠{𝑄}
+is exactly {|𝑃|} 𝑆 {|¬𝑄|}.
+The key ingredient of UL that allows reasoning about infinite sets of programs is the notion of
+nonterminal summaries—inductive facts of the form {|𝑃𝑁 |} 𝑁 {|𝑄𝑁 |} that characterize a recursively-
+defined nonterminal 𝑁 in the grammar defining the set of programs 𝑆. Nonterminal summaries are
+analogous to procedure summaries in Hoare logic for recursive procedures. These summaries let
+us capture facts like {|true|} 𝐸 {|𝑒𝑡 = 0 (mod 3)|} in our running example.
+Proof Derivation in Unrealizability Logic. While UL seems well-suited to taking advantage of
+reusable summaries, there is no existing automation of proof construction in the logic. The stumbling
+block seems to be that there is no obvious, efficient way to attain either of the following objectives:
+given a target triple {|𝑃|} 𝑆 {|𝑄|} and summaries, construct a UL proof of {|𝑃|} 𝑆 {|𝑄|} (i.e., proof
+derivation from summaries), or given only a target triple {|𝑃|} 𝑆 {|𝑄|}, synthesize the necessary
+summaries and construct a UL proof of {|𝑃|} 𝑆 {|𝑄|} (i.e., whole cloth proof derivation). The key
+difficulty is the entangling of proof search and nonterminal-summary/loop-invariant search. To
+construct a valid proof, one needs to decide both the order in which proof rules should be applied
+and guess the summaries/invariants to be used. These two factors are interdependent, so the total
+search space is the product of the two spaces separately. Even for proof derivation from summaries,
+the number of possible proofs and the cost of verification makes search expensive.
+Our key insight to solve these proof derivation objectives is that (for a variant of UL), given a set
+of programs 𝑆, a feasible “proof skeleton” (i.e., the order in which inference rules are applied) can be
+computed in a fully syntax-directed fashion (§ 4). This insight eliminates the complexity of search-
+ing for proof structures altogether. From the proof skeleton, we can extract parametric verification
+conditions (PVCs)—verification conditions parametric in 𝑃, 𝑄, nonterminal summaries, and loop
+1 In the course of this work, we discovered an error in the original paper that makes S-UL incomplete for program containing
+loops. In this paper, we observe that the complexity of a “relatively complete” While rule would likely be quite high, and we
+give an alternative, sound but incomplete rule instead. A highly complex, “relatively complete” noncompositional rule has
+been submitted as a separate corrigendum [23], but this detail is irrelevant to the present paper.
+invariants. With these PVCs in hand, proof derivation from summaries and whole cloth proof deriva-
+tion are reduced to summary/invariant checking and summary/invariant synthesis, respectively.
+For proof derivation from summaries, we can plug 𝑃, 𝑄, and the provided summaries/invariants
+into our PVCs to yield checkable verification conditions—a task that can be offloaded to existing
+constraint solvers. For whole cloth proof derivation, we instead synthesize summaries/invariants
+that will satisfy our PVCs for the given 𝑃 and 𝑄—a task that can be offloaded to existing SyGuS
+synthesizers [1]. In short, the novelty in this work is that the insight about syntax-directed proof
+structure and proof skeletons let us create the first ever UL proof synthesizer, a demonstrably more
+general and transparent technique for unrealizability and verification of sets of programs than all
+existing techniques of which we are aware.
+Contributions. The contributions of our work are as follows:
+• A weakest-precondition version of UL (W-UL) that is amenable to our strategy for syntax-
+directed creation of a proof skeleton and preserves the loop-free proving power (see Foot-
+note 1) of UL (§3). (The version of UL proposed by Kim et al. [16] is a strongest-postcondition
+logic, which we refer to as S-UL.)
+• A syntax-directed algorithm that, given a set of programs 𝑆, constructs a “proof skeleton,”
+which can prove any true triple {|𝑃|} 𝑆 {|𝑄|} given sufficient nonterminal summaries and loop
+invariants. If summaries and invariants are provided, the ability to create a proof skeleton
+reduces proof derivation from summaries to checking verification conditions (§4).
+• An algorithm that, given an unrealizability triple {|𝑃|} 𝑆 {|𝑄|} and the proof skeleton of
+the previous contribution, generates a Syntax-Guided Synthesis (SyGuS) problem to find
+summaries/invariants (i.e., whole cloth proof derivation). We prove that the SyGuS problem
+is satisfiable if and only if a proof of {|𝑃|} 𝑆 {|𝑄|} exists (§5).
+• We implement our algorithms in an automated proof deriver Wuldo. Wuldo can derive proofs
+from summaries for many problems beyond existing tools and can synthesize summaries in
+some cases (§6).
+§7 discusses related work. §8 concludes.

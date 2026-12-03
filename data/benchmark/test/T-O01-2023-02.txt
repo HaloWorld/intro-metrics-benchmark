@@ -1,0 +1,91 @@
+I. INTRODUCTION
+Cloud data centers are increasingly providing a variety
+of high performance computing nodes including hardware
+accelerators to support the needs of a range of compute-
+intensive applications including various machine learning
+training/inferencing and scientific applications. In these setups,
+a large number of compute nodes are networked together via
+high-speed networks to provide high performance computing
+capabilities. This growth, however, has given rise to several
+challenges, notably in the areas of energy efficiency. For
+instance, Darrow et al. in
+[1] pointed out that data centers
+consume 10-50 times the energy per floor space compared
+to any other commercial building and the consumed energy
+constitute 2% of the total US energy consumption. Multiple
+surveys and studies [1]–[5] have shown that the global power
+consumption for computing is expected to increase in the
+upcoming years.
+Department of Computer Science
+Vanderbilt University
+Nashville, Tennessee, USA
+a.gokhale@vanderbilt.edu
+Consequently, research on data center power consumption
+has gained considerable attention since the publication of
+initial statistics on its energy usage, which illuminated the
+rapidly increasing demands of servers worldwide [2]. A more
+recent survey shows that the growing demands of these data
+centers are not in proportion with their efficiency despite the
+technological innovations [3]. In other words, the rate at which
+the power consumption increases across the generations of data
+centers are higher than the rate of growth in their efficiency.
+Within the data center, almost 86% of the total power con-
+sumption is equally shared between the cooling system and
+servers [6], which makes the power consumption of compute
+nodes an important issue that needs to be addressed.
+In the context of reducing compute node power consump-
+tion, various methods have been proposed that can be broadly
+classified into two categories: those that focus on minimizing
+power dissipation and those that focus on minimizing power
+supply. These approaches aim to reduce the overall energy
+consumption of compute nodes, while maintaining their per-
+formance and functionality. The former is strictly a Very Large
+Scale Integration (VLSI) design problem, while the latter is a
+cyber-physical systems problem, which can be dealt with using
+efficient power management algorithms (i.e., control system
+design), which is the focus of this paper.
+Specifically, we design a method to reduce the consumed
+power without any noticeable impact on the execution time of
+a workload. Through our work, we achieve regulation of the
+average supplied power using a reinforcement learning (RL)
+agent, trained using a mathematical model which relates the
+progress made by the application towards the completion of
+its scientific-goal to the power cap (pcap) of RAPL actuators.
+Additionally, the goal is to not let the execution time vary
+significantly when compared to that with maximum power
+execution.
+To that end, we present a real-time, dynamic power manage-
+ment scheme that is based on observing both time-aware and
+power-aware variables as a solution to the power management
+problem of the high performance compute nodes. In our work,
+the RL agent observes the progress made by the application
+towards completing its scientifc goal at each instant and makes
+a decision on the power requirement for the next time step
+based on this observation. The action, which is based on
+this decision, is taken by setting the running average power
+limit (RAPL) power caps at the computed value. RAPL is an
+interface available on modern Intel processors to monitor and
+control the energy consumption of various power domains.
+Our approach is incorporated in the Argo Node Resource
+Management (NRM) stack [7].
+The key contributions of this paper are the following:
+• A novel RL-based algorithm that relies on the system
+model for training.
+• An RL-based architecture employing the trained model
+to control the compute node within a desired operational
+region, while utilizing real-time progress measurements.
+• An implementation of the algorithm with an open-source
+repository for researchers to test and extend the results.
+The remainder of this paper is structured as follows: In
+Section II, we review existing algorithms in power and perfor-
+mance optimization. Section III presents the necessary back-
+ground for this paper, including the RL algorithm, hardware
+and software stacks, and packages used in the experiments.
+Section
+IV outlines the proposed algorithm and workflow
+in the context of compute nodes. In Section
+V, we present
+the experimental design and implementation, along with the
+results and analysis. Finally, Section VI provides conclusions
+including a brief summary, the impact of this work and future
+opportunities.

@@ -1,0 +1,67 @@
+INTRODUCTION
+Distributed Shared Memory Emulation. In an era where data is being generated at an un-
+precedented rate, effectively dealing with Big Data challenges has become a critical endeavor. To
+manage this large amount of data, organizations are increasingly adopting large-scale systems
+known as Distributed Storage Systems (DSS) which can divide the data across multiple servers for
+high availability, data redundancy, and recovery purposes. One of the fundamental structures to
+implement a DSS is a Distributed Shared Memory (DSM) emulation.
+For three decades, a series of works (e.g., [9, 13, 16, 18, 27]) proposed solutions for building DSM
+emulations, allowing data to be shared concurrently offering basic memory elements, i.e. regis-
+ters, with strong consistency guarantees. Linerazibility (atomicity) [23] is the most challenging,
+yet intuitive consistency guarantee that such solutions provide. Attiya, Bar-Noy and Dolev [9]
+present the first fault-tolerant emulation of atomic shared memory in an asynchronous message
+passing system, also known as ABD. Subsequent algorithms (eg., [13, 16, 18]) have built upon ABD,
+aiming to reduce communication overhead while imposing minimal computation overhead. The
+problem of keeping copies consistent becomes even more challenging when the set of servers
+need to be modified, leading to the development of dynamic solutions and reconfiguration services.
+Examples of reconfigurable storage algorithms are RAMBO [20], DynaStore [6], SM-Store [26],
+SpSnStore [14], and Ares [28].
+ARES and its Extensions. Ares is a modular framework, designed to implement reconfigurable,
+fault-tolerant, read/write distributed linearizable (atomic) shared memory objects. Unlike other
+reconfigurable algorithms, Ares does not define the exact methodology to access the object replicas.
+Rather, it relies on data access primitives (DAPs), which are used for expressing the data access
+strategy (i.e., how they retrieve and update the object data) of different shared memory algorithms
+(e.g., ABD). One DAP implementation supports Erasure Coding, making Ares the first reconfigurable
+DSM providing a level of data striping. Recently, in [19], two extensions of Ares have been
+proposed. The first, called CoAres, extends Ares by providing coverability [29]. Coverability
+extends linearizability by ensuring that a write operation is performed on the latest “version” of the
+object (see Section 2). CoAresF extends CoAres by utilizing the fragmentation (striping) strategy
+of CoBFS [8], making Ares suitable for handling large objects (such as files). Section 3 overviews
+these three variants of Ares. Many versions of Ares are obtained, when these variants are used
+with different DAP implementations. Experimental evaluations [19, 34] of the various versions
+of Ares, while revealing interesting trade-offs, they also suggested that there is still room for
+improvement, especially when compared to commercial DSSs. An initial speculation was hindering
+that the reconfiguration mechanism of Ares, which is common to all versions, causes redundant
+communication. Thus, there was a need for a more thorough investigation of the communication
+deficiency and overall performance of Ares.
+Distributed Tracing. Traditionally, in distributed shared memory emulations (e.g. [10, 11, 15–17,
+22, 25, 32–34]), performance analysis and bottleneck detection have often focused on measuring the
+overall latency of operational or computational time, rather than examine the latency of individual
+components in detail. This approach provides a high-level view of the system’s performance but
+may lack the level of detail required to precisely identify the underlying causes of the bottlenecks.
+In recent years, the realm of distributed systems has witnessed the emergence of innovative software
+monitoring tools. These tools, often referred to as tracing tools, are designed to trace and visualize
+the interactions within a distributed system. The technique behind the tools, known as Distributed
+Tracing, has gained significant traction and has been implemented by most of the major actors
+of Cloud-Computing for their own monitoring needs, e.g., Google [30], Twitter [7], Uber [35],
+Sigelman [2, 31]. Unlike logging, which merely records events and data, distributed tracing offers a
+comprehensive perspective on how requests flow through interconnected components, enabling a
+better understanding of performance and dependencies in distributed systems.
+Contributions. In this work we bring distributed tracing into the realm of DSM and demonstrate
+its usefulness by turning the identified flaws of Ares into optimizations, yielding Ares II.
+Distributed tracing. We identify performance bottlenecks in different versions of Ares using
+OpenTelemetry [3], an open-source tool for distributed tracing. We seamlessly integrate this tool
+with other observability tools, such as Jaeger and Grafana Jaeger, enabling us to combine its tracing
+data with metrics, logs, and visualizations. This integration allows us to trace requests as they
+traverse various components, providing a holistic view of the algorithms’ behavior.
+ARES II. Once bottlenecks are detected, we develop optimizations that ensure a performance boost
+while preserving the correctness conditions of the original algorithms, leading to Ares II. The
+optimizations mainly concern the reconfiguration mechanism, and are as follows: (𝑖) to expedite
+configuration discovery we introduce piggy-back data on read/write messages; (𝑖𝑖) for service
+longevity and to expedite configuration discovery, we introduce a garbage collection mechanism
+that removes obsolete configurations and updates older configurations with newly established
+ones; and (𝑖𝑖𝑖) to expedite reconfiguration we introduce a batching mechanism where a single
+configuration is applied not on a single but multiple objects concurrently; this is particularly
+useful for the fragmented version of Ares II. We rigorously prove the correctness of Ares II, and
+we demonstrate the performance improvements by an experimental comparisons of the Ares II
+versions with their original counterparts.

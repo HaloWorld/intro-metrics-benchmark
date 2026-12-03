@@ -1,0 +1,48 @@
+Introduction
+The concept of a data trustee (or sometimes data trust) facilitates a data econ-
+omy that aligns with privacy goals and data protection regulations, particularly
+in the EU [12,3,2]. It addresses challenges in sharing data between independent
+data sources and data receivers. This is particularly relevant in fields such as
+medicine, public administration, mobility, and other domains where data can
+drive innovation and create value. Politically, data trustees are presented as
+an alternative to the dominance of data platforms, which risk creating a “data
+oligopoly” that centralizes power and limits competition [12].
+Most discussions have focused on the organizational aspects [3], situating
+data trustees as a third party between data sources (entities who have data)
+and data receivers (entities who want data). A core idea of the concept is that
+sources and receivers are independent systems, operated by any entity, enabling
+data sharing (and potentially linking) across institutional boundaries. To fulfill
+this role, a data trustee needs to be constituted as an independent organization,
+which has no interest in the data itself. As such it can reasonably balance the
+interests of the involved parties. The primary task of a data trustee is, thus, to
+manage data “on behalf of and in the interest of” [12] the data sources.
+The literature [2,12] categorizes trustees into two types: data stewards and
+data exchange. In the former, the trustee stores the data, whereas in the latter,
+the trustee facilitates matching between sources and receivers and relays the
+data without storing it.
+In this paper, we present a technical perspective on data trustees, focusing
+specifically on data stewards and data exchanges. This work addresses a gap in
+the discussion on data trustees, which has largely been explored from organi-
+zational, political, and legal perspectives. By applying Hoepman’s privacy de-
+sign strategies [9], we identify the challenges of implementing privacy-respecting
+data trustees and demonstrate that the data exchange model is preferable from
+a privacy-centric standpoint.
+We then introduce PrivTru, a data exchange designed to be private by design.
+To this end, we extend relational algebra, enabling the formulation of individ-
+ual subqueries for generalized data from the data sources. By leveraging this
+approach, PrivTru outsources pre-processing tasks to the data sources, ensuring
+that only the necessary information is retrieved to answer a given query. We fur-
+ther prove that our instantiation is optimal in minimizing the information the
+data trustee learns about the provided data. The proposed solution achieves this
+without any loss of utility and remains optimal regardless of the prior knowledge
+the central exchange may have about the input data. Accordingly, our contribu-
+tions can be summarized as follows:
+– We formulate a technical perspective on data stewards and data exchanges,
+the two primary types of data trustees (Section 2).
+– We use Hoepman’s privacy design strategies [9] to analyze the privacy prop-
+erties of the proposed models (Section 3).
+– We introduce PrivTru, an instantiation of a data exchange aligned with
+privacy engineering principles (Section 4).
+– We analyze the information gain of the central data exchange in PrivTru
+and prove that it is minimal compared to all other relational data exchange
+implementations (Section 5).

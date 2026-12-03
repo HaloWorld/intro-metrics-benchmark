@@ -1,0 +1,40 @@
+INTRODUCTION
+Journaling is a process of writing one’s daily life experiences and
+recording unforgettable and forgettable moments and everyday
+Derek Greene
+School of Computer Science,
+University College Dublin
+Dublin 4, Ireland
+Alan F. Smeaton
+Insight SFI Research Centre for Data Analytics,
+Dublin City University
+Dublin 9, Ireland
+alan.smeaton@dcu.ie
+activities [5]. Journaling in different forms has been practised for
+centuries and journals can provide insights into an individual as
+well as into the lifestyle, habits and happenings during the era
+that a journal was written. Rosamond Jacob was an Irish activist
+and suffragist who wrote a daily journal which paints a picture of
+political and daily Irish life up to 100 years ago. Her diary entries
+are legible, detail-oriented, and preserved by the National Library
+of Ireland1. They record the contributions of women who changed
+the political scene in Ireland a century ago. A collection of the
+diary entries are digitised as high-quality scanned images, with
+corresponding transcripts created by a literary expert. Rosamond
+Jacob’s diaries are a unique and extraordinarily rich resource for
+the understanding of twentieth century Irish history, especially in
+relation to the role of women, which have been under-utilised as
+a source of firsthand testimony due to the difficulty of searching
+volumes of handwritten notebooks for specific topics.
+Every individual has a unique style of handwriting and there
+are only small changes to our handwriting style as we grow older
+[14]. Previous work has shown how handwriting is also linked to
+the mood of the writer at the time of writing, which is in turn
+influenced by the topic of that handwriting [15, 21]. This means
+that the handwriting in journal entries may reveal insights into the
+writer’s mood when describing certain topics, events or people.
+In this paper we present a study on the diaries of Rosamond
+Jacob to determine if we can detect changes in her handwriting
+style over time and whether such changes might correlate either
+with the writer’s emotional state or the topics of her personal diary
+entries at a given point in time.

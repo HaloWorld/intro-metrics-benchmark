@@ -1,0 +1,73 @@
+I. INTRODUCTION
+Over the last years, there is an ongoing interest in offering a
+more comprehensive and immersive viewing experience to the
+users. In terms of content, this is supported by producing 360◦
+videos that can be consumed primarily using VR headsets. To
+facilitate viewers’ navigation through the unlimited field of
+view of the 360◦ video, several methods have been described
+in the literature. Some of them navigate the viewer by con-
+trolling the camera’s position and field of view and defining
+an optimal camera trajectory [1]–[6], while others produce a
+shorter version of the full-length video by performing 360◦
+video highlight detection [7] and summarization [8], [9].
+The first processing step of the methods above is to
+identify which parts of the 360◦ video attract the viewers’
+attention, a task that is typically tackled by algorithms for
+360◦ video saliency detection. However, existing approaches
+[4], [10]–[22] aim to spot all salient objects/events in the
+360◦ video, and thus are not tailored to focus on specific
+salient objects/events of particular interest for the viewer.
+Hence, they cannot assist customized 360◦ video navigation
+or summarization according to the users’ needs. This task
+requires saliency detection methods that can incorporate the
+This work was supported by the EU Horizon Europe programme under
+grant agreement 101070109 TransMIXR.
+IEEE CBMI 2025. ©IEEE. This is the authors’ accepted version. The final
+publication is available at https://ieeexplore.ieee.org/
+Vasileios Mezaris
+ITI, CERTH
+Thessaloniki, Greece
+bmezaris@iti.gr
+users’ demands expressed, e.g., using a textual description of
+the desired salient objects/events in the 360◦ video. To our best
+knowledge, existing text-driven saliency detection methods of
+the literature are compatible only with still images [23], [24].
+To assist research on text-driven saliency detection in 360◦
+videos, in this paper we introduce a new dataset, called
+TSV360, consisting of approx. 16,000 triples of EquiRect-
+angular Projection (ERP) frames, textual descriptions and
+ground-truth saliency maps, from 160 360◦ videos with diverse
+visual content. Then, building on the visual-based SOTA
+SalViT360 approach [17], we develop a new method for text-
+driven saliency detection in 360◦ videos, that incorporates a
+similarity estimation module and a viewport spatio-temporal
+cross-attention mechanism to estimate and model dependen-
+cies between different data modalities, and performs saliency
+detection conditioned on the input text. As a note, methods for
+visual object tracking and segmentation in 360◦ videos (e.g.,
+[25]) could be also taken into account; however, such methods
+aim to identify and localize specific, predefined objects within
+the video. On the contrary, saliency detection methods aim to
+spot the most visually conspicuous regions in a video, thus
+being less restrictive to specific objects/events. Finally, using
+the TSalV360 method and the TVS360 dataset, we conduct a
+series of experimental evaluations and ablations to document
+the contribution of the introduced changes in SalViT360 and
+assess the capacity of TSalV360 to support text-driven saliency
+detection in 360◦ videos. Our contributions are as follows:
+• We introduce the TSV360 dataset for text-driven saliency
+detection in 360◦ video, which includes 16,000 triplets
+of ERP frames, textual descriptions and ground-truth
+saliency maps, enabling the training and objective evalua-
+tion of text-driven 360◦ video saliency detection methods.
+• We build the TSalV360 method for text-driven saliency
+detection in 360◦ video, which integrates a similarity
+estimation module and a viewport spatio-temporal cross-
+attention mechanism to estimate and model dependencies
+between the different data modalities, and enable the
+generation of saliency maps conditioned on the input text.
+• We perform a set of evaluations using TSalV360 and the
+TSV360 dataset, documenting the capacity of TSalV360
+to perform saliency detection based on the users’ needs,
+and forming the basis for future comparisons in the field
+of text-driven 360◦ video saliency detection.

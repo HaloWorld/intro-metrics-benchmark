@@ -1,0 +1,47 @@
+INTRODUCTION
+In recent years, much research has explored how Extended Real-
+ity (XR), which in this paper is meant to cover everything from
+augmented reality (AR) to virtual reality (VR), could be used to
+support knowledge or office workers. Important themes in this re-
+search area cover the potentially large display space [56, 45, 57],
+supporting specific tasks of knowledge workers [17, 31, 60, 48], or
+reducing distractions [62, 41]. However, many studies rely on lab-
+oratory evaluations and lack genuine ecological validity. We also
+observe a lack of investigations on the long-term usage of XR de-
+vices for productivity. So far, the two longest studies lasted one
+full week [19] or were conducted over a period two weeks in which
+participants completed at least ten 30-minute sessions [23]. This
+paper aims to make a step towards closing the research gap on the
+real-life use of XR for knowledge work. With recent commercial
+devices being promoted or even specifically designed as produc-
+tivity tools, it becomes more feasible to study long-term effects.
+Such devices allow participants to use them for extended periods of
+time and meaningfully engage in real-world tasks or continue their
+personal daily tasks. At the time of writing, the Apple Vision Pro
+(AVP) has been available for more than a year (released on February
+2, 2024). In contrast to other XR headsets, which were primarily
+marketed for entertainment or training, the AVP is being advertised
+as a device for knowledge work with applications from the Apple
+Mac ecosystem. Although the device is expensive, it enjoys a ded-
+icated community of users who bought an AVP for personal use.
+This situation gives us the opportunity to explore the usage of XR
+in a setting with superior ecological validity.
+Therefore, we conducted interviews with ten AVP users to gain
+a better understanding of their motivations for using the device. We
+wanted to learn how they are actually using it, what they value most
+about the device, what kind of workarounds they rely on, and what
+they desire most for future device iterations. Some examples of
+described use cases are shown in Figure 1. All interviewed par-
+ticipants used the device regularly for at least six months and can
+provide insights from the point of view of experienced users. A
+comparable level of experience is not possible in a controlled exper-
+iment, where users might first need to learn how to use the device.
+We believe that the insight from this ethnographic approach trumps
+any bias that may be introduced by the interviewees’ status as early
+adopters or enthusiasts. Our work’s main contributions are:
+• We analyze publicly shared opinions of AVP users.
+• We present interviews conducted with long-term users that
+use the device in a professional setting and demonstrate the
+potential of XR devices in this field.
+• We discuss our findings in relation to prior findings and high-
+light remaining challenges from the perspective of users.

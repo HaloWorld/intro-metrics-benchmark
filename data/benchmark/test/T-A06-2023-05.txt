@@ -1,0 +1,387 @@
+Introduction
+This paper gives the ﬁrst work-eﬃcient parallel algorithms with sublinear depth for computing
+the exact distances and shortest paths in weighted graphs — resolving major open problems in
+parallel computing and breaking a long-standing barrier where no such algorithm was known even
+for breadth-ﬁrst search (BFS). The simplest version of our main results are easy to state formally:
+Theorem 1.1. There exists a parallel algorithm that takes as input any directed or undirected graph
+G = (V, E) with m = |E| edges, n = |V | nodes, a length function ℓ that assigns to every edge e a
+non-negative polynomially-bounded integer lengths ℓ(e), and any source vertex s ∈ V . The algorithm
+computes for every vertex the exact distance to s and an exact shortest path tree rooted at s. The
+algorithm is randomized, requires m logO(1) n work, n1/2+o(1) depth, and works with high probability.
+Note that computing a breadth-ﬁrst-search (BFS) tree corresponds to the much simpler special case
+of a shortest-path tree in an undirected graph where all edge lengths are one.
+We develop our results in a surprisingly indirect way: we develop stronger notions of approximate
+distances that are algorithmically more powerful than the standard notions used throughout the
+literature. We give eﬃcient black-box reductions computing these stronger approximations using
+only polylogarithmic black-box calls to algorithms computing the (weaker) standard distance ap-
+proximations.
+For directed graphs, our stronger approximations can be eﬃciently boosted to exact distances
+[KS97]. Using the parallel shortest-path approximation algorithm of [CFR20a] in our reductions
+yields Theorem 1.1.
+For undirected graphs, much faster work-eﬃcient parallel approximation algorithms with polyloga-
+rithmic depth are known [Li20, ASZ20, RGH+22]. While we do not know how to use these results
+to develop fast and work-eﬃcient exact distance algorithms on undirected graphs, we show how to
+compute the next best thing: an exact shortest path tree in a slightly perturbed graph.
+Theorem 1.2. There exists a parallel algorithm that takes as input any undirected graph G =
+(V, E) with m = |E| edges, n = |V | nodes, a length function ℓ that assigns to every edge e a non-
+negative polynomially-bounded integer lengths ℓ(e), any source vertex s ∈ V , and any ε ∈ (0, 1]. The
+algorithm computes a (1 + ε)-perturbed length function ℓ′, which satisﬁes ℓ(e) ≤ ℓ′(e) ≤ (1 + ε)ℓ(e)
+for every edge e ∈ E, and outputs ℓ′ together with exact distances to s and an shortest path tree
+rooted at s under this new length function ℓ′. The algorithm is deterministic, requires near-linear
+␑O(1)
+␑O(1)
+␐
+log n
+␐
+log n
+work of m ·
+, and polylogarithmic depth of
+.
+ε
+ε
+While our headline result is for directed graphs, we expect the newly-developed techniques —
+stronger notions of approximate distances together with the near-optimal algorithms to compute
+them — to be conceptually and algorithmically useful even in undirected graphs. Speciﬁcally, many
+(undirected) graph-theoretic structures and algorithms are crucially built on top of exact distances
+and our concepts often allow approximate distances (satisfying our additional guarantees) to be
+used. This enables leveraging state-of-the-art parallel algorithms for approximate distances which
+are work-eﬃcient and have near-optimal polylogarithmic depth, a quality that seems out of reach
+if one requires exact distances.
+Organization
+We give some motivation and background on parallel algorithms for the breadth-ﬁrst-search and
+shortest path problems in Section 1.1, and give a brief summary of related work in Section 1.2. We
+explain key insights in the subtle problems making standard distance approximations hard to use
+algorithmically in Section 1.3. These issues directly motivate the deﬁnitions of our stronger notions
+of distance approximation given in Section 1.4. Section 1.5 gives a more detailed account of our
+results. This is followed by the technical part of the paper starting with preliminaries in Section 3.
+1.1
+The Breadth-First Search and Shortest-Path Problems
+Big-data analytics on petabyte-sized network representations and data-intensive computations on
+graphs have become pervasive and their scale keeps exploding exponentially. Indeed, many applica-
+tions involve graph abstractions with billions of edges and massively-parallel systems with millions
+of cores working on these graphs.
+Unfortunately even very basic graph algorithmic sub-routines can be notoriously hard to parallelize.
+The most poignant and common example is simple breadth-ﬁrst search (BFS). While a linear-time
+BFS implementation for a single core taking O(m) time to process any m-edge graph is trivial, no
+parallel algorithm reducing the time using more cores without drastically increasing the total work
+is known — even for undirected graphs.
+The complete lack of algorithms with provable guarantees for this basic problem is particularly
+shocking given the decades-long continued theoretical and practical interest in this problem [HNR68,
+UY91, Spe91, Tho92, STV95, Coh96, Coh00, TZ05, FSR06, SB13, MBBC07, DBS17, AFGW10,
+US12, SSP+14, Fin18, CFR20b, CFR20a, CFR21, KT19, EN19, Li20, ASZ20, HP21, RGH+22,
+KP22b]. For example, the well-known Graph500 benchmark [MWBA10], which is used to rank
+supercomputers, consists of merely two problems, ﬁrstly computing a BFS tree on graphs with
+up to 245 nodes, and secondly computing single-source shortest paths (SSSP), i.e., essentially a
+weighted BFS.
+The single-source shortest-path problem (SSSP) asks to compute the minimum-length path from a
+source vertex to all other vertices in a graph with positive edge lengths. It is one of the most impor-
+tant optimization problems in computer science and parallel SSSP algorithms have been intensely
+studied for decades but also particularly recently, owing to the increased practical need for graph
+algorithms suitable for modern massively-parallel systems.
+While Dijkstra’s classic 1956 algorithm [Dij59] computes exact distances and SSSP trees in directed
+graphs with lengths in essentially linear work, it does so in an inherently sequential way. Again,
+the only known algorithms improving over the trivial linear depth of Dijkstra’s algorithm do so at
+the cost of signiﬁcantly increasing the total work and the best known time-work trade-oﬀs remain
+the algorithms of Ullman & Yannakakis [UY91] and Spencer [Spe91] from the 90’s with eO(mρ+ ρ4
+n )
+and eO(m + nρ2) work for a depth of O(n/ρ) for any ρ ∈ [1, n].
+1.2
+Prior Work and Approximate SSSP Algorithms
+Given the diﬃculty of designing parallel BFS and SSSP algorithms, research and algorithm de-
+sign eﬀorts have turned to heuristics [HNR68, FSR06] and algorithms with provable guarantees for
+restricted graph classes or other special cases, including planar graphs [HKRS97, FR06], random
+graphs [FR84, MS98], or graphs arising in road networks [AFGW10]. Another intensely-pursued
+research direction has been the design of parallel and distributed algorithms that compute ap-
+proximate instead of exact distances [Coh00, RGH+22, ZGY+22, ASZ20, Li20, HL18, BFKL21].
+Approximation algorithms for SSSP are most closely related and relevant to this paper and we
+focus the remaining discussion of related work on this direction.
+The intuition why approximate distances are much easier to compute is that they break up the rigid
+long-range interactions that seem to make BFS or exact SSSP computations so inherently sequential
+and hard to parallelize. In particular, even the most minor length or distance change on a single
+node or edge potentially causes not just all vertices its subtree to require distance updates but
+can completely changing the structure of the BFS or SSSP tree. Even for (unit length) undirected
+graphs, this makes it very hard to do any meaningful BFS computations in parts of a graph far
+away from the source without being sure which node will be reached ﬁrst as even the most minor
+change can completely change the outcome. In the approximate setting one can often avoid such
+rigid long-range interactions by computing approximate solutions that have build-in slacks that can
+absorb minor updates or changes.
+Many ideas have been brought forward to utilize this ﬂexibility.
+Overall, the quest for parallel
+and distributed SSSP approximation algorithms has been a tremendous inspiration for innovation
+resulting in a wide variety of fundamental and powerful paradigms and structures that have be-
+come a crucial part of the modern algorithm design toolbox. Among many others these include
+(approximate) hopsets [Coh00, EN19], spanners and emulators [TZ06, HP19], low-diameter de-
+compositions [MPX13, BGK+14, EHRG22], diameter-reducing shortcuts [Tho92, HP21, KP22b],
+and distance oracles [TZ05, Che14]. The search for better parallel approximation algorithms for
+the shortest-path problem has also lead to a mutually beneﬁcial exchange of ideas and cross-
+fertilization between continuous and discrete optimization. With research borrowing and further
+developing ideas from continuous optimization, such as the multiplicative weight methods [Li20,
+ASZ20, BFKL21, RGH+22, ZGY+22]. Many of the above tools have been speciﬁcally developed for
+parallelizing shortest-path computations and all state-of-the-art work-eﬃcient parallel algorithms
+for computing approximate distances crucially utilize many of these tools.
+For undirected graphs the state of the art is given by the algorithms of [RGH+22, Li20, ASZ20]
+and for directed graphs the algorithm of Cao, Fineman, and Russel [CFR20a]. These algorithms all
+compute (1+ε)-approximations using near-linear work of eO(ε−O(1)m). The algorithm for undirected
+graphs achieve a near-optimal polylogarithmic depth of (log n
+ε )O(1) and the algorithm of [CFR20a]
+for directed graphs has depth n1/2+o(1).
+These algorithms of [RGH+22] and [CFR20a] also have distributed message-passing implementations
+(i.e., in the standard CONGEST model of distributed computing) — another intensely studied
+related area of work with tremendous recent activity and progress.
+We conclude our brief summary by noting that basically all existing tools and algorithms seem
+inherently limited to approximation algorithms (with at best a polynomial dependency on ε for
+(1 + ε)-approximations). Moreover, the vast majority of structures, tools, and algorithms seem
+inherently restricted to undirected graphs. These limitations explains the complete lack of work-
+eﬃcient parallel or distributed algorithms for exact shortest paths as well as the large gap between
+what is known for approximation algorithms in undirected graphs versus directed graph.
+Issues with Standard Notions of Distance Approximations: Monotonicity
+and Subtractive Triangle Inequality
+While approximate distances provide ﬂexiblities that makes them easier to compute, these ﬂexibil-
+ities cause several subtle issues if we try to use approximate distances as algorithmic tools. This
+holds even for quite precise (1 + ε)-approximations. We discuss these issues next.
+The most immediate notion of approximation when discussing the SSSP problem on a graph G is
+to ask for a distance estimate (ed(v))v that α-approximates the exact distances from the source to
+each node v ∈ V (G). We formalize the notion below.
+Deﬁnition 1.3 (Shortest-Path Distances). Let G = (V, E, ℓ) be a graph with edge lengths ℓ : E →
+R≥0. We denote with dG(u, v) the shortest-path distance between u and v in the graph G.
+Deﬁnition 1.4 (α-Approximate Distance Estimate). An arbitrary function ed : V (G) → R≥0 is
+called a distance estimate. Given a graph G = (V, E, ℓ) and a node s ∈ V , a distance estimate
+ed : V → R≥0 is α-approximate (with respect to the source s) if the following two conditions are
+satisﬁed:
+∀u ∈ V :
+dG(s, u) ≤ ed(u)
+(1.1)
+∀u ∈ V :
+ed(u) ≤ α · dG(s, u).
+(1.2)
+We sometimes refer to the ﬁrst condition as noncontractivity. When α = 1, the inequalities become
+equalities and we then call ed exact distances (from s).
+Unfortunately, while (1 + ε)-approximations seem might seem “almost as good as exact” on ﬁrst
+glance, replacing exact distance computations by approximate ones often completely breaks algo-
+rithms and correctness proofs in subtle and unexpected ways. This is already true when restricted
+to unweighted and undirected graphs. We identify two main culprits that break many algorithms
+which build upon (exact) shortest path computations if one were to replace exact computations
+with (1 + ε)-approximate ones: subtractive triangle inequality and non-monotonicity of distances
+along shortest paths.
+Issue: subtractive triangle inequality. In particular, if we label each node u with its exact
+distance d(u) to s, then for any edge e = {u, v} we have that |d(u)−d(v)| ≤ 1 in unweighted graphs
+and at most ℓ(e) in weighted graphs. For (1+ε)-approximate distances ed, the value |ed(u)− ed(v)| can
+essentially be unboundedly large (e.g., as large as εn in unweighted graphs). The subtractive triangle
+inequality is crucially used in many algorithms: examples include the MPX algorithm [MPX13] for
+low-diameter decompositions (see Section A.2 for a discussion), boosting approximate to exact
+distances in directed graphs [KS97], or Bourgain’s algorithm for embedding a graph into the ℓ1
+metric with low distortion [LLR95].
+Issue: non-monotonicity. The other problem is lack of monotonicity along shortest paths. In
+particular, approximate distances can have local minima and can be non-monotone along every
+single path from s to u. We illustrate these issues on the following simple example.
+Example:
+ball growing.
+Let G be an undirected (and even unweighted) graph, s ∈ V (G)
+be a node, and R > 0 be some radius. Let r be uniformly randomly chosen in [R/2, R] and let
+B(s, r) = {u ∈ V | dG(s, u) ≤ r} be the ball around s with radius r. It is easy to see that B is indeed
+a “nice ball”: e.g., the induced subgraph G[B] is connected and has diameter r. Furthermore any
+(unit) edge {u, v} in the graph is cut by this ball with probability at most |dG(s,u)−dG(s,v)|
+= O(1/R),
+R/2
+giving us a convenient way to bound the number of cut edges.
+If we replace d by a (1 + ε)-approximate distance ed then B can be disconnected and connected
+components in G[B] can have arbitrarily large diameter due to the non-monotonicity. There is also
+no guarantee that an edge is cut with a small probability: an edge {u, v} is cut with probability at
+most | ed(u)−ed(v)|
+which can be as large as Θ(εn
+R ) due to the absence of triangle inequality. Hence, the
+R/2
+expected number of cut edges might be much larger compared to the exact case.
+These above issues with approximate distances in general and the ball growing example in particular
+have been noted and pointed out in many prior works on approximate SSSP including among
+others in [BEL20, FN18, Li20]. The most explicit treatment is the paper by Becker, Emek, and
+Lenzen [BEL20] which solely and explicitly concerned with the problems the lack of an (approximate)
+subtractive triangle inequality causes. They show, with lot of eﬀort, that weaker versions of the
+above “ball cutting” can be achieved algorithmically by designing a randomized “blurry ball growing”
+technique which can tolerate approximate distances. A slightly simpler and deterministic equivalent
+of this was presented in [EHRG22]. The notions and algorithms of this paper can be seen as a more
+general and powerful way to solve problems like the above (see Section A.1 for details).
+1.4
+Stronger Notions of Distance Approximations
+An important conceptual contribution of this paper is the analysis of the following strengthened
+notions of approximate distance aimed squarely at avoiding the just discussed issues.
+We ﬁrst
+introduce two properties, smoothness and tree-likeness, that strengthen the conditions (1.2) and
+(1.1) in the deﬁnition of α-approximate distance estimates in Deﬁnition 1.4.
+Deﬁnition 1.5 (Smoothness and Tree-Likenes). Given a graph G = (V, E, ℓ) and (so-called source)
+s ∈ V , we say a distance estimate ed : V → R≥0 is:
+• α-smooth (w.r.t. s) iﬀboth ed(s) = 0 and ∀u, v ∈ V :
+ed(v) − ed(u) ≤ α · dG(u, v),
+• tree-like (w.r.t. s) iﬀboth ed(s) = 0 and ∀v̸ = s : ∃e = (u, v) ∈ E :
+ed(u) ≤ ed(v) − ℓ(e).
+Next, we deﬁne the following strengthened notions of α-approximate distances.
+Deﬁnition 1.6 (α-approximate distances). Given a graph G = (V, E, ℓ) and (so-called source)
+s ∈ V , we say a distance estimate ed : V → R≥0 is:
+• smoothly α-approximate (w.r.t. s) if we replace (1.2) in Deﬁnition 1.4 by the α-smooth
+condition.
+• strongly α-approximate (w.r.t. s) if we replace both (1.1) by the tree-like condition and
+(1.2) by the α-smooth condition in Deﬁnition 1.4.
+An example showing how smoothly α-approximate distances strengthen α-approximate distances is
+given in Figure 1. Figure 2 shows another diagram explaining the deﬁnitions from Deﬁnition 1.6.
+We remark that for our results for directed graphs (e.g., Theorem 1.1), only the α-smoothness prop-
+erty is required. On the other hand, for our results in undirected graphs it is crucial that a single
+distance function simultaneously satisﬁes both properties of a strongly α-approximate distance si-
+multaneously. Only then does one obtain the powerful characterization of strongly α-approximate
+distances used in Theorem 1.2, i.e., strongly α-approximate approximate distances are exactly equiv-
+alent to exact distances induced by a slightly perturbed edge-length function. A detailed discussion
+1.01-approximate
+smoothly 1.01-approximate
+1000
+1000
+1
+1
+1005.01
+0
+1000
+1010
+0
+1005
+Figure 1: Example showing possible α-approximate and smoothly α-approximate distance esti-
+mates (estimates are blue). Note that in the α-approximate case (left picture), the distance estimate
+can increase abruptly over a short edge. This is forbidden if the estimate is smoothly α-approximate
+(right picutre).
+dG(s, u)
+approximate distances
+smoothly approximate distances
+strongly approximate distances
+Figure 2: The diagram shows an example of approximate distance estimates in case the input
+graph is an unweighted oriented path and the source is its ﬁrst node. In all three cases we highlight
+two rays of slopes 1 and α, distance estimates need to lie within the gray cone that the rays deﬁne.
+1) In the ﬁrst picture (α-approximate estimate), the values are arbitrary within the grey cone.
+2) In the second picture (smoothly α-approximate estimate), the distances cannot increase abruptly.
+Namely, the values of distances after the higlighted node can lie only in the darker area. Distance
+estimate can, however, drop abruptly.
+3) In the third picture (strongly α-approximate estimate), the distances cannot decrease abruptly
+and they also increase at least at the rate of exact distances (see the cone after a highlighted node).
+Observe that if we perturb the edge lengths of the input graph multiplicatively by at most α, the
+distance estimate becomes exact (see Lemma 4.9).
+Undirected graphs
+Directed graphs
+Exact
+Exact
+strongly (1 + ε)-approximate
+Theorem 6.1
+Lemma 3.1
+tree-like (1 + ε)-approximate
+smoothly (1 + ε)-approximate
+smoothly (1 + ε)-approximate
+Theorem 5.1
+Theorem 5.1
+(1 + ε)-approximate
+(1 + ε)-approximate potential
+(1 + ε)-approximate
+(1 + ε)-approximate potential
+Figure 3: The ﬁgure shows the relations between the various stronger approximate distance no-
+tions that we consider in this paper. The dashed arrows show the trivial inclusions while the solid
+arrows show reductions of stronger notions to simpler ones.
+Directed graphs: [KS93] (Lemma 3.1) shows how to reduce the exact distance computation to
+the computation of approximate potential. Since smoothly approximate distances strengthen ap-
+proximate potentials, our reduction from smoothly approximate distances to approximate distances
+in Theorem 5.1 then reduces the exact distance computation to approximate one.
+Undirected graphs: We deﬁne the notion of strongly approximate distances that combine smooth-
+ness with tree-likeness. Theorem 5.1 reduces the computation of strongly approximate distances to
+the computation of tree-like approximate distances. Next, Theorem 6.1 reduces the latter problem
+further down to the problem of computing approximate distances.
+and formal treatment of these notions and how they compare, e.g., to standard notions of approxi-
+mation, is provided in Section 4.
+1.5
+Our Results
+Our main technical contribution is a procedure for computing smoothly (1+ε)-approximate distance
+estimates using O(log n) calls to an approximate distance oracle. The procedure works both for
+directed and undirected graphs. However, the implications of this transformation are quite diﬀerent
+in the directed and undirected setting. We therefore split the result section into a directed and
+undirected part. Our reductions from this section are also explained in Figure 3.
+1.5.1
+Directed Graphs
+Our main result is an algorithm that turns approximate distances into smoothly approximate ones.
+Theorem 1.7 (Computing smoothly (1 + ε)-approximate distance estimates in directed graphs).
+Given a directed graph G with (real) weights in [1, poly(n)], a source s ∈ V (G), and accuracy
+ε ∈ (0, 1], Algorithm 3 computes smoothly (1 + ε)-approximate distance estimates from s in G using
+O(log n) calls to a (1 + O(ε/ log n))-approximate distance oracle O on directed graphs.
+By using a reduction of Klein and Subramanian [KS97], one can compute exact distances with
+O(log n) calls to a smoothly 2-approximate distance estimate oracle.
+To make this paper self-
+contained and to better match the language we use in this paper, we give a self-contained treatment
+of this reduction in Section 3.1. By combining this reduction from exact distances to smoothly
+approximate distance estimates with our reduction from smoothly approximate distance estimates
+to approximate distance estimates, we obtain an eﬃcient reduction reducing exact distances to the
+computation of (1 + O(1/ log n))-approximate distance estimates, modulo some low-level technical
+details that we handle and discuss in more detail in Section C. This reduction allows us to turn
+any parallel algorithm for computing (1 + O(1/ log n))-approximate distance estimates in directed
+graphs into a parallel algorithm for computing exact distances with almost no overhead. In a recent
+breakthrough, Cao, Fineman and Russell gave a parallel algorithm for computing (1 + O(1/ log n))-
+approximate distances with eO(mρ2 + nρ4) work and n1/2+o(1)/ρ depth, for a given parameter ρ ∈
+[1, n1/2] [CFR20a]. We therefore obtain as a corollary the following result.
+Corollary 1.8. [Directed SSSP, PRAM] There exists a parallel algorithm that takes as input any
+directed graph G with nonnegative polynomially bounded integer edge lengths, any source vertex
+s ∈ V (G) and a parameter ρ ∈ [1, n1/2]. The algorithm computes for every vertex the exact distance
+to s and an exact shortest path tree rooted at s. The algorithm is randomized, requires eO(mρ2 +nρ4)
+work and n1/2+o(1)/ρ depth, and works with high probability.
+In a similar vein, using the state-of-the-art CONGEST algorithm for computing (1 + O(1/ log n))-
+approximate distance estimates by Cao, Fineman and Russell [CFR21] and observing that their
+algorithm works if the source node is a virtual node connected to all other nodes in the graph, we
+obtain the following result.
+Corollary 1.9. [Directed SSSP, CONGEST]
+There exists a distributed algorithm that takes as
+input any directed graph G with nonnegative polynomially bounded integer edge lengths and any
+source vertex s ∈ V (G). The algorithm computes for every vertex the exact distance to s and an
+exact shortest path tree rooted at s. The algorithm is randomized, runs in eO(n1/2+D+n2/5+o(1)D2/5)
+rounds where D denotes the undirected hop-diameter of G, and works with high probability.
+For some range of parameters, this result improves upon the previous fastest exact shortest path
+CONGEST algorithm with a round complexity of eO(√nD1/4 + D) [CM20] by a polynomial factor.
+1.5.2
+Undirected Graphs
+We next present our results on undirected graphs. As mentioned above, our procedure for computing
+smoothly (1 + ε)-approximate distance estimates also works for undirected graphs. Moreover, the
+reduction preserves tree-likeness. That is, if the oracle returns tree-like approximate distances, then
+the ﬁnal distance estimate will also be tree-like, on top of being smoothly (1 + ε)-approximate, and
+therefore by deﬁnition strongly (1 + ε)-approximate.
+Theorem 1.10 (Computing smoothly (1+ε)-approximate distance estimates in undirected graphs
+while preserving tree-likeness). Given an undirected graph G with (real) weights in [1, poly(n)],
+a source s ∈ V (G), and accuracy ε ∈ (0, 1]. Algorithm 3 computes smoothly (1 + ε)-approximate
+distance estimates from s in G using O(log n) calls to a (1+O(ε/ log n))-approximate distance oracle
+O on undirected graphs. Moreover, if O returns tree-like (1+ε)-approximate distance estimates from
+s in G, then Algorithm 3 computes strongly (1 + ε)-approximate distance estimates from s in G.
+We note that we can get a similar result in the more complicated all pairs shortest paths setting,
+we leave the statement and the proof to Section B.
+We also give a procedure for computing tree-like (1 + ε)-approximate distance estimates which only
+relies on approximate distance estimates.
+Theorem 1.11 (Computing tree-like (1+ε)-approximate distance estimates in undirected graphs).
+Given an undirected graph G with (real) weights in [1, poly(n)], a source s ∈ V (G), and accuracy
+ε ∈ (0, 1]. Algorithm 7 computes tree-like (1 + ε)-approximate distance estimates from s in G using
+O(log2 n) calls to a (1 + O(ε/ log n)) approximate distance oracle O on undirected graphs.
+By combining the two reductions, we obtain a procedure for turning approximate distance estimates
+into strongly approximate distance estimates, modulo some low-level details that we discuss in
+Section C.
+By using the recent deterministic parallel and distributed approximate shortest path algorithms
+of Rozhon r○Grunau r○Haeupler r○Zuzic r○Li [RGH+22], we then obtain the following two
+corollaries.
+Corollary 1.12. [Undirected Strong Distance Estimates, PRAM] There exists a parallel algorithm
+that takes as input any undirected graph G with nonnegative polynomially bounded integer edge
+lengths, any source vertex s ∈ V (G) and a parameter ε ∈ (0, 1]. The algorithm computes a strongly
+␑O(1)
+␐
+log n
+(1+ε)-approximate distance estimate from s. The algorithm is deterministic, requires m·
+ε
+␑O(1)
+␐
+log n
+work and depth
+.
+ε
+Corollary 1.13. [Directed Strong Distance Estimates, CONGEST] There exists a distributed al-
+gorithm that takes as input any undirected graph G with nonnegative polynomially bounded integer
+edge lengths, any source vertex s ∈ V (G) and a parameter ε ∈ (0, 1]. The algorithm computes a
+strongly (1 + ε)-approximate distance estimate from s. The algorithm is deterministic and runs in
+(√n + D)
+␑O(1)
+␐
+log n
+rounds.
+ε

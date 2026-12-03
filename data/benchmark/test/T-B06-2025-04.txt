@@ -1,0 +1,72 @@
+Introduction
+MaxSAT (Maximum Propositional Satisfiability) extends SAT by optimizing solutions
+under constraints. Applications span software analysis [26], post-silicon fault detection [28],
+concurrent program debugging [16], smartphone app security [13], and computer-aided
+design [23, 24]. As the complexity of these domains grows, the need for efficient and scalable
+MaxSAT solvers becomes increasingly important.
+Core-guided algorithms are among the most effective approaches for solving MaxSAT
+instances, which iteratively refine the problem using information extracted from unsatisfiable
+cores. One prominent example of such an algorithm is OLL [1, 22] which has consistently
+performed well in MaxSAT competitions [9]1. OLL’s ability to compute optimal solutions
+with proof logging [7] makes it both efficient and verifiable.
+Despite its strengths, OLL’s performance can vary significantly depending on internal
+design choices, particularly the reformulations it generates during solving. Reformulations
+play a pivotal role in the algorithm’s efficiency by converting the MaxSAT instance into
+a series of SAT instances. However, not all reformulations are equal: some result in SAT
+instances that are computationally hard to solve, leading to longer runtimes or solver failures.
+1 https://maxsat-evaluations.github.io/
+© André Schidler and Stefan Szeider;
+licensed under Creative Commons License CC-BY 4.0
+28th International Conference on Theory and Applications of Satisfiability Testing (SAT 2025).
+Editors: Jeremias Berg and Jakob Nordström; Article No. 26; pp. 26:1–26:18
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+Several known factors affect the runtime of OLL: (i) instance-specific reasons, such as the SAT
+instance being inherently hard to solve; (ii) heuristic-specific reasons, where the heuristics
+used during OLL take too much time; (iii) reformulation-specific reasons, where the SAT
+instance becomes too hard due to the reformulation; and (iv) SAT solver variability, which
+may also impact performance, as different solvers behave differently.
+This paper focuses on reason (iii), examining how reformulations alone can lead to
+significant variations in runtime.
+By isolating this factor, we aim to understand why
+some reformulations perform better than others, enabling targeted improvements in OLL’s
+implementation.
+To achieve this, we propose a framework for analyzing reformulations using the OLL
+DAG, a directed acyclic graph representation of the reformulations. The OLL DAG abstracts
+away heuristic-specific and instance-specific issues, allowing us to focus exclusively on the
+structural properties of the reformulations and their impact on solver runtime. Our results
+on the correlation between OLL DAG properties and solver performance pave the way for
+analyzing other OLL-specific features, such as heuristics, by observing their influence on the
+OLL DAG structure.
+Our main contributions are as follows:
+1. A framework for analyzing the impact of different OLL reformulations on solver perform-
+ance using a graph-based representation.
+2. A systematic, large-scale experimental analysis based on the structure of OLL DAGs,
+incorporating over 600 000 abstract OLL runs with runtimes of up to five hours.
+3. A publicly available collection of over 100 000 OLL DAGs and their associated performance
+data intended to foster further research into MaxSAT solving.
+4. Insights into how heuristics can be evaluated and improved by analyzing their impact on
+OLL DAG structure.
+By isolating the complexity introduced by reformulations, we provide actionable insights
+into improving solver performance and developing new heuristics that steer OLL toward
+simpler, more efficient reformulations.
+1.1
+Related Work
+Solvers, and by extension MaxSAT algorithms, are evaluated each year at the annual MaxSAT
+evaluation [10]. In the course of solver development, much empirical work is done by the
+developers improving their solvers. Unfortunately, this work is usually focused on a single
+solver and not published. Little empirical published research exists, apart from an analysis
+of using different SAT solvers in the core-guided solver RC2 [17].
+The impact of reformulations has been evaluated on a theoretical level. Bacchus and Nar-
+odytska [5] provided an early formalization of how cores discovered by core-guided algorithms
+relate to the original formula, showing that each core found corresponds to a union of cores
+from the input formula. They identified residue subsumption as a potential optimization
+where some solutions of the cardinality constraints could be ignored while maintaining correct-
+ness. Building on this work, Narodytska and Bjørner [25] conducted a comprehensive analysis
+of both cores and correction sets, establishing key properties like MinHS-monotonicity that
+connect core-guided and MinHS-style approaches. They proved that cores extracted by
+core-guided solvers possess the same important characteristics as those found by implicit
+hitting set methods, demonstrating an intrinsic connection between these different solving
+paradigms. Together, these papers established much of the theoretical framework for under-
+standing modern core-guided MaxSAT solving available so far. However, these papers do not
+contain any empirical analysis and are, therefore, orthogonal to the work in this paper.

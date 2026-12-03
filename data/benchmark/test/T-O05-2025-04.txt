@@ -1,0 +1,59 @@
+1. Introduction
+KGs like Wikidata [1] and DBpedia [2] represent vast stores of interconnected facts,
+typically structured as subject-predicate-object triples [3] and often encoded using the
+Resource Description Framework (RDF) [4]. This machine-readable graph structure,
+queried via the SPARQL protocol [5, 6], offers significant value for semantic web
+technologies and artificial intelligence (AI) by improving information accessibility and
+reusability [7]. However, the true potential of combining insights across these rich repos-
+itories is often hindered by fundamental interoperability challenges. A prime example
+of this challenge lies in the portability of queries; SPARQL, the standard language for
+querying KGs [6], is tightly coupled to individual KG schemas. Consequently, a query
+crafted for one KG, like DBpedia, will rarely function correctly on another, such as
+Wikidata, without substantial manual adaptation due to differing predicates, classes, or
+entity identifiers [8]. This lack of query portability is a critical bottleneck to seamless
+knowledge integration.
+Thus, automating the translation of SPARQL queries between different KGs is a cru-
+cial step towards unlocking true interoperability. Such automation would empower users
+and applications to seamlessly query, integrate, and cross-validate information across
+multiple KGs, thereby broadening access to verified data and enhancing the reliability
+of query results. This also unlocks the portability of current Knowledge Graph Ques-
+tion Answering (KGQA) datasets, which may have been created for a single KG. Re-
+cent advancements in AI, particularly with Large Language Models (LLMs) - powerful
+systems typically based on the transformer architecture [9] — present a promising av-
+enue for this complex translation task. Given their demonstrated capabilities in under-
+standing complex patterns and generating structured text like code [10], and their estab-
+lished proficiency in composing SPARQL queries from natural language questions [11],
+LLMs are compelling candidates for transforming SPARQL queries between disparate
+KG schemas.
+This automated SPARQL-to-SPARQL translation capability is not merely a techni-
+cal convenience; it is foundational for realizing the full potential of synergistic LLM and
+KG integration. While LLMs offer powerful generative capabilities, they are also prone
+to "hallucinations", generating plausible yet incorrect information, and can perpetuate
+biases [12]. Integrating LLMs with verifiable external KGs offers a path to mitigate these
+limitations by grounding their outputs in structured, reliable facts [13]. Moreover, KGs
+can support complex reasoning tasks for LLMs, enabling them to decompose broad ques-
+tions into precise sub-queries over graph structures [14]. For LLMs to effectively lever-
+age the rich and diverse landscape of existing KGs, rather than being confined to a single
+KG’s schema, they must be able to interact fluently across these varied structures. Auto-
+mated query translation thus serves as the bridge, enabling LLMs to query, reason across,
+and harness the combined strengths of multiple, heterogeneous KGs. Therefore, the de-
+velopment of effective methods for SPARQL-to-SPARQL translation can contribute sig-
+nificantly to advancing KG interoperability and enhancing the capabilities of KG-aware
+AI systems.
+Motivated by this need, this study investigates the challenge of cross-KG interoper-
+ability through the lens of automated SPARQL query translation. It focuses on devel-
+oping and evaluating LLM-based methods to translate SPARQL queries between DB-
+pedia and Wikidata, two widely used yet structurally distinct KGs. The QALD-9-plus
+July 2025
+dataset [15], providing aligned natural language questions (NLQs) and SPARQL queries
+for both KGs, serves as a primary resource. Furthermore, the potential for generaliza-
+tion of promising methods is examined by applying them to a different pair of KGs in
+the scholarly domain: DBLP [16] and OpenAlex [17], to verify their performance on a
+non-encyclopaedic use case.
+The overall objective is to advance KG interoperability, thereby simplifying access to
+reliable, structured data across diverse platforms. Our main contribution is to analyse
+the performance of different open-source LLMs on the task of automated KG-to-KG
+SPARQL translation. To the best of our knowledge, this is the first work to present an
+analysis of the cross-KG SPARQL-to-SPARQL translation task using LLMs. The code
+and data used in this study are publicly available and can be accessed at https://
+github.com/semantic-systems/Automatic-SPARQL-translation.

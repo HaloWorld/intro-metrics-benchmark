@@ -1,0 +1,179 @@
+I. INTRODUCTION
+A large amount of cyber threat intelligence (CTI) data
+is available in unstructured and semi-structured text. This
+information is typically compiled together by security an-
+alysts to understand threats, exploits, attack vectors, and
+adversaries. The knowledge derived from this largely open-
+sourced information is indispensable for security teams, as it
+enables them to continually assess and enhance their security
+posture. Additionally, it plays a crucial role in supporting cyber
+operations by ensuring the availability of current detection
+and protection systems that align with the fast-evolving threat
+landscape. However, it is very time- and labor-consuming to
+manually extract relevant information from the large body of
+threat intelligence data and evaluate it in a timely manner.
+A survey of 468 full-time security analysts [17] revealed that
+66% spend over half their time on tedious manual tasks, and
+Ting Yu
+Mohamed bin Zayed University
+of Artificial Intelligence
+Abu Dhabi, UAE
+ting.yu@mbzuai.ac.ae
+64% believe automation could significantly streamline their
+work. Alarmingly, the same 64% expressed a likelihood of
+seeking new jobs within a year if not provided with modern
+automated tools. These findings highlight an urgent need
+for automation to alleviate manual workloads, particularly in
+extracting cyber threat intelligence (CTI) from textual sources,
+to retain skilled analysts and enhance efficiency. This need is
+even more urgent given the importance of rapidly distribut-
+ing newly discovered threat intelligence across detection and
+analysis systems. Achieving this requires converting threat
+knowledge into machine-readable, standardized formats for
+effective and timely dissemination.
+Recognizing its importance, several automated methods
+have been proposed to extract threat knowledge from security
+texts. These methods address a range of objectives, including
+the creation of cybersecurity knowledge graphs [14], [15],
+[19], [22], [29], [38], [47], the identification of adversary
+tactics, techniques, and procedures (TTPs) [7], [20], [24], [27],
+[30], [37], [41], [44], [45], the generation of provenance graphs
+[39], and the summarization of cybercrime forums [11]. In
+this study, we focus on the rapid dissemination of threat in-
+telligence by proposing a novel approach to automating threat
+knowledge extraction. Given the continuously evolving threat
+landscape, it is critical for detection and protection systems
+to remain updated and adapt to these dynamic changes. The
+security community has responded to this need by devising
+protocols like TAXII [5] to facilitate the automated exchange
+of cyber-security threat intelligence, and various threat data
+representation formats, such as STIX [36] and MISP [35], have
+been introduced to streamline this process. These standards
+enable the exchange of structured, machine-readable threat
+data that can be directly integrated into security systems. In
+fact, many security vendors provide STIX reports along with
+their threat analysis reports (e.g., AlienVault, Microsoft TI,
+and IBM X-Force).
+A recent study conducted a comprehensive analysis of
+the STIX data sharing landscape [23]. By examining over 6
+million STIX data objects collected from publicly available
+open CTI sources over nine years, the researchers identified
+three primary shortcomings in the implementation of the STIX
+standard, particularly in terms of coverage, timeliness, and data
+quality. Their analysis of how effectively the STIX standard
+Fig. 1: Overview of AZERG workflow. The example is taken from Buhti Report [1].
+is utilized to represent threat information revealed that only
+75% of the defined basic object types in the standard (i.e.,
+domain objects) are utilized within their dataset. Moreover,
+indicator objects—containing basic indicators of compromise,
+such as malicious file hashes or URL strings—accounted
+for over 90% of the data. Notably, the analysis revealed no
+instances of relationship objects used to describe connections
+among domain objects. This finding underscore the significant
+underutilization of the STIX standard in capturing threat
+behavior. They also assessed the timeliness of STIX data by
+measuring the delay between the initial detection of security
+incidents and the generation of corresponding STIX objects.
+The analysis revealed that URL objects are typically shared
+within 2–4 days of an incident, whereas other threat objects
+experience substantial delays, ranging from 43 to 109 days
+in the analyzed cases. This highlights that artifact analysis
+and STIX data generation are often not performed in a timely
+manner. Lastly, their evaluation of the collected STIX data
+revealed frequent issues, including spelling errors, inaccurate
+object designations, and duplicate entries. Additionally, many
+producers deviated from the predefined vocabulary in the STIX
+standard, opting to use their own terminology to describe threat
+information. These findings emphasize the need for significant
+manual effort to correct errors and resolve inconsistencies in
+the generated STIX data.
+Effective utilization of the STIX standard remains a chal-
+lenge, largely due to the absence of automated tools for
+converting analysis findings into structured STIX data. The
+growing capabilities of large language models (LLMs) offer
+new opportunities to convert CTI text into machine-readable
+formats like STIX. However, there are significant challenges
+associated with directly employing LLMs for this specific
+purpose. First, CTI texts differ significantly from the natural
+language data typically used to train LLMs. They are rich in
+technical terminology, interleave narrative with code snippets,
+command-line inputs, and tables, and contain diverse non-
+standard entities such as IP/MAC addresses, hashes, tool
+names, and APIs. As a result, such texts are often out-of-
+distribution relative to standard training corpora. Second, tasks
+vary in their inherent learnability [9]. Generating STIX repre-
+sentations requires identifying entities and inferring complex
+relationships from context intended for domain experts–a level
+of reasoning that may exceed current LLM capabilities. In
+fact, recent work [13], [31] shows LLMs struggle with real-
+world Cyber Threat Intelligence (CTI) tasks. They perform
+poorly on large, complex reports compared to shorter texts,
+exhibit inconsistency by giving different results for the same
+input, and suffer from poor calibration (overconfidence). Fig-
+ure 2 presents sample excerpt from a real-world report [10],
+illustrating the complexity and ambiguity that make this task
+particularly challenging. Together, these challenges make full
+automation risky and highlight the need for expert validation,
+positioning LLMs as assistive tools rather than replacements
+for human analysts.
+DodgeBox employs AES Cipher Feedback (AES-CFB) mode for
+encrypting its configuration. AES-CFB transforms AES from a
+block cipher into a stream cipher, allowing for the encryption
+of data with different lengths without requiring padding. The
+encrypted configuration is embedded within the .data section of
+the binary. To ensure the integrity of the configuration, DodgeBox
+utilizes hard-coded MD5 hashes to validate both the embedded
+AES keys and the encrypted configuration. We will reference this
+sample configuration using the variable Config in the following
+sections.
+LLM Answers:
+Our Model: DodgeBox, AES-CFB, AES, Config
+GPT4o: DodgeBox, AES-CFB, MD5
+Claude Sonnet 3.7: DodgeBox, AES Cipher Feedback (AES-
+CFB) encryption, Hard-coded MD5 hashes for validation, .data
+section of binary containing encrypted configuration, MD5 hashes
+Gemini 2.5 Pro: DodgeBox, AES Cipher Feedback, MD5, Embed
+configuration in .data section
+Ground Truth: DodgeBox
+Fig. 2: Example text from a real-world report [10] is shown
+in the top box, with the corresponding model outputs for
+the T1 task (detecting entities) displayed in the bottom box.
+Despite being provided with STIX entity definitions as context,
+the models misclassified descriptive phrases and cryptographic
+algorithms as entities.
+Our approach to threat knowledge extraction divides the
+process into sequential subtasks, leveraging the strengths of
+LLMs. This decomposition simplifies expert validation and
+makes error identification more straightforward by allowing
+a focused review of each task individually. To achieve this,
+we introduce AZERG, a framework designed to help experts
+efficiently streamline the creation of STIX reports from threat
+analysis documents. AZERG identifies potential entities and
+their relationships, enabling experts to quickly validate find-
+ings and optimize their time with improved efficiency and
+effectiveness. Figure 1 depicts the workflow of AZERG on
+a partial text obtained from a public threat report [1]. The
+ultimate output is a STIX-compliant JSON object, ready for
+integration into TAXII servers or other threat intelligence
+platforms, thus directly supporting automated sharing and
+consumption by security tools.
+In this work, we make the following contributions:
+• We introduce a novel approach for extracting attack
+entities and relationships from security text by fine-tuning
+task-specific models.
+• We curate a comprehensive dataset with meticulously
+annotated ground truth data on attack entities and re-
+lationships, comprising 4,011 STIX entities and 2,075
+STIX relationships extracted from 141 real-world APT
+reports, establishing it as the largest dataset of its kind to
+date.
+• We perform a detailed evaluation of open and closed
+LLMs for threat knowledge extraction, specifically fo-
+cusing on entity extraction and relationship identification
+tasks.
+• We conduct an in-depth error analysis, identifying not
+only common error types but also exploring their root
+causes that showcase the limitations of LLMs in this task.
+• We introduce a semi-automated tool, AZERG, designed
+to aid STIX report generation from threat analysis re-
+ports1.

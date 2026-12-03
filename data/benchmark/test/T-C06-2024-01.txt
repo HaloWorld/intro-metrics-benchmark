@@ -1,0 +1,180 @@
+Introduction
+The Stabbing problem is a geometric case of the well-studied Set Cover problem. We
+are given a set of geometric objects in the plane. The goal is to compute a set of horizontal
+line segments of minimum total length such that each given object R is stabbed, i.e., there is
+a line segment ℓ for which R \ ℓ consists of two connected components. The problem was
+introduced by Chan, van Dijk, Fleszar, Spoerhase, and Wolff[9] for the case where each
+given object is an axis-parallel rectangle. In particular, they argued that this case models a
+resource allocation problem for frequencies. In this application, the x-axis models time and
+the y-axis represents a frequency spectrum. Each given rectangle represents a request for a
+time window [t1, t2] and a frequency band [f1, f2] that needs to be fulfilled. Each selected
+2] × {f ′} corresponds to opening a communication channel f ′ during a time
+segment [t′
+1, t′
+interval [t′
+1, t′
+2] which then serves each request whose time window is contained in [t′
+1, t′
+2] and
+for which f is a frequency in its corresponding band [f1, f2]. Also, Das, Fleszar, Kobourov,
+Spoerhase, Veeramoni, and Wolff[13] showed a connection to the Generalized Minimum
+Manhattan Network problem.
+The first result for the case of rectangles was a polynomial time O(1)-approximation due
+to Chan et al. [9]. Subsequently, Eisenbrand, Gallato, Svensson, and Venzin improved the
+approximation ratio to 8 and provided a QPTAS, i.e., a (1 + ε)-approximation algorithm that
+runs in quasi-polynomial time [16]. In particular, this implies that the problem is unlikely
+to be APX-hard. After that, Khan, Subramanian, and Wiese presented a polynomial time
+approximation scheme (PTAS) for rectangles [35].
+A natural question is the Stabbing problem for geometric shapes that are more general
+than rectangles. We restrict ourselves to rectilinear polygons. Rectilinear polygons can model
+more general types of requests in the resource allocation problem. Depending on the resource
+quality, the requested time period and preprocessing times for jobs may be different. This
+can be modeled as an instance of our problem, where each job is represented by multiple
+rectangular regions (each of them corresponds to a particular bandwidth interval and a time
+period during which the job may be processed), and the aim is to select bandwidths and
+corresponding time intervals such that each job is served. This corresponds to stabbing one of
+the rectangular regions corresponding to each job. If the rectangular regions are contiguous
+(which is quite common due to the locality of bandwidth requirements) they correspond to
+k-shapes which motivates studying these objects.
+Also, from a theoretical point of view, it is natural to ask which approximation ratios
+are possible for more general geometric objects. As mentioned above, Stabbing admits
+a (1 + ε)-approximation algorithm when all given objects are rectangles [35]. However, is
+this also true for slightly more general polygons, e.g., that have the shape of an L or a T,
+polyominoes, or even for arbitrary rectilinear polygons? If not, under which conditions on
+the input objects is a (1 + ε)-approximation still possible? Also, given that Stabbing is a
+special case of Set Cover, another natural question is whether it is strictly easier than this
+problem.
+In this paper, we investigate the questions above. We focus on a type of rectilinear
+polygons that we call k-shapes. Intuitively, a k-shape is formed by k rectangles that are
+stacked on top of each other such that for any two consecutive rectangles, the top edge of
+the bottom rectangle is contained in the bottom edge of the top rectangle, or vice versa (see
+Figures 1 and 2). We denote by k-Stabbing the setting of the Stabbing problem in which
+the input consists of k-shapes.
+Our contribution
+In this paper, we give conditions on k-shapes in the input, under which, the k-Stabbing prob-
+lem admits a (1 + ε)-approximation algorithm in (quasi-)polynomial time, which makes it
+unlikely that it is APX-hard in these cases. We provide two separate conditions for this. Also,
+we prove that if the input objects may (slightly) violate these conditions, then the problem
+becomes APX-hard. For arbitrary k-shapes, we prove even that the problem is as difficult as
+general Set Cover, which yields a lower bound of Ω(log n) for the possible approximation
+ratio.
+Our first condition on the input k-shapes is the hourglass condition. It requires intuitively
+that the rectangles of each k-shape in the input are stacked like an hourglass (see Figure 1 and
+Definitions 1 and 3). Formally, it states that if we consider the rectangle of each k-shape of the
+smallest width, then the rectangles on top of it are ordered non-decreasingly by width, and an
+analogous mirrored ordering holds for the rectangles below it. For example, all L-shapes and
+triominoes fulfill this condition. We prove that this setting admits a (1 + ε)-approximation
+algorithm for any ε > 0 in quasi-polynomial running time, i.e., in time n(log n/ε)O(1). In
+particular, this makes it unlikely that this case is APX-hard. Our algorithm generalizes the
+known QPTAS for the case of rectangles [16]. However, it is arguably simpler. For example,
+it does not need an O(1)-approximation algorithm for the problem as a subroutine. Instead,
+we show that the calls to this subroutine can be replaced by suitable guessing steps and by
+an O(log n)-approximation algorithm for general Set Cover.
+Note that when we say guess, we mean that there are only a polynomial number of
+possible options to choose from. So one can iterate over all possible options and find one of
+the correct options in polynomial time.
+Figure 1 Examples of k-shapes satisfying the hourglass condition.
+Figure 2 A 3-shape not satisfying the hourglass condition (left), and a stack of rectangles that
+does not form a k-shape (right).
+Our algorithm is based on a hierarchical decomposition of the plane into smaller and
+smaller rectangular regions. Intuitively, given such a region R, we guess all line segments
+that are relatively long compared to the width of R. Then, we partition R into smaller
+rectangular regions inside which we will select only shorter line segments. It can happen that
+a k-shape K contained in R is composed of at least one wide rectangle (of similar width as
+the guessed long line segments) and of at least one narrow rectangle (see Figure 3). If the
+guessed long line segments do not stab K, then it is clear that K needs to be stabbed by a
+short line segment (that we select in one of the subproblems that we recurse into). Such line
+segments can stab only the narrow rectangles of K. Therefore, in this case we remove the
+wide rectangle from K and hence make K smaller. The hourglass condition ensures that
+after this removal, the remainder of K still consists of only one connected component. We
+crucially need this property in order to ensure that the subproblems of R we recurse into
+form independent subproblems. This would not be the case if the remainder of K consisted
+of two connected components such that each of them lies in a different subproblem.
+K
+Figure 3 The guessed (red) long segments do not stab K, so it has to be stabbed by a shorter
+(blue) segment in a future step.
+While the hourglass condition is crucial for our algorithm above, it could be that it is
+not needed in an alternative algorithmic approach that computes a (1 + ε)-approximation
+for, e.g., general k-shapes. However, we prove that this is not the case. We show that our
+problem is APX-hard, already if the input consists only of 3-shapes that do not satisfy the
+hourglass condition. On the other hand, note that each 2-shape automatically satisfies the
+hourglass condition by definition.
+In our proof of this APX-hardness result, we construct 3-shapes that are composed out
+of three rectangles whose widths differ a lot. We prove that the latter is necessary in order
+to prove that our problem is APX-hard. To this end, we show that it admits a polynomial
+time (1 + ε)-approximation algorithm for any constant k ∈ N and ε > 0 if each k-shape is
+composed out of rectangles whose widths are in a constant range. This yields our second
+condition under which our problem admits a (1 + ε)-approximation. In fact, our result can
+handle some other classes of polygons which may not even be k-shapes, including polyominoes
+with O(1) number of cells such as trominoes, tetrominoes (shapes that appear in the game
+Tetris), pentominoes, etc. Our algorithm is a generalization of the PTAS for rectangles [35].
+One crucial insight is that if the widths of the rectangles of each input k-shape differ by at
+most a constant factor of 1/δ, then we can reduce our problem to the setting of rectangles
+by losing only a factor of O(k/δ). To do this, we simply replace each k-shape K by the
+smallest rectangle that contains K. We use this insight in one step of our algorithm where
+we need an O(1)-approximation algorithm as a black box. More precisely, we again partition
+the input plane hierarchically into smaller and smaller rectangular regions. In the process,
+we repeatedly need to compute constant factor approximations for certain sets of k-shapes
+that intuitively admit a solution whose cost is at most O(kδεOPT); for those, we use the
+mentioned algorithm. We stab all other k-shapes with segments whose total cost is at most
+(1 + ε)OPT, which yields a PTAS.
+We round up our results by showing that for general k-shapes and, more generally, even
+arbitrary rectilinear polygons that are composed of k rectangles each, Stabbing admits a
+polynomial time O(k)-approximation algorithm. A natural question is whether the depend-
+ence on k (and the input size) in the approximation ratio can be avoided and there is, e.g.,
+also an O(1)-approximation. We show that this is not the case: for arbitrary k, we prove
+that k-Stabbing is as difficult as arbitrary instances of Set Cover, which yields a lower
+bound of Ω(log n) for our approximation ratio.
+1.2
+Other related work
+As mentioned above, the Stabbing problem is a special case of Set Cover which is
+NP-hard [23] and which does not admit a (c · ln n)-approximation algorithm for Set Cover
+for any c < 1, assuming that P̸ = NP [15] (see also [18]). On the other hand, a simple
+polynomial time greedy algorithm [12] achieves an approximation ratio of O(log n).
+Das, Fleszar, Kobourov, Spoerhase, Veeramoni, and Wolff[13] studied approximation
+algorithms for the Generalized Minimum Manhattan Network (GMMN) problem,
+where given a set of n pairs of terminal vertices, the goal is to find a minimum-length
+rectilinear network such that each pair is connected by a Manhattan path. The currently best
+known approximation ratio for this problem is (4 + ε) log n, due to Khan, Subramanian, and
+Wiese [35] by using their PTAS for Stabbing as a subroutine in a variant of the algorithm
+of Das et al. [13].
+Gaur, Ibaraki, and Krishnamurti [24] studied the problem of stabbing rectangles by a
+minimum number of axis-aligned lines and obtained an LP-based 2-approximation algorithm.
+Kovaleva and Spieksma [37] studied a weighted generalization of this problem and gave an
+O(1)-approximation algorithm.
+Geometric set cover is a related geometric special case of general Set Cover, where
+the given sets are geometric objects. Brönnimann and Goodrich [5] first gave an O(d log(d ·
+OPT))-approximation algorithm for unweighted geometric set cover where d is the dual VC
+dimension of the set system and OPT is the value of the optimal solution. Aronov, Ezra,
+and Sharir [3] utilized ε-nets to design an O(log log OPT)-approximation algorithm for the
+hitting set problem involving axis-parallel rectangles. Varadarajan [46] provided an improved
+approximation algorithm for weighted geometric set cover for fat triangles or disks, and his
+techniques were extended by Chan, Grant, Könemann, and Sharpe [7] to any set system
+with low shallow cell complexity. Subsequently, Chan and Grant [6], and Mustafa, Raman,
+and Ray [42] have settled the APX-hardness statuses of (almost) all natural variants for this
+problem. Recently, these problems are studied under online and dynamic setting as well
+[2, 8, 31].
+Maximum Independent Set of Rectangles is another related problem. The problem admits
+a QPTAS [1], and recently a breakthrough O(1)-approximation algorithm was given by
+Mitchell [41]. Subsequently, a (2 + ε)-approximation guarantee [21] was achieved.
+Rectangle packing and covering problems such as two-dimensional knapsack [19, 28,
+32], two-dimensional bin packing [4, 33], strip packing [27, 30] etc. are well-studied in
+computational geometry and approximation algorithms. We refer the readers to [11] for a
+survey on the approximation/online algorithms related to rectangles.
+Rectilinear polygons appear naturally in the context of circuit design [38], architectural
+design [44], geometric information systems [10], computer graphics [45], etc. In computational
+geometry, often problems (for general polygons) are studied in the rectilinear setting, e.g.,
+the art gallery problem [47], rectilinear convex hull [43], and rectilinear steiner tree [22].
+Specially, L-shape polygons are encountered in many geometric problems as they are the
+simplest nonconvex rectilinear polygons. These L-shapes appear in geometric packing [20, 32],
+folding [14], VLSI layouts [39], lithography [48], etc. Polyominoes [26, 40] are special type of
+rectilinear polygons that are formed by joining one or more equal squares edge to edge. They
+are well-studied in the context of tiling [25], percolation theory and statistical physics [29],
+polymer chemistry [17], etc. They also appear in many puzzles and board games, including
+Tetris, Blokus, Rampart, Cathedral, etc.
+1.3
+Organization of this paper
+First, in Section 2 we introduce some basic definitions and notation. Then, in Section 3 we
+present our QPTAS for k-shapes satisfying the hourglass condition, and in Section 4 we
+present our PTAS for k-shapes whose rectangles have a bounded ratio of widths. Finally, in
+Section 5 we present our hardness results.

@@ -1,0 +1,137 @@
+I. INTRODUCTION
+The serverless computing paradigm is the latest cloud-native
+development model that enables application execution without
+the management of underlying resources. Serverless promotes
+the idea that a developer should be less concerned about
+the servers or infrastructure and focus more on productivity
+that adds value to the business. This shift of responsibility
+means offloading resource management tasks to the cloud
+service provider (CSP), such as resource allocation, applica-
+tion scaling and software updates. In the serverless landscape
+[1], Function-as-a-Service (FaaS) emerged as a microservices-
+inspired, event-driven execution model where function(s) are
+integrated with additional Backend-as-a-Service (BaaS) offer-
+ings like storage, networking and database services, to set-up
+an application. A serverless function is a stateless code frag-
+ment, executed on-demand within lightweight virtual machines
+(VM), microVMs or containers for short-term duration, and
+bills its resources as per usage.
+In 2014, Amazon Web Services (AWS) introduced AWS
+Lambda [2], [3] as its first FaaS offering, and since then,
+a range of FaaS services have emerged, including Google
+Cloud Functions [4], Azure Functions [5], and many open-
+source implementations such as OpenFaaS [6], Knative [7] and
+OpenWhisk [8]. In addition to serverless attributes such as on-
+demand scalability, zero idle-resource costs, and no resource
+management, FaaS uniquely features scale-to-zero capability
+where function resources are released after an extended period
+of inactivity, endorsing a multi-tenant resource-sharing and
+pay-per-use pricing model. FaaS has increasingly found its
+relevance in a variety of use cases like video streaming
+platform [9], multi-media processing [10], CI/CD pipeline
+[11], AI/ML inference task [12], and Large-Language-Model
+(LLM) query processing [13].
+The operational model of FaaS hides the complex infras-
+tructure management from end users and does not signify
+the absence of servers. A serverless function still requires
+resources, including computing, network and memory, for a
+successful execution. In the current FaaS implementations, a
+developer is responsible for requesting the right combination
+of resources to guarantee successful function execution. How-
+ever, service providers only expose a small set of resource
+knobs, usually memory 1 with proportionally allocated CPU,
+disk I/O, network bandwidth, etc. [14]. Prior studies [15] [16]
+[17] have identified that a higher memory configuration speeds
+up function execution and has a significant impact on its start-
+up performance and costs. However, the execution speedup
+is non-linear and has a diminishing marginal improvement
+with increasing memory allocations [18]. With limited observ-
+ability into short-running functions and unaware of function
+performance, developers usually resort to speculative decisions
+for memory configuration or make experience-based ad-hoc
+decisions with an expectation to fulfil service level objectives
+(SLO) [19]. To validate such developer behaviour, an industry
+1We refer to FaaS platforms like AWS Lambda that allow developers to
+provide only memory configuration and allocate CPU, network bandwidth,
+etc., in a proportional fashion.
+TABLE I: List of collected function metrics
+Metric Name
+Description
+request id
+unique function invocation ID
+function input parameter(s)
+memory size
+amount of memory allocated to function
+memory utilisation
+maximum memory measured as a percentage
+of the memory allocated to the function
+memory used
+measured memory of the function sandbox
+billed duration
+function execution time rounded to nearest
+millisecond
+billed mb ms
+total billed Gb-s, a pricing unit for function
+cold start
+function cold start (true/false)
+init duration
+amount of time spent in the init phase of the
+execution environment lifecycle
+function error
+any function run-time error
+insight [20] reports the ease of controlling function execution
+duration via memory configuration, while 47% of production-
+level functions still run with the default memory configuration
+without exploring the entire configuration space. Additionally,
+selecting an optimal memory configuration from an exponen-
+tially large search space requires a careful understanding of
+the correlation between function performance and resource
+requirements. Hence, configuring the function with the right
+amount of memory that guarantees shorter execution times and
+lower execution costs is an intricate task.
+Recent research [17] [21] [22] [23] that optimise the
+function resource allocation process has highlighted a drastic
+impact of input parameters on its performance. Additionally,
+a static memory configuration is used for concurrent function
+invocations while expecting similar performance for distinct
+function inputs. Therefore, setting a static memory configu-
+ration for all function invocations, regardless of their input,
+leads to a fluctuating performance with varying workload and
+input arguments. This performance unpredictability demands
+an input-argument-aware approach in determining the memory
+configuration for function invocations that balances execution
+cost and running time while reducing excess resource alloca-
+tion. This input-based memory configuration has a two-fold
+effect of providing a more autonomous developer experience
+and a chance for CSPs to maximise resource utilisation and
+deliver a finer-grained, cost-effective pricing model for users.
+Additionally, existing efforts [17] [21] [22] [23] to configure
+function resources either focus on an average-case function
+execution to recommend maximum used memory/resources or
+propose to re-run their solution for specific input parameters
+to optimise the memory allocation process. This may lead to
+higher run-time costs and resource wastage and on the other
+hand, running multiple models for previously unseen input val-
+ues extends the data collection process as well as increases the
+model training and tuning complexity. Therefore, a solution is
+warranted that captures the relationship of input parameters
+with function resources to precisely model and predict the
+required memory configuration for successful execution and
+reducing excess resource allocation.
+To this end, we present MemFigLess, an end-to-end esti-
+mation and function memory allocation framework that makes
+input-aware memory configuration decisions for a serverless
+function. MemFigLess takes as an input the function details,
+such as the representative function input arguments, expected
+running time and cost SLOs and a range of memory allocations
+to explore. The framework executes an offline profiling loop
+to take advantage of a robust tree-based ensemble learning
+technique, multi-output Random Forest Regression (RFR),
+which analyses the relationship between input parameters and
+other function metrics such as execution time, billed cost,
+and function memory requirement. The RFR model is then
+exploited in an online fashion to make an optimal selection
+of memory configuration for individual function invocations.
+Additionally, the framework provides a feedback loop to re-
+train the model in a sliding-window manner with a new set of
+collected metrics to capture the performance variation.

@@ -1,0 +1,81 @@
+Introduction
+The advent of the Big Data era has brought many benefits but has also raised
+significant concerns about privacy and algorithm bias in Machine Learning (ML).
+On the one hand, with massive amounts of data generated and collected by vari-
+ous entities, protecting individuals’ personal information has become increasingly
+challenging. In this context, research communities have proposed different meth-
+ods to preserve privacy, with ϵ-differential privacy (ϵ-DP) [16] standing out as
+a formal definition that allows quantifying the privacy-utility trade-offwith the
+parameter ϵ (the smaller, the more private). At the same time, there have been
+many efforts to develop methods and metrics to evaluate and promote fairness
+in ML due to unequal treatments of individuals or groups based on factors such
+as race, gender, or socio-economic status [5,29–31].
+⋆ Version of Record (DBSec’23): https://doi.org/10.1007/978-3-031-37586-6_1.
+This means that privacy and fairness are essential for ML to apply in practice
+successfully. In real-life scenarios, it is not common anymore for entities to have
+access to sensitive (or protected1) attributes like race due to legal restrictions
+and regulations2 governing their collection. Therefore, it can be difficult for these
+entities to quantify/assess the fairness of the models they deploy since they
+cannot access the protected attributes used for the fairness assessment. One way
+to address this problem [32], ignoring legal feasibility, is to enable users to share
+their sensitive attributes using protocols satisfying Local Differential Privacy
+(LDP) [25], and learn a non-discriminatory predictor.
+However, while collecting the sensitive attribute in a privacy-preserving man-
+ner may seem sufficient, it is worth noting that proxy variables can exist [24]
+and can still lead to inferences about the sensitive attribute (e.g., by exploiting
+correlations). It is also important to acknowledge that proxy variables may be
+considered as personal information under the GDPR, requiring the same level of
+privacy protection. Thus, as collecting multiple sensitive information (i.e., mul-
+tidimensional data) becomes increasingly prevalent in various industries, pro-
+tecting this information is a legal obligation and an ethical responsibility.
+Therefore, this paper contributes to an in-depth empirical analysis of how
+pre-processing multidimensional data with ϵ-LDP affects the fairness and util-
+ity in ML binary classification tasks. We evaluated several group fairness met-
+rics [5, 30], including disparate impact [9], equal opportunity [21], and overall
+accuracy [12], on benchmark datasets, namely, Adult [14], ACSCoverage [14],
+and LSAC [40]. To broaden the scope of our study, we have experimentally as-
+sessed seven state-of-the-art LDP protocols, namely, Generalized Randomized
+Response (GRR) [23], Binary Local Hashing (BLH) [10], Optimal Local Hash-
+ing (OLH) [39], RAPPOR [18], Optimal Unary Encoding (OUE) [39], Subset
+Selection (SS) [38,41], and Thresholding with Histogram Encoding (THE) [39].
+Moreover, since proxy variables can still introduce unintended biases and
+thus lead to unfair decisions [24], we consider the setting in which each proxy
+(sensitive attribute) is collected independently under LDP guarantees. In other
+words, applying this independent setting automatically removes the correlation
+between the proxy attributes. To this end, the privacy budget ϵ should be di-
+vided among all sensitive attributes to ensure ϵ-LDP under sequential composi-
+tion [17]. Let ds be the total number of sensitive attributes, the LDP literature
+for multidimensional data [6,37] considers a uniform solution that collects each
+ϵ
+sensitive attribute under
+ds -LDP. In this paper, we propose a new k-based so-
+lution that considers the varying domain size k of different sensitive attributes.
+ϵ·kj
+More precisely, for the j-th sensitive attribute, we allocate ϵj =
+i=1 ki .
+Pds
+Overall, our study challenges the common belief that using DP necessar-
+ily leads to worsened fairness in ML [8, 20]. Our findings show that training a
+classifier on LDP-based multidimensional data slightly improved fairness results
+1 Throughout this paper, we use the term sensitive attribute from a privacy per-
+spective and the term protected attribute from a fairness perspective. Note that we
+always consider protected attributes as sensitive attributes.
+2 For example, the General Data Protection Regulation (GDPR) [3].
+without significantly affecting classifier performance. We hope this work can aid
+practitioners in collecting multidimensional user data in a privacy-preserving
+manner by providing insights into which LDP protocol and privacy budget-
+splitting solutions are best suited to their needs.
+In summary, the three main contributions of this paper are:
+– We empirically analyze the impact of pre-processing multidimensional data
+with ϵ-LDP on fairness and utility;
+– We compare the impact of seven state-of-the-art LDP protocols under a
+homogeneous encoding when training ML binary classifiers (see Fig. 1) on
+fairness and utility;
+– We propose a new privacy budget splitting solution named k-based, which
+generally led to a better privacy-utility-fairness trade-off in our experiments.
+All our codes are available in a GitHub repository [2].
+Outline. The rest of this paper is organized as follows. Section 2 discusses
+related work. In Section 3, we present the notation, fairness, and LDP proto-
+cols used. Next, Section 4 states the problem addressed in this paper and the
+proposed k-based solution. Section 5 details the experimental setting and main
+results. Finally, we conclude this work indicating future perspectives in Section 6.

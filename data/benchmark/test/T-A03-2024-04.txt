@@ -1,0 +1,98 @@
+1. Introduction
+The growing popularity of consumer-facing virtual real-
+ity (VR) in recent years has attracted a significant number of
+users [1], [2], including children under the age of 18 [3], [4],
+[5]. While immersive and realistic experiences provide great
+user engagement, more risks have been emerging in VR,
+including safety, well-being, security, and privacy (S&P)
+issues [6]. Specifically, VR devices collect a variety of
+sensitive data [7], including eye- and motion-tracking data
+that are indispensable for immersion yet pose risks of data
+surveillance [7], [8], [9]. Worse yet, S&P experts have been
+warning people of the scarce, unspecific, and under-enforced
+privacy policies in VR [7], [10], [11], [12].
+Furthermore, users including children have flooded so-
+cial VR applications (e.g., Horizon Worlds, Rec Room, and
+VRChat) [3], [4], [5], raising S&P concerns. In internet-
+Anupam Das
+Pardis Emami-Naeini
+Duke University
+anupam.das@ncsu.edu
+pardis@cs.duke.edu
+enabled social VR applications, besides data surveillance,
+users also face S&P risks in social interaction, including
+self-disclosure [13]. Prior work has suggested that social VR
+users easily disclose a wide range of personal information to
+strangers, including emotions, life experiences, voices, and
+even real-life appearances [13].
+In particular, these S&P risks in VR can be heightened
+for children, especially considering the largely age-mixed
+environment in VR [3], [4], [5]. Prior work has investigated
+common risks that children encounter in social VR, in-
+cluding virtual harassment, cyberbullying, and inappropriate
+content from both peers and adults [3], [4], [5]. However,
+one important limitation of the existing literature is that
+while general safety risks have been widely documented,
+S&P-specific risks in VR have been largely overlooked.
+In mitigating S&P risks in technologies, children heavily
+rely on parents’ S&P knowledge and decision-making [14],
+[15], [16]. Researchers have suggested that children trust
+parents’ S&P rules and tend to seek help from parents when
+risks emerge [16]. Moreover, parents’ S&P perceptions
+might influence how children conceptualize and perceive
+S&P [17], [18], [19]. In addition, parents also adopt a
+variety of strategies when mediating children’s technology
+use, including passive strategies (e.g., parental controls) and
+active strategies (e.g., verbal education) [16], [20], [21],
+[22]. When adopting different strategies, parents might also
+face different challenges in mitigating risks, such as low
+familiarity with technology [23], [24]. Therefore, under-
+standing parents’ S&P perceptions and practices is crucial
+for researchers and other important stakeholders to support
+parents’ risk mitigation strategies. While such knowledge
+regarding other technologies (e.g., smartphones [25], [26],
+Internet-enabled applications [16], [27]) has been fully in-
+vestigated, it remains unknown in the context of VR. Hence,
+this work aims to answer three research questions (RQs):
+• RQ1: What are parents’ perceptions of children’s S&P in
+VR?
+• RQ2: What are parents’ risk mitigation strategies for their
+children’s S&P in VR?
+• RQ3: What are parents’ expectations toward perceived
+critical stakeholders and future S&P-enhancing features
+in VR?
+To address the RQs, we recruited 20 parents whose
+children use VR applications at home. We conducted semi-
+structured interviews to surface their perceptions of S&P
+risks for children in VR. We then asked parents how they
+addressed their concerns, if at all. Last, we asked them to
+propose critical stakeholders and desired features in protect-
+ing children’s S&P in VR.
+Our qualitative analysis reveals three main points. (1)
+First, although parents typically do not have immediate S&P
+concerns for their own children, they do express concerns for
+underage VR users in general and anticipate more pressing
+risks for their own children in the future. (2) Second, parents
+adopt a limited range of strategies when mediating children’s
+VR usage. Specifically, parents rely on active strategies
+such as verbal education more than passive ones, including
+parental controls. While acknowledging the potential effec-
+tiveness of passive strategies, parents face significant techni-
+cal constraints in practice. (3) Finally, parents agree on four
+critical stakeholders – parents, educators, VR companies,
+and governments. They also propose a series of potential
+features to enhance existing S&P controls in VR, with a
+few reservations about using them.
+Based on parents’ rich insights, we provide actionable
+recommendations for the critical stakeholders. In brief, we
+urge parents, educators, and governments to enhance their
+nuanced understanding of VR technologies, as their current
+S&P practices are overgeneralized across all digital devices.
+We also encourage parents and educators to set physical
+references when educating children about S&P risks in VR.
+In addition, we propose that VR companies should involve
+engagement, granularity, and modality-specific considera-
+tions in their designs of S&P controls. Finally, we call for
+VR companies to enhance their user guidance on S&P risks
+in VR, along with regulators’ enhanced supervision over VR
+companies’ S&P practices.

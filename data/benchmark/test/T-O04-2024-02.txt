@@ -1,0 +1,100 @@
+INTRODUCTION
+Hyperproperties [Clarkson and Schneider 2010] are properties that relate multiple execution traces,
+either taken from a single program or from multiple programs. Checking such properties is known as
+relational verification, and is essential when reasoning about security policies, program equivalence,
+concurrency protocols, etc. Existing specification languages for hyperproperties [Baumeister et al.
+2021; Clarkson et al. 2014; Sousa and Dillig 2016] extend standard ones, e.g., temporal logic or Hoare
+logic, with (explicit or implicit) quantification over traces. This shifts the focus from properties
+of individual traces to properties of sets of traces. For example, 𝑘-safety [Clarkson and Schneider
+2010] is a class of hyperproperties, where 𝑘 universal quantifiers are used to define a relational
+invariant over states originating from 𝑘 traces.
+This paper addresses verification of hyperproperties with ∀∗∃∗ quantification over traces and a
+body of the form □𝜙 (where □ stands for “globally”). This fragment captures many hypersafety
+Authors’ addresses: Shachar Itzhaky, The Technion, Israel; Sharon Shoham, Tel-Aviv University, Israel; Yakir Vizel, The
+Technion, Israel.
+2018. 2475-1421/2018/1-ART1 $15.00
+https://doi.org/
+(e.g., the aforementioned 𝑘-safety) and hyperliveness properties, and was shown by [Beutner
+and Finkbeiner 2022b] to express a wide class of properties of interest, including generalized
+non-interference (GNI) [McCullough 1988].
+Verification of hyperproperties is more challenging than verification of single-trace properties,
+and, as a result, has gained a lot of attention in recent years. Unlike single-trace properties, veri-
+fication of properties of 𝑘 traces requires the discovery of relational inductive invariants, which
+define the relation between states of 𝑘 execution traces. Since the construction of invariants that
+hold between any 𝑘 reachable states is hard (or even impossible, depending on the assertion logic),
+proving hyperproperties often hinges on finding an alignment of any 𝑘 traces such that the invariant
+only needs to describe aligned states.
+In the case of𝑘-safety properties, an alignment of traces is often given by a self composition [Barthe
+et al. 2004; Terauchi and Aiken 2005] of the program, composing different copies of the program
+(or several different programs) together, e.g., by running the different copies in lockstep [Zaks and
+Pnueli 2008] or by more sophisticated composition schemes, e.g., [Eilers et al. 2018]. While self
+composition allows to reduce 𝑘-safety verification to standard safety verification, this reduction
+requires to choose the alignment of the different copies a-priori. The choice of alignment, however,
+has a significant effect on the complexity of the inductive invariants themselves, as demonstrated
+by [Shemer et al. 2019]. This renders the standard reduction from 𝑘-safety verification to safety
+verification, based on a fixed alignment, impractical in many cases. As a result, finding a good
+alignment as part of relational verification has been a topic of interest in recent years [Baumeister
+et al. 2021; Beutner and Finkbeiner 2022b; Farzan and Vandikas 2019; Sousa and Dillig 2016; Unno
+et al. 2021].
+In the case of hyperliveness properties that stem from the use of existential quantification
+over traces (i.e. ∀∗∃∗ properties), complexity rises further. Verifying such hyperliveness properties
+calls for finding “witness” traces that match the universally quantified traces, in addition to the
+relational invariant and alignment. This reduces verification of ∀∗∃∗ properties to the problem of
+inferring three ingredients: (i) a witness function for existential quantification over traces, (ii) an
+alignment of traces, and (iii) a corresponding relational inductive invariant. These ingredients
+are all interdependent: different witnesses call for different alignments and give rise to different
+invariants, with different levels of complexity. It is therefore desirable to search for the combination
+of the three of them simultaneously, which is the focus of this paper.
+We propose a novel reduction from verification of hyperproperties with a ∀∗∃∗ quantifica-
+tion prefix over infinite-state transition systems to satisfiability of Constrained Horn Clauses
+(CHCs) [Bjørner et al. 2015, 2013], also known as CHC-SAT. Importantly, the reduction does not
+fix any of the aforementioned verification ingredients, in particular, the alignment, a-priori. In-
+stead, it is based on a CHC encoding of their joint requirements. The unique structure of CHCs
+makes it possible to adopt software model checking techniques (e.g. interpolation [McMillan 2014],
+IC3/PDR [Hoder and Bjørner 2012; Komuravelli et al. 2014]) for solving them. Our reduction, thus,
+allows to use state-of-the-art CHC solvers [Fedyukovich et al. 2017; Gurfinkel 2022; Hojjat and
+Rümmer 2018; Zhu et al. 2018] to achieve a highly efficient hyperproperty verification procedure.
+While it is known that safety verification can be reduced to CHC-SAT, we are the first to show
+how inferring the combination of a witness function, a trace alignment and an inductive invariant
+for hyperproperties of the ∀∗∃∗-fragment can be reduced to CHC-SAT.
+The first step of our reduction to CHC-SAT is an encoding of the joint requirements of the
+witness-alignment-invariant ingredients as a set of universally quantified formulas in first-order
+logic (FOL) modulo theories, where uninterpreted predicates capture the witness, alignment and
+invariant, and first-order theories (e.g., arithmetic and arrays) are used for modeling the transition
+system and the requirements. Such an encoding has been proposed by [Shemer et al. 2019] for the
+problem of finding an invariant together with an alignment in the context of verification of 𝑘-safety
+properties (the universally quantified subset of this fragment). We extend their FOL encoding to
+∀∗∃∗ properties, based on the game semantics introduced in [Beutner and Finkbeiner 2022b].
+Unfortunately, the resulting FOL formulas are beyond what modern first-order satisfiability
+solvers can handle due to a combination of quantifiers with theories and uninterpreted predicates.
+In particular, the FOL formulas are not in the form of CHCs. As a result, previous works [Shemer
+et al. 2019; Unno et al. 2021] that used a similar encoding could not rely on a (single) CHC-SAT
+query to find the alignment and invariant simultaneously. Instead, [Shemer et al. 2019] resorted to
+an enumeration of potential alignments, using a separate CHC-SAT query to search for an inductive
+invariant (in a restricted language) for each candidate alignment. [Unno et al. 2021] developed a
+specialized solver that is able to handle these non-CHC formulas directly.
+In contrast to previous works, we introduce a second step where we transform the set of
+universally quantified FOL formulas to a set of universally quantified CHCs. This step—which is
+also the key technical contribution of the paper— allows us to use any CHC solver for hyperproperty
+verification, and benefit from current and future developments in this lively area of research. We
+emphasize that the transformation to CHCs is surprising since it allows us to overcome a seemingly
+unavoidable obstacle: a disjunction of atomic formulas involving unknown predicates, which arises
+from the encoding of a choice between different alignment and witness options.
+We implemented the reduction of ∀∗∃∗-hyperproperty verification to CHC-SAT in a tool called
+HyHorn, on top of Z3 [de Moura and Bjørner 2008], using Spacer [Gurfinkel 2022] as a CHC solver.
+Our results show that HyHorn is very efficient in verifying ∀∗∃∗-hyperproperties, outperforming
+the state-of-the-art [Beutner and Finkbeiner 2022b; Shemer et al. 2019; Unno et al. 2021] by orders
+of magnitude.
+Our main contributions are:
+• We develop a satisfiability-preserving transformation of first-order formulas of a certain form
+to CHCs. The transformation is accompanied by a bi-directional translation of solutions.
+• We apply the transformation to obtain, for the first time, a sound and complete reduction from
+verification of ∀∗∃∗-OHyperLTL (w.r.t. a game semantics) to CHC-SAT. The reduction captures
+searching for an alignment, an ∃∗-witness function and an inductive invariant simultaneously.
+It is applicable to infinite-state transition systems, with the caveat that their branching degree
+needs to be finite (bounded by a constant) if the hyperproperty includes ∃∗ quantification.
+• To handle ∃∗ in the presence of unbounded nondeterminism, we incorporate into the CHC
+encoding a sound abstraction based on a set of underapproximations (“restrictions”).
+• We implement a tool, HyHorn, that constructs CHCs for ∀∗∃∗-OHyperLTL specifications, and
+solves them using Spacer. In most cases, HyHorn discovers the solution completely automati-
+cally, while in some, it uses predicate abstraction, based on user-provided predicates.

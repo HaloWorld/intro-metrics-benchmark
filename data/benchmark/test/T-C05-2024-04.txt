@@ -1,0 +1,92 @@
+Introduction
+Recommender systems have been widely applied in many fields nowadays, pro-
+viding personalized item lists to users. Typically, recommender systems model
+∗Corresponding author.
+†Code is available at https://github.com/Linan2018/VM-Rec.
+APWeb-WAIM 2024, LNCS 14962, pp. 209–224, 2024. https://doi.org/10.
+1007/978-981-97-7235-3_14
+6
+User embedding
+Initial interaction: item No. 5403.
+5
+4
+3
+2
+1
+0
+0
+1
+2
+3
+Number of initial interactions
+User embedding
+Initial interaction: item No. 7127.
+(a) Visualization of pre-trained
+(b) The mean distances (in-cluster) corresponding
+warm user embeddings using T-
+to varying numbers of initial interactions from 0
+SNE[17].
+to 3 are 1.74, 1.05, 0.56, and 0.49, respectively.
+Fig. 1: Exploration of the distribution of embeddings using the BPR model on
+the Ali Display Ad Click dataset.
+user interaction information into the user’s ID embedding, which is highly benefi-
+cial for personalization[7,35]. However, models struggle to form embeddings that
+sufficiently reflect user preferences when there are insufficient interactions[33,34].
+In recent years, the cold-start problem has received widespread attention.
+Many models rely on auxiliary information[26,39], which is easily obtained on
+the item side due to the rich descriptions or modal information associated with
+items. However, obtaining high-quality profiles (such as age, gender, and occu-
+pation) of users poses a challenge for privacy concerns, and makes it difficult to
+apply in practice for cold-start user recommendation. In addition, many models
+necessitate the joint updating of parameters in the original recommender model.
+The deployment cost of such models in large-scale industrial recommender sys-
+tems is relatively high, and altering the parameters of the recommender model
+is prone to lead to a seesaw phenomenon[3], thereby affecting the effectiveness
+of recommendations.
+To address the aforementioned issues, our approach is built upon the follow-
+ing two concepts: 1) It is a remarkable fact that a considerable number of existing
+users were also cold-start users initially, and we can obtain both their initial in-
+teractions and sufficiently expressive embeddings through a well-trained general
+recommender model. 2) We observed that when existing users’ initial interactions
+are consistent, the resulting learned embeddings exhibit similarity or clustering
+characteristics, as illustrated in Figure 1a. Furthermore, by calculating the aver-
+age distance between an embedding and other embeddings within its designated
+cluster (where users with the same initial interactions are grouped into clusters,
+each requiring a minimum of two distinct embeddings), we observe that a greater
+number of initial interactions, indicative of finer cluster divisions, results in re-
+duced average distances, as illustrated in Figure 1b. When the number of initial
+interactions is 0, all embeddings belong to the same cluster; however, with the
+initiation of cluster formation, a significant reduction in the average distance
+among the embeddings becomes evident. This finding aligns with our intuitive
+expectations, and thus, we can conclude that users’ initial interactions to some
+extent reveal the approximate distribution of their embeddings. Hence, we can
+align the initial interactions and embeddings by utilizing the initial interactions
+to predict embeddings that reflect stable interests.
+To achieve this goal, we propose a personalized Variational Mapping ap-
+proach for user cold-start Recommendation (VM-Rec), which generates a per-
+sonalized mapping function based on a cold-start user’s initial interactions to
+predict the embedding. We recognize that there are two difficulties in modeling
+a personalized mapping function: 1) it is difficult to characterize the parameter
+distribution of the mapping function; and 2) the mapping function is susceptible
+to noise when there are few initial interactions to reflect the user’s interests[32].
+To address these issues, we introduce a variational distribution that closely ap-
+proximates the true parameter distribution to generate the parameters of the
+personalized mapping function, rather than directly learning the parameter val-
+ues. Furthermore, given the vast number of existing users, not all embeddings
+prove efficacious for specific cold-start user. For the sake of computational effi-
+ciency and interpretability, the mapping function is modeled as a sparse linear
+model, where each parameter characterizes the degree of association between
+each existing warm user and the cold-start user. Each embedding of an exist-
+ing warm user is treated as a separate input feature, and the mapping function
+is used to predict the embedding of the cold-start user. The predicted embed-
+dings are not generated through optimization steps, which circumvents the issue
+where using limited interaction samples fails to update initial user embeddings
+into embeddings with strong expressivity.
+The main contributions of this work are summarized as follows:
+1. We introduce a novel approach, VM-Rec, designed to generate expressive
+cold-start user embeddings without the need for auxiliary content information.
+2. VM-Rec is applicable to off-the-shelf recommendation, adaptable to vari-
+ous recommender models, and does not require fine-tuning the base model.
+3. We evaluate VM-Rec based on different recommender models and exper-
+imental results demonstrate its effectiveness in alleviating the user cold-start
+problem compared to other approaches on three real-world datasets.

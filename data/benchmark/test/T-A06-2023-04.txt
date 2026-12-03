@@ -1,0 +1,48 @@
+Introduction
+Communication protocols are key components in many safety and operation
+critical systems, making them prime targets for formal verification. Unfortu-
+nately, most verification problems for such protocols (e.g. deadlock freedom)
+are undecidable [10]. To make verification computationally tractable, several re-
+strictions have been proposed [2,3,9,13,30,40]. In particular, multiparty session
+types (MSTs) [22] have garnered a lot of attention in recent years (see, e.g.,
+the survey by Ancona et al. [5]). In the MST setting, a protocol is specified
+as a global type, which describes the desired interactions of all roles involved
+in the protocol. Local implementations describe behaviors for each individual
+role. The implementability problem for a global type asks whether there exists
+a collection of local implementations whose composite behavior when viewed
+∗equal contribution
+†corresponding author
+as a communicating state machine (CSM) matches that of the global type and
+is deadlock-free. The synthesis problem is to compute such an implementation
+from an implementable global type.
+MST-based approaches typically solve synthesis and implementability simul-
+taneously via an efficient syntactic projection operator [17,22,31,39]. Abstractly,
+a projection operator is a partial map from global types to collections of imple-
+mentations. A projection operator proj is sound when every global type G in its
+domain is implemented by proj(G), and complete when every implementable
+global type is in its domain. Existing practical projection operators for MSTs are
+all incomplete (or unsound). Recently, the implementability problem was shown
+to be decidable for a class of MSTs via a reduction to safe realizability of glob-
+ally cooperative high-level message sequence charts (HMSCs) [36]. In principle,
+this result yields a complete and sound projection operator for the considered
+class. However, this operator would not be practical. In particular, the proposed
+implementability check is in EXPSPACE.
+Contributions. In this paper, we present the first practical sound and complete
+projection operator for general MSTs. The synthesis problem for implementable
+global types is conceptually easy [36] – the challenge lies in determining whether
+a global type is implementable. We thus separate synthesis from checking imple-
+mentability. We first use a standard automata-theoretic construction to obtain
+a candidate implementation for a potentially non-implementable global type.
+However, unlike [36], we then verify the correctness of this implementation di-
+rectly using efficiently checkable conditions derived from the global type. When
+a global type is not implementable, our constructive completeness proof provides
+a counterexample trace.
+The resulting projection operator yields a PSPACE decision procedure for
+implementability.§ This result both generalizes and tightens the decidability and
+complexity results obtained in [36].
+We evaluate a prototype of our projection algorithm on benchmarks taken
+from the literature. Our prototype benefits from both the efficiency of existing
+lightweight but incomplete syntactic projection operators [17,22,31,39], and the
+generality of heavyweight automata-based model checking techniques [26,33]: it
+handles protocols rejected by previous practical approaches while preserving the
+efficiency that makes MST-based techniques so attractive.

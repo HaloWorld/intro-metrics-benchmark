@@ -1,0 +1,166 @@
+Introduction
+Complex and interacting Multi-Agent Systems (MAS) of-
+ten face different kinds of uncertainty. One of the sources
+of uncertainty is the inability to completely observe the cur-
+rent local situation (e.g., whether there is public transport
+available to the target destination). On the other hand, the
+occurrence of many natural events and the future behaviour
+of other agents, while it cannot be known with certainty, can
+be measured based on experiments or past observations. For
+instance, while we cannot know if the bus is going to ar-
+rive on time, we may have observed that this happens 0.7%
+of the time. Clearly, intelligent autonomous agents need to
+consider both the imperfect information about the local state
+and the likelihood of stochastic events when making strate-
+gic decisions and plans.
+To see this, consider, for instance, the problem of online
+mechanisms, which are preference aggregation games in dy-
+namic environments with multiple agents and private infor-
+mation. Many multi-agent problems are inherently dynamic
+rather than static. Practical examples include the problem of
+allocating computational resources (bandwidth, CPU, etc.)
+to processes arriving over time, selling items to a possibly
+changing group of buyers with uncertainty about the future
+supply, and selecting employees from a dynamically chang-
+ing list of candidates (Nisan et al., 2007).
+Probabilistic model-checking is a technique for the formal
+and automated analysis of probabilistic systems that can be
+modeled by stochastic state-transition models (Clarke et al.,
+2018a).
+Its aim is to establish the correctness of such
+systems against probabilistic speciﬁcations, which may de-
+scribe, e.g., the probability of an unsafe event to occur, or the
+ability of a coalition to ensure the completeness of a task.
+Logic-based approaches have been widely and suc-
+cessfully applied for probabilistic veriﬁcation of MAS.
+For instance, probabilistic model-checking techniques have
+been used for veriﬁcation of preference aggregation
+mechanisms (Mittelmann et al., 2023), negotiation games
+(Ballarini, Fisher, and Wooldridge, 2009), team formation
+protocols (Chen et al., 2011), and stochastic behaviors
+in dispersion games (Hao et al., 2012), to name a few.
+Gutierrez et al. (2021) investigates the problem of deciding
+whether the probability of satisfying a given temporal for-
+mula in a concurrent stochastic game is 1 or greater than
+0. Kwiatkowska et al. (2022) details how veriﬁcation tech-
+niques can be developed and implemented for concurrent
+stochastic games.
+In this paper, we consider logics for reasoning about
+strategic abilities while taking into account both incomplete
+information and probabilistic behaviors of the environment
+and agents.
+We study the Probabilistic Alternating-time
+Temporal Logics PATL and PATL∗ (Chen and Lu, 2007;
+Hao et al., 2012) under imperfect information (II) for a clas-
+sic type of agents (Fagin et al., 2004) called imperfect-recall
+(that is, agents who use memoryless strategies, also called
+Markovian strategies or policies). Model checking PATL∗
+under II for agents with perfect-recall (who uses memoryful
+strategies) is known to be undecidable in general even for
+the fragment with a single-player (Hao et al., 2012). We in-
+troduce and motivate the problem of strategic reasoning un-
+der combined types of uncertainty and memoryless agents.
+We then provide results on the model-checking complexity
+for PATL with memoryless deterministic strategies for the
+coalition and point directions to challenging open questions.
+Related Work.
+Recently, much work has been done on
+logics for strategic reasoning in Multi-Agent Systems, start-
+ing from the pioneering work on Alternating-time Temporal
+Logics ATL and ATL∗ (Alur, Henzinger, and Kupferman,
+2002).
+These
+logics
+enable
+reasoning
+about
+the
+strategic abilities of agents in a cooperative or com-
+ATL
+petitive system.
+has been extended in vari-
+ous directions, considering for instance strategy con-
+texts (Laroussinie and Markey, 2015) or adding imper-
+fect information
+(Jamroga and Bulling, 2011).
+Strat-
+egy Logic (SL) (Chatterjee, Henzinger, and Piterman, 2010;
+Mogavero et al., 2014) extends ATL to treat strategies as
+ﬁrst-order variables.
+Contexts
+of
+imperfect
+information
+have
+been
+ex-
+tensively considered in the literature on formal ver-
+iﬁcation
+(see,
+for
+instance,
+(Dima and Tiplea,
+2011;
+Kupferman and Vardi, 2000; Jamroga and ˚Agotnes, 2007;
+Reif, 1984; Bulling and Jamroga, 2014; Berthon et al.,
+2021;
+Belardinelli et al.,
+2020;
+Berwanger and Doyen,
+2008)).
+Generally, imperfect information in MAS en-
+tails higher complexity, which may be even undecidable
+when considered in the context of memoryful strate-
+gies (Dima and Tiplea, 2011).
+In order to retrieve a
+decidable model-checking problem, it is interesting to
+study
+imperfect
+information
+MAS
+with
+memoryless
+agents (Cerm´ak et al., 2018).
+Several works consider the veriﬁcation of systems against
+speciﬁcations given in probabilistic logics.
+In particu-
+lar, Wan, Bentahar, and Hamza (2013) study the model-
+checking problem for Probabilistic Epistemic Computa-
+tional Tree Logic with semantics based on probabilistic in-
+terpreted systems. In the context of MAS, (Huang and Luo,
+2013) studies an ATL-like logic for stochastic MAS in a set-
+ting in which agents play deterministic strategies and have
+probabilistic knowledge about the system. (Fu et al., 2018)
+shows model-checking an epistemic logic with temporal op-
+erators under strategies that depend only on agents’ obser-
+vation history is undecidable.
+Chen and Lu (2007) propose model-checking algorithms
+for Probabilistic ATL in the perfect information setting.
+Perfect information was also considered with speciﬁcation
+in Probabilistic Alternating-Time µ-Calculus (Song et al.,
+2019)
+and
+Probabilistic
+Strategy
+Logic
+Aminof et al.
+(2019).
+ATL-based probabilistic logics were also con-
+sidered for the veriﬁcation of unbounded parameter-
+ized MAS (Lomuscio and Pirovano, 2020), for resource-
+bounded MAS (Nguyen and Rakib, 2019), and under as-
+sumptions over opponents’ strategies (Bulling and Jamroga,
+2009).
+The closest related work is (Huang, Su, and Zhang,
+2012), which considers the logic PATL∗ under incomplete
+information and synchronous perfect recall. The complexity
+results show that the model-checking problem is in general
+undecidable even for the single-agent fragment of the logic.
+Also related are the works in (Gripon and Serre, 2009;
+Doyen and Raskin, 2011; Carayol, L¨oding, and Serre, 2018;
+Doyen, 2022), which consider algorithmic solutions for
+computing the existence of winning strategies and winning
+distributions for two-player stochastic games with imperfect
+information. Finally, Gurov, Goranko, and Lundberg (2022)
+investigate the problem of strategy synthesis for knowledge-
+based strategies against a non-deterministic environment.

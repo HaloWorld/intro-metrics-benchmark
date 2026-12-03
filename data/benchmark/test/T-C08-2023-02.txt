@@ -1,0 +1,120 @@
+Introduction
+Video semantic segmentation (VSS) is to assign per-pixel semantic categories to each frame
+of a video. As a fundamental task of scene understanding, VSS has significant implications
+* Corresponding author.
+Figure 1:
+In VSPW, each frame/video
+has about 8 categories on average.
+This
+Previous models
+THE-Mask
+(Ours)
+Object 1
+Object 2
+means only 8 out of 100 queries in previ-
+ous mask-classification-based models (e.g.,
+Video
+Frame
+Mask2Former [13]) can be matched to train
+40
+2500
+effectively in one iteration, which limits
+30
+2000
+fully utilizing the expression ability of all
+1500
+20
+queries. By contrast, our THE-Mask can in-
+1000
+10
+500
+volve 2× matched queries with rich seman-
+0
+0
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+tic hierarchy for better performance.
+Number of Categories
+for wide applications such as image editing [25], autonomous driving [20], and medical
+diagnosing [83]. Besides, the recent release of the large-scale dataset VSPW [52], with its
+higher annotated frame rate, has further spurred advancements in VSS.
+VSS can be seen as extending image semantic segmentation to the video domain. Unlike
+images, videos contain crucial temporal semantic information, which helps segment objects
+despite their motion blur and occlusions across frames. Therefore, simply applying image-
+level segmentation models [29, 39] to videos yields suboptimal performance. Several meth-
+ods [40, 57, 79] adapt frame-wise predictions for high temporal consistency, while others use
+per-clip approaches [21, 52, 62, 72] trained with video clips to aggregate temporal features.
+Despite these efforts, VSS has been mainly treated as a per-pixel classification task. How-
+ever, recent works [12, 13, 41] show that mask-classification architecture, commonly used
+in instance segmentation, can also achieve satisfactory results for semantic segmentation.
+For example, Mask2Former [13] follows DETR [4] to learn object-centric representations as
+queries that are transformed into final image segments. These representations [4, 47] have
+shown their effectiveness in capturing object features for image input. The insight inspires
+us to further explore the potential of mask-based approaches for the VSS task.
+In this work, we rethink the application of the mask classification paradigm in VSS.
+This paradigm predicts for each learned object query a pair of a binary mask and a class
+distribution. The final segmentations are aggregated from all predicted pairs. By default,
+the number of object queries is usually set to be a large number (e.g., 100 in [13]). During
+training, most existing methods [4, 12, 13, 41] adopt a one-to-one bipartite matching, i.e.,
+Hungarian matching [38], to assign the best-fit predicted pair to each ground truth pair. Re-
+garding the loss, the matched predicted pairs are optimized with the ground truths, while the
+unmatched pairs are forced to predict the artificial “no-object” category. In such a manner,
+only matched queries can be trained effectively while unmatched queries receive meaning-
+less updates. However, as shown in Fig. 1, in the benchmark VSPW dataset, only about 8%
+queries can be matched on average to receive informative gradient updates for each train-
+ing sample. This hinders fully utilizing the representation ability of all queries and harms
+performance. Given this observation, one question emerges: is there a simple method to in-
+volve more queries during training without losing their own object representation abilities?
+Besides, to leverage the temporal consistency in the frame domain, the second question nat-
+urally raises: How to effectively model the temporal interactions in the mask-classification-
+based paradigm?
+To address the above questions, we propose a novel framework, termed THE-Mask, for
+VSS. For the first question, we introduce a two-round matching mechanism to bind more
+queries with ground truths, yielding a more-to-one matching manner for VSS. To support
+this paradigm, we propose a hierarchical loss which enables each query to learn its specific
+non-overlapping object representation. This increases the expression variety of matched ob-
+ject queries and results in hierarchical queries with rich semantics at different levels. These
+complementary queries contribute to the final segments from both primary and secondary
+views, leading to improved performance. For the second question, we propose a lightweight
+Temporal Aggregation Decoder (TAD) that utilizes two sets of queries, i.e., video-level
+and image-level, to explicitly model image-video relationships and learn temporal infor-
+mation, optimizing the interactions between queries and multiple frames. TAD effectively
+avoids hard long attention sequences while adding only 3.2M parameters over the baseline
+counterpart.
+We evaluate THE-Mask against the state-of-the-art methods on the most challenging
+VSS dataset VSPW [52]. Our THE-Mask trained on 4-frame clips (t = 4) achieves the state-
+of-the-art result of 49.1% mIoU (MiT-B2 [71] as Backbone), surpassing the prior method
+MRCFA [63] by 3.8% mIoU. Compared to our baseline [13], our method achieves a 0.9%
+absolute gain in mIoU (t = 1) without any extra inference cost and further achieves better
+performance with longer clips. We also perform a detailed ablation study to validate the
+effectiveness of our approach. Our experiments demonstrate the efficacy of THE-Mask and
+highlight the potential of mask-classification models for the VSS task. We believe that our
+model is an effective baseline for future VSS research. In summary, the contributions of
+THE-Mask are as follows:
+• Our THE-Mask is the first of its kind to introduce hierarchy into object queries in the
+mask-classification-based paradigm. The parameter-free hierarchical design enriches
+the expression ability of queries and improves the performance without any extra in-
+ference cost.
+• To leverage the temporal clues in the video setting, we propose a temporal aggre-
+gation decoder to effectively model cross-frame interactions while fitting seamlessly
+into the mask-classification paradigm. THE-Mask achieves the new state-of-the-art
+performance on the VSPW benchmark.

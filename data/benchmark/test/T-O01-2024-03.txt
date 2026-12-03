@@ -1,0 +1,94 @@
+I. INTRODUCTION
+In the rapidly changing realm of digital communication,
+efficient data transmission remains a critical challenge, par-
+ticularly in situations where bandwidth is limited. This paper
+presents a novel approach to address this issue, utilizing
+transformer-aided semantic communication. A key aspect of
+our methodology is to tackle the bandwidth limitations posed
+by constrained communication channels. In numerous practical
+applications, bandwidth for data transmission is frequently
+limited, highlighting the necessity for effective data compres-
+sion methods. Our approach is grounded in the principles of
+semantic communication, focusing not just on the transmission
+of raw data but more on conveying its underlying meaning
+or semantics. For example, in holographic telepresence [1],
+communication typically demands significant bandwidth to
+encode the data gathered from multiple sources. However,
+when faced with bandwidth limitations, our goal shifts towards
+transmitting only the crucial elements of the holographic con-
+tent, such as key points, that allow the receiver to accurately
+reconstruct the desired aspects of the objects. This method
+not only preserves the integrity of the communication but also
+optimizes the use of available bandwidth.
+We propose a framework to enhance the preservation of
+semantic information during communication processes using
+Fig. 1. Transformer-aided semantic communication framework.
+a vision transformer. We specifically use the attention mecha-
+nism within transformers to generate an attention mask. This
+mask is crucial in enhancing semantic communication by con-
+centrating attention on significant image segments, especially
+those crucial for identifying key objects for inference tasks,
+during the reconstruction phase. Furthermore, our framework
+promotes efficient bandwidth utilization by encoding different
+parts of an image in accordance with their semantic infor-
+mation content. This approach can be further simplified by
+selectively encoding the most important parts of an image.
+Several studies [2]–[4] have introduced end-to-end commu-
+nication systems aimed at achieving semantic communication.
+These systems focus on reconstructing the image at the
+receiver side while ensuring the retention of semantic infor-
+mation during the encoding process. Typically, this approach
+incorporates a semantic classifier on the receiver side during
+training, guiding the encoded data to preserve critical elements
+of the image for analytical purposes. However, this method
+faces a limitation due to the encoder’s static size, which cannot
+adapt to fluctuating bandwidth conditions. Moreover, encoding
+the entire dataset into a fixed-size format complicates the task
+of highlighting the most crucial segments of the original data.
+To overcome this challenge, the authors in [5] introduce a
+macroblock-wise quantization method. This approach allows
+for encoding the original data at the macroblock level, tailored
+to their significance as determined by the receiver’s analysis.
+Nonetheless, this method necessitates an advanced deep learn-
+ing (DL) module capable of deciding the optimal encoding
+quality for each macroblock.
+Transformers, as introduced by [6], revolutionize data en-
+coding by leveraging the interconnections within different sec-
+tions of the input. The effectiveness of transformers primarily
+stems from their attention unit, which assigns attention scores
+to various parts of the input, highlighting their relevance to the
+Fig. 2. System model for transformer-aided semantic communication.
+intended task. In this work, we focus on image data and utilize
+the vision transformer (ViT) as introduced in [7]. Previous
+studies [8]–[10] have explored using transformers for semantic
+communication. For instance, [9] employs a transformer to cre-
+ate a unified model that encodes multimodal data for various
+tasks. [10] introduces an end-to-end framework for wireless
+image transmission, utilizing transformers to harness the se-
+mantics of the source image and feedback signals received
+in each interaction to generate coded symbols effectively.
+However, to the best of our knowledge, prior studies have not
+explored the use of transformers to design efficient semantic
+communications under limited channel bandwidth constraints.
+The transformer’s attention unit excels at evaluating rela-
+tionships, both among the patches themselves and between
+each patch and the specific task the transformer is trained to
+perform. For example, in classification tasks, the attention unit
+assesses the interdependency among patches during training.
+Additionally, it evaluates the contribution of each patch to-
+wards accurately predicting the image’s class, thereby deter-
+mining the relevance of each segment in achieving the task’s
+objective. In this paper, we leverage the capability of the atten-
+tion module within the vision transformer encoder to introduce
+a framework that effectively compresses encoded data, as
+illustrated in Fig. 1. Our approach focuses on transmitting only
+the most informative patches to the receiver, which are capable
+of contributing meaningfully towards achieving a specific ob-
+jective, such as classification. This method not only conserves
+bandwidth but also enhances the efficiency and effectiveness of
+the data analysis process on the receiver’s end. We evaluate the
+effectiveness of our framework in terms of reconstruction and
+accuracy on the real-world dataset, TinyImageNet [11], across
+various compression rates (r = 0.25, 0.5, 0.75, 1). The results
+demonstrate our framework’s capacity to preserve semantic
+information effectively for different compression rates.

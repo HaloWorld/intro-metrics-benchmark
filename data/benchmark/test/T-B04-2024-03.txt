@@ -1,0 +1,158 @@
+Introduction
+Many programming languages, especially object-oriented ones, support information hiding,
+i.e., regulating from which positions in a program a declaration can be accessed. Information
+hiding is used to enforce invariants of particular code units, implement design patterns (e.g.
+the singleton pattern), improve modularization, limit public APIs to offer guidance to library
+users and guarantee forward compatibility. Support for information hiding is usually provided
+using access modifier keywords1 (access modifiers for short), such as public, protected,
+internal and private. Each of these corresponds with a particular accessibility policy that
+is validated by the type checker.
+Although recent research has not paid much attention to access modifiers, there are still
+good reasons to study their semantics. First, understanding access modifiers is required to
+implement (alternative) compilers and editor services correctly. In particular, disregarding
+accessibility may result in incorrect name binding, and hence incorrect program behavior.
+Second, formalizing access modifiers enables reasoning about the meaning of programs.
+1 Other common names include “access specifier” or “visibility modifier”.
+© Aron Zwaan and Casper Bach Poulsen;
+t
+s
+A
+v
+t
+s
+E
+v
+a
+licensed under Creative Commons License CC-BY 4.0
+38th European Conference on Object-Oriented Programming (ECOOP 2024).
+ECOOP
+ECOOP
+Editors: Jonathan Aldrich and Guido Salvaneschi; Article No. 47; pp. 47:1–47:29
+V
+t
+i
+a
+l
+.
+o
+n
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+package p1;
+package p;
+package p;
+int x;
+protected
+int x;
+private
+int x = 0;
+}
+}
+protected
+int y = 1
+}
+package p2;
+class B extends A {
+class B {
+class B extends p1.A { }
+private
+int x;
+int x = 3;
+}
+int y = 4;
+package p1;
+class C extends A {
+class C extends p2.B {
+class C extends B {
+int z = x + y
+int y = x;
+int y = x;
+}
+}
+}
+}
+(a) Inheritance through Packages.
+(b) Inaccessible or Shadowed?
+(c) Accessibility and Shadowing.
+Figure 1 Examples of intricate Access Modifier semantics. Classes are assumed to be public.
+Finally, program transformation tools, such as automated refactorings, must handle the
+semantics of accessibility correctly. This is especially relevant for research on large-scale
+automated transformations, aimed at dealing with large (legacy) codebases. It is often
+infeasible to check transformations performed with such tools manually. Thus, the correctness
+of these transformations must be guaranteed through other means.
+The meaning of access modifiers can be intricate in corner cases. We illustrate that using
+the examples in Figure 1. In Figure 1a, there is an inheritance chain, where class C extends
+class B, which itself extends A. Classes A and C reside in package p1, while B is in p2. Class A
+defines a package-accessible field x, which is accessed in C. The question here is whether
+that access is actually allowed. One could reason that it is correct, as the access occurs in
+the same package as the declaration, so a package-level declaration should be visible. On
+the other hand, one could consider x not inherited by B [11, §8.2], and thus not inherited
+by C either. In fact, the Java language designers chose the second option, rejecting this
+program [23, §4.2]. Using ((A) this).x is accepted however.
+Something similar happens in Figure 1b. Here, one can consider the reference x in class C
+to be invalid, as the field in class B is inaccessible. Alternatively, under the assumption
+that B.x is out of scope, the reference can be valid, pointing to A.x. In this case, Java
+checks accessibility after shadowing, so this program is again rejected. However, in Figure 1c,
+accessibility does influence the binding. The reference x binds to the field of the enclosing
+class B, as the field inherited from class A is inaccessible. However, reference y binds to the
+field inherited from A. Thus, in this case, the accessibility of the inherited fields determines
+the resolution of x and y; i.e., accessibility is checked before shadowing. This shows that
+specifying accessibility is essential to defining the name binding of a language correctly.
+Unintuitive semantics of accessibility occurs in non-object-oriented languages as well.
+For example, the accessibility scheme of Agda seems simple: definitions are either public or
+module-private, and imported definitions can be re-exported. However, issue #54612 reports
+that re-exports in a private block are still exposed to the outside world. While this intuitively
+seems wrong to most commenters, an argument is made that this is actually the intended
+behavior. The discussion stalls shortly after a remark that talking about intended behavior
+is “meaningless without a specification”.
+2 https://github.com/agda/agda/issues/5461
+These examples show that the meaning of access modifiers is not always obvious. Hence,
+language designers should define their semantics unambiguously. Ideally, that is done through
+specifications containing inference rules. Inference rules allow unambiguous interpretation of
+the meaning of programming language constructs, including name binding. However, perhaps
+surprisingly, a general model for defining access modifiers has never been proposed.
+Perhaps closest is the work of Steimann and Thies [25] (later incorporated in the JRRT
+refactoring tool [23]). They propose a constraint-based approach to automating refactorings
+in Java, by collecting and solving accessibility constraints. These constraints are generated
+using constraint generation rules, which cover the access rules the Java compiler enforces. By
+solving these constraints, changes in accessibility implied by the refactoring can be inferred,
+yielding type- and behavior-preserving refactorings.
+Steimann and Thies’ work solves the problem of making refactorings in Java sound
+regarding accessibility. However, it does not yet give a high-level explanation of the meaning
+of access modifiers. This is partly because the constraint generation rules need several
+low-level details to catch some intricate corner cases, but also because the function that
+computes the minimal required accessibility level is not given, as it was “unpleasant to
+specify” and “of no theoretical interest” [25, §5.2]. Therefore, their work cannot easily be
+adapted to a different language or a different application (e.g., a type checker).
+To advance the state of the art, we pursue the following goals:
+Explain the meaning of access modifiers.
+Explain the (subtle) differences between access modifiers in different languages.
+Provide a framework for experimenting with feature combinations that do not (yet) exist
+in other languages.
+To this end, we do not fully formalize one particular language, but rather define a toy
+language that incorporates and combines a large number of accessibility features. To abstract
+over low-level name resolution details, we use scope graphs [18, 27, 22, 38]. In this paper,
+we demonstrate this is a natural fit, because accessibility can be expressed as a predicate
+over paths in a scope graph. The specification is written in the logic language Statix [27, 22],
+which has a well-defined declarative semantics and also supports generating executable
+type-checkers automatically.
+We compare these executable type checkers with reference compilers of Java, C#, and
+Rust, showing that we accurately captured the semantics of access modifiers in some real-
+world languages. Moreover, using Statix/scope graphs as a basis for (language-parametric)
+refactorings is an active topic of research [16, 29, 15, 3]. We envision that this will provide
+accessibility-aware refactorings similar to Steimann et al., without requiring significant
+additional effort. This is substantiated by the fact that Statix-based code completion [19]
+proposes an access modifier if and only if it would not cause accessibility errors elsewhere in
+the program.
+In summary, the contributions of this paper are as follows:
+We provide a systematic classification of accessibility features (Section 2);
+we apply our taxonomy to Java, C++, C#, Rust, and Eiffel (Section 2);
+we present a specification of (various versions of) accessibility on modules (Section 5),
+subclasses (Section 6), and their conjunctive and disjunctive combination (Section 7);
+we extend our specification with accessibility-restricting inheritance (Section 8);
+we prove some theorems about our model, showing it is well-behaved (Section 9); and
+we implement our specification in Statix, and compare it with the standard compilers of
+Java, C#, and Rust. Moreover, we show access modifiers can be synthesized accurately
+using Statix-based Code Completion [19] (Section 10).
+This paper comes with an artifact that allows reproducing the evaluation [35], and appendices
+containing a full specification of the access modifiers and proofs of the stated theorems [36].

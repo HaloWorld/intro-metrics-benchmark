@@ -1,0 +1,97 @@
+INTRODUCTION
+Public sector agencies have long used data as the basic building
+blocks to drive welfare policies, using data to identify the types
+of clients they serve and providing services to specific popula-
+tion subgroups that are deemed ‘deserving’ of scarce social as-
+sistance resources through evidence-based, defensible decision-
+making [24, 36, 37, 55, 59, 68, 83]. The role of data has become
+increasingly critical as more agencies are moving from categorical
+prioritization approaches which allocate services based on eligibil-
+ity criteria to algorithmic prioritization approaches using artificial
+intelligence (AI) decision-support tools [37, 82]. In fact, AI systems’
+failures, validity concerns, and unfair outcomes to downstream
+users are often attributed to issues around data representativeness,
+quality, and completeness [79, 80, 101]. And yet, despite data’s
+touted importance, AI developers consistently under-value data
+work by making assumptions about the data-generating process and
+validating models using goodness-of-fit metrics that are removed
+from the situatedness of the domain [79, 82, 90].
+In this paper, we examine the data practices of frontline staff
+within a large homelessness support system in a major Canadian
+city, Toronto, Canada. Over the last two decades, North American
+governments have mandated the implementation of coordinated
+data-driven approaches to streamline support services to people
+who are at risk of or are experiencing homelessness (also known
+as “coordinated systems”) [21, 69, 76]. Moreover, following ex-
+plosive interest in AI, cities and states in Canada and the US are
+increasingly turning to data and AI to track clients and predict their
+risk of experiencing homelessness [40, 46, 51, 81, 108]. As a notable
+example, in the US, the state of California recently issued an open
+call to developers to submit proposals on how generative AI can be
+used to combat the homelessness crisis [67]. Moreover, in Canada,
+Ottawa and London are turning to AI to predict chronic homeless-
+ness [40, 108]. In line with these trends, the SIGCHI community
+has also made significant strides to study applications of data and
+AI in homelessness. Kuo et al. [50] elicited stakeholder perceptions
+around housing prioritization AI tools, Showkat et al. [93] examined
+values in algorithms for homelessness [93], and Moon and Guha
+[62] unpacked the technical underpinnings of these tools. Through
+these works, researchers have raised concerns about these tools’ va-
+lidity and use of decontextualized, easy-to-quantify administrative
+data. Furthermore, Slota et al. [97] and Karusala et al. [42] highlight
+the critical need to understand frontline workers’ data practices
+because value tensions arising from data work significantly impact
+the accuracy and consistency of client data public agencies collect.
+Motivated by the growing adoption of AI tools in homelessness
+and the critical role of data, our study builds on prior studies on
+stakeholders’ reported homelessness data practices [42, 97]. In our
+work, we take a systems-approach [58, 84] to study interconnected
+frontline worker data practices through interviews and observa-
+tions. In close partnership with the City of Toronto that experiences
+great demand for shelter and housing services, we conducted an in-
+depth ethnographic case study to understand how workers engage
+in differential data practices at different critical points of the home-
+lessness system [1]. Over 3 months, we conducted semi-structured
+interviews with 31 staff, and observed 21 staff for around 60 hours
+at 8 different service provider groups within the City to unpack
+reported data practices of frontline workers and observe their not-
+vocalized data work. Through this work, we sought to uncover
+how interactions between organizational data requirements, re-
+source constraints, and (at times) resistance from clients shape how
+frontline staff collect homelessness client data and its greater rami-
+fications on AI research for homelessness. Our study thus asks the
+following research questions:
+• RQ1: How do public homelessness systems collect client infor-
+mation?
+• RQ2: How do public homelessness systems use data to support
+clients through the homelessness system?
+• RQ3: How can HCI researchers support data-driven homeless
+support systems and frontline staff?
+This paper makes the below unique research contributions:
+• We take a systems-approach [58, 84] to investigate how front-
+line staff engage in differential data practices across differ-
+ent service providers within the homelessness system. We
+highlight how homelessness system’s data practices provide
+standardized processes for workers to navigate uncertainty
+and provide care to clients, but technological, spatial, and
+staffing-related factors can constrain intended data practices
+across service provider sites.
+• We showcase how workers engage in heuristic decision-
+making, navigating different and, at times, conflicting care-
+driven data collection objectives to help clients access critical
+services they need.
+• We illustrate how worker’s heuristic decision-making result
+in data practices that provide care [61] for clients but also
+complicates how AI developers can use homelessness data
+for model building.
+• We reveal how holistic client needs assessments can be imple-
+mented in the public sector, signaling how HCI researchers
+can shift away from predictive risk models for homelessness
+[46, 50, 103]. We also surface current limitations to imple-
+menting this holistic approach.
+This work responds to calls within SIGCHI research to investi-
+gate the data practices of high-stakes sociotechnical systems where
+the deployment of AI can have disproportionately negative effects
+on vulnerable communities [62, 82, 93]. In the next section, we pro-
+vide an overview of related work that have motivated our study’s
+RQs.

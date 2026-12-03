@@ -1,0 +1,96 @@
+Introduction
+Federated Learning (FL) [28, 35] enables multiple parties
+(namely, data holders) to train a global model collaboratively
+using their sensitive datasets, without sharing their data. While
+the training data remains unseen, the shared local updates
+can inadvertently leak substantial information about the local
+sensitive data [29, 31, 46], leading to privacy concerns. At the
+same time, recent data policies such as the European Union’s
+General Data Protection Regulation (GDPR) [1] also legalize
+the safeguarding of data, including Data Protection Impact
+Assessment (DPIA). These situations underscore the pressing
+need for privacy auditing in federated learning, which has
+been widely used in sensitive domains [34, 41].
+In this work, we study the problem of auditing privacy risk
+in federated learning, from the perspective of a participating
+party. Membership inference attack (MIA) [36] is a canon-
+ical framework for assessing such privacy risks in machine
+learning and has been adopted by popular machine learning
+platforms such as TensorFlow 1. In particular, MIA ascertains
+whether a target data point was part of the training set, based
+on some metrics computed on it. Despite its comprehensive
+literature, existing MIA solutions often fall short of auditing
+∗Part of this work was done when the author was at Intel Corporation.
+1https://www.tensorflow.org/responsible_ai/privacy/
+tutorials/privacy_report
+privacy risks in federated learning. In FL, the adversary, who
+may be the server or a party, participates in the whole FL train-
+ing process and observes multiple model snapshots during
+this process. How to extract membership information from
+the (sequence of) model snapshots effectively and efficiently
+is a challenging problem that is yet unsolved.
+Most MIA solutions extract membership information from
+an isolated single model snapshot, leading to underestima-
+tion of privacy risks in FL (e.g., differentiate a member/non-
+member target point based on its loss computed on the final
+model [43]). On the other hand, an adversary in FL can ob-
+serve multiple model snapshots through which the member-
+ship information gradually leaked in the FL process. Train-
+ing a deep learning attack model to make use of all the
+observed information in FL such as the per-sample gradi-
+ent/activation/loss history [31] demands substantial computa-
+tion resources, potentially impeding FL. Such computation
+investment may also not be affordable for some parties in
+the first place. We provide a comprehensive review of the
+MIA literature in Section 3 about their limitations of privacy
+auditing in FL.
+Free training attack. To address these limitations, we present
+the free raining attack (FTA) for auditing privacy risks in fed-
+erated learning. Regarding efficiency, our solution does not
+need to train any additional complicated learning models or
+perform costly computations. It can be integrated by the par-
+ties seamlessly, without disrupting the FL process. In particu-
+lar, FTA only takes the performance metrics of the FL model,
+such as the loss of the local training/validation datasets (which
+is already computed in the performance monitoring routine),
+as the inputs and performs elementary math operations on the
+inputs, incurring very little overhead. This flexibility, in turn,
+empowers the auditing party to choose her preferred means
+of privacy protection/intervention at any time to address the
+privacy risk she is facing. This is different from the traditional
+approach of applying a universal privacy-enhancing protocol
+to all parties throughout the entire process of FL, without
+understanding the empirical privacy risks that the parties face.
+The effectiveness of our auditing algorithm relies on a
+simple but effective membership signal, called the slope sig-
+nal. The slope signal exploits the fact that the model per-
+formances for members and non-members change at differ-
+ent speeds during the training process–the performance for
+members increases more rapidly, whereas the performance of
+non-members increases at slower rates. Our FTA predicts the
+membership of a target data point based on its slope signal
+computed across multiple FL model snapshots.
+We validate the performance of our FTA on a wide spec-
+trum of settings and real-world datasets. FTA outperforms the
+efficient baselines, which are also free of training additional
+models, by a clear margin. In addition, to our surprise, FTA
+also outperforms more costly baselines that train additional
+models. For instance, on the benchmark dataset CIFAR100,
+our FTA successfully identifies 54.4% of members while mak-
+ing only an error of 1%, outperforming all other baselines,
+which at most identify 15.2% of members under the same
+error. Supported by its effectiveness and efficiency, we use
+FTA to benchmark the privacy risks in different FL settings.
+Enhanced auditing. Built upon the slope signal, we further
+enhance the performance of privacy auditing by integrating
+it with the strong centralized MIA algorithm which trains ad-
+ditional reference models [5, 42]. Such integration, however,
+is not trivial, as the parties in FL often have limited access to
+the underlying training data distributions, making it difficult
+to obtain reference models that emulate the target model well.
+To resolve this challenge, we incorporate knowledge transfer
+when training the reference models to force the closeness be-
+tween the target model and the reference model. Validated on
+real-world datasets, our enhanced attack further improves the
+effectiveness of FTA, identifying 62.6% of members while
+making only an error of 1% on the CIFAR100 dataset.

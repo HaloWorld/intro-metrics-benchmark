@@ -1,0 +1,71 @@
+Introduction
+Diversity plays an important role in optimising ﬁnite populations, e.g. in ge-
+netic algorithms [1], genetic programming (GP) [2,3] and genetic improvement
+GI [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]. In software engineering the widely
+used application of diversity is to test sets [20][21][22][23][24][25], whilst informa-
+tion theory has been applied to software robustness [26] and security [12,27]. The
+problem of lack of local gradient, or worse deceptive ﬁtness gradients [28,29] or
+even ﬁtness plateaux [30] is well known in optimisation and evolutionary com-
+puting. Lack of local gradient appears to be important in population based
+genetic improvement, with software engineering benchmarks such as the trian-
+gle program (Section 3 [31,32,33]) having search landscapes [34,35] dominated
+by large plateaus of equal ﬁtness connected by relatively few improving muta-
+tions. Although, using normalised compression distance (NCD), we investigate
+the usefulness of program source code variability as a measure to decide which
+individuals to discard and which to select for the next generation (Figure 1),
+such syntax based population diversity gives mixed results.
+Programs are strings but a high quality string diversity measure is a challeng-
+ing topic. The Rolls Royce measure of string diversity is Vitanyi’s Normalised
+Information Distance [37], which is based on Kolmogorov Complexity. Unfortu-
+nately Kolmogorov Complexity is not computable but numerous approximations
+1
+Last generation
+Current generation
+Sort by fitness
+b
+M
+2N
+Take best and M programs of median fitness
+Sort lexicographically smallest first
+Sorted
+Remove one triangle.c mutant at a time and compress b+M−1 programs
+Discard triangle.c which gave most compressed population
+M = M−1
+Repeat until fitness selected b + M = N (pop size)
+Create new population
+Mutate N/2    Crossover N − N/2
+Fig. 1.
+Incorporating Cohen and Vitani’s Normalised Compression Distance
+on Multisets (NCDm) [36] O(n2) into genetic algorithms. The GA population
+can contain duplicates (hence multiset rather than set). Each generation the
+GA selects from the current and previous generation the best (pink) and those
+of the average ﬁtness individuals (hatched) which make the population most
+diverse (i.e. hardest to compress).
+are available and these oﬀer trade oﬀs between accuracy and eﬃciency. Com-
+monly used is Cilibrasi and Vitanyi’s compression based approximation, the Nor-
+malised Compression Distance (NCD) [38,25]. At the other end of the eﬃciency
+scale is the well known but more approximate Levenshtein distance [39,40,41],
+also satisfying the metric space axioms, and in the middle is dictionary based
+compression which can be eﬃcient and produce a tight upper Kolmogorov Com-
+plexity bound for a known, ﬁnite population.
+We exploit a variant of NCD known as NCDm, or NCD for multi-sets, that
+produces a single diversity measure or “diameter” for a multi-set, such as an
+EC population [21,36]. In addition, we err on the side of eﬃcacy rather than
+eﬃciency, using Cohen and Vitanyi’s suggested quadratic-in-population-size ap-
+proximation for NCDm as well as a linear one of our own invention. When im-
+proving the execution speed of the triangle program, we ﬁnd that these diversity
+2
+measures are approximately equally useful across our GI runs. Since population
+size is a confounding variable for diversity, we study a wide range of population
+sizes from one to 1000. However run time increases quadratically and as no fur-
+ther ﬁtness improvement was found, we limit our experiments to one run per
+scenario for populations sizes 200–1000.
+Section 3 says how we use the popular software engineering triangle program
+benchmark, whilst Section 4 describes our hybrid genetic programming and GI
+Magpie system, particularly how it incorporates information based diversity into
+selection. The experiments (Section 5) and results (Section 6) are followed by a
+discussion of a 17% improved triangle program (Section 7) and our conclusions
+(Section 8). But ﬁrst the next section brieﬂy describes Cohen and Vitanyi’s
+diversity measure NCDm [36], how Feldt et al. [21] use it to measure test suite
+diversity and then how we have used their approach within genetic improvement
+to actively select breeding populations of evolving program source code.

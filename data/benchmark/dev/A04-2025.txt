@@ -1,0 +1,70 @@
+Introduction
+To continue delivering performance and efficiency improvements for important applications, mod-
+ern computing architectures are becoming increasingly heterogeneous. Heterogeneity is now
+common even within a processor like a GPU. A modern GPU contains several domain-specific
+fixed-function units for accelerating data movement [29], matrix multiplication [25], texture inter-
+polation [13], and ray tracing [26]. As the demands of applications evolve, the characteristics of
+these fixed function units, their capabilities, and programming interfaces can rapidly change.
+An extreme example of the rate of architectural change and its impact on programming interfaces
+can be seen in the explosive growth of NVIDIA’s Tensor Cores [25], which perform matrix-multiply-
+accumulate (MMA) operations. Tensor Cores have grown dramatically in six years, from computing
+8x8x4 multiplications in the Volta [25] architecture to 64x256x16 multiplications in the latest Hopper
+architecture [29]. As the capabilities of Tensor Cores have increased, their programming model
+underwent significant revisions. On the Volta and Ampere [27] architectures, groups of 8 and 32
+threads dispatch matrix multiplications onto the Tensor Cores, which interact with the register
+file. In contrast, Hopper’s single Tensor Core per streaming multiprocessor (SM) requires groups
+of 128 threads to collectively issue a matrix multiplication on tiles of data split across both the
+register file and shared memory. To keep Hopper’s Tensor Cores fed with data, an asynchronous
+data movement unit called the Tensor Memory Accelerator [29] (TMA) must be used.
+Achieving peak performance using this pair of functional units requires writing complex pipelines
+that manage synchronization between asynchronous copies and computation [7, 33, 37], a fun-
+damentally different programming style than in prior architectures (Section 2). Managing the
+asynchrony required to efficiently utilize these latest functional units adds a new level of difficulty
+to developing high performance GPU code. While kernel libraries can be provided by vendors, the
+development of new kernels and the development of the kernel libraries themselves directly face the
+challenges of programming with asynchronous fixed-function units. State-of-the-art programming
+systems that target Hopper either push the brunt of managing communication and synchronization
+to the programmer (such as kernels written using extensions of CUTLASS [30] or ThunderKit-
+tens [41]) or exclude these concepts from the programming model and rely on the compiler to infer
+all such details (such as Triton [43]). Manual management of data movement and synchronization is
+error-prone even for expert programmers, leading to data races or sub-optimal performance when
+opportunities for overlap are not exploited. More automatic systems ease some of these burdens
+for the programmer, but require the compiler to make heuristic decisions about how to map the
+computation and data onto the physical machine. As we show in Section 5, automated systems
+like Triton can produce sub-optimal performance when compared to expert-written code. We be-
+lieve that programming models for these emerging accelerators must evolve to meet dichotomous
+goals: making it easy to write correct code in the face of increasingly complex architectures while
+simultaneously delivering low-level control over crucial decisions for achieving peak performance.
+To this end we present Cypress, a task-based programming model to manage the asynchrony
+and heterogeneity in emerging GPU architectures. The Cypress programming model aims to
+find a middle ground between prior approaches by automating difficult aspects like explicit data
+movement and synchronization, but gives the user control over performance-critical decisions
+like how a computation is decomposed and mapped onto the target machine. Cypress targets
+tensor algebraic computations that leverage asynchronous fixed-function units like the Tensor
+Core and TMA. A Cypress program is organized into two components: a logical description of
+the computation and a mapping specification that binds the computation to the physical machine.
+The logical description of a Cypress program describes the computation sequentially in terms of
+designated functions called tasks that operate on first-class tensors. The mapping specification of a
+Cypress program enables users to dictate on which groups of threads tasks should execute (e.g.,
+thread blocks or warps), and in which memories tensors should be placed (e.g., global memory or
+shared memory). The Cypress compiler combines the logical computation with the mapping to
+infer where implicit parallelism can be exploited and where data movement must be inserted for
+correctness to produce an aggressive static schedule that fully leverages available functional units.
+We envision that a system like Cypress could be used in the development of new kernels that are
+not supported by existing vendor libraries, or used as a tool to develop kernels within the vendor
+libraries themselves.
+We implement a prototype of the Cypress compiler as a source-to-source translator that combines
+the logical computation and mapping specification to generate CUDA C++ for the data movement
+and matrix multiplication accelerators available on NVIDIA Hopper GPUs. Our prototype compiler
+is implemented in MLIR [23] and lowers away task-based abstractions into warp-specialized code
+[4] structured similar to CUTLASS main loops. The specific contributions of this work are:
+• A programming model with sequential semantics for targeting GPUs with asynchronous
+fixed-function units through task-based abstractions.
+• A compiler architecture that lowers task-based programs to GPU code that achieves near
+peak performance.
+To evaluate Cypress, we implement a variety of linear algebra kernels such as GEMM and
+Fused Multi-Headed Attention. Cypress performs competitively with hand-tuned implementations
+in cuBLAS, cuDNN, CUTLASS and ThunderKittens, achieving between 0.80x-1.09x of their per-
+formance. We also show that first-class asynchrony and control over mapping enables kernels
+developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively
+utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.

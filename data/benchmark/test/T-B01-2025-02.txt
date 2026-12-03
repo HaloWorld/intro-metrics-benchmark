@@ -1,0 +1,133 @@
+Introduction
+Configuring and composing external libraries within the
+same application can be challenging. Many modern libraries
+rely on parallelism internally and make strong assumptions
+about the system resources their runtimes use. Libraries such
+as OpenMP [13], OpenBLAS [64], Qthreads [61], RaftLib [6],
+TBB [48], PTask [49], Galois [41], and ARPACK [1], may
+assume they own all system resources or only allow con-
+figuration at the process level (e.g., through environment
+variables). When these libraries are not aware of each other’s
+resource usage, they can over-allocate resources causing de-
+graded performance. Even when configuration options are
+available, they are often limited in granularity and flexibility.
+Options may not be sufficient to avoid contention between
+libraries or to optimally exploit parallelism.
+6.43
+With VLCs
+6
+Without VLCs (Default)
+Without VLCs (Best Config)
+5
+4.76
+4
+3.22
+3
+2.76
+2.46
+2.05
+2
+1.00
+1.00
+1.00
+1
+1
+2
+4
+Number of Tasks Run Simultaneously
+Figure 1: The speedup ratio of parallel hyperparame-
+ter tuning on a Transformer model in C++ LibTorch
+relative to sequential hyperparameter tuning.
+Consider an application that uses OpenBLAS and OpenMP
+to orchestrate concurrent linear algebra operations, such as
+calling OpenBLAS kernels from OpenMP threads. By default,
+both libraries spawn one thread per core, leading to oversub-
+scription and severe resource contention. OpenBLAS can be
+configured at the process level, but if threads process matri-
+ces of different sizes this equal allocation may be suboptimal.
+Contention can also arise from concurrent use of a single
+library, as has been reported for OpenMP [28]. In Section 2,
+we demonstrate that this slowdown, compared to an opti-
+mal allocation of resources, can be significant. Library APIs
+do not always allow the flexibility to effectively partition
+resources among threads.
+Current solutions for managing cross-library interference
+require modifications to library code or the OS kernel. This
+limits their practical usage and adoption, especially in scien-
+tific software which is often built on a stack of legacy libraries
+not under the developers’ direct control [4]. Lithe [43] pro-
+vides a standardized interface and thread abstraction primi-
+tives to coordinate resources with a shared runtime. Paral-
+lel libraries must be modified to use its runtime API. This
+limits its adoption on alternative, legacy, and closed-source
+runtime systems: only TBB [48] and OpenMP have been
+ported to Lithe. Bolt [28] provides an alternative OpenMP
+runtime that avoids oversubscription when calling multiple
+OpenMP-parallelized libraries with user-level threads. Ef-
+fort is required to maintain the alternative runtime, and it
+does not provide a solution for non-OpenMP based work-
+loads. Light-Weight Contexts (LwCs) [35] address contention
+between libraries with separate resource and protection do-
+mains within a single process. However, this isolation re-
+quires kernel level modifications, limiting usage on managed
+computing clusters.
+We introduce Virtual Library Contexts (VLCs), an easy-
+to-use tool for controlling library composition that does
+not require modifying library code. VLCs are a user space,
+lightweight, library virtualization layer that enables users
+to load distinct sets of libraries into a single process and
+associate each set with specific system resources (e.g., a set
+of cores or GPUs). Different libraries can be allocated disjoint
+resources to mitigate contention. When a library is loaded
+into a VLC, its resource-management API calls are interposed
+and virtualized by intercepting system calls and file system
+accesses used to query system resources. VLCs require no
+modification of the library code and no recompilation of the
+library binary. For example, the available CPU cores visible
+to libraries within one VLC can be limited such that they
+will not be oversubscribed when used with libraries in other
+VLCs.
+VLCs provide performance isolation but not data isolation.
+Libraries between VLCs still efficiently share data in the same
+address space. By loading multiple instances of the same li-
+brary into separate VLCs, the instances can run in parallel
+using distinct internal static state and separate partitions of
+resources. This enables applications to make safe simulta-
+neous calls into libraries that are otherwise not thread-safe.
+While VLCs enable application control over resources, find-
+ing the right resource configuration is non-trivial. VLCs
+solve this with an auto-tuner that automatically searches
+the configuration-space. This helps the user identify (often
+counterintuitive) optimal configurations.
+We implement VLCs for C++ and Python and present
+several use cases based on a set of common and impor-
+tant libraries, including OpenMP, OpenBLAS, LibTorch [44],
+Kokkos [15], and ARPACK [1]. We show that VLCs enable
+efficient composition of libraries within a single-process ap-
+plication; current alternatives require the use of multiple
+processes and explicit inter-process communication. These
+examples overcome composability challenges that either de-
+grade performance or prevent the application from running
+correctly, including those relating to libraries that either: (1)
+assume they own all process resources; (2) can utilize only a
+subset of available resources (e.g., a single GPU or a single
+core); or (3) assume a static and inflexible resource alloca-
+tion. Our experiments show that the VLC mechanism has
+low overhead, allowing VLCs to increase performance for
+applications with multiple concurrent libraries that contend.
+VLCs achieve a speedup of up to 2.85× on benchmarks, a
+1.41× speedup on a multi-GPU Heat3D application using
+Kokkos, and a 1.96× speedup on the ARPACK eigenvalue
+solver. We make the following contributions:
+• We introduce the novel concept of library-level vir-
+tualization that offers fine-grained resource manage-
+ment without requiring library or OS modifications.
+Programmers can adopt VLCs with as few as 10-20
+lines of application code changes.
+• We demonstrate how library-level virtualization helps
+avoid resource contention, improves nested paral-
+lelism, and enables parallelization of thread-unsafe
+calls.
+• We implement C++ and Python prototypes to demon-
+strate the applicability of VLCs on compiled and in-
+terpreted languages.

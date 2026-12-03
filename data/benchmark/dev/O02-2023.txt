@@ -1,0 +1,121 @@
+Introduction
+Research on autonomous mobile agents (we interchangeably use the terms agent and
+robot throughout the paper) has become an area of significant interest in the field of
+distributed computing. As autonomous agents become part of everyday life (in the form
+of robots, drones, self-driving cars, etc.,) the area becomes more and more relevant.
+On the other hand, the dominating set problem is a well-researched classical graph
+problem. A dominating set D of a graph G = (V, E) is a subset of the nodes V such
+that for any v /∈ D, v has a neighbour in D. Finding a dominating set has several
+practical applications. For example, in wireless communications, the dominating set
+of the underlying network is useful in finding efficient routes within ad-hoc mobile
+networks. They are also useful in problems such as document summarising, and for
+designing secure systems for electrical grids, to mention a few.
+Covering problems, such as vertex covers, maximal independent sets (MIS), and
+dominating sets, also have real-world applications in the field of mobile agents. For
+example, a minimum dominating set can form the charge stations or parking places
+for autonomous mobile robots. The maximal independent sets can be used to solve the
+same but also ensure that any two robots are not close in real life. Both MIS and domi-
+nating sets can find a place in the guarding problem, i.e., placing mobile robots such that
+robots guard (cover) an entire polygon. In the mobile robot setting, MIS has been ex-
+plored in [3, 21, 7]. However, in these works, the robots have some amount of visibility
+(they have some knowledge of the graph) while ours have zero knowledge. While both
+MIS and dominating sets are of great interest, in this paper, we limit ourselves to solv-
+ing the dominating set problem in the field of mobile robots. We note, however, that
+for the minimal dominating set case, our produced dominating sets are also maximal
+independent sets.
+While the problem is a classic problem in graph theory, several attempts have been
+made to solve it in distributed computing research as well [6, 15, 14, 4]. In the field
+of mobile robots, we believe ours is the first attempt to solve the dominating set prob-
+lem. Our algorithms rely on the ideas used for dispersion to achieve a solution for the
+dominating set problem. Dispersion, first introduced by the authors in [1] has been
+well studied for various configurations of robots (see [19, 10, 11, 12]). The problem is
+briefly: on an n node graph G, in which there is a configuration of robots R, |R| ≤ n,
+we want to ensure that there is at most one robot on each node. We take advantage of the
+fact that most dispersion protocols involve the exploration of G, and develop algorithms
+for calculating dominating sets. In the next subsection, we mention our major results.
+1.1
+Our Results:
+In this paper, we show how to compute a minimal dominating set and an approximate
+minimum dominating set on an anonymous graph using mobile robots. Let G be a
+connected and anonymous graph of n nodes and m edges with maximum degree ∆.
+Suppose n robots (with distinct IDs) are distributed arbitrarily over the nodes of G. We
+develop algorithms for the robots to work collaboratively and identify small dominating
+sets of G. In particular, our results are:
+• an O(m) time algorithm for the robots to compute a minimal dominating set on G
+when all robots are gathered at a single node initially. The set of dominating nodes
+also forms a MIS.
+• an O(ℓ∆log(λ) + nℓ + m) time algorithm for the robots to compute a minimal
+dominating set on G when the robots are placed arbitrarily at ℓ nodes initially.
+• an O(n∆log(λ)) time algorithm for a ln(∆) approximation solution to the mini-
+mum dominating set on G, where λ is the maximum ID-length of the robots.
+All our algorithms require that the robots have at most O(log(n)) bits of memory.
+In a recent work in [9], the authors solved a related problem called the Distance-2-
+Dispersion problem (See Section1.2 for details) which also produces a MIS in special
+cases (when the number of robots is greater than the number of nodes in the graph) in
+O(m∆) rounds with O(log(∆)) bits of memory in each robot.
+1.2
+Related Works
+Finding small dominating sets for graphs is one of the most fundamental problems in
+graph theory which along with its variants has been extensively studied for the last four
+decades. The dominating set problem and the set cover problem are closely related and
+the former one can be regarded as a special case of the latter. To find a minimum set
+cover for arbitrary graphs has been shown to be NP-hard [5, 8].
+There have been a few studies on the dominating set and related problems for
+various distributed models. In [6], Jia et al. gave the first efficient distributed imple-
+mentation of the dominating set problem in the CONGEST model. Their randomised
+algorithm, which is the refinement of the greedy algorithm adapted from [16] takes
+O(log(n) log(∆)) rounds and provides a ln(∆) - optimal dominating set in expectation
+(∆ is the maximum degree among the n nodes of the graph). It has at most a constant
+number of message exchanges between any two nodes. In [22], Evan Sultanik et al.
+gave a distributed algorithm for solving a variant of the art gallery problem equivalent
+to finding a minimal dominating set of the minimal visibility graphs. Their algorithm
+runs in a number of rounds on the order of the diameter of the graph producing solu-
+tions that are within a constant factor of optimal with high probability. In [15], Kuhn
+and Wattenhofer gave approximation algorithms for minimum dominating sets using
+LP relaxation techniques. Their algorithm computes an expected dominating set of size
+k log(∆)) times the optimal and takes O(k2) rounds for any arbitrary parame-
+2
+(k∆
+ter k. Each node sends O(k2∆) messages, each of size O(log(∆)). With k chosen as
+some constant, this algorithm provides the first non-trivial approximation to the mini-
+mal dominating set which runs in a constant number of rounds. Fabian Kuhn et al. in
+[14] gave time lower bounds for finding minimum vertex cover and minimum dominat-
+ing set in the context of the classical message passing distributed model. They showed
+that the number of rounds required in order to achieve a constant or even only a poly-
+q
+q
+log(n)
+log(∆)
+logarithmic approximation ratio is at least Ω(
+log(log(n)) ) and Ω(
+log(log(∆)) ). In [4]
+the authors gave deterministic approximation algorithms for the minimum dominating
+set problem in the CONGEST model with an almost optimal approximation guarantee.
+They gave two algorithms with an approximation ratio of (1+ϵ)(1+log(∆+1)) running
+respectively in O(2O(√
+log(n) log(log(n))) and O(∆polylog(∆) + polylog(∆) log⋆(n))
+1
+for ϵ >
+polylog(∆) . The paper also explores the problem of connected dominating sets
+using these algorithms, giving a ln(∆) - optimal connected dominating set.
+In our paper, we compute minimal dominating set and approximate minimum dom-
+inating set on an arbitrary anonymous graph with the help of mobile robots with lim-
+ited memory. Our algorithms use a key procedure called dispersion that re-positions
+k ≤ n mobile robots (which initially were present arbitrarily on a n-node graph
+G) to a distinct node of G such that one node has at most one robot. Dispersion of
+mobile robots is a well-studied problem in distributed robotics in different settings.
+It is introduced in [1] and saw its development over the years through several pa-
+pers [19, 10, 11, 12, 17, 18, 20, 2]. To date, [13] provides the best-known result for
+solving dispersion in O(m + k∆) rounds and using log(k + ∆) bits memory per robot
+(k being the number of robots).
+In a recent work by Kaur et al. [9], the authors formulated and solved the Distance-
+2-Dispersion (D-2-D) problem in the context of mobile robots on an anonymous graph
+G, which is a closely related problem to ours. In the Distance-2-Dispersion problem,
+each of the k robot settles at some node satisfying these two conditions: (i) two robots
+cannot settle at adjacent nodes (ii) a robot can only settle at the node already occupied by
+another robot if and only if there’s no more unoccupied node that satisfies condition (i).
+They showed that, with O(log(∆)) bits of memory per robot, the (D-2-D) problem can
+be solved in O(m∆) rounds, ∆ being the highest degree of the graph. Their algorithm
+requires no pre-requisite knowledge of the parameters m, n and ∆. Additionally, they
+show that if the number of robots k ≥ n (number of vertices in G), the nodes with
+settled robots form a maximal independent set for G.

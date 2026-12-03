@@ -1,0 +1,69 @@
+Introduction
+Given a third-person video capturing a person opening a milk carton, what
+would the visual world look like from his perspective? See Figure 1. Due to
+mirror neurons in the human brain [3], we can easily envision the appearance
+and spatial relationships of the person’s hands and the milk carton from a first-
+person perspective. However, existing computer vision models struggle to do the
+same thing, owing to the stark distinctions between the two viewpoints.
+We make a step towards addressing this underexplored problem: exocentric-
+to-egocentric cross-view translation. The goal is to synthesize the corresponding
+ego view of an actor from an exo video recording3, with minimal assumptions on
+the viewpoint relationships (e.g., camera parameters or accurate geometric scene
+structure). Specifically, we focus on synthesizing ego hand-object interactions in
+table-top activities, such as assembling toys, pouring milk, or picking up a box.
+This task can benefit many applications, ranging from robotics to virtual and
+augmented reality (VR/AR). For example, an AR assistant could transform the
+view shown in a third-person how-to video to demonstrate to a user how things
+should look from their own perspectives, e.g., revealing finger placements and
+strumming techniques for a guitar video. Similarly, in robot learning, the robot
+could better match its actions to those of a human instructor in the room by
+projecting his/her hand-object interactions to its own perspective. Indeed, recent
+work demonstrates that the human ego view is valuable for robot learning [4,6,
+33,34,36], as robots also perceive the world through the egocentric lens.
+However, exo-to-ego view translation is highly challenging. It requires under-
+standing the spatial relationships of visible hands and objects and inferring their
+pixel-level appearance in the novel ego view. Further, the task is not strictly ge-
+ometric; it is inherently underdetermined. Some parts of an object may not be
+visible in the exo view—such as the inner pages of a book when only the cover
+is observed in the exo view—requiring the model to extrapolate the occluded
+parts. As a result, the recent popular geometry-aware novel view synthesis ap-
+proaches [23,35,37,70] are ill-equipped to solve this problem. The key reason is
+that they are regressive rather than generative, which limits their ability to deal
+with sparse input views (single exo view in our case) and major occlusions.
+In light of this, we propose a probabilistic exo-to-ego generative framework
+(termed Exo2Ego) that learns the conditional distribution of the target ego video
+given the exo video. Exo2Ego differs from generative-based methods for general
+novel view synthesis [9, 29, 43, 45, 58, 64, 66] as it relaxes the requirement for
+camera parameters as input. This expands the potential application scenarios
+since camera parameters are rarely accessible in real-world scenarios, e.g., taking
+photos or videos with a mobile phone. Additionally, accurately inferring camera
+parameters remains challenging without precise correspondences or a rigid lab
+setting for calibration [63]. Moreover, Exo2Ego stands apart from recent cross-
+view image-to-image translation methods [42, 57], as it does not require the
+ground truth semantic map (object segmentation) of the target domain at the
+inference stage—typically an infeasible assumption.
+Our key insights are to explicitly encourage cross-view correspondence by
+predicting the ego layout and to introduce a hand layout prior to boost the fi-
+delity of generated hands in the ego view. Specifically, our Exo2Ego framework
+3We use “ego” and “exo” as shorthand for egocentric (first-person) and exocentric
+(third-person).
+decouples the exo-to-ego view translation problem into two stages: (1) High-level
+Structure Transformation, which infers the rough location and interaction man-
+ner of the hands and objects in the ego view, using a transformer-based model
+to transform the exo hand-object interaction layout into its ego counterpart;
+and (2) Diffusion-based Pixel Hallucination, which trains a conditional diffusion
+model to refine the details on top of the ego hand-object interaction layout.
+Overall, Exo2Ego is a generative framework that offers a simple but effective
+baseline approach for the exo-to-ego view translation problem, accounting for
+the centrality of hand-object manipulations in this domain.
+To evaluate our approach and boost research in this field, we construct an exo-
+to-ego cross-view synthesis benchmark, comprising synchronized ego-exo video
+pairs curated from four datasets: H2O [27], Aria Pilot [32], Assembly101 [47],
+and Ego-Exo4D [16]. These datasets offer a breadth of table-top activities, as
+well as some non-table-top activities where the camera wearer moves around
+the scene. Empirical results underscore the efficacy of our Exo2Ego framework,
+which produces realistic video outputs with distinct hand manipulation details.
+Exo2Ego surpasses single-view translation baselines based on GANs [61,62] and
+latent diffusion models [38], a recent cross-view synthesis approach [30], as well
+as a NeRF-based method [70], demonstrating superior generation quality and a
+marked improvement in generalization capability to new actions.

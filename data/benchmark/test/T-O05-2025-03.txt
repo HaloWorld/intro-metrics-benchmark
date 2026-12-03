@@ -1,0 +1,89 @@
+1. Introduction
+The process of clustering represents a foundational function, consisting in detecting clusters of objects that share
+similarities within a specified object collection. This task is complicated by the swift expansion of digital information
+and is utilized across a multitude of applied fields (e.g., image analysis, customer segmentation, etc.). Cluster analysis
+is a multifaceted field with various models, one of which is the Minimum Sum-of-Squares Clustering (MSSC) [1]. At
+its core, the MSSC is about finding the best way to group a set of m data points within a multi-dimensional space. The
+goal is to locate k central points, known as centroids, in such a way that the total squared distances from each data
+point to the nearest centroid are minimized.
+∗Corresponding author.
+Email addresses: ravmus@uw.edu (Ravil Mussabayev), rustam@iict.kz (Rustam Mussabayev)
+Preprint submitted to Journal of Parallel and Distributed Computing
+October 21, 2024
+Mathematically, this is expressed as:
+m
+X
+f (C, X) =
+j=1,...,k ∥xi − c j∥2
+min
+min
+(1)
+C
+i=1
+Here, the challenge is to find the optimal cluster centers C that minimize the distance equation, where ∥· ∥ denotes
+the Euclidean norm. The equation above defines the main task of the MSSC, called the sum-of-squared distances.
+When solved, each solution creates a specific partitioning of the data points into clusters.
+It is worth noting that the MSSC problem is far from simple. In fact, MSSC is classified as an NP-hard problem [1].
+This complexity makes it a global optimization problem with the overarching objective of dividing a dataset into
+distinct groups or clusters.
+One of the standout features of MSSC is how it operates. By minimizing the expression in Equation (1), it
+automatically reduces the similarity within the same cluster and increases the difference between separate clusters.
+This dual-action approach makes MSSC highly effective and provides an essential measure of clustering accuracy.
+It not only helps in forming cohesive groups but also ensures that these groups are as distinct from each other as
+possible, which is often the fundamental objective in clustering algorithms.
+Studies have demonstrated that global minimizers offer a more precise representation of the underlying clustering
+patterns within a dataset [2]. However, finding these global minimizers within the context of MSSC is no easy task
+due to the complex, non-convex and non-smooth nature of the objective function.
+To tackle this difficulty, various strategies have been devised. These include gradient-based optimization, stochas-
+tic optimization algorithms, and metaheuristic search strategies, among others. Each of these approaches has its
+particular focus:
+• Gradient-based techniques tend to reach local minimizers quickly but can become stuck in suboptimal solutions,
+owing to the non-convex form of the objective function;
+• Stochastic optimization algorithms, on the other hand, use randomness to break free from local minima, thus
+exploring a more extensive part of the solution space;
+• Metaheuristic search strategies attempt to find a middle ground between exploring new possibilities and exploit-
+ing known solutions;
+• Hybrid methods combining the above techniques in various ways are often employed to capitalize on the
+strengths of each. This enables them to uncover unique benefits over individual approaches.
+Despite the array of optimization methods available, no single approach has emerged as the definitive solution for
+this highly non-convex challenge. Each has its unique strengths and shortcomings. This state of affairs emphasizes
+the ongoing need for further research in this area. Developing more efficient and effective methods for finding global
+minimizers is not just a theoretical concern; it is a practical necessity in the expanding field of pattern recognition for
+big data. By recognizing the complexity of this issue and acknowledging that there is no universal solution, we open
+the door for innovation and advancement in clustering techniques.
+In this work, we present an algorithm, BigVNSClust, whose core concept is to conduct a simultaneous search
+across two modalities: (1) exploring partial solution landscapes derived from random samples of the original dataset,
+and (2) cycling through increasingly expansive neighborhoods within these landscapes to refine the incumbent solu-
+tion. For the latter, a special neighborhood structure can be defined, which defines two solutions to be neighboring
+if they differ only in a certain number of centroids. Exploring this structure according to some suitable metaheuristic
+may give enough guidance to achieve a more educated traversal of solutions.
+Exploiting both of these modalities allows the algorithm to effectively shake the incumbent solution, and thereby
+escape unfavorable local minima. By gaining control over the amount of input data we feed into the problem, the
+algorithm efficiently reduces the time complexity and adaptively scales to big data. Moreover, integrating an advanced
+metaheuristic technique, Variable Neighborhood Search (VNS) [3], into the search within each consecutive solution
+landscape enables a more detailed exploration of its local characteristics and peculiarities, including such pitfalls as
+degenerate clusters or fragmentation of a single true cluster by several centroids.
+More specifically, one of the critical drawbacks of the existing initialization-sensitive iterative approaches, like
+K-means++, lies in their inability to handle the situation when two or more initial centroids fall inside a single cluster
+that is well-separated from the other data points by a large margin. This occurs due to difficulties for centroids in
+traveling across the empty space of the margin by shifting centroids to the means, even if the original input dataset is
+sparsified well enough by drawing a small random sample. We empirically demonstrate this issue in Section (...) of
+the article.
+Thus, in each iteration of the algorithm, the degenerate clusters and p random centroids of the incumbent solution
+C are reinitialized using K-means++ on a new random sample S from X. This initial step amounts to shaking the
+incumbent solution. Variable p is called the shaking power. It is cyclically incremented across iterations, being
+bounded by the hyperparameter pmax. Then, the local search (K-means) is commenced on S from the incumbent
+solution, seeking a possibly better one in the current neighborhood. The iterations proceed until a predefined time
+limit T.
+All in all, our study investigates the potential benefits of combining big data clustering with a cutting-edge opti-
+mization metaheuristic, exploring the possibilities of hybridization to enhance clustering outcomes. We introduce a
+novel clustering heuristic named BigVNSClust, which seeks to amplify the global optimization capabilities of stan-
+dard approaches. By integrating a powerful metaheuristic framework, Variable Neighborhood Search (VNS) [3],
+we develop a refined approach to clustering. Through a comprehensive experimental analysis performed on a large
+number of real-world datasets, BigVNSClust demonstrates state-of-the-art performance within the family of MSSC
+clustering algorithms. Notably, it surpasses its closest competitor, Big-means [4], solidifying its position as a robust
+and innovative advancement in the field.
+This paper has the following outline. Section 2 provides an elementary introduction to the VNS metaheuristic.
+Section 3 gives a precise pseudocode of BigVNSClust, discusses its main properties, as well as analyzes the resulting
+time complexity. Section 4 describes the conducted experiments and analyzes the obtained results. Finally, Section 5
+concludes the chapter with final thoughts.

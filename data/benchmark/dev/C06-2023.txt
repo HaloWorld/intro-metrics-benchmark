@@ -1,0 +1,125 @@
+1. Introduction
+Mechanism design is concerned with the implementation of favorable social outcomes
+in environments where information is distributed and only released strategically. Speciﬁ-
+cally, this article is concerned with multi-dimensional mechanism design problems where
+a set of m items is to be allocated to a set of n players. The attitude of each player for
+receiving a subset of the items is determined by the so-called type of the player and is
+their private information and not available to the mechanism. In this setting, a mecha-
+nism elicits the types from the players, and—based on the reported types—decides on an
+allocation of the items to the players, and on a price vector that speciﬁes the amount of
+money that the diﬀerent players have to pay to the mechanism. In order to incentivize
+the players to truthfully report their true types to the mechanism, one is interested in
+mechanisms that have the property that no matter what the other players report to the
+mechanism, no player can beneﬁt from misreporting their type; mechanisms that enjoy
+this property are called dominant strategy incentive compatible, short DSIC. In this paper,
+we investigate the geometric properties of DSIC mechanisms. Because DSIC mechanisms
+require truthful reporting of the type no matter of the types declared by the other play-
+ers, they can be characterized by the one-player mechanisms that arise when the declared
+valuations of the other players are ﬁxed.
+As an example for a mechanism, consider the basic case of a combinatorial auction
+(see De Vries and Vohra [15] for surveys) where two items are sold to two players with
+additive valuations. In that case each player i has a two-parameter type θi = (θi,1, θi,2)
+where the scalar θi,j is the monetary equivalent that player i attaches to receiving item j.
+For illustration, assume that player 2 reported θ′
+2 = (1, 1) and consider the corresponding
+one-player mechanism for player 1. If each item j is sold independently to the bidder i
+with the highest reported type θ′
+i,j (breaking ties in favor of player 1), we obtain that
+θ′
+θ′
+θ′
+Q{2}
+Q{2}
+Q{1,2}
+Q{2}
+Q{1,2}
+Q{1,2}
+4/3
+1
+2/3
+Q∅
+Q{1}
+Q∅
+Q{1}
+Q{1}
+Q∅
+θ′
+θ′
+θ′
+1,1
+1,1
+1,1
+1
+4/3
+2/3
+(a)
+(b)
+(c)
+Figure 1.
+Diﬀerence sets of several mechanisms; cf. [34, Fig. 1].
+player 1 receives item j if and only of θ′
+1,j ≥ 1. Geometrically, this one-player mechanism
+can be represented by its diﬀerence sets QS, S ∈ 2{1,2} where QS is equal to the closure
+of the set of types reported by player 1 so that they get allocated the set of items S.
+The diﬀerence sets were introduced by Vohra [35, p. 41] and reveal valuable information
+about the properties of the mechanism; see Fig. 1. Fig. 1a shows the diﬀerence sets of the
+mechanism selling each item to the highest bidder; Fig. 1b and Fig. 1c show the diﬀerence
+sets of other DSIC mechanisms (not speciﬁed here).
+Under reasonable assumptions, the diﬀerence sets form a polyhedral decomposition of
+the type space. In this paper, we are interested in characterizing their polyhedral geome-
+try. This is a continuation of work of Vidali [34] who showed that the two combinatorial
+types shown in Fig. 1b and 1c are the only cases that can appear for a DSIC mechanism
+for two items (where the combinatorial type in Fig. 1a is a common degenerate case of
+both). She then also provided a similar characterization of the combinatorial types that
+can appear for three items and asked how these ﬁndings can be generalized to more items.
+Characterizing the combinatorial types of mechanisms is interesting for a variety of
+reasons.
+First, such geometric arguments are often used in order to characterize the
+set of allocation functions that are implementable by a DSIC mechanism. For instance,
+the diﬀerence sets whose closures have nonempty intersection correspond exactly to two-
+cycles in an auxiliary network used by Rochet [31] in order to characterize the allocation
+functions that are implementable by DSIC mechanisms. Second, the combinatorial types
+can be used to study the sensitivity of mechanisms to deviations in the reported types.
+As an example consider the mechanism in Fig. 1a. For any ϵ > 0, reporting the type
+(1 − ϵ, 1 − ϵ) yields no item for player 1 while the report of the type (1 + ϵ, 1 + ϵ) grants
+them both items. Put diﬀerently, a small change in the reported type may change the
+outcome from no items being allocated to player 1 to all items being allocated to the
+same player. This is in contrast with the mechanism shown in Fig. 1c where a small
+change in the reported size may change the cardinality of the set of allocated items only
+by 1. Third, the combinatorial types of the mechanism are relevant for the eﬃciency of
+the mechanism; see, e.g., [12, 34].
+1.1. Our results. We give a complete characterization of the combinatorial types of all
+DSIC combinatorial auctions with m items for any value of m. This answers of Vidali [34]
+on how to generalize her results for m = 2 and m = 3 to larger values of m. We employ
+methods from polyhedral geometry [14] and tropical combinatorics [22].
+Our results
+rest on the observation that a multi-player mechanism is DSIC if and only if its single-
+player components are DSIC; see [32]. We show that for m items, the combinatorial
+types of those single-player components are in bijection to equivalence classes of regular
+subdivisions of the m-dimensional unit cube. We identify the relevant symmetries for
+exchangeable items and conclude that there are exactly 23 nondegenerate combinatorial
+types for m = 3 and 3,706,261 such types for m = 4 (Theorem 6). We then use this
+characterization to study the optimal sensitivity of mechanisms to slight changes in the
+reported types. Speciﬁcally, we show that for any number of items m, there is a one-
+player combinatorial auction so that the cardinality of the set of items received by the
+player changes by at most 1 when the reported type is slightly perturbed (Proposition 12).
+We also give bounds on a similar measure involving the Hamming distance of the set of
+received items (Proposition 13). In the full version of this paper we further show how
+to apply the same methodology in order to classify the combinatorial types of aﬃne
+maximizers with n players.
+1.2. Further related work. Rochet’s Theorem [31] states that an allocation function
+is implementable by a DSIC mechanism if and only if the allocation networks of the
+corresponding one-player mechanisms have no ﬁnite cycles of negative lengths. There
+is a substantial stream of literature exhibiting conditions where it is enough to require
+conditions on shorter cycles [4, 5, 7, 8, 10, 17, 23]; for instance, it suﬃces to require
+the nonnegativity for cycles of length 2 when the preferences are single-peaked [26] or
+when the type-space is convex [32]. Roberts [30] showed that when the type space of
+all players is RΩ, then only aﬃne maximizers are implementable by a DSIC mechanism.
+Gui et al. [20] and Vohra [35] studied the diﬀerence sets QA of a mechanism and showed
+that under reasonable assumptions their closures are polyhedra. Vidali [34] studied the
+geometry of the polyhedra for the case of two and three items.
+In recent years, tropical geometric methods proved to be useful for algorithmic game
+theory and lead to new results in mechanism design [6, 24, 33], mean payoﬀgames [1, 2],
+linear optimization [3] and beyond. Beyond the scope of combinatorial auctions, our
+results are also applicable to the mechanism design problem of scheduling on unrelated
+machines [11, 13, 16, 19, 27].

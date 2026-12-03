@@ -1,0 +1,67 @@
+I. INTRODUCTION
+QUIC is a general-purpose protocol that combines transport
+layer functionality, encryption through TLS 1.3, and features
+from the application layer. Proposed and initially deployed
+by Google [1, 2], it was finally standardized by the Internet
+Engineering Task Force (IETF) in 2021 [3] after more than
+five years of discussion. Like TCP, it is connection-oriented,
+reliable, and provides flow and congestion control in its initial
+design. An extension for unreliable data transmission was
+added in RFC9221 [4].
+One goal of QUIC is to improve web communication with
+HTTPS, which is currently using TCP / TLS as underlying
+protocols. It achieves this by accelerating connection build-
+up with faster handshakes, allowing only ciphers considered
+secure, and fixing the head-of-line blocking problem with
+HTTP/2. The transport layer handshake is directly combined
+with a TLS handshake allowing 0- and 1-RTT connection
+establishment. To comply with currently deployed network
+devices and mechanisms, QUIC relies on the established and
+widely supported transport protocol UDP. The usage of UDP
+allows to implement QUIC libraries in user space. Thus, QUIC
+can initially be deployed without requiring new infrastructure,
+and libraries can be easily implemented, updated, and shipped.
+On the one hand, this resulted in a variety of imple-
+mentations based on different programming languages and
+paradigms [5]. On the other hand, previous efforts to optimize
+the performance of existing protocols have to be applied to
+new libraries, kernel optimizations cannot be used to the same
+degree, and the negative impact of encryption on performance
+has to be considered. Additionally, the heterogeneity among
+the QUIC implementations requires a consistent measurement
+environment for a reproducible evaluation. The performance
+differences between QUIC and TCP / TLS become more evi-
+dent when the implementations are pushed to their limits on
+high-speed networks.
+In this work, we show the impact of these effects through a
+fine-grained analysis of different QUIC implementations. We
+extend the existing QUIC Interop Runner (QIR), a framework
+for interoperability testing of QUIC implementations [6, 7].
+Using Docker containers, it primarily focuses on functional
+correctness. Thus, we extend it to allow for performance-
+oriented measurements on bare metal.
+Our contributions in this paper are:
+(i) We develop and publish a measurement framework
+based on the existing QIR framework. The measurements
+are run on real hardware, and more metrics are collected
+allowing an in-depth analysis of performance bottlenecks.
+Besides our code, all configurations and the collected data are
+published along with this paper. With this, we want to foster
+reproducibility and allow other researchers and library main-
+tainers to evaluate different QUIC libraries and test potential
+performance optimizations.
+(ii) We perform a baseline performance evaluation of
+different QUIC implementations on a 10G link with the
+proposed framework. Tested implementations show a wide
+diversity in their configuration and behavior.
+(iii) We evaluate impacting factors on the performance
+of QUIC-based data transmissions. We analyze the effect of,
+e.g., different buffer sizes, cryptography, and offloading tech-
+nologies. This shows how goodput can be increased beyond
+the default setting.
+We explain relevant background regarding QUIC in Sec-
+tion II. In Section III, we introduce the implemented mea-
+surement framework and used configurations. We present our
+findings and evaluations in Section IV. Section V contains an
+outline of related work. Finally, we discuss our findings and
+conclude in Section VI.

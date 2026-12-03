@@ -1,0 +1,78 @@
+I. INTRODUCTION
+Producing robust implementations of memory managers is
+still nowadays a challenging task. Defects in garbage collec-
+tion algorithms produce subtle effects that are revealed later
+in program execution as memory corruptions. This problem
+is exacerbated by the fact that garbage collection algorithms
+deal with low-level aspects to be efficient. The Chromium
+Project finds that since 2015 70% of high-severity bugs are
+due to memory unsafety, and most of them are use-after-free
+errors [26]. Finding, reproducing, and debugging such bugs is
+complex and time-consuming (See Section II).
+Existing work proposes to perform static verifications
+of
+garbage
+collection
+(GC)
+algorithms
+using
+theorem
+This work was funded by Inria - AlaMVic Action Exploratoire
+3rd Jean Privat
+Universit´e du Qu´ebec `a Montr´eal
+Montreal, Quebec, Canada
+privat.jean@uqam.ca
+provers [13], [27] and model checking [5], [29], [34]. Such
+approaches are heavy-weight to implement and execute, even
+at the expense of requiring specific techniques to optimize
+them [1] (See Section VI).
+Existing fuzzing techniques applied to virtual machines
+(VM) are aimed at testing (just in time) JIT compiler engines
+and propose generally the use of template programs that
+are mutated [6], [7], [17], [21], [23], [24], [36]. We argue
+however that such approaches, although shown suitable to find
+compilation errors, are not the most efficient at finding garbage
+collection bugs. We show that in a set of 111 programs, a
+large majority have stable allocation patterns and most of them
+present similar allocation patterns. Moreover, such patterns fail
+to cover memory manager corner cases (See Section II-D).
+In this article, we propose heap fuzzing: a lightweight test
+generation approach that automatically generates test scenar-
+ios targeting memory managers and garbage collectors. We
+propose to short-cut VMs and JIT execution engines and fuzz
+directly VM memory managers. Directly fuzzing a memory
+manager allows us to control aspects such as the location
+where objects are allocated, and low-level events such as GC
+invocations and their parameters. Our solution generates large
+sequences of random heap events that exercise the garbage
+collection algorithms to generate VM crashes and find bugs.
+We combine fuzzing with a test reduction algorithm that
+finds the smaller subset of events reproducing an issue (See
+Section III).
+We implemented our approach on top of the Pharo Virtual
+Machine [9], which presents a mature implementation in stable
+production usage for over a decade. We built three heap fuzzers
+tailored by VM experts which found six different real-world
+bugs, drastically outperforming a fully random heap fuzzer
+that found nothing in the same number of runs. We show how
+combined with test reduction techniques, the bugs we found
+can be reproduced by trivial sequences of events that were
+easy to debug (See Section IV).
+Paper contributions:
+• The first implementation, to the best of our knowledge,
+of a heap fuzzer that tests memory managers and garbage
+collection algorithms;
+• Empirical evidence that a lightweight heap fuzzer imple-
+mentation using simple random GC events in combination
+with VM expert heuristics is capable of finding real-world
+bugs, both in the alpha-state ephemeron implementation
+but also in the stable and under-production compactor
+GC;
+• An analysis showing that hitting failures with such an
+approach happens with high probability with the correct
+heuristics: expert-guided fuzzers find bugs more than 20%
+of the runs with low timeouts, outperforming a fully
+random fuzzer that finds nothing;
+• Empirical evidence showing that such bugs can be re-
+duced to trivial sequences that are easy to debug and
+synthesize as normal tests.

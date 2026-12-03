@@ -1,0 +1,73 @@
+I. INTRODUCTION
+In semiconductor chip design, imperfect nano-fabrications
+have led to dramatic performance degradation and yield loss.
+These variations become even more pronounced in emerging
+computing technologies. The EDA (electronic design automa-
+tion) community has long been engaged in exploring variation-
+aware simulation [1]–[5], modeling [6]–[8], and optimization
+techniques [9]–[11] for the design and fabrication of integrated
+circuits, MEMS and photonics.
+In most existing approaches, it is assumed that the pro-
+cess variations are described exactly by a probability density
+function (PDF). Under this assumption, variation-aware circuit
+optimization [9]–[14] has been formulated as a stochastic
+optimization problem: the goal is to minimize the expectation
+value of a cost function subject to some deterministic or
+stochastic design constraints. Compared to robust optimization-
+based design [15], [16] that optimizes worst-case circuit per-
+formance, stochastic optimization leads to more accurate and
+less conservative results by accounting for the PDF of process
+variations. So far, stochastic optimization-based approaches
+have achieved great success in the EDA field.
+In this paper, we ask a fundamental question: what if the PDF
+of process variations is uncertain and/or not exactly known?
+This is a critical yet rarely explored question in EDA. In
+practical EDA flow, the PDF of process variations is normally
+extracted based on some measurement data of a foundry. As
+will be explained in Section II-A, the given PDF often differs
+from the actual one due to the limited size and low quality
+of measurement data, as well as due to unavoidable errors
+in the statistical modeling process. Even if the given PDF
+is accurate enough at the beginning, the actual PDF may
+still change significantly over time. We call the phenomena
+of the given PDF differing from the actual one as variation
+shifts. In this paper, we investigate how to optimize a circuit
+design under such variation shifts. Definitely, worst-case circuit
+optimization techniques [15], [16] can still be applied for some
+cases when variation shift exists and the variation parameters
+are bounded, at the cost of (probably tremendously) over-
+conservative design. However, our goal is to develop a rigorous
+problem formulation and a proof-of-concept solver for shift-
+aware circuit optimization by considering both the statistical
+nature and the unknown PDF of process variations.
+Paper contributions. In this work, we investigate the prob-
+lem formulation, numerical solver, and validation of shift-aware
+circuit optimization. Our specific contributions include:
+• We present, for the first time, a mathematical formulation for
+the shift-aware circuit optimization problem. Starting with an
+introduction of the typical sources of variation shifts in IC
+design, we formulate shift-aware circuit optimization as a
+distributionally robust optimization problem.
+• We present numerical methods to solve the shift-aware op-
+timization problem by extending the traditional variation-
+aware Bayesian circuit optimization methods [11], [14].
+Specifically, we employ an uncertainty ball whose radius is
+defined by φ-divergence to represent the distribution shift
+of process variations. By leveraging recent advancements of
+distributionally robust Bayesian optimization (DRBO) [17]–
+[19], we can solve our shift-aware circuit optimization prob-
+lem effectively and efficiently.
+• We validate our approach on both photonic and electronic IC
+benchmarks. Through numerical experiments on two realistic
+design cases, we demonstrate that the proposed distribu-
+Fig. 1. Various sources of variation shifts. (a): Insufficient and/or inaccurate measurement data can lead to inaccurate density estimation of process variations.
+(b): An imperfect chosen (e.g., over-simplified) model can generate a distribution model that is far away from the true one. (3) The distribution of device
+parameters can shift over time. In all cases, stochastic optimization can produce underperforming results when one uses a fixed PDF model (e.g., a nominal
+PDF) that differs from the unknown actual one.
+tionally robust optimization method can maintain excellent
+performance metrics and high yield under various unforeseen
+potential PDFs of process variations.
+We regard this work as a first attempt to address the critical
+issue of variation shifts. This research could enable a new
+direction, and motivate the study of numerous shift-aware EDA
+problems in the future.

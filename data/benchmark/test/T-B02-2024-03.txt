@@ -1,0 +1,73 @@
+I. INTRODUCTION
+Recent papers [1]–[4] have defined a framework for study-
+ing entanglement routing in quantum networks, leading to
+the development of several promising schemes. To date,
+the predominant family of concurrent quantum routing al-
+gorithms [2], [5]–[8] relies on entanglement swapping for
+entanglement distribution, often assuming that entanglement
+creation and swapping probabilities are known a-priori. Newer
+designs [3], [4], [9], [10] use multi-particle projective quantum
+measurements, referred to as fusions, that take advantage of
+multiple concurrent paths to enable entanglement over larger
+topologies. Both of these approaches have certain benefits and
+drawbacks.
+Multi-path entanglement distribution protocols can provide
+very high throughput [2], [5], [7], [9], in terms of number
+of simultaneous successful entanglements, under favorable
+conditions. These protocols, however, are increasingly inef-
+fective over larger network diameters, and rely heavily on
+sufficiently favorable physical conditions that must be known
+a-priori. Entanglement swapping protocols are also likely to
+“starve” longer-distance/larger-hop entanglement requests, as
+their effectiveness decreases rapidly with distance and hop
+count. More fundamentally, we show that the efficacy of
+these protocols is highly sensitive to the values of physical
+parameters and network size.
+Fusion-based protocols, on the other hand, were designed
+to generate distance-independent entanglement [3], [4], and
+Bobby Bhattacharjee
+University of Maryland
+bobby@cs.umd.edu
+are largely agnostic to network diameter. As long as the
+underlying topology provides sufficient connectivity, and the
+physical parameters are better than a critical threshold, these
+protocols can successfully provide end-to-end entanglement.
+These protocols, however, often cannot provide high entangle-
+ment throughput, either because they fail to take full advantage
+of multi-path routing [9] or they are restricted to servicing a
+single source-destination pair at a time [3], [4].
+We introduce QuARC, Quantum Adaptive Routing using
+Clusters, a new quantum routing protocol that relies on
+adaptive clustering to address these shortcomings of previous
+protocols. QuARC does not require any time-varying global
+knowledge, nor does it assume the knowledge of physical
+parameters such as entanglement generation rates on any edge.
+Instead, QuARC uses a local measurement-based process
+to reconfigure the network periodically into fusion domains
+(or clusters), over which entanglement requests are served.
+Depending on (changing) physical parameters and entangle-
+ment request distribution, QuARC creates larger or smaller
+clusters, which are split or merged over time to maintain high
+performance with respect to throughput and request fulfillment
+latency.
+QuARC is the first quantum routing protocol based on
+clustering, which is designed to strike a balance between
+providing high overall entanglement throughput and sustaining
+high success-rates for long distance entanglement requests. We
+evaluate QuARC using simulations, and study the effectiveness
+and robustness of clustering across a wide range of simulated
+physical parameters and network sizes. Importantly, we show
+that QuARC largely maintains the distance-independent nature
+of previous fusion-based protocols [3], [4], in that performance
+does not suffer (comparatively) as physical parameters degrade
+or network diameters increase. Simultaneously, we show that
+the performance of the best known multi-path entanglement
+routing protocols collapse (often to near-zero) under the same
+physical parameter shifts.
+The rest of this paper is structured as follows: Section II
+provides a background on entanglement routing, including
+a discussion of related work. Section III presents QuARC’s
+design, followed by simulation evaluations in Section IV. We
+discuss QuARC’s limitations and avenues for future work, as
+well as a realistic distributed implementation in Section V; we
+conclude in Section VI.

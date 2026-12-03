@@ -1,0 +1,50 @@
+Introduction
+Traditional gene expression researches typically focus only on the overall gene
+transcript counts in entire tissues, lacking the preservation of spatial positioning
+information within the tissue. The spatial position of cells within tissues can
+have a significant impact on their functions. Therefore, neglecting the spatial
+information of cells may lead to an insufficient understanding of gene functions
+and regulatory mechanisms. Spatial transcriptomics (ST) technology aims to
+detect the quantity of gene transcripts within tissues while preserving spatial
+location information [21]. ST technology provides the capability to examine in
+detail the spatial distribution of gene expression at the tissue or cellular level.
+This allows researchers to gain a more accurate understanding of the gene ex-
+pression patterns in different regions [25,20], delving deeper into the exploration
+of cellular heterogeneity and interactions between neighboring cells. In light of
+the substantial advantages offered by ST technoloies, it have been used in var-
+ious field of biology, such as tumor heterogeneity [14], embryonic development
+[19] and Neuroanatomy [11].
+Existing ST technologies mainly fall into two categories: (1)imaging-based
+approaches,directly observing and quantitatively analyzing mRNA or protein ex-
+pression in tissues without the need for prior RNA sequencing, such as STARmap
+[28]. (2)next-generation sequencing (NGS)-based approaches [3],capturing RNA
+in tissues and sequencing it to obtain a global map of gene expression. However,
+both approaches have their respective drawbacks.Imaging-based approaches offer
+higher spatial resolution, suitable for observing cellular and subcellular details.
+But they may have limitations in detecting the number of genes. NGS-based
+approaches provide a comprehensive understanding of global gene expression
+in tissues and can simultaneously detect a large number of genes, suitable for
+comprehensive bioinformatics analysis [15]. But they face two major challenges
+[17]:1.lower spatial resolution. Such as 10X Visium [22], a spot with a diameter
+of 55 µm may contain 1 to 30 cells. In ST [26], spot is 100 µm in diameter and
+may contain hundreds of cells. This makes it challenging to study individual
+differences between cells, such as cell subtypes, mutations, and expression het-
+erogeneity. 2.Gaps Between Spots. The center-to-center distance between spots
+in ST is 200 µm, and in Visium, it is 100 µm. Clearly, there are significant
+uncovered spatial between spots, leaving large areas in the tissue unmeasured.
+This can affect researchers’ comprehensive understanding of the entire cell pop-
+ulation, hindering a full representation of the true state of the tissue, especially
+in scenarios where studying cell heterogeneity and local differences is crucial.
+Here, we propose stEnTrans, a deep learning method using self-supervised
+learning [13] that enhances the resolution of gene expression through prediction
+in unmeasured areas between spots to obtain a high-resolution and high quality
+gene expression profiles. stEnTrans requires no additional data, such as histology
+images, relying solely on spatial gene expression data as input.It comprehensively
+integrates the relevant information across different positions within genes and
+the correlations among different genes within the tissue. We applied stEnTrans
+to six datasets, including four real datasets sourced from the ST and 10X Visium
+platforms and two standard array datasets were simulated from STARmap and
+Stereo-seq data using coordinate mapping. The experimental results demonstrate
+the superiority of stEnTrans compared to other methods in terms of prediction
+accuracy and clarity of gene expression profiles, while also manifesting more
+biologically meaningful pathways.

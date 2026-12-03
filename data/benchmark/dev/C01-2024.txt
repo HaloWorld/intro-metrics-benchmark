@@ -1,0 +1,49 @@
+INTRODUCTION
+Unary computing (UC) [23, 31, 32] has emerged as a compelling
+computational paradigm, drawing inspiration from human brain sig-
+nals. The paradigm is well-known for offering streamlined hardware
+architectures. In contrast to traditional positional binary encoding,
+where significance is attributed to bit positions, UC represents data
+using cumulative counts distributed throughout a bit-stream with
+logic 1, while the remaining positions hold logic 0. This uncon-
+ventional presentation of data significantly simplifies arithmetic
+operations while providing high robustness to error. Hyperdimen-
+sional computing (HDC) is another brain-inspired computational
+model representing scalars (and symbols) using long hypervectors
+(HVs) reminiscent of bit-streams. For machine learning (ML) tasks
+such as classification, HDC encodes input data into long vectors
+to capture class information and construct learning models [17].
+The encoding process involves various steps, including HV gener-
+ation, shifting, multiplication, and addition of resulting HVs. Each
+new data point contributes to the HV of the same class with no
+error optimization. The process is single-pass, meaning each input
+data is processed only once. While some state-of-the-art (SOTA)
+approaches adopt single-pass learning [15], epoch-based processing
+is also popular [7, 35].
+In the existing literature, only a few studies explored unary bit-
+stream processing in classifier systems [4, 10, 22, 26]. This work
+employs UC in designing HDC systems to achieve the lightest
+possible classifier network. Conventionally, HDC systems employ
+correlation-aware bit flipping for data encoding. In this approach,
+similar numerical values are encoded with correlation, while dis-
+tant values exhibit a larger margin of uncorrelation. Prior methods
+introduce randomness in bit changes when transitioning HV bits
+from one value to another. In this work, we advocate unary HVs,
+free from randomness. Generating unary HVs is straightforward
+and cost-efficient, offering a promising alternative to conventional
+random HVs. We further introduce a novel encoding approach uti-
+lizing single-source quasi-randomness using low-discrepancy (LD)
+sequences [16] to generate Position HVs. Unlike previous meth-
+ods that employed a different random sequence for each Positional
+HV, our approach uses a simple logic design to produce various
+HVs while ensuring the necessary orthogonality for the position
+HVs [30]. The key contributions of this work are as follows:
+❶ Introducing novel encoding methods for generating Position and
+Level HVs.
+❷ Presenting a cost-efficient design for generating HVs by ex-
+ploiting quasi-random sequences.
+❸ Reevaluating feature extraction-free, straightforward data pro-
+cessing for HDC by utilizing unary bit-stream processing.
+❹ Assessing the Medical MNIST dataset for biomedical applica-
+tions of HDC and analyzing various ML metrics derived from the
+confusion matrix.

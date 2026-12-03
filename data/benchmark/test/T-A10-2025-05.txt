@@ -1,0 +1,172 @@
+I. INTRODUCTION
+Recent advances in large language models (LLMs) have
+underscored the importance of continuous adaptation to main-
+tain alignment with evolving data and user feedback [1–
+3]. Techniques like test-time training [4, 5] exemplify the
+potential for LLMs to improve dynamically during deploy-
+ment. However, achieving this adaptability requires concurrent
+training and inference workloads, which are traditionally par-
+titioned and seperated across dedicated infrastructures [6–8].
+For instance, platforms such as Amazon SageMaker provide
+isolated environments for training and serving, where models
+are periodically retrained on new data and redeployed to
+inference endpoints [9]. While this SEPARATE setup simplifies
+management, it inherently results in resource inefficiency.
+Potential resource inefficiencies. In distributed systems, re-
+source under-utilization arises from both independent training
+and inference workflows. On the inference side, advanced
+serving systems [10–16] employ continuous batching [17] to
+handle dynamic request arrivals. Although these approaches
+improve throughput and response times under high traffic, they
+often assume sustained demand, leading to serving idleness
+during off-peak periods when resources remain frequently
+inactive. On the training side, parallelism techniques [18–
+24] are widely used to accommodate the resource demands
+of LLMs by vertically partitioning computations across dis-
+tributed systems. While these approaches improve utilization,
+they introduce sequential dependencies in forward and back-
+ward passes, causing pipeline idleness (a.k.a. “bubbles”) [25]
+during execution.
+Figure 1a empirically demonstrates inefficiencies of the
+SEPARATE strategy running a Llama-8B model [26] across
+four nodes (servers) with eight A100 GPUs. Each model
+instance is divided into two stages on a node, with two
+nodes allocated to serving inference requests based on real-
+world traces from the LMSYS Chatbot Arena [27, 28], and
+the remaining two nodes dedicated to training. We observe
+that inference suffers from low average GPU utilization at
+just 13.62% due to inactive request periods. Despite a higher
+utilization of 29.16%, distributed training exhibits interleaving
+patterns caused by pipeline idle intervals.
+Joint inference and training. To address these inefficiencies,
+we first propose NAIVEMIX, a strategy that co-locates train-
+ing and inference workloads on shared nodes via a simple
+round-robin (RR) policy. As shown in Figure 1d, NAIVEMIX
+increases the average GPU utilization by around 8% over
+SEPARATE through dynamically interweaving inference and
+training tasks. This increased utilization arises from the over-
+lap of inference and training workloads, enabling otherwise
+idle GPU resources to be utilized more efficiently. More-
+over, NAIVEMIX enables on-the-fly adaptation for concurrent
+workloads, where training updates immediately enhance the
+accuracy of subsequent co-located inference tasks, eliminating
+the delay associated with periodic inter-node model synchro-
+nization [16] required in SEPARATE setups.
+However, na¨ıve co-location alone offers limited gains, with
+NAIVEMIX achieving an average of 31.88% GPU utilization.
+One reason is that NAIVEMIX is not sufficiently fine-grained,
+leading to co-execution interference between asynchronous
+workloads. For example, unfinished training backward passes
+can race and delay subsequent inference requests, especially
+under high traffic. Furthermore, real-world workloads exhibit
+dynamic request arrival patterns [12], with heterogeneous
+request lengths [13, 14] that exacerbate execution delays and
+additional GPU idle periods. During high traffic, these ineffi-
+ciencies compound as memory contention induces prolonged
+overruns, causing degraded responsiveness and potential ser-
+vice level objective (SLO) violations [29].
+A comprehensive solution. Recognizing these challenges, we
+propose LEMIX, a fine-grained framework for co-operating
+Inference
+Inference
+Training
+Training
+Avg (Training): 29.16%
+Avg (Training): 27.78%
+Avg: 26.43%
+Avg: 23.15%
+Avg: 22.82%
+Avg (Inference): 13.62%
+Avg (Inference): 14.28%
+0
+0
+0
+0
+25
+50
+75
+100
+125
+0
+25
+50
+75
+100
+125
+0
+25
+50
+Timestamp (s)
+Timestamp (s)
+Timestamp (s)
+(a) SEPARATE (2-2)
+(b) SEPARATE (1-3)
+(c) SEPARATE (dynamic)
+Avg: 53.91%
+Avg: 31.88%
+0
+0
+75
+100
+125
+0
+20
+40
+60
+80
+100
+0
+25
+50
+75
+100
+125
+Timestamp (s)
+Timestamp (s)
+(d) NAIVEMIX
+(e) LEMIX
+Fig. 1: GPU utilization of three SEPARATE setups, NAIVEMIX, and LEMIX when deploying Llama-8B on eight A100 GPUs under LMSYS
+workloads. SEPARATE (2-2) and SEPARATE (1-3) dedicate 2 (1) nodes to inference and 2 (3) nodes to training, while SEPARATE (dynamic)
+alternates between these configurations based on request rates. NAIVEMIX and LEMIX co-locate both workloads across all four nodes.
+LLM training and inference workloads in distributed systems.
+LEMIX aims to: (1) maximize resource utilization, (2) improve
+inference accuracy via continuous retraining, and (3) meet
+response time SLO. Unlike NAIVEMIX, LEMIX integrates
+task-specific execution awareness and runtime adaptability to
+dynamically balance these objectives.
+Specifically, LEMIX leverages an offline profiler to gather
+latency and memory coefficients on each hardware (§IV-A).
+These profiled results enable the system to speculate the
+execution behaviors of online tasks and their system-wide
+impact (§IV-B), while also providing actionable insights for
+co-optimizing multiple objectives during resource allocation
+(§IV-C) and runtime execution scheduling (§IV-D). As a result,
+LEMIX can consolidate workloads onto fewer nodes during
+periods of light demand—such as low request rates or reduced
+training intensity—without compromising SLO compliance.
+As shown in Figure 1e, LEMIX significantly improves the
+average GPU utilization by around 22% over NAIVEMIX,
+through fine-grained node partitioning and runtime scheduling
+based on real-time workload conditions (e.g., request rate,
+retraining burden). This adaptability ensures LEMIX remains
+robust in real-world scenarios with dynamic arrival patterns
+and heterogeneous computational demands.
+Contributions. We evaluate LEMIX on diverse models and
+hardware, including three GPT models on A6000 GPUs and
+three Llama models on A100 GPUs, leveraging model paral-
+lelism under both synthetic and real workload traces. LEMIX
+delivers up to 3.53× higher throughput, 0.61× lower inference
+loss, and 2.12× higher SLO attainment over SEPARATE under
+various conditions. Our contributions are:
+• To our knowledge, this is the first study of concurrent
+LLM training and inference in distributed systems, unveiling
+inefficiencies in both SEPARATE (§II) and NAIVEMIX (§III)
+setups and identifying optimization opportunities.
+• We propose LEMIX, a dynamic task-specific framework
+that coordinates mixed workloads, optimizing resource uti-
+lization, inference accuracy, and response SLO compliance
+under diverse real-time conditions (§IV).
+• We extend the scope of co-location techniques to support
+a wide range of LLM serving (e.g., autoregressive genera-
+tion) and parallel training (e.g., data parallelism) scenarios,
+demonstrating the generality of LEMIX (§V).

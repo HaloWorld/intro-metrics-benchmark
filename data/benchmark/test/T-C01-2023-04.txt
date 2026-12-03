@@ -1,0 +1,86 @@
+Introduction
+The notion of complex networks relates to the mathematical structures modeling large real-life
+systems. Their omnipresence across different life domains is remarkable. Complex networks
+model biological networks (e.g., protein or gene interactions schemes, maps of neural connec-
+tions in the brain), social networks (Facebook, Twitter, Snapchat, collaboration networks),
+technological networks (power grids, transportation networks), the World Wide Web, etc. They
+allow to predict the behavior of the systems, serve as the benchmarks for testing algorithms
+that are used later in the real networks, and, in general, allow to understand better the un-
+derlying mechanisms that create those systems in nature. Roughly, since 1999, one observes a
+dynamical growth in experimental and theoretical research on complex networks in computer
+science, mathematical, and physical societies. It was the year when Barab´asi and Albert intro-
+duced the seminal model of a preferential attachment random graph [4]. This model is based
+on two mechanisms: growth (the graph is growing over time, gaining a new vertex and a bunch
+of edges at each time step) and preferential attachment (an arriving vertex is more likely to
+attach to other vertices with high degrees rather than with low degrees). It captures the small
+world (small diameter) and the rich get richer (leading to a heavy tailed degree distribution)
+phenomena commonly observed in nature.
+Since then, a number of theoretical models were presented, e.g., [31, 27, 12, 16, 11]. These
+were mostly graph models concentrated on reflecting three phenomena: a small diameter, a
+high clustering coefficient, and a power-law degree distribution. It was thought for a long time
+that a power-law degree distribution is the most commonly present in nature [8]. However, this
+statement was recently questioned by Broido and Clauset [10]. They performed statistical tests
+on almost 1000 social, biological, technological, transportation, and information networks and
+observed that a “majority of networks (56%) favor the power-law with cutoff model over other
+distributions”. The cutoff observed in the tail of a distribution may be caused by a finite-size
+character of the dynamic network, i.e., when the elements deactivate after some time [10]. The
+phenomenon of vertex deactivations is rare in known theoretical models and omnipresent in
+real-life scenarios as the extinction events are fundamental in the world surrounding us. Think
+of social networks (Facebook, Twitter, Instagram, etc.) where users unsubscribe or simply stop
+using them, collaboration networks in which deactivated nodes represent people who retired,
+died or stopped working in the given domain, technological networks where a vertex deactivation
+is interpreted as a breakdown of the device or the web network in which web pages are not
+maintained forever. Even though some theoretical models featuring deletions or deactivations
+of vertices were introduced [15, 28], just a few of them lead to a degree distribution following
+a power-law with an exponential cutoff. One of the widely cited is a balls and bins scheme
+introduced by Fenner et al. [18, 19].
+In the model from [18, 19], information about the degree of each element of the network is
+kept but information about who is connected with whom is lost. Working with graphs instead
+of bins and balls allows to keep this information. Nevertheless, graphs have another clear lim-
+itation. They reflect only binary relations while in practice we encounter many higher order
+relations (groups of interest, protein reactions, co-authorship, interactions between biological
+cells, GitHub users committing to the same repository). Nowadays they are often modeled in
+graphs by cliques which may lead to a profound information loss [5]. E.g., if there are three
+researchers in a triangle in a collaboration graph, one cannot tell whether they published one
+paper together or three independent papers, each per pair of researchers. Higher order relations
+can be captured by hypergraphs, that is, a generalization of graphs in which each (hyper)edge
+possibly links together more than two nodes. Sometimes keeping information about hyperedge
+may have a profound impact on analyzing the model and drawing conclusions. Consider any
+example in which a big hyperedge strongly indicates belonging to the same community (e.g.,
+an email sent to a group of people should evidence the existence of a community rather than
+be treated as a set of bilateral emails). So far hypergraph models have received significantly
+less attention than graphs in the area of complex networks. Wang et al. introduced a prefer-
+ential attachment hypergraph model but restricted to a specific subfamily of uniform acyclic
+hypergraphs (the analogue of trees within graphs) [30]. The first rigorously studied non-uniform
+hypergraph preferential attachment model was proposed only in 2019 by Avin et al. [3] and
+featured a power-law degree distribution. Another dynamic hypergraph model with a clear
+community structure was presented in [20].
+Note that there exists an analogy between the
+hypergraphs and the random intersection graphs [6, 7]. The algorithms and software tools for
+working with hypergraph networks, even the definitions of some features and measures started
+appearing only recently [2, 21, 22, 23].
+Results. We propose a preferential attachment hypergraph model in which vertices may
+become inactive after some time. The hyperedges model multiary and not necessarily uniform
+relations, we allow for different cardinalities of hyperedges (e.g., articles may have different
+numbers of co-authors). We prove that the degree distribution of our model follows a power-
+law with an exponential cutoff and compare it with a real-life example, a Scopus research
+collaboration network. We believe that our model will be the next step towards developing the
+hypergraph chapter in the complex networks area and that will serve as a useful tool predicting
+well the behavior of the systems from a variety of domains.
+Paper organization. Section 2 contains basic definitions and notation. In Section 3, we
+introduce the hypergraph model with vertex deactivation and prove that its degree distribution
+follows a power-law with an exponential cutoff using a master equation approach.
+Due to
+the presence of hyperedges and to the possibility of vertex deactivation, we had to modify the
+classical approach (e.g. treat active and inactive vertices separately) and take advantage of some
+tools that were not used in this context before (e.g. the Stolz-Cesaro Theorem). In Section 4,
+we estimate one of the parameters that appears in the formula for the degree distribution of
+our model. It is defined as a limit, existence of which we assume (Assumption (4) formulated
+in Section 3.2) to prove the main result (Theorem 2). Such an assumption was already present
+in the literature on models with degree distribution following a power-law with an exponential
+cutoff, [18, 19].
+Even though we also did not manage to prove the existence of this limit
+directly, the technical novelty is that we give a formally rigid indication on how to estimate its
+value (using Gaussian hypergeometric functions and the Banach Fixed Point Theorem) and an
+experimental justification for its existence in Section 5. Section 5 also includes the experimental
+results on real data and the simulations of the model. Further works are discussed in Section 6.

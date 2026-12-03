@@ -1,0 +1,35 @@
+Introduction
+One of the most critical stages in the post-harvest process of fruits and vegetables is the selection
+and classiﬁcation through quality inspection (parameters of ripeness, deformation, and defects) [1].
+0 Springer Copyright Notice
+Copyright (c) 2024 Springer
+This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part of
+the material is concerned, speciﬁcally the rights of translation, reprinting, reuse of illustrations, recitation,
+broadcasting, reproduction on microﬁlms or in any other physical way, and transmission or information
+storage and retrieval, electronic adaptation, computer software, or by similar or dissimilar methodology
+now known or hereafter developed.
+Accepted to be published in: 2024 27th Iberoamerican Congress on Pattern Recognition (CIARP’24),
+Nov 26–29, 2024. This is an author-prepared version. The ﬁnal publication is available on Springer (DOI:
+10.1007/978 − 3 − 031 − 76607 − 74).
+1
+This process, typically meticulous and mechanized, is usually carried out manually by specialized
+personnel in the ﬁeld. The signiﬁcance of this stage lies in the commercial value attributed to the
+product once evaluated, as higher-quality products tend to command higher selling prices in the
+market. Additionally, both small-scale retailers and supermarkets, driven by their commercial needs,
+also consider various parameters when purchasing these foods [2]. Moreover, consumers often take
+into account the visual appeal of the fruit when making their purchases.
+The issue lies in the fact that the quality assessment of fruits and vegetables is carried out
+through manual processes, turning it into a slow and inconsistent procedure due to the subjectivity
+associated with the evaluation criteria of the individuals responsible for inspection. This human
+factor diminishes the eﬃciency of the evaluation process and adversely impacts the commercial
+value of the fruits, aﬀecting both consumers in general and farmers/suppliers, who may experience
+decreased proﬁts due to the quality of their products. Therefore, the purpose of this study is to
+propose an improvement in the fruit classiﬁcation process by developing deep learning models that
+enable the automatic classiﬁcation of one of the main quality assessment parameters: the level of
+fruit deformation. In this work, apples, mangoes, and strawberries are analyzed as the fruits under
+study.
+This article is structured as follows. Section 2 provides a review of the state of the art regarding
+CNN models applied to the identiﬁcation of fruit deformities. Section 3 describes the contributions
+and the proposed methodology for conducting the work. In Section 4, the results of identifying
+levels of deformities in fruits using Single-Input and Multi-Input architectures with public CNN
+models are presented. Finally, the study’s conclusions are provided in Section 5.

@@ -1,0 +1,82 @@
+INTRODUCTION
+The importance of cloud computing has grown signiﬁcantly
+in the past years. Cloud customers can lease virtual machines
+from the cloud providers economically, sharing the physical re-
+sources provided by the cloud computing servers. Large cloud
+providers, like Amazon AWS [1], Google Cloud Platform [2],
+and Microsoft Azure [3], have proliferated this trend.
+There have been various attacks against cloud computing,
+especially on shared resources. For example, security-critical
+information, e.g., encryption keys, can be leaked by cache
+side-channel attacks. Previous work have revealed that many
+types of cache side-channel attacks can successfully obtain
+secret or private cryptographic keys [12], [50], [26], [63], [66],
+[25], [38], [45], [39]. Recently, speculative execution attacks
+[42], [44], [41] exploit performance optimization features of
+modern processors to breach the user-user, user-kernel or user-
+hypervisor isolation. Besides, zero-day attacks introduce chal-
+lenges as they do not have known code nor known behavior.
+Anomaly detection techniques are perhaps the only viable
+solution for detecting unknown zero-day attacks. By its nature,
+anomaly detection does not look for speciﬁcs of an attack
+but models the normal behavior of a system. Deviation from
+Ruby Lee
+Princeton University
+rblee@princeton.edu
+normal behavior indicates anomalies: either an attack or a
+benign anomaly.
+However, existing anomaly detection systems in the cloud
+have challenges. First, a model of cloud server behavior is
+usually scenario-speciﬁc and is not easy to extend [13], [11],
+[23]. Multiple models have to be built to cover various cloud
+workloads. Second, false alarms in anomaly detection systems
+are very common in practice. The large volume of false alarms
+overwhelms the security analysts and causes alert fatigue,
+potentially causing real attacks to be missed.
+In this work, we investigate three questions. First: Can we
+make an anomaly detection system generalizable to different
+scenarios in cloud computing? We hypothesize that the normal
+behavior of a cloud server, although different from workload
+to workload running on it, consists of a major predictable
+part, and a minor unpredictable part that follows a certain
+probability distribution. If we pre-train a general model to
+predict a cloud system’s behavior, an anomaly can be detected
+by subtracting the predictable part from the original behavior
+markers and identifying the distribution of the remaining
+unpredictable part. To this end, we propose that the distri-
+bution of the unpredicted part denoted Reconstruction Error
+Distribution (RED), can capture the characteristics of any
+cloud workload. Thus, we show that rather than deploying
+an individual model for each workload, a general pretrained
+predictor model is leveraged, and anomalies are identiﬁed by
+statistically comparing the REDs.
+The second question we investigate is: How to select
+appropriate behavior markers to detect anomalous behavior
+in the cloud in real-time? Quick detection of anomalies and
+attacks can prevent further damage. To support real-time
+anomaly detection in the cloud, we need an approach to select
+appropriate behavior markers that can be measured at high
+frequency and can reliably represent the system’s behavior. To
+this end, we propose a principal component analysis (PCA)-
+based behavior marker selection method, and leverage the
+hardware performance counters, which are originally designed
+to monitor system performance and can be measured at high
+frequency, as exemplary markers to support real-time protec-
+tion.
+The third question we explore is: How to deal with false-
+alarm fatigue? In practice, the “benign anomalous” behavior of
+a cloud system is quite common. For example, a cloud server
+used for database applications may be scheduled a different
+task when its workload is low. The missing piece in the past
+anomaly detection is the ability to correctly recognize the new
+tasks as benign. Otherwise, a large number of false alarms
+are raised, causing the system to be no longer usable. In this
+work, we reﬁne each detected anomaly with the identiﬁcation
+of benign anomalies and known attacks as a second step. This
+can signiﬁcantly alleviate the false alarm problem in anomaly
+detection.
+Section II describes the background. Section III presents
+the threat model. Section IV discusses key challenges for
+anomaly detection in cloud computing. Section V describes
+our CloudShield methodology and Section VI evaluates our
+design.

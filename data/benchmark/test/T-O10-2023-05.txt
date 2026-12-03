@@ -1,0 +1,32 @@
+1. Introduction
+Large Language Models (LLMs) have proved effective for a variety of applications, but
+adapting them to a task or a specialized domain remains a major challenge. In recent
+years, prompting Generative LLMs has become a dominant paradigm as a first approach
+to solving various downstream tasks [1]. However, few studies have focused on the task
+of rhetorical role prediction using generative approaches, in particular in legal cases [2].
+Kalamkar et al. showed that labelling sentences of legal cases with rhetorical roles, such
+as Facts, Arguments or Analysis, improve performance on the tasks of summarization
+and legal judgment prediction [3].
+This research paper focuses on evaluating the potential of generative pre-trained
+transformers (GPT), specifically OpenAI’s GPT-3.5-turbo [1,4], to autonomously con-
+duct rhetorical analysis on sentences extracted from legal cases. Generative approaches
+in the legal domain are appealing because adapting a LLM by fine-tuning it requires an-
+notated data, which is expensive to produce for each court in each country. In addition,
+predicting the rhetorical label of a sentence requires taking into account its textual con-
+text, and even the text as a whole. But the capacity of the state-of-the-art LLMs does not
+always allow them to take into account the entirety of a legal case [5]. The state-of-the-
+art systems define the problem as a sequence labelling task [6]. Because of the genera-
+September 2023
+tive aspect of the GPT-3.5-turbo model and inspired by Savelka et al. [2], we define the
+problem as a multi-classification task through experimentation with several prompting
+strategies, such as Zero-Few shot prompting, Chain-of-Thought reasoning, specialized
+legal knowledge specification and textual context prompting.
+We propose the following research questions: (RQ1) To what extent can GPT-3.5-
+turbo successfully perform labelling tasks using classical prompting techniques by giv-
+ing zero, one or a few examples? (RQ2) To what extent does providing the label defini-
+tions influence the efficiency and accuracy of GPT-3.5-turbo, and how does the model
+benefit from the inclusion of clarification of ambiguities between labels? (RQ3) What
+are the implications of utilizing textual context in the label prediction of a sentence?
+(RQ4) How does prompting the model to think step by step and to explain its reasoning
+without specifying particular expectations affect its performance and response quality in
+comparison to asking precise questions about the textual context?

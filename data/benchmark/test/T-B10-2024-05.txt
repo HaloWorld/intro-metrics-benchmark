@@ -1,0 +1,62 @@
+Introduction
+Diagnosis and prognosis play pivotal roles in oncology, yet prognosis presents a
+unique challenge due to its heightened uncertainty and complex nature. Unlike
+diagnosis, which primarily focuses on confirming the presence of cancerous cells
+or tumors [20], prognosis entails predicting the trajectory of the disease, includ-
+ing survival time and likelihood of recurrence [7]. This complexity arises from
+various factors that influence disease progression and outcome, ranging from tu-
+mor characteristics to patient demographics and treatment efficacy [21], making
+prognosis more challenging for clinicians to assess accurately.
+While deep learning models are emerging as clinical assistants in prognosis,
+current approaches face two significant problems in the clinical setting. First,
+the models leave no space for clinicians to intervene, even when the models are
+incorrect or less confident, thus limiting the clinicians’ ability to provide valuable
+inputs or improve the models’ predictions. Related works allowing human inter-
+vention [1,5] are applied to natural images but not used for prognosis. During
+inference, the models can benefit from such feedback to improve their overall per-
+formance, mimicking how doctors collaborate and refine their assessment based
+on collective expertise. Presently, there is a gap in established methodologies
+(e.g., [13,12,18]) that enable active human interaction and intervention to refine
+the model’s predictions of clinical features to improve prognosis.
+Second, in cancer prognosis, dealing with incomplete data and censored pa-
+tient outcomes (i.e., instances for which we do not know the exact event time) is
+challenging. Missing covariates may result from incomplete collection [11], non-
+compliance [14], or technical errors [11], while missing outcomes may arise due to
+patients discontinuing follow-up visits [18], relocating [19], or withdrawing from
+a study [19]. Standard practice in AI research typically uses naive imputation
+methods such as statistical measures of central tendency (i.e., mean, median,
+mode), k-nearest neighbor, or more algorithmic approaches, such as multiple
+imputation by chained equations (MICE). However, in reality, oncologists rely
+on radiological images to gain more insights into the patients’ conditions [9].
+The use of electronic health records (EHR) alone in prognosis often falls
+short of capturing the complex variability among individuals within and across
+different medical contexts, especially in static non-temporal EHR datasets. For
+instance, consider two individuals with identical clinical profiles, both diagnosed
+with lung cancer; despite sharing similar clinical information, their survival out-
+comes can exhibit significant disparities. Table 1 highlights several such real-
+world cases from the ChAImeleon [4] lung cancer dataset. Traditional models
+trained solely on EHR data struggle to reliably distinguish such variations in
+survival. Notably, the integration of radiological images – which provides a richer
+manifestation of temporal information, including age, smoking status, and tu-
+mor texture and characteristics – offers a promising avenue for capturing data
+dynamics that are often overlooked in static clinical data.
+In response to these challenges, we introduce Human-in-the-Loop for
+Prognosis (HuLP), a deep learning architecture inspired by [1,5] designed
+to enhance the reliability and interpretability of prognostic models in clinical
+settings. Our main contributions are twofold:
+– Allowing user interaction and expert intervention at inference time: HuLP
+facilitates human expert intervention during model inference, empowering
+clinicians to provide input and guidance based on their domain expertise.
+This capability significantly enhances the model’s decision-making process,
+particularly in complex prognostic scenarios where expert knowledge is in-
+valuable.
+– Capability of handling both missing covariates and outcomes and extraction
+of meaningful vector representations for prognosis: HuLP is equipped with
+a robust mechanism for handling missing data, ensuring end-to-end reliabil-
+ity in prognostic predictions. By leveraging patients’ clinical information as
+intermediate concept labels, our model generates richer representations of
+clinical features, thereby enhancing prognostic accuracy.
+Table 1. Variability in patient survival times from the ChAImeleon [4] lung cancer
+dataset for a given set of identical covariates. Event “1” signifies the patient’s death at
+the given time (uncensored); event “0” signifies that the patient is alive at (least until)
+the given time (censored). “X” represents unknown or missing data.

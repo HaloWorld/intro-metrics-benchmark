@@ -1,0 +1,96 @@
+I. INTRODUCTION
+In a broad range of cyber-physical systems, a source
+generates status updates, time-stamped measurements of a
+random process of interest, that are sent to one or more
+destinations through a network. In addition to requiring low
+latency transmission of each update, these applications require
+timeliness in the status update process at these destinations.
+For example, in robotic telesurgery, a surgeon needs timely
+feedback on the robotic arm since stale feedback can lead to
+organ injuries and other ramifications [1], [2].
+It therefore becomes imperative to scrutinize current net-
+work architectures in terms of their feasibility to satisfy strin-
+gent real-time and freshness requirements. Delays of tens of
+nanoseconds (e.g., a sequential SSD write of 8 kB takes 1ms,
+a sequential SSD read of 8kB takes 1µs [3]) can significantly
+degrade system performance, particularly when they accu-
+mulate across multihop network paths. Hence, understanding
+the behaviour of a single network node is crucial in the
+development of ultra-low latency networks that deliver timely
+information.
+On the other hand, advances in high performance computing
+have led to realizations of solutions to a range of problems
+in engineering, medical sciences, space research etc. that
+typically involve performing computationally intensive tasks
+in a short amount of time. This is achieved by a mix of tech-
+nologies, including shared memory multiprocessor systems
+(for parallel computing), and vector processing along with
+various algorithms built on such architectures. A plethora of
+applications benefit from parallelization of various operations,
+including, for example, high throughput transaction processing
+in distributed databases [4] and faster training employing
+embarrassingly parallel processes in machine learning [5].
+Such applications with high inter-processor communication
+demands expose synchronization between multiple processors
+as a key bottleneck in parallel computation in terms of scal-
+ability and computation times. In particular, a critical success
+factor in shared memory multiprocessors is synchronization,
+namely the coordination of concurrent tasks to ensure data
+consistency and correctness. This issue concerning readers-
+writer concurrency is manifested in various places. For in-
+stance, in a distributed database system, the challenge is to
+prevent database updates performed by one user from interfer-
+ing with database retrievals and updates performed by another
+[6]. In parallel machine learning, wherein there is an equal
+partitioning of data points across available processors, each
+having access to some global state (for e.g. model parameters),
+then an incorrect modification of global state could potentially
+conflict with operations on other processors [7].
+For shared memory systems, primitives that enforce syn-
+chronization among reader threads and writer threads when
+accessing a shared resource are a way to avoid race conditions
+caused by concurrent manipulation by different writer threads.
+Specifically, these primitives allow multiple threads (readers
+and writers) to execute concurrently and ensure that results of
+reading and writing are predictable.
+The existing literature on synchronization techniques fo-
+cuses mostly on the algorithm, implementation and throughput
+performance (operations per unit time) in the critical sections1
+[8]–[10]. However, there has been a lack of study on the impact
+of synchronization primitives on the timeliness of the data
+accessed from shared memory in real-time IoT systems [11],
+[12]. By contrast, there have been many studies addressing the
+timeliness of status updates in queues and networks using Age
+of Information (AoI) freshness metrics; see the surveys [13],
+[14] and references therein.
+Age of information is an end-to-end performance metric for
+the timeliness of a status updating process. An update with
+time-stamp u is said to have age t − u at a time t ≥ u
+1Formally, a critical section is a protected section of the shared resource
+that is protected against multiple concurrent accesses
+and the freshness of an update is decreasing with its age.
+A monitor receiving a stream of updates has an age process
+∆(t) = t − u(t) when u(t) is the time-stamp of the freshest
+received update. The recent AoI literature has focused on
+high-level systems such as sensor networks, wireless multiple
+access channels, and networks of queues in which delays are
+typically measured in milliseconds.
+In this study, we employ AoI freshness metrics to com-
+pare the performance of status updating systems employing
+Read-Copy-Update (RCU) and Readers-Writer lock (RWL)
+synchronization primitives to disseminate information using
+shared memory. While sub-microsecond delays may be typical
+in shared memory reads and writes, the frequency of such
+operations contribute to latency in network switches and
+routers. Furthermore, due to advances in both link and radio
+access network technologies, the transmission time of packets
+is often negligible. We contend that in many applications
+the bottleneck in status updating systems has shifted from
+data communication over links to data storage, processing and
+retrieval in network nodes. It is therefore imperative to analyse
+how network devices affect the freshness of updates. With
+this motivation, we analyze two fundamental synchronization
+primitives — Read-Copy-Update (RCU) and Readers-Writer
+Lock (RWL) — to aid both network engineers and software
+developers in designing architectures and software libraries for
+applications requiring timely status updates.

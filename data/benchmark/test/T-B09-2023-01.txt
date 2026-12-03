@@ -1,0 +1,74 @@
+Introduction
+When you read a story, you might identify with the characters and their dilemmas and not realize the biases behind the
+person telling the story. Readers might fail to consider the author as the narrator until external events bring the author’s
+opinions to light, giving them extra information as they reread and reinterpret the story. On one end, there is a clear
+difference between character and narrator. Consider the world of fan ﬁction, where fans of a particular work will tell
+their own stories using the same characters as the original work. This divide is exacerbated when the original creator’s
+and the fan ﬁction writers’ values diverge (e.g., J.K. Rowling’s Harry Potter vs Harry Potter fan ﬁction by LGBTQ+
+authors; Duggan, 2022 [1]).
+On the other end of the spectrum, the characters and the narrator are intertwined. This is especially relevant when the
+author is both a character in the story and the narrator, making it difﬁcult to differentiate between what moral values the
+author has vs what moral values the character has. These types of stories are found in autobiographies and memoirs, but
+they can also be found on the internet in the form of subreddits such as r/AmITheAsshole.
+In this study, we look at anonymous, autobiographic tales (i.e., ﬁrst person narratives, or personal narratives) from
+the r/AmITheAsshole community. In r/AmITheAsshole, people post their stories to help them determine (or convince
+themselves) that they have the moral high ground. Other people—who we will refer to as the Commenters—will vote
+on whether they believe the Original Poster (OP)1 is in the right (labeled “Not the Asshole”, or NTA for short) or in the
+wrong (“You’re the Asshole”, YTA) and occasionally give their reasoning why. Then the ﬁnal label is selected through
+majority voting.
+1“OP” and “author” will be used interchangeably throughout the paper. This is not to be confused with “narrator,” which we are
+considering to be the style of the written work.
+Author
+Narrator
+Character
+Am I the
+Am I the
+Asshole?
+Asshole?
+- Emotions
+Demographics -
+- Sentiment
+Sentiment Arc -
+- Dominance
+Power -
+- LIWC
+Judgement:
+Agency -
+- Unigrams
+Event Chains -
+Not the Asshole
+- Pronoun Usage
+No!
+No!
+Yes!
+Yes!
+No!
+No!
+Maybe!
+No!
+Figure 1: Crowd judgments of both the author as the narrator
+and a story character.
+When looking at stories with a deeply-intertwined character/narrator dichotomy, such as in the r/AmITheAsshole stories,
+it is worth noting how the moral judgment of the OP can change when the story is read from a different perspective.
+Sagae et al., 2013 [2] consider the separation of the “diegetic” (the aspects of the story itself) and “extradiegetic” (the
+inﬂuence of the narrator) levels vital to understanding the amount of subjectivity in a story. While narratives are known
+to be more persuasive than non-narratives, the mechanisms behind this are less well-understood [3]. Previous research
+has suggested that identiﬁcation—the adoption of the perspective of the character—aids in narrative persuasion [4]
+among other mechanisms.
+In this study, we take a computational linguistics approach to disentangle both the character and narrator in personal
+narratives in order to understand their downstream effects on moral judgments. Here we deﬁne the author-as-character
+features as those that relate to the content of the story that refers to the author (e.g, sentences where the author is the
+subject or direct object), whereas the author-as-narrator features relate to the overall style of the story. As such, we
+look at various linguistic and narrative features in order to ask RQ-C: What makes an asshole character? compared
+to RQ-N: What makes an asshole narrator?
+Our contributions are as follows:
+1. the introduction of a set of features for separating the author as character and the author as narrator;
+2. a framework for analyzing autobiographical (or personal) narratives; and
+3. the analysis of these features on both parts of the RQ.
+This work also acts as one answer to Piper et al.’s (2021 [5]) call for more story understanding work from a narrative
+perspective using information processing techniques.
+In the rest of the paper, we will go into more detail on the speciﬁcs of the r/AmITheAsshole dataset and discuss related
+work that uses this (or similar) data and other work investigating identities within stories. We then describe our two sets
+of features for the Author-as-Character & Author-as-Narrator dichotomy. Next, we perform a logistic regression and
+show and discuss the results for answering RQ-C & RQ-N, respectively. We end with a discussion about possible next
+directions.

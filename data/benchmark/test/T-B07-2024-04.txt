@@ -1,0 +1,168 @@
+Introduction
+Learned video compression has developed rapidly and demonstrated competitive com-
+pression efficiency compared with traditional video coding standards such as H.264
+[1], H.265 [2] and H.266 [3].
+Different from traditional methods that need hand-
+crafted design of coding tools and can hardly be jointly optimized, learned methods
+[4, 5, 6, 7, 8, 9, 10, 11, 12, 13] can be end-to-end optimized with rate-distortion loss
+function to improve overall compression efficiency.
+Existing learned video compression works have designed efficient compression
+framework to improve compression efficiency, which can be roughly divided into two
+categories according to application scenarios, i.e., P-frame compression works for low
+latency scenario and B-frame compression works for high efficiency scenario. A frame
+that only takes past frames as references is named as predictive (P) frame while
+the one that takes both past frames and future frames as references is named as bi-
+directional predictive (B) frame, whose reference structures are shown in Fig. 1. The
+This work is financially supported by National Natural Science Foundation of China U21B2012
+and 62072013, Shenzhen Science and Technology Program-Shenzhen Cultivation of Excellent Scien-
+tific and Technological Innovation Talents project(Grant No.
+RCJC20200714114435057) , Shen-
+zhen Science and Technology Program-Shenzhen Hong Kong joint funding project (Grant No.
+SGDX20211123144400001), this work is also financially supported for Outstanding Talents Training
+Fund in Shenzhen. Corresponding author: Ronggang Wang.
+B
+B
+B
+B
+B
+B
+4
+5
+7
+8
+B
+3
+6
+0
+1
+2
+3
+4
+5
+6
+7
+I
+I
+2
+0
+1
+(a) P-frame, sequential forward prediction
+(b) B-frame, hierarchical bi-directional prediction
+Figure 1: Comparison on reference structure of P-frame (left) and B-frame (right). The
+dashed line represents a GoP of size 8 and the numbers indicate encoding order count.
+former has the advantage of low latency due to the sequential prediction, while the lat-
+ter tends to achieve higher compression efficiency by referring future information. For
+P-frame compression, the pionnering work DVC [4] proposed to employ optical flow
+as motion representations and reduce temporal redundancy in pixel domain. Later
+work FVC [5] improved prediction performance by performing inter prediction in
+high-dimentional feature domain to explore the potential of richer reference contexts.
+Recently, DCVC series [6, 7, 8, 9] extended residual coding to conditional coding by
+replacing the subtraction operation with neural networks to better utilize the pre-
+dicted contexts and achieved the state-of-the-art compression efficiency. For B-frame
+compression, Wu et al. [10] first proposed to perform compression by bi-directional
+interpolation. Later work [11] transmitted bi-directional motions and blending coef-
+ficients to improve bi-directional prediction efficiency. LHBDC [12] further explored
+the potential of hierarchical bi-directional reference structure. Recently, LHBDC was
+improved with multi-scale conditional coding and reported the state-of-the-art com-
+pression efficiency on B-frame compression [13].
+Though great progress has been made, existing methods only support either P-
+frame or B-frame coding, which cannot flexibly choose different frame types to meet
+the requirements of different application scenarios.
+Besides, compared with com-
+pressing all sequences with a specific frame type, performing frame type selection in
+different motion scenarios can achieve better compression efficiency.
+In response to video compression track of the 6th Challenge on Learned Image
+Compression (CLIC) at DCC 2024, we propose a unified contextual video compression
+framework (UCVC) that supports both P-frame and B-frame coding. Benefiting from
+the flexibility, we report the optimal compression efficiency by selecting appropriate
+frame type for each sequence.
+In our design, each non-intra frame employs two
+neighboring decoded frames as references, which can be either both from the past
+for P-frame compression, or one from the past and one from the future for B-frame
+compression.
+Besides, we propose to optimize the network parameters with both
+P-frames and B-frames in training stage. In this way, the framework can adapt to
+different frame types and achieve comparable efficiency on both two frame types with
+that specifically optimized with P-frames or B-frames. Benefiting from the above
+design, the framework can flexibly switch to P-frame or B-frame compression.
+෠𝐹ref1
+ො𝑥ref1
+Decoded
+Temporal
+Contextual
+Buffers
+Context Mining
+Encoder
+0
+1
+2
+𝐶𝑟𝑒𝑓1
+𝐶𝑟𝑒𝑓1
+𝐶𝑟𝑒𝑓1
+𝑥0
+ҧ𝐶𝑟𝑒𝑓1
+0
+ҧ𝐶𝑟𝑒𝑓1
+1
+ҧ𝐶𝑟𝑒𝑓1
+2
+𝑚ref1
+Q
+Motion
+Motion
+Image
+Estimation
+Compensation
+Encoder
+Contextual
+ෝ𝑚ref1
+Decoder
+Motion
+Motion
+Temporal
+Q
+Q
+෠𝐹rec
+𝑥cur
+Encoder
+Decoder
+Context Fusion
+ҧ𝐶0ҧ𝐶1ҧ𝐶2
+ෝ𝑚ref2
+Frame
+Image
+𝑚ref2
+Motion
+Motion
+Generator
+Decoder
+Estimation
+Compensation
+ҧ𝐶𝑟𝑒𝑓2
+0
+ҧ𝐶𝑟𝑒𝑓2
+1
+ҧ𝐶𝑟𝑒𝑓2
+2
+ො𝑥re𝑐
+ො𝑥0
+0
+1
+2
+𝐶𝑟𝑒𝑓2
+𝐶𝑟𝑒𝑓2
+𝐶𝑟𝑒𝑓2
+෠𝐹ref2
+ො𝑥ref2
+Decoded
+Temporal
+Decoded
+Buffers
+Context Mining
+Buffers
+Figure 2:
+Overview of our learned video compression framework. The first frame in each
+GoP is compressed as I-frame (left), while the others are compressed as P-frames or B-
+frames (right). Given current frame xcur at time step t, the two reference frames ˆxref1 and
+ˆxref2 are either both from the past, e.g., ˆxt−1 and ˆxt−2, for P-frame compression, or one
+from the past and one from the future, e.g., ˆxt−1 and ˆxt+1, for B-frame compression.

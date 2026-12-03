@@ -1,0 +1,77 @@
+Introduction
+Concurrent and distributed systems are fundamental in modern computing,
+ranging from cloud-based infrastructures to safety-critical applications such as
+autonomous vehicles and industrial automation. These systems frequently en-
+counter faults due to hardware failures, network disruptions, or software bugs.
+Process algebras, such as the Calculus of Communicating Systems (CCS) [20],
+the Algebra of Communicating Processes ACP [3] or π-calculus [23], provide a
+formal framework to model and reason about concurrent and distributed sys-
+tems. However, they struggle to accurately represent and reason about failures.
+Standard two-valued logic (T, F) is insufficient for describing intermediate or
+indeterminate states caused by faults. For example, in a distributed database, a
+node failure does not necessarily mean that the entire system fails; some com-
+ponents may continue to function. Many-valued logics have been proposed to
+investigate situations in which there are more than two truth values that can
+have several different interpretations [21]. For example, Kleene used a third value
+to represent predicates for which no algorithm can decide whether they are true
+or false [15]. A weak variant of Kleene logic corresponds to a logic studied by
+Bochvar that assigns the undefined/meaningless value to a predicate whenever
+any one of its components is undefined or meaningless [6]. McCarthy proposed
+an analogous logic [19] with a lazy evaluation of those predicates that may in-
+clude the third value, which is particularly attractive for computing purposes
+and used in several programming languages.
+Inspired by these logic paradigms, a process-algebraic treatment of errors is
+provided in [4]. In this work, ACP is extended with a conditional guard construct
+and a three-valued logic, where the third value, M for meaningless, stands for
+the error-value. Additionally, the explicit error process µ is introduced, and
+axiomatized by the following axioms:
+µ · x = µ
+(1)
+µ + x = µ
+(2)
+µ ∥ P = µ
+(3)
+where · is the sequential composition of ACP, + and ∥ are the nondeterministic
+choice and the parallel composition, respectively1. As one can see from the above
+axioms, an error µ suppresses (local) continuation and nondeterminism, thus
+revealing its infectious nature that, unfortunately, propagates also to concurrent
+processes. If this is reasonable from a logic point of view (as it basically falls
+into Bochvar’s three-valued logic [6]), this seems unreasonable when describing
+concurrent and distributed programs. Indeed, while the first axiom (1) appears
+reasonable – consider a sequential C program that encounters a segmentation
+fault due to an unusual pointer operation, causing the program to terminate – the
+other two axioms seem to model errors in a very strict and simplistic manner.
+Let us consider the axiom (2): it equates a program that may fail to a failed
+one. The axiom (3) equates a program running in parallel with an error to a
+failed program. However, if we consider two threads or actors running in parallel
+and one fails, the other should continue to exist. Additionally, in a distributed
+system, an error may occur in a different location from the other process, thus not
+directly affecting it. Therefore, to accurately model the behavior of concurrent
+and distributed programs, in this paper we reject axioms (2)-(3) and partially
+retain axiom (1) in CCS style as follows:
+µ.P = µ.0
+which has, as its semantic counterpart, the rule
+µ−→ 0
+µ.P
+giving the intuition that the error is local, and that if a program encounters
+it, then it fails. Based on these considerations, in this paper, we re-interpret
+the work of [4] in the setting of CCS and revise the axioms for errors from a
+programming point of view, by trying to answer the following question:
+how can we formally model situations where errors are local rather than global?
+To achieve this, we will extend CCS with (i) a conditional guard operator φ :→
+P, meaning that if φ holds, then the process P is executed, and with (ii) a special
+error prefix µ indicating a local error. In this way, we can still retain classical CCS
+bisimulation, and provide a sound axiomatization of errors in CCS. Additionally,
+we maintain the classical logical interpretation of bisimulation, based on the
+HML logic [14].
+1 The axioms for error in ACP [4] are more articulated, due to the different operators
+ACP has for parallel composition. Here, we have distilled the meaning of these axioms
+as if they were using the CCS parallel operator.
+The rest of the paper is structured as follows. In Section 2, we define the logic
+for expressing the conditions of the guard statement φ :→ P. In Section 3, we
+present the syntax of the extended version of CCS with errors, called CCS+e,
+and its axiomatization. In Section 4, we provide the semantics of CCS+e and
+we show that the classical notion of bisimulation is a congruence, characterizes
+the soundness of the axiomatization, and is logically characterized by the HML
+logic. In Section 5, we propose a case study based on microservices architecture.
+Finally, in Section 6, some conclusions terminate the paper.

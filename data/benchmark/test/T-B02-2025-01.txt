@@ -1,0 +1,83 @@
+I. INTRODUCTION
+Time-Sensitive Networking (TSN) and 5G are widely recog-
+nized as key enabling technologies for dependable (wireless)
+industrial networking [1]. Envisioned use cases — like net-
+worked control systems to govern a fleet of automated guided
+vehicles (AGV) [2], [3] — require ultra-reliable low latency
+communication, making end-to-end reliability and end-to-
+end latency the key performance indicators for dependability.
+3GPP defines the reliability of a stream as the percentage of
+frames that arrive within their time constraints [4]. However, it
+is crucial to note that 5G reliability solely pertains to the inner
+mobile networks and does not provide end-to-end reliability
+in TSN. Neglecting this difference can nullify any quality-
+of-service (QoS) guarantee made by the 5G system. For
+instance, our simulation results show a 99.99 % 5G reliability
+plummeting to an end-to-end reliability of below 10 %.
+Time-Sensitive Networking captures a set of standards under
+IEEE 802.1, ranging from a general TSN bridge specifica-
+tion [5] to specific profiles for industrial automation [6]. In
+this work, we focus on scheduling time-triggered streams
+in networks with both wired and wireless elements. Time-
+triggered traffic is periodic and specifies its QoS requirements
+through bounded end-to-end reliability, end-to-end latency,
+and arrival time jitter. Compared to analytical techniques that
+inspect the guarantees of a given schedule (e.g., network
+calculus [7]) or frameworks that provide network diagnostics
+(e.g., fault localization [8]), we consider the problem of
+synthesizing a schedule that satisfies given QoS requirements.
+For this purpose, we employ the IEEE 802.1Qbv Time-Aware
+Shaper (TAS) [9] to forward frames according to precise
+timetables, called gate control lists (GCLs), along each hop.
+Computing GCLs that satisfy the QoS requirements of all
+streams is, in general, an NP-hard optimization problem.
+An extensive body of research exists on synthesizing GCLs
+in wired TSN, e.g., with ILP solvers [10], SMT solvers [11],
+(meta-)heuristics [12], or deep learning [13]. However, TAS
+is highly susceptible to runtime uncertainties, with timing
+inaccuracies in the range of mere microseconds or sporadic
+frame loss causing total schedule breakdowns [14]. In com-
+parison, 5G introduces stochastic packet delays with variations
+that are often in the range of milliseconds [15]. This makes
+conventional scheduling techniques with deterministic system
+models unsuitable (e.g., the above [10]–[13]), as they would
+have to rely on (non-robust) scalar or worst-case 5G channel
+assumptions. In alignment with state-of-the-art solutions of re-
+lated scheduling domains [16], [17], we therefore advocate for
+moving towards stochastic and robust scheduling approaches
+that can provide formal end-to-end QoS guarantees.
+Within this context, we introduce Full Interleaving Packet
+Scheduling (FIPS) as a wireless-friendly IEEE 802.1Qbv
+scheduler that does not rely on non-robust 5G channel as-
+sumptions. Instead, FIPS computes 5G packet delay budgets
+(PDBs) based on the streams QoS requirements and the 5G
+link information, e.g., through packet delay histograms. PDBs
+specify the target delay for the 5G system and are of the form:
+“With a 5G reliability of 99.99 %, the 5G packet delays for
+stream F are lower- and upper-bounded by the budget interval
+[3 ms, 15 ms].” Under the condition that the 5G system satisfies
+this requirement, FIPS extends the QoS guarantees end-to-end,
+for example, to: “With an end-to-end reliability of 99.99 %,
+each frame of F arrives at the TSN listener with a latency
+below 20 ms and jitter below 100 µs.”
+We summarize our main contributions as follows:
+Formal End-to-End QoS: FIPS computes TSN configu-
+rations that are robust against bounded runtime uncertainties,
+yielding (provable) end-to-end QoS guarantees as above.
+Fault Isolation: Errors do not cascade through the entire
+network but stay isolated to the affected streams. In particular,
+FIPS continuously upholds the QoS of wired streams even if
+the 5G system can no longer sustain the 5G PDBs.
+Improved Schedulability: FIPS relaxes conventional tem-
+poral isolation constraints from IEEE 802.1Qbv scheduling
+techniques in wired networks [12], [14]. Our evaluations show
+that this relaxation improves schedulability in terms of the
+number of wireless streams by a factor of up to ×45.
+The remainder of this paper is structured as follows: Sec-
+tion II discusses related work. Section III provides background
+on 5G/TSN and defines our system model. Section IV captures
+the problems of current IEEE 802.1Qbv scheduling techniques
+in wireless TSN and summarizes our problem statement.
+Sections V and Section VI introduces the concept of robust
+scheduling and defines FIPS. Finally, Section VII contains our
+evaluation results and Section VIII concludes this work.

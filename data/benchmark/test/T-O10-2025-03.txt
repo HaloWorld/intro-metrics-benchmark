@@ -1,0 +1,67 @@
+Introduction
+The wide deployment of devices that gather vast amounts of data, along with the
+stringent data privacy requirements of numerous applications (such as healthcare
+and natural language processing applications), drives the adoption of distributed
+learning schemes, like Federated Learning (FL) [9]. In FL, clients update their
+local model for multiple local epochs and send it to a server, which aggregates
+all local models and transmits the aggregated model back to the clients for the
+next training round. This synchronous process is repeated for multiple rounds.
+Some of the main challenges in FL include: 1) high computation burden on
+computationally weak clients and 2) significant communication overhead for up-
+loading/downloading large models via wireless links [24],[23],[12]. In FL, client
+heterogeneity, meaning clients with different computing capability participate,
+significantly increases the training delay [4]. The idea of Split Federated Learn-
+ing (SFL) to split the model, that consists of V sequential layers, into two parts
+between the clients and the server at a cut layer, tackles FL challenges without
+compromising accuracy [18], [15]. The clients update, perform Forward Prop-
+agation (FP) and Backward Propagation (BP), on the first part of the model
+(client-side model) until the cut layer and transmit it to the server that updates
+the second (server-side model). The server aggregates the client-side models per
+trainind round and the server-side models per local epoch.
+However, existing SFL schemes still face long training delays and significant
+communication overhead. Firstly, clients wait (remain idle) to receive the gra-
+dients from the server to continue the BP process, which becomes increasingly
+time consuming as the number of clients grows. In this regard, the idea of train-
+ing both the client-side and the server-side models in parallel [3] can effectively
+reduce the training delay but miserably affects the model’s accuracy, since the
+client-side model is updated using the local loss at the cut layer [10]. Other works
+also suggest to select individual cut layers per client based on their computation
+capability/speed, which reduces training delay, but degrades model’s accuracy
+since models with different layers are aggregated at the server[7], [14].
+And secondly, significant communication overhead incurs, since many models,
+one per client, are exchanged per round. The model’s accuracy increases as
+the the number of local epochs per round reduces, meaning that the client-side
+models are aggregated more frequently, but at the cost of extra communication
+overhead[7]. Thus, a more efficient scheme is needed to reduce training delay and
+communication overhead while enhancing accuracy within a given time frame.
+In this paper, we introduce a novel SFL scheme called Collaborative - Split
+Federated Learning (C-SFL), which splits the model into three parts at two lay-
+ers, the collaborative and the cut layer, taking into account client heterogeneity.
+Specifically, the first parts until the collaborative layer are updated at the com-
+putationally weak clients (weak-side model), the parts between the two layers
+are updated at the computationally strong clients (aggregator-side model), called
+local aggregators, and the rest parts at the server. Each (weak) client updates its
+own weak-side model and each local aggregator updates its own weak-side model
+and the aggregator-side models for its assigned clients. Also, each local aggre-
+gator aggregates these aggregator-side models, in parallel with the server-side
+models’ update and aggregation per local epoch.
+Unlike existing works, the existence of local aggregators improves the model’s
+accuracy, since portion of the client-side model (aggregator-side model) is aggre-
+gated per epoch rather than per multiple epochs, without incurring additional
+computation or communication costs. C-SFL also reduces significantly the total
+communication overhead, as each local aggregator transmits one single aggre-
+gated model to the server instead of one individual model for each client.
+The objective is to find these two layers to split the model into three parts,
+that reduce the training delay. Thus, we write the training delay as a function
+of these two layers, in order to compute them through exhaustive search. The
+contributions of this paper are summarized as follows:
+– We propose C-SFL, a novel SFL scheme that reduces the training delay and
+the communication overhead, while enhancing model’s accuracy.
+– We write the total training delay as a function of the collaborative and
+the cut layers selections. Since we need to find only two parameters, the
+exhaustive search is O(V 2) where V is the number of the model’s layers.
+– Experimental results confirm the superiority of our scheme compared to the
+existing schemes, in terms of training delay and communication overhead.
+The remainder of this paper is organized as follows. Section 2 introduces the
+related work and Section 3 describes the system design. Section 4 includes the
+evaluation of our proposed scheme and Section 5 concludes the paper.

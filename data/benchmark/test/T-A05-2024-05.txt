@@ -1,0 +1,132 @@
+I. INTRODUCTION
+The advanced algorithms powering contemporary applica-
+tions require increasingly expressive query capabilities beyond
+traditional relational algebra, for example iterative or fixed-
+point computations. This demand has led to a resurgence in
+the use of recursion in analytical queries, yet the development
+of recursive query optimization techniques lags behind those
+established for non-recursive queries.
+Support for recursion was added to the ANSI’99 SQL stan-
+dard, and yet most relational data management systems are not
+optimized for the specific needs of recursive queries: during
+the execution of a recursive query, resulting relations from the
+current iteration are fed as input into the next iteration of query
+evaluation. As a result, the relation cardinalities can change
+unpredictably and the number of iterations required to execute
+the query is unknown ahead of time. Existing cardinality
+estimation techniques assume input relation cardinalities do
+not change during execution, and so cannot guarantee high-
+quality join orders after the initial iteration.
+Instead, developers turn to Datalog for high-performance re-
+cursive query processing. Datalog is a popular query language
+for recursive queries that has been used for Java program
+analysis [1], TensorFlow [2], Ethereum Virtual Machine [3],
+AWS network analysis [4], and other performance-critical
+applications. Most Datalog execution engines follow a bottom-
+up evaluation [5] strategy, in which subqueries in the form
+Anastasia Ailamaki
+Martin Odersky
+EPFL
+EPFL
+Switzerland
+Switzerland
+anastasia.ailamaki@epfl.ch
+martin.odersky@epfl.ch
+of unions of conjunctive queries are repeatedly applied to
+relations. State-of-the-art Datalog execution engines provide
+manual or offline join-order optimizations for these subqueries,
+but require a profiling stage and cannot adapt if the real-time
+data does not match what was profiled.
+To avoid error-prone cardinality estimation [6], adaptive
+query processing (AQP) uses runtime information to tune
+query optimization [7]. This can be combined with code-
+generating data management systems [8]–[10] that improve
+query execution performance by avoiding interpretation over-
+head by partially evaluating query plans into compiled ex-
+ecutables. However, code-generating AQP systems do not
+regenerate and compile code at runtime, instead jumping
+between precompiled plans or code blocks to avoid the
+prohibitively high cost of invoking an optimizing compiler
+during query execution [11], [12]. Because recursive queries
+require repeated execution of subqueries where results from
+the previous iteration are fed into the next iteration, an optimal
+query plan will not stay optimal over the execution of a single
+program and the number of potential paths is prohibitively
+large to enumerate or compile ahead-of-time. Thus, there is
+a need for query optimization techniques that can leverage
+runtime information to meet the specific optimization criteria
+of recursive query processing.
+To address these challenges, this work introduces Adaptive
+Metaprogramming, a novel technique for runtime optimization
+and repeated re-optimization of recursive queries. We imple-
+ment and evaluate the design in Carac, a system that tightly in-
+tegrates a specialized Datalog execution engine with a general-
+purpose programming language and leverages Multi-Stage
+Programming [13], a known technique from the Programming
+Languages community, to support runtime code generation.
+Ultimately, the goal of Carac is to illustrate a novel opti-
+mization approach that leverages advanced metaprogramming
+language capabilities that would enable any recursive query
+processing engine to continuously reapply optimizations. This
+paper makes the following contributions:
+• We introduce Adaptive Metaprogramming, a technique that
+combines the power of code-generating just-in-time data
+management systems with Multi-Stage Programming to
+enable adaptive, continuous query re-optimization by regen-
+erating code at runtime.
+• We leverage Adaptive Metaprogramming to enable a custom
+optimization for Datalog queries to select efficient join
+orders of conjunctive subqueries at different stages in the
+val program = new Program(Execution(Storage())
+val VFlow, VAlias, MAlias,
+Assign
+$0
+Int
+Assign, Derefr = program.relation()
+$0
+Int
+$1
+Int
+$0
+Int
+val v0, v1, v2, v3 = program.variable()
+$1
+Int
+$1
+Int
+VaFlow(v1, v2) :- MAlias(v3, v2), Assign(v1, v3)
+Dependency
+VaFlow(v1, v2) :- VaFlow(v3, v2), VaFlow(v1, v3)
+---  Join
+MAlias(v1, v0) :- VAlias(v2, v3), Derefr(v3, v0),
+Derefr
+Derefr(v2, v1)
+$0
+Int
+$0
+Int
+VAlias(v1, v2) :- VaFlow(v3, v2), VaFlow(v3, v1)
+$1
+Int
+$1
+Int
+IDB
+VAlias(v1, v2) :- VaFlow(v0, v2), VaFlow(v3, v1),
+EDB
+MAlias(v3, v0)
+VaFlow(v2, v1) :- Assign(v2, v1)
+VaFlow(v1, v1) :- Assign(v1, v2)
+VaFlow(v1, v1) :- Assign(v2, v1)
+MAlias(v1, v1) :- Assign(v2, v1)
+MAlias(v1, v1) :- Assign(v1, v2)
+Fig. 1. Graspan’s Context-Sensitive Pointer Analysis (CSPA). Clockwise from
+left: (a) CSPA as a Carac Program. (b) EDB and IDB Database Schema
+illustrated with dependencies. (c) Example unnamed relational algebra query
+for the VAlias relation.
+lifetime of the query: from ahead-of-time, when only queries
+are available, to just-in-time, where runtime statistics like
+relation cardinalities are available.
+• Through our custom Datalog engine Carac, we show how
+Adaptive Metaprogramming can speed up unoptimized Dat-
+alog queries over 5000x while maintaining a 6x speedup
+over manually hand-optimized queries.

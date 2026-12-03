@@ -1,0 +1,63 @@
+I. INTRODUCTION
+Causality is an important tool in understanding and reason-
+ing about distributed systems. However, determining causality
+in distributed systems is a challenging problem. This is due
+2) We prove that causal ordering of point-to-point messages
+to the fact that there is no global physical clock to timestamp
+events as they occur. Theoretically causality is deﬁned by the
+happens before [1] relation on the set of events. In practice,
+3) In view of the above impossibility result, we prove that
+logical clocks [2], [3], are used to timestamp events (messages
+as well) in order to capture causality.
+If message m1 causally precedes m2 and both are sent to pi,
+then m1 must be delivered before m2 at pi to enforce causal
+4) We propose two algorithms for causal ordering given
+order. Causal ordering of messages is critical in applications
+that have multiple processes accessing common data. Causal
+ordering ensures that causally related updates to data occur in
+a valid manner respecting that causal relation. Applications
+of causal ordering include implementing distributed shared
+memory over message passing, fair resource allocation, col-
+laborative applications such as real-time group editing of
+documents, event notiﬁcation systems, and distributed virtual
+environments. A case can also be made for applying causal
+ordering to support or implement cryptocurrencies.
+Most of the work on causal ordering of messages did not
+consider the Byzantine failure model. The only work on causal
+Ajay Kshemkalyani
+Department of Computer Science
+University of Illinois
+Chicago, USA
+ajay@uic.edu
+causal ordering of point-to-point and multicast mes-
+sages, and all other (more efﬁcient) algorithms can be
+cast in terms of this algorithm. We describe an attack
+called the artiﬁcial boosting attack that can force all
+communication to stop when running the RST algo-
+rithm. We show that one Byzantine node is enough to
+implement the attack. The artiﬁcial boosting attack is
+essentially a liveness attack.
+and multicasts in an asynchronous system with at least
+one Byzantine node is impossible.
+a solution can be provided for causal ordering under a
+stronger asynchrony model. The strengthening is in the
+form of an upper bound on network transmission time.
+an upper bound on network transmission time. These
+algorithms eliminate the O(n2) message space and time
+overhead of [8], [9], [10], [11], [12], where n is the
+number of processes in the system, and they use very
+small O(1) control messages.
+a) Sender-Inhibition Algorithm: This is simple to un-
+derstand and implement. However send events at
+a process are blocking with respect to each other.
+This means that a process can initiate a message
+send only after the previous message has been
+received.
+b) Channel Sync Algorithm: This algorithm allows
+complete concurrency in the execution. However,
+the implementation is a bit complicated – it uses
+n queues at each process.
+5) We give two algorithms implementing Byzantine fault-
+tolerant causal multicast in an asynchronous system by
+extending both the Sender-Inhibition algorithm and the
+Channel Sync algorithm.

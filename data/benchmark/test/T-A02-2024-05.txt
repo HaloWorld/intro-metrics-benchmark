@@ -1,0 +1,85 @@
+I. INTRODUCTION
+The Metaverse is a virtual environment on public blockchain
+technology where users create, share, and own digital assets,
+interacting through virtual avatars. Each world within the
+Metaverse has its own digital currency, facilitating economic
+activities like in-game purchases and virtual land acquisition.
+These digital tokens hold significant value, motivating peo-
+ple to play games to earn them [1]. With a growing trend
+towards digital activities and gaming [2], the combination of
+better games, AR/VR advancements, and the desire for asset
+ownership drives users to participate in play-to-earn (P2E)
+games within the Metaverse. This ownership of digital assets
+and tokens opens up opportunities for virtual world economies
+and trade [3].
+The Metaverse and its extended reality applications such
+as P2E present computation-intensive challenges for game
+graphics and gameplay [4], especially on current mobile
+device computing hardware with limited resources. To ensure
+a seamless real-to-world experience for users, scenes delivered
+by VR devices must have a minimal delay (within 20ms)
+and demand high bitrates up to Gbps for synchronization [5].
+To address this limitation, the convergence of MEC with the
+Metaverse gives rise to a new generation of MEC-empowered
+Metaverse [6]. This integration prioritizes enhancing real-
+time performance in virtual reality systems, system mobility,
+and ultra-reliability, leveraging the capabilities of B5G or 6G
+technologies.
+In the Metaverse system integrated with MEC, efficient
+communication is crucial for a seamless virtual world ex-
+perience. However, high-resolution graphics and large data
+transmission can lead to increased latency, affecting players’
+interactions and experiences in P2E games. Minimizing la-
+tency is vital to ensure player satisfaction and profitability.
+Lowering video resolution can reduce data size and latency, but
+it compromises graphic quality, impacting gameplay and token
+earnings. Balancing resolution and token earnings becomes a
+trade-off. Additionally, optimizing user-server association is
+necessary to address workload imbalance among edge servers,
+which can cause service latency issues. Developing an effec-
+tive user-server association strategy is essential for enhancing
+Metaverse service performance and reducing latency.
+In this paper, we identify a problem where MSP edge
+servers have limited resources for computation and commu-
+nication, limiting their ability to support a rapidly growing
+player base. In the absence of resource allocation regulation,
+players will always expect the best possible game environment
+in terms of quality and connectivity. However, this may not be
+feasible for a resource-limited MSP edge server. We present
+a framework for optimizing communication and computation
+that strikes a balance between the delay experienced by
+players and their in-game token earnings. This scheme aids the
+MSP in controlling transmission data and the association of
+players with MSP edge servers, while also motivating skilled
+players to earn more game tokens. Our contributions can be
+summarized as follows:
+• We introduce the Metaverse system over MEC. We explain
+the profitability of playing games in the virtual world.
+• We identify a communication and computation latency
+problem in mobile augmented reality (MAR) system, and
+formulated a multi-objective optimization problem which
+aims to maximize the user utility by controlling the transmit
+power of users, the resolution of the downlink video and
+efficiently allocating players to Metaverse edge servers.
+• To solve the multi-objective optimization problem, alternat-
+ing optimization is utilized. To handle the non-convexity,
+we transform it into a quadratically constrained quadratic
+programming (QCQP) problem, and apply semidefinite re-
+laxation (SDR) approach to get an approximation solution.
+After the optimal user-to-server association is obtained, we
+optimize the resolution of the downlink video alternately,
+thus balancing the trade-off between service latency and
+potential token earnings.
+• We propose and evaluate the earning functions on real-world
+datasets. Our proposed algorithm is shown to have benefits
+in simulation results, as it effectively enhances players’ in-
+game earnings while keeping latency low. This results in
+improved user utility.
+The remainder of this paper is organized as follows. In
+Section II, we discuss related works. In Section III, we
+introduce the system model for Metaverse-based MEC system.
+Next, we present the formulation and analysis of the problem
+in Section IV. In Section V, we evaluate the earning function
+of players by analyzing a real-world dataset. The simulation
+results are presented in Section VI. Finally, we conclude the
+paper in Section VII.

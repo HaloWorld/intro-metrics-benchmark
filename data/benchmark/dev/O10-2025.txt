@@ -1,0 +1,67 @@
+I. INTRODUCTION
+Buildings are among the largest contributors to global
+energy consumption [1], in part, due to the need for in-
+door comfort to support occupants’ productivity and well-
+being [2]. Nevertheless, building occupants remain dissatisfied
+with indoor environments due to thermal conditions and noise
+levels [3]. Balancing energy savings with diverse, subjective
+occupant comfort needs (e.g., one person may prefer warmth
+and quiet while another desires a cooler, more social environ-
+ment) is inherently challenging [4].
+Traditional approaches adjust indoor environments based
+on occupant discomfort [5]. IoT devices are widely used to
+estimate comfort by analyzing occupants’ activities, feedback,
+and body temperature [6]–[8]. However, accommodating di-
+verse comfort preferences is challenging, as no single setting
+satisfies everyone. Additionally, indoor comfort is shaped
+by multiple interconnected factors. For example, adjusting
+temperature settings can unintentionally affect noise levels and
+perceived crowdedness, as occupants tend to gather in cooler
+areas during warmer months. Moreover, factors like noise and
+crowdedness cannot be directly regulated based on occupant
+feedback as easily as temperature.
+Alternative approaches involve occupant guiding systems,
+which direct individuals to locations—such as specific rooms
+or workspaces—that better suit their comfort needs [9]. Pre-
+vious research has explored how directing individuals based
+on their environmental preferences can enhance both comfort
+and energy efficiency [10], [11]. However, most work focuses
+solely on thermal comfort, overlooking the dynamic and
+multifaceted nature of occupant comfort. Also, they do not
+account for the dynamic environment and its impact. For
+instance, guiding occupants to one location may affect the in-
+door environment and comfort levels (e.g., noise/crowdedness
+levels) of other people. To address this, Digital Twin (DT)
+solutions (digital replicas of physical buildings and its occu-
+pants) have been leveraged to model the dynamic nature [12],
+[13]. However, to the best of our knowledge, no existing oc-
+cupant guiding system addresses the complex Multi-Objective
+Optimization (MOO) problem of balancing dynamic, multi-
+factored occupant needs with energy consumption.
+This article presents DigiGuide, a novel occupant guiding
+system that leverages DT methodologies and MOO techniques.
+In particular, DTs are used to continuously model building
+environments and occupant comfort, allowing DigiGuide to
+forecast the states of the building and occupants. This enables
+both occupant guidance and environmental control guidance
+generation while performing self-evaluation and adaptation.
+DigiGuide proactively (prior to discomfort detection) guides
+occupants to proper locations by balancing multi-variant com-
+fort needs of occupants such as thermal comfort, acoustic
+comfort and crowdedness together with energy consumption.
+The key contributions of this paper are:
+• A cross-building solution to jointly optimize multi-
+variant comfort and energy consumption. DigiGuide al-
+lows building administrators to prioritize energy savings
+or different occupant comfort needs (§III).
+• A formal building and occupant model used to postulate
+the multi-objective optimization problem (§IV).
+• A DT-based approach to accurately estimate and predict
+occupants’ comfort in dynamic indoor environments, en-
+abling proactive adaptation to occupants’ comfort (§V).
+We validate DigiGuide in two large-scale scenarios, a co-
+working open space building and an airport, by defining DTs
+based on real buildings and realistic inhabitant behavior. Our
+experiments demonstrate that DigiGuide outperforms baselines
+in terms of comfort and energy savings, achieving a better
+balance across multiple objectives.

@@ -1,0 +1,84 @@
+1. Introduction
+Learning from preference data, often referred to as human
+feedback, has emerged as a key step in training large lan-
+guage models, particularly given the success of reinforce-
+1Center for Data Science, New York University, New York,
+USA 2Courant Institute, New York University, New York, USA.
+Correspondence to: Lily H. Zhang <lily.h.zhang@nyu.edu>.
+Proceedings of the 42 nd International Conference on Machine
+Learning, Vancouver, Canada. PMLR 267, 2025. Copyright 2025
+by the author(s).
+ment learning from human feedback (RLHF) (Christiano
+et al., 2017) on state-of-the-art and high-profile language
+models such as GPT-4 (OpenAI, 2024). The goal of learning
+from preference data is to finetune powerful base language
+models to output generations more in line with human pref-
+erences (Stiennon et al., 2020; Ouyang et al., 2022), moti-
+vated by the fact that pretraining on internet-scale data has
+enabled large language models to exhibit fluent generations
+of text (Minaee et al., 2024) but not necessarily responses
+aligned with what humans prefer to see.
+In recent years, the landscape of algorithms and evaluations
+for preference learning has grown significantly (Kaufmann
+et al., 2023; Jiang et al., 2024), resulting in a complex and
+often fragmented field that can pose challenges for practi-
+tioners and researchers deciding where to focus their efforts.
+Whereas well-established machine learning tasks such as
+classification are grounded in principles such as maximum
+likelihood, preference learning lacks such a unifying con-
+ceptual foundation. To advance the field, we thus first ask:
+what underlying principles underpin preference learning?
+We address this question by developing a framework start-
+ing from the sampling distribution implied by pairwise pref-
+erence data. We first tackle the question of evaluating a
+model under the preference learning paradigm. We show
+that the only evaluation of a generative model rooted in
+the preference data sampling distribution itself is a form
+of win rate we call h-win rate; any other notions of good
+either do not evaluate the model or respect the preference
+data, or are based on assumptions outside of either (Sec-
+tion 3). From this insight, we introduce a win rate-centric
+framework for understanding the landscape of preference
+learning methods. Given h-win rate is the only relevant
+evaluation without additional assumptions, we relate com-
+mon preference learning algorithms to directly optimizing
+for win rate, dividing the preference learning space into
+win rate optimization (WRO) and non-WRO objectives. In
+Section 4, we generalize the space of WRO beyond exist-
+ing methods in the literature and identify two theoretical
+benefits of such methods: (1) win rate-correspondence, i.e.,
+optimizing the objective corresponds to optimizing for h-
+win rate; and (2) win rate-consistency, i.e., the solution can
+achieve the maximum win rate possible over a competitor
+as regularization strength goes to zero. In Section 5, we
+show that direct preference optimization (DPO) and other
+direct alignment algorithms (Rafailov et al., 2024a) fail win
+rate-correspondence, and that supervised finetuning (SFT)
+on preferred samples additionally fails win rate-consistency.
+In Section 6, we show that despite their theoretical benefits,
+WRO methods underperform relative to expectations due to
+difficulties in optimization, which has a much more signif-
+icant effect on performance than other design choices that
+distinguish WRO methods from each other. We conclude
+with takeaways for current practice and future research in
+preference learning (Section 7).
+Our contributions can be summarized as follows:
+1. We prove that the only evaluation of a generative model
+grounded in the preference data distribution is win rate.
+This result justifies using win rate as the focal point to
+understand the landscape of preference learning.
+2. We present a win rate-centric framework to understand
+preference learning. Under this framework, we:
+(a) introduce win rate-correspondence and consis-
+tency and show that WRO methods satisfy both
+while non-WRO do not;
+(b) highlight the central role of optimization success
+for the performance;
+(c) motivate best practices for existing methods (e.g.,
+win rate checkpointing with direct alignment al-
+gorithms, multiple seeds with WRO algorithms,
+inducing diversity for SFT, combining different
+approaches); and
+(d) provide recommendations for future research—
+namely, to focus on better surrogates for or im-
+proved optimization of WRO.

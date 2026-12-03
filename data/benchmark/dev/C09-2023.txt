@@ -1,0 +1,38 @@
+Introduction
+Good police-citizen relations are imperative to effective law enforcement [1, 2]. In the
+policing literature, there is an increasing interest in exploring how to improve police-
+citizen relations [3]. One way to encourage positive police-citizen interactions is
+through community policing [4], which engages community resources to achieve more
+effective crime control and prevention [5, 6]. The widespread uptake of community
+policing has provided a great opportunity to explore routine day-to-day police-citizen
+interactions [1, 7]. However, scholarly attention has often focused on negative, police-
+initiated enforcement interactions with citizens [8], e.g., traffic stops because the
+2
+‘negative bias theory’ [9] was found in policing that negative police-citizen contacts
+have stronger influences on citizen satisfaction with police than positive interactions
+[10]. Moreover, comparatively less research examines routine police-citizen interac-
+tions from a socio-technical systems perspective. This is a significant gap, given that
+law enforcement agencies increasingly adopt digital technologies to engage with the
+public and the critical importance of effective citizen-police relations in modern socie-
+ties.
+The socio-technical systems (STS) approach is a framework for analyzing complex
+systems of actors, social and technological elements, and the interactions between them
+[11, 12]. This approach emphasizes the intersecting effects of social actors and techno-
+logical systems rather than the sole reliance on technological solutions [13]. It is widely
+recognized that STS could lead to a system that is more acceptable to stakeholders [14].
+Policing is a complex socio-technical system due to dynamic interactions between peo-
+ple, procedures, policy, technology, and the environment. In this paper, we examine the
+police-citizen interactions based on Davis et al.’s STS framework [12], which com-
+prises six pillars: people, goals, culture, infrastructure, process, and technology.
+The aim of this research is to understand and highlight some of the perceived con-
+straints in current routine police-citizen interactions from a socio-technical systems per-
+spective. We conducted semi-structured interviews with 29 participants, including cit-
+izens and law enforcement stakeholders from England, to explore how they interact
+with police or citizens. To the best of our knowledge, this is the first work that empiri-
+cally explores routine police-citizen interactions in a socio-technical way. The contri-
+butions of this paper are twofold: firstly, our work extends HCI insights on socio-tech-
+nical infrastructure by applying an STS approach to the policing context; secondly, we
+propose implications for both practice and HCI design in the field of community polic-
+ing. We conclude by discussing the added value of applying a socio-technical approach
+in understanding and identifying both challenges and opportunities for HCI researchers
+to explore the police-citizen interaction sphere.

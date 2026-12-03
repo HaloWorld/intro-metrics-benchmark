@@ -1,0 +1,167 @@
+Introduction
+Multi-modal foundation models are receiving increasing attention in autonomous
+driving for their ability to perform tasks such as object detection, prediction of
+Fig. 1: Motivation – An exemplary driving scene illustrating how FM4SU is able to
+enrich scene understanding. By learning spatio-temporal patterns within and across di-
+verse driving scenarios, FM4SU can infer missing information (e.g. pedestrian crossing).
+This enables more informed and consequently safer decision-making for the vehicle.
+future trajectories, and scene understanding [10]. Scene understanding in the
+context of autonomous driving refers to the ability of an autonomous car to per-
+ceive its surroundings, interpret the perceived information, and make informed
+decisions based on that interpretation [11]. Figure 1 exemplifies the potential of
+employing scene understanding derived from sensory data and coupled with a
+specifically trained foundation models (FMs) to enhance safety in autonomous
+driving. The inclusion of additional contextual information, even if it’s merely
+predicted by the FMs, is crucial for an autonomous vehicle to act appropriately.
+Learning an exhaustive and easily reusable FMs for scene understanding in
+autonomous driving poses significant challenges. These complexities stem mainly
+from the diversity of sensor technologies, such as video and radar, varying ranges
+and resolutions, as well as sensor deployments (e.g., mounting positions) on ve-
+hicles. Consequently, the development and evaluation of a truly large FM from
+diverse datasets (e.g., nuScenes [2]) becomes a very challenging task. To ad-
+dress these shortcomings, we advocate a novel ontology-based symbolic scene
+representation as input for learning the foundation model. This supports the
+integration of heterogeneous autonomous driving datasets into a uniform and
+compact driving scene representation [12], and thus, facilitates the training of a
+truly large FM. The advantages of using a symbolic representation are manifold.
+First, it provides a rich structure and semantics, well suited to incorporate addi-
+tional domain knowledge via explicit relationships. Second, it allows experts to
+easily validate the model and use it for the explainability of predictions. Third,
+it enables further predicting and validation of the results based on the axioms
+defined in the ontology. Finally, such a high-level scene representation aids in in-
+tegrating the model-based predictions into diverse downstream tasks (e.g., object
+detection, semantic segmentation, trajectory prediction) [12].
+Perception
+KG Representation
+BEV Symbolic Representation
+Scene Learning
+LiDAR
+Scene Object Prediction
+Road
+Scene T+1
+Image
+Elem.
+Scene
+Lane,
+Lane,
+Lane,
+Pedestrian
+Intersec.
+Intersec.
+Lane,
+Pedestrian
+T+1
+Crossing
+Crossing
+Pedestrian
+Intersec.
+Intersec.
+Pedestrian
+Crossing
+Crossing
+Scene
+Parti
+Lane,
+Lane,
+Intersec.,
+T+1
+Lane,
+Pedestrian
+Intersec.
+Lane,
+Pedestrian
+Intersec.,
+Car
+cipant
+Pedestrian
+Crossing
+Intersec.
+Pedestrian
+Crossing
+Scene T
+Scene T
+Car
+Crossing
+Crossing
+Lane,
+LiDAR
+Pedestrian
+Next Scene Prediction
+Pedestrian,
+Walkway,
+Pedestrian,
+Scene
+Lane,
+Crossing,
+Pedestrian,
+Walkway
+Walkway,
+Pedestrian
+Pedestrian
+Pedestrian,
+Walkway
+Crossing,
+Car
+Scene
+Walkway
+Pedestrian
+Crossing
+Walkway
+Image
+Car
+Crossing
+Scene
+T
+Scene
+Lane,
+Lane, Ego
+Walkway
+Walkway
+T
+Walkway
+Vehicle
+T-1
+Walkway
+Lane,
+Lane, Ego
+Walkway
+Walkway
+Vehicle
+Scene T
+Scene T
+Scene T+1
+Fig. 2: The Learning Pipeline - comprises four main phases: 1) Perception - cap-
+tures the information from the environment using various sensors; 2) Knowledge Graph
+Representation - structures information in the form of entities and relations including
+rich semantics and domain knowledge; 3) Bird-Eye-View Representation - extracts and
+transforms information in a matrix representation; and 4) Scene Learning - learns scene
+evolution based on the co-occurring elements.
+We evaluate our approach on the basis of a real-world autonomous driving
+dataset, nuScenes [2], and investigate to what extent the trained FM is able
+to predict masked entities in the scene and a complete next scene. Figure 2
+illustrates our learning pipeline. In the first step, we transform the driving scenes
+(all relevant information extracted by standard object detection and semantic
+segmentation algorithms) into a knowledge graph (KG). The KG captures the
+spatio-temporal relations in and across the scenes and the detected entities (both
+static and dynamic). Based on these semantically enriched scene representations,
+we extract for each scene a symbolic representation from a Bird’s Eye View
+(BEV) around the Ego Vehicle (EV). These ontology-based scene representations
+are then used for the training of a large transformer model. Inspired by the recent
+breakthroughs in large language models (LLMs), we use attention mechanisms
+to train a large model to understand realistic driving scenes and their spatio-
+temporal evolution enfolding in the subsequent scene.
+We evaluate to what extent large transformer models are able to learn re-
+alistic driving scenes and generate predictions on the next scene. Further, we
+investigate different approaches, including fine-tuning existing large models and
+different model sizes. The main contributions of our work are shown as follows:
+– A new methodology for learning a foundation model for scene understanding
+based on an ontology-based symbolic scene representation. The proposed
+approach enables easy integration of diverse datasets (different sources, with
+different sensor modalities, ...) and facilitates the training large FMs.
+– We conducted a number of experiments to evaluate to what extent large
+(language) models are capable of understanding driving scenes without ad-
+ditional visual modalities, such as RGB images or LiDAR, by predicting
+masked areas in a given scene and/or predicting the next scenes.
+– A new dataset and tools5 for the research community to develop and bench-
+mark new algorithms for learning a foundation model for scene understand-
+ing based on the nuScenes dataset.

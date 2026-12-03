@@ -1,0 +1,74 @@
+1. Introduction
+A growing body of research in computer security & privacy
+(S&P) and human-computer interaction (HCI) is drawing
+attention to the digital security, privacy, and safety (i.e.,
+digital safety) needs and experiences of at-risk users [23,
+117, 148]. These works cover users facing a spectrum of
+risks, including those who face an immediate threat of
+experiencing a digital attack (survivors of intimate partner
+violence (IPV) [44], political activists [38]); an increased
+likelihood to be targeted (LGBTQIA+ people [39], political
+campaigners [34]); or disproportionate harm from an attack
+(children [108], people experiencing homelessness [124]).
+It is crucial to understand and address the digital-safety
+needs and experiences of at-risk users, not only to develop
+effective mitigation approaches, but because improving their
+digital safety can benefit everyone. Nevertheless, conducting
+research that involves at-risk users can be daunting. When
+studying people who may be under a heightened threat of
+surveillance, harassment, or other digitally-mediated attacks,
+standard research activities—like recruiting, scheduling,
+providing participation incentives, and reporting results—
+may exacerbate risk to research participants and the group(s)
+they represent, as well as introduce risk to the researchers
+conducting the work. Thus any research involving at-risk
+users requires extra caution in order to ensure safety, which
+can slow research progress.
+Noel Warford†
+Alaa Daffalla∗
+Patrick Gage Kelley‡
+Nicola Dell∗
+Thomas Ristenpart∗
+§JumpCloud
+¶Lafayette College
+In this paper, we systematize knowledge from the S&P
+and HCI research communities to develop pragmatic guid-
+ance about reducing risk of harm in the planning, execution,
+and sharing of digital-safety research involving at-risk users
+(i.e., at-risk research hereafter). Our guidance reflects a
+systemization of “good” practices based on an analysis of
+196 academic works and oral histories from an expert panel
+of S&P scholars, as guided by the following:
+Q1: What digital-safety risks are associated with research
+involving at-risk users?
+Q2: What practices do researchers report employing to
+help mitigate digital-safety risk in at-risk research?
+Q3: What pragmatic guidance might researchers follow to
+reduce the risk of harm in their digital-safety research
+involving at-risk users?
+From our analysis of the 196 academic works, we identi-
+fied 36 safety practices researchers reported using to address
+14 explicitly articulated risks. We found a wide variety of
+practices, but only sparse and inconsistent reporting of them:
+the vast majority of works lacked sufficient detail to assess
+the safety of research procedures, and, by extension, to
+replicate safety practices. Furthermore, there were no widely
+recognized standards for reporting on digital-safety prac-
+tices. The lack of consistency in reporting safety practices
+suggests that strategies for reducing the risks inherent with
+at-risk research may not be widely known or accepted.
+To develop pragmatic guidance, we engaged S&P schol-
+ars (all co-authors) who have substantive experience in at-
+risk research. Building on written and oral histories [27, 98],
+we formulated six strategies for safer digital-safety research
+involving at-risk users. Such strategies propose that re-
+searchers assess and mitigate risks via threat modeling, se-
+lect the lowest risk method that addresses the research goals,
+and handle data and publication with care, among others.
+The strategies complement well-documented guidance on
+more general ethical research approaches [53, 94, 109] by
+adding a strong focus on identifying and mitigating risk
+introduced by digital-safety research involving at-risk users.
+We hope this systematization of knowledge will help the
+community work toward more consistent use and reporting
+of safety strategies for methods used in at-risk research.

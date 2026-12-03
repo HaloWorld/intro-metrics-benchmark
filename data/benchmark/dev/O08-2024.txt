@@ -1,0 +1,64 @@
+I.   INTRODUCTION
+I
+N 2017 digital transformation was the key topic of the
+World Economic Forum in Davos with leading business
+and political participants [1]. This transformation process, in
+which digital technologies are causing disruption, is trigger-
+ing strategic responses from companies that try to adapt their
+value creation and manage changes in their structures to
+achieve the best outcomes in this process [2]. While digital
+technology has changed rapidly in the meantime, with upcom-
+ing topics like Artiﬁcial Intelligence, Low-Code Develop-
+ment, Cloud Computing, Internet of Things (IOT), etc. [3],
+companies are still struggling to achieve this transformation
+on a broad organizational level [4]. The results of a recent sur-
+vey from 2024 indicate that the topics of organizational
+change, agile organization, and business-IT collaboration re-
+main at the top of CIOs' agendas [5]. Digital maturity models
+identify the key issue of digital enterprises [6] as a part of digi-
+tal transformation that should be responsible for parallelizing
+and integrating organizational with technological change, or
+reducing the gap in the rate of change between the two. Fur-
+thermore, regarding the outcome of digital transformation,
+new technologies themselves do not bring competitive advan-
+tages, however, superior management of technology does [7].
+In the vision to become an integrated technology organiza-
+tion, companies must, therefore, identify measures to manage
+their digital transformation. Current research is focused on de-
+termining e.g. the maturity of IT management [8], business
+process management [9], or knowledge management [10] in
+digital enterprises. To foster these measures, however, com-
+panies still struggle with the adoption of their organization to
+the digital technology changes and in operationalizing these
+approaches on a broad level [11]. According to this problem,
+we aim to bring in a more strategic perspective on these mea-
+sures.
+Literature shows that one way to structure organizational
+challenges in a technology environment and in a way to
+receive requirements for their operational resolution is the
+usage of capabilities [12]. The organizational capabilities of a
+company are crucial to its competitiveness and growth [11].
+They enable the formulation and implementation of strategies
+that build on the organization's strengths and resources, and
+the successful deployment of competitive strategies that
+enable it to survive and grow in value over the long term [11]
+. Our goal of the paper is to position this idea of a capability-
+based approach and derive organizational capabilities for a
+business-IT integration based on a case study approach,
+leading to our research question: What organizational
+capabilities should digital enterprises design to establish
+business-IT integration?
+As a result, we come up with organizational capabilities in
+the ﬁelds of structure, technology, people, and task following
+Leavitt’s Diamond model [13]. These capabilities can help
+managers in an enterprise driven by technology to deﬁne what
+they need to do to develop people as cornerstones and build up
+collaborative tasks and shared-responsibility structures. This
+fosters business-IT integration in their digital enterprise.
+Based on the background of digital enterprises, business-IT
+integration, and organizational capabilities in Chapter II, and
+our case study research method in Chapter III, our ﬁndings
+provide an overview of organizational capabilities
+Thematic Session: Information Systems Management
+for business-IT integration in Chapter IV. We conclude with
+a discussion and implications for theory and practice.

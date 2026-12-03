@@ -1,0 +1,206 @@
+[
+ {
+  "id": "MICCAI2023-0966-review-1",
+  "forum": "MICCAI2023-0966",
+  "role": "official_reviewer",
+  "review_venue": "MICCAI/2023",
+  "venue_relation": "sampled_venue",
+  "source": "MICCAI",
+  "url": "https://conferences.miccai.org/2023/papers/116-Paper0966.html#review-1",
+  "source_html_sha256": "3775753d62259092817a3f24484969c9b38b48880fea158523c6addabd1a7be4",
+  "title": "Review #1",
+  "form": [
+   {
+    "question": "Please describe the contribution of the paper",
+    "answer": "The article proposes a novel multi-label generalized zero shot learning (GZSL) approach for medical image classification problems, specifically for chest x-rays, where images are commonly labeled with multiple disease classes. The approach uses class-specific feature disentanglement and semantic relationships between disease labels distilled from BERT models pre-trained on biomedical literature to synthesize feature vectors representative of multi-label samples. Unlike existing GZSL methods, the approach does not require class attribute vectors, and it outperforms state-of-the-art GZSL methods for chest x-ray images. The article also includes an ablation study that analyzes the performance of different loss terms.",
+    "answer_html": "<p>The article proposes a novel multi-label generalized zero shot learning (GZSL) approach for medical image classification problems, specifically for chest x-rays, where images are commonly labeled with multiple disease classes. The approach uses class-specific feature disentanglement and semantic relationships between disease labels distilled from BERT models pre-trained on biomedical literature to synthesize feature vectors representative of multi-label samples. Unlike existing GZSL methods, the approach does not require class attribute vectors, and it outperforms state-of-the-art GZSL methods for chest x-ray images. The article also includes an ablation study that analyzes the performance of different loss terms.</p>"
+   },
+   {
+    "question": "Please list the main strengths of the paper; you should write about a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.",
+    "answer": "The paper proposes a feature disentanglement method to improve feature learning and synthesis in multi-label scenarios by decomposing images into class-specific and class-agnostic features.\nText embedding similarities are used to learn semantic relationships between labels, guiding feature generation to preserve multi-label relationships. The paper applies this concept to synthesize unseen class features and perform classification for the GZSL problem.\nThe effectiveness of the proposed model on multi-label and single-label settings is compared on three datasets including NIH, CheXpert and PadChest.",
+    "answer_html": "<ul>\n<li>The paper proposes a feature disentanglement method to improve feature learning and synthesis in multi-label scenarios by decomposing images into class-specific and class-agnostic features.</li>\n<li>Text embedding similarities are used to learn semantic relationships between labels, guiding feature generation to preserve multi-label relationships. The paper applies this concept to synthesize unseen class features and perform classification for the GZSL problem.</li>\n<li>The effectiveness of the proposed model on multi-label and single-label settings is compared on three datasets including NIH, CheXpert and PadChest.</li>\n</ul>"
+   },
+   {
+    "question": "Please list the main weaknesses of the paper. Please provide details, for instance, if you think a method is not novel, explain why and provide a reference to prior work.",
+    "answer": "Statistical evaluation of the results would help validate the significance of the proposed method.\n5 classes are presented in the tsne to elucidate the minimal overlap between different clusters, specifying which classes were used from the NIH dataset would help evaluate and reproduce the results.\nThe proposed method shows comparable results to the fully supervised FSL (Multi Label) method, further implementation details on this baseline compared with e ML-GZSL in Table 2 would help validate the results.",
+    "answer_html": "<ul>\n<li>Statistical evaluation of the results would help validate the significance of the proposed method.</li>\n<li>5 classes are presented in the tsne to elucidate the minimal overlap between different clusters, specifying which classes were used from the NIH dataset would help evaluate and reproduce the results.</li>\n<li>The proposed method shows comparable results to the fully supervised FSL (Multi Label) method, further implementation details on this baseline compared with e ML-GZSL in Table 2 would help validate the results.</li>\n</ul>"
+   },
+   {
+    "question": "Please rate the clarity and organization of this paper",
+    "answer": "Good",
+    "answer_html": "<p>Good</p>"
+   },
+   {
+    "question": "Please comment on the reproducibility of the paper. Note, that authors have filled out a reproducibility checklist upon submission. Please be aware that authors are not required to meet all criteria on the checklist - for instance, providing code and data is a plus, but not a requirement for acceptance",
+    "answer": "The datasets used are open datasets, and we encourage making the code public for reproducibility.",
+    "answer_html": "<ul>\n<li>The datasets used are open datasets, and we encourage making the code public for reproducibility.</li>\n</ul>"
+   },
+   {
+    "question": "Please provide detailed and constructive comments for the authors. Please also refer to our Reviewer’s guide on what makes a good review: https://conferences.miccai.org/2023/en/REVIEWER-GUIDELINES.html",
+    "answer": "The proposed model is evaluated on three datasets including NIH, CheXpert, and PadChest in both multi-label and single-label settings. It would be interesting to compare the method on generic datasets.",
+    "answer_html": "<p>The proposed model is evaluated on three datasets including NIH, CheXpert, and PadChest in both multi-label and single-label settings. It would be interesting to compare the method on generic datasets.</p>"
+   },
+   {
+    "question": "Rate the paper on a scale of 1-8, 8 being the strongest (8-5: accept; 4-1: reject). Spreading the score helps create a distribution for decision-making",
+    "answer": "5",
+    "answer_html": "<p>5</p>"
+   },
+   {
+    "question": "Please justify your recommendation. What were the major factors that led you to your overall score for this paper?",
+    "answer": "The paper present a novel method with results that seem to outperform current state of the art baselines, however statistical significance evaluation and further clarity on classes used in the tsne could help evaluate the results further.",
+    "answer_html": "<p>The paper present a novel method with results that seem to outperform current state of the art baselines, however statistical significance evaluation and further clarity on classes used in the tsne could help evaluate the results further.</p>"
+   },
+   {
+    "question": "Reviewer confidence",
+    "answer": "Confident but not absolutely certain",
+    "answer_html": "<p>Confident but not absolutely certain</p>"
+   },
+   {
+    "question": "[Post rebuttal] After reading the author’s rebuttal, state your overall opinion of the paper if it has been changed",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   },
+   {
+    "question": "[Post rebuttal] Please justify your decision",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   }
+  ]
+ },
+ {
+  "id": "MICCAI2023-0966-review-2",
+  "forum": "MICCAI2023-0966",
+  "role": "official_reviewer",
+  "review_venue": "MICCAI/2023",
+  "venue_relation": "sampled_venue",
+  "source": "MICCAI",
+  "url": "https://conferences.miccai.org/2023/papers/116-Paper0966.html#review-2",
+  "source_html_sha256": "3775753d62259092817a3f24484969c9b38b48880fea158523c6addabd1a7be4",
+  "title": "Review #2",
+  "form": [
+   {
+    "question": "Please describe the contribution of the paper",
+    "answer": "The authors propose a generalized zero-shot learning method for multi-label classification of chest x-rays. The proposed method uses class specific feature\ndisentanglement.",
+    "answer_html": "<p>The authors propose a generalized zero-shot learning method for multi-label classification of chest x-rays. The proposed method uses class specific feature\ndisentanglement.</p>"
+   },
+   {
+    "question": "Please list the main strengths of the paper; you should write about a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.",
+    "answer": "The idea of decomposing feature space into class-specific and class-agnostic features is interesting.\nSome results are promising.",
+    "answer_html": "<ol>\n<li>\n<p>The idea of decomposing feature space into class-specific and class-agnostic features is interesting.</p>\n</li>\n<li>\n<p>Some results are promising.</p>\n</li>\n</ol>"
+   },
+   {
+    "question": "Please list the main weaknesses of the paper. Please provide details, for instance, if you think a method is not novel, explain why and provide a reference to prior work.",
+    "answer": "Major ambiguities are there in the description of the proposed method.\nThe experimental settings and the evaluation protocol are unclear.\nImplementation details are missing.\nExperiments are insufficient and comparisons are inadequate. Some recent relevant methods have not been compared.",
+    "answer_html": "<ol>\n<li>\n<p>Major ambiguities are there in the description of the proposed method.</p>\n</li>\n<li>\n<p>The experimental settings and the evaluation protocol are unclear.</p>\n</li>\n<li>\n<p>Implementation details are missing.</p>\n</li>\n<li>\n<p>Experiments are insufficient and comparisons are inadequate. Some recent relevant methods have not been compared.</p>\n</li>\n</ol>"
+   },
+   {
+    "question": "Please rate the clarity and organization of this paper",
+    "answer": "Satisfactory",
+    "answer_html": "<p>Satisfactory</p>"
+   },
+   {
+    "question": "Please comment on the reproducibility of the paper. Note, that authors have filled out a reproducibility checklist upon submission. Please be aware that authors are not required to meet all criteria on the checklist - for instance, providing code and data is a plus, but not a requirement for acceptance",
+    "answer": "Major details related to the experimental protocol and implementation are missing.",
+    "answer_html": "<p>Major details related to the experimental protocol and implementation are missing.</p>"
+   },
+   {
+    "question": "Please provide detailed and constructive comments for the authors. Please also refer to our Reviewer’s guide on what makes a good review: https://conferences.miccai.org/2023/en/REVIEWER-GUIDELINES.html",
+    "answer": "The proposed method strongly relies on decomposing the feature space. However, the process of decomposition is not clear. The authors should explain how to divide the latent space into class-specific and class-agnostic vectors. Are these done by two different layers?\nThe definition of different symbols has not been provided. As a result, the definition of L_{Rec} is not clear to me. Also, the authors have not explained what class-specific autoencoder is. Is it a separate component? The authors should clarify these issues.\nThe process of obtaining the z-vectors of equation (2) should be explained.\nIt is not clear how to obtain the average class accuracies in multi-label setting. Furthermore, depending on the definition, average class accuracies may be strongly affected by the performance for the dominant class. Therefore, the authors should also compute performance metrics such as average F1 score and average AUROC.\nThe authors should provide a detailed layer-wise description of the proposed architecture.\nThe name of the seen and the unseen classes for each dataset should be stated. It is also necessary to clarify if the experiments have been conducted for different combinations of seen and unseen classes and the number of runs for each experiment.\nIt is not clear if the same experimental setting has been followed for all competing methods. Also, the details of hyperparameter tuning need to be provided.\nClass-wise performances and image results should be presented.",
+    "answer_html": "<ol>\n<li>\n<p>The proposed method strongly relies on decomposing the feature space. However, the process of decomposition is not clear. The authors should explain how to divide the latent space into class-specific and class-agnostic vectors. Are these done by two different layers?</p>\n</li>\n<li>\n<p>The definition of different symbols has not been provided. As a result, the definition of L_{Rec} is not clear to me. Also, the authors have not explained what class-specific autoencoder is. Is it a separate component? The authors should clarify these issues.</p>\n</li>\n<li>\n<p>The process of obtaining the z-vectors of equation (2) should be explained.</p>\n</li>\n<li>\n<p>It is not clear how to obtain the average class accuracies in multi-label setting. Furthermore, depending on the definition, average class accuracies may be strongly affected by the performance for the dominant class. Therefore, the authors should also compute performance metrics such as average F1 score and average AUROC.</p>\n</li>\n<li>\n<p>The authors should provide a detailed layer-wise description of the proposed architecture.</p>\n</li>\n<li>\n<p>The name of the seen and the unseen classes for each dataset should be stated. It is also necessary to clarify if the experiments have been conducted for different combinations of seen and unseen classes and the number of runs for each experiment.</p>\n</li>\n<li>\n<p>It is not clear if the same experimental setting has been followed for all competing methods. Also, the details of hyperparameter tuning need to be provided.</p>\n</li>\n<li>\n<p>Class-wise performances and image results should be presented.</p>\n</li>\n</ol>"
+   },
+   {
+    "question": "Rate the paper on a scale of 1-8, 8 being the strongest (8-5: accept; 4-1: reject). Spreading the score helps create a distribution for decision-making",
+    "answer": "4",
+    "answer_html": "<p>4</p>"
+   },
+   {
+    "question": "Please justify your recommendation. What were the major factors that led you to your overall score for this paper?",
+    "answer": "The proposed method is not clearly presented. The experimental protocol is ambiguous. The results are inadequate.",
+    "answer_html": "<p>The proposed method is not clearly presented. The experimental protocol is ambiguous. The results are inadequate.</p>"
+   },
+   {
+    "question": "Reviewer confidence",
+    "answer": "Very confident",
+    "answer_html": "<p>Very confident</p>"
+   },
+   {
+    "question": "[Post rebuttal] After reading the author’s rebuttal, state your overall opinion of the paper if it has been changed",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   },
+   {
+    "question": "[Post rebuttal] Please justify your decision",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   }
+  ]
+ },
+ {
+  "id": "MICCAI2023-0966-review-3",
+  "forum": "MICCAI2023-0966",
+  "role": "official_reviewer",
+  "review_venue": "MICCAI/2023",
+  "venue_relation": "sampled_venue",
+  "source": "MICCAI",
+  "url": "https://conferences.miccai.org/2023/papers/116-Paper0966.html#review-3",
+  "source_html_sha256": "3775753d62259092817a3f24484969c9b38b48880fea158523c6addabd1a7be4",
+  "title": "Review #3",
+  "form": [
+   {
+    "question": "Please describe the contribution of the paper",
+    "answer": "Propose a feature decoupling method to transform images into known label class features and unknown label class features.\n2.Use the known label class features to generate corresponding text features and guide the fusion of the known label class features and unknown label class features, making full use of the unknown label class features of the images for multi-label classification.",
+    "answer_html": "<p>Propose a feature decoupling method to transform images into known label class features and unknown label class features.\n2.Use the known label class features to generate corresponding text features and guide the fusion of the known label class features and unknown label class features, making full use of the unknown label class features of the images for multi-label classification.</p>"
+   },
+   {
+    "question": "Please list the main strengths of the paper; you should write about a novel formulation, an original way to use data, demonstration of clinical feasibility, a novel application, a particularly strong evaluation, or anything else that is a strong aspect of this work. Please provide details, for instance, if a method is novel, explain what aspect is novel and why this is interesting.",
+    "answer": "1.By fusing the known label class features and unknown label class features of the images, we can make full use of the unknown label class features and improve the accuracy of zero-shot multi-label classification in medical imaging.\n2.By using clustering to process all the synthesized features, corresponding label class prototypes are formed.",
+    "answer_html": "<p>1.By fusing the known label class features and unknown label class features of the images, we can make full use of the unknown label class features and improve the accuracy of zero-shot multi-label classification in medical imaging.\n2.By using clustering to process all the synthesized features, corresponding label class prototypes are formed.</p>"
+   },
+   {
+    "question": "Please list the main weaknesses of the paper. Please provide details, for instance, if you think a method is not novel, explain why and provide a reference to prior work.",
+    "answer": "1.The synthesized features generated by clustering are not further processed to increase the distance between prototypes of different classes.\n2.The text feature dictionary generated from known label classes is not fully utilized.",
+    "answer_html": "<p>1.The synthesized features generated by clustering are not further processed to increase the distance between prototypes of different classes.\n2.The text feature dictionary generated from known label classes is not fully utilized.</p>"
+   },
+   {
+    "question": "Please rate the clarity and organization of this paper",
+    "answer": "Satisfactory",
+    "answer_html": "<p>Satisfactory</p>"
+   },
+   {
+    "question": "Please comment on the reproducibility of the paper. Note, that authors have filled out a reproducibility checklist upon submission. Please be aware that authors are not required to meet all criteria on the checklist - for instance, providing code and data is a plus, but not a requirement for acceptance",
+    "answer": "N/O",
+    "answer_html": "<p>N/O</p>"
+   },
+   {
+    "question": "Please provide detailed and constructive comments for the authors. Please also refer to our Reviewer’s guide on what makes a good review: https://conferences.miccai.org/2023/en/REVIEWER-GUIDELINES.html",
+    "answer": "(1) The proposed approach may have been appropriate at the time of your research, but recent advancements in the field suggest that newer methods could yield more robust results.\n(2) The authors should add some advance and recent work on Multi-Label GZSL Methods.",
+    "answer_html": "<p>(1) The proposed approach may have been appropriate at the time of your research, but recent advancements in the field suggest that newer methods could yield more robust results.</p>\n<p>(2) The authors should add some advance and recent work on Multi-Label GZSL Methods.</p>"
+   },
+   {
+    "question": "Rate the paper on a scale of 1-8, 8 being the strongest (8-5: accept; 4-1: reject). Spreading the score helps create a distribution for decision-making",
+    "answer": "5",
+    "answer_html": "<p>5</p>"
+   },
+   {
+    "question": "Please justify your recommendation. What were the major factors that led you to your overall score for this paper?",
+    "answer": "Some relevant works are missing.",
+    "answer_html": "<p>Some relevant works are missing.</p>"
+   },
+   {
+    "question": "Reviewer confidence",
+    "answer": "Confident but not absolutely certain",
+    "answer_html": "<p>Confident but not absolutely certain</p>"
+   },
+   {
+    "question": "[Post rebuttal] After reading the author’s rebuttal, state your overall opinion of the paper if it has been changed",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   },
+   {
+    "question": "[Post rebuttal] Please justify your decision",
+    "answer": "N/A",
+    "answer_html": "<p>N/A</p>"
+   }
+  ]
+ }
+]

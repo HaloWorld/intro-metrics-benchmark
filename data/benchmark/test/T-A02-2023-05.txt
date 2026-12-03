@@ -1,0 +1,136 @@
+INTRODUCTION
+Routing in networks today is controlled using low-level configura-
+tion on individual routers, which often leads to errors, potentially
+Steven Benaloh
+Microsoft
+Todd Millstein
+UCLA
+causing a network outage. Many earlier techniques try to rem-
+edy this by verifying configurations against specified end-to-end
+network behavior. For instance, Minesweeper [4] models network
+behavior using SMT constraints, ARC [10] and Tiramisu [1] use
+graphs, and Plankton [22] uses explicit-state model checking.
+These techniques provide strong guarantees, frequently reason-
+ing about network behavior over all possible external announce-
+ments and/or link failures. However, a key open problem is to scale
+these techniques to large networks. While these approaches attempt
+to scale through various means, they are not efficient enough to
+be used today on large real-world networks such as the wide-area
+networks of hyperscalers.
+This lack of scalability is fundamentally caused by a shared limi-
+tation of earlier approaches: they model and reason about network
+behavior monolithically. They analyze the network configuration
+and routing processes as a whole, exhaustively exploring all possi-
+ble control-plane behaviors induced by the complex interactions
+among all configuration directives and protocols. As the size of
+the network grows, the number of possible network states grows
+exponentially, limiting their ability to scale. By contrast, verifica-
+tion has scaled to large systems in other domains, like software or
+hardware, through modular checking. In this style, subsystems (e.g.,
+a software function or hardware module) are verified independently
+to meet local specifications (e.g., a precondition/postcondition pair)
+that together imply a desired global property [11, 14, 21]. Prior
+work has used modularity to scale data-plane analysis [12], but
+modularizing control-plane verification is more challenging due to
+complex routing protocols and policies.
+This paper presents a modular approach to network control
+plane verification. Like prior verifiers, Lightyear takes as input a
+network’s configuration and a global property to verify. To ensure
+the property, Lightyear additionally requires the user to provide
+local constraints that should hold on individual routers and edges.
+Lightyear then automatically produces a set of local checks on
+individual nodes and edges that (1) verify the user’s local constraints
+and (2) ensure that these constraints imply the given end-to-end
+property.
+We focus on BGP since it is ubiquitous and in many networks is
+the most complex process that impacts the data plane’s forward-
+ing behavior. Our approach targets two common classes of BGP
+reachability properties. First, safety properties on individual routers
+intuitively ensure that “bad” routes never reach a particular node.
+This includes common properties like filtering bogons, preventing
+transit between peers, and ensuring isolation. Second, we target
+liveness properties, which intuitively ensure that a “good” route
+will eventually be accepted or forwarded at a particular location.
+This includes many control-plane reachability queries, for example
+that a route received from one neighbor will be sent to another.
+Modularizing control-plane verification is challenging. Control
+plane behavior depends on the interaction of complex configura-
+tions with BGP, a distributed message-passing protocol. A classical
+way to reason modularly about protocols is through invariants
+indexed by time [2], and/or employ temporal logic [17]. This re-
+quires significant effort and expertise. Instead, we demonstrate that
+in practice a wide range of desired properties can be modularly
+verified without making time explicit. Reasoning modularly about
+liveness properties is particularly challenging; it requires that the
+modular checks together imply an end-to-end path through the
+network. We describe a natural approach to ensure this using two
+kinds of constraints: path constraints that ensure the feasibility of a
+"good" path, and no-interference invariants that ensure good paths
+cannot be prevented.
+We have formalized our approach to modular control plane veri-
+fication, proved its correctness, and built a tool called Lightyear
+based on it. Lightyear’s approach offers several advantages over
+the prior work, as summarized in Table 1:
+Scalability: Lightyear performs a linear number of checks
+in the network size (number of nodes and edges). Further, each
+check depends only on the complexity of an individual node’s
+configuration. Prior approaches that reason about the joint behavior
+of all nodes’ policies scale at least quadratically, if not exponentially.
+Lightyear’s local checks are also trivially parallelizable and enable
+incremental re-checking when configurations change.
+Strong Guarantees: If all of Lightyear’s local checks are satis-
+fied, then the specified network property is guaranteed to hold for
+all possible external route announcements from neighbors. Further,
+for safety properties our guarantees hold even in the presence of
+arbitrary node or link failures, though this is not true in general
+for liveness properties. As shown in the first two rows of the table,
+of the prior work only Minesweeper [4] supports reasoning about
+both external route announcements and failures.
+Localization: While prior approaches identify incorrect be-
+havior, the resulting counterexample is global, making it difficult
+to determine which router and policy is erroneous. By contrast, a
+local-check violation in Lightyear directly indicates the erroneous
+router and policy.
+Lightyear’s main tradeoff is that users must specify local con-
+straints. However, for networks designed in a modular and struc-
+tured fashion, only a few simple constraints are required for any
+desired end-to-end property. For example, network nodes are com-
+monly partitioned into roles, such as border or core, each with its
+own responsibilities; nodes in the same role will typically have the
+same local constraints.
+In addition, the scalability and localization properties of our
+tool make it easy for users to hypothesize an initial set of local
+constraints and then refine them iteratively based on feedback. We
+used this approach to produce the local constraints in our real-
+world experiments (see below), having brief discussions with the
+network operators based on Lightyear’s feedback in order to either
+determine that an identified issue was a real configuration error or
+to update our local invariants appropriately.
+R1
+ISP1
+R3
+R2
+X
+ISP2
+Customer
+✓
+Figure 1: Example network with safety and liveness properties
+(shown intuitively by the purple arrows). Routes from ISP1 should
+not be sent to ISP2 (safety). Routes from Customer should reach ISP2
+(liveness).
+We used Lightyear to verify multiple properties for BGP in a
+large cloud provider’s wide-area network, which has hundreds of
+routers and tens of thousands of BGP peerings. To our knowledge
+no prior verification tool that reasons about all possible external
+route announcements has been demonstrated at this scale. We also
+ran tests on synthetic networks to show how well Lightyear scales.
+In summary, we make the following contributions:
+(1) Modularity: A novel solution to scaling control plane veri-
+fication by checking individual routers locally.
+(2) Formalization: A formal model of BGP routing that we use
+to prove correctness of the modular approach.
+(3) System: A tool Lightyear built using our approach, which
+has been running in a hyperscaler for six months.
+(4) Evaluation: A demonstration of Lightyear’s ability to scale
+to very large networks experimentally.
+This work does not raise any ethical issues.

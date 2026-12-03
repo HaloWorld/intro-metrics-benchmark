@@ -1,0 +1,312 @@
+Introduction
+A pair of seminar papers by Lipton and Tarjan [LT79, LT80] in the 70s initiated a productive line
+of research on planar graph algorithms. Over the past several decades, numerous algorithmic tools
+have been developed for planar graphs. We can roughly classify them into two classes: one for
+coping with NP-hard problems and another for designing fast algorithms for problems in P1. The
+former class aims to provide (efficient) polynomial time approximation schemes or subexponential
+time (parameterized or exact) algorithms for NP-hard problems.
+Representative examples are
+Baker’s layering technique [Bak94], contraction decomposition [Kle05a], bidimensionality [DFHT05,
+DH05], and sphere cut decomposition [DPBF09], to name a few. The latter class aims to design
+(nearly) linear time, in many cases truly subquadratic time, algorithms for problems in P where
+no algorithms of the same running time were known for general graphs. A non-exhaustive list
+of examples includes the separator theorem [LT79, LT80] and r-division [Fed87], shortest path
+separator [LT79, Tho04], multiple-source shortest paths [Kle05b], Voronoi diagram [Cab18], and
+VC-dimension [LP19]. (The classification into two classes is not exclusive: there are techniques
+that can be used for both purposes.)
+On the other hand, planarity is fragile: adding a single edge or vertex could make a planar graph
+become non-planar. Therefore, a major research goal is to extend the aforementioned algorithmic
+tools beyond planar graphs, specifically graphs that are more robust, such as bounded genus graphs
+and Kh-minor-free graphs. Bounded genus graphs are robust to edge addition—adding a new edge
+increases the genus by at most 1—but not to vertex addition as adding a single vertex could increase
+the genus by Ω(n). Kh-minor-free graphs are robust to both edge and vertex additions. Also, the
+class of Kh-minor-free graphs is vastly broader than the classes of planar and bounded genus graphs.
+Most algorithmic results mentioned above for planar graphs can be generalized to bounded
+genus graphs [Epp03, DHT04, CC07, DHM10] using now-standard topological tools. For minor-free
+graphs, the 20-year graph minor project by Robertson and Seymour provides a deep understanding
+of their structures [RS83, RS04]. The Robertson-Seymour decomposition [RS03] has been used
+successfully to transfer almost all algorithmic tools in the first class (for coping with NP-hard
+problems) from planar graphs to Kh-minor-free graphs. However, the best-known algorithm for
+constructing the Robertson-Seymour decomposition has quadratic time [KKR12], despite prolonged
+efforts to simplify the proofs of Robertson and Seymour [KTW18, KTW20]. The quadratic time
+makes the Robertson-Seymour decomposition inapplicable to transfer results from the second class
+to minor-free graphs.
+Furthermore, the dependency on the minor size h is impractically huge
+even for a very small value of h.
+As a result, there have been far fewer algorithmic tools for
+designing truly subquadratic time algorithms in Kh-minor-free graphs. Most focus has been on
+finding separators, and hence r-divisions, in minor-free graphs in truly subquadratic time [RW09,
+KR10, WN11, WN14]. This deficiency motivates our work.
+Research Goal. Enriching the algorithmic toolkit for designing truly subquadratic time
+algorithms in Kh-minor-free graphs.
+Towards realizing our goal, we propose a systematic study of VC set systems (see Section 1.1
+for definitions) and their applications in designing truly subquadratic time algorithms. Our work
+was directly inspired by two recent results; both led to several surprising algorithmic applications.
+1We are referring to the optimization versions of decision problems in P and NP.
+The first is by Li and Parter [LP19], who constructed a VC set system from a set of terminals
+lying on the outer face of a planar graph. However, it remains unclear how to extend their results to
+Kh-minor-free graphs since the notion of the outer face is not well-defined, and their proof makes
+heavy use of planarity. The second is by Ducoffe, Habib, and Viennot [DHV20], who designed
+the first truly subquadratic time algorithms for diameter and related problems in Kh-minor-free
+graphs via the VC set system of balls studied by Chepoi, Estellon, and Vaxes [CEV07]. However,
+the set system of balls is very difficult to work with algorithmically; this difficulty also manifests
+in the construction of Ducoffe, Habib, and Viennot [DHV20], resulting in complicated algorithms.
+Consequently, the running time of their algorithms degrades exponentially in the size of the minor.
+We remark that both results [LP19, DHV20] only apply to undirected graphs, while our results
+extend to directed graphs as well, which are often much harder to work with. Indeed, we are not
+aware of any VC set system for directed graphs, let alone using them in algorithmic applications.
+The pioneering work of Chepoi, Estellon, and Vaxes [CEV07] for planar graphs and of Kranakis et
+al. [KKR+97] for general graphs do not consider directed graphs.
+1.1
+VC Set Systems and Dimension
+A set system is a pair (U,F) where U is a ground set and F is a collection of subsets of U; we
+only write F when the ground set is clear from the context. We say that Y ⊆ U is shattered by F
+if {Y ∩ S ∶ S ∈F} = 2Y . That is, the intersections of Y and the sets in F contain every subset of
+Y . The VC-dimension of a set system (U,F) is the size of the largest subset Y ⊆ U shattered by
+F. The notion of VC-dimension was introduced by Vapnik and Chervonenkis [VC71]. We say that
+(U,F) is a VC set system if its VC-dimension is bounded by a fixed constant.
+For a vertex v ∈ V and a non-negative
+Let G be an edge-weighted and undirected graphs.
+real number r, denote by B(v,r) = {u ∶ dG(u,v) ≤ r} a ball of radius r centered at v.
+Let
+B(G) = {B(v,r) ∶ v ∈ V,r ∈ R+} be the set of balls of all radii in G.
+Chepoi, Estellon and
+Vaxes [CEV07] showed that B(G) has VC-dimension at most 4 if G is planar and remarked that
+the same proof should extend to any Kh-minor-free graphs; the proof then was given in detail by
+Bousquet and Thomass´e[BT15].
+Theorem 1 (Chepoi, Estellon, and Vaxes [CEV07]). If G is undirected and Kh-minor-free, then
+(V,B(G)) has VC-dimension at most h − 1.
+Theorem 1 had been used exclusively in graph theory and combinatorics [CEV07, BC14, BT15]
+until very recently, Ducoffe, Habib, and Viennot [DHV20] exploited this result algorithmically.
+Specifically, they designed the first algorithm for computing the exact diameter and its variants,
+of minor-free graphs in truly subquadratic time. They relied on a deep result of Haussler and
+Welzl [HW87], who showed that any VC set system admits a spanning path with sublinear stabbing
+number. They skillfully combined the low-stabbing spanning path technique with the r-division
+technique, a standard tool in designing algorithms in minor-free graphs on which almost all truly
+subquadratic time algorithms rely. Indeed, they had to work very hard to fit both techniques to-
+gether (Lemma 5.2 in [DHV20]). However, there remain two undesirable aspects of their algorithm.
+First, it is difficult to adapt their algorithms to other problems. One specific problem is com-
+puting the Wiener index, i.e., the sum of all-pairs distances. They wrote, “we currently do not
+see any way to extend our approach [...] to also compute their Wiener index in truly subquadratic
+time.” The Wiener index problem was rooted in chemistry [Wie47] and has been studied exten-
+sively, e.g. see [CK97, CK09, WN09, Cab18, GKM+21]. As we will see in Section 3.2.2, the Wiener
+index problem can be readily handled by our technique. Second, the final running time degrades
+exponentially in h: O(n2−εh) where εh = 2−O(h). (The precise value of εh is not given in [DHV20].)
+In a completely different context, motivated by the diameter problem in the distributed CON-
+GEST model, Li and Parter [LP19] set up a different VC set system from a fixed set of terminals
+S. In their paper, they only studied a special case where S contains vertices on the outer face of a
+planar graph, though the definition applies to any S.
+Definition 1 (Li-Parter [LP19]). Let M ⊆ R be a set of real numbers. Let S = ⟨s0,...,sk−1⟩ be a
+sequence of k vertices in an undirected and edge-weighted graph G. For every v ∈ V , define:
+Xv = {(i,∆) ∶ 1 ≤ i ≤ k − 1,∆ ∈ M,dG(v,si) − dG(v,si−1) ≤ ∆}
+(1)
+Let LPG,M(S) = {Xv ∶ v ∈ V } be a collection of subsets of the ground set [k − 1] × M.
+The complicated-looking set Xv intuitively encodes the (approximate) distance from v to each
+vertex in S: the pair (i,∆) ∈ Xv indicates that dG(v,si) ≤ dG(v,si−1)+∆. Thus, given dG(v,s0) and
+all the pairs (i,∆) in Xv, we can iteratively recover an upper bound on dG(v,si) for any i ∈[2,k].
+Depending on the choice of M, we might recover the exact or approximate distance dG(v,si). Li
+and Parter showed that LPG,M(S) is a VC set system for a special setting of G and S (Theorem
+3.7 in [LP19]):
+Theorem 2 (Li-Parter [LP19]). Let G be an edge-weighted, undirected, planar graph. Let S be a
+set of k vertices ordered clockwise on the outer face of G. For any M ⊆ R, ([k −1]×M,LPG,M(S))
+has VC-dimension at most 3.
+As LPG,M(S) is capable of encoding the graph distances directly into the set system, it is much
+easier to use than B(G) in algorithm design. Specifically, it was instrumental in solving several
+problems in planar graphs: metric compression and distributed approximate diameter computa-
+tion [LP19], exact distance oracles [FHMWN20], and approximate distance oracles [Le23], despite
+the restriction on S and G. A natural open problem is: can we remove the restriction on S and G?
+1.2
+Our Results and Techniques
+We propose several set systems in Kh-minor-free graphs: variants of LPG,M(S)) in both undirected
+graphs and digraphs, the set system of balls for digraphs, and a set system induced by shortest
+paths in digraphs. (We refer to directed graphs as digraphs.) We obtain both negative and positive
+results for these systems. We hope for a “unified” view of existing VC set systems to reconcile their
+differences and guide the development of new ones. Two VC set systems BG and LPG,M(S) differ
+in three aspects: (i) the ease of application, (ii) the scope of application —one for minor-free while
+the other for planar graphs —and (iii) the proof techniques. In terms of proof techniques, Chepoi,
+Estellon, and Vaxes [CEV07] construct a K5-minor directly assuming (for contradiction) that there
+is a large set of vertices shattered by BG in a planar graph G; the end result is an elegant proof that
+can be easily extended to Kh-minor-free graphs (as done by Bousquet and Thomass´e [BT15])). We
+call this proof technique minor-building proof. The proof of Li and Parter exhaustively considers
+different crossing patterns of paths between the terminals and hence heavily relies on the assumption
+that G is planar and S on the outer face to make the number of crossing patterns manageable.
+The proofs of our positive results in this work are minor-building, though each VC set system
+needs its own twist in the proof. Our proofs inherit the simplicity and elegance of the minor-
+building technique, and are applicable to both undirected graphs and digraphs, as described in
+Section 3.1, Section 4.1 and Section 4.2. The minor-building proof technique is also instructive
+in developing new set systems. Indeed, in an (unsuccessful) attempt to reprove the result by Li
+and Parter (Theorem 2) using the minor-building technique, we came up with a VC set system
+slightly different from LPG,M(S)), which retains all the aforementioned strengths of LPG,M(S))
+while addressing its two weaknesses: G can be any Kh-minor-free graph, and S could be anywhere
+in the graph.
+Definition 2. Let M ⊆ R,G, and S as in Definition 1. For every v ∈ V , define:
+Xv = {(i,∆) ∶ 1 ≤ i ≤ k − 1,∆ ∈ M,dG(v,si) − dG(v,s0) ≤ ∆}
+(2)
+Let̂ LPG,M(S) = {̂Xv ∶ v ∈ V } be a collection of subsets of the ground set [k − 1] × M.
+Xv differs Xv (Equation (1)) in the highlighted term: it uses dG(v,si) − dG(v,s0) instead of
+dG(v,si) − dG(v,si−1). The difference, while superficially small, is technically important for the
+minor-building proof technique; see Remark 1 for a more formal discussion of why the minor-
+building proof technique fails for the set system LPG,M(S). This leads to our first main result:
+Theorem 3. Let S be any set of vertices on an edge weighted, undirected Kh-minor-free graph G.
+Let M ⊆ R be any set of real numbers. Then̂ LPG,M(S) has VC-dimension at most h − 1.
+Here we sketch key ideas of our proof.
+In the prior minor-building techniques for the set
+system of balls, a crucial step is to choose the shattering family of sets, which is the set of balls
+that shatters a set of vertices of size h.
+There could be many such choices, and choosing the
+right tie-breaking scheme for these balls is important: Chepoi, Estellon, and Vaxes [CEV07] broke
+ties by the sum of distances to be minimum, while Bousquet and Thomass´e[BT15] did so by
+the radii of the balls. However,̂ LPG,M(S) is very different from a set system of balls, and we
+have to choose a different tie-breaking scheme for the shattering family of sets.
+It turns out
+that by defininĝ Xv as in Definition 2, we could choose a tie-breaking scheme using the Isolation
+Lemma [VV86]. The Isolation Lemma has been used in breaking ties in different applications, e.g.
+see [VV86, Eri10, MNNW18, CCE13, BP21], and we expect that this lemma will be used more in
+future work involving the minor-building technique.
+In all applications of the VC set system LPG,M(S) in planar graphs that we are aware of,
+including those mentioned in [LP19, FHMWN20, Le23], we can usê LPG,M(S) while obtaining the
+same, or sometimes stronger, guarantees. For example, we could derive a metric compression scheme
+with almost the same guarantees obtained by Li and Parter [LP19] but without the assumption that
+S must be on the outer face and furthermore, G could be any minor-free graphs; see Section 3.2.4.
+Beyond planar graphs, which is our Research Goal mentioned above, we construct a distance
+oracle (see Section 2 for the definition) for unweighted Kh-minor-free graphs with truly subquadratic
+space and constant query time. This is the first oracle in Kh-minor-free graphs achieving truly
+subquadratic space-query time product, though many such oracles were known in planar graphs2
+years ago [FR01, MS12, CADWN17, GMWWN18, CGMW19, LP21]. Furthermore, our oracle can
+also be constructed in truly subquadratic time. ( ˜O notation hides a poly-logarithmic factor in n.)
+Corollary 1. Let G = (V,E) be an unweighted Kh-minor-free graph. We can construct an exact
+3h−1 ) space and O(1) query time. The construction time of our
+1
+distance oracle for G with ˜O(n2−
+oracle is ˜O(n2−
+3h−1 ).
+1
+2It might be possible to extend some distance oracles with truly subquadratic space-query product from planar
+graphs to bounded genus graphs; however, we are not aware of any prior paper in this direction.
+Our oracle in Corollary 1 is obtained by tailoring the construction of Fredslund-Hansen, Mozes,
+and Wulff-Nilsen to Kh-minor-free graphs and applying Theorem 3 to bound the number of distance
+patterns; we refer readers to Section 3.2.3 for more details.
+Using Theorem 3, we resolve an open problem left by Ducoffe, Habib, and Viennot [DHV20]:
+computing the Wiener index in any Kh-minor-free graph in truly subquadratic time.
+We also
+improve the truly subquadratic time algorithm for computing all-vertices eccentricities and diameter
+in unweighted Kh-minor-free graphs by Ducoffe, Habib, and Viennot [DHV20] from n2−1/2O(h) to
+3h−1 )
+1
+˜O(n2−
+Corollary 2. Let G = (V,E) be an unweighted Kh-minor-free graph. We can compute the eccen-
+3h−1 ) time.
+1
+tricities of all vertices, the diameter, and the Wiener index of G in ˜O(n2−
+We remark that a truly subquadratic running time of the form 2o(h)n2−ϵ for any fixed constant
+ϵ > 0 for computing diameter in unweighted Kh-minor-free graphs is unlikely due to a conditional
+lower bound by Abboud, Williams, and Wang [AWW16], which holds even in a special case of
+graphs of treewidth at most h.
+We now describe our results for digraphs. Let dG(u → v) denotes the distance from u to v in
+a digraph G. It might be that dG(u → v) /= dG(v → u). Analogous to Definition 2, we define a set
+system, denoted by Ð→
+LPG,M(S).
+Definition 3. Let M ⊆ R and S = {s0,s2,...,sk−1} be in Definition 1, but G = (V,E) now is an
+edge-weighted digraph. For every v ∈ V , let:
+Ð→
+X v = {(i,∆) ∶ 1 ≤ i ≤ k − 1,∆ ∈ M,dG(v → si) − dG(v → s0) ≤ ∆}
+(3)
+We define Ð→
+LPG,M(S) = {Ð→
+X v ∶ v ∈ V }.
+Our second main result is to show that Ð→
+LPG,M(S) is a VC set system in Kh-minor-free digraphs.
+(A digraph is Kh-minor-free if its underlying undirected graph is Kh-minor-free.)
+Theorem 4. Let S be any set of vertices on an edge weighted Kh-minor-free digraph G. Let M ⊆ R
+be any set of real numbers. Then Ð→
+LPG,M(S) has VC-dimension at most h2.
+The VC-dimension bound in Theorem 4 is quadratic instead of linear as in Theorem 3. Our
+proof of Theorem 4 is also minor-building. However, the main difficulty in the directed case is that
+two directed shortest paths could intersect an arbitrary number of times (in different directions).
+In the undirected case, we rely on the fact that two shortest paths intersect at most once, as long
+as we choose a consistent tie-breaking scheme. The fact that directed paths can intersect in a very
+complicated way makes the minor construction in digraphs more difficult, and we settle on a looser
+bound. To construct a minor, we group the vertices into h groups, and loosely speaking, we show
+that how to choose directed paths between groups so that the paths are vertex disjoint.
+We use Theorem 4 to design first truly subquadratic time algorithm for computing diameter and
+eccentricity for unweighted Kh-minor-free digraphs. Previously, truly subquadratic time algorithms
+for these problems were only known for planar digraphs [Cab18, GKM+21].
+Corollary 3. Let G = (V,E) be an unweighted Kh-minor-free digraph.
+We can compute the
+diameter and all-vertex eccentricities of G in ˜O(n2−1/(3h2+6)) time.
+Designing the truly subquadratic time algorithm for computing diameter and all-vertex eccen-
+tricities of digraphs in Corollary 3 is much more difficult than their undirected counterparts in
+Corollary 2. The algorithm for undirected graphs is based on the notion of patterns: each pattern
+is intuitively a vector of distances from a vertex in the graph to the boundary of a subgraph; the
+formal definition is given in Equation (12). Two nice properties of patterns in undirected graphs:
+(i) there is only a polynomial number of them, and (ii) the distance from a vertex u to a vertex
+v in a connected subgraph of H can be defined in terms of the distance from the pattern of u to
+v. (We have not defined the notion of distance between a pattern and a vertex; for now it suffices
+to know that one could define such a notion.) In digraphs, property (i) breaks down completely,
+and the reason is perhaps unsurprising: the triangle inequality does not hold in digraphs —the
+asymmetric triangle inequality does not suffice. Instead, we introduce infinite patterns where we
+allow entries with ± + ∞ values. For infinite patterns, we are able to obtain property (i). However,
+property (ii) fails for infinite patterns. We resolve this by looking at all the distances from the
+pattern to all vertices of H at once, and we are able to extract the maximum distance from these
+distances. Thus, we are still able to solve the diameter and all-vertices eccentricities problems in
+truly subquadratic time. Unfortunately, we are not able to compute the Wiener index in truly
+subquadratic time using infinite patterns, and we leave this as an open problem for future work.
+In undirected graphs, we can use VC dimension bound on̂ LPG,M(S) to construct an exact
+distance oracle with truly subquadratic space and constant query time (Corollary 1). However, we
+are unable to use the VC dimension bound on Ð→
+LPG,M(S) to obtain an analogous result for digraphs.
+This is because the notion of patterns does not work, and the infinite patterns we introduce are not
+useful in decoding distances. We work around the problem in our third main result. Specifically,
+let Ð→
+B(v,r) = {u ∶ dG(v → u) ≤ r}, and:
+Ð→
+B (G) = {Ð→
+B(v,r) ∶ v ∈ V }
+(4)
+Theorem 5. If G is a Kh-minor-free digraph, then Ð→
+B(G) has VC-dimension at most h − 1.
+We then develop a new technique to exploit the VC set system of directed balls. Our technique
+fits naturally with the r-division of Kh-minor-free digraphs. Specifically for each cluster in the
+r-division, we look at all the restrictions of balls in the cluster; the balls are centered at vertices
+outside the cluster. We exploit Theorem 5 in showing that there are only a polynomial number
+of different restrictions. Thus, we could keep all of them, along with side information, in a table.
+Our technique gives the first exact distance oracle for digraphs with truly subquadratic space-query
+product. We remark that it is unclear how to combine the low-stabbing spanning path technique
+by Ducoffe, Habib, and Viennot [DHV20] with r-division to construct an exact distance with the
+same guarantee (even in undirected graphs).
+Corollary 4. Let G = (V,E) be an unweighted Kh-minor-free digraph. We can construct an exact
+2(h−2) ) space and O(log(n)) query time.
+1
+distance oracle for G with ˜O(n2−
+We now turn to a negative result. We study set systems whose ground set is the set of edges in
+digraphs. While there could be many ways to define a set system of edges [KKR+97], the system
+of shortest path trees is of special interest to us: such a set system, if has bounded VC-dimension,
+could be used to compute the Wiener index in truly subquadratic time—resolving the problem we
+pose above—speed up exact diameter computation, construct exact distance oracles for digraphs
+with O(1) query time, and potentially has many more applications. Unfortunately, we show that
+the set system does not have bounded VC dimension. More formally, given a digraph G = (V,E),
+let τv be the shortest path tree rooted at v. In the construction of shortest path trees in G, ties are
+broken consistently. (If ties are not broken consistently, it is fairly easy to show that the set system
+of edges introduced below will not have bounded VC dimension.) We think of τv as a subset of the
+E, and define:
+Ð→
+SP(G) = {τv ∶ v ∈ V }
+(5)
+As our fourth main result, we show that the set system (E,Ð→
+SP(G)) does not have bounded VC
+dimension even in unweighted planar digraphs.
+Theorem 6. For any constant integer r ≥ 1, there exists an unweighted planar digraph G = (V,E)
+and a subset X ⊆ E of size r such that X is shattered by Ð→
+SP(G).
+Lastly, we briefly mention two other directions which we do not explore in this paper as they are
+out of scope. The first direction is to explore the applications of our VC dimension results in solving
+graph-theoretic problems.
+There have been several works on applying the prior VC dimension
+results by Chepoi, Estellon, and Vaxes (Theorem 1), for example [BT15, BC14, BBE+21], and by
+Li and Parter (Theorem 2), for example [JR23], to understand structures of planar and minor-free
+graphs. We believe that our results will also be applicable in this direction. The second direction
+is to consider graphs beyond minor-free, such as graphs with polynomial expansion or nowhere
+dense graphs, as studied in the work by Ducoffe, Habib, and Viennot [DHV20]. As far as we can
+see, our results could also be extensible to graphs with polynomial expansion and get algorithmic
+applications along the line of Ducoffe, Habib, and Viennot [DHV20]. However, it seems to us that
+one has to work harder to be able to extend our results to nowhere dense graphs.

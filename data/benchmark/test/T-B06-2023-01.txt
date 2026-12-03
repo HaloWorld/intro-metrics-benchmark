@@ -1,0 +1,259 @@
+Introduction
+Let P be a set of n points in Rd and let GP = (P,
+␀P
+␁
+, ∥· ∥) be the complete weighted
+2
+graph induced by P, which contains an edge (p, q) of weight w(p, q) = ∥p − q∥, for every
+␀P
+p, q ∈ S. A subgraph graph G = (P, E, ∥· ∥) of GP , E ⊆
+␁
+, is called a geometric graph.
+2
+For a parameter t ≥ 1, a geometric graph G is called a t-spanner for P if, for all p, q ∈ S, G
+contains a t-spanner path between p and q (i.e., a path of weight at most t∥p − q∥).
+Euclidean spanners have been studied extensively [17, 35, 5, 12, 19, 6, 20, 8, 47, 2, 13,
+21, 51, 53, 23, 39, 32, 38]. They are important in theory and practice, having found many
+applications, e.g., in geometric approximation algorithms, network topology design, and
+distributed computing [19, 40, 47, 26, 28, 27, 31, 41]; see also the book [42].
+The most basic requirement of a spanner is to be sparse, while achieving small stretch.
+Cornerstone results settle the stretch-size tradoeff: for any d-dimensional n-point Euclidean
+space and for any ϵ > 0, there exists a (1+ϵ)-spanner with Oϵ,d(n) edges [58, 18, 34, 48, 35, 5],
+where the Oϵ,d suppresses the dependence on ϵ and d. (More precisely, the size upper bound
+is n · O(ϵ−d+1), and it was shown to be tight [39].) In many applications, however, the
+spanner should have additional useful properties of the underlying metric. One such property
+is the (hop-)diameter: a t-spanner for P has (hop-)diameter of k if, for any p, q ∈ S, there is
+a t-spanner path between p and q with at most k edges (or hops). Having a small diameter
+is important for various applications (e.g., routing protocols) [7, 1, 2, 13, 21, 32].
+While the stretch-size tradeoffis fully understood including the dependence on ϵ and d,
+the extended tradeoffof stretch-size-diameter is not fully understood yet even for fixed ϵ and
+d. Our goal is to achieve a full understanding of this tradeofffor fixed ϵ and d.
+␀n
+If the points are in general position, a 1-spanner must include basically all
+␁
+edges of
+2
+the underlying metric. For points lying on a line, the simple path connecting them provides
+1-spanner, but its diameter is worst-possible, n − 1. Surprisingly perhaps, all previous
+lower bounds for the stretch-size-diameter tradeoffapply to line metrics. Understanding line
+metrics, and more generally tree metrics, is also important from the upper bounds front. In
+particular, the problem of constructing sparse 1-spanners with bounded diameter for line
+and tree metrics is closely related to several other fundamental problems. As an example,
+consider the extremely well-studied problem of partial sums, where we are given an array A
+of semigroup elements A[1], . . . , A[n] and are asked to construct a small-sized data structure,
+so that given a query i, j for 1 ≤ i < j ≤ n, the partial sum P
+i≤k≤j A[k] can be computed
+efficiently. A 1-spanner for the corresponding set A[1], . . . , A[n] with bounded diameter is
+basically what we are looking for: A 1-spanner path between A[i] and A[j] that consists
+of at most k edges can be used for answering a query i, j within time O(k). Other closely
+related problems include the tree product queries in semigroup problem (a generalization of
+partial sums) and its variants (see [55, 58, 4, 16, 46, 2], and the references therein), the MST
+verification problem [37, 36, 44], and the problem of shortcutting digraphs [56, 57, 10].
+1.1
+Previous Work on Spanners with Tiny diameter
+1.1.1
+Upper bounds
+1-spanners for line and tree metrics.
+Let T = (T, rt) be a (possibly weighted) n-vertex
+rooted tree, and let MT be the tree metric induced by T. A spanning subgraph G of
+MT is said to be a 1-spanner for T, if for every pair of vertices, their distance in G is
+equal to their distance in T. One can define t-spanners for T, with t ≥ 1, but essentially
+all previous work here concerned stretch 1. Alon and Schieber [4] showed that for any
+n-point tree metric, a 1-spanner with diameter 2 (respectively, 3) and O(n log n) edges (resp.,
+O(n log log n) edges) can be built within time linear in its size; for k ≥ 4, they showed that
+1-spanners with diameter at most 2k and O(nαk(n)) edges can be built in O(nαk(n)) time.
+The function αk is the inverse of a certain Ackermann-style function at the ⌊k/2⌋th level
+of the primitive recursive hierarchy, where α0(n) = ⌈n/2⌉, α1(n) = ⌈√n⌉, α2(n) = ⌈log n⌉,
+␄ 1
+α3(n) = ⌈log log n⌉, α4(n) = log∗ n, α5(n) =
+2 log∗ n
+␅
+, etc. Roughly speaking, for k ≥ 2
+2 ⌋-iterated log-star function, i.e., log with ⌊ k−2
+the function αk is close to ⌊ k−2
+2 ⌋ stars. Also,
+α2α(n)+2(n) ≤ 4, where α(n) is the one-parameter inverse Ackermann function, which is an
+extremely slowly growing function. (See [38] for a formal definition.) Bodlaender et al. [11]
+constructed 1-spanners with diameter at most k and O(nαk(n)) edges, but for k ≥ 4 their
+construction time is rather high (Ω(n2)). Solomon [52] gave a linear-time construction with
+the same diameter-size tradeoffk versus O(nαk(n)) as [11].
+Alternative constructions, by Yao [58] for line metrics and by Chazelle [14] for general
+tree metrics, achieve a tradeoffof m edges versus diameter Θ(α(m, n)), where α(m, n) is the
+two-parameter inverse-Ackermann function (defined in [38]). However, these constructions
+provide 1-spanners with diameter Γ′ · k, only for constant Γ′ > 30.
+1.1.1.1
+(1 + ϵ)-spanners
+The seminal STOC’95 of Arya et al. [6] established the “Dumbbell Theorem”: For any d-
+dimensional Euclidean space, a (1+ϵ, O( log(1/ϵ)
+))-tree cover can be constructed in O( log(1/ϵ)
+ϵd
+·
+ϵd
+ϵ2d · n) = Oϵ,d(n log n) time. (For the definition of tree cover, see e.g. [32].) The
+1
+n log n +
+consequence of the Dummbell Theorem is that any construction of 1-spanners for tree metrics
+can be tranformed into a construction of Euclidean (1 + ϵ)-spanners, and the running time
+of the transformation is Oϵ,d(n log n) (plus a linear term in the size bound of the 1-spanner
+construction). The construction of 1-spanners for tree metrics from [52] thus yields an
+O(n log n)-time construction of Euclidean (1 + ϵ)-spanners with diameter k and O(nαk(n))
+edges. Moreover, this result of [52] generalizes for the wider family of doubling metrics via
+the recent tree cover theorem of Bartal et al. [9].
+1.1.2
+Lower bounds
+The celebrated work of Yao [58] provided the first lower bound on 1-spanners for tree metrics,
+where a tradeoffof m edges versus diameter of Ω(α(m, n)) was proved for the uniform line
+metric. A stronger lower bound on 1-spanners, still for the uniform line metric, was given in
+[4]: diameter k versus Ω(nαk(n)) edges, for any k; as shown in [38], the lower bound of [4]
+implies that of [58], but the converse isn’t true. These lower bounds apply only to 1-spanners.
+Chan and Gupta [13] extended the lower bound of [58] to (1 + ϵ)-spanners, still for line
+metrics, proving a lower bound tradeoffof m edges versus diameter of Ω(α(m, n)). This
+tradeoffonly provides a meaningful lower bound for sufficiently large values of diameter
+(above say 30). Specifically, the result of [13] can be used to show that any (1 + ϵ)-spanner
+for a certain line metric with diameter at most k must have Ω(nα2k+6(n)) edges. When
+k = 2 (resp. k = 3), this gives Ω(n log∗∗∗∗ n) (resp. Ω(n log∗∗∗∗∗ n)) edges, which is far from
+the upper bound of O(n log n) (resp., O(n log log n)).
+In SoCG’22 Le et al. [38] gave the following suboptimal lower bound tradeoff, for (1 + ϵ)-
+spanners of the uniform line metric: k versus Ω(
+n
+26⌊k/2⌋ αk(n)). While the result of [38] is
+tight for constant k, the following question remains open for more than three decades:
+▶ Question 1.1. Is there a lower bound of k versus Ω(nαk(n)) between the diameter and the
+number of edges, for all k, for Euclidean (1 + ϵ)-spanners?
+1.1.2.1
+Putting Question 1.1 into perspective.
+Question 1.1 has been answered affirmatively by [38] for constant values of k.
+Recall
+that α2α(n)+4(n) ≤ 4, where α(n) is the one-parameter inverse Ackermann function. In
+other words, the gap underlying Question 1.1 holds only for k = ω(1), . . . , O(α(n)), which
+is admittedly a very small regime. The gap itself is exponential in k, which is at most
+exponential in α(n), hence it is a very small gap.
+One might wonder – why is Question 1.1 of any interest? Indeed, from a quantitative
+perspective, α(n) grows asymptotically even more slowly than log∗ n, which, in turn, is at
+most 5 for n < 265536. Thus a gap of exp(α(n)) is a constant factor gap for all practical
+purposes. However, we argue that Question 1.1 is important from a qualitative perspective.
+Indeed, there are numerous breakthrough works whose “only goal” was to shave offfactors
+that grow as slowly as inverse-Ackermann type functions. For example, for the Union-Find
+data structure, efforts to achieve a linear time algorithm led to a lower bound showing that
+inverse-Ackermann function dependence is necessary [25], matching Tarjan’s cornerstone
+upper bound [54]. Another prime example is in the context of the MST problem, where the
+inverse-Ackermann function dependence was shaved off from the upper bound of [15] to achieve
+a linear time algorithm by means of randomization [33] or under certain assumptions [24]; and
+it remains a major question whether there exists a linear time deterministic comparison-based
+MST algorithm. Yet another example is in the context of Davenport-Schinzel sequences,
+whose study involves optimizing inverse-Ackermann style functions – including the functions
+α(n) and αk(n) – has led to important advances in discrete and computational Geometry.
+Indeed, Davenport and Schinzel [29] gave sharp bounds on sequences of order 1 and 2, namely
+λ1(n) = n and λ2(n) = 2n − 1, and since then numerous applications of the sequences
+have been found, such as to geometric containment problems, computing shortest paths,
+and convex hulls. Achieving a tight bound for order-3 sequences spanned a long line of
+p
+work [29, 22, 30, 43], and it is now understood that λ3(s) = 2nα(n) + O(n
+α(n)), i.e., the
+asymptotic behavior is known up to the leading constant. The case for k ≥ 4 also spanned
+much work [22, 30, 49, 50, 3, 43, 45] and was settled up to leading constants in front of α(n)
+in the exponent, i.e., λ4(n) = Θ(n2α(n)), λ5(n) = Θ(nα(n)2α(n)), λ6(n) = 2(1+o(1))αt(n)/t!.
+We stress that in this work we are not merely shaving offan inverse-Ackermann function
+dependence slack from a previous upper bound (that of [38]) – we shave offsuch a slack to
+achieve a tight bound. This is a rare example where such a tiny slack is shaved to achieve
+optimality, and we believe that it is a significant evidence for the importance of our result,
+especially in light of our technical contribution.
+1.1.2.2
+A robust lower bound?
+All previous lower bounds [58, 4, 13, 38] apply to very specific line metrics: either to the
+uniform line metric [58, 4, 38] or to one that is derived from hierarchically well-separated
+trees (HSTs) and is very far from being uniform [13].
+A natural question is whether one can improve the longstanding construction of Euclidean
+(1 + ϵ)-spanners by Arya et al. [6] for “typical” point sets, which arise in real-life applications
+– such as random points in low-dimensional spaces. While random point sets are important
+from a practical perspective, none of the previous lower bounds [58, 4, 13, 38] precludes the
+existence of improved spanner constructions for such point sets.
+▶ Question 1.2. Can one improve the k versus O(nαk(n)) longstanding upper bound by
+Arya et al. [6] for random point sets in constant-dimensional Euclidean space?
+1.2
+Our Contribution
+1.2.1
+The basic lower bound (settling Question 1.1 in the affirmative)
+We prove that any (1 + ϵ)-spanner for the uniform line metric with diameter k has Ω(nαk(n))
+edges, for any k. We first prove the following general statement, which applies to subspaces
+of the uniform line metrics of any density.
+▶ Theorem 1. Let P be a set of p points in the interval [0, L] such that every unit sub-interval
+[i, i + 1] for integer i, 1 ≤ i ≤ L − 1 contains at most 1 point of P. For any ϵ ∈ [0, 1/4] and
+integer k ≥ 1, any (1 + ϵ)-spanner with diameter k for P contains Ω
+␀
+(p2/L)αk(p)
+␁
+edges.
+For technical reasons we prove a more general lower bound, stated in Lemmas 12, 14,
+and 16, which applies to Steiner spanners, namely, spanners that may contain additional
+Steiner points. The following direct corollary of Theorem 1 improves the previous lower
+bound by Le et al. [38] by a factor of 2Ω(k), and it settles Question 1.1 in the affirmative.
+▶ Corollary 2 (The longstanding upper bound is tight for all k). Let P = {0, 1, . . . , n − 1} be
+the set of n points on the uniform line metric contained on interval [0, n). For any ϵ ∈ [0, 1/4]
+and integer k ≥ 1, any (1 + ϵ)-spanner with diameter k for P contains Ω(nαk(n)) edges.
+1.2.2
+A robust lower bound (settling Question 1.2 in the negative)
+Our lower bound of Theorem 1 applies to subspaces of the uniform line metric. We first
+demonstrate that this lower bound can be naturally extended to obtain analogs for constant
+dimensions. Second, we show that this lower bound carries over for random point sets in
+spaces of constant dimension, thereby settling Question 1.2 in the negative. We note that
+our approach seamlessly extends to higher constant dimensions.
+The constant-dimensional hypercube and grid
+The proof of the following theorem is omitted from this version due to space constraints.
+▶ Theorem 3. Let P be a set of p points in the hypercube [0, L]d for a constant d ≥ 2 and
+some integer L ≥ 0 such that every unit hypercube with integer vertices in [0, L]d contains at
+most one point of P. For any ϵ ∈ [0, 1/4] and any integer k ≥ 1, any (1 + ϵ)-spanner with
+␀
+(pd/Ld)αk(pd)
+␁
+diameter k for P contains Ω
+edges.
+Thus for d = 2 and d = 3, we get lower bounds Ω((p2/L2)αk(p2)) and Ω((p3/L3)αk(p3)).
+▶ Corollary 4. Let P be the set of nd points on the d-dimensional grid [0, n)d, for a constant
+d ≥ 2. Then, for any ϵ ∈ [0, 1/4] and any integer k ≥ 1, any (1 + ϵ)-spanner with diameter k
+ndαk(nd)
+for P contains Ω
+␀
+␁
+edges.
+Random point sets in the d-dimensional hypercube
+We omit the proof of the following theorem from this version due to space constraints.
+▶ Theorem 5. Let P be a set of n points sampled uniformly at random on the hypercube
+[0, 1]d for any constant d ≥ 1. For any ϵ ∈ [0, 1/4], and any integer k ≥ 1, any (1+ϵ)-spanner
+with diameter k for P contains Ω(nαk(n)) edges.
+Remark.
+Theorem 5 applies to d = 1 as well, i.e., random points on the unit interval [0, 1].
+1.2.3
+A concave inverse-Ackermann function
+Our technique for proving Theorem 1 requires a significantly deeper understanding of inverse-
+Ackermann style functions than used in previous works [58, 4, 13, 38]. A key technical
+contribution in our work is an explicit construction of continuous versions of these functions.
+To our knowledge, this work is the first to introduce such functions for αk(n) for k > 4. We
+then show that these functions are concave, which allows us to apply Jensen’s inequality in
+our inductive proof, leading to a lower bound that is not only optimal for all values of k,
+but is also more robust, and in particular precludes the existence of better constructions for
+random point sets.
+▶ Theorem 6. Fix an arbitrary constant
+1
+1
+10000 ≤ ∆ ≤
+256 . There exists a family of functions
+{fk(x) : k ≥ 2, k ∈ Z} such that each fk : R+ → R+ is twice differentiable in (0, +∞) and:
+1. For x > 1, f2(x) = log x; f3(x) = log log x; and fk(x) = ∆+ fk(fk−2(x)) for every k ≥ 4.
+2. For all x ∈ R≥1 and k ≥ 4, function x2fk(x) is convex.
+3. For all x ∈ R≥0 and k ≥ 4, it holds that fk(x) ≥ ∆
+5 αk(⌈x⌉) − 1.
+4. For all x ∈ R≥0 and k ≥ 2, it holds that fk(⌈x⌉) ≤ αk(⌈x⌉).
+j
+k
+␐
+␑
+5. For all k ≥ 2, k ∈ Z and x ≥ 200, x ∈ R, it holds that 2
+2⌊x/fk(x)⌋
+x
+fk
+≥ x/2.
+fk(x)
+4
+Items 3 and 4 of Theorem 6 imply that fk(n) = Θ(αk(n)). Item 2 is a key property of
+our function fk(x), which does not hold for its discrete counterpart αk(n).

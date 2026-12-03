@@ -1,0 +1,73 @@
+Introduction
+The National Institute of Standards and Technology (NIST) published the ﬁrst
+set of Post-Quantum Cryptographic (PQC) standards in August 2024 [34,33,35].
+Three of the four selected cryptographic schemes are based on hard lattice prob-
+lems. To diversify their portfolio and avoid the dependency on a single hard
+problem, NIST announced another process [31] to standardize additional post-
+quantum Digital Signature (DS) schemes. The submitted schemes are designed
+from various hard problems, such as code-based, hash-based, and multivariate
+quadratic (MQ) system-based cryptography. Recently, NIST announced that 14
+out of 40 initial candidates advanced to the second round [32]. Among the se-
+lected submissions, four signatures are from MQ-based cryptography and use
+the hash-and-sign paradigm. These schemes mainly rely on the computational
+hardness of solving multivariate quadratic systems, a problem known to be NP-
+complete [27]. The Unbalanced Oil and Vinegar (UOV) signature scheme is one
+of the oldest and well studied multivariate construction [28].
+Gaussian Elimination (GE) is a key component of the signing procedure in many
+of the schemes selected for the second round of NIST PQC DS on-ramp [32],
+used for ﬁnding the unique solution of a system of linear equations. All MQ-
+based signature schemes, such as (i) UOV [8], (ii) MAYO [7], (iii) SNOVA [41],
+(iv) QR-UOV [20], (v) MQ-Sign [39], (vi) PROV [23], (vii) VOX [13], (viii)
+TUOV [19], (ix) VDOO [21], and (x) IPRainbow [9] rely on GE during signing.
+Recently it has also been used in some code-based (CB) signature schemes such
+as Wave [2]. As the secret key is used during the signing and the GE procedure,
+it is a potential target for side-channel attacks.
+Side-Channel Analysis (SCA) attacks can have severe impacts on cryptographic
+implementations, and post-quantum schemes are equally vulnerable [40,26,24].
+SCA attacks extract secret data of the mathematically secure cryptographic al-
+gorithm from the cryptographic device by observing the computation and its
+physical behavior. Such attacks can be prevented by ensuring that any compu-
+tation in the cryptographic algorithm is independent of any secret variables.
+Masking [10] is a provably secure widely used countermeasure of such attacks
+[38,18,29]. Various SCAs have been demonstrated on the UOV-based signature
+schemes in the literature [1,42,36]. However, there is almost no research on coun-
+termeasures for MQ and CB digital signature schemes, including UOV, to pre-
+vent potential SCAs. Even more so, no specialized gadgets for the GE operation,
+a critical and costly component during signing, have been proposed.
+Contributions. We propose ﬁrst- and higher-order masked algorithms for solv-
+ing a system of linear equations using (masked) Gaussian elimination with back
+substitution (SecRowEch & SecBackSub), a critical component in MQ and CB
+signature schemes. We formally prove their security in the t-probing model
+and analyze the complexity. Our techniques and implementations are highly
+parametrizable and can be extended to other schemes that rely on GE to solve
+2
+a system of linear equations. We propose masked gadgets for the following sub-
+operations in Section 3:
+– For eﬃciently solving the linear system, it needs to be in row-echelon form.
+We propose masked gadgets for making the pivot element non-zero, by se-
+curely adding diﬀerent rows to the pivot-row if it is zero. The conditional
+addition does not reveal the pivot element itself by relying on a secure non-
+zero check.
+– Subsequently, the pivot coeﬃcient needs to be reduced to value one. As di-
+rectly computing its inverse would require unmasking the pivot element, our
+approach is based on switching masking representations for computing its
+multiplicative inverse. Our approach is eﬃcient as it exploits the multiplica-
+tive masking representation for share-wise multiplication.
+– Finally, we devise an eﬃcient masked gadget for back substituting the linear
+equations. We propose unmasking the ﬁnal output early and partitioned to
+minimize the amount of masked operations. Intuitively, an output variable is
+unmasked once it is computed and its public representation used to compute
+other output variables.
+We formally prove the t-order security of all proposed (sub-)gadgets in the t-
+probing model. We apply our techniques on several promising, UOV-based DS
+schemes (UOV, MAYO, SNOVA, QR-UOV & MQ-Sign) and compare their oper-
+ation and randomness cost for masking the GE with back substitution, at ﬁrst-,
+second-, and third-order. We analyze and show how their parameter choices
+impact the cost of masking the GE operation in Table 2 (see Section 4). We
+provide an arbitrary-order masked implementation (Arm M4 C code4) of our
+masked GE and evaluate the performance of our methods for UOV parameters
+on an Arm Cortex-M4 processor. Our ﬁrst-order masked implementations of GE
+show an overhead of factor 15.1×, 15.2×, and 15.4× compared to the unmasked
+GE for UOV-I, UOV-III, and UOV-V, respectively. The most expensive steps
+for masking GE are ensuring the pivot element is non-zero and the full reduction
+to row-echelon form (see Section 5).

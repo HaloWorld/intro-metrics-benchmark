@@ -1,0 +1,104 @@
+I. INTRODUCTION
+Large-scale computing clusters need to facilitate a diverse
+mixture of workloads with varying resource demands. More
+memory- and data-intensive workloads, such as deep learning
+and graph processing applications [1], [2], are using clusters
+to fulfill their high computing needs. However, recent studies
+show that clusters with large node-level memory resources can
+result in significant resource under-utilization [3]–[7]. More-
+over, memory is becoming an increasingly important compo-
+nent of the total ownership cost and thus equipping compute
+nodes with large DRAM may become prohibitively expensive.
+Systems like pre-exascale CORAL systems [8] use node-
+local NVMe SSD to augment DRAM capacity and enable
+memory- and data-intensive applications in a cost-effective
+way. However, such solutions are dependent on the underlying
+infrastructure. Alternative solutions [4], [5] leverage network-
+attached nodes to provision memory resources when compute
+Lawrence Livermore National Laboratory
+Livermore, USA
+gokhale2@llnl.gov
+Ivy Peng
+KTH Royal Institute of Technology
+Stockholm, Sweden
+ivybopeng@kth.se
+nodes need to support memory-intensive applications, resulting
+in disaggregated memory and compute.
+The recent development in fast interconnects, including
+cache-coherent Compute Express Link (CXL) protocol and
+RDMA-enabled networking, enables rack-scale memory dis-
+aggregation [9]–[12] as a cost-effective and scalable solution
+by provisioning memory resources on-demand. In a disag-
+gregated design, as exemplified in Figure 1, the compute
+nodes are equipped with moderate memory capacity, which
+can be further augmented by network-attached memory nodes
+when needed. Thus, the ownership cost can be kept low
+compared to systems composed of large-memory compute
+nodes. Since multiple compute nodes can share memory nodes,
+the overall resource utilization is also improved. Addition-
+ally, compute nodes and memory nodes may be upgraded
+independently. Existing software solutions [9], [10], [13] for
+enabling disaggregated memory, either via OS-based solutions
+or domain-specific programming approaches, need specific
+memory management tasks. These tasks run on compute nodes
+to manage and optimize data movement between compute
+nodes and network-attached memory.
+In this work, we explore off-path general programmable
+SmartNIC to offload these memory management tasks for
+enabling disaggregated memory. We propose a runtime library
+called SODA (SmartNIC-Offloaded DisAggregated memory).
+SODA is implemented atop Nvidia’s BlueField DPU, for
+coordinating and pipelining data movement between compute
+nodes and memory nodes. Off-path SmartNIC [14], as illus-
+trated in DPU in Figure 1, refers to a separate set of cores
+and memory packed into a system-on-chip (SoC) attached to
+the network interface card (NIC) via a PCIe switch. Thus,
+the SoC can send and receive packets independently from
+the main host CPU, without intervening the OS. Therefore,
+some host-side tasks for managing data movement between
+the compute and memory nodes, may be offloaded onto the
+off-path SoC. As compute and memory on SmartNIC SoC
+are more power efficient and cost-effective than high-end host
+processors, offloading tasks onto SmartNIC SoC can save
+resources on the host for resource-demanding computational
+tasks.
+We design SODA to enable memory-intensive applications
+on memory-limited nodes by augmenting memory from fabric-
+attached memory (FAM). SODA provides simple allocation
+APIs for selecting and transforming memory objects in an ex-
+isting application into FAM-backed memory objects with min-
+imal modifications. Memory accesses to these FAM-backed
+memory objects are transparently translated into network re-
+quests and sent to the memory node. As a runtime solution, the
+application can have explicit control over FAM-backed mem-
+ory objects, unlike OS-level solutions. For instance, it supports
+applications to specify the amount of memory resources to be
+backed from the host and FAM, respectively. Moreover, SODA
+supports transparently offloading memory management tasks
+onto off-path SmartNICs when available.
+At a high level, SODA consists of three components that re-
+side on the host, the DPU (attached to off-path SmartNIC), and
+the memory node, respectively. Internally, the DPU component
+coordinates, merges, and pipelines data transfers between
+the compute node and memory node. Multiple independent
+processes on one compute node can share the SODA service
+on DPU to improve resource utilization. Furthermore, SODA
+supports two data caching schemes on the DPU to adapt to
+application characteristics to reduce data movement over the
+network. We evaluated SODA in five graph applications on
+real-world graph datasets. SODA achieves up to 7.9x speedup
+compared to node-local NVMe and up to 42% reduction in
+network traffic at similar or faster performance compared to
+non-offloading solutions. We summarize our contributions in
+this work as follows.
+• We describe the SODA design for enabling network-
+attached memory and offloading tasks onto off-path Smart-
+NIC.
+• We leverage characterization and analytical modeling to
+guide NUMA-awareness and caching optimizations.
+• We provide a prototype implementation on the Nvidia
+BlueField DPU and RDMA Verbs API.
+• We evaluate SODA in five graph applications on real-world
+graphs in single-and multi-process scenarios.
+• SODA achieves up to 7.9x speedup compared to node-local
+SSD and up to 42% reduction in network traffic.

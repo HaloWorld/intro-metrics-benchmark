@@ -1,0 +1,81 @@
+INTRODUCTION
+Metric learning endeavors to construct an embedded representation
+of the data, ensuring that similar pairs remain proximate while dis-
+similar pairs are distanced from each other within the embedding
+space [18, 23, 34, 35]. Metric learning serves as a cornerstone in
+various domains, such as image retrieval and clustering [20, 35],
+cross-modal learning [24], person re-identification [11]. In practice,
+as the objective of metric learning methods is to establish an embed-
+ding space where similar samples are drawn closer together while
+dissimilar samples are distinctly separated, it has been applied in
+AV-CMR task [40], by refining the similarity among data samples
+to enhance the efficacy of retrieval across different modalities.
+Recent works [13, 18] on metric learning always incorporate
+deep learning approaches to leverage their capability of learning
+robust feature representations. As such deep learning-based met-
+ric learning approaches [13] often require large amounts of data
+to proficiently acquire intricate feature representations, the imbal-
+anced distribution of similar and dissimilar data pairs in the massive
+training dataset leads to suboptimal results of metric learning. Ex-
+isting works [17, 21, 30, 45] aim to generate synthetic hard negative
+samples where dissimilar data points are mistakenly identified, by
+employing adversarial learning [21, 45] and linear interpolation [17]
+or non-linear interpolation [30], which captures the potential of
+numerous easy negatives. However, these works face challenges
+in controlling the number of insertion points to obtain optimal
+models and often overlook the need to identify robust anchors to
+fully capture the positive and negative distribution to refine the
+embedding space. Overall, the scarcity of training data points will
+raise the problem of missing embeddings in existing methods. This
+problem leads to suboptimal learning of the embedding space and
+compromises the quality of sample representation, including posi-
+tive and negative samples, consequently impairing the performance
+of deep metric learning.
+Figure 1: This diagram illustrates the role of the anchor-
+aware (AA) proxy in deep metric learning. Missing embed-
+dings due to a lack of training data points leads to suboptimal
+learning of the embedding space. We introduce an AA proxy
+derived from the correlation graph for each embedding, fa-
+cilitating the migration toward optimal embedding space
+learning.
+To address the issue, we propose an innovative Anchor-aware
+Deep Metric Learning (AADML) method to uncover the intrinsic
+correlations among existing data points and compensate for the
+incomplete learning of the embedding space due to insufficient
+data points, as illustrated in Fig. 1. Our approach comprises three
+fundamental components: (1) as the manifold signifies the foun-
+dational structure and relationships within the data, we construct
+a correlation graph within each modality to facilitate the adept
+capture of the innate manifold structure. (2) To effectively capture
+correlations among similar samples and comprehensively consider
+each sample’s contribution to the embedding space learning pro-
+cess, we leverage manifold pairs from the correlation graph across
+modalities using an attention-driven mechanism. For example, if
+we select an audio sample as an anchor point and identity the 𝐾
+nearest audio samples relative to the anchor from the correlation
+graph, we create 𝑘 tuples as inputs of an attention-driven model
+to generate an anchor-aware (AA) proxy for the anchor. (3) Lever-
+aging AA proxies due to their ability to directly capture nuanced
+dependencies among similar pairs while indirectly mitigating the
+interference of dissimilar pairs, we employ these AA scores as sam-
+ple proxies to calculate relative distances within a metric learning
+framework.
+To validate the effectiveness of the proposed AADML approach,
+extensive experiments are conducted on two cross-validated audio-
+visual benchmark datasets. These datasets encompass annotation
+labels present in both audio and visual modalities and offer a com-
+prehensive evaluation setup. Experimental results exhibit the supe-
+riority of our anchor-aware approach, achieving substantial perfor-
+mance enhancements, and outperforming state-of-the-art models
+in AV-CMR tasks by 3.0% on large dataset VEGAS and by 45.6%
+on small dataset AVE in terms of mean average precision (MAP),
+respectively. Additionally, we demonstrate the applicability of the
+AA proxy across various metric learning methods, resulting in per-
+formance surpassing existing state-of-the-art losses in AV-CMR
+tasks.
+The remainder of this paper unfolds as follows: Section 2 pro-
+vides an overview of related works. Section 3 elaborates on the
+proposed Anchor-Aware Deep Metric Learning (AADML) approach
+and Section 4 outlines the experimental setup and results. Lastly,
+in Section 6, we summarize our work and discuss potential future
+directions in the AV-CMR task.

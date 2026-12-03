@@ -1,0 +1,63 @@
+Introduction
+The rise of large language models (LLMs) in machine learn-
+ing has increased demand for high-quality digital text. In
+particular, models like GPT-4, Llama 3, and Gemini require
+enormous amounts of diverse training data (Achiam et al.
+2023; Dubey et al. 2024; Team et al. 2023). Consequently,
+the the contents of this training data has been scrutinized
+both in academic research (Dodge et al. 2021; Bandy and
+Vincent 2021; Birhane, Prabhu, and Kahembwe 2021) and
+the popular press (Queen 2023; Seetharaman 2024).
+Often these LLM training datasets do not collect text di-
+rectly from the web, but rather filter and re-combine exist-
+ing data sources such as Common Crawl. However, beyond
+high-level model performance, the actual effect of the many
+filters, re-combinations, and refinements applied to these
+datasets remains an open question. Empirical evidence has
+demonstrated ample opportunities for bias to arise in large
+text corpora, intentionally or not (Gururangan et al. 2022),
+as training data tends to lack documentation and presents ho-
+mogeneous, biased perspectives (Bender et al. 2021). When
+open-source datasets simply recombine an already biased
+dataset toward some measure of LLM data quality, without
+considering aspects like homogeneity, diversity, or factual-
+ity, they risk recreating biases and other issues in their train-
+ing data.
+To understand these potential biases and enable system-
+atic investigation of training data composition, researchers
+need tools and frameworks for analyzing large-scale text
+collections. Currently, dataset documentation often focuses
+on technical metrics and high-level statistics, leaving impor-
+tant questions about content characteristics, source diversity,
+and representativeness unexplored. This gap is particularly
+notable given growing concerns about consent and repre-
+sentation in training data (Longpre et al. 2024a), alongside
+questions about how filtering and quality metrics affect the
+diversity of perspectives included.
+This paper presents a framework and collection of
+datasets for investigating the composition of LLM training
+data, with a particular focus on understanding how filtering
+and recombination affect content representation. We first de-
+velop a pipeline to collect aggregate data about the domains
+present in 96 Common Crawl snapshots. These snapshots
+overlap with the data collection window leveraged by a num-
+ber of popular LLM training datasets derived from Common
+Crawl, thus allowing researchers to directly analyze how fil-
+tering decisions affect dataset compositions. We also col-
+lect and compile URL information from three major LLM
+datasets, in a consistent format, as a resource for conducting
+comparison analyses in practice. Finally, we demonstrate a
+potential application of these datasets, with an examination
+of New York Times articles included in C4 and correspond-
+ing Common Crawl data.
+These datasets provide a foundation for systematic inves-
+tigation of LLM training data composition. The combina-
+tion of longitudinal Common Crawl domain data and stan-
+dardized URL information from major LLM datasets en-
+ables researchers to analyze filtering effects, track source
+inclusion patterns, and examine how different approaches
+to dataset curation affect content representation. By mak-
+ing these resources publicly available in a consistent, doc-
+umented format, we aim to facilitate broader research into
+training data composition and support more transparent ap-
+proaches to dataset development.

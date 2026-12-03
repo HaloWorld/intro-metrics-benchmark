@@ -1,0 +1,40 @@
+Introduction
+Branching bisimulation relates behaviourally equivalent states in labelled transition systems
+that represent behaviour [4]. It takes internal or invisible steps τ into account and preserves
+the branching structure of processes. It is slightly finer than weak bisimulation [11].
+Almost immediately after the discovery of branching bisimulation a decently efficient
+O(mn)-algorithm (where m is the number of transitions and n is the number of states) became
+available [7]. This was a great asset not only because it allowed to decide quickly whether
+states were branching bisimilar, but also because it could be used as an efficient preprocessing
+step for many other behaviour equivalences that take internal steps into account.
+A major improvement was the development of an O(m log n) algorithm [8, 5], working on
+Kripke structures, which can be regarded as labelled transition systems where all transitions
+are labelled with τ, as, at the time, it was not clear how to efficiently deal with multiple
+transition labels. This algorithm could be applied to arbitrary labelled transition systems
+by translating them to Kripke structures where one extra state was introduced for every
+transition in the original transition system [1]. As the number of transitions is generally
+much larger than the number of states, this is costly, both in time and space.
+Following [14], where it was proposed to use equivalence classes of transitions to avoid
+redoing work that has already been done, a new algorithm was developed that works directly
+on labelled transition systems [10]. By avoiding the costly translation to Kripke structures,
+this algorithm was 40% faster than the best algorithm known until then.
+© Jan Friso Groote and David N. Jansen;
+licensed under Creative Commons License CC-BY 4.0
+36th International Conference on Concurrency Theory (CONCUR 2025).
+Editors: Patricia Bouyer and Jaco van de Pol; Article No. 18; pp. 18:1–18:16
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+However, the use of equivalence classes of transitions feels unpleasant, given that there
+are in general far more transitions than states. So, the purpose of this paper is to design an
+algorithm that avoids partitioning transitions. The essential step that enables us to do so is
+the efficient grouping of transitions with the same transition label. Instead of the complex
+trickery used in previous algorithms, we employ a very natural and elegant four-way split of
+blocks, which is an extension of the three-way split used in the classical algorithm for strong
+bisimulation on Kripke structures by Paige and Tarjan [12, 2]. The fourth block collects the
+infamous “new bottom states”, that invalidate the stability invariant, allowing us to isolate
+the work to repair this invariant, avoiding much of the complexity of earlier algorithms.
+The result is a new algorithm that is not only simpler and more elegant, but also faster
+and more memory-efficient than all its predecessors, although it has the same O(m log n)
+time complexity – here we assume that the number of action labels is smaller than the
+number of transitions. Especially on large transition systems with many transitions a 40%
+reduction in memory usage and a fourfold reduction in time appears to be possible.

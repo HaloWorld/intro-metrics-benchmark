@@ -1,0 +1,43 @@
+INTRODUCTION
+Scholars have long argued for the importance of considering task in-
+formation in information retrieval (IR) for truly helping people with
+complex, unexpressed, or unclear needs [17, 45]. Over the decades,
+the concept of task has been studied by many researchers who
+have produced notable theoretical and practical outcomes. Several
+attempts have been made to understand search tasks, characterize
+and extract them, and use task knowledge to better provide support
+in search and recommendation applications. There are several small
+and practical successes along the way, including search services
+incorporating spatial and temporal information in understanding or
+expanding a query, as well as using the current context and history
+activity to provide contextual recommendations. However, these
+efforts can be limiting at best and harmful at worst as they fail to
+regard user intents or goals as a way to model the ongoing task.
+Can we meaningfully connect operationalization of search to
+conceptualization of task (take search to task)? How do we create
+a framing device with tasks with the explicit purpose of applying
+it to various IR applications? What do we gain (and lose) if we are
+successful with this? These are some of the core questions that trig-
+gered our investigations – some theoretical, some empirical, and
+others simply thought experiments – resulting in this perspective
+paper. Thus, the purpose of this perspective paper is to shine the
+light, once again, on this very important area of IR and provide a
+new foundation built with current understanding and future pos-
+sibilities that include emerging domains of conversational agents,
+multi-device search, and proactive recommenders to guide users to
+complete their tasks step by step.
+The remainder of the paper is organized as follows. The next
+section reviews some of the most important and transformative
+research on tasks in IR over the last few decades. We also list several
+recent events and activities to demonstrate the importance of this
+area and emphasize the scholarly interest. In Section 3, we present
+a framing device to think through possibilities and challenges for
+capturing task-related information in IR. Section 4 extends this by
+providing paths and perspectives as we move forward, specifically
+focusing on task representation and using such representations in
+IR applications. Some of such applications that are taking shape
+now and are important in the future of IR are outlined in Section 5.
+In Section 6, we briefly discuss methods and metrics for evaluating
+task-based applications. Finally, we conclude in Section 7 with our
+thoughts on task futures, along with a discussion of ethical consid-
+erations regarding using tasks in search and other applications.

@@ -1,0 +1,60 @@
+Introduction
+In the current digital age, social media serves as
+a significant medium for expressing public opin-
+ions, emotions, and evaluations regarding products,
+services, and public figures. YouTube, as one of
+the most popular platforms, generates a continuous
+stream of user comments, providing a rich and real-
+time data source for opinion mining and sentiment
+analysis. The task addressed in this study involves
+the extraction of EAOS (Entity – Aspect – Opinion
+– Sentiment) structures from Vietnamese YouTube
+comments, with the goal of identifying the men-
+tioned subject, the specific aspect being discussed,
+the expressed opinion, and the corresponding sen-
+timent. To the best of our knowledge, this is the
+first work to address a unified multi-task frame-
+work for Vietnamese social media content, jointly
+extracting entities, aspect categories, opinion spans,
+and sentiment, rather than focusing on a single task
+as in prior studies such as sentiment analysis or
+aspect-based sentiment analysis.
+The EAOS framework includes four core com-
+ponents: Entity, which refers to the object being
+mentioned (such as an artist, program, or product);
+Aspect, which denotes the aspect or topic associ-
+ated with the entity (such as appearance, person-
+ality, or expertise); Opinion, which is the textual
+phrase reflecting the user’s judgment; and Senti-
+ment, which captures the polarity of the opinion
+(positive, negative, or neutral). The task requires
+models to detect and correctly associate these el-
+ements within each comment, considering that a
+single sentence may contain multiple EAOS tuples
+or express components in implicit ways.
+Unlike conventional sentiment analysis ap-
+proaches that focus on classifying the sentiment
+of entire sentences, the EAOS task demands a
+more fine-grained understanding of sentence se-
+mantics and structure. Additionally, the real-time
+and large-scale nature of YouTube comments intro-
+duces the need for a system capable of processing
+data instantly as it is posted. To meet both the ac-
+curacy and scalability requirements, our proposed
+EAOS extraction system integrates deep learning
+techniques with Apache Spark Streaming, enabling
+large-scale, real-time processing of social media
+data. This architecture allows the trained models
+to detect entities, aspects, opinions, and sentiments
+in newly submitted comments without delay.
+Designed for applications in social media mon-
+itoring and decision support, the system not only
+captures general public sentiment but also provides
+detailed insights into specific aspects of interest.
+By combining a pioneering multi-task approach, a
+manually annotated EAOS dataset for Vietnamese,
+and a scalable streaming-based deployment, this
+work lays the foundation for practical, real-time
+EAOS extraction from Vietnamese-language so-
+cial media and contributes to advancing semantic
+understanding technologies in this domain.

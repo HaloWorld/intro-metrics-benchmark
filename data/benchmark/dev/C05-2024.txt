@@ -1,0 +1,117 @@
+Introduction
+The importance of entity search has grown significantly in various information
+access domains, where users seek to find information on specific entities such as
+individuals, organizations, and places and their associated attributes [24, 16, 25].
+Research suggests that more than 40% of web search queries revolve around en-
+tities, prompting search engines to rely on knowledge graphs to provide relevant
+and reliable responses [5, 36, 44, 15]. Entity search finds applications in diverse
+areas, including vertical search, which may only display a limited number of
+entities due to space constraints on the screen; enterprise search, focusing on
+entities within a specific organization; and social networks, emphasizing on the
+relationships between people [26, 6], among others. The task of entity search is
+defined as retrieving a ranked list of entities from a knowledge graph, such as
+Wikipedia, in response to an input keyword query. The entity search task dif-
+ferentiates itself from the more traditional ad hoc retrieval task by capitalizing
+on additional knowledge graph semantics such as relations, types, and attributes
+[22, 57, 51, 35, 52].
+The entity search task has witnessed a growing range of methods including
+traditional bag-of-word-based approaches to more complex methods that incor-
+porate neural embeddings, anchor texts, structural components of Wikipedia,
+and associated categories, to name a few [24, 16, 57, 12, 8, 56, 26]. While there
+has been significant research focused on improving method performance on this
+task [28, 29, 20], the development of large-scale frameworks consisting of query
+collections and resources has not kept up the pace. One of the main reasons for
+this relates to the time and resource-intensive nature of identifying and main-
+taining a comprehensive set of user queries and their relevant entities. As recent
+advances in ad hoc retrieval and the experience with the MS MARCO dataset
+show, neural methods are data-hungry and are often effective when trained on
+large relevance judgement collections [42]. However, the scarcity of such resources
+makes it challenging to develop and benchmark strong and generalizable entity
+search models [42, 34, 3].
+From among the available resources curated specifically for the entity search
+task, TREC Complex Answer Retrieval (CAR)1 stands out in terms of its
+size and coverage [18, 17]. TREC CAR was designed initially for the complex
+question-answering task that involves retrieving a ranked list of relevant entities
+and their supporting passages for each section of a given complex topic query. To
+create the TREC CAR dataset, topics, outlines, and paragraphs were extracted
+from the English version of Wikipedia. In addition to the manual ground truth,
+automatic ground truths were also curated in the CAR collection. The auto-
+matic ground truth is released for all training sets and is determined by whether
+a paragraph is contained within the page/section, making it relevant, or if it is
+not contained, making it non-relevant. The ground truth is provided at three lev-
+els of granularity: paragraph contained in the section (hierarchical), paragraph
+contained in section hierarchy below the top-level section (top-level), and para-
+graph contained anywhere in the page (article). While the TREC CAR collection
+constitutes a valuable resource for the community, it is not designed to include
+real-world user queries. Given the nature of the CAR task, the queries in this
+collection are section titles from Wikipedia pages; therefore, these queries are
+not considered to be real-world user-generated queries and differ substantially
+in characteristics from real user queries.
+There are however other available entity search datasets that have user-
+generated queries and manually-labelled ground truths such as the DBpedia-
+Entity (v1 and v2)2 dataset, which is a widely recognized and standard test
+collection for evaluating entity search methods [27, 7]. The purpose of this test
+collection is to assess the performance of retrieval systems in generating ranked
+lists of entities in response to user queries expressed in free text. The limita-
+tion of the two versions of DBpedia-Entity is that they only include 485 and
+467 queries from INEX, QALD, SemSearch and TREC Entity benchmarks, re-
+spectively. The low number of queries prevents researchers from training deep
+learning models for this task.
+1 https://trec-car.cs.unh.edu/
+2 https://github.com/iai-group/DBpedia-Entity
+In this paper, our main focus is to propose a large-scale publicly accessible
+framework, called LaQuE (pronounced as l´𝜖jk - layk), along with supporting
+code and dataset for entity search. LaQuE is based on an intuitive idea that
+helps with the automated generation of a large-scale dataset for entity search
+with two important characteristics: (1) LaQuE includes real-user queries; and,
+(2) LaQuE is large-scale such that neural methods can be trained and tested on
+it.
+In order to enable these two main characteristics, we propose and implement
+an intuitive idea to leverage the Open Resource for Click Analysis in Search (OR-
+CAS) dataset. ORCAS is a large-scale click-based resource curated for the TREC
+Deep Learning Track. The extensive set of queries within ORCAS has already
+facilitated research in various areas of information retrieval (IR) and natural
+language processing (NLP), including query autocompletion and web mining [1,
+40, 41, 13, 21]. We intuitively propose that the clickthrough data between user
+queries and their corresponding relevant web documents in the ORCAS dataset
+can be considered to be a form of pseudo-relevance feedback. On this basis, we
+establish specific criteria for filtering queries from the ORCAS dataset by only
+considering those queries whose relevant clicked web pages refer to links point-
+ing to Wikipedia entities. This way, we identify the subset of queries from the
+ORCAS dataset where the users have determined the relevant document to be
+a Wikipedia entity. This subset of queries are those that require the retrieval of
+an entity to be satisfied.
+On the basis of this idea, we incorporate such queries and their relevant
+clicked entities within LaQuE and offer supporting methods and code to work
+with the query collection. LaQuE delivers over 2 million pairs of queries and
+clicked Wikipedia entities. To facilitate training neural models, LaQuE offers
+separate standard train, test and development sets. Furthermore, for bench-
+marking purposes, LaQuE offers implementation for state-of-the-art first-stage
+retrievers, ranging from traditional bag-of-words-based retrievers to more com-
+plex pre-trained neural models in order to offer out-of-the-box strong baselines.
+In this paper, we empirically illustrate that training on datasets intended for
+other tasks, such as ad hoc retrieval, is not as effective as training neural models
+on the collection offered through the LaQue framework when it comes to the task
+of entity retrieval. In addition, we report on our detailed investigative studies
+on different cuts of queries offered through LaQuE. We categorize queries based
+on popularity, and difficulty. LaQuE offers information on entity popularity by
+collecting page views of the relevant entities on Wikipedia (number of times
+the relevant entity page was viewed on Wikipedia) and categorizes them based
+on the number of views they received. Based on LaQuE, and in this paper, we
+investigate whether popular entities are easier to retrieve and whether language
+models have an inherent bias towards more popular entities rather than rare
+ones. Finally, inspired by previous work [2, 10, 19, 4], LaQuE offers an additional
+categorization of entities based on their difficulty. This categorization encourages
+the research community to not only focus on improving overall performance but
+also specifically tackle more challenging queries [2].
+Fig. 1: Overview of the LaQuE Framework.
+Licensing: In compliance with open data principles and to facilitate trans-
+parent and accessible research, we have made the LaQuE framework openly
+available on Zenodo. It has been assigned a Digital Object Identifier (DOI) for
+easy identification and citation, ensuring its long-term accessibility and proper
+attribution. We have chosen to license it under the Creative Commons license,
+which allows for broad use and redistribution, provided proper attribution is
+given. The dataset is released under anonymity given this stage of peer-review.
+As such, the authors’ identities are not disclosed at this time. Researchers in-
+terested in accessing and utilizing LaQuE at this time can access it through the
+anonymized link: https://anonymous.4open.science/r/LaQuE-0CDD/.

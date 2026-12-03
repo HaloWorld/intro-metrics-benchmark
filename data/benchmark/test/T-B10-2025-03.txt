@@ -1,0 +1,146 @@
+I. INTRODUCTION
+Alzheimer’s disease (AD) [1] is the most common neurode-
+generative disorder in aging societies and the leading cause
+of dementia. According to the World Health Organization
+(WHO) [2], the number of people with dementia worldwide is
+projected to increase from 55 million in 2019 to 139 million
+by 2050 as the global population ages. Consequently, the
+annual costs associated with dementia care are expected to
+more than double, rising from $1.3 trillion in 2019 to $2.8
+Corresponding author: Menghui Zhou, Po Yang
+Department of Computing
+Xi’an JiaoTong-Liverpool University
+Suzhou, China
+Jun.Qi@xjtlu.edu.cn
+Po Yang*
+Department of Computer Science
+The University of Sheffield
+Sheffield, UK
+po.yang@sheffield.ac.uk
+trillion by 2030. This poses a significant economic burden on
+healthcare systems and economies globally. Currently, there
+are no effective treatments to reverse or cure AD, and a
+definitive diagnosis relies on invasive procedures such as brain
+biopsy or autopsy. However, the pathological processes of
+AD begin years before the onset of overt clinical symptoms.
+Therefore, early diagnosis and accurate prediction of disease
+progression are crucial for designing clinical trials, developing
+intervention strategies, and formulating treatment plans. As
+such, accurately predicting disease progression and identifying
+the key biomarkers associated with it have become core ob-
+jectives in AD research. Previous studies have utilized various
+cognitive scores, such as the Mini-Mental State Examination
+(MMSE) [3] and the Alzheimer’s Disease Assessment Scale-
+Cognitive sub-scale (ADAS-Cog) [4], to assess the status
+of AD patients. These tools can be combined with MRI
+biomarkers to facilitate early diagnosis and predict the course
+of the disease [6] [7].
+In early research on predicting AD progression, traditional
+Single-Task Learning (STL) methods were predominantly em-
+ployed. These approaches typically decompose the complex
+prediction problem into a series of independent sub-problems.
+However, the STL paradigm has inherent limitations. Its core
+issue is that it treats the prediction at each time point as an
+isolated task, thereby ignoring the fundamental nature of AD
+as a neurodegenerative disease. The states of the disease at
+different time points are not mutually independent but are
+closely interconnected through intrinsic temporal correlations.
+STL methods fail to capture these evolving relationships in
+longitudinal data, leading to a waste of valuable information.
+This is particularly problematic in longitudinal AD studies
+where the number of subjects often decreases significantly
+over extended follow-up periods due to various reasons, such
+Fig. 1: The overall architecture of the Feature Similarity Laplacian graph Multi-Task Learning framework. The framework
+consists of two main components: a Feature Similarity Learning module that constructs a feature similarity graph, and a Multi-
+Task Learning module that leverages this graph to improve prediction performance.
+as withdrawal from the study. For future time points with
+sparse sample sizes, single-task models trained independently
+are highly prone to overfitting, which severely compromises
+the model’s predictive performance and stability.
+To overcome the aforementioned limitations of single-task
+learning, the Multi-Task Learning (MTL) [5] paradigm has
+been introduced to the field of AD progression prediction and
+has proven to be a superior strategy. The core idea of MTL
+is to treat the prediction of cognitive scores at different time
+points as a series of related tasks and to learn all tasks within
+a unified framework. By incorporating regularization terms
+into the model’s optimization objective that capture shared
+information across tasks, MTL models enable parameter shar-
+ing among different tasks during the learning process. This
+MTL paradigm is exceptionally well-suited for the demands
+of longitudinal AD research. By simultaneously leveraging
+data from all time points to train the model, MTL can
+effectively integrate information across different tasks, thereby
+significantly enhancing its generalization ability and predictive
+accuracy. This is particularly beneficial for distant time points
+where data is sparse; the model can achieve more effective
+parameter estimation by sharing information from data-richer,
+earlier time points, leading to more reliable predictions.
+Despite the significant success of Multi-Task Learning
+(MTL), existing methods still face key limitations in how
+they define and leverage "task relatedness. " A prominent
+issue is the adoption of overly strict or simplistic assumptions
+about the sharing mechanism for features. The majority of
+current MTL models, such as Temporal Group Lasso (TGL)
+[8], convex fused sparse group Lasso (cFSGL) [9], and MTL-
+LSA [10], typically employ an ℓ2,1-norm regularization. This
+term forces the prediction models for all time points to share
+an identical subset of features. Under this "all-or-nothing"
+constraint, a biomarker is either considered contributory to the
+predictions at all time points or is deemed entirely irrelevant
+to all of them. While this strict assumption captures some
+of the commonality across tasks, it overlooks the dynamic
+nature of AD pathology. Biological research indicates that the
+importance of different types of biomarkers changes dynam-
+ically across the different stages of AD. Models like TGL
+are incapable of capturing these dynamic patterns, where a
+key feature might vary in importance over time, thus losing
+valuable temporal feature information. More importantly, this
+"hard" feature-sharing mechanism ignores the more complex
+correlations that exist among the biomarkers themselves. As a
+result, existing models lack explicit modeling of these inter-
+feature correlations.
+Therefore, how to construct a framework that can not only
+leverage the advantages of multi-task learning but also avoid
+overly simplistic or strict feature-sharing assumptions, thereby
+integrating the intrinsic correlations between features into
+the regularization term, is a critical step for enhancing the
+performance and biological interpretability of AD progression
+prediction models. Recognizing the importance of feature
+relationships in multi-task learning, we propose a novel MTL
+model that can simultaneously consider both the time-varying
+feature correlations and the task relatedness. Our model uses
+the Feature Similarity Laplacian graph Multi-Task Learning
+framework shown in Fig. 1, which fuses temporal smoothness
+relationships and multi-task feature correlations to improve
+predictive accuracy. This method constructs the associations
+between features into a graph structure and employs Laplacian
+regularization to maintain similarity between highly correlated
+features, thereby improving the predictive accuracy of our
+cognitive scores and the interpretability of the longitudinal
+biomarker selection.
+We summarize our contributions as follows:
+• Building a new MTL framework: Our proposed MTL-
+FSL model is capable of capturing inter-feature correla-
+tions, which were not considered in previous models [8]
+[9] [11] [13], and combines this with temporal smooth-
+ness. This enables our model to predict cognitive scores
+more accurately than various baseline methods.
+• Efficient optimization algorithm: Considering the non-
+smoothness of the objective function introduced by our
+proposed regularization term, we design an optimization
+algorithm based on the Alternating Direction Method of
+Multipliers (ADMM). The advantage of ADMM lies in
+its ability to decompose the original problem into multiple
+sub-problems that are easier to solve. This allows for an
+efficient solution to the non-smooth convex optimization
+problem arising from the regularization, while ensuring
+convergence and improving computational performance.
+• Interpretable and Effective Methodology: In contrast
+to current mainstream deep learning models, our method
+offers a significant advantage in terms of interpretability.
+Through longitudinal stability analysis, it can clearly
+reveal which MRI biomarkers exhibit persistent stability
+throughout the longitudinal progression of the disease.
+This provides significant clinical value and a scientific
+basis for biomarker discovery in Alzheimer’s Disease.

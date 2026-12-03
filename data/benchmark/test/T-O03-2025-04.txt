@@ -1,0 +1,36 @@
+1 INTRODUCTION
+In today's digital world, cyber threats pose significant
+challenges for individuals and organizations (Rawat
+et al., 2019). Middle school students, heavily reliant
+on the Internet for education and entertainment, are
+increasingly exposed to risks like phishing, malware,
+and cyberbullying (Norton, 2021). Despite frequent
+technology use, they often lack the knowledge to
+protect
+themselves,
+leaving
+them
+vulnerable.
+Cybersecurity awareness (CSA) involves recognizing
+risks and best practices, but a solid understanding of
+cybersecurity fundamentals (CSF) is crucial for
+effective defense (Al-Shanfari et al., 2020). However,
+many students lack this foundation, limiting their
+ability to assess their awareness accurately and
+fostering a false sense of security (CompTIA, 2024).
+While technology is vital, the human factor is
+critical in mitigating cyber risks (Michael, 2008).
+Education and training must balance technical
+concepts with behavioural strategies (Zwilling, Moti,
+et al., 2022). However, most programs emphasize
+CSA over CSF, neglecting foundational knowledge
+critical for applying these concepts (Johnson, 2019).
+This paper addresses this gap by integrating CSF into
+Zhao, Q., Cvek, U. and Zhao, K.
+Cybersecurity Fundamentals Training Among Middle School Students: Building a Strong Foundation.
+DOI: 10.5220/0013144500003899
+CSA education for middle school students, enhancing
+their self-assessments and cybersecurity practices. It
+reviews related work, outlines research methodology,
+presents results, and concludes with findings and
+recommendations, offering future research directions.

@@ -1,0 +1,133 @@
+Introduction
+Large language models (LLMs), such as GPT-4 [59], Claude [25],
+and Llama [38, 72, 73], have revolutionized the field of artificial
+intelligence, demonstrating remarkable proficiency in numerous do-
+mains. These models have not only enhanced existing technologies
+like search engines [58] but have also paved the way for innovative
+applications in areas like universal chatbots [3, 8] and programming
+assistants [6, 9].
+As the effectiveness of LLMs increasingly depends on the esca-
+lation of model parameters, there is a growing imperative to scale
+up these models [35, 49]. Due to the sparse activation architecture,
+mixture-of-experts (MoE) models [52, 62] are a practical choice
+for scaling. MoE dynamically routes input tokens to a subset of
+feed-forward networks (FFNs), which are known as experts, rather
+than engaging all FFNs (i.e., all parameters). This design enables
+sub-linear scaling of required FLOPs as the number of experts and
+model size increases, significantly reducing computational com-
+plexity without compromising model quality.
+Unfortunately, reduced computational complexity does not nec-
+essarily translate into lower computational costs in practical serving
+scenarios. This discrepancy arises from the mismatch between the
+characteristics of LLM inference and the compute capabilities of
+GPUs, a problem that becomes increasingly pronounced with grow-
+ing MoE sparsity. Figure 1 demonstrates this issue. Specifically,
+an LLM consists of multiple layers of attention and FFN modules.
+During the decoding phase, which dominates the LLM inference
+process [51], the GPU utilization of attention modules remains low
+because they must access the intermediate states (i.e., key-value
+cache) of all previous tokens. Conversely, FFN modules achieve
+high GPU utilization as the number of tokens increases.
+However, GPU memory limitations and response latency con-
+straints impose an upper bound on the number of tokens that can
+be processed simultaneously (i.e., batch size). For dense models,
+which contain one FFN module per layer, this maximum batch size
+allows the FFN to fully utilize the GPUs’ compute capabilities. In
+MoE models, however, larger model sizes are often accompanied by
+max bs
+max bs
+Batch Size
+Batch Size
+(a) Dense model.
+(b) MoE.
+FFN
+max bs
+Batch Size
+(c) MegaScale-Infer.
+Figure 1: GPU utilization of Attention and FFN vs. batch size in dense model, MoE, and MegaScale-Infer during decoding.
+more experts and higher sparsity, meaning that fewer tokens—less
+than a quarter, or even an order of magnitude less—are assigned to
+each expert within the same batch size. As depicted in Figure 1(b),
+the increased sparsity lowers the GPU utilization of FFN modules,
+rendering them no longer compute-intensive, and resulting in un-
+necessary computational costs.
+A natural solution is to disaggregate attention from the LLM
+inference process and replicate attention modules to increase the
+decoding batch size for FFN modules. This approach is adopted
+by Infinite-LLM [54], which focuses on optimizing dense model
+inference in long-context scenarios. In such cases, GPU memory
+capacity, rather than sparsity, is the primary constraint, and the
+communication pattern is relatively simple compared to the top-
+𝑘 selection in MoE. Consequently, its solution is less effective in
+addressing the unique challenges of MoE inference.
+We present MegaScale-Infer, an efficient and cost-effective sys-
+tem designed for large-scale MoE serving. MegaScale-Infer dis-
+aggregates the attention and expert modules, assigning them to
+separate GPUs—a strategy we term disaggregated expert parallelism.
+Our approach offers two major benefits. First, it enables indepen-
+dent scaling of each module with customized model parallelism
+strategies. Specifically, attention modules are replicated using data
+parallelism, while FFN modules are scaled with expert parallelism.
+By consolidating requests from multiple attention replicas, the GPU
+utilization of each expert increases significantly as the batch size
+per attention replica grows. Second, it enables the deployment
+of attention and FFN modules on heterogeneous GPUs to fully
+leverage their different capabilities and achieve lower costs. For
+example, attention modules can be deployed on GPUs with more
+cost-effective memory capacity and bandwidth, while FFN mod-
+ules can utilize GPUs with more affordable compute capability. As
+shown in Figure 1(c), FFN can easily become compute-intensive in
+MegaScale-Infer, while attention achieves higher GPU utilization
+per unit cost under heterogeneous deployment.
+Disaggregated expert parallelism introduces two new techni-
+cal challenges. First, the disaggregation architecture causes the
+attention and FFN modules to be idle for a batch when the other
+is computing or when they are waiting for tokens. We design a
+ping-pong pipeline parallelism strategy that splits a batch of re-
+quests into multiple micro-batches to keep the attention and FFN
+busy and hide the communication overhead. Furthermore, the effec-
+tiveness of the ping-pong pipeline parallelism strategy depends on
+certain conditions, such as similar computation time for attention
+and FFN. To fill the pipeline and maintain high GPU utilization,
+MegaScale-Infer optimizes the model parallelism strategy for each
+module based on a performance model specifically designed for
+disaggregated MoE serving.
+Second, the arbitrary parallelism configuration of the attention
+and FFN modules transforms the original All2All communication
+between them for token routing into M2N communication, where M
+and N represent the number of senders and receivers, respectively.
+Based on our observations about the performance shortcomings of
+popular communication libraries [12] in the context of this specific
+communication pattern, we develop a high-performance M2N com-
+munication library with a focus on reducing operational overhead
+and improving communication stability.
+We implement MegaScale-Infer and evaluate it using MoE mod-
+els with sizes ranging from 132 to 317 billion parameters. The
+experimental results show that MegaScale-Infer outperforms state-
+of-the-art LLM serving systems by up to 1.9× in per-GPU decoding
+throughput. We also conduct experiments on a heterogeneous clus-
+ter, where MegaScale-Infer achieves 1.7× higher throughput per
+unit cost. Compared to NCCL [12], a widely-used communication li-
+brary, MegaScale-Infer’s M2N communication achieves 4.2× higher
+throughput and 68.2% lower latency. MegaScale-Infer has already
+been deployed in the company’s inference services and reduces the
+serving cost by 1.5–2.0×.
+In summary, we make the following contributions.
+• We present MegaScale-Infer, a system for efficiently serving
+large-scale MoE-based LLMs. Leveraging insights into the char-
+acteristics of Transformer and MoE, we employ a disaggregated
+approach for the attention and FFN modules. This approach of-
+fers dual advantages: it enables tailored parallelism strategies
+and independent hardware selection, thereby optimizing system
+efficiency and cost-effectiveness.
+• In order to support the disaggregated serving architecture at scale,
+we present a ping-pong pipeline parallelism strategy to utilize
+GPU compute capabilities and hide communication, and develop
+a high-performance M2N communication library to enhance
+network performance.
+• Our experiments demonstrate significant improvements in through-
+put and cost-effectiveness with our system’s unique capabilities.
+MegaScale-Infer achieves up to 1.90× and 1.86× per-cost decod-
+ing throughput against state-of-the-art LLM serving systems on
+homogeneous and heterogeneous clusters, respectively.
+This work does not raise any ethical issues.

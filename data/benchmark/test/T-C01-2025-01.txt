@@ -1,0 +1,170 @@
+1. Introduction
+Machine Learning (ML) models are ubiquitous, being
+used everywhere from smartphones to data centers [12].
+(a)
+(b)
+Standard Training
+PSQ Training
+Analog CiM
+Analog CiM
+Crossbar (128x128)
+Crossbar (128x128)
+`
+MUX
+Comparators
+Digital CiM Array
+ADC (7-bit)
+(4-bit scale factor)
+Hybrid Analog Digital CiM
+Analog CiM
+- High Energy (E)
+- Low Energy (E/15)
+- High Latency (L)
+- Low Latency (L/11)
+Figure 1. (a) ResNet-20 trained with standard training mapped to
+CiM hardware. (b) ResNet-20 trained with Partial-Sum Quanti-
+zation (PSQ) training mapped to HCiM has 15× and 11× lower
+energy and latency. Area-normalized latency is reported, reflect-
+ing differences in baseline areas.
+This advancement has been driven by traditional hardware
+such as CPUs, GPUs, and specialized TPUs, which provide
+the computational power needed for increasingly complex
+tasks [17]. However, the traditional hardware suffers from
+an efficiency barrier – the ”memory wall” – arising from
+constant data movement between memory and processing
+units.
+This bottleneck not only slows down the compu-
+tation but also increases power consumption [15]. In re-
+sponse to this challenge, Compute-in-Memory (CiM) accel-
+erators have emerged as an innovative solution, by perform-
+ing computation within the memory array itself, thereby re-
+ducing data movement [5].
+While CiM accelerators are a promising candidate for
+overcoming traditional hardware limitations, they introduce
+a new challenge associated with Analog-to-Digital Convert-
+ers (ADCs). ADCs are essential for accumulating partial
+sum outputs from multiple crossbar arrays [4], and are a
+primary source of power and area inefficiency within the
+CiM architecture. Note, ADCs alone consume as much as
+60% energy and occupy nearly 80% area in CiM acceler-
+ators [23]. Furthermore, due to the high area requirement
+of the ADCs, they are shared across multiple columns in
+the crossbar, thereby limiting the throughput of the crossbar
+arrays.
+Researchers have explored several strategies to miti-
+gate the limitations imposed by ADCs in CiM accelerators
+[20, 18, 6, 25]. Many of these works have focused on scal-
+ing the precision of ADCs to lower bit levels by Partial Sum
+Quantization (PSQ), to save on power and area. Yet, even
+with these lower precision ADCs, the challenge of ineffi-
+ciency remains. Advancing on the PSQ technique, recent
+work has shown that the partial sums can be quantized to
+just 1 (binary) or 1.5-bits (ternary) [25]. This method elim-
+inates the need for ADCs by adopting learned step quan-
+tization [14].
+At the core of this method are scale fac-
+tors, trainable parameters similar to neural network weights,
+which are multiplied by these binary or ternary values to
+align the dynamic range of quantized data with that of ac-
+tual floating point data. However, processing these scale
+factors in hardware introduces several challenges: i) Man-
+aging a substantial number of scale factors due to the fine
+granularity of PSQ introduces energy and area overhead, ii)
+Further, these scale factors have floating-point values that
+require complex hardware, iii) Processing scale factors re-
+quires energy-intensive operations like multiplication or ad-
+dition/subtraction, iv) Reducing the number of scale factors
+results in a significant drop in accuracy. Consequently, ef-
+ficient processing of these scale factors is vital for the sys-
+tem’s performance and accuracy.
+To address these challenges, we present HCiM , an
+ADC-Less Hybrid Analog-Digital CiM accelerator, to per-
+form Matrix-Vector Multiplication (MVM) operation effi-
+ciently. It consists of an analog CiM crossbar to perform
+the MVM operation between inputs and weights: the par-
+tial sum outputs from the crossbar array are first digitized
+using a comparator and then multiplied with a scale factor.
+A quantization-aware training methodology quantizes the
+scale factors to a few bits. Finally, a digital CiM (DCiM)
+array is proposed to process these scale factors. Fig. 1 com-
+pares the performance of a Deep Neural Network (DNN)
+deployed on conventional analog CiM hardware and a PSQ-
+trained neural network deployed on HCiM . Our main con-
+tributions are as follows:
+• We introduce an algorithm-hardware co-design ap-
+proach to design an ADC-Less CiM accelerator
+(HCiM ). This includes scale factor quantization-aware
+training and developing a Digital CiM array (to pro-
+cess scale factors) with a novel in-memory subtraction
+technique (section 4).
+(d)
+V0
+V0j
+ResNet20 on CIFAR-10
+V1j
+V1
+Bit-stream (j)
+w11
+1
+86.5
+𝑃𝑆𝑖 = ෍
+(𝑝𝑖𝑗∗ 𝒔𝒊𝑗 ∗2𝑗)
+86
+ps0j
+ps1j
+85.5
+𝑗=0
+p0j
+p1j
+- Binary: p ∈ {-1,1}
+- Ternary: p ∈{-1,0,1}
+PS0
+PS1
+- sij is scale factor
+Final accumulated
+- W is DNN weights
+Scale Factor Granularity
+partial sums at columns
+(b)
+SF at finer granularity
+(c)
+SF per layer
+80
+0
+1
+-1
+80
+92
+Scale factor helps to
+60
+60
+improve accuracy
+40
+40
++1.4
+87
++4
+20
+20
+0
+0
+82
+1
+1.5
+2
+4
+6
+7
+ADC Precision
+Figure 2. (a) Overview of PSQ training algorithm. (b) ResNet20
+accuracy with ADC precision. (c) Distribution of p at the columns
+of the crossbar. Scale factor (SF) access energy compared to total
+off-chip data access energy. (d) Impact of reducing the number of
+scale factors on application accuracy.
+• We utilize the inherent sparsity in ternary quantized
+partial sums, achieving a 25% reduction in energy
+through clock gating in the proposed DCiM peripher-
+als (section 4.2.2, 5.3).
+• We evaluate HCiM using a cycle-accurate simulator
+across multiple workloads, demonstrating its efficacy
+against baselines (section 5.3).

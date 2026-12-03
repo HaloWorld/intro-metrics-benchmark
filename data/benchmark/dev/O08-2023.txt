@@ -1,0 +1,43 @@
+Introduction
+Neural machine translation (NMT) is a supervised learning problem that has been widely studied
+and achieved great success in numerous benchmarks (Koehn, 2020; Stahlberg, 2020; Bahdanau
+et al., 2014). Its power comes from learning high-level representations of meaning, which often
+relies on massive amounts of clean, parallel data. However, tiny perturbations of the data result in
+cascading degradation in the performance of the NMT model (Belinkov and Bisk, 2018; Cheng
+et al., 2018). Unlike humans who are able to ignore small discrepancies in trivial spelling and
+grammar errors, NMT systems still need to solve this crucial problem.
+The noise in the data can come from various sources. The particular type of noise that
+we investigate in this work is when the source sentences of an NMT system are written by L2
+learners of a language. Since the largest parallel corpora are mostly Wikipedia or government
+documents written by fluent speakers of that language, the L2 sentences are different from the
+ones seen by most machine translation models. Second, L2 learners come from different first
+language (L1) environments, bringing their own unique linguistic habits and cultural references
+into composing L2 sentences. Third, the collection and annotation of such data are difficult due
+to the linguistic diversity of the sentences. Therefore, the main challenges of translating L2
+sentences are that they are not fluent, out-of-domain, and extremely low-resource.
+When translating from low-flouency source sentences, NMT systems are especially prone to
+fail in the presence of highly noisy data. It might be trivial for humans to understand a sentence
+with grammar or spelling errors. But higher-level mistakes, such as unconventional usage of
+phrases, could be hard to understand even for humans. As shown in Figure 1, a good NMT
+system should ideally learn such disfluencies and ambiguities so that it can help both the L2
+speaker better express themselves and the listener better understand the output.
+Figure 1: Robust NMT System from Disfluent English to Spanish. The L1 of the user is Thai. A robust
+English→Spanish NMT system is needed in the absence of a reliable Thai→Spanish system. The L2
+English sentence she produces contains several L2 errors (e.g. missing article & phrase misuse). Thus, the
+goal of the robust NMT system is to recover the original meaning that the speaker meant to express.
+We attempt to build an NMT model robust to disfluencies by first studying the mistakes
+made by the L2 learners on the word, phrase, and sentence levels. We compute detailed L2 error
+statistics that realistically resemble a cognitively-grounded second language acquisition (SLA)
+process. Then, we artificially inject the observed common errors into the clean training data to
+create a synthetic L2 training dataset. Our proposed artificial error augmentation method does
+not need any gold translations (except for the test set during evaluation) and can therefore be
+applied to extremely low-resource settings. In this work, our contributions include:
+• We extensively analyze the writing errors produced by real L2 learners to study the second
+language acquisition process. We introduce a framework for creating written second
+language acquisition modeling that could be useful for a variety of applications.
+• We propose a realistic error augmentation approach that incorporates low-level to high-level
+L2 errors and is target-language-agnostic. The data augmentation is able to improve the
+generalizability and robustness of the model even without labeled disfluent training data.
+• Our experimental results show that error augmentation is extremely helpful. We observe an
+increase in the 1.8 BLEU score in the English→Spanish direction. We make our code and
+the generated silver dataset publicly available1.

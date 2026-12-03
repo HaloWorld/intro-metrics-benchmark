@@ -1,0 +1,146 @@
+INTRODUCTION
+Relevance to the Web and to the track. Recommender systems
+play a crucial role in helping users navigate the wealth of choices on
+the web and discover suitable items or online services. In fact, the
+integration of deep learning techniques [4, 11, 23, 47, 53, 59] into
+recommender systems has become widespread. These techniques
+leverage historical user-item interactions to model user preferences,
+thereby facilitating the personalized recommendation of items. In
+recent years, with the emergence of rich multimodal content infor-
+mation [16, 21, 56] encompassing texts, images, and videos, mul-
+timodal recommender systems [39, 61] alleviate challenges [63]
+∗Equal contribution. † Corresponding author.
+Technical Report
+Sun Yat-sen University
+Guangzhou, China
+Inherent Noise Risk
+Recommendation
+#Ins Style, Bodysuit, Suit, #GirlsWhoRock, #Trendsetters, Infant
+Before
+Information Adjustment Risk
+Suitable for
+＄19
+children
+Women's Day
+Special Discount
+Recommender
+System
+SOFT VELVET SURFACE
+Confused
+After
+Before
+After
+Figure 1: An illustrative example of multimodal risks. Mer-
+chants add popular tags (e.g., "ins style") and broad keywords
+(e.g., "suit") to the text of the bodysuit to increase the like-
+lihood of the item being recommended. At the same time,
+merchants dynamically change the item’s visual features in
+real-time due to Women’s Day marketing campaigns and the
+emphasis on the superiority of the item’s material. These
+actions make it difficult for the recommender system to accu-
+rately determine the target user for the current item, leading
+to incorrect recommendations for young girls.
+such as data sparsity and cold start. However, incorporating multi-
+modal information into recommender systems also increases some
+inevitable risks about the input distribution shift.
+The first risk is inherent noise risk which always appears
+in the training phase. Some previous works [44, 51] show that
+the performance of recommender systems encounters substantial
+challenges when confronted with input containing some noise in
+multimodal information. These noises are intrinsic, such as subpar
+image quality of items or the presence of a significant number of
+irrelevant or error information in items’ features. These factors
+contribute to inherent noise introduced to the model’s input, and
+the introduction of multimodal data in multimodal recommender
+systems makes mitigating inherent noise risk more challenging.
+Another risk is information adjustment risk. After the rec-
+ommender system has been trained based on multimodal data, it is
+well-known that multimodal data is prone to frequent adjustments.
+For example, merchants need to keep pace with trends or promo-
+tional activities to tailor keywords for items, and the descriptive
+loss
+Flat
+shift
+Sharp
+dim2
+dim1
+-
+-
+Small error:
+Large error:
+Figure 2: Illustration of flat local minima. When the distribu-
+tion of the inputs shifts, for example, facing the risks of in-
+herent noise and information adjustment, the loss landscape
+ℓ𝑜 of the recommender system also shifts (to ℓ𝑠) accordingly.
+The parameters 𝜃𝑎 located in flat local minima are more ro-
+bust compared to 𝜃𝑏 in sharp local minima.
+images of items must be adjusted in line with iterative updates.
+This implies that in practical scenarios, the multimodal information
+within recommender systems often undergoes frequent modifica-
+tions. A straightforward solution to address this risk is to update the
+model with the latest dataset, but as the volume of data increases,
+the cost of iterating the model significantly escalates, especially in
+multimodal recommender systems. In summary, these two risks
+pose a significant challenge [8, 32, 44, 51] to multimodal recom-
+mender systems. Fig. 1 is an e-commerce case to illustrate the
+effect of the risks. On one hand, during the training phase of recom-
+mender systems, inherent noise exists in multimodal features such
+as the text, which is intrinsic and has a potentially negative effect
+in the inference phase. On the other hand, during the inference
+phase of recommender systems, the multimodal feature as shown
+in Fig. 1 of the bodysuit is edited due to promotional activities
+and the emphasis on the item’s material. These two risks confuse
+the recommender system resulting in incorrect recommendations,
+which will be explicitly and quantitatively assessed in Section 5.
+To mitigate the aforementioned risks of information adjustment
+and inherent noise, the necessity for building a more robust mul-
+timodal recommender system becomes apparent. For enhancing
+the robustness, prior efforts [8, 32] have chiefly employed adversar-
+ial training techniques. These methods improve the robustness of
+multimodal recommender systems by explicitly countering noise
+at input during the training phase. Different from them, in this
+paper, we first rethink the robustness of multimodal recommender
+systems from the loss landscape perspective by considering the
+flat local minima of multimodal recommendation models. Then,
+we propose a concise yet effective training strategy named Mirror
+Gradient (MG) for implicitly improving system robustness.
+Specifically, we can first present an intuitive insight into why a
+recommender system should consider the flat local minima, which
+are located in large weight space regions with very similar low
+loss values [26]. In Fig. 2, ℓ𝑜 represents the original loss landscape,
+which is associated with the model’s parameters, architecture, data
+distribution, etc. When the system’s inputs face shifts in data distri-
+bution due to risks like information adjustment or inherent noise,
+ℓ𝑜 (transparent surface) also shifts to ℓ𝑠 (opaque surface). If the
+model’s parameters are optimized to a sharp local minimum 𝜃𝑏,
+the error caused by this shift |ℓ𝑠 (𝜃𝑏) − ℓ𝑜 (𝜃𝑏)| may be significantly
+larger than |ℓ𝑠 (𝜃𝑎) − ℓ𝑜 (𝜃𝑎)| of flat local minima 𝜃𝑎. This indicates
+that the system is not robust while the parameters are in sharp
+local minima. Therefore, we should strive to guide the learnable
+parameters of a multimodal recommender system towards flat local
+minima during training to enhance the model’s robustness against
+potential risks of input distribution shifts.
+To this end, we propose a concise gradient strategy MG that
+inverses the gradient signs appropriately during training to make
+the multimodal recommendation models approach flat local minima
+easier compared to models with normal training. Additionally, we
+conduct extensive experiments and analysis to validate the effec-
+tiveness of MG across various datasets and systems empirically.
+To elaborate our MG strategy, we first model it formally and then
+analyze how it improves the model’s robustness by driving the
+parameters towards flat local minima implicitly from a theoretical
+perspective. The visualization method from Li et al. [30] supports
+our theoretical analysis and shows that MG indeed can help the
+model achieve flatter minima. Besides, we also empirically verify
+that MG is versatile, as it is compatible with most optimizers and
+other adversarial training-based robust recommendation methods.
+In summary, our contributions are threefold:
+• We analyze the robustness of multimodal recommender sys-
+tems from the perspective of flat local minima.
+• From the perspective of flat local minima, we propose Mir-
+ror Gradient (MG), a concise yet effective gradient strategy
+that guides recommender system models toward flat local
+minima, enhancing model robustness. We also provide theo-
+retical evidence for its effectiveness.
+• Extensive experiments demonstrate the efficacy and versa-
+tility of MG. We also discuss the limitations of MG.

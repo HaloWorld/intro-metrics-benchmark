@@ -1,0 +1,21 @@
+Introduction
+According to recent analyses, Android has achieved the highest overall market
+share among all - not just mobile - operating systems 1. Nowadays, Android apps
+have reached a very high complexity in terms of both graphical appearance and
+provided features. The above characteristics, and the fact that most interactions
+with Android apps take place through their GUI (Graphical User Interface)
+widgets, justify the need for thorough employment of GUI testing techniques.
+Many tools for automating Android GUI testing are available in the market
+[15]. However, research has shown that manual testing through the GUI is still
+preferred to test automation because many challenges about the latter are still
+lingering [18]. In recent years, academic literature and tools from the industry
+have tackled many mobile-speciﬁc GUI testing challenges. However, to the best
+of our knowledge, no comprehensive approach or framework is available, which
+considers all the principal issues of the three phases of the test cases lifecycle:
+generation, execution, and maintenance.
+Here we put forward a comprehensive conceptual framework for mobile GUI
+testing: to do so, we summarize the most critical challenges of the practice, sur-
+vey the existing techniques and tools tackling them, and propose an agenda for
+1 https://gs.statcounter.com/os-market-sharemonthly-202111-202303
+practitioners aiming at incorporating mobile GUI testing in continuous develop-
+ment pipelines.

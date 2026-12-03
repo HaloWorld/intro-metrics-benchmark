@@ -1,0 +1,96 @@
+Introduction
+Machine learning (ML) can boost productivity in various fields by leveraging
+data to make predictions and decisions without explicit human instructions.
+⋆ This work was funded by the Technology Innovation Institute (TII) for the project
+ARROWSMITH and from Horizon Europe for HARPOCRATES (101069535).
+⋆⋆ The first two authors contributed equally to this work.
+However, the data should be of excellent quality in order to achieve good results
+after training ML models. Any ML algorithm only performs well when it is
+provided with a large amount of high-quality training data [10]. In a nutshell,
+one can say that data drives ML. Organizations that create and gather data
+can build and train their ML models. This allows them to make use of their
+models and provide ML as a service (MLaaS) [38] to other organizations. This is
+beneficial for organizations that are unable to build their own models but wish
+to use this method for data predictions. However, a cloud-hosted model poses
+numerous privacy issues [20,37,44]. In order to use it, external organizations
+must either upload their input data or download the model. Regarding privacy,
+uploading input data can be problematic, while downloading the model might
+not be a suitable option due to intellectual property.
+A possible solution is to use privacy-preserving techniques [6] – to encrypt
+the model and the data in a way that allows one organization to use a model
+held by another organization without either party disclosing their intellectual
+property. Homomorphic Encryption (HE) [2] and Secure Multi-Party Compu-
+tation (SMPC) [30] are the best-known techniques enabling computations over
+encrypted data, hence preserve input privacy. Both of these techniques seem
+like a silver bullet solution because they enable computation on encrypted data
+without revealing the underlying information. However, some issues lie behind
+the surface that can make their implementation more difficult, such as commu-
+nication cost in SMPC and computation complexity in HE [9].
+In addition to HE and SMPC, collaborative learning techniques like Feder-
+ated Learning (FL) [5] and Split Learning (SL) [18] can also be used to preserve
+user data privacy. Both FL and SL are similar in that they both allow for the
+training of ML models on large distributed datasets, without the need to cen-
+tralize the data. However, they differ in how the models are split and trained,
+and in the types of applications they are used for. FL is used to train a ML
+model on a large number of devices, each using local data. In FL, each device
+trains a local copy of the model, and the models are then combined on a central
+server. Through this approach the model is trained on a large amount of non-
+centralized data. This can be useful in the case of sensitive data or devices not
+connected to the internet. SL is a distributed deep learning technique that splits
+a neural network into two parts, first half directed to the client(s) and second to
+the server. Both the client(s) and the server collaboratively train the split model,
+though they cannot access each other’s parts, SL provides multiple benefits such
+as: (i) joint neural network training by multiple parties, such as a client and a
+server, in which each party is protected from disclosing their parts of the model,
+(ii) ML model training by users. In this case, users do not share their raw data
+with a server running part of a Deep Neural Network Model (DNN), hence pre-
+serving their privacy, (iii) computational burden reduction for the client, as SL
+does not run the entire model (i.e. it utilizes a smaller number of layers), and
+(iv) model classification accuracy that is comparable to non-split model. Also
+SL offers several significant advantages over FL, such as [41,36,45] (i) not full
+disclosure of the model’s architecture and weights (ii) peak performance through
+minimal resource consumption (iii) required bandwidth reduction (iv) reduced
+computational burden on the data owners’ devices.
+By definition, SL provides an additional layer of privacy protection, however,
+Abudhabba et al. [1] showed that adding SL to one-dimensional (1D) Convolu-
+tional Neural Network (CNN) models for time-series data like ECG signals could
+result in significant privacy leakage. To reduce privacy leakage, the authors used
+two more mitigation techniques, namely differential privacy [3] and additional
+layers. However, based on the findings, none of these techniques can significantly
+reduce privacy leakage from the channels of the SL activation. Additionally, the
+accuracy of the joint model is greatly decreased by both methods.
+While there is a plethora of Privacy-preserving ML (PPML) works utilizing
+HE to protect users’ input, to the best of our knowledge, until now there is
+only one work [23] that combines HE with SL. In this work, we concentrate
+on collaborative client-server training of an ML model in a privacy-preserving
+manner by constructing a model that uses HE to reduce privacy leakage in SL.
+1.1
+Contributions
+C1. In [23], the authors proposed an SL protocol with HE. However, by analyzing
+the proposed protocol, we found that the server can gain some valuable
+information on the client’s input data by exploiting the gradients sent from
+the client in the backward pass of the protocol. This, results in important
+privacy leakage. In this paper, we propose an improved protocol to face this
+privacy leakage.
+C2. We took the U-shaped split 1D CNN proposed in [23], tested this model
+with plaintext activation maps, and an encrypted version using HE to allow
+the server to perform computations on encrypted activation maps. Even
+though the 1D CNN model is identical to that of [23], our proposed protocol
+optimizes the amount of information being transferred between the client
+and the server, through that not only solve the privacy leakage in [23], but
+also improve the communication cost of the whole protocol.
+C3. We have designed a new training protocol permitting the extensive use
+of CKKS HE scheme’s packing feature [13]. Combining packing and op-
+timization techniques in C2, our training becomes much faster (almost 6
+times) compared to [23] and also requires much less overhead communica-
+tion (about 160 times) on the MIT-BIH dataset.
+1.2
+Organization
+The rest of the paper is organized as follows: In section 2, we present important
+published works in the area of SL. In section 3, we provide the necessary back-
+ground information about 1D CNN, HE and SL. The architectures of the local
+and split models on plaintext data are presented in section 4. In section 5, we
+report the privacy leakage we noted in the paper [23] while section 6 presents
+the design and implementation of the split 1D CNN training protocol on en-
+crypted data that solves this privacy leakage. Then, section 7 refers extensively
+to experimental results and finally the paper is concluded in section 8.

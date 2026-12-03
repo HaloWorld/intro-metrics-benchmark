@@ -1,0 +1,122 @@
+Introduction
+A graph game is a formal model for analyzing or controlling a system consisting
+of multiple agents (or processes) that behave independently according to their
+own preferences or objectives. One of the useful applications of graph game is
+reactive synthesis, which is the problem of synthesizing a reactive system that
+satisﬁes a given speciﬁcation. The standard approach to the problem is as follows
+[1]. When a speciﬁcation is given by a linear temporal logic (LTL) formula (or
+nondeterministic ω-automaton) ϕ, we translate ϕ to an equivalent deterministic
+ω-automaton A. Next, we convert A to a tree automaton (or equivalently, a
+parity game) B. Then, we test whether the language recognized by B is empty,
+i.e., L(B) = ∅ (or equivalently, there is a winning strategy for player 0, which is
+the system player in B). The answer to the problem is aﬃrmative if and only if
+L(B)̸ = ∅, and any t ∈ L(B) (or any winning strategy for the system player in
+B) is an implementation of the speciﬁcation.
+As described above, reactive synthesis can be viewed as a two-player zero-sum
+game, in which the system player aims at satisfying the speciﬁcation as her goal
+(or winning objective) whereas the objective of the environment player is the
+negation of the speciﬁcation. If there is a winning strategy for the system player,
+then any one of them is an implementation satisfying the speciﬁcation. However,
+the assumption that the objective of the environment is antagonistic to the
+system’s objective is too conservative; usually, the environment behaves based
+on its own preference or interest. Also, the environment often consists of multiple
+agents, and hence a multi-player non-zero-sum game is a more appropriate model
+than a two-player zero-sum game. Furthermore, it is natural to require that the
+system should satisfy the speciﬁcation under the assumption that all players
+behave rationally, i.e., they behave aiming to satisfy their own objectives.
+Rational synthesis (abbreviated as RS) asks whether a given speciﬁcation is
+satisﬁed whenever all the players behave rationally. Rational veriﬁcation (ab-
+breviated as RV) is the problem asking whether every rational strategy proﬁle
+satisﬁes a speciﬁcation. RV is deﬁned by adding the rationality assumption on
+the usual model checking, which asks whether every execution of a given model
+satisﬁes a speciﬁcation [2]. Note that RV and RS are closely related. The answer
+of RV for a speciﬁcation ψ is no if and only if the answer of RS for ¬ψ is yes.
+Namely, RV fails for ψ iﬀthere is a counter-example to ψ (a rational behavior
+that satisﬁes ¬ψ). As described in the related work section below, rationality is
+traditionally captured by Nash equilibrium, which is one of the most important
+concepts in game theory. We say that a tuple of strategies of all players (called
+a strategy proﬁle) is a Nash equilibrium (abbreviated as NE) when no one can
+improve her own payoﬀ, which is the reward she receives from the game, by
+changing her strategy alone. An NE locally maximizes each player’s payoﬀand
+hence each player has no incentive to change her strategy. From the viewpoint
+of epistemic game theory, however, NE is not always suitable for the concept of
+rationality because each player is assumed to know the strategies of the other
+players. (Also see the related work below.)
+Epistemic game theory [3] uses a Kripke frame that consists of a set of worlds
+(or states) W and a subset Rp(w) ⊆ W for each player p and a world w. For
+a world w and a player p, Rp(w) represents the set of possible worlds from the
+viewpoint of p in the actual world w of p. For instance, if Rp(w) = {w, w′, w′′}, it
+means that the information given to p in w is incomplete and p cannot distinguish
+w from w′ or w′′. Possible world is useful for modelling a situation such that each
+player (or process) cannot know the internal states of the other players (e.g., the
+contents of local variables of the other processes). An epistemic model is a pair of
+a Kripke frame and a mapping that associates a strategy proﬁle with each world.
+We say that a player p is rational in a world w, if for every possible world w′ of
+p in w, there is no better strategy of p than the one associated with w. Then,
+a strategy proﬁle is said to be epistemically rational if there exist an epistemic
+model M and a world w in M such that every player is rational in w and this
+property is a common knowledge among all players. (The formal deﬁnition of
+common knowledge is postponed to the next section.)
+In this paper, we propose a new framework for reactive synthesis and veri-
+ﬁcation, by augmenting graph game with epistemic models. We then deﬁne the
+rational veriﬁcation problem based on the proposed model and present some
+results on the complexity of the problem.
+Related work
+Studies on reactive synthesis has its origin in 1960s and has been one of central
+topics in formal methods as well as model checking. The problem is EXPTIME-
+complete when a speciﬁcation is given by an ω-automaton [4] and 2EXPTIME-
+complete when a speciﬁcation is given by an LTL formula [5]. Rational syn-
+thesis (RS) is in 2EXPTIME [6] when a speciﬁcation and objectives (in what
+follows, we refer to as objectives only) are given as LTL formulas. It is PSPACE-
+complete when objectives of players are restricted to GR(1) [7]. The complex-
+ity of RS is also studied for ω-regular objectives. RS is PTIME-complete with
+B¨uchi objectives, NP-complete with coB¨uchi, parity, Streett objectives [8] and
+PSPACE-complete with Muller objectives [9]. RS has been applied to the syn-
+thesis of non-repudiation and fair exchange protocols [10,11]. RS is optimistic in
+the sense that the system ﬁrst proposes a strategy proﬁle and all environment
+players will follow it as far as they do not have proﬁtable deviations. For this
+reason, another type of RS was proposed, called non-cooperative rational syn-
+thesis (NCRS) in [12]. NCRS asks whether there is a strategy s0 of the system
+such that every 0-ﬁxed NE (a strategy proﬁle where no environment player has
+a proﬁtable deviation) including s0 satisﬁes the speciﬁcation. Decidability and
+complexity of NCRS have also been studied [9,12,13].
+Bruy`ere, et al. [14] investigated the complexity of rational veriﬁcation (RV)
+taking Pareto-optimality as the notion of rationality, and show that RV is coNP-
+complete, ΠP
+2 -complete and PSPACE-complete with parity, Boolean B¨uchi and
+LTL objectives, respectively. Brice, et al. [15] considered weighted (or duration)
+games, adopted NE and subgame-perfect equilibrium as the notions of ratio-
+nality and showed that RV is coNP-complete with mean payoﬀobjectives and
+undecidable with energy objectives.
+Epistemic rationality does not always imply NE. In [16], Aumann and Bran-
+denburger show an epistemic suﬃcient condition for NE in terms of strategic
+form game (not graph game). (Also see [17].)
+As described above, there are already many studies on the decidability and
+complexity of RS and RV. However, all of them take NE or its reﬁnement as
+criteria of rationality. This paper is the ﬁrst step for deﬁning and analyzing
+RV where the rationality is deﬁned in an epistemic way. Also, we think that
+combining an epistemic model with a usual graph game enables us to express
+incomplete information of a player in a natural way.
+Outline
+In Sections 2 and 3, we review graph game and epistemic model. In Section 4, we
+deﬁne rational veriﬁcation problems VPCKRS, VPCKRP,S and VPNashS. The
+Table 1. The complexities of veriﬁcation problems
+VPCKRPos VPCKRP,Pos VPNashPos
+VPNashStr
+Upper bound coNEXPNP
+ΠP
+2
+ΠP
+2-complete PSPACE-complete [9]
+ΣP
+Lower bound
+2 -hard
+coNP-hard
+problem VPCKRS asks whether all strategy proﬁles over the class S of strategies
+satisfy a given speciﬁcation when CKR holds. The problem VPCKRP,S is a
+variant of VPCKRS, where the size of an epistemic model is not greater than
+a polynomial size of a game arena. The problem VPNashS asks whether all NE
+over the class S of strategies satisfy a given speciﬁcation. Table 1 shows the
+complexities of these problems. Str is the class of all strategies and Pos is the
+class of all positional strategies. In Section 5, we summarize the paper and give
+future work.

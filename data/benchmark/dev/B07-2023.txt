@@ -1,0 +1,65 @@
+1. Introduction
+Light-matter interaction is a complex phenomenon that can yield
+a wide range of material appearances. Fluorescence is one such
+phenomenon. Simply put, an incident photon is absorbed by a
+molecule, one of the valence electrons of the molecule’s electronic
+cloud is promoted to a higher energy state. The release of this ab-
+sorbed energy can take multiple forms. One of them, called pho-
+toluminescence, is a radiative process where a photon is emitted
+by the molecule at a different - usually longer - wavelength. When
+the electron keeps the same spin, the phenomenon, named ﬂuo-
+rescence, occurs nanoseconds after the absorption. So far, render-
+ings of ﬂuorescence are restricted to measured models [HHA∗10]
+or diffuse reﬂection models [WWLP06, JHMD18]. We propose to
+reduce this restriction by introducing a microfacet based ﬂuores-
+cence model.
+In this work, we ﬁrst strive to establish a physically based ren-
+dering framework to render Quantum Dots (QDs). QDs are semi-
+conductor nanoparticles that possess strong ﬂuorescent properties,
+namely a high absorption in the Ultraviolet (UV) range and a
+high Quantum Yield (QY) i.e. a high conversion rate between ab-
+sorbed and reemitted photons, and a narrow emission spectrum.
+QDs are the underlying basis for many applications like light-
+https://diglib.eg.org
+https://www.eg.org
+emitting diodes, biological cell marking and tracking or solar panel
+coating and are under intensive research effort [YTC∗23,CLZ∗23].
+The unique properties of those nanocrystals derive from their
+nanometer-scale radius and call upon quantum physics laws of
+light-material interaction for rendering materials containing QDs.
+Our QD framework supports two applications. First is the def-
+inition of an absorption and an emission spectrum for ﬂuorescent
+volumetric rendering. Second, that we believe to be the strongest
+contribution of this paper, is the derivation of a ﬂuorescent mi-
+crofacet specular scattering model. Indeed, microfacet models are
+widely used to render specular surfaces. Nonetheless, to date, no
+model has been derived to simulate ﬂuorescent specular reﬂection.
+To render specular ﬂuorescence with our QD model, we simulate
+the behavior of the surface when sparsely coated with QDs. This
+coating is modeled as a monolayer of QDs placed on top of the sur-
+face. More precisely, we consider how this thin ﬁlm modiﬁes the
+Fresnel coefﬁcients of the underlying surface and results in ﬂuores-
+cence. This leads to a new Bispectral Bidirectional Reﬂection and
+Reradiation Distribution Function (BBRRDF) for rough specular
+ﬂuorescent surfaces. We can underline here that considering specu-
+lar ﬂuorescence is a simplifying assumption of the QD ﬂuorescence
+behavior. This new analytical BBRRDF has adjustable physical pa-
+rameters to control ﬂuorescence appearance. We study the correct-
+ness of our model, validate it with available measured data, evaluate
+the inﬂuence of its parameters and demonstrate its application for
+rendering ﬂuorescent volumes and material surfaces.
+The contribution of our work is threefold:
+• A rendering model for QDs nanoparticles.
+• An analytical, physically based, absorption and emission func-
+tion for ﬂuorescent volume rendering.
+• An analytical, physically based, BBRRDF for microfacet scat-
+tering models.
+The paper is organized as follows. First we offer an overview of
+the state of the art in ﬂuorescent material rendering, QD physics,
+and thin ﬁlm surface coating rendering. Then, we lay out the theo-
+retical background on which our work is based. Afterward, we de-
+scribe our QD model for ﬂuorescent volume rendering followed by
+the derivation of our BBRRDF model for ﬂuorescent specular mi-
+crofacet rendering. Finally, we investigate the validity of our model,
+we study the inﬂuence of the parameters on our model and demon-
+strate its applicability to rendering.

@@ -1,0 +1,67 @@
+INTRODUCTION
+Innovative methods are constantly sought to effectively teach com-
+plex concepts and skills in the rapidly evolving field of computer
+Johanna Pirker
+Ludwig-Maximilians-Universität
+München
+Munich, Germany
+jpirker@iicm.edu
+science education (CSE). Various strategies and approaches have
+been formulated to enhance educational practices within computer
+science (CS). Papastergiou [24] demonstrated the efficacy of digital
+gaming concepts in boosting motivation while learning computer
+memory principles. Incorporating interactive simulations, visual
+aids, and gamified learning environments is a promising approach
+to improve teaching methods in this field [14]. Especially in the
+context of computer science, simulation environments have proven
+to be effective tools for simplifying complex ideas and making
+them more tangible and accessible [2, 32]. This variety of innova-
+tive approaches underscores the dynamic evolution of educational
+paradigms that aim to meet the ever-changing preferences and
+requirements of learners. Teaching game development involves
+various CS aspects, ranging from programming and algorithms to
+graphics rendering and user interaction [15]. It has evolved into an
+engaging and pragmatic method that not only captures students’
+attention, but also provides a tangible framework for understand-
+ing programming, problem-solving, and design principles. Taking
+advantage of the features of games, such as interactivity, challenge,
+and reward, game-based learning promotes active engagement and
+experiential understanding. This approach is especially important
+in technical fields such as programming and game development,
+where hands-on experience is often essential. Integrating game
+elements into educational contexts not only enriches the learning
+process, but also enhances learners’ motivation, critical thinking,
+and problem-solving skills [16]. Games with a purpose use the in-
+herent appeal of games to create immersive learning experiences.
+They often incorporate elements like challenges, rewards, competi-
+tion, and simulation to make learning engaging and enjoyable. This
+approach can be particularly effective in capturing the attention
+of learners, fostering active participation, and improving retention
+of the material being taught. There are already many tools like
+Scratch, Snap!, Alice, or Greenfoot that use exciting gamified activ-
+ities to introduce programming to K-12 students. Miljanovic and
+Bradbury [23] already showed the gap of educational games in non-
+fundamental CS concepts like development methods or software
+design. In particular, there is a lack of games to teach the develop-
+ment of games themselves in a playful way without programming.
+In this paper, we introduce an innovative and immersive edu-
+cational game designed to equip aspiring game developers with a
+comprehensive understanding of game development concepts. The
+users dive into a virtual world where they encounter challenges
+that require them to apply different game development concepts.
+Each achievement unlocks more intricate aspects of game develop-
+ment, guiding the user toward mastery. To evaluate this learning
+approach, we defined the following research objectives:
+• Investigating the user learning experience and motivation
+of a game-based learning tool to teach game development
+concepts.
+• Analyzing the differences between traditional learning and
+a game-based learning approach to teach fundamentals in
+game development.
+Contribution. This paper introduces an AB study with 57 middle
+and high school students evaluating a game-based learning tool
+to teach fundamental concepts of game development. The study
+aims to provide information on the effectiveness of the game-based
+learning approach used by the GameDevDojo tool compared to a
+traditional classroom-based approach with a focus on the learning
+experience and motivation.

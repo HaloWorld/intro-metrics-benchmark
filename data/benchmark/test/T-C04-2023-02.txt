@@ -1,0 +1,167 @@
+I. INTRODUCTION
+Software companies are more and more often starting adopt-
+ing the DevOps methodology for developing their products.
+DevOps strongly relies on technologies for automating the
+build and the deployment of the systems (CI/CD), and it results
+in shorter release cycles [1]. In this context, containerization
+technologies are fundamental to allow developers take control
+over the execution environment of their products. Such tools
+allow developers to reduce the risks of issues arising from
+possible differences between the development/testing environ-
+ment and the production environment. Docker is the leading
+containerization technology, becoming the “Most Loved” and
+“Most Wanted” platform, according to the 2022 Stack Over-
+ﬂow survey [2]. When using Docker for a speciﬁc software
+product, developers are required to write a Dockerﬁle, which
+contains a sequence of instructions that, when executed, allow
+to build an image (Docker image) which can be run in one or
+more lightweight virtual machines (Docker containers).
+Writing Dockerﬁles is not trivial. First, system administra-
+tion skills are required, which developers do not always have.
+FROM tomcat:7.0.75-jre8
+1
+2
+3
+RUN echo deb http://archive.ubuntu.com/ubuntu precise universe multiverse
+>> /etc/apt/sources.list; apt-get update && \
+apt-get -y --fix-missing install autoconf automake build-essential \
+4
+5
+git mercurial cmake libass-dev libgpac-dev libtheora-dev libtool \
+6
+libvdpau-dev libvorbis-dev pkg-config texi2html zlib1g-dev \
+7
+libmp3lame-dev wget yasm && \
+apt-get clean
+8
+9
+10
+WORKDIR /usr/local/src
+11
+# Install x265
+RUN hg clone https://bitbucket.org/multicoreware/x265 && \
+12
+13
+cd /usr/local/src/x265/build/linux && \
+14
+cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr ../../source && \
+15
+make -j 8 && \
+make install
+16
+17
+18
+WORKDIR /usr/local/src
+# Install ffmpeg.
+19
+RUN git clone --depth 1 && \
+20
+21
+cd ffmpeg && \
+22
+git://source.ffmpeg.org/ffmpeg && ./configure \
+--extra-libs="-ldl" --enable-gpl --enable-libass \
+23
+24
+--enable-libvorbis --enable-libx265 --enable-nonfree && \
+25
+make -j 8 && \
+26
+make install
+27
+28
+WORKDIR /
+Fig. 1: Example of Dockerﬁle for Tomcat and FFMpeg.
+Second, while basic Dockerﬁles templates can be used
+as a starting point, they need to be adapted to the speciﬁc
+requirements of the software system at hand. To clarify this,
+let us consider the scenario in which a developer needs an
+environment that contains both Apache Tomcat as a web server
+and FFMpeg for processing videos, with the support of the
+x265 codec. While templates exist for the former, they do
+not contain hints about how to provide also the latter. Fig. 1
+shows an example of possible solution: Such a Dockerﬁle
+starts from a pre-deﬁned image which contains Tomcat and
+it installs FFMpeg with the support of x265 on top of it.
+It can be noticed that determining the commands required
+to achieve the latter goal requires a moderate effort and it
+is prone to errors. This problem has been observed in the
+literature. For example, in the survey conducted by Reis et al.
+[3], the authors observed that developers (especially the less
+experienced ones) perceive the creation of Dockerﬁles as a
+time consuming activity. Moreover, using Dockerﬁles from
+tutorials and blob posts as a support for their creation can
+lead to broken Docker images [4].
+Some tools and approaches have been introduced to help
+developers to write Dockerﬁles. Some of them [5]–[9] take as
+input the context and suggest whole Dockerﬁles based on it.
+Such tools are handy since they allow developers to quickly
+have a starting point. They also require limited effort from the
+developers.
+However, they are not able to recognize the need for
+speciﬁc libraries (like FFMpeg, in the previous example).
+Other tools provide a more in-depth support, but they are
+limited to speciﬁc programming languages (e.g., DockerizeMe
+for Python). The approach recently introduced by Ye et al. [10]
+can recommend packages that need to be installed given an
+initial set of dependencies, but it only supports developers in
+the deﬁnition of the dependencies to install. The developer still
+needs to write complex instructions, like the ones required to
+build the FFMpeg and x265 libraries in Fig. 1.
+Finally, there are code completion tools that support devel-
+opers while writing Dockerﬁles. A recent example is GitHub
+Copilot [11], which relies on Deep Learning (DL) to achieve
+this goal. Such tools, however, require that developers manu-
+ally write part of the Dockerﬁle, so that they can complete
+it. None of such tools and approaches is able to generate
+complete Dockerﬁles from a high-level description of what the
+developer wants in the Dockerﬁle (i.e., software requirements),
+minimizing the effort required, in terms of writing and knowl-
+edge required, to create Dockerﬁles. Previous research [12]–
+[15] show that DL is a viable solution for code generation-
+related tasks. However, to the best of our knowledge, no
+previous work tested to what extent DL can be used to generate
+complete Dockerﬁles.
+In this paper, we aim to ﬁll this gap. We ﬁrst deﬁne
+the format of a structured high-level speciﬁcation to deﬁne,
+via natural language, the requirements for the deﬁnition of
+Dockerﬁles. Then, we deﬁne a methodology for automatically
+inferring such a high-level speciﬁcation (HLS) from existing
+Dockerﬁles, so that we can build a dataset large enough to
+train and test a DL model. To this aim, we rely on the largest
+collection of Dockerﬁles available in the literature [16], con-
+taining 9.4M Dockerﬁle snapshots extracted from all the open-
+source projects hosted on GitHub. We run our speciﬁcation-
+inference tool on them and, after a ﬁltering procedure where
+duplicates and invalid Dockerﬁles are removed, we end up
+with a set of 670,982 unique pairs ⟨HLS, Dockerﬁle⟩. We use
+this dataset to train and test a state-of-the-art DL model, the
+Text-to-Text Transfer Transformer (T5) [17], which has been
+proven effective when supporting several coding tasks [13],
+[14], following the same pipeline deﬁned in the literature.
+We compare the DL-based approach with two Information
+Retrieval (IR)-based approaches (i.e., less complex and less-
+resource-requiring alternatives), and we check to what extent,
+given a HLS, the output Dockerﬁles of the three techniques:
+(i) meet the input requirements, (ii) are similar to the target
+Dockerﬁle, and (iii) allow to build a Docker image similar to
+the target one.
+We obtain mixed results: While T5 achieves similar results
+to the best baseline in terms of adherence to the requirements,
+it generates Dockerﬁles less similar to the target Dockerﬁle.
+On the other hand, we found that the build of the Dockerﬁles
+generated with T5 succeeds more often and that a higher per-
+centage of intermediate layers produced during the build match
+the ones obtained with the target Dockerﬁles. Interestingly, we
+also found that T5 truncates the Dockerﬁles.
+This might be due to two main issues. First, a larger
+training dataset might be needed for this task: Despite we
+consider the largest collection of Dockerﬁles in the literature
+[16], our results suggest that the T5 learning could beneﬁt from
+more training data, considering the number of used instances
+to previous studies working on source code [18]. Second, a
+different T5 training stop criterion needs to be deﬁned:
+The stop criterion we adopt, which is the one currently used
+for coding tasks [14], is based on the convergence in terms of
+BLEU-4 score. However, considering our results, it seems to
+be ineffective in the evaluated context.

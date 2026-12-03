@@ -1,0 +1,87 @@
+Introduction
+The framework of document spanners [10] is an established formalism to express declarative
+information extraction tasks. A spanner specifies the possible ways to assign variables over
+a textual document, producing so-called mappings which are the result of the extraction:
+each mapping assigns the variables to a factor of the document, called a span. The spanner
+formalism has been defined in terms of several operators, in particular regular operations
+extended with capture variables (corresponding to so-called regular spanners), operators
+from relational algebra (which can sometimes be translated into regular expressions), string
+equality (the so-called core spanners), etc.
+Existing operators do not give a simple way to extract mappings that are maximal
+according to some criteria. However, there are natural cases in which some mappings are
+preferred to others. In fact, traditional declarative systems for information extraction provide
+explicit mechanisms for restricting the extracted spans to the maximal ones according to
+different comparisons. IBM’s SystemT [18] has the consolidation rules such as “contained-
+within” (where a span dominates its subspans) and “left-to-right” (where a span dominates
+all shorter spans that begin at the same position). Similarly, the GATE system [9] features
+controls such as “Appelt” (which is similar to SystemT’s “left-to-right”). Alternatively, in
+the schemaless context of document spanners where we can assign spans to only a subset
+of variables [19], we may want to only capture spans which assign a maximal subset of the
+variables and cannot be extended by assigning more variables; in the spirit, for instance, of
+the relational full disjunction [14] or the OPTIONAL operator of SPARQL [2].
+To explore the expressive power of operators such as controls and consolidators, Fagin et
+al. [11] proposed a framework that enriches document spanners with a previous concept of
+prioritized repairs [27]. There, they defined the notion of a “denial preference-generating
+dependency” (denial pgd) that expresses the binary domination relationship using the
+underlying spanner language. When this relationship is transitive, the result of applying
+the denial pgd is precisely the set of maximal tuples. However, they did not address the
+computational complexity of this operator and, consequently, it has been left open. (Moreover,
+their study does not apply to the schemaless context.)
+The notion of maximal matches has been abundantly studied in other areas of database
+research, where it is called the skyline operator [5]. Intuitively, the skyline of a set of results
+under a partial order relation is the set of the results that are maximal, i.e., are not dominated
+by another result. The complexity of skyline computation has been investigated under many
+dimensions, e.g., I/O access [26], parallel computation [1], or noisy comparisons [17]. However,
+we are not aware of a study of the complexity of this operator to extract the maximal matches
+of document spanners. This is the focus of the present paper.
+Contributions.
+We present our contributions together with the structure of the paper. After
+some necessary preliminaries (Section 2), we first introduce in Section 3 the skyline operator.
+The operator is defined as extracting the maximal mappings of a spanner on a document
+with respect to a partial order on the mapping, which we call a domination relation. In
+particular, we define the span inclusion, span length, variable inclusion, and left-to-right
+domination relations, which cover the examples presented above.
+To allow for a unified study of these operators, and similarly to [11], we propose a general
+model where the domination relations are themselves expressed as document spanners. More
+precisely, a domination rule is a spanner that defines a domination relation on every document:
+it indicates which mappings dominates which other mappings, by intuitively capturing pairs
+pm, m1q that indicate that m1 dominates m. We also focus on so-called variable-wise rules,
+where the domination relation on mappings can be defined as a product of relations on spans.
+In other words, a variable-wise rule is a spanner expressing which spans dominate which
+spans, and the domination relation on mappings is obtained in a pointwise fashion across the
+variables, like the ceteris paribus semantics for preference handling in artificial intelligence [6]
+or Pareto-optimal points for skyline queries on multidimensional data [17]. All examples
+introduced earlier can be expressed in this variable-wise way.
+We then begin our study of how to evaluate the skyline operator on document spanners,
+and start in Section 4 with the question of expressiveness: does the operator strictly increase
+the expressive power of spanner formalisms, or can it be rewritten using existing operators?
+We show that regular spanners are closed under the skyline operator, generalizing a result
+of [11] to the schemaless context. By contrast, we show that core spanners are not closed
+under skylines, even for the fixed variable inclusion or span inclusion domination relations,
+again generalizing a result of [11].
+Next, we explore the question of whether it is possible to tractably rewrite the skyline
+operator into regular spanners, to allow for efficient evaluation like, e.g., the polynomial-time
+compilation of the join operator in the schema-based context (see [20], Lemma 4.4.7). We
+present in Section 5 a lower bound establishing that this is not the case: even for variable
+inclusion domination, applying the skyline operator to a spanner expressed as a sequential
+variable-set automaton (VA) incurs a necessary exponential blowup. This result is shown by
+identifying a connection between VAs and nondeterministic read-once branching programs
+(NROBPs). This general-purpose method can be used outside of the context of skylines, and
+in fact we also use it to show a result of independent interest: there are regex-formulas on
+which the natural join operator incurs an unavoidable exponential blowup (Theorem 5.5).
+We then move in Section 6 from state complexity to the computational complexity of
+skyline evaluation for regular spanners. This task is clearly tractable in data complexity, i.e.,
+for a fixed spanner and domination rule: we simply compute all captured mappings, and
+filter out the non-maximal ones. More interestingly, assuming P ‰ NP, we show that the task
+is intractable in combined complexity, i.e., as a function of the input spanner (Theorem 6.3),
+already in the case of the variable inclusion relation. Hence, we cannot tractably evaluate
+the skyline operator in combined complexity, even without compiling it to an explicit VA.
+Lastly, we study in more detail how the complexity of skyline computation depends
+on the fixed domination relation: are there non-trivial domination rules for which skyline
+computation is tractable in combined complexity? We show in Section 7 a sufficient condition
+on domination rules which is satisfied by all example rules that we mentioned and which implies
+(conditional) intractability (Theorem 7.5). We then show that, for a class of domination rules
+called variable-inclusion-like rules, a variant of this condition can be used for a dichotomy to
+classify which of these rules enjoy tractable skyline computation (Theorem 7.7). We finish
+with examples of tractable and intractable rules in the general case.
+We conclude in Section 8. For reasons of space, most proofs are deferred to the Appendix.

@@ -1,0 +1,243 @@
+Introduction
+Multi-Agent Path Finding (MAPF) is the problem of plan-
+ning the collision-free motion of agents that operate on a
+graph (see formal problem definition below). MAPF has a
+wide range of applications in transportation, logistics, and
+beyond, from warehouse automation (Li et al. 2020) through
+train scheduling (Atzmon, Diei, and Rave 2019), to pipe
+routing (Belov et al. 2020). The increasing proliferation of
+multi-agent systems has led to MAPF being a highly active
+research area in AI and robotics, where MAPF serves as a
+discrete abstraction of multi-robot motion planning.
+In this paper we study the following time optimization
+objectives for MAPF:
+• Makespan–where we wish to minimize the time at which
+the last agent reaches its goal.
+• Flowtime (also known as sum-of-costs)– where we wish
+to minimize the total time it takes the agents to reach their
+goals, i.e., the sum of all the agents’ individual arrival
+times.
+Arguably, these objectives are the most prevalent for MAPF.
+Therefore, when using the term MAPF (or time-optimal
+MAPF) in the sequel, we refer to MAPF with either of these
+objectives, unless stated otherwise.
+Since finding optimal solutions for MAPF is intractable
+(see review below), the problem has been attacked along
+many fronts, leading to dozens of diverse algorithms
+(which we also call solvers) being proposed. Optimal
+MAPF algorithms include the popular Conflict-Based Search
+(CBS) (Sharon et al. 2015), which has seen multiple improve-
+ments over the years (see, e.g., (Felner et al. 2018; Li et al.
+2019)). Other algorithms include Branch-and-Cut-and-Price
+(BCP) (Lam et al. 2019), which is based on mixed-integer pro-
+gramming, Lazy CBS (Gange, Harabor, and Stuckey 2019),
+which uses lazy-constraint programming, and the satisfiabil-
+ity modulo theory-based SMT-CBS (Surynek 2019).
+Over time, the development of improved algorithms has al-
+lowed effectively solving a wide range of increasingly larger
+instances. Nevertheless, despite significant progress, optimal
+solvers can still struggle to scale. At the same time, the per-
+formance of algorithms is not well-understood: It has been
+observed that instances that do not exhibit notable differences
+can result in very different running times (Salzman and Stern
+2020). Furthermore, it has been challenging to empirically
+establish an algorithm dominating all others (Felner et al.
+2017), leading to research on algorithm selection (Kaduri,
+Boyarski, and Stern 2020) and to the search for parameters
+governing algorithms’ performance (Ewing et al. 2022).
+Alongside the incomplete understanding of MAPF algo-
+rithms’ performance, a more fundamental question has been
+raised on what makes the problem itself hard (Felner et al.
+2017; Gordon, Filmus, and Salzman 2021). Gaining a deeper
+understanding of the problem’s computational complexity
+has been recently highlighted as a major open challenge (Salz-
+man and Stern 2020). A major driving force in this work is
+to deepen such understanding, with the ultimate goal of ap-
+plying it to obtain more scalable algorithms. To this end, we
+provide a fine-grained complexity analysis of MAPF, as we
+outline next.
+Previous work and remaining questions
+The complexity of time-optimal MAPF has been extensively
+studied. Earlier hardness results apply mostly to non-planar
+graphs (i.e., graphs that cannot be drawn in the plane such
+that edges do not cross) (Surynek 2010; Yu and LaValle 2013;
+Ma et al. 2016). A significant downside of such proofs is that
+they do not hold (i.e., cannot be easily adapted) for the more
+typical use cases of MAPF, which concerns planar environ-
+ments. Benchmarks and empirical performance evaluations
+typically revolve around the even more special case of 2D
+grids, which serve as an abstraction for structured environ-
+ments such as warehouses. Consequently, a major theme of
+subsequent complexity research has been to obtain results
+for more grid-like environments. Complexity analysis for re-
+stricted cases is valuable as it can indicate whether the special
+structure of such cases can be exploited to obtain improved
+algorithms. We therefore echo this theme and focus on the
+planar case.
+Indeed, later hardness results have been presented for pla-
+nar graphs (Yu 2016), finally culminating with hardness for
+2D grids in the works of (Banfi, Basilico, and Amigoni 2017)
+and (Demaine et al. 2019) (the latter applies only to makespan
+minimization). As for recent results, a highly restricted vari-
+ant where agents must simply follow given straight paths on
+a 2D grid, without an optimization objective, has been shown
+to be NP-hard (Abrahamsen et al. 2023). An even newer re-
+sult (which we became of aware of during the review process)
+shows that makespan minimization on 2D grids is NP-hard
+even for a fixed makespan value and fixed-parameter tractable
+when parameterized by the number of agents, assuming no
+obstacles (Eiben, Ganian, and Kanj 2023).
+Nevertheless, some open questions remain within the
+prevalent MAPF formulation for 2D grids, which we now
+highlight.
+Colored MAPF.
+In practice, it may be more natural to
+consider the agents as being divided into teams rather than
+viewing each agent as unique. In the k-colored MAPF
+variant (Bart´ak, Ivanov´a, and Svancara 2021; Solovey and
+Halperin 2014), there are k teams of agents, each with its
+own set of targets. A valid solution then involves having each
+target be reached by any of the agents in the team. k-colored
+MAPF generalizes standard (labeled) MAPF, where each
+agent may be viewed as a singleton team. On the other end
+of the spectrum, we have unlabeled or anonymous MAPF,
+where all the agents are viewed as being part of one team and
+a target may be assigned to any agent. The unlabeled case
+can be efficiently solved by a reduction to network flow (Yu
+and LaValle 2012). Therefore a natural question is whether
+efficient solutions exist for other small k values. Previously,
+(Yu 2016) has shown that on planar graphs the problem is NP-
+hard already for k = 2. On 2D grids, only the NP-hardness
+for k = 3 for makespan has been shown (Demaine et al.
+2019).
+Therefore, our first question (Q1) is whether 2-colored
+MAPF on 2D grids is NP-hard. We point out that hardness
+has been conjectured but ultimately left unresolved (Banfi,
+Figure 1: Two MAPF instances, where start cells are filled
+and target cells are unfilled. Left: An instance having an
+individually optimal solution, for which the paths are shown.
+Right: An instance that does not have such a solution, as
+any combination of individually optimal paths for r1 and r2
+would result in a collision.
+Basilico, and Amigoni 2017).
+Finding agent-wise individually optimal solutions.
+For
+the flowtime objective, we also investigate the complexity of
+finding a solution whose cost equals the lower bound cost. A
+lower bound cost for a MAPF instance is defined as the sum
+of costs of all agents’ individually optimal paths, which are
+optimal paths when all other agents are ignored. We call such
+a solution an individually optimal solution. In such a solution
+every agent moves at every time step along some shortest
+path to its goal until reaching it. See Figure 1 for examples.
+Alternatively stated, if we let ∆ denote the difference be-
+tween the cost of the optimal solution and the lower bound
+cost of a given MAPF instance, the problem is to decide
+whether ∆= 0. Note that this problem is easier than opti-
+mally solving MAPF, since finding an optimal solution also
+solves the former problem.
+Our motivation stems from the inherent connection be-
+tween ∆ and the amount of computation needed to optimally
+solve MAPF. In terms of search-based solvers, such as CBS,
+the size of the high-level search tree may grow exponentially
+with ∆. This fact stems from the typical flow of optimal
+MAPF solvers, which begins by determining the existence
+of an individually optimal solution and only proceeds to
+look for more expensive solutions if no such solution exists.
+Therefore, it seems natural to ask whether the initial step of
+deciding whether ∆= 0 can be done more efficiently.
+The answer for planar graphs has been negative since in-
+stances in the hardness proof of (Yu 2016) are yes-instances
+if and only if ∆= 0. However, we cannot say the same for
+the proof for 2D grids (Banfi, Basilico, and Amigoni 2017)
+since their construction does not bound ∆ in yes-instances.1
+We therefore pose the following question (Q2): For MAPF
+with the flowtime objective on 2D grids, is it NP-hard to
+determine the existence of an individually optimal solution?
+Note we can define an equivalent question for the
+makespan objective, though its answer is immediate since for
+makespan any existing construction can be easily modified
+to show hardness for this case.2
+1In yes-instances in their proof the clause agents may have to
+take detours, resulting in paths longer than their individually optimal
+paths. Hence the answer to the decision question in their proof does
+not indicate whether ∆= 0.
+2Suppose that there is a hardness construction showing that
+∆= 0
+2-colored
+Paper
+2D grids
+(flowtime only)
+MAPF
+✓
+✓
+(Yu 2016)
+✓
+(Demaine et al. 2019)
+n/a
+3-colored
+✓
+(Banfi et al. 2017)
+✓
+✓
+✓
+this work
+3 directions
+# of agents
+Remark
+O(m2)
+n/a
+O(nm)
+Makespan only
+O(nm2 + n2m)
+✓
+m
+Table 1: Comparison of previous hardness results for planar graphs. The “# of agents” column shows the number of agents used
+in the MAPF instance output by each reduction in terms of the size of the input 3-SAT formula, where n and m are the number
+of variables and clauses, respectively. For completeness, we note here that proofs for the non-planar case (see references in main
+text) generally also show hardness for 2-colored MAPF and for the decision question of whether ∆= 0. Such proofs may be
+simpler at the expense of not being applicable to planar environments. Remark: The number of agents and directions used in
+each construction are worst case based on the details given in each proof. They may be lower following a more careful analysis
+of the respective proofs.
+Contribution
+We provide a new NP-hardness proof for MAPF on 2D grids
+that settles the hardness of the restricted variants in Q1 and
+Q2. Namely, 2-colored MAPF and finding an (agent-wise)
+individually optimal solution remain NP-hard on 2D grids.
+Our results are tight in the following sense: For Q1 the case
+of k = 1 (i.e., anonymous MAPF) is efficiently solvable.
+Similarly, Q2 considers the smallest value for ∆. Thus, our
+proof replaces and unifies multiple previous proofs, includ-
+ing those of (Yu 2016; Banfi, Basilico, and Amigoni 2017;
+Demaine et al. 2019), while obtaining stronger results that
+close two gaps in MAPF’s complexity.
+Moreover, our proof is simpler in terms of using fewer
+agents than previous proofs for the planar case; see Table 1
+for a comparison with previous proofs. The relatively low
+number of agents in our reduction stems from the fact that
+we only use one type of agent, as opposed to multiple types
+used in previous reductions.3 Consequently, this makes it
+(arguably) easier to visualize our complete construction, with
+all its constituent components, on the 2D grid.
+Finally, we establish a new tractability frontier for MAPF
+based on the number of cardinal directions agents can move
+along. Our proof uses only three such directions, as opposed
+to previous 2D grid proofs, which use all four directions. We
+complement the hardness results by showing that if we allow
+only two directions of motion, we can efficiently find an in-
+dividually optimal solution for flowtime (if such a solution
+exists). While this positive result is quite restricted, it sheds
+new light on the structure of optimal solutions. Namely, we
+prove that yes-instances have a canonical solution that can
+be found by a simple prioritized planning-based algorithm.
+Overall, by bridging complexity analysis and algorithm de-
+sign we hope to inspire enhanced reasoning techniques that
+can further improve MAPF solvers.
+deciding whether a solution with makespan better than M exists.
+Then we may modify the construction by adding a single agent
+whose target is M units away in a separate part of the construction
+from the rest of the agents. The lower bound for makespan becomes
+M due to the new agent.
+3By “types of agents” we refer to agents having a distinguished
+role in the proof, e.g., agents representing SAT clauses versus agents
+representing variables.

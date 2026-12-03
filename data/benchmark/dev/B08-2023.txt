@@ -1,0 +1,161 @@
+Introduction
+Many real life scenarios involve more than one objective. These sit-
+uations are often modeled as multi-objective optimization problems.
+These are deﬁned by the set of possible decisions, along with func-
+tions that describe the different objectives. As a concrete example,
+we use the context of social choice, in which the objective functions
+represent people’s utilities. Different criteria can be used to deter-
+mine optimality when considering multi-objectives. For example, the
+utilitarian criterium aims to maximize the sum of utilities, whereas
+the egalitarian criterium aims to maximize the least utility. This pa-
+per focuses on the leximin criterium, according to which one aims to
+maximize the least utility, and, subject to this, maximize the second-
+smallest utility, and so on. In the context of social choice, the leximin
+criterium is considered a criterium of fairness, as strives to beneﬁt,
+as much as possible, the least fortunate in society.
+Common algorithms for ﬁnding a leximin optimal solution are it-
+erative, optimizing one or more single-objective optimization prob-
+lems at each iteration (for example [1, 2, 4, 15, 16, 19]). Often, these
+single-objective problems cannot be solved exactly (e.g. when they
+are computationally hard, or when there are numeric inaccuracies in
+∗ Contact information: eden.r.hartman@gmail.com, avinatan@cs.biu.ac.il,
+aumann@cs.biu.ac.il, erelsgl@gmail.com.
+the solver), but can be solved approximately. In this work, we deﬁne
+an approximate variant of leximin and show how such an approxima-
+tion can be computed, given approximate single-objective solvers.
+The Challenge
+When single-objective solvers only approximate
+the optimal value, existing methods for extending the solvers to lex-
+imin optimally may fail, as we illustrate next.
+A common algorithm, independently proposed many times,
+e.g. [1, 15, 16, 19], is based on the notion of saturation. It oper-
+ates roughly as follows. In the ﬁrst iteration, the algorithm looks for
+the maximum value that all objective functions can achieve simul-
+taneously, denoted z1. Then, it determines which of the objective
+functions are saturated — that is, cannot achieve more than z1 given
+that the others achieve at least z1. Afterwards, in each iteration t,
+given that for any i < t the objective-functions that were determined
+saturated in the i’th iteration achieve at least zi, it looks for the max-
+imum value that all other objective-functions can achieve simultane-
+ously, denoted zt, and then determines which of those functions are
+saturated. When all functions become saturated, the algorithm ends.
+The following simple example demonstrates the problem that may
+arise when the individual solver may return sub-optimal results. Con-
+sider the following problem:
+lex max min
+{f1(x) = x1, f2(x) = x2}
+(2) x ∈ R2
+s.t.
+(1) x1 + x2 ≤ 1,
++
+As f1 and f2 are symmetric, the leximin optimal solution in this case
+is (0.5, 0.5). Now suppose that rather than ﬁnding the exact value
+0.5, the solver returns the value 0.49. The optimal value of f1 given
+that f2 achieves at least 0.49 is 0.51, and vice versa for f2. As a
+consequence, none of the objective functions would be determined
+saturated, and the algorithm may not terminate. One could perhaps
+deﬁne an objective as ”saturated” if its maximum attainable value is
+close to the maximum zt, but there is no guarantee that this would
+lead to a good approximation1
+Contributions
+This paper studies the problem of leximin opti-
+mization in multi-objective optimization problems, focusing on prob-
+lems for which even the single-objective problems cannot be solved
+exactly in polynomial time. Our contribution is twofold.
+First, a new deﬁnition of leximin approximation is presented. It
+captures both multiplicative and additive errors. The deﬁnition has
+several desirable properties, including that a leximin optimal solution
+1 An example will be given on request.
+is always approximately-optimal, and that the deﬁnition is equivalent
+to the original one in the absence of errors.
+Second, an algorithm is provided that, given an approximation
+algorithm for a single-objective problem, computes a leximin ap-
+proximation to the multi-objective problem. The algorithm was
+ﬁrst presented by Ogryczak and ´Sliwi´nski [17] for exact leximin-
+optimization. In contrast to the saturation-based algorithm described
+in the Introduction, this algorithm always terminates, even when
+the single-objective solver is inaccurate. Moreover, the accuracy of
+the returned solution is closely correlated with the accuracy of the
+single-objective solver — given an (α, ǫ)-approximation algorithm
+for the single-objective problem (where α and ǫ describe the multi-
+plicative and additive factors respectively), the returned solution is
+α2
+␐
+␑
+ǫ
+an
+1−α+α2 ,
+-approximation of leximin. Importantly, this
+1−α+α2
+holds for any number of objectives.
+Our algorithm is applicable whenever a single-objective solver is
+inaccurate due to numerical issues, such as ﬂoating-point rounding
+errors, or stopping an iterative solution procedure before complete
+convergence.
+Organization
+Section 2 gives preliminary knowledge and basic
+deﬁnitions. Section 3 presents the deﬁnition of leximin approxima-
+tion. An algorithm for computing such an approximation is presented
+in Section 4. Section 5 concludes with some future work directions.
+1.1
+Related Work
+This paper is related to a large body of research, which can be clas-
+siﬁed into three main ﬁelds: multi-objective optimization problems,
+approximation variants of known solution concepts, and algorithms
+for ﬁnding optimal leximin solutions.
+In general multi-objective2 optimization problems, ﬁnding a lex-
+imin3 optimal solution is quite common goal [8], which is still an
+open challenge. Studies on this topic are usually focused on a speciﬁc
+problem and leverages its special characteristics — the structure of
+the feasible region and objective-functions that describe the concrete
+problem at hand. In this paper, we focus on the widely studied do-
+main of resource allocation problems [14]. In that context, as leximin
+maximization is an extension of egalitarian welfare maximization, it
+is usually mentioned when fairness is desired.
+There are cases where a leximin optimal solution can be calcu-
+lated in polynomial time, for example in: fair allocation of divisi-
+ble items [19], giveaway lotteries [2], portioning with ordinal prefer-
+ences [1], cake sharing [4], multi-commodity ﬂow networks [15], and
+location problems [18]. However, even when algorithms are theoreti-
+cally polynomial, they can still be inaccurate in practice, for example
+due to numeric round-off errors.
+In other cases, calculating a leximin optimal solution is NP-hard,
+for example in: representative cohort selection [10], fair combinato-
+rial auctions [5], package upgrade-ability [7], and allocating papers
+to referees [9, 13]. However, to our knowledge, studies of this kind
+typically suggest non-polynomial algorithms and heuristics for solv-
+ing small instances of the general problem and empirically evaluate
+their efﬁciency, rather than suggesting polynomial-time approxima-
+tion algorithms.
+Another approach to leximin optimization is to represent the lex-
+imin ordering by an aggregation function. Such a function takes a
+2 Multi-objective is also called multi-criteria (for example in [8]).
+3 Leximin is also called Max-Min fairness (for example in [15]), Lexico-
+graphic Min-Max (for example in [17]), Lexicographic max-ordering (for
+example in [8]) and Leximax (for example in [10]).
+utility vector and returns a number, such that a solution is leximin-
+preferred over another if-and-only-if its aggregate number is higher.
+Finding such a function will of course reduce the problem to solving
+only one single-objective optimization problem. Unfortunately, it is
+known that no aggregate function can represent the leximin ordering
+in all problems [14, 16]. Still, there are interesting cases in which
+such functions can be found. For example, Yager [20] suggested that
+the ordered weighted averaging (OWA) technique can be used when
+there is a lower bound on the difference between any two possible
+utilities. However, it is unclear how (and whether) approximating the
+aggregate function would translate to approximating leximin.
+To the best of our knowledge, other general approximations of lex-
+imin exist but they are less common. They are usually mentioned in
+the context of robustness or noise (e.g. [10, 11]) and lack character-
+istics that we emphasize within the context of errors.
+Most similar to our work is the recent paper by Henzinger et
+al. [10]. This paper presents several approximation variants of lex-
+imin for the case of additive errors in the single-objective problems.
+Their motivation is different than ours — they use approximation as
+a method to improve efﬁciency and ensure robustness to noise. How-
+ever, one of their deﬁnitions, (ǫ-tradeoff Leximax) ﬁts our motivation
+of achieving the best possible leximin-approximation in the presence
+of errors. In fact, our approximation deﬁnition can be viewed as a
+generalization of their deﬁnition to include both multiplicative and
+additive errors. It should also be noted that the authors mention mul-
+tiplicative approximation in the their Future Work Section.

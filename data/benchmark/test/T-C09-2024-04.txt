@@ -1,0 +1,99 @@
+Introduction
+Business process management (BPM) can provide organizations with many ben-
+efits by improving their regular operating procedures. Organizations looking to
+utilize these benefits first need to discover and model their business processes,
+which is a very time consuming, and therefore expensive task [12]. To alleviate
+this, researchers in the BPM community use the information contained in nat-
+ural language process descriptions from sources like quality management hand-
+books, documentation of standard operating procedures, or employee notes to
+automatically generate formal process models. While this area is actively re-
+searched [1, 4, 7, 10, 12, 24], new and innovative approaches are quite rare. One
+reason is the limited availability of data to develop, train, and assess approaches.
+Recent initiatives aim to mitigate this issue, providing a gold-standard dataset
+for the process information extraction task—PET [8]. With this dataset, sys-
+tems for extracting process information can be developed, which in turn are the
+basis for subsequent automated model generation methods, allowing fully au-
+tomated process model generation from process descriptions. Still, this dataset
+contains only 45 process descriptions, which is not enough to train deep neural
+networks [24], although they have been shown to be well suited for similar tasks
+in other areas [5]. Even techniques based on pretrained large language models
+are affected by the lack of data, as rigorous evaluation on many different data
+sources is essential to assess their practicality, especially in light of the large vari-
+ation in terms of the structure, style, and contents of textual documents that
+contain process information [2].
+The lack of suitable data for process information extraction tasks can in
+part be attributed to the effort required to establish gold standard annotations.
+Such annotations are a critical requirement for both training and evaluation of
+information extraction approaches. However, manually annotating process in-
+formation in textual process descriptions involves elaborate guidelines [8] and
+considerable ambiguity [3, 11], making it time consuming and mentally taxing.
+Fig. 1 shows two sentences of a process description from the PET dataset, fully
+annotated with the gold-standard process information. Note, that annotating
+these sentences requires identifying 14 process-relevant elements, and 16 depen-
+dencies between them, in just these two sentences, where the average description
+in PET has 9.27 sentences [8]. We discuss the task in detail in Sect. 3.1 and how
+to circumvent this complexity in Sect. 3.2. Additionally, depending on the an-
+notation schema, some of these annotations are not intuitive, e.g., “decides”,
+which would intuitively be annotated as an activity, underlining the need for
+annotation guidelines mentioned above.
+Recognizing this issue, we explore how dataset creators (annotators) can be
+assisted in their data annotation task, so that their workload is lightened, while
+simultaneously improving the quality of their extractions. Therefore, in this pa-
+per, we propose and evaluate the benefits of two assistance features that can
+support human annotators: (1) AI-based recommendations, which allow anno-
+tators to quickly tackle trivial parts of the annotation task—as well as receive
+suggestions for less trivial aspects—and (2) the use of a visualizations of the cur-
+rently annotated information through a graphical process model, which allows
+annotators to observe the process that they have so far captured. Note that, al-
+though the task of text annotation is generic, the assistance features are tailored
+to the specifics of text annotations for process information extraction.
+We implement both assistance features in a prototypical annotation tool
+that we use as a basis for a rigorous user study with 31 participants, ranging
+from modeling novices to experts, to assess the effectiveness and efficiency of
+the proposed features. Code3 and data4 are made publicly available to the re-
+search community, to allow others to efficiently and effectively annotate their
+3 see https://github.com/JulianNeuberger/assisted-process-annotation
+4 see https://zenodo.org/doi/10.5281/zenodo.12770686
+A customer brings in a defective computer and the CRS checks the defect
+and hands out a repair cost calculation back.  If the customer decides that
+the costs  are acceptable,  the process continues, otherwise she takes her
+computer home unrepaired.
+Entity
+Mention Detection
+Resolution
+Relation Extraction
+Actor Performer
+Activity Data
+Actor
+Same Entity
+Same Gateway
+XOR Gatew.
+Activity
+Uses
+Condition Spec.
+Flows
+Fig. 1. The first two sentences of document doc-1.2 in the PET dataset, fully annotated
+with entity mentions, entity references, and relations.
+own datasets, but also encourages exploration of additional assistance features.
+The main insights from this study are as follows.
+1. Assisting annotators with suggestions made by artificial intelligence systems
+is observed to make annotating process relevant information in textual pro-
+cess descriptions significantly easier. This results in a significant reduction of
+key workload metrics by more than one half (−51.0%). At the same time, as-
+sistance improves the quality of extracted information measured in F1 score
+by up to +0.224 (+38.9%).
+2. The use of assistance features is recognized to considerably reduce the gap
+between novice and experienced process modelers in annotation tasks. Specif-
+ically, complete beginners can reach the comparable annotation quality as
+expert annotators, speeding up the training process for new data annota-
+tors considerably. This insight shows that annotation features can help as-
+sembling larger data annotation teams, and speeds up the creation of new
+datasets in the space of business process model extraction from natural lan-
+guage text.
+The rest of this paper is structured as follows. In Sect. 2, we discuss related work
+on process information extraction, relevant user studies, and annotation tools.
+In Sect. 3, we present our concept behind a tool built specially for annotating
+textual process descriptions, its implementation in a research prototype, and the
+assistance features. In Sect. 4 we describe the design and execution of the user
+study. We present results for this study in Sect. 5. We conclude the paper in
+Sect. 6, summarizing, discussing limitations, and describing future work.

@@ -1,0 +1,77 @@
+Introduction
+Automatically generating realistic 3D facial animations from speech
+has long been a compelling yet challenging goal in computer graph-
+ics, with applications in film, virtual reality, video games, and edu-
+cation.
+Recent deep generative methods produce realistic facial move-
+ments with accurate lip-sync [Sun et al. 2024; Xing et al. 2023; Zhao
+et al. 2024]. These methods use datasets of paired audio and se-
+quences of 3D meshes, and learn to generate a sequence of facial
+movements that match the speech. While good lip synchronization
+may suffice for some applications, how the speech is conveyed is
+equally important for generating compelling facial performances.
+There are many ways the same line can be delivered, as many facial
+movements are only weakly correlated with audio (e.g. movements
+of eyebrows, forehead, range of the mouth articulation). Providing
+an intuitive method for controlling the motion generation remains
+an open problem.
+Some recent work attempts to add control signals for the gen-
+eration, by using emotion labels [Daněček et al. 2023] and text
+[Zhao et al. 2024]. In practice, speech performance is influenced by
+myriad factors (e.g., character quirks, emotional tone, or speaker
+identity), making it difficult to annotate or discretize these dimen-
+sions without imposing rigid categories. A more flexible approach
+is to condition the generation based on examples, as investigated in
+domains such as speech generation [Wang et al. 2018; Zaïdi et al.
+2022] and co-speech gesture generation [Ghorbani et al. 2022].
+[Sun et al. 2024] provides a first attempt at adding example-based
+control for speech-driven facial animation. In their work, style is
+learned in a separate step, with a contrastive loss. However, their ap-
+proach has key limitations. By using a contrastive loss in a separate
+training step, the style encoding is learned independently from the
+main generation task. This means the style encoder cannot learn
+which facial movements are determined by speech content and
+which are stylistic choices that vary between performances. More-
+over, the contrastive learning framework treats all non-matching
+examples as equally dissimilar negatives, failing to capture the nat-
+ural hierarchy of stylistic similarities - for instance, two angry per-
+formances would be pushed as far apart as an angry and a happy
+performance.
+We propose a new example-based approach for style control that
+addresses these limitations. Our method takes an audio signal and
+a style reference, and generates facial animation matching both.
+The core insight underlying our method is that expressive speech
+motion can be decomposed into two complementary components:
+1) Time-invariant expressions, which capture a speaker’s overarch-
+ing expressions throughout line delivery (e.g., squinting eyes or
+furrowed brows), and 2) Motion dynamics, which corresponds to
+the movements directly tied to phonetic content, capturing how
+a speaker articulates words. We incorporate this decomposition
+into a latent diffusion model, where the time-invariant expressions
+modulate the motion dynamics iteratively throughout the diffusion
+process. By jointly training the style encoder with the motion diffu-
+sion model, our method is better suited to extract the nuances of the
+style reference, and use it to generate facial motion that matches
+both the style and audio content.
+We conducted experiments using a large-scale dataset of paired
+audio and facial motion data. We compare our model to the state-
+of-the-art stylization model of [Sun et al. 2024] using a strict experi-
+mental protocol, where only the style encoding mechanism is varied.
+We measured standard metrics on lip synchronization and upper-
+face movements. We also conducted two user studies to measure
+the ability of the models in maintaining the style of reference clips,
+and obtaining accurate lip sync. Our model shows improvement in
+lip synchronization, upper-face dynamics and style transfer, both in
+quantitative tests and user studies.
+In summary, our key contributions include:
+• An example-based speech-driven facial animation framework
+that captures the speech mannerisms of the reference style,
+with robust user studies validating its effectiveness in accu-
+rately preserving style nuances.
+• A novel conditioning mechanism for diffusion-based facial an-
+imation generation, called style basis, experimentally shown
+to improve motion accuracy and expressiveness through ab-
+lation studies.
+• We release our model’s training code and data curation pipeline,
+to facilitate future research using in-the-wild videos for train-
+ing and evaluation.

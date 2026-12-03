@@ -1,0 +1,61 @@
+Introduction
+With the rapid advancement of remote sensing technologies, it has become possible to acquire an increasing number
+of high-resolution remote sensing images. These abundant and high-quality data sources have greatly enhanced the
+development of various remote sensing applications, among which change detection (CD) has particularly benefited as
+a key task. The target of CD is to identify the changes in the same region by analyzing multi-temporal remote sensing
+images acquired at different times. This technique can be applied to various fields, such as disaster damage assessment
+[1, 2], urban planning [3, 4], agricultural management [5] and environment monitoring [6]. The CD techniques make
+it possible to gain a more comprehensive understanding of the regional differences, enabling the prediction of future
+changes and the formulation of corresponding measures.
+With the growing success of deep learning in various computer vision tasks, it has also emerged as a powerful tool for
+CD. However, deep learning-based CD methods face two major challenges. The first challenge is how to better balance
+model performance and resource requirements. To achieve better feature extraction capabilities, change detection
+models often increase their depth or width a lot. For example, RCTNet [7] increases depth by stacking convolutional
+layers to fuse multi-scale feature maps, while ChangeMamba [8] expands the receptive field using state-space models
+Figure 1: Comparison of parameters and relative performance between FlickCD (Ours) and others. The relative
+performance is calculated by normalizing the F1 scores across the four datasets, with the lowest value set to 0 and the
+highest value set to 1.
+to capture global semantic information. However, these operations require a substantial number of parameters and
+extensive computational resources, making it challenging to deploy them on resource-constrained devices, such as
+drones and satellites, which are commonly used for acquiring remote sensing images. Currently, several studies have
+also been conducted on lightweight change detection models [9, 10]. Nevertheless, achieving a lightweight design often
+results in performance degradation and leads to a reduced ability to extract difference information.
+The second challenge is how to ignore irrelevant differences while focusing on capturing significant changes. Irrelevant
+differences can arise due to various factors, including lighting variations, atmospheric conditions, and seasonal changes.
+To extract the critical changed information between two temporal images, various change detection models employ
+different approaches. Most models obtain difference information by subtracting the feature maps and taking the absolute
+value. [11, 9, 7]. Some models merge the two temporal feature maps along the channel dimension and use convolution
+operations to extract difference information [12, 10], while others perform layer-wise or multi-level feature fusion to
+achieve this [8, 13]. However, each of these methods has its own limitations: some of them fail to filter out irrelevant
+changes, making it difficult for the model to distinguish between insignificant differences and critical changes. Others
+require substantial computational resources and a large number of parameters to obtain difference information, thereby
+increasing the overall resource demand of the model.
+To address the aforementioned challenges, we propose FLICKCD, a lightweight model that achieves an excellent
+balance between resource efficiency and performance. As shown in Fig. 1, we select several lightweight models and
+state-of-the-art models for comparison. It can be observed that while maintaining a lightweight design, FLICKCD
+achieves an average performance close to that of state-of-the-art models.
+FLICKCD adopts an encoder-decoder architecture, with RepViT [14] chosen as its encoder. This encoder has the
+advantages of low latency and a small number of parameters. Unlike most change detection models, we utilize only
+the feature maps extracted from the first three stages of the encoder, as we observed that incorporating higher-level
+features does not lead to significant performance improvement, while substantially increasing the number of parameters
+and computational cost. After extracting feature maps from two temporal images using a shared-weight encoder, we
+employ the Enhanced Difference Module (EDM) to capture the difference information between them. The lightweight
+EDM can enhance the difference features while suppressing the irrelevant noise, thereby helping the decoder more
+accurately extract the changed features of interest. Then, we design the decoder using a bottom-up, layer-by-layer fusion
+approach. Before fusion, we incorporate a Local-Global Fusion Block (LGFB) to further integrate features. LGFB
+primarily utilizes attention mechanisms and consists of two components: Sliding-Window Self-Attention (SWSA) and
+Efficient Global Self-Attention (EGSA). SWSA uses window-based attention to constrain focus to local regions, which
+helps the model better capture spatial relationships between nearby pixels and improves the accuracy of local object
+recognition. Subsequently, EGSA is employed to consider the relationship between pixels across the global scope,
+which is particularly critical when the changed regions consist of a lot of similar small areas. After multiscale extraction
+and fusion, the process yields a high-quality binary change map as the final result.
+Through extensive experiments, we validate the effectiveness of the modules in FLICKCD and demonstrate that
+FLICKCD achieves a better trade-off and higher efficiency compared to other models. Our contributions can be
+summarized as follows:
+• We develop the lightweight change detection model FLICKCD and design an efficient lightweight decoder
+capable of extracting both local and global semantic information effectively.
+• We propose the Enhanced Difference Module (EDM), which filters out irrelevant change noise while preserving
+critical difference information, thereby helping the model accurately capture change information.
+• We conduct experiments to validate the efficiency of FLICKCD among current CD models. It achieves low
+parameter count and computation cost while maintaining high performance, and even achieves state-of-the-art
+on some datasets.

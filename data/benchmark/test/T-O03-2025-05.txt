@@ -1,0 +1,45 @@
+Introduction
+Command and Control (C2) is used by attackers to control several compromised hosts, forming networks
+called botnets. A usual architecture for these botnets is the client/server botnet. In order to operate, this
+model of botnet uses communication channels where the server sends commands to infected hosts that will
+execute them and then transmit the results back. These channels have evolved over the years. First, they used
+IRC as their transport protocol. Then, HTTP, HTTPS and DNS became commonly employed. Recently, off-
+the-shelf commercial [48] or open source [25–27] software that were originally designed for Red team audits,
+have been used by malicious actors [17,28,63,65].
+Cobalt Strike [12] is the most popular example of these frameworks [55], used by both legitimate pentesters
+and real threat actors [16,37]. It can set up a full kill chain targeting Windows systems with several attackers
+collaborating simultaneously [39]. This situation drives organizations to do everything they can to neutralize
+identified Cobalt Strike-linked malicious infrastructure [67].
+In Cobalt Strike, Command and Control communication channels can be customized to mimic benign
+services, based on different configuration profiles. Moreover, this off-the-shelf software supports TLS to en-
+crypt its communications. Both masquerade and encryption strengthen Cobalt Strike’s protection against
+detection. However, the metadata related to the size, the direction or the timings of the communication can
+still be leveraged for detection.
+Botnet detection has been the goal of previous work through different ways. Many used an approach based
+on machine learning [4, 18, 24, 32, 36, 49, 52, 69]. However, as these Botnet Command and Control channels
+rely on various protocols such as IRC [23,36], HTTP [32] or DNS [4,18], approaches used for the detection
+vary. While some research monitored a precise network’s activity, measuring anomalies as deviations from a
+computed profile [24,30,61], others preferred to inspect packet contents to search for specific characteristics
+of compromise [49]. As encryption use increased [22], network traffic metadata began to be used to identify
+C2 traffic from benign traffic [52]. However, up to our knowledge, malware targeted in existing works did
+not have a masquerade capability similar to Cobalt Strike. A Cobalt Strike detection method [53] has been
+proposed. It is however limited regarding Cobalt Strike configurations and the training data is biased. More
+recently, a deep learning approach has been presented [70]. However, it does not take the masquerading
+capability of Cobalt Strike into account while using dubious feature construction steps. In this paper, we
+focus on the capability for Cobalt Strike to obfuscate and hide C2 traffic inside messages imitating benign
+services. We address the existing work shortcomings and provide a detailed performance evaluation based on
+configurations used in the wild.
+Thus, our goal is to design a method to detect Cobalt Strike C2 traffic despite its masquerade and en-
+cryption capabilities. This method works with different configuration profiles and network protocols (namely
+HTTP, HTTPS and DNS). Since configurations are easily modified and deployed in Cobalt Strike, it is also
+central for our detection method to be easily extensible to seamlessly include new configurations. Our main
+contribution is a machine learning-based method to detect Cobalt Strike C2 traffic using only network traf-
+fic’s metadata. One advantage of this approach is that it is not based on Deep Packet Inspection (DPI) at
+all but can still produce good performance, even with unsophisticated and standard features. Indeed, we
+observe mean F1 scores between 0.78 and 1 with a confidence interval at a 95% threshold, equaling or slightly
+improving previous approaches. These features also produce good performance on clear and encrypted Cobalt
+Strike C2 traffic from real-world attacks.
+Our paper is structured as follows. Section 2 describes existing work on C2 channel detection. Section 3
+portrays the working principle of Cobalt Strike’s Command and Control feature. Section 4 presents the threat
+model we consider. Section 5 depicts our method. Section 6 details our results. Finally, Section 7 and Section 8
+discuss of our work and of our future work.

@@ -1,0 +1,93 @@
+Introduction
+LoRa is an LPWAN technology (Low-Power Wide-Area
+Network) developed by Semtech that targets the Internet-
+of-Things (IoT) application domain. Proposed for trans-
+mission in the unlicensed spectrum, LoRa physical modu-
+1
+Pham, Congduc
+E2S UPPA, LIUPPA
+Universite de Pau et des Pays de l’Adour
+Pau, France
+congduc.pham@univ-pau.fr
+lation uses a Chirp Spread Spectrum (CSS) method where
+the data rate depends on the channel bandwidth (BW)
+and a Spreading Factor (SF) which basically defines how
+long is a symbol. Longer symbol durations provides more
+robustness. LoRa proposes SF values from 7 to 12 and
+the symbol rate is defined as BW/2SF .
+Each increase
+in SF doubles the symbol duration and improves signal
+sensitivity by about 2–3 dB.
+From the very beginning, a LoRa/LoRaWAN network
+is basically a simple ALOHA network that relies on fre-
+quency & SF diversity to overcome the low efficiency of
+an ALOHA-based channel access method with very long
+packet transmission time (e.g. several seconds). On top of
+the LoRa physical layer, the LoRaWAN specification [1]
+defines the packet format and the network management
+mechanisms, e.g. the Adaptive Data Rate (ADR) mech-
+anism that improves the SF assignments to the devices,
+depending on their distance (thus signal quality) to the
+gateway, thus the network capacity.
+Starting in 2018, the research community has inves-
+tigated the benefits of a Carrier Sense Multiple Access
+(CSMA) approach to reduce the number of collisions, as
+LoRa networks become more dense due to the huge in-
+terest in the deployment of LoRa IoT devices in multiple
+application domains [2, 3]. Therefore, the research com-
+munity has been very active in proposing and evaluat-
+ing a large number of CSMA variants [4–10] where var-
+ious packet collision mitigation techniques are combined
+in the search for more efficient approaches. In general,
+CSMA-based channel access for LPWAN is more chal-
+lenging than in other wireless technologies for many rea-
+sons.
+For instance, one main difficulty is to determine
+whether the channel is clear or occupied: with a high
+RX sensitivity, LPWAN devices can receive a packet be-
+low the noise floor. Besides, as the range increases, the
+hidden terminal problem gets worse [11]. However, as co-
+ordinated approaches, such as TDMA-based approaches,
+incur high synchronization overheads that are often in-
+compatible with duty-cycle regulations for the unlicensed
+spectrum, CSMA-based protocols are still a promising
+approach to improve the performance of LoRa networks
+when they operate on the sub-GHz ISM bands.
+The LoRa Alliance – the specification body behind Lo-
+RaWAN networks – did not consider CSMA approaches
+until very recently, relying instead, as indicated previ-
+ously, on frequency & SF diversity and on the ADR mech-
+anism. However, in dense urban environments, the effi-
+ciency of ADR can drop sharply as a vast majority of de-
+vices would need the highest SF values, leading to almost
+no SF diversity. In [7], the authors proposed the LMAC
+protocol that has later been adapted for a release of a Lo-
+RaWAN Technical Recommendation to enable a CSMA
+approach on LoRa networks [12]. Both approaches rely
+on an efficient Clear Channel Assessment (CCA) mecha-
+nism that Semtech provided and improved: the Channel
+Activity Detection (CAD) [10,13,14].
+This article therefore studies with extensive simula-
+tions the performance and the scalability of the newly pro-
+posed CSMA protocol for LoRaWAN in various network
+topologies and traffic conditions.
+Noting this protocol
+LoRaWAN CSMA, we first compare LoRaWAN CSMA
+with a simple & basic CSMA-like protocol that imple-
+ments a multi-channel CCA phase (trying on multiple
+frequency channels as proposed in [4]). In a second step,
+after analyzing the performance and identifying pros &
+cons of LoRaWAN CSMA, we propose and evaluate sev-
+eral improvements to better address very dense scenar-
+ios. The rest of the paper is organized as follows: Sec-
+tion 2 quickly presents the LoRa radio technology, a
+basic CSMA approach for LoRa and the proposed Lo-
+RaWAN CSMA protocol. Section 3 presents the simula-
+tion model and setup. Section 4 presents the first per-
+formance comparison study with ALOHA, basic CSMA
+and LoRaWAN CSMA. We analyze results and identify
+pros & cons of the newly proposed LoRaWAN CSMA. In
+Section 5 we propose and evaluate several improvements
+to better address very dense scenarios. Related works are
+presented in Section 6. Section 7 concludes.
+2

@@ -1,0 +1,94 @@
+I. INTRODUCTION
+Ownership is a scheme to control aliasing of references in
+high level languages. It has been studied in a long line of
+academic research [1], [2], [3], [4]. More recently, the concept
+has gained attention due to Rust, a popular systems language
+that offers low level control like C/C++ and uses ownership
+semantics to record aliases and mutation of data. In Rust, (1) a
+value has exactly one owner, (2) a reference to a value (called a
+borrow) cannot outlive the owner, and (3) a value can have one
+mutable reference xor many immutable references. A program
+that follows this programming discipline allows the Rust
+compiler to reason about memory safety statically. However,
+for reasons of expressivity and performance, programs may
+need to break this discipline for certain operations. For this,
+Rust provides unsafe code blocks where the static checks are
+temporarily turned off.
+While, ownership can aid in generating correct and efficient
+code, it is also useful in program verification. Usually, the pres-
+ence of aliasing necessitates an address map to soundly model
+object accesses through different aliases. With ownership, this
+map can be eliminated when it is known that only a single
+Arie Gurfinkel∗
+arie.gurfinkel@uwaterloo.ca
+reference exists. This has been useful for program verification.
+For example, the Move Prover [5] replaces references by ob-
+jects in the generated verification conditions (VC). Similarly,
+RustHorn [3], [6] is able to generate pure First Order Logic VC
+for safe Rust programs without introducing a memory model.
+The advances in verification using ownership semantics
+have not made their way to verification of low-level programs.
+One of the problems is that low-level languages do not support
+ownership out of the box. As an example, LLVM bitcode
+is a register based intermediate representation (IR) used by
+C, C++, and, Rust compilers. It only has an attribute for
+marking pointers as noalias [7] and no ownership operations.
+The noalias attribute is useful for optimization. However, the
+semantics of noalias in unclear and has caused confusion [8].
+Another challenge is that ownership in high-level language
+does not translate directly to low-level settings. For example,
+in verification of safe Rust programs, it is correct to model
+a reference by the FOL representation of the value it refers
+to. However, this model does not work for LLVM-like IR
+(and unsafe Rust) because such languages (dialect) have
+pointers that treat values as a collection of bytes and rely on
+pointer arithmetic to access individual bytes. In verification,
+the standard solution models memory using an address map
+from addresses to byte or word values. However, such address
+maps are expensive to execute symbolically.
+This work improves the state-of-the-art by the following
+contributions. First, we develop an ownership semantics for an
+LLVM-like low level language that operates on single words
+in memory. This language replaces unrestricted aliasing with
+mutable borrow, read-only borrow, and copy operations that
+track outstanding aliases for a memory allocation. Second, we
+define a caching mechanism for capturing data at a pointer
+itself. This cache can by written and read by operations on
+the pointer. A pointer cache allows us to replace memory
+accesses in the generated VC by the cache whenever correct
+to do so. This can simplify the VC and improve the solving
+time. For mostly safe programs, many memory accesses may
+be replaced by pointer cache accesses. These semantics are
+discussed in Section II.
+Third, we discuss our design for VCGen and especially
+modelling the borrow operation in Section III. Borrowing tem-
+porarily transfers memory access rights from the lender pointer
+(a.k.a. lender) to the borrowing pointer (a.k.a. borrower). In
+the given semantics, this means that the pointer cache is also
+copied from lender to borrower. However, the borrower is
+assumed to return the borrow by the first instance of a memory
+access by a lender. This means that the updated cache at
+the borrower must be copied back to the lender before this.
+This transfer ordinarily requires a memory model that allows
+shared accesses between the borrower and lender aliases. A
+more efficient way uses prophecy variables [9] and was first
+proposed in [3]. We adapt the prophecy solution to our setting.
+Fourth, to make our ownership semantics practical, we add
+support for multi-word memory operations and evaluate the
+semantics by incorporating it in SEABMC [10]. SEABMC is
+a bit-precise bounded model checking engine for SEAHORN
+that uses an SMT solver as its backend. To ease writing
+programs using these ownership semantics, the user writes
+C programs laced with calls to ownership macros. During
+compilation, the macros expand to LLVM intrinsics that are
+then interpreted using the given semantics to generate VC. The
+benchmark programs are a mix of handcrafted examples and
+practical programs. The handcrafted examples are used to fine
+tune performance and show what is possible. The practical
+programs are from the mbedTLS project - an open-source
+SSL/TLS library and has routines for encryption and secure
+communications. We get a speedup of 1.3x–5x during SMT
+solving. The evidence shows that the verification simplicity
+(speedup) correlates positively with the number of memory
+accesses that can be replaced by pointer cache accesses in a
+program.

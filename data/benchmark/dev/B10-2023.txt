@@ -1,0 +1,52 @@
+Introduction
+Deep learning methods provide state-of-the-art (SOTA) performance for a vari-
+ety of medical image analysis tasks such as diabetic retinopathy grading [7], and
+chest X-ray diagnosis [10], to name a few. SOTA fully supervised methods have
+access to all classes as part of the training data whereas most real world clinical
+applications do not provide access to all classes which leads to unseen classes
+being wrongly diagnosed as one of the seen classes. Zero-Shot Learning (ZSL)
+aims to classify unseen test data by learning their plausible representations from
+seen class features, and in Generalized Zero-Shot Learning (GZSL) the model
+should accurately classify both seen and unseen classes during test time.
+Previous works on GZSL in medical images have focused on the single class
+scenario where an image is assigned a single disease class [18,21]. However, chest
+X-ray images have multiple labels and single-label methods do not work well
+in this setting. Hence we propose a multi-label GZSL approach that takes into
+account the semantic relationship between the multiple disease labels and learns
+a highly discriminative feature representation.
+GZSL for natural images [6,12,14,22] have the advantage of providing
+attribute vectors for all classes that enables a model to correlate between
+attribute vectors and corresponding feature representations of the seen classes.
+Deﬁning unambiguous attribute vectors for medical images requires deep clin-
+ical expertise and time. This is more challenging for the multi-label scenario,
+where many disease conditions have similar appearances and textures. For exam-
+ple, in lung X-ray diagnosis, many conditions frequently co-occur with labels
+such as Atelectasis, Eﬀusion, and Inﬁltration. An eﬀective class attribute vec-
+tor should be able to precisely identify individual labels and diﬀerentiate them
+from other co-occurring disease labels, which is very challenging to deﬁne. To
+overcome the above challenges, we make the following contributions:
+1. We propose a novel feature disentanglement method where a given image
+is decomposed into class-speciﬁc and class agnostic features. This enables
+better feature learning of diﬀerent classes and subsequently contributes to
+better feature synthesis in the multi-label scenario.
+2. We use text embedding similarities to learn the semantic relationships
+between diﬀerent labels. This contributes to more accurate learning of multi-
+label interactions at a global scale and guide feature generation to synthesize
+feature vectors that are realistic and preserve the multi-label relationship
+between disease labels.
+3. We solve the GZSL classiﬁcation problem in terms of cluster assignment.
+Class speciﬁc feature disentanglement performs better for multi-label classi-
+ﬁcation [11] and we use this concept to synthesize unseen class features and
+subsequently perform classiﬁcation.
+Prior Work: GZSL’s objective is to recognize images from known and unknown
+classes. Many works have shown promising results using GANs [23,26], and Intra-
+Class Compactness Enhancement [12]. Recent works on multi-label zero-shot
+learning (ML-ZSL) use information propagation [14], attention mechanisms [9]
+and co-occurrence statistics with weighted combinations of seen classes [19].
+ZSL in medical image analysis is a much less explored topic with limited appli-
+cations such as registration [13], segmentation [1], gleason grading [16] and arti-
+fact reduction [4]. [21] used multi-modal images and medical reports for GZSL of
+chest xray (CXR) images while [17,18] used saliency maps and GANs for GZSL
+using only CXRs.Recently, language models pre-trained on large corpora have
+also been considered for GZSL of CXRs [8]. However all the above works operate
+in the single label setting, while we solve the multi-label problem.

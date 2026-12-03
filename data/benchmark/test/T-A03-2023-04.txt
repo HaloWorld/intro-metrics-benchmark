@@ -1,0 +1,311 @@
+Introduction
+When can we eﬃciently distinguish a superposition of two orthogonal states from their probabilistic mix?
+A folklore answer to this question was that we can eﬃciently distinguish them whenever we can eﬃciently
+map one of the states to the other. Recently, Aaronson, Atia and, Susskind [AAS20] gave a complete answer
+to the question. They conﬁrmed that the folklore was almost correct but what actually characterizes the
+distinguishability is the ability to swap the two states rather than the ability to map one of the states to the
+other.1
+We explain their result in more detail by using the example of Schrödinger’s cat following [AAS20]. Let
+|Alive⟩ and |Dead⟩ be orthogonal states, which can be understood as the states of alive and dead cats in
+Schrödinger’s cat experiment. Then, the authors showed that one can eﬃciently swap |Alive⟩ and |Dead⟩
+(i.e., there is an eﬃciently computable unitary U such that U |Dead⟩ = |Alive⟩ and U |Alive⟩ = |Dead⟩) if
+and only if there is an eﬃcient distinguisher that distinguishes |Alive⟩+|Dead⟩
+and |Alive⟩−|Dead⟩
+with certainty.
+√
+√
+2
+2
+Note that distinguishing |Alive⟩+|Dead⟩
+and |Alive⟩−|Dead⟩
+is equivalent to distinguishing |Alive⟩+|Dead⟩
+and the
+√
+√
+√
+2
+2
+2
+uniform probabilistic mix of |Alive⟩ and |Dead⟩.2 Moreover, they showed that the equivalence is robust in
+the sense that a partial ability to swap |Alive⟩ and |Dead⟩, i.e., | ⟨Dead| U |Alive⟩ + ⟨Alive| U |Dead⟩| = Γ
+for some Γ > 0 is equivalent to distinguishability of |Alive⟩+|Dead⟩
+and |Alive⟩−|Dead⟩
+with advantage
+√
+√
+2
+2
+∆= Γ/2. They gave an interpretation of their result that observing interference between alive and dead cats
+is “necromancy-hard”, i.e., at least as hard as bringing a dead cat back to life.
+While their original motivation was from quantum gravity, we ﬁnd their result interesting from crypto-
+graphic perspective. Roughly speaking, the task of swapping |Alive⟩ and |Dead⟩ can be thought of as a kind
+of search problem where one is given |Alive⟩ (resp. |Dead⟩) and asked to “search” for |Dead⟩ (resp. |Alive⟩).
+On the other hand, the task of distinguishing |Alive⟩+|Dead⟩
+and |Alive⟩−|Dead⟩
+√
+√
+is apparently a decision problem.
+2
+2
+From this perspective, we can view their result as a “search-to-decision” reduction. Search-to-decision reduc-
+tions have been playing the central role in cryptography, e.g., the celebrated Goldreich-Levin theorem [GL89].
+Based on this observation, we tackle the following two problems in quantum cryptography.3
+Public key encryption from non-abelian group actions. Brassard and Yung [BY91] initiated the study of
+cryptographic group actions. We say that a group G acts on a set S by an action ⋆ : G × S → S if the
+following are satisﬁed:
+1. For the identity element e ∈ G and any s ∈ S, we have e ⋆s = s.
+2. For any g, h ∈ G and any s ∈ S, we have (gh) ⋆s = g ⋆ (h ⋆s).
+For a cryptographic purpose, we assume (at least) that the group action is one-way, i.e., it is hard to ﬁnd g′
+such that g′ ⋆s = g ⋆s given s and g ⋆s. The work of [BY91] proposed instantiations of such cryptographic
+group actions based on the hardness of discrete logarithm, factoring, or graph isomorphism problems.
+1We remark that the meaning of “swap” here is diﬀerent from that of the SWAP gate as explained below.
+2The distinguishing advantage is (necessarily) halved. This can be seen by the following equality:
+1
+(|Alive⟩⟨Alive| + |Dead⟩⟨Dead|)
+2
+␐␐
+␑␐
+␑
+␐
+␑␐
+␑␑
+1
+|Alive⟩ + |Dead⟩
+⟨Alive| + ⟨Dead|
+|Alive⟩−|Dead⟩
+⟨Alive| −⟨Dead|
+=
+√
+√
++
+√
+√
+.
+2
+2
+2
+2
+2
+3It may be a priori unclear why these problems are related to [AAS20]. This will become clearer in the technical overview in
+Section 2.
+Cryptographic group actions are recently gaining a renewed attention from the perspective of post-
+quantum cryptography.
+Ji et al.
+[JQSY19] proposed new instantiations based on general linear group
+actions on tensors.
+Alamati et al.
+[ADMP20] proposed isogeny-based instantiations based on earlier
+works [Cou06, RS06, CLM+18]. Both of them are believed to be secure against quantum adversaries.
+An important diﬀerence between the instantiations in [JQSY19] and [ADMP20] is that the former
+considers non-abelian groups whereas the latter considers abelian groups.
+Abelian group actions are
+particularly useful because they give rise to a non-interactive key exchange protocol similar to Diﬃe-Hellman
+key exchange [DH76]. Namely, suppose that s ∈ S is published as a public parameter, Alice publishes gA ⋆s
+as a public key while keeping gA as her secret key, and Bob publishes gB ⋆s as a public key while keeping
+gB as his secret key. Then, they can establish a shared key gA ⋆ (gB ⋆s) = gB ⋆ (gA ⋆s). On the other
+hand, an eavesdropper Eve cannot know the shared key since she cannot know gA or gB by the one-wayness
+of the group action.4 This also naturally gives a public key encryption (PKE) scheme similar to ElGamal
+encryption [ElG85]. On the other hand, the above construction does not work if G is a non-abelian group.
+Indeed, cryptographic applications given in [JQSY19] are limited to Minicrypt primitives [Imp95], i.e., those
+that do not imply PKE in a black-box manner. Thus, [JQSY19] raised the following open question:5
+Question 1: Can we construct PKE from non-abelian group actions?
+Flavor conversion for quantum bit commitments. Commitments are one of the most important primi-
+tives in cryptography. It enables one to “commit” to a (classical) bit6 in such a way that the committed
+bit is hidden from other parties before the committer reveals it, which is called the hiding property, and
+the committer cannot change the committed bit after sending the commitment, which is called the binding
+property. One can easily see that it is impossible for classical commitments to achieve both hiding and
+binding properties against unbounded-time adversaries. It is known to be impossible even with quantum
+communication [LC97, May97]. Thus, it is a common practice in cryptography to relax either of them to
+hold only against computationally bounded adversaries. We say that a commitment scheme is computation-
+ally (resp. statistically) binding/hiding, if it holds against (classical or quantum depending on the context)
+polynomial-time (resp. unbounded-time) adversaries. Then, there are the following two ﬂavors of commit-
+ments: One is computationally hiding and statistically binding, and the other is computationally binding
+and statistically hiding.7 In the following, whenever we require statistical hiding or binding, the other one
+should be understood as computational since it is impossible to statistically achieve both of them as already
+explained.
+In classical cryptography, though commitments of both ﬂavors are known to be equivalent to the existence
+of one-way functions [Nao91, HILL99, HR07], there is no known direct conversion between them that
+preserves eﬃciency or the number of interactions. Thus, their constructions have been studied separately.
+Recently, Yan [Yan22], based on an earlier work by Crépeau, Légaré, and Salvail [CLS01], showed that
+the situation is completely diﬀerent for quantum bit commitments, which rely on quantum communication
+between the sender and receiver.
+First, he showed a round-collapsing theorem, which means that any
+4For the actual security proof, we need a stronger assumption than the one-wayness. This is similar to the necessity of decisional
+Diﬃe-Hellman assumption, which is stronger than the mere hardness of the discrete logarithm problem, for proving security of
+Diﬃe-Hellman key exchange.
+5The statement of the open problem in [JQSY19] is quoted as follows: “Finally, it is an important open problem to build
+quantum-secure public-key encryption schemes based on hard problems about GLAT or its close variations.” Here, GLAT stands
+for General Linear Action on Tensors, which is their instantiation of non-abelian group action. Thus, Question 1 is slightly more
+general than what they actually ask.
+6We can also consider commitments for multi-bit strings. But we focus on bit commitments in this paper.
+7Of course, we can also consider computationally hiding and computationally binding one, which is weaker than both ﬂavors.
+interactive quantum bit commitments can be converted into non-interactive ones. Then he gave a conversion
+that converts the ﬂavor of any non-interactive quantum bit commitments using the round-collapsing theorem.
+Though Yan’s conversion gives a beautiful equivalence theorem, a disadvantage of the conversion is that
+it does not preserve the eﬃciency. Speciﬁcally, it calls the base scheme polynomially many times (i.e., Ω(λ2)
+times for the security parameter λ). Then, it is natural to ask the following question:
+Question 2: Is there an eﬃciency-preserving ﬂavor conversion for quantum bit commitments?
+1.1
+Our Results
+We answer both questions aﬃrmatively using (a generalization of) the result of [AAS20].
+For Question 1, we construct a PKE scheme with quantum ciphertexts based on non-abelian group
+actions. This resolves the open problem posed by [JQSY19].8 Our main construction only supports classical
+one-bit messages, but we can convert it into one that supports quantum multi-qubit messages by hybrid
+encryption with quantum one-time pad as showin in [BJ15]. Interestingly, ciphertexts of our scheme are
+quantum even if messages are classical. We show that our scheme is IND-CPA secure if the group action
+satisﬁes pseudorandomness, which is a stronger assumption than the one-wayness introduced in [JQSY19].
+In addition, we show a “win-win” result similar in spirit to [Zha19]. We show that if the group action is
+one-way, then our PKE scheme is IND-CPA secure or we can use the group action to construct one-shot
+signatures [AGKZ20].9 Note that constructing one-shot signatures has been thought to be a very diﬃcult
+task. The only known construction is relative to a classical oracle and there is no known construction in
+the standard model. Even for its signiﬁcantly weaker variant called tokenized signatures [BDS17], the only
+known construction in the standard model is based on indistinguishability obfuscation [CLLZ21]. Given the
+diﬃculty of constructing tokenized signatures, let alone one-shot signatures, it is reasonable to conjecture
+that our PKE scheme is IND-CPA secure if we built it on “natural” one-way group actions. Our PKE
+scheme is constructed through an abstraction called swap-trapdoor function pairs (STFs), which may be of
+independent interest.
+For Question 2, We give a new conversion between the two ﬂavors of quantum commitments. That is,
+for X, Y ∈{computationally,statistically,perfectly}, if the base scheme is X-hiding and Y-binding, then the
+resulting scheme is Y-hiding and X-binding. Our conversion calls the base scheme only once in superposition.
+Speciﬁcally, if Qb is the unitary applied by the sender when committing to b ∈{0, 1} in the base scheme, the
+committing procedure of the resulting scheme consists of a single call to Q0 or Q1 controlled by an additional
+qubit (i.e., application of a unitary such that |b⟩|ψ⟩ 7→|b⟩ (Qb |ψ⟩)) and additional constant number of gates.
+For the security proof of our conversion, we develop a generalization of the result of [AAS20] where we
+consider auxiliary quantum inputs.
+We show several applications of our conversion.
+We remark that our conversion does not give any
+new feasibility results since similar conversions with worse eﬃciency were already known [CLS01, Yan22].
+However, our conversion gives schemes with better eﬃciency in terms of the number of calls to the building
+blocks.
+1. In Section 7.1, we apply our conversion to the statistically binding scheme from PRGs by Yan, Weng,
+8The statement of their open problem (quoted in Footnote 5) does not specify if we are allowed to use quantum ciphertexts. Thus,
+we claim to resolve the problem even though we rely on quantum ciphertexts. If they mean post-quantum PKE (which has classical
+ciphertexts), this is still open.
+9This is a simpliﬁed claim and some subtle issues about uniformness of the adversary and “inﬁnitely-often security” are omitted
+here. See Lemma 4.7 for the formal statement.
+Lin, and Quan [YWLQ15]. Then, we obtain the ﬁrst statistically hiding quantum commitment scheme
+from PRGs that makes only a single call to the PRGs.
+2. In Section 7.2, based on a recent work, by Morimae and Yamakawa [MY22], we show that we can use
+(single-copy-secure) pseudorandom state generators (PRSGs) [JLS18] instead of PRGs in the above
+construction. As a result, we obtain the the ﬁrst statistically hiding quantum commitment scheme from
+PRSGs that makes only a single call to the PRSGs.
+3. In Section 7.3, we give a novel simple construction of a perfectly hiding quantum commitment scheme
+from injective one-way functions that makes a single call to the base function.
+By applying our
+conversion to it, we obtain a perfectly binding quantum commitment scheme from injective one-way
+functions that makes a single call to the base function. Though there is a classical construction of such
+a scheme based on the Goldreich-Levin theorem [GL89], our construction has a shorter commitment
+length since a commitment does not need to include a seed for the hardcore predicate.
+4. In Section 7.4, we show that replacing injective one-way functions with (suﬃciently length-decreasing)
+collapsing functions [Unr16b] in the above constructions yields commitment schemes with the other
+ﬂavor. As a result, we obtainthe ﬁrst statisticallybinding quantum commitment schemefrom collapsing
+hash functions that makes a single call to the collapsing hash function.
+We provide more detailed comparisons with existing constructions after the presentation of each con-
+struction in Section 7. In addition, we present more applications of our conversion (including applications
+to the schemes of [HM96, DMS00]) in Appendix B.
+1.2
+Related Work
+Cryptographic group actions. Brassard and Yung [BY91] initiated the study of cryptographic group actions
+and proposed instantiations based on the hardness of graph isomorphism, discrete logarithm, or factoring.
+However, they are not suitable for our purpose since it turns out that the graph isomorphism problem can be
+solved in (classical) quasi polynomial-time [Bab16]10 and discrete logarithm and factoring problems can be
+solved in quantum polynomial time [Sho99].
+Alamati et al. [ADMP20] gave an abstraction of isogeny-based cryptography as group actions. However,
+the isogeny-based construction only supports limited functionality formalized as Restricted Eﬀective Group
+Action (REGA). Though it might be possible to modify our deﬁnition of group actions (Deﬁnition 4.13) to
+capture isogeny-based construction by considering similar restrictions, we do not do so because isogeny-based
+PKE is already known even without relying on quantum ciphetexts [Cou06, RS06, JD11, CLM+18].
+We consider the general linear group action on tensors proposed by [JQSY19] as a main instantiation for
+our construction of PKE. Though their security is a newly introduced assumption by [JQSY19], they justify
+it by pointing out reductions to many important problems in diﬀerent areas including coding theory, com-
+putational group theory, and multivariate cryptography [FGS19]. They also discuss potential cryptanalyses
+and demonstrate that none of them seems to work. See [JQSY19] for the details.
+10Another issue is that the graph isomorphism problem is easy for a uniformly random instance, and thus it cannot satisfy our
+deﬁnition of one-wayness (Deﬁnition 4.15) that requires average case hardness. If we modify the deﬁnition of the one-wayness to
+choose the hardest instance, the graph isomorphism-based construction may satisfy it, and such a version suﬃces for our applications.
+However, since such a construction can be broken in quasi-polynomial time by Babai’s algorithm [Bab16], we do not consider this
+instantiation and simply consider average case version in the deﬁnition of one-wayness. A similar remark can be found in [JQSY19,
+Remark 1].
+Quantum key distribution.
+Bennett and Brassard [BB84] constructed an unconditionally secure key
+exchange protocol with quantum communication, which is known as quantum key distribution. We remark
+that quantum key distribution protocols are inherently interactive unlike our quantum PKE with quantum
+ciphertexts.
+Indeed, it is easy to see that unconditionally secure PKE with classical keys and quantum
+ciphertexts is impossible since a brute-force search for the correct decryption key would totally break
+security.
+Quantum public key encryption. There are several works that proposed “quantum PKE” schemes. We
+compare them with our PKE with quantum ciphertexts.
+The “quantum PKE” in [OTU00] is entirely classical except that the key generation algorithm can be
+quantum.
+The security of their scheme relies on the hardness of the subset-sum problem.
+Thus, their
+quantum PKE is incomparable to our PKE with quantum ciphertexts where key generation is classical, and
+their underlying assumption is also incomparable to ours.
+The “quantum PKE” in [KKNY05] is PKE with quantum ciphertexts and quantum public keys. On the
+other hand, our quantum-ciphertext PKE uses quantum ciphertexts and classical public keys. Thus, their
+quantum PKE is a weaker primitive than our PKE with quantum ciphertexts. We remark classical public
+keys are much more desirable since we can certify classical public keys by using digital signatures while
+generating signatures on quantum messages is known to be impossible [AGM21]. The technical aspect of
+our PKE scheme is somewhat similar to [KKNY05] in the sense that both embed messages into phases of
+quantum states.
+Quantum bit commitments. Bennett, Brassard, and Crépeau [BB84, BC91] initiated the study of quantum
+bit commitments.
+Unfortunately, it turned out to be impossible to construct an unconditionally secure
+quantum bit commitments [LC97, May97]. Thus, later works constructed quantum bit commitments relying
+on complexity assumptions [DMS00, CLS01, KO09, KO11, YWLQ15, MY22, AQY22]. A seminal work
+by Yan [Yan22] showed that any (possibly interactive) quantum bit commitments can be converted into
+one in a non-interactive canonical form. His deﬁnition of quantum bit commitments in the canonical form
+requires a seemingly weak binding property called honest-binding. However, he showed that it is actually
+equivalent to sum-binding, which has been traditionally used as a deﬁnition of a binding property of quantum
+bit commitments [DMS00, CLS01, KO09, KO11, MY22]. In addition, some works [YWLQ15, FUYZ22,
+Yan21, MY22] showed that quantum bit commitments in the canonical form can be used as a building block
+of other cryptographic primitives including zero-knowledge proofs or arguments (of knowledge), oblivious
+transfers, and multi-party computations. Thus, we use quantum bit commitments in the canonical form (with
+the honest-binding property) as deﬁned in [Yan22] as a default deﬁnition of quantum bit commitments in
+this paper.
+Other notions of binding. As explained above, we use honest-binding as a default deﬁnition of binding.
+On the other hand, there are several other deﬁnitions of binding for quantum commitments. We review them
+and give comparisons with honest-binding. (Similar discussions can also be found in [Yan22].)
+Bitansky and Brakerski [BB21] introduced the notion of classical-binding for quantum commitments.
+It roughly requires that the committed message is uniquely determined by the commitment. Though this is
+impossible to achieve for canonical quantum bit commitments, they avoid the impossibility by having the
+receiver measure the commitment in a certain way. The advantage of the classical binding property is that
+it is conceptually similar to the binding of classical commitments, and thus it is easy to give security proofs
+when plugging it into some protocol as a substitute for classical commitments. On the other hand, existing
+works [YWLQ15, FUYZ22, MY22] show that the statistical honest-binding quantum commitments are
+already useful for many applications. Indeed, there seems no known application for which classical-binding
+suﬃces but honest-binding does not.
+Ananth, Qian, and Yuen [AQY22] introduced a new deﬁnition of a statistical binding property for
+quantum commitments, which we call AQY-binding. The motivation of this deﬁnition is for the application
+to quantum oblivious transfers and multi-party computation [BCKM21]. However, [MY22, Appendix B]
+observed that the statistical honest-binding property implies the AQY-binding property based on the technique
+of [FUYZ22]. A full proof is given in [Yan22, Appendix B].
+Yan [Yan21] proved that the computational honest-binding property implies what is called the computa-
+tional predicate-binding property, which is suﬃcient for implementing Blum’s Hamiltonicity protocol.
+There are several other deﬁnitions of computational bindingfor quantum (string) commitments [CDMS04,
+DFS04] that are shown to be more useful in applications than computational honest binding ones. However,
+there is no known construction that satisﬁes the deﬁnition of [CDMS04], and the only known construction
+that satisﬁes [DFS04] is in the CRS model and based on a special assumption that is tailored to their
+construction. (See [Unr16b, Yan21] for more details of these deﬁnitions.)
+1.3
+Concurrent Work
+A concurrent work by Gunn, Ju, Ma, and Zhandry [GJMZ22] deﬁnes commitments to quantum states and
+shows duality between binding and hiding for them. In particular, as the special case of commitments to
+classical strings, they give a similar ﬂavor conversion to ours [GJMZ22, Section 4.4.1]. The diﬀerence from
+our work is that their deﬁnitions of binding and hiding are diﬀerent from ours. Speciﬁcally, they require what
+they call “Z-binding”, which is similar to collapse-binding introduced by Unruh [Unr16b], and “X-hiding”,
+which requires indistinguishability against adversaries that can submit a superposition of classical messages
+as a challenge message.11 We make the following observation about these deﬁnitions:
+• Though Z-binding is seemingly stronger than Yan’s binding (Deﬁnition 3.9), we can prove that they
+are actually equivalent using the result of [DS22].12
+• Though X-hiding seems stronger than Yan’s hiding (Deﬁnition 3.8), there is a very simple compiler to
+upgrade Yan’s hiding into X-hiding. For committing to a bit b, we simply add an additional one-qubit
+register that is set to be |b⟩ in the reveal register. This additional qubit prevents a hiding adversary from
+causing interference between commitments to diﬀerent bits, and thus X-hiding immediately follows
+from Yan’s hiding for this scheme.
+Based on the above observation, we can recover our coversion from that in [GJMZ22]. Speciﬁcally, starting
+from a quantum bit commitment scheme that satisﬁes (statistical or computational) Yan’s hiding and Yan’s
+biding, we ﬁrst apply the compiler in the second item above to upgrade Yan’s hiding to X-hiding and then
+apply the conversion of [GJMZ22]. This results in exactly the same conversion as the one presented in this
+paper.

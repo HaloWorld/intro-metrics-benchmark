@@ -1,0 +1,67 @@
+I. INTRODUCTION
+Renaming identifiers is a crucial activity in software de-
+velopment, as identifiers constitute approximately 70% of
+the source code [1], playing a pivotal role in developers’
+understanding of programs [2]. Inconsistent or inappropriate
+identifiers can significantly hinder developers’ understand-
+ing, leading them to frequently modify these identifiers to
+more suitable names throughout the software development
+process [1].
+However, renaming is not an easy task [3]. When a
+developer decides to rename an identifier, other associated
+identifiers that share the same concept are often necessary
+to be renamed as well. This process can be time-consuming,
+as these identifiers may be spread across multiple files, and
+variations in word forms, such as inflections, must also be
+considered. Failing to consistently rename an identifier can
+result in compromised naming consistency and a decrease in
+the internal quality of the software.
+To reduce the effort, methods that identify and recom-
+mend groups of identifiers to be renamed together have been
+investigated [4], [5]. For example, Liu et al. [4] specified
+identifiers related to the one being renamed and considered
+them as potential candidates for renaming, followed by the
+recommendation of identifiers to be renamed. This process
+continues with identifiers associated with those recommended
+Shinpei Hayashi
+School of Computing
+Tokyo Institute of Technology
+Tokyo, Japan
+hayashi@c.titech.ac.jp
+for renaming, with recommendations being made until the
+process fails.
+Merely listing identifiers that can undergo the same renam-
+ing operation is insufficient for capturing all the identifiers that
+necessitate renaming (see Section II for details). Therefore, it
+is essential to include identifiers related to identifiers to which
+the renaming operation cannot be applied as candidates and
+to exclude identifiers that should not be renamed from the list
+of candidates.
+This study proposes the renaming recommendation ap-
+proach, referred to as RENAS, which determines priority
+scores for identifiers based on their relationships to the re-
+named identifiers. By including identifiers that can be traced
+back through relationships in the recommendation scope, the
+approach identifies necessary renamings while assigning lower
+priority to identifiers named with different intentions. We
+evaluate RENAS using real-world examples of renaming. We
+show that RENAS is more accurate than existing approaches
+and that both the relationship and similarity should be taken
+into account for priority scores.
+The main contributions of this study are as follows:
+• An approach for recommending identifiers with degrees
+of priority.
+• A dataset of manually validated real-world co-renaming
+examples.
+• A comparative evaluation of renaming recommendation
+approaches across 13 open-source software projects, in-
+cluding the application to the manually validated dataset.
+The replication package, which includes the experimental
+dataset and the RENAS tool, is publicly available [6], [7].
+The remainder of this paper is organized as follows. Sec-
+tion II identifies problems of existing approaches using actual
+renamings. Section III explains the generation of renaming
+recommendations. Section IV evaluates RENAS. Section V
+reviews previous studies related to identifiers and their renam-
+ing practices. Section VI concludes the paper and explores
+potential future research directions.

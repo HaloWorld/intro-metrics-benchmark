@@ -1,0 +1,125 @@
+I. INTRODUCTION
+The diagnosis of fundus disease [1], [2] is critical because
+it is a leading cause of vision loss and blindness worldwide.
+However, the imaging features of fundus diseases are complex
+and variable [3], and the manifestations of different diseases
+vary greatly, posing significant challenges for the automated
+identification of fundus diseases. Traditional fundus image
+segmentation technology relies on accurate pixel-level labels
+[4] to train models to identify diseased areas. However, ob-
+taining accurate annotations of fundus disease images is time-
+consuming and expensive [5]. The existing weakly supervised
+learning methods require only image-level labels for disease
+localization [6]. Although these methods reduce reliance on
+* Corresponding authors
+Data and
+Question 1: Predicted category?
+labels
+NNC
+disease normal
+disease normal
+Input image
+Question 2: Most contributing region?
+Input image
+Input image
+SPI
+Input image
+NNC
+Ground truth
+Ground truth
+Candidate image
+Salient Patch Identification
+Ground truth
+with patch
+Mask vector
+Masked image
+Training vector
+Training image
+Fig. 1.
+The principle of weakly supervised interpretable fundus disease
+localization using SPI. Question 1: Which category does the NNC predict
+for the input image? Question 2: Which region contributes most to the NNC
+prediction? NNC and SPI can respectively answer Question 1 and Question
+2. When the NNC predicts that the input image is diseased, the region that
+contributes most to the NNC prediction is identified as the diseased area. SPI
+uses a mask vector to divide the input image into multiple patches to learn
+the patch that contributes most to the NNC prediction.
+precise annotations, they can usually only locate a part of
+the disease area rather than comprehensively cover the entire
+disease area. This incomplete localization may lead to a missed
+diagnoses and thereby affect treatment. Furthermore, the ex-
+isting weakly supervised localization methods face challenges
+in terms of interpretability [7]. Their black-box nature makes
+it difficult for doctors to trust the model predictions, thus
+limiting their clinical application [8]. Therefore, developing
+a weakly supervised learning method that can improve both
+the completeness and interpretability of disease localization in
+fundus images is an urgent problem that needs to be solved.
+Attribution methods [9], [10] provide neural network clas-
+sifiers (NNCs) with the ability to perform explainable local-
+ization using only image-level labels. Because NNCs usually
+use only one area of the image to make predictions, traditional
+attribution methods [11], [12] often locate only a part of the
+disease area and cannot cover the entire disease area. However,
+the foci of fundus diseases are often distributed across multiple
+locations, which can lead to incomplete localization. Because
+the NNC may use both diseased and surrounding non-diseased
+areas when making disease predictions, the results generated
+by the attribution method may locate normal areas and thereby
+lead to less accurate positioning.
+To address these issues, we first propose SPI. Figure 1
+illustrates this principle. The NNC is trained using image-
+level labels to predict fundus diseases. When the NNC predicts
+the input image as diseased, the area contributing the most to
+the NNC prediction is usually where the disease occurs. The
+SPI identifies the most important areas for NNC prediction to
+determine disease regions (yellow patch in Figure 1), thereby
+achieving weakly supervised localization of fundus diseases.
+The SPI masks the input image through the upsampled mask
+vector to obtain the masked image, that is, the initial training
+image. SPI constrains the training and input images to be
+consistent at the output of the NNC to train the mask vector.
+The training vector retains the areas the NNC considers to
+contribute greatly to the prediction (white patch in the training
+vector) and removes the areas that contribute little to the
+prediction (black patches in the training vector), thus providing
+interpretability for the SPI recognition process [13].
+Second, inspired by the process of doctors diagnosing dis-
+eases, we propose a hierarchical approach using the SPI, which
+leads to the development of the HSPI. After determining the
+most likely disease area in a medical image, doctors continue
+to examine other areas. Similarly, by masking the identified
+areas in the input image and the mask vector, the mask vector
+is trained again to identify new patches (i.e., disease areas) that
+make the greatest contribution to the NNC prediction, thereby
+comprehensively identifying the disease areas.
+Third, to improve the accuracy of diseased area identi-
+fication using mask vectors in SPI, we propose a learning
+convergence condition called conditional peak focusing (CPF).
+By ensuring that the training results of the mask vector comply
+with the CPF, the mask vector accurately retains the areas most
+important for prediction while eliminating irrelevant areas.
+Finally, because different images may contain diseased
+regions of varying numbers and sizes, a fixed number of
+hierarchical identifications in the HSPI may result in too many
+or too few patches. Therefore, we propose patch selection
+based on multi-sized intersections (PSMI). This method filters
+the patches identified by the HSPI using mask vectors of
+different sizes, ensuring that only diseased areas are retained,
+while removing misidentified or redundant non-diseased areas.
+Our key contributions are as follows:
+• We propose a weakly supervised interpretable fundus
+disease localization method called HSPI. This method
+requires image-level labels and an NNC. By adopting
+mask learning and hierarchical identification technolo-
+gies, HSPI can accurately and comprehensively locate
+areas of fundus disease and provide interpretability.
+• To enable the SPI to locate disease areas more accurately,
+we introduce CPF as the mask vector selection condition
+for training to ensure that the training vector ultimately
+focuses on the disease area most relevant for prediction.
+• We propose PSMI to analyze whether each image patch
+contains a disease by combining mask vectors of different
+sizes. This method filters non-disease patches that are
+incorrectly or additionally identified, thereby improving
+the identification accuracy of disease patches.

@@ -1,0 +1,47 @@
+Introduction
+The use of Machine Learning (ML) continues to grow in industry, and developing
+high-quality ML models is important to sustain it. However, when creating ML-
+based systems, another major concern of ML engineers and operations teams is
+the effective deployment and maintenance of ML models in production [11]. To
+address this, the Machine Learning Operations (MLOps) paradigm has formed
+in industry [7]. Similar to DevOps [3], MLOps comprises a set of best practices
+and related methods, technologies, and tools that aim to bridge the gap be-
+tween the development of ML models and their deployment, maintenance, and
+evolution. Despite the increasing adoption of MLOps [14], it is still challenging
+for practitioners to effectively apply the paradigm to their projects [9]. First,
+there is a large variety of available tools usable for MLOps, which makes it hard
+for practitioners to analyze and compare all the options at their disposal [6].
+Second, while reusable design decisions for certain parts of ML-enabled systems
+are starting to emerge [22], there is still a lack of consolidated MLOps architec-
+ture knowledge that could guide architectural decisions. Third, MLOps evolves
+at a fast pace and simultaneously in different domains, which makes it difficult
+to discern the generalizable concepts and technologies from the domain-specific
+ones.
+In this paper, we therefore aim to provide an overview of the state of the art
+in MLOps from an architectural perspective. We extract and analyze the compo-
+nents that comprise typical architectures of MLOps systems and identify several
+variants of such architectures based on the existing variability points, e.g., the
+optional presence of an online training pipeline. We analyze the dependencies
+between components and synthesize them in the form of a UML component di-
+agram. To align terminology in a rather scattered domain, we provide several
+known aliases for each component we identify. We also extract and analyze the
+tools that are mentioned in the MLOps literature and map them to the archi-
+tecture components. This provides insight into the implementation options for
+each component and sheds light on untapped R&D opportunities in the form of
+less tool-supported components.
+We accomplish this by performing a Systematic Mapping Study (SMS) of
+the scientific literature of MLOps, which grounds our analysis in the scientific
+state of the art. As such, we complement other attempts that analyzed gray
+literature for MLOps best practices and architecture design decisions [6,22]. As
+our long-term goal, we aim to provide a comprehensive reference architecture [17]
+for MLOps that covers both the structural perspective (the focus of this paper),
+and the process and stakeholder perspectives.
+In summary, the contributions of this study are (i) a synthesis and cate-
+gorization of 35 MLOps architecture components, (ii) a description of several
+MLOps architecture variants, and (iii) a systematic map between the identified
+components and the existing MLOps tools.
+The target audience of our study is (i) researchers in software architecture
+for ML, who can build on our results to derive and consolidate architecture
+knowledge in the form of MLOps best practices and patterns, and (ii) ML prac-
+titioners, who can use our findings to inform the architecture design of their
+MLOps systems.

@@ -1,0 +1,85 @@
+Introduction
+Integer Programming (IP) in the field of operation research is a class
+of optimization problems where some or all of the decision variables
+are constrained to be integers [36]. Despite their importance in a
+wide range of applications such as production planning [25, 30],
+resource allocation [12], and scheduling [23, 29, 35], IP is known
+to be NP-hard and in general very difficult to solve. For decades,
+a significant effort has been made to develop sophisticated algo-
+rithms and efficient solvers, e.g., branch-and-bound [16], cutting
+plane method [13] and large neighborhood search algorithms [24].
+These methods, however, can be computationally expensive be-
+cause the search space for large-scale problems can be exponentially
+large. Moreover, these algorithms rely heavily on a feasible solu-
+tion input that will crucially determine the whole search process.
+Consequently, existing solvers, such as SCIP [19] and Gurobi [7],
+firstly employ heuristic algorithms to identify high-quality feasible
+solutions that serve as initial starting points for the optimization
+process. However, the heuristic algorithms usually fail to capture
+the similar structure among different IP instances and the quality of
+initial solutions is usually low. Hence, having a data-driven method
+that produces high-quality feasible solutions for any IP instances is
+desirable for many real-world applications.
+To generate feasible solutions, prior works [8, 21, 38] have em-
+ployed the advantage of deep learning to capture similarity of the
+IP instances from the same domain in order to expedite solving. For
+presenting IP instances via neural network, Neural Diving [21, 38]
+adopt the methodology delineated by Gasse et al. [5], which models
+the formulation of IP instances as bipartite graphs and subsequently
+leveraging Graph Neural Networks (GNN) to derive variable fea-
+tures from these graph representations. Subsequently, a solution
+prediction task is employed to learn the relationship between IP
+instances and their solutions, with the aim of directly predicting
+those solutions. However, it is difficult to produce complete feasible
+solutions as it fails to explicitly integrate objective and constraint
+information during the sampling process. Neural Diving thus focus
+on generating partial solutions by GNN, where only a subset of
+variables is assigned values using neural networks. Importantly,
+in many cases, the proportion of variables predicted by the neural
+network is set at a relatively low ratio (less than 50%) to ensure
+feasibility. Furthermore, such methods tend to be inefficient, primar-
+ily due to the introduction of auxiliary problems for filling in the
+remaining variables. For instance, the Completesol heuristic [19], a
+classical approach, solves an auxiliary integer programming model
+which is constructed by adding constraints to fix the variables
+from partial solutions. Nonetheless, infeasibility can arise in auxil-
+iary problems due to the potential for partial assignments to clash
+with the initial constraints. To deal with infeasible assignments,
+in another approach, Han et al. [8] proposes a predict-and-search
+algorithm which constructs a trust region based on predicted partial
+solutions and then search for high-quality feasible solutions via
+a solver. In summary, these methods require the construction of
+auxiliary problems to obtain feasible solutions and fail to utilize the
+complete information from the IP instance, as only partial variables
+are assigned. This situation highlights the necessity for creating an
+end-to-end deep learning framework capable of generating com-
+plete and feasible solutions for IP problems.
+Recently, diffusion models [9, 31] have exhibited notable advan-
+tages in various generative tasks, primarily owing to their supe-
+rior mode-coverage and diversity [2]. Notable applications include
+high-fidelity image generation [4], image-segmentation [1], and
+text-to-image synthesis [28]. These successes motivates the launch
+of an investigation into harnessing the generative capability of
+diffusion models for acquiring feasible solutions of IP problems.
+To this end, we introduce a comprehensive end-to-end gener-
+ative framework presented in Figure 1 to produce high-quality
+feasible solutions for IP problems. First of all, stemming inspira-
+tion from DALL.E-2 [28] for text-to-image translation, we employ
+a multimodal contrastive learning approach, akin to the CLIP Al-
+gorithm [27], to obtain embeddings for an IP instance 𝑖, denoted
+as z𝑖, and solution embeddings zx for solutions x (Section 3). Sub-
+sequently, we employ DDPM [9] to model the distribution of zx
+conditioned on z𝑖 (Section 3). During this phrase, a decoder is con-
+currently trained with the task of solution reconstruction (Section
+3). Finally, to enhance the quality of the feasible solutions during the
+sampling process, we propose the IP-guided sampling approaches
+tailored for both DDPM and DDIM [33] which explicitly consider
+both constraints and objectives during sampling. Our experimental
+results shown in Section 5 substantiate the efficacy of this approach
+in generating complete and feasible solutions for a given IP in-
+stance with a higher probability. Besides, by combining with the
+CompleteSol heuristic, the solutions from our methods have better
+quality than the state-of-the-art. Importantly, to the best of our
+knowledge, our approach is the first to have the ability to gener-
+ate complete and feasible solutions using pure neural techniques,
+without relying on any solvers.

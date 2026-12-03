@@ -1,0 +1,113 @@
+I. INTRODUCTION
+As the world shifts its attention towards the adoption of
+renewable energy sources (RESs), fast-acting and flexible
+resources are essential to maintaining load and generation
+balance in the grid due to the intermittent and uncertain RES
+outputs. In this context, battery energy storage systems (ESSs)
+are commonly used to shift surplus RES generation from
+periods of low demand to periods of high demand. More
+Hao Wang is supported in part by the Australian Research Council
+Discovery Early Career Researcher Award under Grant DE230100046.
+recently, researchers have explored the use of mobile ESSs in-
+stead due to their potential in providing greater flexibility than
+stationary ESSs by delivering energy across the transportation
+network (TN). However, their high upfront investment cost
+has prompted researchers to consider more readily available
+alternatives [1]. One promising option is the electric vehicles
+(EVs), whose numbers have grown significantly in recent years
+and are expected to reach 145 million by 2030 [2]. While
+primarily used for transportation, EVs typically remain parked
+and idle for many hours throughout each day, which presents
+itself as an opportunity to be leveraged as mobile ESSs when
+appropriate charging coordination is performed [3].
+The EV charging coordination problem has been widely
+studied, with a wide variety of formulations being proposed.
+For instance, earlier research primarily focuses on coordinating
+EV charging and discharging to minimise grid operational
+costs while exclusively considering grid states [4]–[8]. How-
+ever, unlike traditional ESSs, EVs operate in both the grid and
+TN. This makes it inappropriate for EV charging coordination
+problems to focus exclusively on grid conditions since poor
+coordination on either network can potentially bring negative
+effects to the other. Therefore, recent research began expand-
+ing these formulations by incorporating TNs and optimising
+EV routing alongside with the grid operations [9]–[13].
+Similar to many power system related optimisation prob-
+lems, mixed-integer programming (MIP) is commonly used
+to formulate the EV charging coordination problem. However,
+the combinatorial nature of MIP problems makes solving them
+inefficient, thus severely limiting their tractability in many
+real world tasks, especially time sensitive tasks such as the
+clearance of day-ahead and real-time energy markets [14].
+As shown in Fig. 1, solving MIP-based charging coordi-
+nation problems using commercial solvers like Gurobi [15]
+can become prohibitively expensive as problem size grows.
+Recently, machine learning (ML), including deep learning
+(DL) and reinforcement learning (RL), has presented itself
+as a compelling solver alternative to solve MIP problems
+due to their near instantaneous inference time. Nonetheless,
+Fig. 1.
+Standard box plots of solution times for 80 random samples of
+the formulated charging coordination problem with increasing number of
+EVs. Both the median and standard deviation of the solution times increase
+exponentially as the problem size increases.
+ML approaches often face challenges in balancing solution
+speed, feasibility and quality since they typically approximate
+solutions without taking problem constraints into account.
+Moreover, they also struggle to generalise to varying input and
+output dimensions resulting from problem structural changes.
+Therefore, this paper explores the charging coordination
+problem with a MIP-based, day-ahead electric vehicle joint
+routing and scheduling (EVJRS) stochastic optimisation prob-
+lem. The problem seeks to optimise the operational cost
+of a distribution network (DN) equipped with distributed
+generators (DGs), solar photovoltaics (PVs) and EV charging
+stations (CSs). This is achieved by jointly optimising the EV
+routing decisions alongside with the DG and EV charging-
+discharging schedules. Solving these components in a single
+combined model can potentially yield better overall optimisa-
+tion performance due to the availability of global information
+[9]. To overcome the computational challenges in solving the
+EVJRS problem, we propose to simplify the solution process
+by training a transformer-based DL model to predict the
+optimal binary solutions. This approach significantly prunes
+the solution search space, thus making the problem more
+tractable for a conventional solver. Additionally, we consider
+a practical scenario where the number of EVs can vary across
+different problem instances and design the transformer model
+to be able to dynamically generate the required number of
+binary variables for problems with EV fleet of any sizes,
+effectively reducing model re-training frequency. Therefore,
+the main contributions of this work are listed as follows:
+1) Fleet-Size-Agnostic
+Transformer-based
+Model
+for
+Joint Routing and Scheduling Problem: We propose
+a transformer-based DL model to accelerate the solution
+process of a EVJRS problem, where the model is trained
+to predict the optimal binary solutions. We then utilise
+these predictions to prune the solution search space,
+thereby simplifying the problem and making it more
+tractable for a conventional MIP solver. In addition, the
+model is designed to handle problems with EV fleet of
+any sizes, regardless whether that number of EVs has
+been seen during training. This adaptability significantly
+reduces the re-training frequency required, therefore low-
+ering the overall training computational overhead.
+2) Evaluation on Coupled Distribution and Transporta-
+tion Network: We then evaluated the proposed trans-
+former model’s performance in assisting Gurobi to solve
+the EVJRS problem with a simulation on the IEEE 33-
+bus DN coupled with the Nguyen-Dupuis TN [16]. The
+model is trained and tested on problem instances with
+fleet sizes within the range of 20 to 100 EVs. When
+compared to Gurobi, our approach reduced runtime by
+98.1% on average, while retaining 100% feasibility and
+losing less than 0.0007% of solution quality on the test
+dataset, all without having to re-train the model.
+The paper is structured as follows. Section II reviews the
+related works. Section III discusses the EVJRS problem and
+the proposed framework. Section IV details the proposed
+transformer model. Simulation results are discussed in Section
+V. Lastly, the paper is concluded in Section VI.

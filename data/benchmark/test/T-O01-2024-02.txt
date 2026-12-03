@@ -1,0 +1,48 @@
+Introduction
+HPC systems have become the backbone of scientific research and technologi-
+cal innovation, enabling the processing of complex computations across various
+fields such as climate modeling, molecular dynamics, and data analytics. In re-
+cent years, there has been a significant shift towards heterogeneous architectures
+within HPC systems, combining different types of processors to maximize com-
+putational efficiency. These architectures typically integrate Central Processing
+Units (CPUs) with specialized accelerators such as Graphics Processing Units
+(GPUs) or VEs, creating a diverse ecosystem of computational resources.
+Fig. 1: Architecture of multiple VI system [8].
+One of the leading examples of such heterogeneous systems is the SX-AT
+supercomputer [6,16], developed by NEC. The SX-AT system embodies a so-
+phisticated heterogeneous architecture, featuring both VHs and VEs. The VHs,
+based on standard x86 processors, manage the operating system and oversee
+the VEs, which are designed for memory-intensive scientific calculations and
+are implemented as PCI-Express cards with high memory bandwidth. A single
+compute node in the SX-AT system, known as a Vector Island (VI), combines
+multiple VHs and VEs as seen in Figure 1.
+The impact of resource contention and workload interference on HPC sys-
+tems like the SX-AT is significant. In the SX-AT system, VH workloads handle
+general-purpose computations, while VE workloads focus on memory-intensive
+scientific calculations. However, VE workloads still depend on the VH for system
+operations, such as system calls, which are forwarded to the VH within the same
+VI for processing by the operating system. This reliance on the VH means that
+frequent system calls from the VE consume VH CPU time and shared resources
+like network bandwidth, leading to resource contention. Performance degrada-
+tion occurs when computationally intensive VH workloads run simultaneously
+with VE workloads that frequently generate system calls, as the VH must juggle
+both its own workload and the system calls of VE. This interference underscores
+the challenge of efficiently managing heterogeneous resources and highlights the
+need for advanced resource management strategies to mitigate performance bot-
+tlenecks.
+To address these challenges, this paper presents a predictive model that lever-
+ages HCs and applies ML techniques to predict the likelihood of performance
+degradation due to VH-VE workload interference. HCs provide valuable insights
+into system behavior by monitoring resource usage such as CPU cycles, cache
+utilization, and memory bandwidth. These metrics serve as input features for
+the ML model, which is designed to classify and predict workload pairs that are
+likely to cause significant resource contention. By identifying interference-prone
+workload combinations, the model can guide efficient job scheduling and resource
+Fig. 2: System Architecture and Process Interaction in SX-Aurora TSUBASA
+Systems [9].
+allocation, ultimately improving the overall utilization and performance of the
+SX-AT system. The main objective of this research is to enhance the efficiency
+of the SX-AT system by developing a reliable prediction model for workload
+interference. This study not only contributes to the theoretical understanding
+of workload interference in SX-AT systems but also offers practical solutions for
+improving the efficiency and effectiveness of supercomputing infrastructures.

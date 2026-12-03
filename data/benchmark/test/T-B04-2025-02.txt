@@ -1,0 +1,118 @@
+I. INTRODUCTION
+Login plays a critical role in Android apps, typically rep-
+resenting the first point of interaction between the application
+and the users [1]. Issues in login processes can significantly
+degrade the user experience [2]–[5]. Studies have shown that
+first-time login failures can lead to a direct and immediate
+drop in user engagement by as much as 25% [2], [6]. Such
+statistics highlight the critical nature of robust login processes
+and demonstrate their potential economic impact on software
+developers, emphasizing the need for improved reliability in
+the login processes.
+Existing studies have extensively explored a wide spec-
+trum of software defects and usability challenges in An-
+droid applications [1], [6], [7]. Studies were conducted to
+characterize diverse issues in the Android ecosystem ranging
+Yepang Liu is affiliated with both the Research Institute of Trustworthy
+Autonomous Systems and Department of Computer Science and Engineering.
+Junfeng Chen
+Southern University of Science and Technology
+Shenzhen, China
+chenjf@mail.sustech.edu.cn
+Lili Wei
+McGill University
+Montreal, Canada
+lili.wei@mcgill.ca
+from compatibility issues [8]–[11], WebView problems [12]–
+[14], cross-platform usability challenges [15]–[17] to specific
+security vulnerabilities [18]–[24]. Some related studies analyze
+vulnerabilities related to Android app authentication, an impor-
+tant component in the login process [25]–[28]. For example,
+Philippaerts et al. [25] proposed Oauch, which can measure
+how well individual identity providers (IdPs) implement the
+security specifications defined in the OAuth standard and
+provide development suggestions to developers. Jannett et
+al. [26] conducted an empirical study on Single Sign-On (SSO)
+and developed a tool, Sok, focusing on testing SSO in Android
+by large-scale dual-window analysis. Shi et al. [27] developed
+MoSSOT, a backbox tester for the OAuth process in Android.
+Furthermore, Tamjid et al. [28] conducted an empirical study
+on the usage of OAuth APIs and their implications for mobile
+security, leading to the development of OAUTHLINT, a tool to
+identify vulnerabilities in OAuth implementations for Android
+apps. These studies mainly focused on vulnerabilities arising
+from the authentication process. However, the login process
+extends beyond authentication.
+The login processes can be briefly described in three stages:
+Pre-login, login, and post-login. Initially, in the Pre-Login
+phase, the app checks for an existing valid token to either
+bypass or prompt for user credentials. During the Login phase,
+the app assesses the credentials and, if necessary, proceeds
+with multi-factor authentication before granting access. Once
+authentication is successful, the Post-Login phase commences,
+granting the user full access to the app’s features. Developing
+reliable and robust login processes requires the app developers
+to properly manage complicated interactions between the app,
+the users and the servers. In addition, such interactions can
+interfere with the Android system events. Such complexities
+make it especially challenging to implement the login pro-
+cesses correctly.
+No existing studies have systematically characterized the
+various issues in the login processes of Android apps. This
+paper presents an empirical analysis of the root causes, symp-
+toms, and trigger conditions of login issues in Android apps
+to address this research gap. Our investigation is structured
+around the following research questions:
+• RQ1: (Root Causes of Login Issues): What are the
+common root causes of login issues in Android apps?
+• RQ2: (Symptoms of Login Issues): What symptoms are
+commonly observed when login issues occur, and how do
+they impact user experience?
+• RQ3: (Trigger Conditions of Login Issues): Under
+what conditions are login issues likely triggered?
+Answering these research questions offers practical benefits
+to both developers and researchers. RQ1 characterizes the
+common root causes of login issues in Android apps to
+understand how the issues are induced comprehensively. RQ2
+and RQ3 investigate the symptoms and trigger conditions of
+login issues and can guide developers to generate targeted test
+cases and effective test oracles.
+We analyzed 361 login issues across 44 open-source An-
+droid apps to answer our research questions. This analysis
+leads to several key findings. We proposed using state ma-
+chines to model the complicated login processes. We disclosed
+that the majority (62%) of the login issues can be attributed
+to errors in managing the states and their transitions. For
+example, Home Assistant [29] requires users to input a URL
+for login to access remote services. The issue [30] arose
+because developers inadequately managed the login process’s
+state; they did not properly store and update the new URL
+provided by the user, leading to a blank screen even with
+the correct credentials entered. This observation suggests that
+future research can focus on addressing such login flow errors.
+Our proposed state machine can guide the test generation for
+exposing these errors. In addition, our study reveals that login
+flow errors can induce various consequences, including failures
+in the authentication process, crashes, etc. These observations
+can help define the test oracles for effective login flow error
+detection.
+To summarize, this paper makes the following major con-
+tributions:
+• Login issues dataset: We carried out the first empirical
+study on login issues within real-world Android apps.
+Our dataset includes 361 login issues sourced from 44
+popular repositories. We have made this dataset available
+to support further research [31].
+• Comprehensive
+Categorization:
+We
+systematically
+identified and categorized the root causes, symptoms, and
+trigger conditions of login issues in Android apps.
+• Bridging Theory and Practice: By exploring the im-
+plications of our findings, this research not only can aid
+developers in modeling the login process but also help
+them to design targeted test cases and precise test oracles.
+All datasets and scripts used in this study are open-sourced
+and available, further enabling the community to replicate our
+findings and extend our work [31].

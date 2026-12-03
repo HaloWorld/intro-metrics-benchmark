@@ -1,0 +1,80 @@
+Introduction
+The VVC [1] standard aims to improve encoding efficiency about 50% but in return
+a considerable increase in complexity for the encoding process compared to High
+Efficiency Video Codec (HEVC) [2].
+The encoding process can be designed as a
+combinatorial optimization problem, comprising multiple stages such as block par-
+titioning, intra/inter prediction, transformation, quantization, and entropy coding.
+This study focuses on the acceleration of the partitioning part in intra coded slice in
+the encoder side. In HEVC, partitioning is limited to a Quad Tree (QT) structure,
+where a 64 × 64 Coding Tree Unit (CTU) is recursively divided into four equal-sized,
+non-overlapping blocks. VVC enhances this approach by incorporating rectangular
+partitions through the Multi-Type Tree (MTT) tool, which includes Binary Tree (BT)
+and Ternary Tree (TT) splits. BT divides a CU into two equal rectangular blocks,
+either vertically (BTV) or horizontally (BTH), while TT partitions the CU into three
+rectangular blocks with a 1 : 2 : 1 size ratio, applicable in both vertical (TTV) and
+horizontal (TTH) directions. The partitioning scheme is determined by the RDO
+process, which balances the trade-offbetween the quality of the reconstructed region
+and the bit rate required for transmission. Conventional encoder heuristics, typically
+based on analyzing a large set of encoding, reduce the need for exhaustive searches
+across all possible CU partitioning combinations. However, such heuristics are usu-
+ally based on early decision based on current RD cost, without taking into account
+the content itself. Neural Networks (NNs), trained via deep learning algorithms, of-
+fer a complementary approach to address the combinatorial complexity and can be
+integrated into the encoder to accelerate the RDO process efficiently.
+Previous works have presented some fast algorithms for reducing the partitioning
+complexity of HEVC and VVC. Indeed, evaluating a partition mode by performing
+the encoding to obtain the RD cost is computationally expensive. For that, two main
+categories can be considered: The first category aims to skip unnecessary splitting
+modes based on supervised classification methods. Li et al. [3] propose a Multi-
+Stage Exit Convolutional Neural Network (MSE-CNN) combined with an early-exit
+mechanism to determine the CU partition. Tissier et al. [4] propose a two-stage
+learning-based technique to tackle the complexity overhead of MTT in VVC intra
+encoders. Na Li et al. [5] propose an early termination approach of CU splitting based
+on actor-critic algorithm to learn classifiers for low complexity video coding. The
+second category includes approaches that estimate the cost of the possible splitting
+modes. In [6], Chung Chia-Hua et al. introduce a Q-Learning algorithm to learn a
+CNN for HEVC to approximate the RD cost reduction of each possible state-action
+pair. In [7], Zhao Jinchao et al. propose a fast CU splitting decision method based
+on Deep Reinforcement Learning (DRL) for VVC to decrease the coding complexity
+for 32 × 32 CUs. In our prior work [8], a CNN is employed to process a 32 × 32 CU
+of the luma component along with the associated Quantization Parameter (QP) as
+inputs. The model outputs a vector of six RD costs, one for each split mode, and
+only a subset of these modes (up to 6) is tested based on pre-defined thresholds.
+This paper presents a new complexity reduction study comparing two main tech-
+niques, both classified under the second category. The first approach is RD costs
+regression based NN intra partitioning for 32 × 32, 16 × 16 and 8 × 8 CUs. The sec-
+ond technique is a DRL algorithm that learns an agent to approximate RD costs for
+32 × 32 and 16 × 16. Unlike state of the art works, both proposed methods are size
+independent and can be a single NN that treats several CU sizes.
+The paper is organized as follows. Section 1 explains the fixed configuration used
+as a benchmark for this study, CUs representation and the considered outputs in
+section 2, sections 3, 4 present the overview of the two approaches, the results are in
+section 5 and finally section 6 concludes the paper.
+1
+VTM Fixed Configuration
+The VVC Test Model (VTM) serves as the reference software for implementing and
+testing coding tools defined by the VVC standard, with VTM-18.0 used in All Intra
+(AI) configuration for this study. The initial focus is on Quad Tree (QT) partitioning
+due to its high computational cost and better control over the solutions, with the
+potential for future extension to MTT. Each CU may either split using QT or remain
+unsplit so-called No Split (NS). Figure 1 (Left) shows the complexity versus bd-rate
+trade-offs of VTM-18.0 at various Quad Tree Depths (QTDepth), where QTDepth
+indicates the level of recursive partitioning. The figure highlights that a QTDepth of
+3 corresponds to a minimum CU block size of 8 × 8, with similar interpretations for
+QTDepths 1, 2, 4 and their respective minimum block sizes of 32 × 32, 16 × 16, and
+Figure 1: Left: Benchmark VTM-18.0 in All Intra configuration with four QTDepths.
+Right: Rate-distortion costs of a 32×32 CU for each splitting mode at different quantization
+parameter values. NS RD cost is subtracted from all RD costs.
+4 × 4. Complexity reduction is defined as the difference in the total number of pixels
+processed during encoding between a specified QTDepth and the default QTDepth
+of 3, making it independent of VTM implementations and is calculated as follows:
+∆C = 1
+T3(QPi) − TdQPi)
+X
+(1)
+4
+T3(QPi)
+QPi∈{22,27,32,37}
+Where T3(QPi) is the complexity at QTDepth 3 and Td(QPi) refers to the complexity
+at QTDepth d where d ∈ [1, 4].

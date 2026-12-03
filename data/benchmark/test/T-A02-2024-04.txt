@@ -1,0 +1,134 @@
+Introduction
+With the rapid increase in Internet of Things (IoT) devices
+supporting fifth-generation (5G) cellular networks over the
+recent years, interest in 5G positioning has also grown si-
+multaneously because of its potential for the seamless inte-
+gration of precise positioning services along with commu-
+nication. 5G cellular-based positioning has the potential to
+offer positioning for diverse applications since cell phones
+are ubiquitous. Some applications are for public safety [2, 5],
+vehicular positioning [8], healthcare [17], and asset tracking
+[11]. With its diverse applications, 5G positioning presents
+unique challenges. For example, in public safety scenarios
+such as firefighting, there is a need to improve the vertical
+axis positioning accuracy [7]. Vehicular positioning perfor-
+mance is adversely affected in urban scenarios. With the
+ever-increasing demand for positioning performance, we
+note that a major contributing factor is environmental effects
+such as the probability of the wireless link being Line-of-
+Sight (LOS) and various multipath effects [9]. Further, new
+techniques such as diffraction-based positioning [4] have
+been proposed and have shown notable improvement in the-
+oretical positioning performance. Taking such techniques to
+the real world requires experimental validation of theoretical
+results. Although some studies have conducted experimental
+evaluations of 5G positioning testbeds [3, 14, 15], more com-
+prehensive validation of time synchronization models and
+investigations into hardware, software, and environment-
+related implementation challenges are still required.
+In our study, we address these gaps by providing a 3GPP-
+compliant 5G positioning testbed built using Software De-
+fined Radios (SDRs) and open-source cellular software called
+OpenAirInterface (OAI) that has the potential to facilitate the
+accelerated testing and deployment of advanced positioning
+algorithms in real-world scenarios. Our proposed solution
+relies on the use of mathematical modeling, followed by
+experimental results. The main contributions are outlined
+below.
+• Development of a 3GPP compliant Positioning testbed: Us-
+ing various hardware and software components, we emulate
+5G gNBs and UE to achieve 2D positioning capability based
+on extracting TOA measurements using the 5G downlink
+PRS.
+• Impact of Multipath on positioning: Based on outdoor
+and indoor experiments, we investigate the impact of multi-
+path on TOA estimation which ultimately affects positioning
+performance. We highlight the role of selecting the appro-
+priate signal bandwidth based on characterizing the signal
+propagation environment using metrics such as delay spread.
+• Resolving Time synchronization errors: Despite employ-
+ing a hardware-based time synchronization procedure in
+our testbed, the gNBs cannot achieve perfect inter-gNB time
+synchronization. We mathematically model these residual
+inter-gNB timing errors, demonstrate their impact on the
+positioning, and then propose a calibration procedure to
+estimate these offsets thus making the testbed 3GPP com-
+pliant. Further experiments are conducted to validate the
+time stability and validity of the estimated timing offsets
+resulting from the calibration procedure. section5G D PRS
+Specifications
+1.1
+5G-Positioning Architecture
+The system architecture (see Figure 1) consists of 5G UE,
+Next Generation (NG) Radio Access Network (RAN), and
+Figure 1: 5G Positioning architecture as per 3GPP Release 16 [6]
+the 5G Core Network (CN). NG RAN consists of the evolved
+LTE eNodeB (eNB) that can communicate with a 5G CN and
+fully 5G gNB. 5G CN comprises the Access Mobility Func-
+tion (AMF) and Location Management Function (LMF). AMF
+maintains continuous communication and location updates
+by managing the connection and mobility of the 5G UE. LMF
+receives necessary location service requests, including mea-
+surements and information about the UE from NG-RAN via
+AMF for positioning [16]. Commercial 5G networks typically
+use 5G UEs that communicate with the 5G gNBs using the 5G
+NR air interface (NR-Uu). Our study uses 5G gNB to transmit
+a downlink NR PRS signal over NR-Uu to the UE for loca-
+tion estimation. This 5G positioning architecture supports
+methods that utilize Time Difference of Arrival (TDOA) to
+determine the location of the UE.
+1.2
+PRS Frame Structure and Configuration
+Our positioning system focuses on utilizing the DL PRS sig-
+nal transmitted from three gNBs to a single UE for TOA
+measurements at the UE. PRS is a wideband signal with
+staggered resource element (RE) patterns, offering excellent
+auto-correlation and low cross-correlation properties. These
+features make them particularly well-suited for accurate po-
+sitioning applications. TS 38.211, in [1] provides details on
+the methods for generating PRS reference-signal sequences.
+PRS can be flexibly configured to map onto the 5G frame
+structure with granularity down to the symbol level. This
+flexibility allows PRS to be mapped in the time and frequency
+domains according to deployment requirements. Higher nu-
+merology with larger subcarrier spacing offers enhanced
+timing resolution and reduced latency, making it ideal for
+precise positioning in urban environments. The length of
+each 5G frame is 10 ms in duration and is divided into 10 sub-
+frames. Depending on the numerology used, each sub-frame
+can contain one or multiple slots. In our case, we employ
+numerology 1 with a 30 kHz sub-carrier spacing (scs) and 106
+Physical Resource Blocks (PRBs), with each PRB comprising
+12 sub-carriers in the frequency domain and 14 symbols per
+0.5ms slot, yielding a total bandwidth of 106 × 12 × 30 KHz
+= 38.16 MHz.
+Figure 2: PRS configurations for the UE and three gNBs to
+transceive 5G positioning PRS signals.
+Each gNB can be configured with a DL PRS configuration
+for signal transmission. The TOA measurement is estimated
+based on the PRS signals received by the UE. The PRS con-
+figuration can be described as follows- (1) PRS Resource Set
+Period refers to the periodicity of the slots; (2) PRS Resource
+Offset defines the slot offset of each PRS resource; (3) PRS Re-
+source Repetition indicates the repetition factor or the number
+of slots allocated for each PRS resource within a single PRS
+Resource Set Period; and (4) PRS Resource Time Gap refers to
+the slot offset between two consecutive PRS repetitions.
+Figure 2 provides a diagrammatic representation of the
+PRS configuration, which includes a PRS Resource Set Period
+of 20 slots and PRS Resource Set Offset of 2 slots, a PRS Resource
+Offset of 1, 2, and 3 slots for gNB1, gNB2, and gNB3 respec-
+tively, a PRS Resource Repetition of 1 for each PRS resource,
+and a PRS Resource Time Gap of 1 slot.
+These configurations ensure that PRS from different gNBs
+are mapped to unique slots, thereby preventing signal over-
+lap between them. The configuration described above fo-
+cuses on the slot-level configuration. We now concentrate
+on the configuration in the frequency domain and symbols
+inside the slot. Within each time slot, the number of consec-
+utive Orthogonal Frequency Division Multiplexing (OFDM)
+symbols is specifically allocated for each PRS resource. The
+PRS configuration parameters for this are: (1) Symbol Start,
+(2) Number of OFDM Symbols, (3) RB Offset, (4) Number of
+RBs, and (5) Comb Size. Detailed information about these
+parameters can be found in [1].

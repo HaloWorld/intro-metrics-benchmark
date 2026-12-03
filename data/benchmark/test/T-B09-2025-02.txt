@@ -1,0 +1,110 @@
+I. INTRODUCTION
+Multiview systems play an increasingly important role in
+modern computer vision and pervasive computing, providing
+enhanced capabilities for comprehensive scene interpretation.
+These systems leverage the collaboration of multiple cameras
+to capture diverse perspectives of a scene, enabling a more
+thorough and robust interpretation of complex environments [1].
+The applications of such systems span a wide spectrum,
+including but not limited to urban surveillance, disaster response
+coordination, intelligent traffic monitoring, and advanced sports
+analytics [2]. By integrating data from various viewpoints,
+multiview systems can be effective in addressing challenges
+such as occlusions, restricted fields of view, varying illumina-
+tion conditions, objects with flexible or changing shapes, and
+scenarios involving extended periods of concealment [3].
+In the context of pervasive computing, these multiview
+systems represent a significant step towards creating smart
+environments where computational power and sensing capabil-
+ities are seamlessly integrated into the physical world [4]. By
+distributing cameras throughout an environment, we create
+ubiquitous sensing networks that provide rich, contextual
+information about spaces and their occupants. However, the
+widespread deployment of these pervasive multiview systems
+exacerbates existing challenges and introduces new ones.
+As the number of cameras increases, the volume of visual
+data that needs to be transmitted and processed becomes
+excessive, straining network resources, especially in bandwidth-
+limited scenarios. Moreover, the real-time processing of high-
+dimensional video streams demands substantial computational
+power, which is particularly challenging for resource-limited
+camera nodes like drones or satellites [5].
+In this context, the Masked Autoencoder [6] (MAE) is
+proving to be an excellent tool for the reconstruction of
+masked regions of an image [7]. MAEs leverage the power of
+transformers and the reconstruction capabilities of autoencoders
+to process images and reconstruct data from partial observations.
+This makes them well-suited for enhancing resource efficiency,
+adaptability, and robustness in various wireless communication
+tasks [8]. Masking and transmitting only a subset of the
+data patches at the camera node reduces the communication
+overhead, but the edge server can still reconstruct the complete
+visual data using the MAE network.
+Multiview target detection and tracking, a cornerstone
+application of multiview systems, involves the complex task of
+identifying and following objects or individuals across multiple
+camera views. This field has seen significant advancements
+in recent years, driven by the increasing demand for robust
+surveillance and monitoring solutions [9]. The challenge lies
+not only in accurately detecting targets from diverse angles but
+also in maintaining consistent object identities across different
+views, a problem known as cross-camera re-identification
+(Re-ID). Cutting-edge methods typically utilize a 2D to 3D
+projection, the camera views are aggregated, and the multiple
+targets are identified [10], [11]. Projecting camera views has
+revolutionized this domain, offering improved precision and
+accuracy in complex scene dynamics [12], [13]. For instance,
+methods leveraging convolutional neural networks (CNNs)
+have shown remarkable success in extracting discriminative
+features for both detection and re-identification tasks [14].
+Furthermore, the integration of attention mechanisms and
+transformer architectures has enabled more effective modeling
+of spatial-temporal relationships in multiview scenarios [12].
+Despite these advancements, the trade-off between computa-
+tional complexity and accuracy remains a critical consideration,
+especially for deployments with limited resources such as low-
+power camera nodes [15] and drone-based systems [16]. As
+the field progresses, there is a growing emphasis on developing
+more efficient algorithms that can leverage complementary in-
+formation from multiple views while minimizing computational
+overhead and communication requirements. This intersection of
+multiview geometry, deep learning, and distributed computing
+presents both challenges and opportunities in the practical
+adoption of advanced multiview surveillance and monitoring
+applications.
+In this paper, we propose a novel approach for efficient
+multiview detection and tracking using a semantic-guided
+masking strategy and MAE-based reconstruction. Our method
+comprises (i) Partially masking visual data from distributed
+cameras using a semantic-guided masking strategy to select and
+transmit only the most informative image patches. (ii) An edge
+server that reconstructs complete visual data for each camera
+view using the MAE encoder-decoder network. (iii) Multiview
+fusion of the reconstructed data to generate a comprehensive
+scene representation. (iv) CNN-based processing of the fused
+data for detection and tracking. This approach achieves efficient
+communication between cameras and the edge server while
+maintaining detection and tracking performance.
+The main contributions of this work are as follows:
+• Development of a novel semantic-guided masking tech-
+nique and MAE-based reconstruction for multiview sys-
+tems. This technique leverages pre-trained segmentation
+models and a tunable power function to prioritize infor-
+mative image regions, enhancing detection and tracking
+performance while reducing communication overhead.
+• Design of a distributed multiview system architecture that
+balances computational load between camera nodes and
+the central edge server. This system demonstrates the
+trade-offs between communication volume, computational
+complexity at camera nodes, and overall detection and
+tracking performance.
+• Comprehensive evaluation and quantification of the
+performance-communication trade-off in multiview de-
+tection and tracking scenarios. Our analysis compares
+random masking versus semantic-guided masking across
+various masking ratios, providing insights into the efficacy
+of our approach in bandwidth-constrained environments.
+The rest of this paper is organized as follows; Sec. II covers
+the background literature, Sec. III covers the system model,
+Sec. IV shows the results, and Sec. V concludes the research
+work.

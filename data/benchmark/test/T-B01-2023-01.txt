@@ -1,0 +1,109 @@
+1. Introduction
+Processing-in-memory (PIM) [1–4] is a computing paradigm
+that places compute units in the memory chip to avoid moving
+data between the memory and the CPU cores. This paradigm
+has been shown to offer significantly higher memory band-
+width and lower memory access latency for a wide variety
+of applications, including graph processing [5–9], machine
+learning [10–24], database operations [25–30], sparse linear
+algebra [9, 31], stochastic computing [32], climate model-
+ing [33,34], stencil computations [35], mobile applications [15],
+and bioinformatics [36–42]. The UPMEM PIM system [43,44]
+is the first commercially available PIM hardware with general-
+purpose cores embedded in the DRAM chip. Prior works
+show that the UPMEM PIM system can benefit numerous
+applications [10–12, 26, 29, 31, 40, 45–54]. Several other sim-
+ilar PIM architectures have also been presented and proto-
+typed [13,25,55–58].
+Programming a real PIM system is a challenging task due
+to the complexities involved. For example, the UPMEM PIM
+system requires programmers to distribute data across the
+DRAM banks, launch PIM kernels on the PIM cores, manage
+the transfer of data between the DRAM banks and the PIM
+cores, and orchestrate the execution of multiple PIM threads
+on each PIM core [59]. This task requires deep knowledge of
+PIM hardware and system architecture as well as proficiency in
+low-level APIs, which presents a steep learning curve. Suitable
+library, programming model, compiler, and tool support is
+Yuxin Guo1
+Onur Mutlu1
+crucial for adopting PIM in real-world systems, as previously
+discussed in the literature [1,4].
+To facilitate the adoption of PIM in real-world systems,
+we propose a high-level programming framework called Sim-
+plePIM. SimplePIM abstracts the complexities of PIM hardware,
+supports multiple important applications such as histogram
+and K-means, and delivers high performance.
+The PIM systems targeted by our framework resemble dis-
+tributed systems, where each PIM core has exclusive access to
+a memory region. However, a distributed system typically in-
+volves individual machines connected via a network and needs
+to handle node crash failures [60–65] or even Byzantine fail-
+ures [66–69]. Many distributed systems use voting protocols to
+elect coordinator nodes for system management [62–65]. How-
+ever, failure handling should not be a concern for PIM since the
+PIM cores are not constantly failing and re-joining the system.
+In PIM systems, the host CPU is responsible for coordinating
+the PIM cores and handling communication between them.
+SimplePIM leverages the power of the central host to manage
+the entire system, including bookkeeping of the framework
+metadata and merging of intermediate results from PIM cores.
+Additionally, the host CPU facilitates communication with the
+outside world, such as network or I/O operations.
+To support PIM systems, SimplePIM provides iterators such
+as map, reduce, and zip. These iterators are commonly found
+in programming languages (e.g., Python, Haskell) and dis-
+tributed frameworks (e.g., MapReduce [61], Spark [70]). Their
+purpose is to separate the application logic from the parallel
+decomposition of work across cores and threads.
+To facilitate communication of data between the host CPU
+and the PIM cores, SimplePIM also provides broadcast,
+scatter, and gather collective communication techniques
+that involve the host CPU as the root node. Communica-
+tion primitives among the PIM cores, such as allreduce and
+allgather, are also available. The communication interface
+is similar to the message-passing paradigm used in MPI [71].
+However, unlike MPI, which is homogenous and fully dis-
+tributed, in SimplePIM, the host CPU always plays the unique
+role of the root node in managing the entire system and merg-
+ing the intermediate results from different PIM cores.
+We implement and evaluate SimplePIM on a real PIM sys-
+tem, UPMEM [43], with six different applications: reduction,
+vector addition, histogram, linear regression, logistic regres-
+sion, and K-means. These applications have previously been
+implemented on UPMEM [10–12, 26], providing a baseline
+for comparing performance, correctness, and code complex-
+ity. SimplePIM offers a programmer-friendly interface and
+requires 4.4× fewer lines of code, on average, compared to the
+best existing open-source hand-optimized implementations. In
+addition, we apply several code optimizations to tailor our Sim-
+plePIM implementation to the underlying hardware, making
+it suitable for UPMEM. Our evaluation results show that Sim-
+plePIM performs similarly to hand-optimized implementations
+in three applications, and outperforms them in the remain-
+ing three, despite its general-purpose design. Specifically, for
+vector addition, logistic regression, and K-means, SimplePIM
+performs 1.10×, 1.17×, and 1.37× faster than the best prior
+hand-optimized implementations in weak scaling tests and
+1.15×, 1.22×, and 1.43× faster in strong scaling tests.
+Our main contributions are:
+• We design and introduce SimplePIM, the first high-level
+programming framework tailored to improve programming
+productivity in general-purpose PIM architectures. We open-
+source SimplePIM at https://github.com/CMU-SAFARI/
+SimplePIM to enhance programming accessibility and aid
+the adoption of PIM systems.
+• We implement SimplePIM on the UPMEM PIM architec-
+ture and develop six PIM workloads (reduction, vector ad-
+dition, histogram, linear regression, logistic regression, and
+K-means) using it. SimplePIM provides a significant reduc-
+tion in the number of lines of code ranging from 66.5% to
+83.1%, i.e., productivity improvements of 2.98× to 5.93×
+compared to the best prior hand-optimized open-source im-
+plementations written using the UPMEM SDK.
+• We explore and implement performance optimization tech-
+niques both in general and specific to SimplePIM. The Sim-
+plePIM implementation of the evaluated workloads performs
+similarly to hand-optimized implementations in three appli-
+cations and achieves a speedup of 1.10×-1.43× in the other
+three applications.

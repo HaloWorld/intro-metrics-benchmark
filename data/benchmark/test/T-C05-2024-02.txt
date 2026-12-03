@@ -1,0 +1,54 @@
+I. INTRODUCTION
+The deployment of machine learning approaches in practice
+often faces issues of data availability and communication
+bandwidth bottlenecks. Particularly in the mobility domain,
+data is often privacy sensitive and / or the communication
+network may be unreliable or rate limited. One approach
+to address these issues is Federated Learning (FL) since it
+can mitigate privacy risks and reduce communication costs
+compared to traditional centralized machine learning [1].
+Federated learning is a machine learning setting where
+clients (such as, for example, mobile, edge, or Internet of
+Things devices) collaboratively train a model under the or-
+chestration of a central server, while keeping the training data
+decentralized [1]. This means that the clients build their own
+local models and only share model updates with the central
+server. (This avoids the drawback of traditional approaches
+that require that all data is sent to the central server for model
+training.) The FL server then aggregates the model updates
+into the global model and transfers the global model back to
+the clients for further training.
+FL applications include, for example, keyboard apps and
+vocal classifier in iOS, finance risk prediction for reinsurance,
+electronic health records mining, smart manufacturing [1],
+This work is mainly funded by the EU’s Horizon Europe research and
+innovation program under Grant No. 101070279 MobiSpaces.
+Clemens Heistracher
+craftworks GmbH
+Vienna, Austria
+ORCID: 0009-0000-6864-1531
+Peter Widhalm
+AIT Austrian Institute of Technology
+Vienna, Austria
+ORCID: 0000-0002-5074-5356
+predictive maintenance [2], as well as weather forecasting and
+air pollution monitoring [3].
+FL has not yet received significant attention in Spatial and
+Mobility Data Science [4], [5]. Noteworthy recent contribu-
+tions are: a model for location prediction in human mobil-
+ity [6], the detection of anomalous vehicle trajectories at in-
+tersections using federated learning [7] and a spatial–temporal
+model for freight traffic speed forecasting [8] and a multimodal
+transport demand forecasting network with attentive federated
+learning (MAFL) [9]. To the best of our knowledge, however,
+there are no FL models for movement anomaly detection in
+the maritime domain.
+This work introduces the novel federated learning model
+M³fed. M³fed builds on the M³ massive movement model [10]
+which enables centralized learning of movement patterns for
+movement anomaly detection [11]. The next section provides
+a quick introduction into M³ followed by the introduction of
+the novel M³fed model. In the experiment section, we apply
+M³fed to anomaly detection in maritime movement data and
+compare results (detected anomalies and communication costs)
+with the centralized model.

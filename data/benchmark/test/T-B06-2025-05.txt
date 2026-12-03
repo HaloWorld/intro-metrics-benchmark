@@ -1,0 +1,69 @@
+Introduction: Induction, OEIS and AI Mathematicians
+Proof by induction is a fundamental tool in mathematics, essential for reasoning
+about inductive structures such as trees, lists or integers. Eﬃcient automation
+of induction is a key challenge in automated theorem proving (ATP), with direct
+implications for software veriﬁcation and mathematical research.
+A large source of induction problems is reasoning about integer sequences.
+The Online Encyclopedia of Integer Sequences (OEIS) [36] covers over 350000
+integer sequences from many domains, often with several proposed explanations
+for a sequence. Proving the equivalence of such explanations varies from easy to
+very hard. Some of these equivalences are open mathematical conjectures.
+Recently, our program synthesis AI system [15] has generated millions of such
+explanations, covering more than 130000 OEIS sequences. When a new algorithm
+for a particular sequence (e.g. primes) is discovered automatically by the system,
+it is only tested on a ﬁnite fragment of the sequence. One would however also
+like to automatically prove that the algorithm is equivalent to the previously
+known algorithms (instead of e.g. just computing pseudoprimes). Having ATPs
+that can routinely prove such conjectures would greatly enhance the capabilities
+of such autonomous AI mathematicians,1 allowing e.g. safe optimization of the
+3√
+1 See e.g. https://t.ly/qd626 for a discussion of an AI-invented algorithm for
+2.
+invented algorithms by replacing slow subroutines with more eﬃcient equivalent
+ones.
+To measure progress in this domain, the OEIS ATP benchmark2 [14] was
+recently introduced, consisting of SMT [1] problems of varying diﬃculty. Each
+problem involves proving an equivalence of two programs: a small program and a
+fast program, which generate the same OEIS sequence. The baseline performance
+of today’s ATP and SMT systems measured in [14] was relatively low: of the
+16197 induction problems, unaided CVC5 (the best system) could prove 504.
+1.1
+Contributions
+In this work we develop a self-learning approach for synthesis of instances of
+second-order induction which are useful for solving the OEIS problems with the
+Z3 [10] SMT solver. We ﬁrst give a brief overview of the task of AI-based OEIS
+program synthesis which motivates our work on predicate synthesis (Section 2).
+This includes the description of the OEIS ATP benchmark (Section 2.1) which is
+our problem dataset. In Section 3 we describe the language of the OEIS programs
+and explain their translation to the SMT format. This is important for under-
+standing the kind of the SMT problems we are solving when proving equivalence
+of two programs and the inductive predicates that we need to invent.
+Next, in Section 4 we introduce methods for evaluation, selection and mini-
+mization of the invented predicates using Z3. This is an important part of the
+overall system, which also decides how good are our training data and how
+they evolve. In Section 5 we design a suitable language for the generated induc-
+tive predicates. This is used in Section 6 where we develop an initial brute-force
+method for generation of a set of suﬃciently diverse predicates, suitable for start-
+ing the self-learning loop. Here we introduce several pruning methods crucial for
+exploring the large space of inductive predicates. This includes semantic eval-
+uation, selection of only the true predicates, ﬁngerprinting to avoid generation
+of equivalent predicates, and restricting the language to the most relevant func-
+tions.
+In Section 7, we develop our self-learning loop which iterates between train-
+ing a neural machine translation (NMT) model [26] on previously discovered
+problem/solution pairs, proposing new predicates for all problems, and evaluat-
+ing them with Z3. This process continuously improves the selection of predicates,
+which are in turn used for training, after applying our data-augmentation meth-
+ods.
+Finally, Section 8 evaluates the methods in several ways. Section 8.1 describes
+several long self-learning runs which ultimately prove 5565 of the 16179 prob-
+lems. This also results in a strong trained NMT+ATP system that proves 5372
+problems in at most 48 seconds, and a large dataset of useful induction predicates.
+In Section 8.2 we for a comparison develop strong baseline methods which use
+manual heuristics for induction. The strongest one proves 4064 problems in 10
+seconds, and the union of these baseline methods prove 5079 problems. We show
+2 https://github.com/ai4reason/oeis-atp-benchmark
+that union of the manual and self-learning approaches solves 6351 problems,
+i.e., the feedback loop adds 1272 problems to those solved by manual heuristics.
+We analyze the problem-solving and generalization behavior of an interesting
+invented predicate in Section 8.3 and discuss further examples in the Appendix.

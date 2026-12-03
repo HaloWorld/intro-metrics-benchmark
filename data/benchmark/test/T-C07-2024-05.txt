@@ -1,0 +1,182 @@
+1. Introduction
+The performance of face recognition (FR) has been con-
+siderably improved in recent years, mainly owing to the
+combination of deep neural networks and large-scale la-
+beled face images. On the representative academic bench-
+marks IJB-C [32] and IQIYI-VID [31], several FR meth-
+ods [2, 9, 22] have even surpassed humans in terms of face
+verification. However, in many real scenarios where face
+images are captured as a sequence with high uncertainty,
+the FR performance degrades sharply due to the sequence’s
+low-quality face images. Figure 1 shows such a typical sce-
+nario in which the input of the FR model is a sequence of
+images. In such a sequence, the difficulty of recognizing the
+person in various face images is different. Usually, images
+with a high-resolution, neural head pose, and little distor-
+tions (occlusion, blur, or noises), are easier to recognize.
+For the sake of throughput capacity, the FR system may
+only sample one or a few images from a sequence to recog-
+nize. Without a good selection method, the FR system may
+fail to recognize when selecting a low-quality image that is
+hard to recognize. Face image quality assessment (FIQA)
+can correctly assess face images’ quality to improve an FR
+system’s performance.
+Random
+fail to
+Selection
+recognize
+succeed to
+recognize
+FR model
+FIQA Selection
+Figure 1. A typical selection process. Random selection may se-
+lect a low-quality image that is hard for the FR model to recognize.
+A good FIQA selection method can improve the performance of
+recognition.
+Evaluating the influence of face image quality on an FR
+system’s performance is non-trivial since the performance
+is affected by many underlying variations, and there is no
+unified definition or standard metric on face image quality.
+Several efforts have been made to develop common stan-
+dards [15,38]. In these standards, the factors that influence
+the face image quality can be categorized into perceptual
+variations and biometric variations.
+Many prior works have contributed to automatic FIQA
+methods [1, 4, 53], and these works are similar to general
+image quality assessment that relies on either the difference
+among several known properties of the human visual sys-
+tem between target and reference images [13] or the degra-
+dation in structural information of face images [45]. How-
+ever, considering one or several particular factors may re-
+sult in unsuitable face image selection since the face image
+quality is influenced by many potential factors.
+Several new learning-based FIQA methods have been
+proposed in recent years that attempt to address limita-
+tions of earlier techniques through automatically learning
+how to assess face image quality from amounts of data
+[5, 19, 33, 42]. For instance, [44] uses the matching score
+between a face image and a reference image as a quality
+score based on hand-crafted features, while [19] and [33]
+are based on features extracted from a well-performed FR
+model. Both of them need to select an image as a reference
+for each class to evaluate quality scores before training their
+models. For non-reference FIQA, [23] proposes pixel-level
+face image quality assessment that measures face recogni-
+tion performance changes when inserting or deleting pixels
+based on their predicted quality. [7] uses knowledge distil-
+lation on difficult samples to train an efficient lightweight
+FIQA network focused on the quality classification bound-
+ary.
+Besides, there are also several non-reference IQA
+methods [3, 5] that use GAN or CNN to assess face im-
+age quality based on noise exploration or sample relative
+classifiability.
+Unlike the above FIQA methods, we propose an efficient
+deep image quality assessment method for face recognition
+in this paper. More specifically, we propose a novel non-
+reference quality measurement for face image quality scor-
+ing that directly links Face IQA with FR without a refer-
+ence. The details of the proposed quality metric are pre-
+sented in Section 3.1. Using the proposed quality measure-
+ment, we can generate amounts of training data with quality
+labels in a fully automatic way. Besides, previous methods
+are usually based on complicated networks (e.g., ResNet-50
+in [54] and VGG-16 in [19]) while training them on a rela-
+tively small dataset. They may ignore that computation and
+memory costs are important when applying face IQA to a
+real FR system. However, the computation or memory cost
+of FIQA is truly a key factor when designing a resource-
+limited FR system, such as face unlock on mobile phones
+and other embedded devices. Based on this consideration,
+we propose a tiny but effective FIQA network that only has
+21.8k parameters, and the average time of processing an
+image is only 4ms on Samsung S10.
+To verify the effectiveness of the proposed method, the
+performance evaluation of the FR model when combined
+with face IQA as a plug-in is carried out. We provide ex-
+tensive analysis of the impact on the performance of the
+FR model in terms of different network sizes and show that
+even a tiny network can achieve comparable performance
+with much more complicated networks on face image qual-
+ity assessment. To evaluate the influence of different factors
+on the FR model’s performance, we provide extensive ex-
+periments on three perceptual factors: head pose, blurriness,
+and JPEG compression rate. We also provide a compre-
+hensive comparison among perceptual-based and learning-
+based FIQA methods and compare the proposed method
+with several other FIQA methods.
+The proposed method can also be used to generate video
+representation by quality-weighted averages like [39, 49],
+but this is not our scope in this work.
+We evaluate the
+proposed method on three common datasets, including the
+IARPA Janus Benchmark-B (IJB-B) [46], IARPA Janus
+Benchmark-C (IJB-C) [32], and Youtube Faces Database
+(YTF) [47]. The results show that our proposed method can
+improve the baseline FR performance significantly and is
+also superior to other FIQA methods. The contributions of
+this paper are summarized as follows:
+• we propose a new quality measurement that directly
+targets face recognition for face image quality assess-
+ment (FIQA), and no reference is required. Using the
+proposed quality measurement, we can automatically
+generate amounts of data with quality labels to train
+the IQA model;
+• Based on our quality measurement, we propose an
+efficient and effective deep network as a face IQA
+model and demonstrate the effectiveness of the pro-
+posed method on the unconstrained IJB-B dataset and
+YTF dataset;
+• we provide extensive analysis about the influence of
+several perceptual factors on FR’s performance, and a
+comprehensive comparison between perceptual-based
+and learning-based FIQA methods;
+• we provide extensive analysis on the influence of
+FIQA network size on FR’s performance, and show
+that even a tiny network with only 21.8K parame-
+ters can achieve comparable performance with a much
+more complicated network with 23M parameters;
+• we provide extensive analysis on the influence of data
+size and quality score distribution of training dataset
+Step 1: FR network training
+Face images
+Step 2: Images quality labeling
+Face images
+Face images
+tinyFQNet
+L2 loss
+Step 4: Testing
+Highest scored
+Face images
+image
+Classifier
+FR network
+Face feature
+ArcFace
+Loss
+Recognition-oriented
+Face feature
+quality metric
+Quality
+Step 3: FIQA network training
+Face
+verification
+Face feature
+Figure 2. The pipeline for video-based FR. The base set contains multiple identities, and each identity is with several images. In common,
+the frames are captured under significant variations, such as large head pose, illumination, motion blur, and occlusion. Our method consists
+of four steps. In Step 1, we train the FR network. Then, the trained FR network is used to label face images with quality. We use L2
+regression loss in Step 3 to train a FIQA network. For testing in Step 4, we first use our trained FIQA network to select high-quality face
+images and feed them to our trained FR network to extract features, then the extracted feature will be used for face verification.
+on FR’s performance, and provide an effective sam-
+pling method to make the training dataset more bal-
+anced, which is proved that it can further improve FR’s
+performance;
+The rest of this paper is organized as follows. In Section
+2, we review related works on FR and FIQA. In Section 3,
+we present the details of the proposed FIQA method, in-
+cluding a novel recognition-oriented quality metric in sec-
+tion 3.1, a tiny network for FIQA in section 3.2, and an easy
+and efficient method that can quickly generate amounts of
+labeled data in section 3.3. In Section 4, evaluations on IJB-
+B and YTF datasets are presented. Finally, the concluding
+remarks are presented in Section 5.

@@ -1,0 +1,99 @@
+Introduction
+With the rapid development of recommender systems, conversa-
+tional recommendation systems have become a research hotspot,
+offering personalized recommendations via natural language in-
+teractions [6, 16]. Through dialogue, CRS collects user preferences
+and intentions, enhancing both user engagement and system inter-
+activity.
+Conversational recommender systems (CRSs) consist of two in-
+terdependent modules: dialogue understanding, which processes
+user utterances to infer needs, preferences and contextual nuances;
+and recommendation inference, which generates or ranks items
+based on the inferred user state. To infuse structured knowledge
+into both modules, many approaches leverage external knowl-
+edge graphs (KGs) that encode item attributes and semantic rela-
+tions [5, 7, 25, 28, 30, 34]. However, naively fusing KG embeddings
+with rich dialogue representations often leaves a semantic gap and
+can even degrade recommendation relevance. Recent solutions have
+begun to address this: KGSF maximizes mutual information to better
+Hey, can you recommend me some movies?
+Sure! What kind of movies do you like?
+Ac␁on movies are ﬁne, but lately, I'm more
+in the mood for sci-ﬁ. Do you have anything
+similar to Blade Runner (1982)?
+Insuﬃcient seman␁c alignment
+The Matrix Resurrec␁ons (2021) is
+also a classic sci-ﬁ ﬁlm just like
+Blade Runner (1982)!
+Eﬀec␁ve seman␁c alignment
+You might want to check out Blade Runner
+2049 (2017). It's the sequel to Blade Runner
+and con␁nues the same atmosphere, with
+stunning visuals!
+Thanks!
+Figure 1: An example of a user requesting a conversational
+recommendation system for movie recommendations.
+align dialogue and KG semantics [34], VRICR employs variational
+inference to mitigate KG incompleteness [30], and DCRS introduces
+knowledge-aware contrastive learning to sharpen entity representa-
+tions [7]. Yet, despite these advances, pre-trained language models
+still struggle to leverage dialogue context for retrieving and inte-
+grating the most pertinent KG information, limiting their ability to
+capture nuanced user intents.
+To illustrate this challenge of semantic alignment described
+above, Figure 1 presents a dialogue in which the user requests
+a science-fiction film akin to Blade Runner. An effective recom-
+mender must not only recognize Blade Runner as Ridley Scott’s
+dark and philosophically probing sci-fi thriller, but also leverage
+the knowledge graph to identify its official sequel, Blade Runner
+2049. If semantic alignment fails and the system cannot draw on KG
+information, it may instead surface other popular sci-fi titles (e.g.,
+The Matrix Resurrections), thereby overlooking the user’s implicit
+desire for the sequel.
+Pre-trained language models (PLMs) have been embraced as a
+unified backbone for CRS, enabling end-to-end optimization of
+both dialogue generation and item recommendation [4, 10, 27].
+PLM-based frameworks such as RID, which fine-tunes large PLM
+alongside a pre-trained R-GCN to inject structural KG embeddings
+during generation [23]; UniCRS, which semantically fuses dialogue
+and KG representations via knowledge-enhanced prompt learn-
+ing [25]; and DCRS, which employs knowledge-aware contrastive
+retrieval to prepend in-context demonstrations as soft prompts
+have all improved alignment between dialogue context and exter-
+nal knowledge [7]. However, relying on relatively simple fusion
+modules, such as single-layer concatenation or basic cross-attention
+to merge dialogue context and KG information, these approaches
+fall short of empowering PLM to harness the knowledge graph’s
+valuable information, which in turn undermines their ability to
+discern subtle user intentions.
+To address these challenges, we reconceptualize context knowl-
+edge fusion as a curriculum of alignment objectives and introduce
+STEP, a framework that progressively bridges the semantic gap
+between dialogue and knowledge graphs. Rather than statically
+combining modalities, STEP employs a three-stage curriculum for
+semantic alignment [24], fine-grained discrimination through hard
+negative triplet refinement, and nuanced consolidation with aux-
+iliary matching to adaptively calibrate representations across het-
+erogeneous knowledge spaces. We embed this curriculum in the
+F-Former module, which uses learnable cross-modal queries and a
+coarse-to-fine scheduling strategy to drive contextual fusion. Cru-
+cially, STEP also adopts a dynamic prompt adaptation mechanism
+that injects these fused context–knowledge embeddings into the
+PLM’s prompt space [4, 13, 23], ensuring that both dialogue genera-
+tion and item recommendation are directly informed by integrated
+semantics. By treating fusion as an evolving process rather than a
+fixed engineering pipeline, STEP optimizes adaptive alignment with
+evolving graph information and faithful capture of user intents.
+Our main contributions are as follows.
+• We propose STEP, a conversational recommendation sys-
+tem that integrates a curriculum-guided F-Former archi-
+tecture with efficient prompt learning to jointly optimize
+dialogue generation and item recommendation.
+• We design the F-Former module to include three subtasks
+and employ dynamic weight scheduling to realize a “from
+easy to hard” curriculum learning strategy that progres-
+sively enhances the fusion of dialogue context and knowl-
+edge graph semantics.
+• Extensive experiments on multiple public datasets demon-
+strate that STEP surpasses existing state-of-the-art methods
+in both recommendation accuracy and dialogue quality.

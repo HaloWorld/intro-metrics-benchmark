@@ -1,0 +1,77 @@
+INTRODUCTION
+Ethereum’s [48] original design assigns block proposers (miners or
+validators) the task of building and proposing blocks to the network.
+Thus, block proposers must gather transactions from the gossip
+network and combine them into a block before broadcasting the
+block to their peers. Optimal profit block building is essentially
+the bin packing problem which has long been known to be NP-
+hard [23], as there is limited block space and the fees received from
+transactions can vary widely. In practice, however, proposers have
+simply ordered transactions according to their gas price, i.e., the
+fees paid per unit of gas, which reflects the amount of computation
+required by the transaction. This has changed with the rise of
+decentralized finance (DeFi) on the Ethereum blockchain.
+Lucianna Kiffer
+ETH Zurich, Switzerland
+lkiffer@ethz.ch
+Roger Wattenhofer
+ETH Zurich, Switzerland
+wattenhofer@ethz.ch
+DeFi refers to a collection of smart contracts, which are exe-
+cutable codes stored on the blockchain [2], that offer financial
+services similar to those in traditional finance, such as exchanges
+and lending. These smart contracts are typically transaction order
+dependent, meaning that the outcome of a set of transactions is de-
+termined by their order. As a result, the concept of miner/maximal
+extractable value (MEV) has emerged on the Ethereum blockchain.
+MEV quantifies the potential revenue that can be extracted by in-
+cluding, excluding, or reordering transactions [7].
+The widespread adoption of DeFi and the related rise of MEV
+has led to increased complexity in block building, leading to block
+proposers running their own complicated strategies to maximize
+the profit they make. In response to this trend, and in anticipation of
+the transition of the Ethereum blockchain from Proof-of-Work (PoW)
+to Proof-of-Stake (PoS), the concept of Proposer-Builder Separation
+(PBS) was introduced [3]. PBS separates block building from block
+proposal: instead of having the block’s proposer (a PoS validator
+that is known in advance) perform both tasks, specialized builders
+are responsible for creating blocks. Builders and validators both
+connect to new entities called relays, which receive new blocks from
+builders and forward them to the validators. When it is their turn
+to propose a block, the validator simply picks the most profitable
+block and proposes it to the Ethereum network.
+With “the merge”, which marked the end of PoW and the begin-
+ning of PoS on Ethereum, PBS was launched and its adoption has
+been on the rise. In this study, we analyze the current state of the
+PBS scheme during its opt-in phase and evaluate how well it aligns
+with its intended objectives.
+Contributions. We summarize our main contributions in the
+following.
+• We examine whether PBS successfully achieves its goal of
+decentralizing block validation by ensuring that large entities
+do not have an advantage in block building. We find that pro-
+fessionalized builders have a distinct advantage in building
+profitable blocks. However, PBS effectively provides all val-
+idators, regardless of size, access to competitive blocks, thus
+preventing hobbyists from being outcompeted by institutional
+players who can optimize block profitability better.
+• We further investigate the extent to which PBS prevents cen-
+sorship, a critical design goal of the scheme. Unfortunately,
+our analysis reveals that PBS falls short of its goal in prac-
+tice. In fact, we consistently observe that transactions from
+sanctioned addresses are twice as likely to be included in non-
+PBS blocks compared to PBS blocks. This suggests that the
+epoch
+slot
+Figure 1: Every Beacon chain slot is 12s long, and groups of
+32 slots are referred to as epochs. A validator is randomly
+selected as a proposer for every slot to propose a block during
+that slot.
+current implementation of PBS does not effectively prevent
+censorship.
+Our study highlights the current challenges and open problems
+associated with PBS, such as builder and relay centralization, the
+role of PBS in aiding censorship, and the reliability and trustwor-
+thiness of relays. By examining these issues, we strive to help the
+understanding of PBS and provide insights that can direct future im-
+provements in the design and implementation of this new scheme.

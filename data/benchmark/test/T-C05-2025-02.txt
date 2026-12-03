@@ -1,0 +1,74 @@
+Introduction
+Query optimizers are a core component of relational database man-
+agement systems (RDBMS) as they play a key role in determining
+query performance. They transform declarative SQL queries into
+efficient execution plans by exploring a vast search space and se-
+lecting the most optimal plan. At the same time, query optimization
+is one of the most challenging aspects of DBMS design, primarily
+due to the NP-hard nature of finding an optimal join order [9] and
+the complexity of picking the best physical operators for each log-
+ical operation. These challenges have driven decades of research,
+from the traditional cost-based optimizers such as System R [19] to
+recent machine learning-based approaches [11, 22].
+Juhee Han
+Seoul National University
+Seoul, Korea
+juheehan@dbs.snu.ac.kr
+Bongki Moon
+Seoul National University
+Seoul, Korea
+bkmoon@snu.ac.kr
+Understanding the decision-making process of the query opti-
+mizer greatly benefits both learners and practitioners. For learners,
+it provides a grasp of query optimization beyond the high-level de-
+scriptions of execution plans, such as how join orders and physical
+operators are determined. For practitioners, deeper insight into how
+plans are generated, including which alternatives were considered,
+how the costs were estimated and compared, and the rationale be-
+hind the final plan, helps explain suboptimal decisions and enables
+manual tuning using techniques like hints or configuration adjust-
+ments. Furthermore, such transparency is essential for extending
+or improving the optimizer as it clarifies its underlying strategies
+and implementation.
+Despite its importance, the query optimization process remains
+largely opaque to users unless they delve into the source code. While
+DBMSs like PostgreSQL [7] and MySQL [14] provide EXPLAIN and
+ANALYZE commands to display the final execution plan and its esti-
+mated cost, along with external tools PEV2 [4] and MySQL Work-
+bench [15] that offer graphical representations of the plan, these
+outputs only reflect the outcome of the optimization process rather
+than the reasoning behind it. Several research efforts have aimed to
+make query optimization more accessible through visualization and
+interactive features. QO-Insight [1] focuses on visualizing query
+execution traces of steered query optimizers, which use hints to
+correct planning mistakes and MOCHA [20] enables users to an-
+alyze the impact of alternative physical operator choices. While
+these works visualize and help compare the query execution plans,
+they fall short of providing a comprehensive view of the internal
+decision-making process of query optimizers.
+In this demonstration, we present Jovis, an interactive visual-
+ization tool designed to reveal the query optimization process of
+PostgreSQL. Unlike existing tools that focus solely on the final
+execution plan, Jovis provides visibility into how the optimizer
+constructs the plan. It visualizes the explored search space, the eval-
+uated join orders and physical operators, and the cost estimations
+that drive plan selection. Beyond visualization, Jovis introduces
+user-guided optimization, allowing users to steer the optimizer to-
+ward better decisions or explore untapped search spaces. By making
+the optimizer transparent and interactive, Jovis not only bridges
+the gap between high-level execution plans and the underlying
+optimization logic but also helps users diagnose suboptimal choices
+and improve query performance.
+Key features of Jovis include:
+• Comprehensive visualizations of PostgreSQL’s optimiza-
+tion process, covering both its cost-based optimizer using
+dynamic programming and genetic algorithm.
+• An in-depth view of the cost model, including cost estima-
+tion formulas that illustrate how costs impact plan selection.
+• User-guided optimization, an interactive feature that allows
+users to guide the optimizer through hints, configuration
+adjustments, and leveraging prior optimization results.
+We chose PostgreSQL as our starting point due to its wide adop-
+tion and two complementary optimization approaches. Our tool
+is designed to be extensible, with future work planned to support
+additional DBMSs.

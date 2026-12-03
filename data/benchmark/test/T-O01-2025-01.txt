@@ -1,0 +1,206 @@
+I. INTRODUCTION
+Flash flood forecasting has posed a grand challenge due
+to its phenomenological complexity, which arises from the
+combination of multiple factors, including highly variable
+precipitation patterns, complex terrain, land use changes, and
+nonlinear hydrological responses. Addressing this challenge
+requires Early Warning Systems (EWS) that are composed of
+high-resolution numerical models that can simulate water flow
+dynamics, integrate real-time sensor data and most importantly
+be computationally efficient to ensure appropriate lead times
+for decision making.
+There have been efforts developed in this direction that
+are well established such as the European Flood Awareness
+System (EFAS), its global variant Global Flood Awareness
+System (GloFAS), and the Flooded Locations And Simulated
+Hydrographs (FLASH) Project. These systems integrate real-
+time meteorological and hydrological data with advanced
+numerical models to enhance flood forecasting capabilities.
+EFAS and GloFAS leverage large-scale deterministic atmo-
+spheric predictions and the LISFLOOD hydrological model
+operationally as well as the LISFLOOD-FP model, while
+FLASH utilizes high-resolution radar-based precipitation esti-
+mates to rapidly assess flash flood risks leveraging the CREST
+hydrological model.
+Despite having already established workflows for early
+warning and having success with these models, these lack
+high resolution in their forecasts providing results only up
+to 1km of resolution. In the context of flash flooding this
+can suffice to provide a general overview of the response
+of a watershed. However, specific valleys and streams (usu-
+ally ungauged) cannot be studied with the required detail.
+Indeed, at such 1km resolution, these valleys and streams
+are very poorly represented. Additionally, hydrological models
+are unable to represent wave propagation which is crucial
+to estimate time-to-flood. Instead, hydrodynamic models are
+used to properly forecast and achieve a better understanding
+of complex flooding events, as they consider the spatial and
+temporal variation of water depth and velocity. The accepted
+best choice for hydrodynamic models for this purpose are a
+system of 2D partial differential equations, better known as
+the Shallow Water Equations (SWE).
+Not until recently have SWE solvers been applied at very
+fine resolution and large domain sizes, primarly because of its
+high computational complexity. Advancements in numerical
+methods, hardware acceleration, and scalable parallel algo-
+rithms have made it possible to efficiently solve the SWE.
+More recently, the uptake of high performance computing
+(HPC) techniques, such as domain decomposition, GPU accel-
+eration, and asynchronous communication strategies, has sig-
+nificantly reduced computational bottlenecks, enabling faster-
+than-realtime predictions at a high resolution and accuracy. In
+the era of exascale computing, an HPC enabled SWE model
+then becomes feasible and beneficial to implement in EWS
+given the information that we currently have and the finer
+predictions that it would provide.
+EFAS has implemented this with the LISFLOOD-FP model
+that solves the SWE. However, their current implementation
+yields forecasts up to 100m in resolution. Although this is
+better than the 1km resolutions, flash floods usually act at the
+local level in which resolutions closer to 5 − 10m are more
+advantageous.
+There are several open-source SWE solvers that have been
+developed in the last decade that can provide results for
+resolutions around 1m. This is favorable for flash flood pre-
+diction, however these results may be useless if computational
+walltime is excessive. As timely simulations are fundamental
+to ensure enough forecast lead time, the acceleration of com-
+putational methods is paramount. This can be accomplished
+using software that leverages the heterogeneous nature of
+current supercomputers.
+Several SWE solvers have been developed to take advantage
+of graphics processing units (GPUs) as well as distributed
+programming techniques to accelerate the solution process.
+Most of these rely on the CUDA-Message Passing Interface
+(MPI) backend combination [1, 2] which sets them at a disad-
+vantage when considering the current state of supercomputing
+platforms.
+Until June 2022, the TOP500 list predominantly featured su-
+percomputers built around NVIDIA GPUs paired with CPUs.
+However, with the advent of systems like Frontier and Lumi,
+both leveraging AMD GPUs, or Aurora made with Intel
+GPUs, the high-performance computing landscape shifted.
+This transition further underscores the limitations of SWE
+solvers that depend on the CUDA-MPI backend, as they are
+not readily optimized for these emerging architectures.
+Avoiding this vendor lock trap is crucial for the development
+of efficient, reliable, and transferable EWS, so that they can
+be deployed anywhere, regardless of the available hardware.
+This is, at the core, the issue of performance portability.
+The capability of porting software to different computing
+architectures is particularly attractive in the context of projects
+like the exascale computing project (ECP) or the EuroHPC
+Joint Undertaking that invest in considerably large supercom-
+puting resources to solve these specific problems [3, 4].
+In the case of the EuroHPC JU, one of its goals is to
+maintain a federated, hyper-connected supercomputing system
+built on platforms with completely different architectures. This
+diversity leads to the idea of leveraging these vast resources for
+use in EWS. Portable software then becomes an indispensable
+tool, allowing for the seamless deployment of EWS across
+heterogeneous computing environments. By abstracting away
+hardware-specific details, it mitigates the constraints of vendor
+lock-in while enhancing both the resilience and scalability of
+FIGURE 1: Distribution of published papers (SCOPUS) from 2000
+to 2025 containing performance portability in their title or abstract.
+Only computer science publications were considered.
+EWS. This flexibility ensures that these systems can effectively
+harness the immense and varied computational power provided
+by initiatives like the ECP and EuroHPC JU, ultimately
+leading to more robust and future-proof solutions.
+Currently, the only fully performance portable, scalable
+SWE solver for flood simulation available is SERGHEI-SWE
+[5]. SERGHEI leverages the Kokkos performance portability
+abstraction layer [6, 7] to enable GPU acceleration in combi-
+nation with distributed programming with MPI. SERGHEI, by
+using Kokkos, is CUDA, OpenMP, HIP, SYCL, and Pthreads-
+ready. While SERGHEI has this advantage of portability,
+performance and computational efficiency remains a crucial
+part in a SWE solver dedicated to flash flood modeling.
+A. Related Work
+Performance portability has been a topic of research since
+the 2000s, and it gained more interest among the computer
+science community since 2010, see Figure 1. The introduction
+of better processors and the general-purpose GPU enabled the
+construction of different HPC systems with the end goal to
+create exascale systems [8]. Performance portability libraries
+like Kokkos, RAJA, and OCCA have then been developed
+and studied extensively to evaluate their performance both
+in framework testing environments and large-scale scientific
+applications.
+For example, in [9], the HARVEY massively parallel multi-
+physics code undergoes a comparative performance analysis of
+the CUDA, SYCL, HIP, Kokkos, and OpenMP programming
+paradigms in leadership systems, Frontier, Aurora, Polaris,
+that contain devices from the major GPU vendors NVIDIA,
+AMD, and Intel. Their main contribution is the quantitative
+comparison of all the performance portability frameworks
+and key insights into the current state of HPC programming
+models. An interesting finding is that the SYCL programming
+paradigm showed itself as the most performance portable pro-
+gramming model on both CPU and GPU. A key takeaway from
+their work is that HPC developers are no longer limited neither
+by vendor-specific solutions nor by performance portable
+paradigms when implementing their HPC applications.
+Another recent effort was made in [10], by implementing
+an N-body problem in the following frameworks, OpenMP,
+pSTL, Kokkos, CUDA, HIP, SYCL, and OpenACC. The im-
+plementations were tested across four different types of GPU
+architectures and evaluated using two different performance
+portability metrics based on application efficiency normalized
+to the best performance on each platform. The metrics used are
+based on arithmetic means, reflecting recent advancements in
+the field as established in [11, 12, 13, 14] which question the
+initial harmonic mean approach [15, 16]. Key outlooks from
+this work refer to Kokkos being a better suited platform for
+complex memory access pattern GPU algorithms and OpenMP
+being a close to perfect portability layer according to their
+results.
+In the context of the SWE there have been efforts to
+design software to test different architectures and program-
+ming paradigms such as in [17], in which the SWE were
+solved using discontinuous Galerkin methods using the SYCL
+programming model for portability. They evaluated the code
+on CPU, GPU and FPGA which is a strength of this paradigm.
+Their performance portability evaluation did not implement
+any of the metrics used currently, however they reported
+architectural and application performance for which these
+metrics can be calculated. By using roofline models they assure
+their implementation lies close to the performance peaks of
+CPUs and GPUs. FPGA execution is assured to surpass CPU
+and GPU performance when data fits in their generated caches.
+Within this same context, in [18] the SWE are solved over a
+sphere using the radial basis function finite difference method
+as a simplified atmospheric dynamics code. They implemented
+the method using OpenMP and OpenACC combined with MPI
+to test both portability and scalability using Intel CPUs and
+NVIDIA GPUs. This work lacks tests on other GPU and CPU
+architectures and performance portability metric evaluations,
+yet they deemed their code performance portable as it achieves
+near theoretical peak performance on all platforms.
+B. Contributions
+In this work we conduct a performance analysis to assess the
+SERGHEI-SWE solver [5], under different GPU architectures
+focusing on the most popular vendors NVIDIA, AMD and
+Intel. The goal of the study is to (i) provide a performance
+evaluation of the SERGHEI-SWE solver in terms of scalabil-
+ity, portability and GPU kernel execution; (ii) gain insights
+into the similarities and differences in performance and over-
+all behaviour of the solver in different GPU architectures;
+(iii) provide evidence and practical information for users on
+what to expect when migrating from one architecture or system
+to another, in terms of runtime and scalability.
+We consider our efforts and results both important and
+novel, as they contribute to the growing body of knowledge on
+performance portability in scientific applications, and represent
+one of the first, if not the first, studies to evaluate the
+performance portability of a production-ready, highly scalable
+shallow water solver.
+This work will be organized as follows:
+• Section II discusses the background of this work.
+• Section III explains the methodology used to evaluate the
+SERGHEI-SWE solver.
+• Section IV shows the experimental results obtained in this
+work.
+• Section V refers to recommendations and future work for
+our study.

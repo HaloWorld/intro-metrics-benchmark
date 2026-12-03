@@ -1,0 +1,44 @@
+Introduction
+The modern Internet is a mix of both IPv4 and IPv6 hosts. With the exhaustion
+of the IPv4 address space, network providers are increasingly turning to IPv6 for
+expansion and new deployments. This increase in IPv6 adoption is measurable
+and accelerating; as of November 2023, Google estimates that over 40% of its
+users connect over native IPv6, up from less than 1% a decade ago [17]. However,
+this migration has been fraught, complex, and slow, and there is no built-in
+interoperability between IPv4 and IPv6 protocols.
+To bridge IPv6-centric networks into the IPv4-only Internet, transition pro-
+tocols have been proposed [15], deployed [6], and deprecated [33]. The recent ac-
+celeration of IPv6 adoption has brought renewed interest in understanding how
+networks can ease this transition. Among currently deployed tools is NAT64, a
+mechanism that allows IPv6-only systems to access IPv4-only Internet resources.
+NAT64 leverages DNS64 resolvers to map IPv4 addresses into IPv6 addresses;
+when an IPv6-only client issues a DNS request for a domain that only contains an
+A record, a resolver (implementing the companion DNS64 protocol) will insert
+synthetic AAAA records mapping to a “gateway” IPv6 address that will proxy
+the connections from IPv6 to IPv4, in a mechanism akin to traditional Network
+Address Translation (NAT). This mechanism is economically efficient; it allows
+operators to keep the edges of their networks, new deployments, and clients, to
+be IPv6 only; only gateways need to have support for IPv4, without sacrificing
+customer experience, or needing IPv4 NAT or IPv4 management [2]. Moreover,
+this technique also enables measurement opportunities, as the synthetic AAAA
+records can be identified to locate and understand NAT64 deployments.
+Anecdotally, substantial NAT64 deployments are reported. The 464XLAT
+protocol [27] integrates NAT64 and is deployed by T-Mobile in the United
+States [6], and is reported to be deployed in multiple other networks includ-
+ing Sprint, Telstra, and Deutsche Telekom [18]. Additionally, China Mobile has
+reported its intention to use it to maintain connectivity to both IPs as it de-
+ploys IPv6 [35]. Alongside these deployments, concerns for misconfiguration in
+transition mechanisms that could impact clients’ Internet accessibility arose [38].
+To date, NAT64 has not been empirically explored across the Internet. In
+this work we provide a first look at NAT64 deployment in-the-wild, seeking
+to understand the prevalence of deployment, configuration issues, and security
+shortcomings. We achieve this by issuing DNS queries designed to elicit NAT64
+responses across both real-world and control IPv4-only domains and explore the
+responses, and the properties of the machines at the returned addresses.
+Our contributions include:
+– NAT64 deployment analysis: We present the first large-scale NAT64 anal-
+ysis, finding 2,021 deployments across 262 Autonomous Systems (ASes).
+– Configuration: We find 60.7-100% of NAT64 configurations are correctly
+configured when embedding IPv4 addresses within synthetic AAAA records.
+– Security: Finally, we identify potential security issues, with 1.1–26.6% of
+NAT64 gateways being publicly accessible.

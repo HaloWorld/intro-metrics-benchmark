@@ -1,0 +1,80 @@
+Introduction
+The integration of AI functionalities into everyday digital devices
+has grown exponentially, particularly in discriminative applications
+like image classification and object detection [21]. From smart home
+appliances to mobile devices, AI models are becoming increasingly
+prevalent in enhancing user experience through automated recog-
+nition, classification, and detection tasks. However, these AI models
+frequently make prediction errors that frustrate users and diminish
+product reliability [31]. This is particularly problematic in consumer
+devices where users expect consistent, accurate performance and
+have no means to correct persistent errors.
+The challenge of AI model errors is compounded by several fac-
+tors in real-world applications. First, the deployment environment
+often differs significantly from the training environment, leading to
+domain shift issues. Second, personal devices frequently encounter
+user-specific patterns and preferences that were not represented
+in the training data. Third, resource constraints on edge devices
+limit the applicability of traditional error correction approaches
+that require substantial computational power or storage.
+Current approaches to handling AI errors primarily focus on de-
+tection rather than correction [9, 12, 23]. When correction methods
+exist, they typically require substantial resources: either collecting
+additional training data [29], finetuning models [19], or maintaining
+large storage capacities [7]. Such requirements make these solutions
+impractical for consumer devices with limited computational and
+storage resources. Moreover, these approaches often necessitate
+cloud connectivity for model updates, raising privacy concerns and
+limiting functionality in offline scenarios.
+Furthermore, existing error correction methods often suffer from
+catastrophic forgetting, where correcting one type of error leads
+to degraded performance on previously well-handled cases. This
+creates a frustrating user experience where fixing one issue simply
+leads to another, ultimately reducing trust in the AI system. The
+challenge lies in developing a system that can adapt to user correc-
+tions while maintaining overall model performance and operating
+within device constraints.
+We present a novel system that enables efficient, on-device er-
+ror correction for AI models. Our solution allows users to correct
+model mistakes using just a few labelled examples without requir-
+ing significant computational resources or storage. For instance,
+as shown in Figure 1, users can correct misclassification errors
+with just one example (1-shot error correction), making the system
+highly practical for real-world applications.
+Our technical approach combines three key innovations that
+address the challenges of on-device error correction:
+• Server-side knowledge distillation from foundation models
+to create robust yet compact models suitable for resource-
+constrained devices, leveraging the power of large models
+while maintaining practical deployability;
+• A lightweight, prototype-based classification pipeline pro-
+vided with an efficient prototype update mechanism that
+allows continual adaptation to user corrections while pre-
+venting catastrophic forgetting;
+• A practical demonstration via an Android application that
+showcases real-time error correction capabilities, validating
+our approach in practical scenarios.
+Our system addresses several key requirements for actual de-
+ployment: (i) resource efficiency, as the system operates within the
+computational and storage constraints of typical consumer devices;
+(ii) privacy preservation, as all error corrections happen locally on
+the device, ensuring user data remains private; (iii) ease of use, as
+users can correct errors through simple interactions; (iv) stability,
+as the system maintains overall performance while adapting to user
+corrections; (v) offline operation, as the system does not require
+cloud connectivity.
+Experimental results demonstrate the effectiveness of our system,
+achieving over 50% error correction accuracy in one-shot scenarios
+while maintaining minimal computational overhead. We validate
+these results through both benchmark evaluations and real-world
+testing via our Android demonstration app. Our experiments cover
+a range of scenarios, from standard image classification tasks to
+more complex object detection applications, showing the system’s
+versatility across different use cases.
+The rest of this paper is organized as follows: Section 2 discusses
+related work and existing approaches to AI error correction. Sec-
+tion 3 formulates the problem setup and introduces our evaluation
+metrics. Section 4 provides a detailed description of our system ar-
+chitecture, including both server-side and device-side components.
+Section 5 presents our experimental results and demonstration
+implementation. Finally, Section 6 concludes the paper.

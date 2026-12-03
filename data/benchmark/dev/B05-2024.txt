@@ -1,0 +1,63 @@
+I. INTRODUCTION
+Change point detection (CPD) is designed to identify unex-
+pected changes in data streams as quickly and accurately as
+possible. Such a problem statement has been vital for decades
+for various real-world problems, spanning detailed theoretical
+analysis and the development of diverse applied methods. The
+examples include industrial quality control [1], medicine [2],
+video surveillance [3], finance [4], climate change [5], human
+activity recognition [6], and more. Most of these problems
+fall under the unsupervised setting due to the frequent un-
+availability of annotated data [3], [7]. This common scenario
+necessitates robust techniques that can operate effectively
+without labeled examples.
+Traditionally, CPD problems in the unsupervised setting are
+solved via different theoretically-justified parametric and non-
+parametric approaches [8], [9]. Although these methods have
+a solid theoretical base, they suffer from strong assumptions
+about the underlying distribution and type of changes [10],
+[11]. For example, they look for the change in the mean or
+the variance in the underlying distribution [12], [13].
+Such limitations can be handled via deep learning meth-
+ods: with no assumptions for input data distribution, a well-
+designed neural network captures the key aspects of time series
+3rd Alexey Zaytsev
+Applied AI Center
+Skoltech
+Moscow, Russia
+A.Zaytsev@skoltech.ru
+structure, achieving better detection [14], [15]. Moreover, they
+provide the only way to work with complex high-dimensional
+streams [3]. For the unsupervised setting, self-supervised
+learning (SSL) methods provide a consistent approach for,
+e.g., anomaly detection, among other problems. These methods
+have been widely used and led to advances for specific
+problems and modalities [7], [16]. However, only a few papers
+on this topic have been published in the context of change
+point detection [15], [17], [18]. The problem is the complexity
+of the representation space in an unsupervised regime and no
+explanation of their behavior even for anomaly detection [19],
+[20]. Thus, there is no theoretically rigorous understanding of
+how to construct the most suitable embeddings for successful
+CPD.
+We take the best of both worlds: our method improves
+state-of-the-art representation learning models and aligns them
+with classic theory from the CPD area to produce reasonable
+embedding space. Within our approach, the SN forces the
+representation learning model to keep distributional shifts in
+embedding space, leading to superior empirical performance.
+The results are supported by theoretical justification and
+various experiments for different datasets and models.
+Our main contributions are:
+• A proof that the usage of Spectral Normalization (SN)
+for neural networks ensures that changes in the raw data
+are preserved in the representation space, maintaining the
+test power for standard change point detection methods.
+• A framework based on self-supervised representation
+learning augmented with SN for change point detection.
+As base SSL methods, we consider two models: con-
+trastive TS2Vec [7] and non-contrastive TS-BYOL —
+our adaptation of BYOL [16] for time series data. The
+pipeline is presented in Figure 1.
+• Empirical evidence on the effectiveness of the proposed
+framework for three standard CPD datasets.

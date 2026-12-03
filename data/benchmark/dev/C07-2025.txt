@@ -1,0 +1,115 @@
+1. Introduction
+Structure-from-Motion (SfM) is a long-standing prob-
+lem of computer vision that aims to estimate the 3D
+geometry of a scene as well as the parameters of the
+cameras observing it, given the images from each cam-
+era [19]. Since it conveniently provides jointly for cam-
+eras and map, it constitutes an essential component
+for many practical computer vision applications, such
+as navigation (mapping and visual localization [11,35,
+46]), dense multi-view stereo reconstruction (MVS) [37,
+47, 60, 67], novel view synthesis [6, 23, 34], auto-
+calibration [18] or even archaeology [38,55].
+In reality, SfM is a “needle in a haystack" type of prob-
+lem, typically involving a highly non-convex objective
+function with many local minima [59]. Since finding
+the global minimum in such a landscape is too challeng-
+ing to be done directly, traditional SfM approaches such
+as COLMAP [46] have been decomposing the prob-
+lem as a series (or pipeline) of minimal problems, e.g.
+keypoint extraction and matching, relative pose estima-
+tion, and incremental reconstruction with triangulation
+and bundle adjustment. The presence of outliers, such
+as wrong pixel matches, poses additional challenges
+and compels existing methods to repeatedly resort to
+hypothesis formulation and verification at multiple oc-
+casions in the pipeline, typically with RAndom SAmple
+Consensus (RANSAC) or its many flavors [4,5,17,26,58,
+65]. This approach has been the standard for several
+decades, yet it remains brittle and fails when the input
+images do not sufficiently overlap, or when motion (i.e.
+translation) between viewpoints is insufficient [10,48].
+Recently, a set of innovative methods propose to re-
+visit SfM in order to alleviate the heavy complexity
+of the traditional pipeline and solve its shortcomings.
+VGGSfM [62], for instance, introduces an end-to-end
+differentiable version of the pipeline, simplifying some
+of its components. Likewise, detector-free SfM [20]
+replaces the keypoint extraction and matching step of
+the classical pipeline with learned components. These
+changes must, however, be put into perspective, as they
+do not fundamentally challenge the overall structure of
+the traditional pipeline. In comparison, FlowMap [50]
+and Ace-Zero [9] independently propose a radically
+novel type of approach to solve SfM, which is based on
+simple first-order gradient descent of a global loss func-
+tion. Their trick is to train a geometry regressor network
+during scene optimization as a way to reparameterize
+and regularize the scene geometry. Unfortunately, this
+type of approach only works in certain configurations,
+namely for input images exhibiting high overlap and
+low illumination variations. Lastly, DUSt3R [27, 64]
+vggsfm
+PoseDiffusion
+COLMAP
+COLMAP+SPSG
+0
+0
+Number of views
+Number of views
+Figure 1: Top: Relative rotation (RRA) and translation
+(RTA) accuracies on the CO3Dv2 dataset when varying
+the number of input views with random subsampling
+(the more views, the larger they overlap). In contrast
+to our competitors, MASt3R-SfM offers nearly constant
+performance on the full range, even for very few views.
+Bottom: MASt3R-SfM also works without motion, i.e.
+in purely rotational settings. We show here a recon-
+struction from 6 views sharing the same optical center.
+demonstrates that a single forward pass of a transformer
+architecture can provide for a good estimate of the ge-
+ometry and cameras parameters of a small two-image
+scene. These particularly robust estimates can then be
+stitched together again using simple gradient descent,
+allowing to relax many of the constraints mentioned
+earlier. However it yields rather imprecise global SfM
+reconstructions and does not scale well.
+In this work, we propose MASt3R-SfM, a fully-
+integrated SfM pipeline that can handle completely un-
+constrained input image collections, i.e. ranging from
+a single view to large-scale scenes, possibly without
+any camera motion as illustrated in fig. 1. We build
+upon the recently released DUSt3R [64], a foundation
+model for 3D vision, and more particularly on its re-
+cent extension MASt3R that is able to perform local
+3D reconstruction and matching in a single forward
+pass [27]. Since MASt3R is fundamentally limited to
+processing image pairs, it scales poorly to large image
+collections. To remedy this, we hijack its frozen en-
+coder to perform fast image retrieval with negligible
+computational overhead, resulting in a scalable SfM
+method with quasi-linear complexity in the number of
+images. Thanks to the robustness of MASt3R to out-
+liers, the proposed method is able to completely get
+rid of RANSAC. The SfM optimization is carried out in
+two successive gradient descents based on frozen local
+reconstructions output by MASt3R: first, using a match-
+ing loss in 3D space; then with a 2D reprojection loss to
+refine the previous estimate. Interestingly, our method
+goes beyond structure-from-motion, as it works even
+when there is no motion (i.e. purely rotational case), as
+illustrated in fig. 1.
+In summary, we make three main contributions. First,
+we propose MASt3R-SfM, a full-fledged SfM pipeline
+able to process unconstrained image collections. To
+achieve linear complexity in the number of images,
+we show as second contribution how the encoder from
+MASt3R can be exploited for large-scale image retrieval.
+Note that our entire SfM pipeline is training-free, pro-
+vided an off-the-shelf MASt3R checkpoint. Lastly, we
+conduct an extensive benchmarking on a diverse set
+of datasets, showing that existing approaches are still
+prone to failure in small-scale settings, despite signif-
+icant progress. In comparison, MASt3R-SfM demon-
+strates state-of-the-art performance in a wide range of
+conditions, as illustrated in fig. 1.

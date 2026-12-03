@@ -1,0 +1,173 @@
+INTRODUCTION
+Traditionally, deploying database systems required acquiring and
+managing large, expensive servers on-premise. These servers fea-
+ture a memory and storage hierarchy, including CPU caches, DRAM
+memory, HDD and/or SSDs, and sometimes tape. Database systems
+apply multiple techniques to efficiently process data using available
+hardware. Caches are commonly used to take advantage of the dif-
+ferent characteristics of memory and storage, such as cost, latency,
+and bandwidth. In this context, previous work on the five-minute
+rule [4, 9, 11, 12] reviewed the storage hierarchy every ten years
+to determine when data should be cached in DRAM rather than
+directly read from slower devices (SSDs/HDDs).
+The rise of cloud computing has significantly changed the way
+systems are deployed. Cloud services offer on-demand computing
+and storage, removing the need for companies to acquire and man-
+age their own hardware. Furthermore, the cloud has introduced a
+new layer of the storage hierarchy for database systems: object stores.
+Every cloud provider offers some flavor of an object store, providing
+inexpensive, highly durable networked storage. This durability and
+low cost have made object stores ubiquitous in modern cloud-native
+∗Work not related to position at Amazon.
+This paper is published under the Creative Commons Attribution 4.0 International
+(CC-BY 4.0) license. Authors reserve their rights to disseminate the work on their
+personal and corporate Web sites with the appropriate attribution, provided that you
+attribute the original work to the authors and CIDR 2025. 15th Annual Conference
+on Innovative Data Systems Research (CIDR ’25). January 19-22, Amsterdam, The
+Netherlands
+Lucas Lersch∗
+Andrew Lamb
+InfluxData
+Amazon Web Services
+alamb@apache.org
+llersch@amazon.com
+Pınar Tözün
+ITU
+pito@itu.dk
+21
+i3 (Nov'16)
+18
+i3en (May'19)
+15
+d3 (Dec'20)
+12
+im4gn (Nov'21)
+9
+is4gen (Nov21)
+6
+i4i (Apr'22)
+3
+i4g (May'23)
+0
+0
+3
+6
+9
+12
+network bandwidth (GB/s)
+Figure 1: Network bandwidth has increased more rapidly
+than local read throughput for all instance types. Greater
+network bandwidth coupled with high durability and low
+cost of object storage has driven the adoption of disaggre-
+gated database architectures and, thus, the need for caching.
+databases and data infrastructures [5, 6]. Data lakes and “lakehouse”
+architectures often rely on data initially stored in object stores and
+offer query services on top of this data.
+One can argue that accessing object stores over the network
+incurs higher latency and lower bandwidth than directly attached
+storage devices, placing them at the bottom of the storage hierar-
+chy. In this scenario, attached storage would cache hot data from
+object stores. However, advances in cloud storage and networking
+have significantly impacted cost-effectiveness, latency variability,
+and dynamic workload optimization, challenging these traditional
+assumptions. Figure 1 compares the read bandwidth from local
+storage (Y-axis) and the read bandwidth from S3 (X-axis) for “stor-
+age optimized” EC2 instances available on Amazon Web Services
+(AWS). The S3 read bandwidth for im4gn instances is higher than
+the local read bandwidth. Other instance types, such as i3en and
+is4gen, offer slightly higher local read bandwidth than S3 band-
+width but the gap is small and closing over time. In non-storage
+optimized instances, network bandwidth often exceeds local stor-
+age read bandwidth, and writing to local storage devices tends to
+be half as fast as reading, while writing to S3 can match network
+bandwidth. These observations might suggest that it is not advis-
+able to cache on locally-attached storage, but these devices offer
+interesting characteristics:
+• Lower Latency: Locally-attached storage avoids network round-
+trips and typically has more predictable tail latency than object
+stores. Latency-sensitive workloads can often achieve more
+robust performance with locally-attached storage.
+• Cost: Object stores charge based on the number of requests,
+while compute instances with locally-attached storage cost a
+flat hourly rate, regardless of how much data is read or written.
+Metric
+DRAM
+HDD
+Unit price ($)
+5k
+15k
+48
+80
+42
+30k
+Unit capacity
+1MB
+1GB
+1GB
+16GB
+32GB
+180MB
+$/MB
+5k
+14.6
+0.05
+0.005
+0.0014
+83.33
+Random IOPS (r/w)
+–
+–
+–
+–
+-
+5
+Seq bandwidth
+–
+–
+–
+–
+–
+1
+(MB/s) (r/w)
+NVMe SSD
+2k
+80
+49
+343
+589
+180
+9GB
+250GB
+2TB
+20TB
+800GB
+2TB
+0.22
+0.0003
+0.00002
+0.00001
+0.0007
+0.00009
+64
+83
+200
+168 / 550
+460 k
+1,400k/1,550k
+10
+300
+200
+285
+2500
+7,450/6,900
+Table 1: Evolution of storage device properties for DRAM, NVMe SSDs, HDD. Extended table from [4]
+Given these non-trivial design constraints, it is unclear how to
+use locally-attached storage to cache data from object stores while
+balancing performance and cost. In the rest of this paper, we revise
+the five-minute rule for when it makes economic sense to use a
+cache in cloud-native database systems for analytical workloads.
+Specifically, we make the following contributions.
+• Section 2: Reviews past iterations of the five-minute rule .
+• Section 3: Surveys common cloud caching architectures.
+• Section 4: Proposes a five-minute rule for the object store caches.
+• Section 5: Analyzes the proposal for one cloud provider (AWS).

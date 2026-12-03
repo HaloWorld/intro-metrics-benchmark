@@ -1,0 +1,65 @@
+INTRODUCTION
+The ongoing deprecation of third-party cookies by web browser
+vendors has sparked the proposal of alternative methods to support
+more privacy-preserving personalized advertising on web browsers
+and applications. For instance, Google’s Privacy Sandbox initiative
+for the web [58] and for Android [20] initially included FLoC [33]
+and the Protected Audience API [35] (once FLEDGE [60]). The
+CCS ’24, October 14–18, 2024, Salt Lake City, UT, USA
+Gabriel H. Nunes
+ghn@nunesgh.com
+Macquarie University
+Sydney, NSW, Australia
+Universidade Federal de Minas Gerais
+Belo Horizonte, MG, Brazil
+Topics API [32, 34], which we analyze here, was later introduced
+to replace FLoC. Other initiatives include Microsoft’s PARAKEET
+[47] and MaCAW [46], and IPA [50] by both Meta and Mozilla [62].
+Even though Google continues to deploy the Topics API on both
+Chrome browser and Android, the specification was opposed by
+other major web browser vendors, e.g. Apple [65] and Mozilla [49,
+61], and was not accepted by the W3C Technical Architecture Group
+(W3CTAG) [63]. In particular, we highlight: (i) W3CTAG’s concerns
+on the use of side information in addition to data provided by the
+API and the lack of a limit on the size of the taxonomy of topics,
+and (ii) Mozilla’s concerns on the privacy impact for individuals
+on worst-case scenarios, the possible inefficacy of the differential
+privacy aspects of the API, and the actual utility of the API for
+interest-based advertising (IBA) companies.
+Objectives. The Topics API is expected to “support IBA without
+relying on cross-site tracking” [16] by making it harder to link
+topics observed on distinct websites to the same individual, if com-
+pared to the direct linkage enabled by third-party cookies. In fact,
+results published by Google estimate the probability of a correct
+re-identification of a random individual would be below 3% [16].
+Our goal is to formally analyze the Topics API by developing
+sound yet easily explainable models for both the API and third-
+party cookies, which we use as a baseline. We are interested in
+both the privacy (for Internet users) and utility (for IBA companies)
+implications of using the API, how they relate, and their trade-off.
+Contributions. In summary, our main contributions are:
+• We propose a novel model for the Topics API based on the
+theory of Quantitative Information Flow (QIF).
+• We provide novel theoretical privacy results for individuals,
+e.g. privacy vulnerability and upper-bounds for average- and
+worst-case scenarios, evaluation of the differential privacy
+parameter 𝜖, and use of unknown, arbitrary correlations as
+side information, all dependent only on the API parameters.
+• We provide novel theoretical utility results for IBA, i.e. learn-
+ing the most popular topics and distinguishing between real
+and random topics.
+• We provide novel datasets for analyses of Internet users’
+browsing histories and topics of interest.
+• We provide experimental results on real-world data that
+validate the predictions of our theoretical models.
+Further, our theoretical results can be readily applied to evaluate
+the privacy and utility implications of future updates to the API.
+Plan of the paper. A background on third-party cookies, the Top-
+ics API, and QIF, is in Sec. 2. Our formal models for third-party
+cookies and the Topics API are in Sec. 3 and the theoretical results
+for their privacy and utility are in Sec. 4. Experimental evaluations
+that corroborate our theoretical results are in Sec. 5 and discussion
+is in Sec. 6. Related work is in Sec. 7 and conclusion is in Sec. 8.
+Proofs are in App. A, detailed steps on data treatment are in App. B,
+and how to extend our Topics API model to account for more than
+one epoch is in App. C.

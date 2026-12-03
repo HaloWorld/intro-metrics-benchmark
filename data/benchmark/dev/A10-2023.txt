@@ -1,0 +1,95 @@
+I. INTRODUCTION
+There is no denying the emergence of deep learning (DL)
+models broadens the scope of potential solutions for a variety
+of inference tasks in applications such as computer vision
+(CV) [1]–[3] and natural language processing (NLP) [4], [5].
+However, while much progress has been made in reducing the
+computational footprint of those models [6], [7], they remain
+beyond the capabilities of most embedded systems, particu-
+larly low-end devices such as sensors. As a result, bringing
+the capabilities of DL models to bear on tasks that arise in
+many Internet-of-Things (IoT) deployments has typically been
+realized through edge computing solutions. This setting is the
+focus of this paper that targets an image classification task
+performed in an edge server based on data acquired through
+a set of distributed sensors.
+Although an advantage of edge computing is the relative
+proximity of compute resources with data sources (sensors),
+there is still a need for delivering the data from where they
+are captured to the edge servers. When dealing with images,
+as we do in this paper, the sheer size of each data unit
+commonly calls for some form of compression due to the
+limited bandwidth of low-power networks such as Zigbee and
+LoRa.
+Traditional image compression schemes are, however, de-
+signed with perceptual quality [8] as their target, and, as we
+shall see, may perform poorly when the metric of interest is
+instead classification accuracy as in this paper. This has led to
+much recent interest in compression schemes that are instead
+optimized for a given inference task. In particular, a number
+of solutions based on deep neural networks (DNNs) have
+been proposed [9]–[13] that explicitly incorporate inference
+accuracy in their design.
+These solutions, while effective, are limited by their inabil-
+ity to meet the timing constraint for image offloading under
+variable bandwidth. As real-time systems incorporate ML,
+inference tasks often need to complete by a certain deadline,
+e.g., the arrival of the next image or to allow actuation to
+be performed in time. For example, consider a warehouse
+using image classification to automatically distribute packages
+to different lines. It is important for the image classification
+task to be completed before the arrival of the next package.
+The deadline for image classification in turn bounds the time
+available for image offloading. To meet offloading deadlines, it
+is essential for the system to adapt to the bandwidth variations
+common to wireless networks [14], [15]. Under the varying
+bandwidth, the amount of data transmitted by the deadline
+varies. The implication for any compression and inference
+scheme is, therefore, that it must be able to classify an
+image using only the amount of data actually received by the
+deadline. More generally, the goal is to maximize classification
+accuracy given any amount of data received by the deadline.
+Unfortunately, most prior approaches to neural compression
+generate a fixed amount of data, which must all be received
+for inference to be performed with sufficient accuracy.
+Towards addressing this limitation, we propose a framework
+called Progressive Neural Compression (PNC). Our approach
+tackles the problem of progressive offloading by training a
+rateless compressive autoencoder (AE) that serves multiple
+objectives. Each objective focuses on optimizing the inference
+performance based on a different amount of data (partially)
+received, which corresponds to a different compression rate.
+In our methodology, we leverage the “taildrop” technique [16]
+in recent advances of neural dimensionality reduction to train
+the multi-objective AE that facilitates progressive image trans-
+missions for classification. Specifically, classification can be
+performed at any time based only on the data received up
+to that point, with the receipt of more data translating into
+progressively more accurate classification decisions. This “pro-
+gressive” property allows the system to adapt to variations in
+link bandwidth by continuously offloading data until reaching
+its offloading deadline. This property is realized by training the
+AE to ensure that the latent features at its bottleneck layer are
+sorted in the order of their importance for the classification
+task, e.g., earlier features have higher contributions towards
+accurate classification. Features are then transmitted in the
+order of their importance till the deadline. Classification can
+be performed on the edge server based on the subset of
+received features, with the classification accuracy improving
+as more features are received. The progressive nature of PNC
+allows it to handle different deadlines and varying bandwidth
+effectively.
+The main contributions of this paper are as follows:
+• We propose PNC1, an efficient progressive neural compres-
+sion framework tailored for IoT devices that need to offload
+images to edge servers for classification within a deadline
+despite varying network bandwidth.
+• We designed and implemented an end-to-end image classi-
+fication system integrating time-bounded progressive image
+offloading and edge-based classification on an edge com-
+puting testbed.
+• We demonstrated empirically that PNC outperformed both
+traditional and neural compression solutions in classification
+accuracy under timing constraints and external wireless
+interference while realizing a much smaller computational
+footprint than the latter.

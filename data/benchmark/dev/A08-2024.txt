@@ -1,0 +1,131 @@
+Introduction
+Knowledge-based
+visual
+question
+answering
+(KVQA) aims to provide appropriate answers for
+questions about images based on external knowl-
+edge (Wang et al., 2017), such as knowledge graphs
+(KGs) (Marino et al., 2019; Zhang et al., 2022). It
+has various applications, especially for assisting
+the visually impaired users (Gurari et al., 2018),
+yet still, remains a challenging task that requires
+complex reasoning capability across different data
+modalities (Yu et al., 2020, 2017).
+Recently, several studies have explored using
+large language models (LLMs) as supplemen-
+tary knowledge bases and reasoning tools for
+KVQA (Yang et al., 2022; Gui et al., 2022;
+Lin et al., 2022); according to how they fuse
+the knowledge, they can be broadly categorized
+into direct prompting and modality-agnostic ap-
+proaches, shown in Figure 1 (a) and (b), respec-
+tively. The former directly prompts the question
+and the corresponding image caption to LLMs for
+answers (Yang et al., 2022). The latter leverages
+LLMs to generate candidate answers with support-
+ing evidence and simply combines both question
+and the external knowledge embedding, e.g., Wiki-
+data (Shengyuan et al., 2024), for reasoning at the
+final stage (Gui et al., 2022; Lin et al., 2022).
+While the above methods have employed LLMs
+in various ways for KVQA, we argue that they have
+not fully leveraged the knowledge from LLMs and
+lack the cross-modal reasoning ability, potentially
+resulting in sub-optimal performance for complex
+VQA scenarios. (i) LLMs could incorrectly an-
+swer questions or provide unreliable evidence for
+reasoning. On the one hand, direct prompting to
+LLMs may struggle to identify the right answer
+for many complex or domain-specific questions,
+due to the lack of domain knowledge (Amaro et al.,
+2023; Chen et al., 2024). On the other hand, LLMs
+may be prone to generating hallucination (Gravel
+et al., 2023) and producing misleading evidence in
+support of candidate answers. (ii) Integrating mul-
+timodal knowledge in a modality-agnostic manner
+can be sub-optimal. Specifically, existing methods
+simply concatenate different modal representations,
+e.g., questions, captions, tags, and external knowl-
+edge, for reasoning. This design lacks the neces-
+sary cross-modal exchange to enrich the semantics
+of entities, limiting the final reasoning performance.
+For example, to correctly answer the question in
+Figure 1, the model is required to infer the season
+based on a cross-modal understanding of the inputs,
+such as the “keep warm” purpose of “coat” and the
+“spring blooming” feature of “sakura”.
+In this work, we study the following research
+question: How can we effectively leverage the
+knowledge from LLMs to enhance the comprehen-
+sive understanding and reasoning of the images
+and questions in KVQA? Answering this question
+is nontrivial due to the following challenges. (i) It
+is hard to properly incorporate the knowledge from
+LLMs. LLMs may generate hallucinations when
+dealing with requests that are not covered in their
+training corpus. Simply prompting them may gen-
+erate noisy and irrelevant responses. (ii) Semantic
+alignment of multiple knowledge sources is chal-
+lenging. Given image captions, object/region fea-
+tures, external knowledge from KGs, and implicit
+knowledge from LLMs, appropriately aligning rel-
+evant semantic information in different modalities
+cannot be readily achieved.
+To tackle these challenges, we present a novel
+modality-aware framework to effectively integrate
+LLMs for KVQA in Figure 1 (c), dubbed MAIL.
+Specifically, (i) we propose a two-stage prompt-
+ing strategy to maximally leverage the knowledge
+from LLMs for image understanding. We initialize
+a dense caption by prompting a visual LLM, e.g.,
+Visual ChatGPT (Wu et al., 2023) and MiniGPT-
+4 (Zhu et al., 2023). To depict the detailed vi-
+sual scenes in the caption, we construct a scene
+graph by defining twelve condensed relations and
+prompting the LLM to extract spatial and object
+features accordingly in the form of triples, e.g.,
+(sakura, at_location, tree). (ii) We integrate the ex-
+ternal knowledge from KGs to form a coupled con-
+cept graph, where the mentioned entities in scene
+graphs are linked with real-world assertions and
+facts to facilitate knowledgeable reasoning, such as
+(coat, used_for, keep warm) and (sakura, typle_of,
+spring blooming). (iii) A tailored pseudo-siamese
+graph medium fusion is designed for effective mul-
+timodal graph fusion. Inspired by the success of
+pseudo-siamese network in measuring the simi-
+larity of two correlative inputs (Xia et al., 2021;
+Gupta et al., 2023), we extend it to graphs to pro-
+cess intra-modal information. It consists of two
+graph attention networks with the same architec-
+ture but different weights. In each sub-encoder,
+we concentrate on one modality and design a tai-
+lored context-aware propagation. This guides our
+model to attentively prioritize the most valuable
+entities subject to the particular question. Then we
+leverage the shared mentioned entities in both cou-
+pled graphs as mediums to bridge the cross-modal
+interaction. The model continuously exchanges
+their embeddings between two modalities, bringing
+sufficient complementary knowledge to the other
+modality respectively. It merely allows inter-modal
+exchanging by constraining it within the mediums.
+In general, MAIL effectively enhances a tight inter-
+modal fusion while maximally preserving the in-
+sightful intra-modal information for each modality.
+Our major contributions are summarized below:
+• We formally define a novel learning paradigm,
+modality-aware integration with LLMs for
+knowledge-based visual question answering.
+• The implicit knowledge in LLMs is carefully
+leveraged via an effective prompting strategy for
+coupled scene/concept graph construction.
+• We further propose a tailored pseudo-siamese
+graph medium fusion to integrate multimodal
+knowledge sources. It balances both intra-modal
+processing and inter-modal exchange.
+• Extensive experiments are conducted on two
+benchmark datasets. MAIL achieves superior per-
+formance over a variety of state-of-the-art base-
+lines with 2 ∼ 4× faster inferential time.

@@ -1,0 +1,118 @@
+Introduction
+We survey what is known and discuss what remains to be discovered about the complexity of the
+following computational problem, which is fundamental throughout mathematics, science, and
+engineering:
+Given a diagonalizable n × n real or complex matrix A, approximately compute a di-
+agonal matrix D (containing the eigenvalues of A) and an invertible matrix V with
+columns of unit ℓ2 norm (containing the right eigenvectors of A) such that A = VDV−1.
+We refer to such a factorization as an exact diagonalization of A, and to a V with columns of unit
+ℓ2 norm as normalized; note that the exact diagonalization is unique only if the eigenvalues of A
+are simple. This problem has been studied from various perspectives in at least four research
+communities — theoretical computer science, symbolic computation, numerical analysis, and real
+number computation. The goal of this purely expository article is to give a unifying view of the
+research frontier across all of these communities and highlight some directions for future work.
+The choice of topics is is biased by the theoretical computer science background of the author: we
+will be concerned with provable (as opposed to heuristic or empirical) bounds on worst case com-
+plexity in this survey, where the input is assumed to be arbitrary (i.e., not necessarily symmetric or
+Hermitian, though we will occasionally comment on those important cases).
+There are many ways to formalize what is meant by complexity, compute, and approximate. The
+measure of complexity depends on the choice of computational model, which will be one of the
+following.
+(0) Exact Real Arithmetic. Numbers are stored exactly as real and complex numbers. The
+complexity of an algorithm in this model is simply the total number of arithmetic operations,
+*UC Berkeley, nikhil@math.berkeley.edu. Supported by NSF Grant CCF-2009011. Invited survey for ISSAC 2023.
+often referred to as arithmetic complexity. This is an idealized model that does not correspond
+to any actual computing devices. It is popular in the theoretical computer science and pure
+mathematics (real number compuation) communities, and often serves as a ﬁrst setting to
+consider before moving on to more demanding models.
+(1) Variable Precision Rational Arithmetic. Numbers are stored as fractions p/q, which require
+lg2(|p|) + lg2(|q|) bits to store and nearly linear time to perform exact addition, multiplica-
+tion, and division with. The bit lengths of numbers may grow under arithmetic operations
+(in particular, multiplication can double the bit length). The complexity of the algorithm
+must take the cost of arithmetic into account; in particular, if the algorithm uses integers of
+length at most B, then the bit complexity is at most the arithmetic complexity times1 O∗(B).
+This is the dominant model in the theoretical computer science and symbolic computation
+communities.
+One important point is that even though arithmetic is performed exactly in this model, any
+algorithm for computing eigenvalues must at some point work with approximations of them
+since they need not be rational. The accuracy of these approximations is a function of the
+maximum bit length B that is used by the algorithm, which we will refer to as bits of preci-
+sion.
+(2) Finite Precision Arithmetic. Numbers are stored and manipulated approximately up to
+some ﬁxed machine precision umach = umach(n, δ) > 0. This means each number x ∈ C is
+stored as ﬂ(x) = (1 + δ)x for some adversarial multiplicative error |δ| ≤ umach, and each
+arithmetic operation ◦∈{+, −, ×, ÷} is guaranteed to yield an output satisfying
+ﬂ(x ◦ y) = (x ◦ y)(1 + δ)
+|δ| ≤ umach.
+Thus, the outcomes of all operations are (adversarially) noisy due to roundoff, but the bit
+lengths of numbers remain ﬁxed at b := log(1/umach). The bit complexity of the algorithm
+is the number of arithmetic operations times O∗(b). This is the dominant model in the nu-
+merical analysis community, and closely models ﬂoating point arithmetic.
+In this article we focus mainly on models (1) and (2) above, and occasionally mention exact arith-
+metic complexity results in passing. A key difference between the two models is that in (1) the
+algorithm has complete control over how and when to round numbers (which is only necessary
+when they become too large, and typically leads to additive errors), whereas all arithmetic op-
+erations incur an adversarial multiplicative rounding error in (2). The special case of rational
+arithmetic in which all numbers are constrained to have the same denominator (typically a ﬁxed
+power of 2 or 10) is called ﬁxed precision arithmetic.
+It is impossible to “exactly” compute eigenvalues and eigenvectors in general when n ≥ 5 due
+to the Abel-Rufﬁni theorem, so they can only be computed approximately2. We will consider two
+notions of approximation:
+1Throughout this article, the O∗ notation suppresses logarithmic factors in the input size parameters n, a and
+log log(·) factors in the accuracy parameters δ, ǫ.
+2that is, in the models of computation above, which require storing numbers explicitly. If the output is allowed
+to be an implicit representation of the eigenpairs in e.g. a ﬁeld extension, then an exact representation via minimal
+polynomials is possible; see Remark 2.2
+(1) Forward Error. Given an input A and desired accuracy parameter ǫ > 0, compute a diagonal
+˜D and invertible, normalized ˜V such that
+∥ ˜D − D∥≤ ǫ∥D∥, ∥ ˜V − V∥≤ ǫ∥V∥, and ∥ ˜V−1 − V−1∥≤ ǫ∥V−1∥
+(1)
+for some exact diagonalization A = VDV−1. Here we are asking for an approximation of
+the exact output corresponding to the input A, i.e., the approximation occurs in the output
+space. This is the standard notion of approximation in theoretical computer science, and
+is suitable for mathematical applications in which the exact input is meaningful and the
+output depends discontinuously on the input (e.g., computing eigenvalue multiplicities in
+representation theory). It is natural to ask for an approximation of V−1 as most applications
+of diagonalization require being able to apply the computed similarity.
+(2) Backward Error. Given an input A and accuracy parameter δ > 0, compute ˜D and normal-
+ized ˜V such that
+∥A − ˜V ˜D ˜V−1∥≤ δ∥A∥,
+(2)
+i.e., compute the exact diagonalization ˜A = ˜V ˜D ˜V−1 of a nearby matrix ˜A satisfying ∥ ˜A −
+A∥≤ δ∥A∥. Note that the approximation occurs in the input space as opposed to the out-
+put space. This is the standard notion in numerical analysis and scientiﬁc computing where
+the problem is assumed to be well-posed or well-conditioned, i.e., the output varies con-
+tinuously with the input. It is further desirable to have a bound on ∥ ˜V∥∥ ˜V−1∥ so that the
+computed similarity can be stored and applied in ﬁnite precision.
+The above taxonomy leads to four different versions of the diagonalization problem. The most
+well-studied and interesting combinations are (rational arithmetic, forward error) and (ﬁnite arith-
+metic, backward error); the other combinations are subsumed by these in a way which we will
+make precise in Remarks 3.2 and 3.3. We report below on the history and best currently known
+complexity bounds in these settings, and list several open questions which we hope will interest
+researchers from all of the communities listed above.
+Spectral Stability.
+The organizing principle of this survey is that any analysis of an algorithm
+for diagonalizing a general (not necessarily normal) square matrix must include a way to ensure
+spectral stability of the matrices that arise during its execution; by spectral stability we mean that
+perturbing the entries of a matrix leads to commensurately small perturbations of its eigenvalues
+and eigenvectors. Two examples of matrices which are spectrally unstable are
+(E1) The n × n tridiagonal Toeplitz matrix Sn with all 1/4s on the subdiagonal, all 1s on the
+superdiagonal, and zeros elsewhere.
+(E2) The 2n + 1 × 2n + 1 symmetric tridiagonal matrix Tn with diagonal
+Tn(k, k) = |n + 1 − k|
+k = 1, 2 . . . , 2n + 1,
+and all 1’s on the superdiagonal and subdiagonal.
+Both matrices have distinct real eigenvalues. It turns out (see e.g. the excellent book [TE05] for
+details) that a small perturbation Sn + E of Sn with can change the eigenvalues of Sn by up to
+2n∥E∥ in the worst case; the culprit is that the eigenvectors of Sn are very far from orthogonal
+(with condition number 2n), which leads to an unstable dependence of the spectrum on the matrix
+entries. In the example (E2), a perturbation of Tn of size ∥E∥≈ 2−n can change the eigenvectors
+of Tn by Ω(1). The issue is that the eigenvalue gaps of Tn are exponentially small in n (see [PL92,
+Wil88]), and such a perturbation can collapse two nearby eigenvalues and then separate them
+in a way which produces to a macroscopically different basis for the 2−dimensional invariant
+subspace in question, which is problematic for the forward error formulation (1).
+The potential appearance of matrices such as Sn and Tn presents a challenge in proving con-
+vergence of any algorithm for solving the diagonalization problem. The issue of spectral stability
+is handled using different tools in different settings; in the (rational arithmetic, forward error) set-
+ting, the tools used are algebraic and of a diophantine nature, whereas in the (ﬁnite arithmetic,
+backward error) setting the key input comes from random matrix theory.

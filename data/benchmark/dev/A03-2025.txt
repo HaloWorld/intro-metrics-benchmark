@@ -1,0 +1,132 @@
+1. Introduction
+1.1. Motivation. Elliptic curves are widely used in cryptography, from Diffie-Hellman key
+exchange (ECDH) to signature schemes (ECDSA), and are part of the TLS layer [Res18]. The
+efficiency of these protocols relies on the speed of scalar multiplications. Montgomery provided a
+method known as the Montgomery ladder [Mon87] that, given the x-coordinate x(P) of a point
+P on a Montgomery curve, can compute x(n · P) for any integer n. This algorithm relies on two
+operations: differential addition — that is computing x(P + Q) from x(P), x(Q) and x(P − Q) —
+and doubling of a point, which are both efficient on a Montgomery curve. One perk of working
+only with the x-coordinate is that it saves storage and bandwidth, and since the ladder also
+computes x((n + 1) · P), this enables one to recover y(n · P), hence the full point on the curve.
+We refer to the survey [CS18] for more details.
+Working only with the x-coordinate amounts to identifying the points P and −P on an elliptic
+curve E, and the correct object to study is the Kummer line K = E/ ± 1 associated to the
+elliptic curve. In [RS24], the authors provided a framework on Kummer lines to derive efficient
+2-isogenies formulas, yielding doubling formulas by composing with the dual isogeny. They also
+give a slightly modified version of the Montgomery ladder to benefit from slightly better doubling
+formulas on other models of Kummer lines while still using the usual differential addition formulas
+from Montgomery curves.
+In this paper, we extend this framework to find differential addition formulas on models of
+Kummer lines, with a particular focus on formulas (called half differential additions) that factor
+through a 2-isogeny φ. The core idea is to re-use the computation of φ(P) and φ(Q) which
+happens during the doubling to also determine P + Q on the Kummer line. A half doubling is
+the special case where P = Q, in which case we have 2 · P = eφ(φ(P)), so half doubling amount
+Date: October 7, 2024.
+Key words and phrases. Elliptic curve cryptography, Differential addition, Montgomery ladder, Isogenies.
+1
+to applying the dual isogeny. Combined with a time/memory trade offto compute all needed
+isogeny images once, this leads to a new ladder — called half ladder — which is competitive
+with the Montgomery one. Instead of performing doublings and differential additions at the same
+time, we first pre-compute images of our base point P via 2-isogenies φ1, . . . , φℓ, and we then
+go backwards with duals and half differential addition formulas to recover n · P. A comparison
+is available in Table 1 below. We stress that the half ladder formulas cost that we give are
+only available on Montgomery curves with full rational two torsion, whereas the standard ladder
+formulas are available on all Montgomery curve. On the other hand, for these curves, our half
+ladder allows us to gain a 1m0 − 1m trade-offon a normalized base point P, and a 1m0 − 2M
+trade-offon a non normalized base point.
+Montgomery ladder
+Half ladder, our contribution
+Non-normalized base point
+6M + 4S + 1m0
+4M + 4S + 2m0
+Normalized base point
+4M + 4S + 1m + 1m0
+Table 1. Ladder costs per bit with no pre-computation
+Similarly to what was done in [RS24], we use Mumford’s theta group theory to prove the
+existence of formulas and to determine them. If φ : E → E′ is a 2-isogeny on elliptic curves,
+we relate sections above the divisor 2(OE′) ∗ 2(OE′) of E′ × E′ compatible with the diagonal
+isogeny Φ = (φ, φ) with sections above the divisor 2(OE) ∗ 2(OE) of E × E compatible with the
+differential addition isogeny F : (P, Q) 7→ (P + Q, P − Q). Generators of the relations between
+the sections are what we call half differential addition formulas.
+1.2. Related work. In [Oli+17, Alg. 4], the authors provide a variant of the Montgomery ladder,
+performing the operation from right-to-left (RtL), instead of the traditional left-to-right (LtR).
+This approach implies a pre-computation of points of the form 2i · P. Since our half ladder also
+contains a form of pre-computation, it is more relevant to compare to this version. Tables 2 and 3
+compare the pre-computation of Montgomery ladder right-to-left and our half ladder with our best
+formulas, which happens over a Montgomery curve with full rational 2-torsion. It appears that on
+each step we lose 1m0, but our pre-computation is significantly faster in both cases, saving 2M.
+Moreover, our approach generalizes well in higher dimension as explained in Appendix A, whereas
+the natural generalization of the RtL ladder is not interesting, to the best of our knowledge, in
+dimension g > 1.
+Algorithm
+Pre-computation
+Step
+Montgomery ladder LtR
+—
+4M + 4S + 1m + 1m0
+Montgomery ladder RtL
+2M + 2S + 1m0
+4M + 2S
+Half ladder, our contribution
+2S + 1m0
+4M + 2S + 1m0
+Table 2. Ladder costs per bit with a pre-computation but no normalization
+1n inversions can be reduced to 1I + (3n − 3)M thanks to Montgomery’s trick, see [SB01, Lem. 3.1]
+Normalization1
+Algorithm
+Pre-computation
+Step
+Montgomery Ladder LtR
+—
+—
+4M + 4S + 1m + 1m0
+asy
+Montgomery Ladder RtL
+2M + 2S + 1m0
+1I + 1M
+= 4M
+3M + 2S
+asy
+Half ladder, our contribution
+2S + 1m0
+1I + 1M
+= 4M
+3M + 2S + 1m0
+Table 3. Ladder costs per bit when normalizing the pre-computation
+1.3. Our contributions. In summary, our contributions are first a systematic way to derive
+half differential addition formulas using Mumford’s theory of the theta group, and secondly the
+existence of a new kind of pre-computed Montgomery like ladder: the half ladder.
+As described in more details in Section 4, the key principle behind the half ladder is as
+follows. Using half doubling and half differential addition formulas, one way to compute the
+usual Montgomery ladder, is at each step to start with Ui−1 = mi−1 · P, Vi−1 = (mi−1 + 1) · P,
+compute φ(Ui−1), φ(Vi−1), and use one half doubling and one half differential addition to recover
+2Ui, Ui + Vi (or Ui + Vi, 2Vi depending on the current bit). This costs two isogeny images, one
+half doubling, and one half differential addition by steps.
+Our idea, is that rather than interleaving the isogeny images and half doublings and differential
+additions at each step, we can instead pre-compute several iterated isogeny images Pi (pre-
+computation which only depend on the base point and bit length of the scalar m), and then
+“unstack” these images at each step by doing one half doubling and one half differential addition.
+The key point in changing the order, is that one of the two isogeny images we need to compute is
+the image of the neutral point O, which is “free”. This help us save one isogeny image by bit,
+at the cost of a slightly more expensive half differential addition, because the differences will be
+given by the isogeny images Pi rather than by the same base point P, hence are not normalized
+any more even if P was.
+We provide an implementation at https://gitlab.inria.fr/nsarkis/half-diff-add. An
+alternative, more experimental, implementation is also available at https://gitlab.inria.fr/
+roberdam/kummer-line.
+1.4. Notations. We will use the following notations for computational costs:
+• I is a generic inversion,
+• M is a generic multiplication,
+• S is a generic squaring,
+• m0 is a multiplication by a curve constant,
+• m is specific to Montgomery ladder and designate a multiplication by the base point
+coordinates. It can represent 2M (for a non normalized point) or 1M for a normalized
+point, depending on the context.
+1.5. Roadmap. In Section 2, we introduce our terminology, in particular sections of a divisor,
+Weierstrass coordinates and Kummer lines. In Section 3, we discuss the main isogeny of interest
+of this article, F : (P, Q) 7→ (P + Q, P − Q), and we define half differential addition formulas.
+Assuming we have explicit half differential addition formulas, we then introduce our half ladder
+in Section 4. Finally, Section 5 details Mumford’s theta group theory and how to find these half
+differential addition formulas in practice, altogether with an example. In Appendix A, we extend
+the half ladder to abelian varieties in the level 2 theta model. In Appendix B, we use the context
+of Curve25519 as another example to find half differential addition formulas.

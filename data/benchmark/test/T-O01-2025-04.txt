@@ -1,0 +1,72 @@
+Introduction
+The rapid growth of time-sensitive networks across indus-
+tries such as automotive systems, industrial automation, and
+aerospace highlights their essential role in enabling determin-
+istic communication. These networks are designed to meet
+stringent Quality of Service (QoS) requirements of mixed-
+criticality traffic with diverse performance demands. However,
+ensuring deterministic guarantees for heterogeneous traffic
+remains a challenging issue, particularly when there is a
+balance need between network performance and deployment
+costs.
+A widely used solution in this area is based on high-rate
+Ethernet technology supporting QoS for up to eight traffic
+classes, IEEE 802.1Q [1], providing low costs and easy deploy-
+ment. However, its reliance on a basic Non-Preemptive Strict-
+Priority (NP-SP) scheduling, known to be unfair, can result
+in schedulability issues and even starvation for medium- and
+low-priority traffic. More recently, Time-Sensitive Networking
+(TSN) standards [2] extending IEEE 802.1Q with advanced
+scheduling and reliability mechanisms are seen as a promising
+solution to improve determinism and availability. Despite
+their benefits, these standards are often cost-prohibitive, with
+TSN switch prices ranging from €2,000 to €10,000, in addition
+to being immature for industrial-scale adoption.
+To address this issue, we propose a novel partial deploy-
+ment strategy that integrates TSN devices selectively within
+a legacy Ethernet network. This approach capitalizes on the
+interoperability of TSN and Ethernet technologies to improve
+QoS and schedulability where it is most needed, without the
+high cost of full TSN deployment. By strategically deploying
+•
+ISAE SUPAERO, Universit´e de Toulouse, France.
+E-mail: {firstname.lastname}@isae-supaero.fr
+This article has been accepted for publication in the IEEE Interna-
+tional Symposium On Real-Time Distributed Computing Proceedings.
+This is the author’s version which has not been fully edited and content
+may change prior to final publication.
+TSN components within an Ethernet network, our approach
+incurs a beneficial balance between network performance and
+cost-efficiency.
+At the core of our approach is the Credit-Based Shaper
+(CBS), described in IEEE 802.1Qav [3], a key TSN scheduling
+mechanism. CBS enhances fairness by shaping high-priority
+traffic to reduce its burstiness, thereby decreasing scheduling
+delays for medium- and low-priority traffic. While prior re-
+search [4], [5], [6], [7] assumes full CBS deployment, our study
+demonstrates the benefits of a partial CBS deployment ap-
+proach, effectively mitigating schedulability issues for lower-
+priority traffic and blocking effects for shaped higher-priority
+traffic [4], all while reducing costs. Our primary contributions
+in this paper are:
+• A Cost-efficient CBS deployment framework based on
+Network Calculus [8] theory to verify schedulability and
+widely used for TSN applications [7], [9], [10], [11], [12],
+[13]. This theory is combined with a heuristic opti-
+mization approach for CBS configuration and placement
+within a minimum number of switches to reduce the
+deployment costs;
+• The formulation of the partial CBS deployment as an op-
+timization problem and its solving based on a cost-aware
+heuristic algorithm alongside its complexity analysis;
+• Validation of the benefits of such an approach on a
+representative automotive TSN use case.
+The rest of this paper is organized as follows. Section II
+reviews related work. Section III presents the main system as-
+sumptions and model. Sections IV to VII detail our proposed
+framework overview, the schedulability verification method,
+the partial CBS deployment formulation and algorithm, re-
+spectively. Afterwards, we evaluate the performance of our
+proposal and validate its benefits on a realistic automotive
+TSN use case with reference to existing solutions in Section
+VIII. Finally, Section IX concludes this paper.

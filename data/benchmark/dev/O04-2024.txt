@@ -1,0 +1,96 @@
+Introduction
+The recent paper [27] presents an attempt at transporting the well-known theory
+of enhancements for coinductive behavioural relations such as bisimilarity (the
+so-called ‘up-to techniques’) onto the realms of inductive behavioural relations,
+i.e., relations deﬁned from inductive observables, such as traces or enriched forms
+of traces [8]. Abstract formulations of the theories of coinductive enhancements
+exist, using ﬁxed-points or category theory [20]. However, the abstract meaning
+of the ‘inductive enhancements’ [27] is unclear, both because the observables are
+inductive and because of the coinductive ﬂavour of some of the constructions at
+the heart of the theory. In this paper we give an overview of the concrete theory
+in [27], and then propose an abstract account of it, using ﬁxed-point theory in
+complete lattices.
+The motivation for transporting the bisimulation enhancements onto induc-
+tive behavioural relations is twofold. (We focus on the bisimulation enhance-
+ments, as bisimilarity is the most important coinductive behavioural relation
+and its enhancements are, by far, the most widely used.) First, the bisimulation
+enhancements can be very eﬀective in proofs. The enhancements build on the
+bisimulation proof method, whereby, to prove two terms bisimilar, one ﬁnds a
+bisimulation relation, that is, a relation invariant under the observables of the
+language (i.e., what can be observed of the terms). In the enhancements, the
+invariance is allowed to hold ‘up-to’ certain functions on the relation. Examples
+of such ‘up-to functions’ include ‘up-to context’, ‘up-to transitive closure’, ‘up-to
+bisimilarity’, ‘up-to environment’ [20]. Most important, the theories of enhance-
+ments allow one to combine enhancements so to obtain, for free, the soundness
+of more complex enhancements [23,16,17]. Sometimes the enhancements seem
+essential to be able to carry out a proof: deﬁning a full bisimulation, with all
+needed pairs, can be considerably hard, let alone carrying out the necessary
+checks (see e.g., [22]). This is frequent in languages for name mobility stemming
+from the π-calculus and in languages including higher-order features such as
+λ-calculi. Indeed, in these languages bisimilarity is hardly ever applied without
+enhancements.
+The other major motivation for transporting the bisimulation enhancements
+onto inductive behavioural relations has to do with the criticism that has been
+raised against bisimilarity. To begin with, bisimilarity is sometimes regarded as
+too ﬁne, discriminating processes that an external observer could not tell apart.
+Thus, for instance, in the CSP community failure equivalence [3] is used in place
+of bisimilarity. Another argument against bisimilarity is that it does not have a
+natural associated preorder. For instance, similarity — the ‘one-way’ bisimilar-
+ity — or variants of it, do not yield bisimilarity as their induced equivalence [25].
+Further, similarity as a behavioural preorder is often inadequate because it does
+not respect deadlocks. Various inductive behavioural relations, both preorders
+and equivalences, have been put forward and studied that improve on such lim-
+itations: examples are preorders based on traces, failures, ready sets, refusals,
+may and must testing, ready and failure traces, see, e.g., [3,4,6,14,15,1,11,13,9,8].
+We call these relations and their enhancements ‘inductive’ because their observ-
+ables are inductively deﬁned, though this represents an abuse of terminology as
+only the observables are inductive objects.
+In abstract formulations of coinduction using ﬁxed-point theory in complete
+lattices, the coinductive objects are greatest ﬁxed-points of monotone functions.
+The coinductive enhancements can then be explained by means of composition
+of these functions with auxiliary functions (the ’up-to’ functions). Appropriate
+conditions on the composition of the two functions guarantee that the post-ﬁxed
+points of the composed function remain below the initial coinductive object [19].
+In the abstract presentation of inductive enhancements in this paper, a dif-
+ference is that one reasons about meets (i.e., greatest lower bounds) of chains of
+decreasing points in the lattice, starting from the top element. Then, the func-
+tions of interest, the valid functions for a given chain, are those whose post-ﬁxed
+points are below the points of the chain – they need not be functions that produce
+the points of the chain by iteration of the application of the function to the top
+element. Valid functions are then enhanced by means of approximant-preserving
+functions. These are, intuitively functions that ‘respect the approximants’ (i.e.,
+the points in the chain). They are the analogous of the ‘up-to functions’ of the
+coinductive setting.
+In the concrete setting of inductive behavioural relations [27], the inductive
+observables are described by means of modal formulas, precisely subsets of the
+positive fragment of Hennessy-Milner logic with the possible addition of atomic
+observables. A weight can thus be associated to each observable, intuitively ex-
+pressing the depth of the nesting of actions in the behaviour of a process that
+may have be looked at when checking that observable. Approximants are then
+2
+obtained by placing bounds on the weights of the observables employed. The
+enhancements proposed in [27] are functions F on relations that are weight-
+preserving for a given preorder ≾, i.e., whenever a relation R complies with the
+n-th approximant ≾n of the preorder, then also F(R) complies (i.e., R ⊆ ≾n
+implies F(R) ⊆ ≾n). Such enhancements are used within semi-progressions be-
+tween process relations. A semi-progression from R to S indicates a match in
+the immediate actions from pairs of processes in R (akin to the match required
+in a simulation relation) in which the derivatives (i.e., the processes resulting
+from performing such actions) are in S. The soundness theorem states that, for
+any function F that is weight-preserving for a preorder ≾, a semi-progression
+from R to F(R) allows us to conclude that the relation R is contained in ≾.
+When relating this concrete setting to the abstract one using ﬁxed-points in
+complete lattices brieﬂy described above: the set of all process relations is the
+complete lattice; the sequence of weight-based approximants of a behavioural
+preorder is a chain of decreasing points in the lattice; the preorder itself is the
+meet of the chain; the semi-progressions yield valid functions; and the weight-
+preserving functions are the approximant-preserving functions.
+The theory in this paper, as well as that in [27], is parametrised on a set of
+inductive observables, that is, a preorder. See [27] for examples of proofs of results
+about behavioural preorders that are parametric on a preorder, hence applicable
+to a number of preorders. In this paper we only consider ‘strong’ semantics, i.e.,
+Labeled Transition Systems in which all actions are equally visible.
+Structure of the paper Sections 2 and 3 collect the main background. Section 4
+presents the abstract setting based on complete lattices, post-ﬁxed points, and
+chains of approximants. Finally, Section 5 reports the main related work and
+some possible directions for future work.

@@ -1,0 +1,72 @@
+Introduction
+ML models have become essential for modern intelligent systems,
+enabling automation and data-driven decision making across nu-
+merous domains such as modern 5G/6G networks [16] or Internet
+of Things [7]. As the complexity and diversity of ML models grow,
+systematic representation and organization of model and dataset
+metadata become increasingly important. Model metadata contain-
+ing information describing a model’s development context and
+characteristics such as training process, performance, bias, and
+input datasets is the foundation for informed decisions regarding
+model selection, deployment, retraining, and optimization [21].
+Model repositories such as Hugging Face (HF)1, focus on provid-
+ing model and dataset cards, which consist of unstructured metadata
+1https://huggingface.co/
+intended primarily for human readability [17]. Model and dataset
+cards consists of some standardized representation, and existing
+work attempts to define what to include in the documentation [19].
+Specifically, for ML dataset cards, there is existing work on ma-
+chine readability. Structured representation and standard format
+of dataset cards allow not only human readability but also enable
+intelligent searching for the appropriate datasets by automated
+means, therefore accelerating the creation of new models on exist-
+ing, well-documented datasets [2, 10, 11].
+Current approaches to model documentation, such as model
+cards, provide valuable descriptive information but typically exist
+as unstructured text, making systematic comparison and selection
+challenging. Although significant progress has been made in dataset
+documentation through frameworks for ML datasets, such as De-
+scribeML [10] and Croissant [2], equivalent structured representa-
+tions for model metadata remain underdeveloped. The absence of a
+standardized machine-readable representation of model metadata
+inhibits the development of fully automated intelligent systems for
+model orchestration and selection.
+Sustainability metrics such as carbon footprint and energy con-
+sumption are becoming important as the environmental impact of
+ML model training and inference is explored [24]. These metrics
+should be consistently included in such documentation allowing
+direct comparison between different models and enabling the selec-
+tion of the best ML model based on multiple criteria, such as per-
+formance metrics, computational requirements, and environmental
+impact, which are specifically useful in low-powered network edge
+devices. To achieve this, a novel approach to representation of struc-
+tured model metadata is needed. A graph database that connects
+different entities with relations, improves the ability to select re-
+lated ML models based on various criteria, as different ML models
+can be highly correlated. For example, models trained on the same
+dataset with different architecture or parameters or the models for
+same service. This paper addresses these limitations by introduc-
+ing a solution for representing ML model metadata through a KG
+approach. Our contributions are as follows.
+• We identify a taxonomy of ML model metadata and pro-
+pose an ontology defining the relationships between model
+metadata entities, enabling structured representation in a
+KG.
+• Based on proposed ontology we define a Neo4j based Ma-
+chine Readable ML Model Metadata (MRM3) knowledge graph.
+We show an example KG using model metadata from 22
+trained wireless localization models. The localization MRM3
+consists of 113 nodes and 199 relations and enables querying
+of models by lowest environmental impact while satisfying
+the required accuracy.
+• By open-sourcing our code, providing an example localiza-
+tion model metadata dataset, and offering a standardized
+JavaScript Object Notation (json) schema for collecting and
+representing model metadata, we enable and simplify the
+implementation of the proposed MRM3 for any user or or-
+ganization.
+The remainder of this paper is organized as follows. In Section 2
+we discuss the related work, while in Section 3 we identify ML
+model metadata taxonomy and propose ontology for MRM3. In
+Section 4 we present an example localization MRM3. Finally, we
+conclude the paper in Section 5.

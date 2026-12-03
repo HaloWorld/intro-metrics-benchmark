@@ -1,0 +1,177 @@
+1. Introduction
+We consider the problem of minimizing a smooth convex function using access to an unbiased
+stochastic gradient oracle. This is a fundamental problem in machine learning, including many im-
+portant special cases such as logistic and linear regression. Moreover, the smoothness assumption is
+crucial for developing one of the most widely used improvements for the classical gradient method:
+Nesterov acceleration [44].
+Nesterov acceleration obtains the optimal rate of convergence for this problem but is strongly
+reliant on knowing the problem parameters. Specifically, Lan [35], who first demonstrated the the-
+oretical value of Nesterov acceleration on smooth stochastic convex functions, requires knowledge
+of the smoothness parameter β, the distance d0 from the initial point to the optimum, and a value
+σ for which the noise is σ-sub-Gaussian. Accelerated adaptive methods [14, 30] do not require
+knowledge of β and σ, but assume knowledge of d0. For non-smooth stochastic convex optimiza-
+tion, parameter-free methods [e.g., 7, 9, 16, 27, 28, 41, 49] require only loose knowledge of problem
+parameters to obtain near-optimal rates. Finding such parameter-free methods for smooth stochastic
+optimization is a longstanding open problem.
+Our contribution.
+We solve this open problem, designing an accelerated parameter-free method
+which we call UNIXGRAD-DOG, or U-DOG for short. U-DOG combines the “universal extra-
+gradient” (UNIXGRAD) framework [30] with the “distance over gradient” (DOG) technique [27].
+More specifically, we replace the domain diameter D in the UNIXGRAD step size numerator with
+the maximum distance from the initial point, similar to the DoG step size numerator. Furthermore,
+we use this maximum distance to automatically tune the “momentum” parameter αt of UNIXGRAD.
+Algorithm
+Unbounded
+Insensitive to...
+Rate of
+High
+name
+domain?
+d0/D
+β
+σ
+convergence
+probability?
+␐ βd2
+✓
+✓
+✓
+✓
+␑
+✓
+T 2 + σd0
+T + ˆσd0
+eO
+0
+√
+U-DOG (this work)
+T
+␐
+␑
+✗
+✓
+✓
+✓
+βD2
+✓
+T 2 + σD
+eO
+√
+T
+␐
+βD2
+␑
+✗
+✗
+✓
+✓
+T 2 + σD
+✗
+UNIXGRAD [30]
+O
+√
+T
+␐ βd2
+␑
+✓
+✗
+✓
+✓
+T 2 + σd0
+✗
+Cutkosky [14]
+eO
+0
+√
+T
+␐ βd2
+␑
+✓
+✗
+✗
+✗
+T 2 + σd0
+✓
+Lan [35]
+O
+0
+√
+T
+␐ βd2
+ˆLd0
+␑
+✓
+✓
+✓
+✓✗
+T + σd0
+✓ / ✗
+DOG [27] / CO [16]
+eO
+0
+√
+T +
+T
+Table 1: Comparison of U-DOG and prior work on β-smooth stochastic optimization with σ-sub-
+Gaussian noise. “Unbounded domain” indicates if the algorithm is defined over the whole Euclidean
+space or a bounded subspace. In the former case we express rates in terms of the initial distance to
+optimality d0 and in the latter case we use the domain diameter D. Under “Insensitive to...” we mark
+✗ if the suboptimality bound grows polynomially with error in the parameter, ✓ if it only affects
+logarithmic factors or low order terms, and ✓ if there is no dependence on the parameter at all. The
+marker ✓✗ indicates algorithms that require an upper bound ˆL on gradient norm, which may be much
+larger the the upper bound ˆσ on the noise. The notation eO (·) hides polylogarithmic factors.
+Finally, we modify the UNIXGRAD step size denominator to ensure the stability of the iterate se-
+quence. U-DOG only requires a loose upper bound ˆσ on σ and lower bound rϵ on D.1 As long as
+√
+ˆσ is loose by at most a
+T factor and rϵ is loose by any poly(T) factor, we obtain a near-optimal,
+high-probability rate of convergence; Table 1 states U-DOG’s guarantees and compares it to prior
+work. Moreover, U-DOG simultaneously enjoys a near-optimal, parameter-free rate of convergence
+for non-smooth problems.
+We conduct preliminary experiments with U-DOG as well as another algorithm, A-DOG,
+which combines ACCELEGRAD [36] and DoG. On convex optimization problems, both U-DOG
+and A-DOG often substantially improve over DOG, especially at large batch sizes, with A-DOG
+outperforming U-DOG, likely due to not requiring an extra-gradient computation at each step. On
+several problems, A-DOG matches the performance of carefully tuned SGD with Nesterov mo-
+mentum. On neural network optimization problems, however, we observe that both U-DOG and
+A-DOG do not consistently improve over DOG.
+1.1. Related work
+Non-smooth stochastic optimization.
+The majority of tuning-insensitive stochastic optimization
+methods are developed for online convex optimization. Online regret bounds immediately translate
+to suboptimality guarantees for non-smooth stochastic optimization using online-to-batch conver-
+sion [48, Section 3]. Proposed methods divide roughly into adaptive algorithms such as adap-
+tive SGD [22, 38], AdaGrad [21, 40] and variants [e.g., 33, 55, 58], and parameter-free methods
+[7, 15, 16, 28, 39, 41, 47, 49, 59]. Adaptive methods typically require no knowledge of the stochastic
+gradient bound but need to know the initial distance to optimality (or the domain diameter), while
+1. In fact, we only require local upper bounds of the form ˆσ(x) on the noise sub-Gaussianity.
+parameter-free methods are robust to uncertainty in the distance but require some (loose) bound on
+the stochastic gradient norms.
+Recent work [9, 27] develops parameter-free methods that hew closer to SGD and eschew
+online-to-batch conversion for high-probability guarantees in the stochastic setting; U-DOG con-
+tinues this line. In particular, it extends the core mechanism of DOG [27] wherein iterate movement
+serves as a proxy for the distance to optimality. D-Adaptation [17], DoWG [32], and Prodigy [42]
+use a similar mechanism, but only provide guarantees for the non-stochastic setting. Ensuring the
+validity of the mechanism (i.e., that iterates never move too far away from the optimum) is a key
+challenge in its analysis. This challenge becomes greater in the smooth setting, where selecting too
+small of a step size nullifies the benefit of acceleration. Much of our algorithmic and analytical
+innovation addresses this challenge.
+Non-stochastic smooth optimization.
+Without noise, Nesterov acceleration requires knowledge
+of the smoothness constant β but not the distance to optimality [44, 45]. The methods [30, 36]
+reverse this tradeoff, requiring the distance but not β. Line search techniques such as [6, 11] provide
+much stronger adaptivity, attaining the optimal gradient evaluation complexity up to an additive term
+that depends logarithmically on the uncertainty in β. However, line search can be challenging to
+employ efficiently in the stochastic setting as we can no longer accurately evaluate the function.
+Indeed, there are many works that analyze stochastic line search techniques [e.g., 50, 60] but none
+have obtained convergence guarantees close to that of Lan [35].
+Smooth stochastic optimization.
+Several adaptive and parameter-free methods [9, 16, 22, 27, 32]
+converge faster on smooth functions. However, they do not improve all the way to the optimal rate
+(see Table 1) due to a missing “momentum” component. Cutkosky [14] gives an improved online-
+to-batch conversion framework that endows adaptive SGD with momentum and accelerated rates
+in the smooth case, but requires a bound on the distance to optimality. Kavis et al. [30] propose
+UNIXGRAD, combining ideas from [14] with the mirror-prox/extragradient algorithm [19, 43] and
+online learning [38, 54] to obtain optimal rates assuming bounded domains of known diameter
+D and assuming that d0 is of the order of D. U-DOG modifies UNIXGRAD and removes both
+assumptions, yielding the first parameter-free accelerated method.

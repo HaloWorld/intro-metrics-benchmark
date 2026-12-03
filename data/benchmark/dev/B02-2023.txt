@@ -1,0 +1,71 @@
+INTRODUCTION
+The proliferation of bots has posed significant challenges to online
+social networks (OSNs). As OSNs have become an integral part
+of daily life, malicious bots in social media have become elevated
+threats to the general public. They have demonstrated their ca-
+pacity to disseminate disinformation while under the radar of bot
+detection efforts: evidence shows of their attempt in spamming
+propaganda during political events such as the 2016 US election
+and the “Brexit” referendum [18, 20]. Consequently, there has been
+a pressing demand for bot detection methods to counteract these
+malicious activities, only to be faced with social bots.
+Social bots are bots with the ability to emulate normal user
+behavior to a certain extent, resulting in their assimilation into
+the communities of benign users [17]. By infiltrating into the feed
+of benign users based on their legitimate appearance, social bots
+directly expose benign users to malicious posts (e.g. waver opinions
+with disinformation). Given the severity of social bots, many studies
+were conducted to understand social bot behavior [26, 32, 38] and
+propose detection methods of these automated entities [9, 12, 19]. In
+general, previous studies have predominantly focused on text-based
+platforms such as Facebook, Twitter, and Reddit, where textual
+content serves as the primary source of information.
+YouTube is an OSN for video content. As the OSN that accounts
+for 25% of global mobile traffic, it is the world’s largest video shar-
+ing platform [1]. YouTube is also harmed by its own variety of
+exploitative behavior from social bots. An example of a social bot is
+shown in Figure 1. These social bots are different from basic spam
+bots in that they operate by socializing and exposing themselves to
+benign users through comment interactions. Their comments are
+well-structured and relatable; these comments are on-topic with the
+video and garner likes and responses from benign users. But when
+examining the personal channel, users are enticed with sentences
+to external links that redirect them away from YouTube. These
+links have been examined to be scam sites that deceive users into
+entering their personal information as well as personal financial
+information (Section 4).
+In this work, we discover and analyze the social scam bots (SSBs)
+of YouTube. We propose a scanning method for SSBs utilizing
+YouTuBERT, our language model pretrained on YouTube comment
+data, and DBSCAN [15], and from these SSBs expose the scam
+campaigns that are behind these malicious entities. Our method of
+scanning for SSBs is efficient and minimizes channel profile visits
+by a crawler. From the collected SSBs and their scam campaigns,
+we conducted a comprehensive measurement study to grasp the
+impact of SSBs and characterize their features. We discover the
+advanced characteristics of SSBs in comparison to traditional spam
+bots, and evaluate YouTube’s mitigation attempts of these SSBs.
+Further case studies expose strategies of these scam campaigns to
+boost exposure and evade termination.
+Our contributions are as follows:
+• We are the first work to systematically measure the scale of
+social scam bots in YouTube and expose its potential threat
+to YouTube users.
+• We propose an effective process of distinguishing SSBs and
+discovering their scam campaign affiliations from comment
+data. Our work adheres to ethical considerations by reducing
+the number of visited YouTube channel profiles to 2.46% of
+total commenting users.
+• We propose YouTuBERT, a large language model (LLM) pre-
+trained on YouTube comments. When identifying bot can-
+didates, utilizing YouTuBERT embeddings show the most
+robust performance with 𝜖 values.
+• From our measurement study, we identify 72 existing scam
+campaigns, consisting of 1,134 SSBs and study their impact
+on YouTube. Furthermore, we report SSB behavior deduced
+from statistical evidence to help characterize their preference
+and assess the YouTube’s own mitigation efficacy.
+• We identified the strategies employed by SSBs, including self-
+engagement, a tactic that leverages the YouTube algorithm
+and volume of SSB for more visibility and exposure of the
+SSB comments.

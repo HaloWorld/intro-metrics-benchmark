@@ -1,0 +1,69 @@
+I. INTRODUCTION
+Efficiently transferring large amounts of data while en-
+suring quick response times is a significant challenge in
+control systems, Internet-of-Things (IoT), robotics, computer
+networks, etc. Messaging libraries enable the exchange of
+messages/packets between various software components, of-
+fering high throughput and low latency.
+Messaging libraries or frameworks typically use message
+queues to handle asynchronous communication, ensuring re-
+liable message transfer even when some components are
+temporarily unavailable. Additionally, most systems include a
+broker, an intermediary service that routes and distributes mes-
+sages between producers and consumers. Brokered systems
+usually offer features such as message persistence, guaranteed
+delivery, and built-in load balancing.
+Brokerless architectures eliminate the broker, removing the
+single point of failure and enabling publishers and subscribers
+to communicate directly, thus achieving higher performance
+in terms of latency [1] and bandwidth [2]. However, this
+shifts responsibilities for reliability, discovery, and routing to
+the application layer, which in turn offers greater flexibility
+by allowing developers to tailor these aspects precisely to
+their requirements. Moreover, brokerless libraries are typically
+lightweight, with a small memory footprint and minimal
+Andrei-Marian Dan
+Hitachi Energy Research
+Baden-D¨attwil, Switzerland
+dependencies, making them particularly suited for resource-
+constrained environments [3], [4]. Therefore, brokerless frame-
+works have emerged in various contexts, such as control and
+monitoring systems [4], IoT [5], and robotics [6]–[8].
+Several state-of-the-art studies focus on evaluating the
+performance of brokered systems [5], [9]–[12], considering
+performance metrics such as throughput, latency, CPU, and
+memory consumption. However, to the best of our knowl-
+edge, only a handful of works in the state-of-the-art include
+brokerless solutions in their analysis [1]–[3], and most of
+their results are outdated considering the rapidly evolving
+landscape of messaging systems. Therefore, new insights on
+the performance capabilities and limitations of brokerless
+messaging frameworks are necessary.
+In this work, we address the gap in the state-of-the-art
+by analyzing several brokerless libraries qualitatively and
+quantitatively. Specifically, this work makes the following
+contributions:
+1) A qualitative analysis of existing brokerless messaging
+libraries, focusing on licensing, ease of installation, doc-
+umentation, maintenance, and community support. Based
+on the qualitative analysis, we choose three libraries,
+namely ZeroMQ, NanoMsg, and NNG, for performance
+evaluations.
+2) An open-source benchmarking suite [13] to systemati-
+cally and fairly evaluate the performance of the three cho-
+sen libraries under different settings. The benchmarking
+suite can be easily extended to include other libraries.
+3) A thorough experimental evaluation to compare the per-
+formance of the chosen libraries, focusing on latency,
+throughput, jitter, CPU usage, and memory consumption.
+The results obtained show the trade-offs between the
+libraries in various scenarios, offering insights into their
+optimal use cases.
+The article is organized as follows. Section II outlines
+the general characteristics of messaging libraries. Section III
+presents a qualitative analysis of several brokerless messaging
+frameworks. Section IV describes our benchmarking suite,
+designed to fairly and systematically compare the performance
+of the selected libraries. Section V discusses the experimental
+results and the insights derived from them. Finally, Section VI
+reviews related work and Section VII concludes the article.

@@ -1,0 +1,52 @@
+I. INTRODUCTION
+Deep learning methods, renowned for their remarkable
+representation learning capabilities, have yielded promising
+outcomes in the realm of deep graph clustering [1]–[3],
+particularly within various practical graph-based application
+domains like anomaly detection, social network analysis, and
+community discovery, etc [4]–[7]. As a classical unsupervised
+task, graph clustering focuses on how to better classify the
+individual nodes in a graph into their corresponding clusters
+as much as possible without supervised signals.
+The effectiveness of deep graph clustering methods heavily
+relies on two critical factors: the optimization objective and
+the feature extraction technique [8], [9]. Particularly in un-
+supervised clustering scenarios, where the absence of label
+guidance poses a challenge, the design of a sophisticated
+objective function and an intricate feature extraction approach
+can significantly enhance clustering performance.
+During the early stages, deep clustering methods primarily
+focused on leveraging attribute information within the original
+feature space, leading to commendable performance in numer-
+ous cases [10], [11]. Recent research endeavors have exhibited
+a strong inclination towards extracting geometric structure
+information and integrating it with attribute information to fur-
+ther enhance clustering accuracy [12], [13]. However, although
+existing methods have successfully incorporated both types of
+information and achieved performance gains, these methods
+tend to rely on simplistic fusion techniques, neglecting deeper
+levels of crucial data mining [14]. Consequently, the reliability
+of prior clustering distributions obtained through pre-training
+various models remains insufficient.
+To tackle these challenges, we propose the CGCN method.
+The core concept behind this framework revolves around bol-
+stering the reliability of the pre-training’s a priori distribution.
+We introduce a contrastive learning module [15], [16] that fa-
+cilitates cross-referencing and cross-checking among different
+pre-training modules, maximizing the retention of vital shared
+information. Furthermore, we delve into deeper graph structure
+information, enabling the model to dynamically and adaptively
+adjust the degree of aggregating different order structure
+information during training. The primary contributions of this
+paper can be summarized as follows:
+(1) The introduction of a contrast learning mechanism
+fosters information interoperability among multiple modules
+during the pre-training process, thereby enhancing the relia-
+bility of the priori clustering distribution.
+(2) The module design encourages the model to flexibly ad-
+just the degree of information aggregation pertaining to various
+order structures, allowing for adaptive changes throughout the
+training process.
+(3) We validate the effectiveness of our approach through
+comprehensive experiments conducted on real-world graph
+datasets.

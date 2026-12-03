@@ -1,0 +1,68 @@
+Introduction
+Mindfulness is the practice of focused, nonjudgmental awareness
+of the present moment [37, 40]. Initially popularized in clinical
+settings through programs such as Mindfulness-Based Stress Re-
+duction (MBSR) [2], mindfulness shares similarities with meditation
+but emphasizes practical attention training. Research shows its ben-
+efits for mental health, including reduced anxiety and improved
+emotional regulation. Recently, virtual reality (VR) has expanded
+mindfulness-related applications [39, 56], offering immersive mind-
+fulness training for stress relief, workplace wellness, and thera-
+peutic interventions. For example, medical institutions use immer-
+sive simulated environments to assist patients in relaxation train-
+ing [23, 58]. Corporations and institutions implement VR-based
+programs as part of employee wellness initiatives, providing stress
+management solutions [28].
+Although mindfulness and meditation media often claim initial
+positive effects, their impact tends to diminish over time [12, 14, 34].
+This decline is largely due to psychological habituation: Users be-
+come accustomed to repetitive structured content, leading to re-
+duced engagement and weaker therapeutic outcomes. AI-Generated
+Content (AIGC) technology presents both opportunities [54] and
+challenges [10, 69]. AIGC-based techniques such as AI-generated
+music [36, 74], visuals [3, 75], and responsive dialogues [31] offer
+new ways to enhance personalization and sustain engagement.
+Despite these advancements, the psychological effects of immer-
+sive generative meditation environments remain underexplored. In
+particular, while previous research has focused on static VR medita-
+tion environments [32, 70], the potential of dynamically generated
+user-specific environments to improve meditation effectiveness has
+not been thoroughly investigated [44]. Furthermore, traditional
+methods of assessing cognitive and psychological outcomes, which
+rely primarily on behavioral data or self-reports, do not capture the
+complexity of the brain response to such experiences [57]. Based
+on extensive user research and identified demands, we introduce
+“MindfulVerse" – a prototype that uses generative AI for multi-
+modal content generation, offering immersive and personalized
+mindfulness meditation experiences with AI Agent.
+To evaluate the effectiveness of AI-generated personalized medi-
+tation in immersive VR, our study focuses on three key questions.
+First, our objective is to investigate how AI-generated and per-
+sonalized meditation content differentially activate meditation-
+related brain regions (RQ1). Second, we explore how four types
+of multimodal personalized meditation (image-based, music-based,
+guided-word-based, and integrated) differentially influence emo-
+tional responses (RQ2). In addition, we examine whether generative
+meditation experiences lead to significant differences in perceived
+immersion, engagement, and overall user satisfaction compared to
+static content, combining qualitative and quantitative measures to
+assess user experience in VR (RQ3).
+Oriented by research questions, the experimental design is struc-
+tured to explore the experiential impacts of AI-generated personal-
+ized meditation in immersive VR. Our experiment adopts a mixed
+research method with user study and employs functional near-
+infrared spectroscopy (fNIRS) to observe brain activation. To eval-
+uate the effectiveness of our approach in improving mindfulness
+reflection and emotional regulation, we conducted a user study with
+30 participants. Each participant is asked to rate each generation
+mode and provide justification for whether personalized integrated
+meditation meets their individual needs.
+Our contributions are as follows: (1) MindfulVerse is designed for
+generative meditation, located at the intersection of mindfulness
+practice and adaptive virtual experience design. (2) Our study com-
+pares multimodal generative mindfulness meditation with single-
+modal meditation methods and explores their unique differences in
+the brain activity of users. (3) Through systematic user evaluation,
+this work highlights the value of multimodal coherence in sup-
+porting presence perception and emotional resonance, providing
+practical information for the design of VR meditation systems.

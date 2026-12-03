@@ -1,0 +1,57 @@
+Introduction
+Today’s Internet is supported by large cloud providers that include Google, Amazon,
+and Microsoft. These providers support a wide variety of web services that operate at a
+large scale serving huge numbers of users scattered throughout the World. Nevertheless,
+this paradigm forces application providers to fully rely and trust on centralized cloud
+infrastructure that are susceptible to attacks [10,14] and dictate the terms of service with
+little to no competition. Moreover, in most application scenarios the control of user data
+is relinquished in some way to these operators, which is undesirable (and being targeted
+by legislation such as the European GDPR). To address this, and partially achieved
+by the increased popularity and use cases enabled by blockchain technologies [21, 29],
+the concept of Web3 [13] emerged. Web3 aims at decentralizing web technologies to
+improve user security and privacy as well as providing guaranteed ownership of content,
+through the use of existing novel peer-to-peer protocols [16,25].
+However, Web3 is still in its early stages and is yet to become competitive with
+modern cloud infrastructures, in terms of ﬂexibility, application development, security
+and privacy, and performance. This is due to the current Web3 main technology en-
+ablers: blockchain, that maintains and replicates the system state; libp2p [24], that is
+used to develop decentralized applications (dApps) and their support; and IPFS [2,27],
+that is used as an entry-point to most dApps, that are still restricted to the domains of
+content creation and sharing [8,22], decentralized ﬁnancing [28], decentralized commu-
+nication [3,6], among a few others. This is because, blockchain, although important for
+decentralization, also limits the amount of interactions applications can have, as these
+are mostly made through the blockchain. Furthermore, IPFS still has a large space for
+performance improvements, as recent studies show that searching for content in IPFS
+can take up to 2, 5 hours [4].
+Most of these technologies rely on peer-to-peer protocols that have been the subject
+of a large body of research in the past.
+However, most Web3 technology either are
+unaware of this research (such is the case for most blockchains that resort to ﬂood
+dissemination [7] instead of a more eﬃcient gossip dissemination [17] to disseminate
+mined blocks) or leverage it using similar conﬁgurations as described in the research,
+and sometimes experience performance issues (such is the case of the DHT in IPFS).
+However, it a non-trivial task to understand the causes for performance issues and how
+to mitigate them on a decentralized large-scale distribute system, as there is no single
+node that holds the entire view over the state of the system. Hence, it is paramount
+to devise techniques and to analyze data obtained from such systems to understand
+the current environment, workload, and system distribution, to then guide research and
+optimization for Web3 support [20].
+In this paper we present an in-depth analysis of the workload on IPFS. We have
+gathered two weeks worth of logs of one of the most popular IPFS gateways located
+in North America. These logs contained the (access) requests made from IPFS users
+across the World to large amounts of content stored in IPFS. We analyzed these logs
+and performed the same (valid) requests that were observed in the logs to fetch the
+information regarding the providers of the requested content. This allowed two things:
+ﬁrst to correlate which and how many providers provided which and how many requested
+content. Second, and through the use of the MaxMind [18] database that matches IP
+addresses to geo-location information, to ﬁnd the relation of the location of the origin
+of requests and location of providers of content to those requests. With this data, we
+analyzed the IPFS workload and found that most content is provided only by a few
+providers that are located on North America and Europe.
+The remainder of the paper is structured as follows: In Section 2 we provide a
+brief description of the IPFS network and how it operates. In Section 3 we detail our
+methodology to gather and analyze the data.
+In Section 4 we describe our results,
+providing insights on the workload of the IPFS network. In Section 5 we discuss related
+work. Finally, Section 6 concludes the paper with ﬁnal remarks and directions for future
+work.

@@ -1,0 +1,89 @@
+INTRODUCTION
+This paper answers the following quantitative research question in the affirmative:
+Can well-known machine learning approaches, other than neural networks, benefit from
+GPU acceleration, in the sense of running at least 2 orders of magnitude faster than
+comparable CPU implementations?
+What is the technical essence that allowed GPU acceleration of artificial neural networks (ANNs)?
+Simplifying a great deal, computer graphics algorithms often have the following characteristics:
+− Highly parallel.
+− Predictable data movement due to high spatial and temporal data locality.
+− Little to no conditional execution based on non-local data.
+Authors’ addresses: Mojtaba Valizadeh, Valizadeh.Mojtaba@gmail.com, University of Sussex, Brighton, UK; Martin Berger,
+contact@martinfriedrichberger.net, Montanarius Ltd, London, UK and Huawei R&D UK Ltd, London, UK and University
+of Sussex, Brighton, UK.
+Specialising processor architecture to such algorithms avoids the overhead of general purpose CPUs
+(e.g., branch prediction, complex cache hierarchies and out-of-order execution) [Dally et al. 2020;
+Hennessy and Patterson 2017] and leads to GPUs. Generalised matrix multiplication algorithms
+(GeMM) have similar advantages, which explains the popularity of GPUs in scientific computing.
+Training and inference of ANNs can also be reduced to GeMM, which we believe is why they can
+be accelerated on GPUs. As far as we are aware, few other well-known machine learning (ML)
+techniques are currently known to be accelerable on GPUs. Can we change this? In answer to this
+question, this paper considers precise and minimal regular expression inference (REI) from positive
+and negative examples of strings. REI, the most well-studied form of grammar inference [Wikipedia
+contributors 2022a], is one of the oldest approaches to ML [Angluin 1987; Gold 1967]. To the best
+of our knowledge, precise and minimal REI is an open problem for ANNs.
+Regular expressions are a constrained mechanism for succinct, finite specification of finite and
+infinite languages. While all finite languages are definable, regular expressions can only specify
+simple infinite languages. Regular expressions are one of the most widely used and well-known
+formalisms in computer science, and we assume that the reader is familiar with them. Here is an
+example of a regular expression
+10(0 + 1)∗
+which specifies the language of all strings with characters from {0, 1} that start with 10. We assume
+that regular expressions 𝑟 have a cost, written cost(𝑟). The exact nature of cost(·) will play a key
+role later, for now a naive understanding of cost, for example the length of 𝑟 as a string, is sufficient.
+It is often bothersome to write down regular expressions explicitly, so instead we’d like to program
+them “by example”: we give a set of positive and negative examples of strings, and get a suitable
+regular expression that accepts all positive examples and rejects all negative examples. For example
+Positive
+:
+10, 101, 100, 1010, 1011, 1000, 1001
+(1)
+Negative
+:
+𝜖, 0, 1, 00, 11, 010
+should, ideally, lead to the target expression 10(0 + 1)∗. Clearly this is a special case of supervised
+learning, and, like all supervised learning, is subject to subtle problems, including that there isn’t a
+unique way of generalising from a finite set of examples. The regular expression
+10(0∗ + 1∗)∗ + 1000
+and infinitely many others, correctly accept all positive examples and rejects all negative examples
+from (1). We want a canonical “natural” regular expression to be inferred from the example. But
+what does it mean to be canonical and natural? One might argue that the regular expression
+10 + 101 + 100 + 1010 + 1011 + 1000 + 1001
+(2)
+is both, natural and canonical, and indeed minimal in some sense (it accepts exactly the positive
+examples and rejects every other string). At the same time it is unlikely to be what the author
+of the examples had in mind. Instead, it, in the language of modern ML, overfits on the examples.
+The ever-present option to overfit shows that REI is trivial without additional constraints such
+as minimality. With regular expressions, overfitting is easy to avoid, an insight we adapt from
+[Feser et al. 2015], since we can request a minimum cost regular expression that meets all examples.
+We reject (2) as it is much bigger than 10(0 + 1)∗. Such minimisation can be seen as a form of
+regularisation, but there are multiple ways of measuring a regular expression’s cost, so minimality
+is always relative to a chosen cost measurement. We come back to this later.
+The core insight that lets us implement fast REI on a GPU is the following. First, instead of regular
+expressions, we search over regular languages, which are certain functions of type 𝑟 : Σ∗ →{0, 1},
+where Σ is the ambient alphabet (of arbitrary size), and 𝑟(𝑤) = 1 iff 𝑤 is in the language. Ignoring
+cost, two regular expressions are equal with respect to a pair of sets of positive and negative
+examples, 𝑃 and 𝑁, if their respective languages relate to the members of 𝑃 ∪ 𝑁 in the same way.
+Hence, during search, we can restrict our attention to functions (𝑃 ∪ 𝑁) →{0, 1}, but, in order to
+build up these functions in a compositional way that preserves cost-minimality, we instead search
+over a small generalisation:
+ic(𝑃 ∪ 𝑁) →{0, 1}
+Here ic(𝑆) is the infix-closure of a set (𝑤 is an infix, aka substring, of string 𝜎, if 𝜎 is of the form
+𝜎1𝑤𝜎2 for some strings 𝜎𝑖). Since computer memory is totally ordered, we can implement each
+such function as a bitvector. Since 𝑃 and 𝑁 do not change during each REI run, all bitvectors that
+arise during search have the same length, and collectively form a binary matrix in memory. This
+representation allows us to implement REI mostly using matrix operations with little data-dependent
+branching, predictable data movement and enables a great deal of parallelism.
+Contributions. In summary, our contributions are as follows:
+− A data parallel algorithm for precise and minimal REI from positive and negative examples
+that is based around succinct representation of data structures and trades off memory for
+speed, to minimise data movement and data-dependent branching. Most algorithmic choices
+work for general grammar inference, and are not specific to regular expressions.
+− Implementations of the algorithm on CPUs and GPUs.
+− A parameterised benchmark suite with examples that we believe are useful for evaluating
+the performance of REI, beyond the present paper.
+− Performance measurements of our implementations showing that both are faster than existing
+algorithms and that our GPU version is orders of magnitude faster than the CPU version. All
+measurements are available from [Valizadeh and Berger 2023].
+− A mathematical foundation for our algorithm based on the well-established theory of formal
+power series.

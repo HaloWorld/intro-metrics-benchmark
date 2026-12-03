@@ -1,0 +1,176 @@
+Introduction
+Energy harvesting is an environment-friendly technology that converts ambient energy in the
+environment such as sunlight, RF emission, and vibration into electricity [41, 38, 7, 33, 35,
+32, 48]. When being used to power small computing devices in the Internet of Things (IoT),
+it avoids a main problem in the deployment of IoT at scale, which is the need to frequently
+change batteries [12]. Due to this reason, energy harvesting has been increasingly used in
+real-world deployment of IoT devices [44, 26]. However, due to the weak and unstable nature
+of the energy source, it is often challenging for developers to manually optimize the software
+code running on these IoT devices, to deal with problems caused by mismatch between the
+intermittent power supply and the often unpredictable computation demand.
+1 Corresponding author
+© Yannan Li and Chao Wang;
+licensed under Creative Commons License CC-BY 4.0
+37th European Conference on Object-Oriented Programming (ECOOP 2023).
+Editors: Karim Ali and Guido Salvaneschi; Article No. 16; pp. 16:1–16:29
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+Online input
+Free energy
+available
+available
+Program P
+time
+saving
+Program P’
+time
+precomputation step
+online computation step
+Store coupons
+Load coupons
+non-volatile
+memory
+Figure 1 Using precomputation to reduce the energy needed by the (online) computation task.
+Consider an IoT device powered by electricity harvested from sunlight as an example.
+During the day time, there may be significantly more harvested electricity than the combined
+total of what can be stored in the supercapacitor of the device, and what can be consumed
+by the software code running on the device. During the night time, however, the electricity
+stored in the supercapacitor may be significantly less than what is needed by the software
+code running on the device. In this context, an important research question is whether the
+mismatch between supply and demand can be avoided, or at the very least mitigated by
+rewriting the original software in such a way that, while the functionality of the software
+remains the same, the overall energy efficiency is improved.
+Prior work [4, 5, 47] has
+demonstrated the feasibility of this approach, based on two observations made for typical
+energy-harvesting IoT devices.
+The first observation is that, since the software on an IoT device only runs from time
+to time, rather than continuously, the device may be idle when ambient energy in the
+environment is abundant (e.g., sunlight during the day time) and yet the supercapacitor
+used to store the harvested electricity is full. In such a case, the freely available energy in
+the environment cannot be utilized. The second observation is that, in such an IoT device,
+the most common computation tasks are collecting sensor data from time to time, and
+encrypting these sensor data before sending them to some remote servers, e.g., servers in
+the cloud. Thus, the most time-consuming and energy-consuming part of the computation
+is the execution of the secure communication protocol. While the sensor data may have
+to be collected just in time, a significant part of the secure communication protocol (e.g.,
+computing security tokens needed for encrypting the sensor data) may be executed ahead of
+time. This leads to the idea of leveraging the precomputation opportunities to utilize the
+freely-available ambient energy in the environment.
+Figure 1 illustrates how to optimize a computation task that must be executed during
+the night time, when ambient energy is not available. While the original program (P) has
+to execute the entire computation task during the night time using electricity stored in the
+supercapacitor, the optimized program (P ′) executes a significant part of the task during
+the day time, by harvesting the freely-available ambient energy that otherwise would have to
+be wasted due to the storage limit of the supercapacitor. In some sense, the precomputation
+performed during the day time transforms the solar energy to a digital form, called coupons,
+and stores them in the non-volatile memory of the IoT device. During the night time, these
+coupons are used to lower the energy cost of the remaining part of the computation task.
+Static Analysis
+Optimization
+Transformation
+Original
+MSP430
+Program
+Emulation
+Dependency
+Constraint
+Equivalence
+Analysis
+Solving
+Analysis
+Identifying
+Optimizing
+Refactoring
+LLVM
+LLVM
+preSet
+preSet
+Code
+Bitcode
+Bitcode
+Figure 2 The overall flow of our constraint based method for energy optimization.
+There are two main benefits. The first one is reduction in latency for the online computa-
+tion part, since a significant portion of the computation task has been completed ahead of
+time. The second one is increase in the number of computation tasks that can be completed
+by the device. As a concrete example, Suslowicz et al. [47] show that, for a popular secure
+communication protocol based on one-time pad (OTP) [45], using precomputed OTPs for
+sensor data encryption reduces the energy cost of the online computation to 5% of the
+original energy cost needed for AES-OFB. Since the energy used to precompute OTPs is
+free, the overall energy reduction is close to 18 times (18X). To understand what this means,
+consider an IoT device that must complete 20 tasks during the day time and 20 tasks during
+the night time, but the electricity stored in the supercapacitor is only enough to support
+the completion of 2 tasks during the night time. Without precomputation, the device may
+be able to complete 20 tasks during the day time and only 2 tasks during the night time.
+By leveraging the coupons precomputed during the day time, the same device is able to
+complete 20 tasks and 20 partial tasks during the day time and finish offthese 20 partial
+tasks during the night time.
+However, to obtain the aforementioned benefits of precomputation, the current state of
+the art [4, 5, 47] requires a domain expert to optimize the software code manually, which
+is not only labor intensive but also error prone. Furthermore, the domain expert must be
+familiar with both the functionality of the software code and the energy characteristics of
+the hardware platform. The domain expert must also consider all of the system requirements
+while making the trade-off between energy reduction and increase in storage cost. In addition,
+manual optimization does not respond well to frequent software updates in practice: if the
+original software code is updated due to a bug fix or a security patch, there will be no easy
+way to update the manually-optimized software code.
+To solve these problems, we propose a fully automated method for optimizing the energy
+efficiency of software running on energy-harvesting IoT devices. Toward this end, we must
+overcome three technical challenges. The first challenge is to identify the precomputation
+opportunities from the original software code automatically. The second challenge is to
+optimize the precomputation policy by exploiting the energy–storage trade-offand deciding
+which part of the computation task should be precomputed and which part of the computation
+task should be computed just in time. The third challenge is to automatically transform the
+software code to implement the energy optimization policy.
+Figure 2 shows the overall flow of our method, which builds upon the state-of-the-art
+LLVM compiler platform [29]. Given the original program, our method takes three steps
+to produce the optimized program. In the first step, our method conducts a static analysis
+of the original program to identify precomputation opportunities, which are captured by
+preSet – the set of instructions in the program that may be computed ahead of time. In the
+second step, our method computes an optimal subset of preSet based on a variety of system
+requirements, to minimize the energy cost while satisfying all requirements, including the
+storage limit of non-volatile memory used to save precomputation results. In the third step,
+our method leverages the LLVM compiler to generate the optimized program that has the
+ability to load the precomputation results from non-volatile memory and leverage them to
+speed up the just-in-time (online) computation part of the task. Finally, we evaluate the
+performance of the optimized programs on a popular hardware platform (MSP430 [24]) for
+energy-harvesting applications.
+At the center of our method is a constraint based technique for optimizing the precom-
+putation policy. The policy captures a solution to the complex optimization problem. The
+optimization problem is complex for several reasons. First, just because an instruction may
+be precomputed does not mean it is beneficial to precompute it, since precomputing does
+not always reduce energy cost; there is a trade-offbetween the cost of storing a precomputed
+coupon and the benefit of avoiding computing it directly. Second, decisions on which in-
+structions to precompute cannot be made in isolation, since many of these instructions are
+dependent on each other; the precomputation policy has to consider all of the intra- and
+inter-procedural control- and data-flow dependencies in the program. Third, the size of the
+non-volatile memory used to store the precomputed coupons may not grow monotonically
+with the number of precomputed instructions, and furthermore, not all intermediate compu-
+tation results in the program need to be stored as coupons in non-volatile memory. We will
+use concrete examples in Section 2 to illustrate these challenges and our proposed solution
+to overcome these challenges.
+To demonstrate the effectiveness of our method, we have implemented and evaluated it
+on a large number of benchmark programs. Our implementation builds upon the LLVM
+compiler [29] and the Z3 SMT solver [11]. Specifically, we use LLVM to parse the original
+software code (written in the C language), conduct static program analysis, and generate the
+optimized software code; we use Z3 to solve the constraint satisfiability problems formulated
+by our method. Our tool was evaluated on 26 benchmark programs, which are C programs
+implementing popular secure communication protocols for IoT devices; in total, they have
+31,113 lines of C code (LoC). The LoC of each program ranges from 339 to 1,572. Our target
+hardware platform is MSP430 [24], a family of ultra-low-power microcontroller units (MCUs)
+popular for energy-harvesting IoT applications.
+Our experimental results are promising. In terms of the efficiency of our method, the
+experimental evaluation shows that all of the benchmark programs can be optimized by our
+tool quickly, and the optimization time is always limited to a few seconds. In terms of the
+effectiveness of our method, the experimental evaluation shows that all of the optimized
+programs significantly outperform the original programs in terms of energy efficiency and
+latency. Specifically, reduction in the overall energy cost ranges from 2.3X to 36.7X.
+To summarize, this paper makes the following contributions:
+We propose a compiler based technique for automatically identifying precomputation
+opportunities in the software code using static analysis and then exploiting these oppor-
+tunities using a semantic-preserving program transformation.
+We formulate energy optimization as a constraint satisfiability problem and solve the
+problem using an off-the-shelf SMT solver; this approach is not only flexible but also
+efficient in minimizing the energy cost while satisfying a variety of system requirements.
+We implement the method using a state-of-the-art compiler (LLVM) and a popular
+hardware platform (MSP430) for energy-harvesting applications, and demonstrate the
+effectiveness on a large number of benchmark programs.

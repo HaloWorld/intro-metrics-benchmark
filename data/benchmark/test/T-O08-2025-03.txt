@@ -1,0 +1,109 @@
+Introduction
+When developing a short musical motif into a complete monophonic piece, com-
+posers can repeat the previous context, vary it slightly, or create something novel
+departing from the original motif. While composing, it is important to consider
+local coherence by ensuring that the next notes logically follow the previous
+ones, in addition to incorporating motivic variations throughout, for an overar-
+ching structure. Additionally, one may aim to produce new sections to establish
+global form. This is common practice in western European musical composition
+where people employ techniques like fragmentation, sequencing, retrograde, in-
+version, etc. to develop the musical idea [21]. However, blindly applying these
+rules without considering the preceding context could be musically nonsensical.
+Conversely, straying too far from the original motif can lead to a lack of cohesion
+and unity. Finally, in some genres, repeating themes too much can be perceived
+as monotonous by listeners, making it undesirable [4].
+Computationally replicating the compositional process of developing a motif
+into a structured piece has been researched for decades, but remains an open
+challenge today [3, 13]. Unlike storytelling with clear plot structures, the “lan-
+guage” of musical structure is more abstract and heavily relies on repeating ideas,
+varying them slightly, and expanding on them. This makes explicitly modelling
+and representing musical structure challenging.
+Some studies consider the musical structure to be implicitly learnt during
+the training process. Approaches such as those in [2, 11, 22, 34] include vari-
+ous enhancements to the model architecture. Data-based enhancements, where
+additional structural data annotations are provided to improve the model’s ex-
+plicit generalizability of structure, are also explored. For example, the Lookback
+RNN [26] encodes repeating patterns from 1 or 2 bars ago in the input to allow
+the RNN model to better identify repeating events in the generated melody.
+Similarly, the R-Transformer [10] is trained on a dataset of 5 types of motif
+repetitions with a multiple loss objective. On the other hand, representation-
+based enhancements build on the idea that compact sequences would allow the
+model to see the complete musical work during training, enabling it to learn
+longer structural dependencies over the entire piece’s duration [9,12]. Increasing
+the model’s context window to fit much larger sequences is yet another way to
+expose the complete piece to the model [6,33]. Although these models show im-
+provement over the baselines, they lack flexibility and control as their structure
+is automatically learnt.
+Another class of models draws inspiration from the hierarchical nature of
+musical elements such as notes, chords, bars, phrases, and sections [8,28,35,36].
+These models use this inherent hierarchy by employing specialized networks
+operating at various scales to generate music. However, the window sizes across
+the hierarchical tiers of the neural network are fixed during training and may
+not match the varying hierarchy in music structure across pieces and genres.
+Pre-training methods have also been explored recently with models such as
+MelodyGLM [32], which introduces a multi-task pre-training framework tailored
+for melodies and a fine-tuning application for melody continuation and infilling
+tasks. Similarly, MuPT [19] explores the application of large language models to
+the pre-training of melodies encoded with a novel multi-track ABC notation. Re-
+cently, MelodyT5 [30] uses the T5 transformer architecture [20] for pre-training
+with multiple objectives on a large and diverse corpus of symbolic music data.
+The model was evaluated on various tasks including melody generation.
+More recently, a new research area within deep learning called “sub-task de-
+composition” has emerged [3]. This approach breaks down the music generation
+process into smaller, more manageable steps (typically two). The first step aims
+to learn structural information from the training data, which is then used to
+guide the generation in the second step. Several studies have utilized this frame-
+work to generate melodies [16,25,29,31,37]. Among them, MeloForm [16] offers
+user controllability but is dependent on harmony as it is as an integral part of the
+neural model’s refinement and is therefore not suitable for monophonic melody
+datasets like the folk songs used in the work presented here.
+While our framework consists of three distinct models – a phrase genera-
+tor, a phrase refiner, and a phrase selector, our approach differs slightly from
+existing sub-task decomposition works. Rather than having one stage aimed at
+learning structure and another at generating melodies conditioned on it, our
+three models are trained independently but used together during generation.
+Our motivation stems from the observation that transformers can generate lo-
+cally coherent melodies over short time periods. However, in their pursuit of local
+coherence, they can sometimes make overly safe choices due to the exposure bias
+of the student-teacher training setup [1], leading to an unstable structure over
+durations longer than 2-3 minutes. Once stuck in a repetitive loop or after de-
+viating too much from the motif, we have found that they lack the ability to
+correct themselves for generation of the entire piece. This issue with vanilla au-
+toregressive transformer models may be more pronounced when they are trained
+on short melodies, such as those found in folk songs, but are required to generate
+longer sequences during inference, where they tend to struggle with maintaining
+structural coherence and consistent motivic development. This limitation sug-
+gests a need for approaches that allow music composers or arrangers to extend
+a motif into well-structured, longer sequences, an essential aspect of musical
+development that can often exceed the scope of a model’s training data.
+We propose Yin-Yang, a transformer-based framework for developing motifs
+with long-term structure and controllability. Our framework employs a phrase
+corruption and refinement training strategy using melodic and rhythmic trans-
+formations inspired by music composition theory, producing variations of the
+motif. As seen in our proposed approach in Section 2, highly similar motivic
+variations allow the phrase generator to adhere to the original motif, while lower
+similarity variations enable the creation of new sections. Our neural framework
+incorporates musical domain knowledge into the phrase transformation process,
+promoting versatility while making the generated structure semi-interpretable.
+Our framework offers several advantages over baseline models:
+1. It allows for coherent generation of melodies with long-term structure that
+spans much longer durations than the average length of the training data.
+2. It offers users controllability of the structure, enabling them to create new
+sections based on previous ones while choosing the number of phrases per
+section. Additionally, users can specify the type of developmental transfor-
+mations, such as augmentation, fragmentation, retrograde, inversion, etc.,
+before the actual generation, or optionally let the system choose.
+3. Our phrase selector model chooses the most suitable phrase from a pool of
+options, ensuring that it fits the musical context or the previous phrase. This
+helps maintain consistency and homogeneity within each section.
+4. As our models generate music phrase by phrase and the refiner is provided
+with a symbolic transformation of the previous phrase, we know exactly
+which phrase was transformed and how, before being refined. This allows our
+model to produce semi-interpretable phrases, making it easier to analyze the
+melodic structure. We refer to the generated structure as “semi-interpretable”
+since the neural network itself is still a black box.
+We also propose a new objective evaluation metric that measures whether a
+phrase was derived from the motif, indicating how smooth (cf. [5]) the motivic
+development is. We demonstrate the effectiveness of this metric alongside the
+Vendi score [7] from the machine learning literature, which can quantify the
+diversity of the generated outputs.

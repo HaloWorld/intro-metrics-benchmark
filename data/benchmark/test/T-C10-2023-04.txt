@@ -1,0 +1,143 @@
+Introduction
+1.1
+CryptoNote Transactions
+Coins in CryptoNote blockchains are associated with stealth addresses, which are also called
+one-time addresses or transaction outputs [21]. We will use the term output for brevity. Each
+output is uniquely identified by a public key, which is a point on an elliptic curve. To spend
+from an output, the spender needs to know the corresponding secret key.
+In a transaction, the spender creates a ring of outputs which is a set containing the
+output being spent and some other outputs sampled from the CryptoNote blockchain (these
+are called decoy outputs or mixins). The spender generates a linkable ring signature [9]
+© Saravanan Vijayakumaran;
+licensed under Creative Commons License CC-BY 4.0
+5th Conference on Advances in Financial Technologies (AFT 2023).
+Editors: Joseph Bonneau and S. Matthew Weinberg; Article No. 28; pp. 28:1–28:22
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+over the ring of outputs using the secret key of the output being spent. This signature only
+reveals that the signer knows the secret key corresponding to one of the ring outputs, without
+revealing the identity of the actual output being spent.
+To prevent double spending from an output, the linkable ring signature reveals the key
+image of the output being spent. The key image of an output is a collision-resistant one-way
+function of the secret key. For example, in Monero the public key associated with an output
+is given by P = xG where G is the base point of an elliptic curve group and x is the secret
+key. The key image I of the output associated with P is given by xHp(P), where Hp(·) is
+a cryptographic hash function that maps its input to a point on the elliptic curve. In the
+rest of this paper, when we speak of the key image of an output we mean the result of the
+one-way function applied to the secret key associated with the output.
+If the owner of the output corresponding to P tries to spend the coins associated with
+it more than once, then the key image I would appear again in the second transaction,
+identifying it as a double spending transaction. Such transactions will be rejected by miners,
+as blocks including them would be considered invalid by the network. In this sense, the key
+image acts as a nullifier of an output, ensuring that it is spent only once.
+1.2
+CryptoNote Transaction Graphs
+Consider a CryptoNote transaction which spends from two existing outputs and creates three
+new outputs as illustrated in Figure 1. The new outputs are denoted by T1, T2, T3. The
+transaction has two rings of outputs of size five each, (P1, P2, . . . , P5) and (Q1, Q2, . . . , Q5).
+Exactly one output from each ring is being spent in the transaction. The key images I1 and
+I2 of the outputs being spent are revealed in the transaction. Note that the two rings can
+have common outputs.
+For the purpose of illustration, suppose that the two rings have two outputs in common.
+Let Q1 = P4 and Q2 = P5. The relationship between the ring outputs and the key images
+in this transaction can be represented by the bipartite graph in Figure 2. The union of the
+two ring output sets forms one vertex class and the two key images form the other vertex
+class. An edge between an output and a key image indicates that the latter could be the
+true key image of that output. Note that the new outputs T1, T2, T3 play no role in the
+construction of the bipartite graph. We will refer to such output/key image bipartite graphs
+as transaction graphs.
+As each key image must have been generated from a unique output, any pair of edges
+(Pi, I1) and (Qj, I2) such that Pi̸ = Qj is a plausible candidate for the true relationship
+between the outputs and key images. A matching on a graph is a subset of the edges such
+Ring for first spending output
+First new
+Key image of first
+output
+spending output
+P1 P2 P3 P4 P5
+I1
+T1
+Second new
+output
+Ring for second spending output
+Key image of second
+spending output
+T2
+Q1 Q2 Q3 Q4 Q5
+I2
+Third new
+output
+T3
+Figure 1 A CryptoNote transaction with two inputs and three outputs.
+P2
+P3
+I1
+Q1 = P4
+Q2 = P5
+Q3
+I2
+Q4
+Q5
+Figure 2 Transaction graph corresponding to the transaction in Figure 1.
+that no two edges in the subset share a vertex (see Section 5.2 for a precise definition). The
+pair of edges (Pi, I1) and (Qj, I2) with Pi̸ = Qj is a matching on the graph in Figure 2. In
+fact, it is a matching of maximum size as any three edges in this graph would have two which
+meet in either I1 or I2.
+Let us now consider a similar bipartite graph induced by the set of all transactions which
+have appeared up to the block having height h. The key image vertex class Kh in this graph
+is the set of all key images which have appeared on the blockchain up to block height h.
+The output vertex class Oh is the set of all outputs which have appeared in at least one
+transaction ring in the blocks up to height h. Note that Oh is not the set of all outputs
+which have appeared on the blockchain in blocks up to height h. We represent the edge
+set of the transaction graph induced by the CryptoNote transaction rings as a subset E of
+Oh × Kh. For P ∈Oh and I ∈Kh, the edge (P, I) belongs to E if the output P appeared in
+the transaction ring used to create I (via the linkable ring signature).
+Since each key image I ∈Kh is generated from a unique output P ∈Oh, we have
+|Kh| ≤|Oh|. In a bipartite graph with vertex classes of cardinality m and n, the size of
+a maximum matching can be at most min(m, n). Since the edges corresponding to the
+true association between outputs and key images form a matching of size |Kh|, the induced
+bipartite graph always has a maximum matching. In fact, we have the following principle
+which has been discussed by Monero Research Lab researchers [6] and others [25, 26].
+▶ Observation 1. Any maximum matching on a CryptoNote transaction graph is a plausible
+candidate for the ground truth, i.e. the true association between outputs and key images.
+1.3
+Tracing CryptoNote Transactions
+While a single linkable ring signature over a ring of public keys guarantees signer anonymity
+against computationally bounded adversaries [9], CryptoNote blockchains typically have
+signatures created using overlapping rings which can reveal the identity of the signing key.
+In this context, the signing key is the public key corresponding to the secret key which was
+used to generate the linkable ring signature.
+▶ Definition 2. A CryptoNote transaction ring is said to be traceable if the true signing
+key is correctly identified.
+To illustrate how CryptoNote transaction rings can be traced, consider three CryptoNote
+transaction rings having ring members {P1}, {P1, P2}, and {P1, P2, P3, P4} respectively.
+Let I1, I2, I3 be the distinct key images created from these three transaction rings. The
+corresponding CryptoNote transaction graph is shown in Figure 3.
+P2
+I2
+P3
+I3
+P4
+Figure 3 Transaction graph corresponding to three CryptoNote transactions.
+(a) The first transaction ring has only one member and is therefore trivially traceable. The
+key P1 must be the signing key. Such transactions are called zero-mixin transactions.
+(b) In isolation, either P1 or P2 could have been the signing key in the second transaction
+ring. But once P1 has been identified as the signing key in the first transaction, we
+know that I1 is the key image corresponding to P1. Since the signing key in the second
+transaction ring has key image I2̸ = I1, it must be equal to P2.
+(c) Similarly, we can eliminate P1 and P2 from the set of possible signing keys of the third
+transaction ring. Any one of the remaining two ring members, P3 and P4, can the true
+signing key of this ring. There is not enough information to conclusively identify one of
+them as the true signing key.
+In this example, the first two transaction rings are traceable and the third one is not. But
+the effective mixin size of the third transaction ring was reduced from 3 to 1. So the presence
+of traceable rings can affect the privacy of other untraceable rings.
+1.4
+Paper Organization
+We present related work in Section 2 followed by a summary of our contributions in Section 3.
+The closed set attack and the clustering algorithm for approximating it are described in
+Section 4. In Section 5, we describe the Dulmage-Mendelsohn (DM) decomposition. In
+Section 6, we show that the DM decomposition finds all possible closed sets in a CryptoNote
+transaction graph. In Section 7, we describe the empirical results obtained by applying the
+DM decomposition to the Monero transaction graph with and without information from
+hard forks. Section 8 concludes the paper.

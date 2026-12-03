@@ -1,0 +1,103 @@
+INTRODUCTION
+Deep learning has seen remarkable success over the last
+decade, yet its practical applicability, especially in safety-
+critical areas is limited by unreliable, overconfident predic-
+tions [Abdar et al., 2021]. This has motivated the devel-
+opment of methods to quantify uncertainty in model pre-
+dictions, including stochastic [Blundell et al., 2015, Gal
+and Ghahramani, 2016], deterministic [Van Amersfoort
+et al., 2020, Mukhoti et al., 2023, Venkataramanan et al.,
+2023a], evidential [Sensoy et al., 2018], and post-hoc ap-
+proaches [Corbiere et al., 2021], with the aim to produce
+calibrated confidence values that better reflect the model’s
+actual performance [Guo et al., 2017]. While these meth-
+ods have shown strong performance in tasks involving data
+from a single modality, they often struggle in multi-modal
+settings, such as vision language models (VLMs), where
+inputs come from different domains, such as images and
+text [Jung et al., 2022]. The challenge arises because these
+single-modal approaches fail to capture the uncertainties
+that emerge from interactions between the different modali-
+ties.
+VLMs typically encode images and their corresponding text
+descriptions into vector representations within a joint em-
+bedding space. While combining modalities enriches seman-
+tics and boosts performance on various tasks [Zhang et al.,
+2024], it also introduces additional uncertainties. Beyond
+the inherent uncertainty of each modality, there is an uncer-
+tainty due to the ambiguous relationships between images
+and text. This is illustrated in Figure 1, where each image
+can correspond to multiple text descriptions, and each text
+description can be associated with multiple images. Deter-
+ministic embeddings from VLMs often fail to capture these
+uncertainties, motivating the development of probabilistic
+embeddings [Ji et al., 2023, Chun et al., 2021, Chun, 2023].
+Probabilistic embeddings represent a distribution, thereby
+capturing a range of possible representations for ambiguous
+or uncertain data. Typically, the embeddings are modeled
+as Gaussian distributions, and deep neural networks are
+trained to maximize their likelihood, learning the distribu-
+tion parameters. However, these methods require training
+the VLMs from scratch, which requires large-scale datasets,
+and does not effectively leverage the strong multi-modal
+representations already provided by the pre-trained large-
+scale VLMs [Radford et al., 2021, Li et al., 2022b, Singh
+et al., 2022].
+In this work, we introduce GroVE, a method to generate
+Figure 1: Illustration of uncertainty arising from multiple
+correspondences between image and text descriptions. De-
+terministic embeddings represent the instances as fixed
+points. In contrast, probabilistic embeddings capture un-
+certainty by modeling text and images as distributions, al-
+lowing for multiple reasonable matches.
+probabilistic embeddings for VLMs in a post-hoc man-
+ner that builds on Gaussian Process Latent Variable Model
+(GPLVM) [Lawrence, 2003]. GroVE stands for Gaussian
+Process for Probabilistic VLM Embeddings. A GPLVM
+models the relationship between a low-dimensional latent
+space and a high-dimensional observational space using
+Gaussian Processes (GPs). Traditionally, the latent space is
+used for dimensionality reduction [Lawrence, 2003, Lalc-
+hand et al., 2022], and less commonly for more task-specific
+applications, such as classification [Eleftheriadis et al.,
+2014] and cross-modal retrieval [Song et al., 2017]. In our
+approach, we adopt an extension of the GPLVM frame-
+work to a multi-modal context, and show that it provides a
+principled approach for obtaining probabilistic image and
+text embeddings from the deterministic embeddings of the
+large-scale frozen VLMs. To achieve this, we learn a joint
+low-dimensional latent space, where each pair of image
+and text embeddings derived from a VLM is represented
+as a single unified point. The mapping between the latent
+space and the observed VLM embeddings is established
+through two GPs: one for image embeddings and one for
+text embeddings. Our training objective consists of an em-
+bedding reconstruction loss to learn this mapping, and a
+cross-modal alignment that regularizes the latent space to
+preserve the semantic structure of the data. Once the latent
+space is learned, the trained GP models are used to obtain
+probabilistic embeddings for images and texts.
+We evaluate GroVE for uncertainty calibration in cross-
+modal retrieval using CLIP [Radford et al., 2021] and
+BLIP [Li et al., 2022b] on the following standard bench-
+marks: common objects datasets MS-COCO [Chen et al.,
+2015] and Flickr30k[Young et al., 2014], as well as fine-
+grained datasets CUB-200-2011 [Wah et al., 2011] and
+Oxford Flowers 102 [Nilsback and Zisserman, 2008]. We
+further demonstrate the applicability of our approach in an
+active learning setting. We also evaluate its ability to provide
+calibrated uncertainty estimates in visual question answer-
+ing (VQA) using the VQA 2.0 dataset [Goyal et al., 2017].
+Our results show that GroVE effectively learns probabilistic
+embeddings that provide calibrated uncertainty estimates.
+The contributions are summarized as follows: i) We
+propose GroVE, which extends GPLVM and provides
+a principled approach to obtain probabilistic VLM em-
+beddings for both images and text. ii) We show that
+GroVE produces calibrated uncertainty estimates for cross-
+modal retrieval and VQA, and demonstrate its practi-
+cal utility in active learning. iii) We design GroVE to
+work in a post-hoc manner on frozen VLMs, avoiding
+the need for retraining large-scale models from scratch.
+Code is available: https://github.com/cvjena/
+GroVE-Probabilistic_VLM_embeddings.git

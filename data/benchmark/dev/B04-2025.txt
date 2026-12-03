@@ -1,0 +1,112 @@
+I. INTRODUCTION
+Large Language Models (LLMs) have revolutionized soft-
+ware development by enabling automated code generation [1]–
+[3]. In recent years, we have witnessed the emergence of LLMs
+specifically tailored for code generation, including open-source
+models such as CodeLlama [4] and proprietary models like
+GPT-4 [5]. These models have demonstrated the ability to gen-
+erate code across multiple programming languages, including
+Python, Java, and C/C++ [6], showcasing their potential to
+assist developers in various tasks [7], [8].
+While LLMs show promising results in code generation,
+their generated code, similar to human-written code, exhibit
+various quality issues [8], [9], which can impede their smooth
+integration into production environments. For instance, LLM-
+generated code has shown to suffer from redundancies, unnec-
+essary computations, and suboptimal implementations [10], re-
+sulting in increased execution time, higher memory consump-
+tion, maintainability challenges, and import errors [11], [12].
+‡Work done while at Polytechnique Montr´eal.
+Previous studies have also shown that LLMs may generate
+incorrect logic, misinterpret task requirements, and struggle
+to handle corner cases, leading to reliability issues [13].
+Even when functionally correct, LLM-generated code can
+face quality issues [14]. It may be difficult to maintain [11],
+unnecessarily complex [10], prone to security vulnerabilities,
+and require manual intervention before deployment. These
+issues pose significant risks to software quality, particularly
+for developers adopting LLMs in real-world settings [15].
+While prior research has examined specific quality aspects,
+such as correctness, security, and maintainability in LLM-
+generated code [14], [16], [17], inefficiencies as a broader
+concept remain largely unexplored. Existing studies focus only
+on buggy-generated code [13], [14] to categorize bugs and
+identify root causes. However, this narrow focus overlooks
+a critical issue: even functionally correct code can exhibit
+inefficiencies that degrade software quality, such as perfor-
+mance bottlenecks [10], limiting real-world adoption of LLM-
+generated code.
+In this study, we aim to bridge this gap by identifying,
+categorizing, and analyzing overall inefficiency patterns, re-
+gardless of correctness, in LLM-generated code from three
+leading open-source LLMs for code generation. In this work,
+we define inefficiencies as any issues in LLM-generated code
+that degrade its quality, hinder integration into larger systems,
+or even affect functionality in isolation. Understanding ineffi-
+ciencies guides the development of more efficient LLMs and
+helps practitioners and researchers improve LLM-generated
+code. Our investigation is guided by the following Research
+Questions (RQs):
+• RQ1 What inefficiency patterns occur in LLM-generated
+code?
+• RQ2 How relevant are these inefficiencies to software
+practitioners and researchers?
+We conduct our study using HumanEval+ a widely used
+benchmark for code generation composed of 164 human-
+crafted Python tasks [6]. We selected three leading open-
+source LLM models -CodeLlama, DeepSeek-Coder, and
+CodeGemma- to generate code for the different tasks, resulting
+in 492 generated code snippets. To evaluate the quality and
+requirements conformity of the LLM-generated Python code,
+we employed the higher-capacity GPT-4o-mini model as a
+judge. The judgments provided initial guidelines for our man-
+ual exploratory and qualitative analysis to identify inefficiency
+patterns in LLM-generated code. We adopted open coding [18]
+to iteratively derive categories of inefficiencies. Our study
+results in a taxonomy spanning five categories: General Logic,
+Performance, Readability, Maintainability, and Errors, com-
+prising 19 subcategories. We validate this taxonomy through
+a survey with 58 software practitioners and researchers who
+use LLMs for coding assistance.
+Our findings indicate that 33.54% of the studied sample ex-
+hibited multiple inefficiencies, indicating that inefficiencies in
+LLM-generated code are diverse and interconnected. General
+Logic and Performance inefficiencies are the most frequent
+and often co-occurring with Maintainability, and Readability
+inefficiencies. This co-occurrence suggests that limitations in
+LLMs’ ability to generate correct and efficient code contribute
+to broader inefficiencies affecting code quality. The surveyed
+participants largely validated the relevance and prevalence of
+identified inefficiencies, confirming that it is aligned with real-
+world inefficiencies in LLM-generated code regardless of the
+model used. Additionally, while participants acknowledged
+these inefficiencies, they emphasized that in practice, they
+prioritize correctness over other code aspects. Our findings
+highlight a critical gap in LLMs’ capability to generate correct,
+optimized, and high-quality code.
+For LLM developers, our taxonomy offers insights into ex-
+isting inefficiencies of LLM-generated code. This knowledge
+can inform future targeted LLMs code generation improve-
+ment directions. For researchers, our categorization provides
+a structured foundation for further studies on inefficiencies
+in LLM-generated code. Additionally, our findings can sup-
+port the development of automated detection techniques and
+refactoring tools targeting these inefficiencies to enhance code
+quality as LLM-generated code becomes increasingly adopted
+in production systems. To summarize, this paper makes the
+following contributions:
+• We study inefficiencies observed in LLM-generated
+Python code and their prevalence.
+• We propose a taxonomy of inefficiencies in LLM-
+generated Python code based on their characteristics.
+• We validate our findings using an online survey and
+provide insights for researchers and practitioners.
+• We make our data and results publicly available in our
+replication package [19].
+The rest of the paper is organized as follows: In Section II,
+we present the background. Next, we detail the methodology
+used to construct and validate the taxonomy of inefficiencies
+in Section III. In Section IV, we report our empirical findings,
+presenting our taxonomy. Then, we discuss related work and
+threats to the validity of our results in Section V and VI,
+respectively. Finally, Section VII concludes the paper.

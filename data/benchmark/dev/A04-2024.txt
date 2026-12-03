@@ -1,0 +1,147 @@
+Introduction
+Generative large language models (LLMs) have garnered
+significant attention for their remarkable capabilities in so-
+phisticated natural language processing tasks [6, 51, 58],
+especially in areas such as creative writing and advanced
+code generation. These models, widely deployed in data cen-
+ters equipped with high-end and expensive server-grade
+GPUs, have significantly influenced our daily lives and work
+practices. Meanwhile, there is an emerging trend of running
+LLMs on more accessible local platforms [10, 56], particu-
+larly personal computers (PCs) with consumer-grade GPUs.
+This evolution is driven by the need for enhanced data pri-
+vacy [32], model customization [29], and reduced inference
+costs [51]. In contrast to data-center deployments, which
+prioritize high throughput [23, 43, 57], local deployments
+focus on low latency in processing small batches.
+Nonetheless, deploying LLMs on consumer-grade GPUs
+presents significant challenges due to their substantial
+memory requirements. LLMs, functioning as autoregressive
+Transformers, sequentially generate text token-by-token,
+each needing to access the entire model containing hundreds
+of billions of parameters. Therefore, the inference process is
+fundamentally constrained by the GPU’s memory capacity.
+This limitation is particularly acute in local deployments
+where the processing of individual requests (often one at a
+time) [7] leaves minimal opportunity for parallel processing.
+Compression techniques like quantization [15, 55] and
+pruning [30] can reduce the model size. However, even
+deeply compressed models remain too large for consumer-
+grade GPUs. For instance, an OPT-66B model with 4-bit pre-
+cision demands approximately 40GB of memory just to load
+its parameters [27], exceeding the capacity of even high-end
+GPUs like the NVIDIA RTX 4090.
+Model offloading is another approach that partitions the
+model between GPU and CPU at the Transformer layer
+level [4, 17, 43]. State-of-the-art systems like llama.cpp [17]
+distribute layers between CPU and GPU memories, lever-
+aging both for inference, thus reducing the GPU resources
+required. However, this method is hindered by the slow PCIe
+interconnect and the CPUs’ limited computational capabili-
+ties, resulting in high inference latency.
+In this paper, we argue that the key reason for memory
+issues in LLM inference is the locality mismatch between
+hardware architecture and the characteristics of LLM in-
+ference. Current hardware architectures are designed with
+a memory hierarchy optimized for data locality. Ideally, a
+small, frequently accessed working set should be stored in
+the GPU, which offers higher memory bandwidth but limited
+capacity. In contrast, larger, less frequently accessed data are
+better suited for CPUs, which provide more extensive mem-
+ory capacity but lower bandwidth. Nevertheless, each LLM
+inference iteration requires accessing the entire set of model
+parameters whose total size is too large for a single GPU,
+thus showing no locality at all and thus impeding efficient
+locality exploitation.
+Recent works have identified activation sparsity in LLM
+inference [28, 34, 61]. During each inference iteration, only
+a limited number of neurons1 are activated, significantly
+influencing token outputs. These sparse activations, which
+can be accurately predicted at runtime, allow for accelerated
+inference by computing only the activated neurons. However,
+the set of activated neurons varies across inputs and can only
+be determined at runtime, necessitating the entire model to
+be loaded into GPU memory. This requirement limits the
+approach’s applicability in local deployment scenarios with
+constrained GPU VRAM.
+Fortunately, we have observed that neuron activation in
+an LLM follows a skewed power-law distribution across
+numerous inference processes: a small subset of neurons
+consistently contribute to the majority of activations (over
+80%) across various inputs (hot-activated), while the majority
+are involved in the remaining activations, which are deter-
+mined based on the inputs at runtime (cold-activated). This
+observation suggests an inherent locality in LLMs with high
+activation sparsity, which could be leveraged to address the
+aforementioned locality mismatch.
+Building on this locality insight, we introduce PowerIn-
+fer, an efficient LLM inference system optimized for local
+deployments using a single consumer-grade GPU. The key
+idea of PowerInfer is to exploit the locality in LLM infer-
+ence by assigning the minor hot neurons to the GPU, while
+cold neurons, which constitute the majority, are managed
+by the CPU. Specifically, PowerInfer exploits the locality in
+LLM inference through a two-step process: (1) PowerInfer
+preselects hot and cold neurons based on their statistical
+activation frequency, preloading them onto the GPU and
+CPU, respectively, during an offline phase. (2) At runtime, it
+employs online predictors to identify which neurons (both
+hot and cold) are likely to be activated for each specific input.
+This approach allows the GPU and CPU to independently
+process their respective sets of activated neurons, thereby
+minimizing the need for costly PCIe data transfers.
+However, there are significant challenges that complicate
+the design of PowerInfer. First, the online predictors, which
+are essential for identifying active neurons in LLM layers
+and are typically situated on the GPU, occupy a considerable
+amount of GPU memory. This memory could otherwise be
+used for the LLM. To address this, PowerInfer introduces
+an adaptive method for constructing smaller predictors for
+layers with higher activation sparsity and skewness. This
+1This paper defines a neuron as a specific row/column in a weight matrix.
+iterative process reduces the size of the predictors while
+maintaining their accuracy, thus freeing up GPU memory
+for LLM inferences.
+Second, leveraging LLM sparsity requires the use of sparse
+operators. Conventional libraries like cuSPARSE [37] are not
+optimal due to their general-purpose design, which includes
+tracking each non-zero element and converting dense ma-
+trices into sparse formats [54, 63]. In contrast, PowerInfer
+designs neuron-aware sparse operators that directly interact
+with individual neurons, thereby bypassing operations on en-
+tire matrices. This approach enables efficient matrix-vector
+multiplication at the neuron level and removes the need for
+specific sparse format conversions.
+Lastly, the optimal placement of activated neurons be-
+tween the GPU and CPU in PowerInfer is a complex task.
+It involves evaluating each neuron’s activation rate, intra-
+layer communication, and available hardware resources like
+GPU memory sizes. To effectively manage this, PowerInfer
+utilizes an offline phase to generate a neuron placement pol-
+icy. This policy uses a metric that measures each neuron’s
+impact on LLM inference outcomes and is framed as an in-
+teger linear programming problem. The policy formulation
+considers factors such as neuron activation frequencies and
+the bandwidth hierarchy of CPU and GPU architectures.
+The online inference engine of PowerInfer was imple-
+mented by extending llama.cpp with an additional 4,200
+lines of C++ and CUDA code. Its offline component, com-
+prising a profiler and a solver, builds upon the transformers
+framework [53] with approximately 400 lines of Python code.
+PowerInfer is compatible with various popular LLM families,
+including OPT (7B-175B), LLaMA2 (7B-70B), and Falcon-40B,
+and supports consumer-grade GPUs like the NVIDIA RTX
+4090 and NVIDIA RTX 2080Ti.
+Performance evaluation reveals that PowerInfer, when
+deployed on a PC equipped with a single NVIDIA RTX
+4090 GPU, delivers an average generation speed of 13.20
+tokens/s for quantized models and 8.32 tokens/s for non-
+quantized models, maintaining model accuracy. These re-
+sults significantly surpass llama.cpp’s performance, exhibit-
+ing up to 8.00× and 11.69× improvements for quantized and
+non-quantized models, respectively. Significantly, the infer-
+ence speed achieved on an NVIDIA RTX 4090 GPU (priced
+at approximately $2,000) is only 18% slower compared to
+the performance on a top-tier A100 GPU (costing around
+$20,000) that can fully accommodate the model. PowerInfer’s
+code has been open sourced completely.

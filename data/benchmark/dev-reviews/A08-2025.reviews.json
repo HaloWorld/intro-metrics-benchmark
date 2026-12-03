@@ -1,0 +1,185 @@
+[
+ {
+  "id": "2GprKA0mfG",
+  "forum": "BNWR4JOmdT",
+  "role": "official_reviewer",
+  "review_venue": "NeurIPS.cc/2025/Conference",
+  "venue_relation": "sampled_venue",
+  "source": "OpenReview",
+  "url": "https://openreview.net/forum?id=BNWR4JOmdT&noteId=2GprKA0mfG",
+  "archive_url": "https://huggingface.co/datasets/ulab-ai/ResearchArcade-openreview-reviews/tree/179a53618432789fc26d235fa85cd69a889f5934",
+  "archive_date": "2025-10-28 22:02:34",
+  "title": "Official Review by reviewer_jwwf",
+  "form": {
+   "rating": {
+    "value": 4
+   },
+   "clarity": {
+    "value": 3
+   },
+   "quality": {
+    "value": 3
+   },
+   "summary": {
+    "value": "This paper introduces SignFlow Bipartite Subgraph Network (SBSN), a novel framework for link sign prediction in large-scale signed bipartite graphs. Unlike conventional GNN approaches that rely on full-graph message passing or generic subgraph sampling, SBSN incorporates three key innovations: 1) topological subgraph extraction; 2) SignFlow aggregator, and 3) node feature distillation module. The method achieves state-of-the-art performance on seven benchmark datasets, demonstrating significant gains in both predictive accuracy and inference efficiency."
+   },
+   "questions": {
+    "value": "1. Figure 3 discrepancy: In the initial graph, there is no edge between nodes v2 and u5, yet they appear connected in the sampled subgraph. Could the authors clarify where this connection comes from, especially since the subgraph is claimed to be extracted from the original bipartite graph?2. Loss composition: The total loss function is simply a sum of distillation and binary cross-entropy terms. Would model performance benefit from weighting these two losses differently? How sensitive is the method to this balance?3. Ablation on edge vs node contributions: Given that distillation involves node-level features, how can one isolate and verify that the performance gains come from edge-feature modeling (as claimed) rather than from node-feature distillation? A more detailed ablation study on this point would strengthen the paper."
+   },
+   "confidence": {
+    "value": 2
+   },
+   "limitations": {
+    "value": "The path-constrained subgraph extraction strategy, while efficient and structurally coherent for bipartite graphs, may not generalize well to non-bipartite or heterogeneous graph structures."
+   },
+   "originality": {
+    "value": 2
+   },
+   "significance": {
+    "value": 4
+   },
+   "ethical_concerns": {
+    "value": [
+     "NO or VERY MINOR ethics concerns only"
+    ]
+   },
+   "strengths_and_weaknesses": {
+    "value": "Strengths1. The paper effectively combines three components to improve the training and inference efficiency for large-scale signed link prediction.2. The proposed method demonstrates strong empirical performance across diverse real-world datasets.3. Theoretical analysis is provided to justify the efficiency benefits of the path-constrained subgraph extraction strategy.4. The paper is generally well-written and methodologically clear, with logical explanations and organization of the proposed components.Weaknesses1. The lack of accessible source code and the unavailability of the Bonanza dataset (which the authors highlight as particularly important) significantly impair reproducibility and independent validation.2. The main contributions are not clearly summarized in the introduction, making it harder for readers to grasp the novelty at a glance.3. Among the three techniques proposed, only the path-constrained subgraph extraction appears novel. It effectively replaces the traditional k-hop neighborhood with a more targeted strategy. However, the other components—edge-based attention and feature distillation—have been explored in previous works such as R-GCN, SELO, and SimGCL. Moreover, the subgraph extraction mechanism may be overly specialized for bipartite structures, potentially limiting the method’s generalizability to other types of graphs.[1] R-GCN: Modeling Relational Data with Graph Convolutional Networks[2] SELO: Subgraph-Enhanced Signed Link Prediction from Signed Bipartite Graphs[3] SimGCL: Are Graph Augmentations Necessary? Simple Graph Contrastive Learning for Recommendation"
+   },
+   "paper_formatting_concerns": {
+    "value": "NA"
+   },
+   "code_of_conduct_acknowledgement": {
+    "value": "Yes"
+   },
+   "responsible_reviewing_acknowledgement": {
+    "value": "Yes"
+   }
+  },
+  "archive_content": "{\"rating\": {\"value\": 4}, \"clarity\": {\"value\": 3}, \"quality\": {\"value\": 3}, \"summary\": {\"value\": \"This paper introduces SignFlow Bipartite Subgraph Network (SBSN), a novel framework for link sign prediction in large-scale signed bipartite graphs. Unlike conventional GNN approaches that rely on full-graph message passing or generic subgraph sampling, SBSN incorporates three key innovations: 1) topological subgraph extraction; 2) SignFlow aggregator, and 3) node feature distillation module. The method achieves state-of-the-art performance on seven benchmark datasets, demonstrating significant gains in both predictive accuracy and inference efficiency.\"}, \"questions\": {\"value\": \"1. Figure 3 discrepancy: In the initial graph, there is no edge between nodes v2 and u5, yet they appear connected in the sampled subgraph. Could the authors clarify where this connection comes from, especially since the subgraph is claimed to be extracted from the original bipartite graph?2. Loss composition: The total loss function is simply a sum of distillation and binary cross-entropy terms. Would model performance benefit from weighting these two losses differently? How sensitive is the method to this balance?3. Ablation on edge vs node contributions: Given that distillation involves node-level features, how can one isolate and verify that the performance gains come from edge-feature modeling (as claimed) rather than from node-feature distillation? A more detailed ablation study on this point would strengthen the paper.\"}, \"confidence\": {\"value\": 2}, \"limitations\": {\"value\": \"The path-constrained subgraph extraction strategy, while efficient and structurally coherent for bipartite graphs, may not generalize well to non-bipartite or heterogeneous graph structures.\"}, \"originality\": {\"value\": 2}, \"significance\": {\"value\": 4}, \"ethical_concerns\": {\"value\": [\"NO or VERY MINOR ethics concerns only\"]}, \"strengths_and_weaknesses\": {\"value\": \"Strengths1. The paper effectively combines three components to improve the training and inference efficiency for large-scale signed link prediction.2. The proposed method demonstrates strong empirical performance across diverse real-world datasets.3. Theoretical analysis is provided to justify the efficiency benefits of the path-constrained subgraph extraction strategy.4. The paper is generally well-written and methodologically clear, with logical explanations and organization of the proposed components.Weaknesses1. The lack of accessible source code and the unavailability of the Bonanza dataset (which the authors highlight as particularly important) significantly impair reproducibility and independent validation.2. The main contributions are not clearly summarized in the introduction, making it harder for readers to grasp the novelty at a glance.3. Among the three techniques proposed, only the path-constrained subgraph extraction appears novel. It effectively replaces the traditional k-hop neighborhood with a more targeted strategy. However, the other components—edge-based attention and feature distillation—have been explored in previous works such as R-GCN, SELO, and SimGCL. Moreover, the subgraph extraction mechanism may be overly specialized for bipartite structures, potentially limiting the method’s generalizability to other types of graphs.[1] R-GCN: Modeling Relational Data with Graph Convolutional Networks[2] SELO: Subgraph-Enhanced Signed Link Prediction from Signed Bipartite Graphs[3] SimGCL: Are Graph Augmentations Necessary? Simple Graph Contrastive Learning for Recommendation\"}, \"paper_formatting_concerns\": {\"value\": \"NA\"}, \"code_of_conduct_acknowledgement\": {\"value\": \"Yes\"}, \"responsible_reviewing_acknowledgement\": {\"value\": \"Yes\"}}"
+ },
+ {
+  "id": "IuEqJYZZKC",
+  "forum": "BNWR4JOmdT",
+  "role": "official_reviewer",
+  "review_venue": "NeurIPS.cc/2025/Conference",
+  "venue_relation": "sampled_venue",
+  "source": "OpenReview",
+  "url": "https://openreview.net/forum?id=BNWR4JOmdT&noteId=IuEqJYZZKC",
+  "archive_url": "https://huggingface.co/datasets/ulab-ai/ResearchArcade-openreview-reviews/tree/179a53618432789fc26d235fa85cd69a889f5934",
+  "archive_date": "2025-10-28 22:02:34",
+  "title": "Official Review by reviewer_of7a",
+  "form": {
+   "rating": {
+    "value": 5
+   },
+   "clarity": {
+    "value": 4
+   },
+   "quality": {
+    "value": 4
+   },
+   "summary": {
+    "value": "The paper introduces the SignFlow Bipartite Subgraph Network (SBSN), a new approach for link sign prediction in signed bipartite graphs, which are prevalent in domains like e-commerce and recommendation systems. SBSN addresses scalability and efficiency challenges in large-scale graphs through three key components: a topological subgraph extractor, a directed SignFlow Aggregator, and a node feature distillation module. The method achieves efficient memory scaling and inference, and superior performance on medium and large scale datasets, including Bonanza, MovieLens, and Amazon-Book."
+   },
+   "questions": {
+    "value": "1. In Section 4.1, what's the sampling schedule used for the different layers? Based on the proof of Theorem 1, it seems to be uniform across layers, but it probably makes sense to mention (although having in mind the suggested $K_opt$ this would be constant per layer and not as relevant, but I think explicitly commenting on this could be useful).2. Theorem 1 derives an optimal number of topological layers ($K_{opt} = \\max(2, \\lfloor \\frac{T \\cdot p}{e} \\rfloor) + 2$ to maximize expected paths, but the paper does not fully validate this empirically across datasets. If not too hard, would it be possible to empirically look at how different values of $K$ affect the results on some of the datasets you have in the empirical section? 3. Could the authors expand on the potential failure cases and more generally limitations in section 6?4. A known issue for some of the datasets covered (e.g. Bonanza) is that the number of positive vs negative edges might be imbalanced. Can you confirm that something like this doesn't have a negative affect on the proposed method?"
+   },
+   "confidence": {
+    "value": 4
+   },
+   "limitations": {
+    "value": "The authors do mention some potential limitations of the approach without distillation, but a more complete discussion could be useful."
+   },
+   "originality": {
+    "value": 4
+   },
+   "significance": {
+    "value": 3
+   },
+   "ethical_concerns": {
+    "value": [
+     "NO or VERY MINOR ethics concerns only"
+    ]
+   },
+   "final_justification": {
+    "value": "After the discussion period, I think this paper looks stronger than before, and all my questions were answered."
+   },
+   "strengths_and_weaknesses": {
+    "value": "**Strengths:**- The paper is clear and easy to follow. The approach is also well-motivated.- The approach is novel:    - SBSN's topological subgraph extractor focuses on nodes along simple paths connecting target nodes, reducing computational overhead compared to traditional $k$-hop neighbour sampling.    - The edge-based message passing is under-exploited in the link sign prediction domain, and SBSN makes good use of this.    - To the best of my knowledge, the idea of having a distillation module for fast inference by approximating subgraph features with node features is new to the GRL domain (with some works doing something similar but in different sub-spheres).- The empirical evaluation is substantial, with many relevant baseline covered. Ablation studies are also presented.**Weaknesses:**- The related works section (Section 2) covers alternative approaches but does not clearly delineate SBSN’s novel contributions relative to competitive methods like SBGNN, SBGCL, or SELO. The section does give good overview of the alternative approaches, but having an explicit comparison for which components of SBSN are novel would be useful. - There is lack of explicit complexity discussion in the main body of the paper. It's slightly hard to follow unless the reader follows the Appendix and simply having $O(poly(T))$ could confuse readers.- Theorem 1 derives an optimal number of topological layers to maximize expected paths, but the paper does not fully motivate the choice for this proxy, or validate this empirically."
+   },
+   "paper_formatting_concerns": {
+    "value": "Overall, formatting wise the paper follows the guidelines. Expanding Section 6 with possible failures & limitations would be nice, and possibly moving some of the information from the appendix to the main body (e.g. complexity discussions)."
+   },
+   "code_of_conduct_acknowledgement": {
+    "value": "Yes"
+   },
+   "responsible_reviewing_acknowledgement": {
+    "value": "Yes"
+   }
+  },
+  "archive_content": "{\"rating\": {\"value\": 5}, \"clarity\": {\"value\": 4}, \"quality\": {\"value\": 4}, \"summary\": {\"value\": \"The paper introduces the SignFlow Bipartite Subgraph Network (SBSN), a new approach for link sign prediction in signed bipartite graphs, which are prevalent in domains like e-commerce and recommendation systems. SBSN addresses scalability and efficiency challenges in large-scale graphs through three key components: a topological subgraph extractor, a directed SignFlow Aggregator, and a node feature distillation module. The method achieves efficient memory scaling and inference, and superior performance on medium and large scale datasets, including Bonanza, MovieLens, and Amazon-Book.\"}, \"questions\": {\"value\": \"1. In Section 4.1, what's the sampling schedule used for the different layers? Based on the proof of Theorem 1, it seems to be uniform across layers, but it probably makes sense to mention (although having in mind the suggested $K_opt$ this would be constant per layer and not as relevant, but I think explicitly commenting on this could be useful).2. Theorem 1 derives an optimal number of topological layers ($K_{opt} = \\\\max(2, \\\\lfloor \\\\frac{T \\\\cdot p}{e} \\\\rfloor) + 2$ to maximize expected paths, but the paper does not fully validate this empirically across datasets. If not too hard, would it be possible to empirically look at how different values of $K$ affect the results on some of the datasets you have in the empirical section? 3. Could the authors expand on the potential failure cases and more generally limitations in section 6?4. A known issue for some of the datasets covered (e.g. Bonanza) is that the number of positive vs negative edges might be imbalanced. Can you confirm that something like this doesn't have a negative affect on the proposed method?\"}, \"confidence\": {\"value\": 4}, \"limitations\": {\"value\": \"The authors do mention some potential limitations of the approach without distillation, but a more complete discussion could be useful.\"}, \"originality\": {\"value\": 4}, \"significance\": {\"value\": 3}, \"ethical_concerns\": {\"value\": [\"NO or VERY MINOR ethics concerns only\"]}, \"final_justification\": {\"value\": \"After the discussion period, I think this paper looks stronger than before, and all my questions were answered.\"}, \"strengths_and_weaknesses\": {\"value\": \"**Strengths:**- The paper is clear and easy to follow. The approach is also well-motivated.- The approach is novel:    - SBSN's topological subgraph extractor focuses on nodes along simple paths connecting target nodes, reducing computational overhead compared to traditional $k$-hop neighbour sampling.    - The edge-based message passing is under-exploited in the link sign prediction domain, and SBSN makes good use of this.    - To the best of my knowledge, the idea of having a distillation module for fast inference by approximating subgraph features with node features is new to the GRL domain (with some works doing something similar but in different sub-spheres).- The empirical evaluation is substantial, with many relevant baseline covered. Ablation studies are also presented.**Weaknesses:**- The related works section (Section 2) covers alternative approaches but does not clearly delineate SBSN’s novel contributions relative to competitive methods like SBGNN, SBGCL, or SELO. The section does give good overview of the alternative approaches, but having an explicit comparison for which components of SBSN are novel would be useful. - There is lack of explicit complexity discussion in the main body of the paper. It's slightly hard to follow unless the reader follows the Appendix and simply having $O(poly(T))$ could confuse readers.- Theorem 1 derives an optimal number of topological layers to maximize expected paths, but the paper does not fully motivate the choice for this proxy, or validate this empirically.\"}, \"paper_formatting_concerns\": {\"value\": \"Overall, formatting wise the paper follows the guidelines. Expanding Section 6 with possible failures & limitations would be nice, and possibly moving some of the information from the appendix to the main body (e.g. complexity discussions).\"}, \"code_of_conduct_acknowledgement\": {\"value\": \"Yes\"}, \"responsible_reviewing_acknowledgement\": {\"value\": \"Yes\"}}"
+ },
+ {
+  "id": "KJH7f7Ji5n",
+  "forum": "BNWR4JOmdT",
+  "role": "official_reviewer",
+  "review_venue": "NeurIPS.cc/2025/Conference",
+  "venue_relation": "sampled_venue",
+  "source": "OpenReview",
+  "url": "https://openreview.net/forum?id=BNWR4JOmdT&noteId=KJH7f7Ji5n",
+  "archive_url": "https://huggingface.co/datasets/ulab-ai/ResearchArcade-openreview-reviews/tree/179a53618432789fc26d235fa85cd69a889f5934",
+  "archive_date": "2025-10-28 22:02:34",
+  "title": "Official Review by reviewer_pqpu",
+  "form": {
+   "rating": {
+    "value": 4
+   },
+   "clarity": {
+    "value": 3
+   },
+   "quality": {
+    "value": 2
+   },
+   "summary": {
+    "value": "This paper proposes a new framework for making signed link prediction in bipartite networks. It mainly consists of subgraph extraction, message passing, and an optional subgraph representation distillation module to accomplish the task. Experiments show that the proposed method outperforms signed link prediction baselines on public datasets."
+   },
+   "questions": {
+    "value": "Please see weaknesses."
+   },
+   "confidence": {
+    "value": 4
+   },
+   "limitations": {
+    "value": "na"
+   },
+   "originality": {
+    "value": 2
+   },
+   "significance": {
+    "value": 2
+   },
+   "ethical_concerns": {
+    "value": [
+     "NO or VERY MINOR ethics concerns only"
+    ]
+   },
+   "final_justification": {
+    "value": "After the discussion period, I think this paper looks fine to me to accept, with decent novelty and good experiments."
+   },
+   "strengths_and_weaknesses": {
+    "value": "Strengths:1. The work is targeting an important problem, with a carefully designed framework solution (despite some places that might need further discussion and/or refinement). The distillation module is an interesting and novel design.2. The paper is well presented and easily understandable2. The experiment shows significant improvement over baselines, verifying the effectiveness of the proposed method.Weaknesses:1. My main concern is that the proposed link prediction framework seems to ignore distance encoding/labeling which is a very important module that significantly improve GNN's ability in doing link prediction. For example, see [1] - [3]. I also noticed that the node features in this paper are initialized from normal distributions which means that they are not extremely informative in helping with prediction. In this case, adding distance encoding/labeling is even more crucial. I think it would be important to (a) discuss these works in related works and (b) incorporate some of their keys designs for signed link prediction task (or discuss why not to)2. The baselines seem to mainly consist of specialized GNNs for signed link prediction. Following Weakness 1, can the authors further adapt and compare with some of the related works I mentioned above for signed link prediction experiment?3. On Bonanza the distilled model outperforms the full model. There seems a lack of explanation for this. Can the authors provide more discussion?I would be happy to raise my scores once my concerns are addressed.[1] Distance Encoding: Design Provably More Powerful Neural Networks for Graph Representation Learning[2] Link Prediction Based on Graph Neural Networks[3] Graph Neural Networks for Link Prediction with Subgraph Sketching"
+   },
+   "paper_formatting_concerns": {
+    "value": "no"
+   },
+   "code_of_conduct_acknowledgement": {
+    "value": "Yes"
+   },
+   "responsible_reviewing_acknowledgement": {
+    "value": "Yes"
+   }
+  },
+  "archive_content": "{\"rating\": {\"value\": 4}, \"clarity\": {\"value\": 3}, \"quality\": {\"value\": 2}, \"summary\": {\"value\": \"This paper proposes a new framework for making signed link prediction in bipartite networks. It mainly consists of subgraph extraction, message passing, and an optional subgraph representation distillation module to accomplish the task. Experiments show that the proposed method outperforms signed link prediction baselines on public datasets.\"}, \"questions\": {\"value\": \"Please see weaknesses.\"}, \"confidence\": {\"value\": 4}, \"limitations\": {\"value\": \"na\"}, \"originality\": {\"value\": 2}, \"significance\": {\"value\": 2}, \"ethical_concerns\": {\"value\": [\"NO or VERY MINOR ethics concerns only\"]}, \"final_justification\": {\"value\": \"After the discussion period, I think this paper looks fine to me to accept, with decent novelty and good experiments.\"}, \"strengths_and_weaknesses\": {\"value\": \"Strengths:1. The work is targeting an important problem, with a carefully designed framework solution (despite some places that might need further discussion and/or refinement). The distillation module is an interesting and novel design.2. The paper is well presented and easily understandable2. The experiment shows significant improvement over baselines, verifying the effectiveness of the proposed method.Weaknesses:1. My main concern is that the proposed link prediction framework seems to ignore distance encoding/labeling which is a very important module that significantly improve GNN's ability in doing link prediction. For example, see [1] - [3]. I also noticed that the node features in this paper are initialized from normal distributions which means that they are not extremely informative in helping with prediction. In this case, adding distance encoding/labeling is even more crucial. I think it would be important to (a) discuss these works in related works and (b) incorporate some of their keys designs for signed link prediction task (or discuss why not to)2. The baselines seem to mainly consist of specialized GNNs for signed link prediction. Following Weakness 1, can the authors further adapt and compare with some of the related works I mentioned above for signed link prediction experiment?3. On Bonanza the distilled model outperforms the full model. There seems a lack of explanation for this. Can the authors provide more discussion?I would be happy to raise my scores once my concerns are addressed.[1] Distance Encoding: Design Provably More Powerful Neural Networks for Graph Representation Learning[2] Link Prediction Based on Graph Neural Networks[3] Graph Neural Networks for Link Prediction with Subgraph Sketching\"}, \"paper_formatting_concerns\": {\"value\": \"no\"}, \"code_of_conduct_acknowledgement\": {\"value\": \"Yes\"}, \"responsible_reviewing_acknowledgement\": {\"value\": \"Yes\"}}"
+ }
+]

@@ -1,0 +1,120 @@
+Introduction
+Byzantine agreement is a fundamental and long studied problem in distributed networks [33, 7, 35]. In this
+problem, all the nodes are initiated with an input value. The Byzantine agreement problem is required to
+satisfy: (i) the honest nodes must decide on the same input value; and (ii) if all the honest nodes receive the
+same input value, then they must decide on that value‡. This should be done in the presence of a constant
+fraction of Byzantine nodes that can arbitrarily deviate from the protocol executed by the honest nodes.
+*Implicit BA is a generalization of the classical BA problem. Throughout, we write Byzantine agreement or BA to mean
+implicit Byzantine agreement.
+†We use the abbreviated phrase “w.h.p.” or “with high probability,” signifying a probability of at least 1 − 1/nǫ for a constant
+ǫ, where n corresponds to the number of nodes present in the network.
+‡Throughout, we interchangeably use the term ‘non-Byzantine’ and ‘honest’, and similarly, ‘Byzantine’ and ‘faulty’.
+Byzantine agreement provides a critical building block for creating attack-resistant distributed systems.
+Its importance can be seen from widespread and continued application in many domains such as wireless
+networks [29, 34, 48, 47], sensor networks [46], grid computing [6], peer-to-peer networks [45] and cloud
+computing [49], cryptocurrencies [11, 15, 3, 28, 37], secure multi-party computation [9] etc. However,
+despite huge research, we lack efﬁcient practical solutions to Byzantine agreement for large networks. A
+main drawback for this is the large message complexity of currently known protocols, as mentioned by many
+systems papers [4, 5, 13, 36, 50]. The best known Byzantine protocols have (at least) quadratic message
+complexity [23, 10, 16, 30], even in the authenticated settings [14, 41]. In a distributed network, nodes
+communicate with their neighbors by passing messages. Therefore, communication cost plays an important
+role to analyze the performance of the algorithms, as also mentioned in many papers [1, 25, 24, 41].
+King and Saia [27] presented the ﬁrst Byzantine agreement algorithm that breaks the quadratic message
+barrier in synchronous, complete networks. The message complexity of their algorithm is ˜O(n1.5). Later,
+Braud-Santoni et al. [12] improved this to ˜O(n) message complexity. Both works require the nodes to
+know the IDs of the other nodes a priori. This model is known as KT1 model (known till 1) [43]. Another
+challenging model is KT0, where nodes do not know their neighbors a priori [43]. Note that in KT0 model,
+nodes can know their neighbors easily by communicating to all the neighbors, perhaps in a single round, but
+that will incur Ω(n2) messages. The KT0 model is more appropriate to the modern distributed networks
+which are permissionless, i.e., nodes can enter and leave the network at will.
+In this paper, our main focus is to study the message complexity of the Byzantine agreement problem
+in the KT0 model under the assumption of cryptographic setup and a global coin (as deﬁned in [44]). In
+fact, we study the implicit version of the Byzantine agreement, where not all the honest nodes need to be
+decided; only a non-empty subset of the honest node must decide on an input value. Our main result is a
+randomized algorithm to solve implicit Byzantine agreement using sublinear messages (only ˜O√n) while
+tolerating f ≤ (1/2−ǫ)n Byzantine nodes, where n is the number of nodes in the network, f is the number
+of Byzantine nodes and ǫ > 0 is a ﬁxed constant. The implicit algorithm can be easily extended to the
+explicit Byzantine agreement (where all the honest nodes must decide) using O(n log n) messages only.
+The algorithm is simple and easily implementable, which is highly desired for practical purposes. While
+the assumptions on the Public Key Infrastructure (PKI) set up with keyed hash function and the global coin
+together make the model a little weaker, they are realistic and implementable §. Similar assumptions were
+made earlier in the literature, e.g., in Algorand, Gilad et al. [21] uses “seed” and PKI setup, where “seed”
+is essentially the shared random bits. In their approach, they formed a set of candidate nodes and reached
+an agreement with the help of the sortition algorithm (see Section 5 of [21]) using proof-of-stake (PoS).
+They further used veriﬁable random functions (VRFs) [38] for the veriﬁcation of the candidate nodes which
+return hash and proof. In our work, we do not require the assumption of VRFs. The message complexity of
+Algorand is ˜O(n), albeit for the explicit agreement.
+Without PKI setup, hash function and global coin assumptions, we do not know if a sublinear (or even a
+linear) message complexity Byzantine agreement algorithm is possible or not. So far, the best results have
+quadratic message bound in the KT0 model and sub-quadratic in the KT1 model.
+Our result introduces the ﬁrst sublinear message complexity Byzantine agreement algorithm and at the
+same time tolerates optimal resilience, i.e., f ≤ (1/2 − ǫ)n. We also argue a lower bound on the message
+complexity of the problem. The lower bound shows that the message complexity of our algorithm is optimal
+up to a polylog n factor. Our results can be viewed as a step towards understanding the message complexity
+of randomized BA in distributed networks under the assumptions of PKI, hash function and global coin.
+Paper Organization: The rest of the paper is organized as follows. In the rest of this section, we state our
+result and introduce the model and deﬁnition. Section 2 is a related work, which introduces the seminal
+works done in the same direction. Section 3 presents the main implicit Byzantine agreement algorithm. In
+§Throughout, we interchangeably use the term ‘hash function’ and ‘keyed hash function’.
+Section 4, we present the lower bound on the message complexity to support the optimality of our algorithm.
+Finally, we conclude with some open problems in Section 5.
+1.1
+Our Results
+We show the following main results.
+Theorem 1.1 (Implicit Agreement). Consider a synchronous, fully-connected, anonymous network of n
+nodes and CONGEST communication model. Assuming a public-key infrastructure with the keyed hash
+function, there exists a randomized algorithm which, with the help of global coin, solves implicit Byzantine
+agreement with high probability in O(log2 n) rounds and uses O(n0.5 log3.5 n) messages while tolerating
+f ≤ (1/2 − ǫ)n Byzantine nodes under non-adaptive adversary, where ǫ is any ﬁxed positive constant.
+Theorem 1.2 (Explicit Agreement). Consider a synchronous, fully-connected network of n nodes and CON-
+GEST communication model. Assuming a public-key infrastructure with the keyed hash function, there
+exists a randomized algorithm which, with the help of global coin, solves Byzantine agreement with high
+probability in O(log2 n) rounds and uses O(n log n) messages while tolerating f ≤ (1/2 − ǫ)n Byzantine
+nodes under non-adaptive adversary, where ǫ is any ﬁxed positive constant.
+Theorem 1.3 (Lower Bound). Consider any algorithm A that has access to an unbiased global coin and
+sends at most f(n) messages (of arbitrary size) with high probability on a complete network of n nodes.
+If A solves the authenticated Byzantine agreement under honest majority with constant probability, then
+f(n) ∈ Ω(√n).
+1.2
+Model and Deﬁnitions
+The network is synchronous and fully-connected graph of n nodes. Initially, nodes do not know their
+neighbors, also known as KT0 model [43]. Nodes have access to an unbiased global coin through which
+they can generate shared random bits. The network is f ≤ (1/2 − ǫ)n resilient, i.e., at most (1/2 − ǫ)n
+nodes (among n nodes) could be faulty, for any constant ǫ > 0. We consider Byzantine fault [33]. A
+Byzantine faulty node can behave maliciously such that it sends any arbitrary message or no message in
+any round to mislead the protocol, e.g., it may send different input values to different nodes, or it may not
+send any message to some of the nodes in a particular round. We assume that a static adversary controls
+the Byzantine nodes, which selects the faulty nodes before the execution starts. However, the adversary can
+adaptively choose when and how a node behaves maliciously. Further, the adversary is rushing and has full
+information– the adversary knows the states of all the nodes and can view all the messages in a round before
+sending out its own messages for that round. We assume that each node possesses multi-valued input of size
+O(log n) provided by the adversary.
+We assume the existence of digital signatures, Public Key Infrastructure (PKI) and hash function. Each
+node possesses a public-secret key pair (pk, sk). Secret keys are generated randomly, and correspondingly
+public keys are generated with the help of a prime order group’s generator. Therefore, the public keys are
+not skewed but random. Trusted authority also provides other cryptographic primitives for each node, and
+certiﬁes each node’s public keys. Nodes use digital signatures for the authentication of any information. We
+abstract away the details of the cryptographic setup; assuming it is a standard framework. Public key (pk)
+of all the nodes, hash function, shared random bits (generated through global coin) and n are the common
+knowledge for all the nodes.
+We consider the CONGEST communication model [43], where a node is allowed to send a message of
+size (typically) O(log n) or O(polylog(n)) bits through an edge per round. The message complexity of an
+algorithm is the total number of messages sent by all the non-faulty nodes throughout the execution of the
+algorithm.
+Deﬁnition 1 (Implicit Byzantine Agreement). Suppose initially all the nodes have an input value (say,
+provided by an adversary). An implicit Byzantine agreement holds when the following properties hold: (i)
+the ﬁnal state of all the non-Byzantine nodes is either “decided” or “undecided”; (ii) all the “decided” non-
+Byzantine nodes must agree on the same value (consistency property); (iii) if all the non-Byzantine nodes
+have the same input value then they must decide on that value (validity property); (iv) all the non-Byzantine
+nodes eventually reach to the ﬁnal state, where at least one non-Byzantine node must be in the “decided”
+state (termination).
+Deﬁnition 2 (Keyed Hash Function). Let Kh, X be two non-empty ﬁnite sets and H be an b-bit function
+such that H : Kh × X →{0, 1}b, where H follows three properties: (i) Preimage Resistant - Given a hash
+value h, it should be difﬁcult to ﬁnd any message m such that h = H(k, m). (ii) Second Preimage Resistant
+- Given an input m1, it should be difﬁcult to ﬁnd a different input m2 such that H(k, m1) = H(k, m2). (iii)
+Collision Resistant - It should be difﬁcult to ﬁnd two different messages m1 and m2 such that H(k, m1) =
+H(k, m2).
+In the Byzantine Broadcast, there is a designated sender (could be Byzantine or honest) who broadcasts
+the input values to the nodes. Termination and consistency are the same as in the case of Byzantine agree-
+ment. In the case of validity, all the non-faulty nodes output the same value if the sender is honest. Also,
+that value should be the input value of the sender.

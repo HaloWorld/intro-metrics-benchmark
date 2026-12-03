@@ -1,0 +1,122 @@
+Introduction
+Parameterized complexity studies the fine-grained complexity of problems by analyzing the
+dependence of the running time on different measures of the input (called parameters) in
+addition to its size. Typical parameters are the solution size or structural measures relating,
+e.g., to sparsity or the existence of certain decompositions of the input. We refer to [12] for
+an introduction to the field. A central goal is to determine whether a problem with chosen
+parameter t can be solved in time f(t) · nO(1) where f is an arbitrary computable function
+and n is the input size. Such problems are called fixed-parameter tractable and form the
+class FPT. While in general the dependence on t may be arbitrary, there is much interest in
+making this as low as possible and possibly establishing conditional optimality of obtained
+time bounds.
+The most studied parameter in this direction is the treewidth (of a graph), a measure
+that sparks interest in different areas of theoretical computer science, not only parameterized
+complexity. Roughly, the treewidth of a graph G is the smallest value k such that G can
+be fully decomposed along non-crossing separators of size k. FPT algorithms with single
+exponential dependence on the treewidth of the graph have long been known for many
+problems. However, one would still try to improve the exponential dependence on the
+Due to space constraints, we defer full proofs and technical details to the full version [7].
+parameter, by improving the base of the exponent in the running time. In 2010, Lokshtanov
+et al. [33, 34] provided the first tight lower bounds for problems parameterized by treewidth,
+proving that known bases for some benchmark problems cannot be improved assuming
+the strong exponential time hypothesis (SETH), a widely used hypothesis that, informally
+speaking, conjectures that the naive solution of the SAT problem by testing all possible
+assignments is essentially optimal [27, 28]. This has inspired a series of SETH based lower
+bounds for structural parameters [11, 16, 36, 32, 22, 24].
+Connectivity problems like Steiner Tree or Feedback Vertex Set, however, resisted
+single exponential running time algorithms for a long time. A major obstacle had been
+keeping track of different connectivity patterns in the boundary of the graph, representing
+different partial solutions in this graph. This seemed to necessitate a factor of kO(k) in the
+running time. In 2011, Cygan et al. [14, 15] showed that this issue can be overcome for many
+(but not all) connectivity problems, by means of their Cut&Count technique. The core idea
+is to count the number of connected solutions of a problem modulo 2 in single exponential
+time by counting the ways that (possibly disconnected) solution candidates can be cut. They
+used the isolation lemma [35] to solve the underlying decision problem with high probability.
+Finally, they also proved that many of the resulting bases were tight under SETH.
+Relying on the Cut&Count technique, tight bounds for connectivity problems were also
+derived relative to parameters such as pathwidth [13], cutwidth [6], modular treewidth [25],
+and clique-width [24, 8]. In this paper, we focus on Clique-width, a graph parameter defined
+by the smallest value k, such that a given graph can be built recursively from the disjoint
+union of k-labeled graphs, by allowing to add bicliques between the vertices of two label
+classes, and to relabel all vertices in a class. Clique-width is a more general parameter than
+treewidth, since cliques have clique-width at most 2, and unbounded treewidth, while graphs
+of treewidth k have bounded clique-width (at most 2O(k)) [10, 9].
+The first single exponential time algorithms for connectivity problems parameterized
+by clique-width, to the best of our knowledge, were given by Bergougnoux and Kanté [2].
+However, the first SETH-tight bounds were given by Hegerfeld and Kratsch [24], where
+they provided algorithms, based on the Cut&Count technique, and matching SETH-based
+lower bounds for the Connected Vertex Cover and the Connected Dominating Set
+problems. They left open however, the tight complexity of other connectivity problems such
+as Steiner Tree and the Connected Odd Cycle Transversal. A major obstacle
+towards finding the optimal base of the exponent, as they mention, is a gap between the rank
+of a matrix defined by the interactions of partial solutions of the underlying problem (called
+the compatibility matrix), and its largest triangular submatrix. Except for a handful examples
+(Feedback Vertex Set [ctw] [6]), the rank of such matrices has usually been used directly
+to derive the optimal running time, while current lower bound techniques usually match the
+size of a largest triangular submatrix.
+Very recently Bojikian and Kratsch [8] introduced a new technique called “isolating a
+representative” closing the gap for the Steiner Tree problem. Their technique is based on
+a smaller set of possible representations of connectivity patterns. They showed that one can
+count the number of these representations (modulo 2) in time proportional to the size of a
+largest triangular submatrix of the corresponding compatibility matrix. They introduced the
+notion of action-sequences to distinguish different representations of the same solution, and
+using the isolation lemma to also isolate a unique representation, they were able to solve the
+underlying decision problem in the same running time, matching known lower bounds.
+Our Technique.
+Following the approach of Bojikian and Kratsch, we provide an optimal
+(modulo SETH) algorithm for the Connected Odd Cycle Transversal problem para-
+meterized by clique-width with running time O∗(12k), proving the following theorem (we
+refer to Section 2 for definitions):
+▶ Theorem 1. There exists a one-sided error Monte-Carlo algorithm (with false negatives
+only), that given a graph G together with a k-expression of G, and a positive integer b, solves
+the Connected Odd Cycle Transversal problem in time O∗(12k), and outputs the
+correct answer with probability at least 1/2.
+Our algorithm counts the number of representations of solutions modulo 2. We achieve
+this by double representation of partial solutions. The first of which is existential, in the
+sense that we replace each family of partial solutions at a node of the clique-expression with
+a smaller family, such that the former completes into a solution in the full graph if and only
+if the representing family does. In the second step we define an even smaller family, that
+correctly counts (modulo 2) the number of extensions of the first family into solutions in the
+rest of the graph. Finally, we assign weights to different actions defined to build the first
+representing family, and we use the isolation lemma [35] to isolate a single representation
+with high probability. We make use of fast convolution methods over power lattices [4, 24, 6].
+We prove the tightness of our algorithm under SETH by a parameter-preserving reduction
+from the d-SAT problem. To the best of our knowledge, this is the largest known single
+exponential base for a natural problem parameterized by a structural parameter. This
+imposes a challenge when designing the lower bound. As is usual, the lower bound even
+works for the linear version of the parameter, i.e., for linear clique-width [1, 20, 26], and we
+obtain the following theorem:
+▶ Theorem 2. Given a graph G of linear clique-width at most k, assuming SETH, there
+exists no algorithm that solves the Connected Odd Cycle Transversal problem in time
+O∗␀
+(12 − ε)k␁
+even when a linear k-expression of G is provided with G.
+Related work.
+Clique-width was first studied by Courcelle and Olariu [10] showing that
+problems expressible in MSO1 can be solved in FPT time when parameterized by clique-width.
+However, the resulting algorithms could have a non-elementary dependence on the parameter
+value k, and hence, are probably not tight for most relevant problems. Espelage et al. [17]
+provided XP algorithms for some problems not expressible in MSO1 logic. Nonetheless, some
+problems were proven to be para-NP-hard when parameterized by clique-width, and hence
+probably do not admit a polynomial time algorithm on graphs of bounded clique-width [21].
+The SETH-tight lower bounds by Lokshtanov et al. [34] were followed by series of tight
+bounds for structural parameters [6, 36, 19, 30, 32]. Iwata and Yoshida [29] proved that
+Vertex Cover has the same base parameterized by treewidth and clique-width, providing
+one of the earliest tight bounds for clique-width. Further tight bounds were obtained for
+counting perfect matchings, graph coloring and other problems [11, 18, 24, 31, 32].
+Finally, we make use of fast convolution methods. These methods are usually used to
+combine different partial solutions in different parts of the graph along a common boundary
+set efficiently. Björklund et al. [3] introduced fast convolution over the subset lattice solving
+the Steiner Tree problem parameterized by the number of terminals more efficiently. Fast
+subset convolution, and variations thereof have since become a standard technique to handle
+a join node in dynamic programming algorithms over tree decompositions [37, 15]. Björklund
+et al. [4] showed that one can compute the so-called join-product over a lattice more efficiently,
+if the underlying lattice admits a small number of so-called irreducible elements. Building
+on this result, Hegerfeld and Kratsch [24] provided a fast convolution technique over power
+lattices resulting in tight algorithms for connectivity problems parameterized by clique-width.
+Organization.
+In Section 2 we provide preliminaries and introduce some notation. In
+Section 3 we define connectivity patterns and pattern operations. In Section 4 we describe
+the dynamic programming algorithm and prove its running time. In Section 5 we define
+action-sequences, and we use them to prove the correctness of the algorithm. Finally, in
+Section 6 we present the lower bound. We conclude with final remarks in Section 7.

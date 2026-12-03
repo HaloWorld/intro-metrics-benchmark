@@ -1,0 +1,129 @@
+Introduction
+Distributed, message-passing protocols are notoriously difficult to implement correctly due
+to exhibiting potentially infinitely many behaviors, only a handful of which may contain
+bugs. One salient verification methodology centers on the construct of a global protocol,
+which specifies the behaviors of all participants from the perspective of an omniscient
+observer. Global protocols enjoy certain desirable correctness properties by design, such as
+the absence of unspecified message receptions, and deadlock freedom. Top-down verification
+methodologies use global protocols as a starting point to synthesize correct-by-construction,
+distributed implementations in an automatic or semi-automatic fashion, that inherit all
+desirable properties of the global specification. The approach is attractive due to its simplicity
+and use of automation. It is thus adopted by numerous existing frameworks including
+multiparty session types [26, 4, 3, 49, 50, 32], choreography automata and choreographic
+programming [18, 25, 44], and high-level message sequence charts [38, 16, 15, 14, 42, 1, 35,
+2, 40, 39, 17].
+© Elaine Li and Thomas Wies;
+licensed under Creative Commons License CC-BY 4.0
+16th International Conference on Interactive Theorem Proving (ITP 2025).
+Editors: Yannick Forster and Chantal Keller; Article No. 15; pp. 15:1–15:20
+Leibniz International Proceedings in Informatics
+Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany
+n
+ISBN(y)
+o
+n
+c > 0
+o
+n
+x = cont
+o
+B1 →S:y
+∧ ry′ = y
+S→B1 :c
+∧ rc′ = c
+B1 →B2 :x
+∧ rz1 + rz2 < rc
+B1 →B2 :y{y = ry}
+q0
+q1
+q2
+q3
+n
+ry = 0 ∧ rc = 0
+o
+n
+b1 > rz1
+o
+B1 →B2 :b1
+∧ rz1 = 0 ∧ rz2 = 0
+∧ rz′
+1 = b1
+q4
+n
+o
+b2 > rz2 ∧ b2 < rc
+B2 →S:x{x = quit}
+B2 →B1 :b2
+∧ rz′
+2 = b2
+q5
+q7
+n
+o
+x = succ
+S→B1 :x{x = quit}
+B1 →S:x
+∧ rz1 + rz2 ≥ rc
+q6
+q8
+S→B2 :x{x = succ}
+Figure 1 Non-implementable two-bidder protocol. If one omits the constraint b2 < rc in the
+transition from q4 to q7, the protocol is implementable.
+The decision problem at the heart of all such top-down approaches is implementability,
+which asks whether a given global specification admits a distributed implementation. A
+distributed implementation is considered admissible if it is deadlock-free and exhibits exactly
+the same communication behaviors as described by the specification. Implementability can
+be understood as a meta-correctness property of global specifications.
+To see that implementability is a subtle problem, consider the faulty two-bidder protocol
+adapted from [33] and shown in Figure 1. The protocol specifies a negotiation between two
+bidders B1 and B2 to split the price c for the purchase of a book y from seller S. A transition
+p→q:x{ϕ} in the protocol specifies that p sends value x to q under transition constraint
+ϕ. A transition constraint expresses conditions on the sent value x in relation to register
+variables (prefixed with r) as well as updates to these register variables (expressed in terms
+of primed register variables). In the loop formed by the control states q3, q4, and q7, the
+two bidders exchange bids b1 and b2 until either B2 aborts the protocol, or the sum of the
+bids exceeds the books price (stored in rc). Registers rz1 and rz2 are used to track the latest
+bids of each bidder.
+Note that the only way in which protocol participants can learn information about the
+global protocol state is via the sent message values. Consequently, the protocol is not
+implementable. The reason is that the transition from q4 to q7 requires B2 to choose a bid b2
+that is strictly smaller than rc. However, B2 cannot know the value of rc because the book’s
+price is never disclosed to B2. If the constraint b2 < rc is dropped from the transition, then
+the protocol becomes implementable.
+The problem of implementability is of both theoretical interest and practical importance.
+In the high-level message sequence chart literature, implementability is referred to as real-
+izability, and its decidability and complexity have been thoroughly studied for finite state
+protocols [38, 16, 15, 14, 42]. Frameworks such as multiparty session types [26, 4, 3, 49, 50, 32]
+and choreographic programming [9, 20, 25, 44] combine implementability checking and syn-
+thesis in a single step known as endpoint projection. Unsound implementability checks
+in these frameworks may result in implementations that exhibit communication errors or
+deadlocks, whereas incomplete implementability checks undermine their utility.
+Despite the fact that the vast majority of existing implementability checks are conservative
+and do not aim for completeless, multiple unsound implementability checks have been
+proposed [6, 8, 11, 10, 49], in addition to false claims about the decidability of implementability
+for various protocol classes [18] that were later refuted.
+Mechanization has proven to be an effective way to fortify the correctness of pen-and-paper
+results. In the domain of process calculi, a mechanization of [29] called HOCore [37] revealed
+and subsequently fixed several major flaws in the existing proofs. Proof assistants especially
+excel at preventing inexhaustive case analysis, which was shown by [13] to be the cause of
+erroneous prior works claiming the decidability of the realizability and synchronizability
+problems for systems of asynchronously communicating state machines.
+However, all existing works in the intersection of mechanization and protocol imple-
+mentability consider restricted implementation models that support only synchronous com-
+munication [48, 25] or asynchronous communication with directed choice [7]. Moreover,
+specifications are restricted to protocols with finitely many participants and completeness is
+stated relative to projection operators that are themselves incomplete for implementability.
+Contributions.
+In this paper, we present a mechanization of a recently proposed precise
+implementability characterization for a large class of protocols that subsumes many existing
+formalisms in the literature [33, 34]. Throughout this paper, we refer to the extended
+version [34] of [33] containing complete proofs. Our protocols and implementations model
+asynchronous commmunication, and can exhibit infinite behavior. Our semantic model of
+protocols unifies two distinct formalisms from [34] under one general definition, which is
+capable of expressing syntactic formalisms such as multiparty session types and choreographic
+programs. We improve upon the results in [34] by simplifying existing proof arguments,
+elaborating on the construction of canonical implementations, and even uncovering a subtle
+bug in the semantics for infinite words. As a corollary of our mechanization, we show that
+the characterization in [34] applies even to protocols with infinitely many participants. We
+also contribute a reusable library for reasoning about generic communicating state machines,
+which can serve as a basis for formalizing other theoretical results in concurrency theory.

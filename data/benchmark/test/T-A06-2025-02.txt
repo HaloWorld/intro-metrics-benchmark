@@ -1,0 +1,89 @@
+Introduction
+Bisimulation establishes equivalence between transition systems, ensuring they
+exhibit identical observable behaviour across all possible computation trees. It
+captures not only the linear traces of system interactions but also the branching
+structure of their potential evolutions, making it a powerful characterisation
+for the abstraction of systems. This enables the efficient analysis of complex
+concrete systems by reducing them to simpler abstract systems that capture the
+behaviour that is essential for model checking a formal specification. When the
+concrete system and its abstract counterpart are in a bisimulation relation, their
+observable branching behaviour is indistinguishable. As a result, model checking
+linear- and branching-time temporal logic yield the same result on the abstract
+and the concrete system, even in the presence of non-determinism.
+Algorithms for computing bisimulations have been developed extensively for
+systems with finite state spaces. The Paige-Tarjan algorithm for partition refine-
+ment laid the foundations for the automated constructions of bisimulation rela-
+tions and their respective quotients [67]. Partition refinement is the state of the
+art for this purpose, and has lent itself to extension towards on-the-fly quotient
+construction and symbolic as well as parallel implementations [20,34,57,58,60].
+These produce the coarsest bisimulation quotient, namely the most succinct rep-
+resentation possible of a bisimulation. Yet, this can be prohibitively expensive to
+compute for systems with large state spaces and complex arithmetic pathways,
+both when using explicit-state and symbolic algorithms. Consequently, model-
+checking techniques based on the partition refinement algorithm are typically
+restricted to systems with smaller state spaces and simpler transition logic.
+Counterexample-guided abstraction refinement (CEGAR) has enabled the
+incremental construction of abstract systems using satisfiability modulo theory
+(SMT) solvers, benefitting from their ability to reason effectively over arithmetic
+constraints [9, 28]. Modern software, hardware and cyber-physical systems are
+rich in arithmetic operations and have often very large state spaces. As a result,
+significant progress in software model checking and the verification of cyber-
+physical systems has been driven by advancements in CEGAR [13, 14, 36, 47,
+50, 72], specifically designed to compute simulation quotients to prove safety
+properties [40]. However, for model checking liveness properties and linear-time
+logic, CEGAR requires non-trivial adaptation [29, 31, 69], and branching-time
+logic is entirely out of scope for simulation quotients.
+Bisimulation learning has introduced an incremental approach to comput-
+ing bisimulation quotients [3], where information about the system is learned
+from counterexample models—as happens in counterexample-guided inductive
+synthesis (CEGIS) [71]—as opposed to counterexample proofs—as happens in
+CEGAR [46,61]. Bisimulation learning relies on a parameterised representation
+of a quotient, such as a decision tree, and trains its parameters to fit a bisim-
+ulation quotient over sampled transitions of the system. Then, an adversarial
+component, such as an SMT solver, is used to check whether the quotient satis-
+fies the bisimulation property across the entire state space and, upon a negative
+answer, propose counterexample transitions for further re-training of the quo-
+tient parameters. While in principle bisimulation relations preserve branching-
+time logic and support non-determinism, bisimulation learning was limited to
+deterministic systems and linear-time logic specifications [2,3].
+We introduce a new, generalised bisimulation learning algorithm. Our result
+builds upon the proof rule for well-founded bisimulation [65], which we specialise
+to systems with bounded branching and integrate it within a bisimulation learn-
+ing algorithm for non-deterministic systems. While well-founded bisimulations
+were originally developed for interactive theorem proving, our result enables their
+fully automated construction. We represent finite stutter-insensitive bisimulation
+quotients of non-deterministic systems, and enable the effective abstraction of
+systems with very large or countably infinite state space.
+Stutter-insensitive bisimulations are indistinguishable to an external observer
+that cannot track intermediate transitions lacking an observable state change in
+a system. It is a standard result that stutter-insensitive bisimulation is an ab-
+stract semantics for CTL∗
+\⃝—the branching-time logic CTL∗ without the next-
+time operator [33]. In other words, when the abstract system corresponds to a
+stutter-insensitive bisimulation quotient and distinguishes at least the atomic
+propositions of the CTL∗
+\⃝ formula ϕ, then the answers to model checking ϕ on
+the abstract system and the concrete system agree.
+We demonstrate the efficacy of our method on a standard set of bench-
+marks for the formal verification of finite and infinite state systems against
+linear-time and branching-time temporal logic. We compare the runtime per-
+formance of our prototype with mature tools for the termination analysis of
+software (CPAChecker and Ultimate), LTL and CTL model checking finite-state
+systems (nuXmv), LTL model checking infinite-state systems (nuXmv and Ulti-
+mateLTL), and CTL* model checking infinite-state systems (T2). Our method
+performs comparably to mature tools for termination analysis, finite-state model
+checking, and LTL model checking infinite-state systems, while yielding supe-
+rior results in branching-time model checking infinite-state systems. Overall, our
+technology addresses the general CTL* model checking problem for infinite-state
+systems, performs comparably to specialised tools for linear-time properties, and
+establishes a new state of the art in branching-time model checking.
+Our contribution is threefold. First, we generalise bisimulation learning to
+non-deterministic transition systems, leveraging the proof rule for well-founded
+bisimulations which we fully automate. Second, we introduce a new model check-
+ing algorithm for infinite-state systems against CTL* without the next-time op-
+erator. Third, we demonstrate the efficacy of our general approach on standard
+benchmarks which not only compares favourably with the state of the art but
+also provides more informative results. Our method produces succinct stutter-
+insensitive bisimulation quotients of the system under analysis. In conjunction
+with a fix-point based model checking algorithm, this yields the exact initial
+conditions for which the concrete system satisfies a given specification.
