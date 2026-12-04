@@ -1,5 +1,6 @@
 """Stage 3. Replay the registered factors on the two development corpora only."""
 
+import argparse
 import json
 import re
 import sys
@@ -109,6 +110,8 @@ SCORE_FIELD = re.compile(
     r"(?=[:\s]|$)",
     re.IGNORECASE | re.MULTILINE,
 )
+for article_family in TARGETS:
+    COLUMNS[article_family].extend(["nonmodal_n", "degenerate"])
 
 
 def keyed(rows, key):
@@ -403,6 +406,9 @@ def write_tables(path, tables):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=sources.DATA / "reports/stage3_backtest.json")
+    args = parser.parse_args()
     inventory, history, scopes, anchors, coverage, missing_rec = load_history()
     rows, qa = matrix(inventory, history, anchors)
     corpus.jsonl(sources.LOCAL / "stage3-factors.jsonl", rows)
@@ -451,7 +457,7 @@ def main():
         survivors=survivors,
         composite=composite(rows, survivors, clusters),
     )
-    path = sources.DATA / "reports/stage3_backtest.json"
+    path = args.output
     write_tables(path, table)
     print(
         f"{len(rows)} papers; {len(NAMES)} factors; {len(tests)} article endpoints; {len(survivors)} survivors. {path}"
