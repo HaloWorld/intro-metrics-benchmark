@@ -126,6 +126,9 @@ def doc_test(rows, name, target, kind, draws=DRAWS):
         return result
     x = np.array([r["factors"][name] for r in rows], dtype=float)
     y = np.array([r["targets"][target] for r in rows], dtype=float)
+    result["nonmodal_n"] = int(n - np.unique(x, return_counts=True)[1].max())
+    if result["nonmodal_n"] < 5:
+        result["degenerate"] = "fewer_than_5_nonmodal"
     if kind == "binary":
         result["cases"] = int(y.sum())
         result["auc"] = auc(x, y)
@@ -137,6 +140,10 @@ def doc_test(rows, name, target, kind, draws=DRAWS):
     result["p_raw"] = (1 + np.sum(np.abs(raw_null) >= abs(result["raw"]) - 1e-12)) / (1 + draws)
     if kind in ("score", "tier"):
         result["spread_raw"] = spread(x, y)[0]
+    # Projecting one exceptional value onto log length can turn every modal tie
+    # into a different rank. Count the independent support before projection.
+    if result["nonmodal_n"] < 5:
+        return result
     z, groups = design(rows)
     result["movable"] = sum(len(g) for g in groups if len(g) > 1)
     # Words is the size exposure itself, expressed on the same scale as its control.
