@@ -5,7 +5,7 @@ import random
 from .sentence_alpha import LONG, USC
 
 MODEL = "gpt-5.4-mini-2026-03-17"
-EFFORT = "medium"
+EFFORT = "low"
 OUTPUT_TOKENS = 8192
 MAX_CALLS = 324
 DRAW_SEED = 20261205
