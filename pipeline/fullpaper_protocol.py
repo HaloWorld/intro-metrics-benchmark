@@ -82,3 +82,26 @@ def verify_schema(links):
                       actionable_fix=dict(type="string")))
         for sid, refs in links.items()
     })
+
+
+def constrained_verify_schema(links):
+    """Encode the existing cross-field validity rules in the provider's output grammar."""
+    definitions = {}
+    properties = {}
+    for label, verdicts, lo, hi in (
+        ("supported", VERDICTS[2:], 0, 25),
+        ("uncertain", ADVERSE, 0, 49),
+        ("actionable", ADVERSE, 50, 100),
+    ):
+        definitions[label] = obj(dict(verdict=enum(verdicts),
+            severity=dict(type="integer", minimum=lo, maximum=hi),
+            mismatch_type=enum(("none",) if label == "supported" else MISMATCHES),
+            actionable_fix=dict(type="string", pattern=r"\S") if lo >= 50 else enum(("",))))
+    for sid, refs in links.items():
+        variants = []
+        for label in definitions:
+            allowed_refs = refs if label == "actionable" else [*refs, NO_EVIDENCE]
+            fields = dict(assessment={"$ref": f"#/$defs/{label}"}, body_evidence_ref=enum(allowed_refs))
+            variants.append(obj({label: obj(fields)}))
+        properties[sid] = {"anyOf": variants}
+    return {**obj(properties), "$defs": definitions}
