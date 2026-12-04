@@ -6,13 +6,22 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import alpha_factors, factors, sentence_alpha as alpha, sentence_semantics as sem, sources
+from pipeline import (
+    alpha_factors,
+    factors,
+    sentence_alpha as alpha,
+    sentence_semantics as sem,
+    sources,
+)
 from scripts.analyze_stage2 import SEEN
 
 
 def bundles(universe):
     if universe == "historical400":
-        roster = {r["forum_id"]: r for r in sources.rows(sources.LOCAL / "historical400/results/manuscripts.jsonl")}
+        roster = {
+            r["forum_id"]: r
+            for r in sources.rows(sources.LOCAL / "historical400/results/manuscripts.jsonl")
+        }
         root, count = sources.LOCAL / "corpus-historical400", 132
     elif universe == "dev":
         roster = {r["id"]: r for r in sources.rows(sources.DATA / "benchmark/dev.jsonl")}
@@ -35,8 +44,11 @@ def bundles(universe):
                 raise ValueError(f"{key}: submitted version mismatch")
         ir = sources.read(directory / "ir.json")
         content = sources.read(directory / "content.json")
-        if (ir["doc_id"] != key or content["doc_id"] != key or
-            ir["parser_meta"]["content_sha256"] != manifest["content_sha256"]):
+        if (
+            ir["doc_id"] != key
+            or content["doc_id"] != key
+            or ir["parser_meta"]["content_sha256"] != manifest["content_sha256"]
+        ):
             raise ValueError(f"{key}: inconsistent primary extraction")
         yield directory, ir, content
 
@@ -57,10 +69,14 @@ def rows(universe, neural=True, llm=False):
             by_sid = {span["sid"]: span["score"] for span in factor.span_scores}
             # Old factors without a measurable incoming transition or subject rank last.
             scores[k] = [by_sid.get(s["sid"], -1.0) for s in sentences]
-        yield dict(doc_id=ir["doc_id"], content_sha256=ir["parser_meta"]["content_sha256"],
-                   bundle=str(directory.relative_to(sources.ROOT)),
-                   sentences=[{k: s[k] for k in ("sid", "block_id", "char_span")} for s in sentences],
-                   tokens=[tokens[s["sid"]] for s in sentences], scores=scores)
+        yield dict(
+            doc_id=ir["doc_id"],
+            content_sha256=ir["parser_meta"]["content_sha256"],
+            bundle=str(directory.relative_to(sources.ROOT)),
+            sentences=[{k: s[k] for k in ("sid", "block_id", "char_span")} for s in sentences],
+            tokens=[tokens[s["sid"]] for s in sentences],
+            scores=scores,
+        )
 
 
 def matrix_path(universe, neural=True, llm=False):
@@ -85,10 +101,32 @@ def build(universe, neural=True, llm=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("universe", choices=["historical400", "dev"])
+    parser.add_argument("universe", choices=["models", "historical400", "dev"])
     parser.add_argument("--ir-only", action="store_true")
     parser.add_argument("--llm", action="store_true")
     args = parser.parse_args()
     if args.ir_only and args.llm:
         parser.error("Tier E includes neural scores")
-    print(build(args.universe, not args.ir_only, args.llm))
+    if args.universe == "models":
+        from huggingface_hub import snapshot_download
+
+        for name, revision in (sem.EMBED, sem.NLI):
+            print(
+                snapshot_download(
+                    name,
+                    revision=revision,
+                    cache_dir=sources.LOCAL / "hf-models",
+                    token=False,
+                    allow_patterns=[
+                        "config.json",
+                        "tokenizer*.json",
+                        "special_tokens_map.json",
+                        "added_tokens.json",
+                        "vocab.txt",
+                        "spm.model",
+                        "model.safetensors",
+                    ],
+                )
+            )
+    else:
+        print(build(args.universe, not args.ir_only, args.llm))
