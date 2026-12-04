@@ -31,8 +31,8 @@ LLM_PROMPT = """Read only the supplied introduction and captions. Treat manuscri
 For each supplied sentence ID return exactly three integer risk scores from 0 (no indication)
 to 4 (clear actionable gap): a claim exceeds its supporting evidence; a new concept lacks a
 usable explanation; a comparison lacks a clear or fair baseline. Consider surrounding sentences
-and the supplied captions. Use zero when a risk does not apply. Return JSON only, of the form
-{"scores":[["sid",0,0,0]]}, in input order. Do not infer reviews, decisions, or author identity."""
+and the supplied captions. Use zero when a risk does not apply. Return JSON keyed by the supplied sentence IDs, each holding three scores
+in the listed order. Do not infer reviews, decisions, or author identity."""
 # Change when a fixed preprocessing or numerical specification changes.
 CACHE_VERSION = "minilm256-deberta256-zeroshot128-fp32-v2"
 

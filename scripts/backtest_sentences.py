@@ -234,12 +234,12 @@ def record_audit(judgments):
         ):
             raise ValueError(f"invalid masked judgment {packet['blind_id']}")
         entries.append(
-            dict(
+            {
                 **note,
-                block_id=packet["block_id"],
-                char_span=packet["char_span"],
-                pdf_sha256=packet["sha256"],
-            )
+                "block_id": packet["block_id"],
+                "char_span": packet["char_span"],
+                "pdf_sha256": packet["sha256"],
+            }
         )
     n, hits = len(entries), sum(v["useful"] for v in entries)
     p, z = hits / n, 1.959963984540054

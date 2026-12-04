@@ -147,7 +147,7 @@ class Stage4ApiTests(unittest.TestCase):
             "output": [
                 {
                     "type": "message",
-                    "content": [{"type": "output_text", "text": '{"scores":[["s1",1,0,2]]}'}],
+                    "content": [{"type": "output_text", "text": '{"s1":[1,0,2]}'}],
                 }
             ],
         }
@@ -158,5 +158,7 @@ class Stage4ApiTests(unittest.TestCase):
         self.assertIn("json", marker.lower())
         self.assertEqual(json.loads(encoded), packet)
         self.assertEqual(request["instructions"], sem.LLM_PROMPT)
+        self.assertEqual(request["text"]["format"]["schema"]["required"], ["s1"])
+        self.assertTrue(request["text"]["format"]["strict"])
         self.assertIs(request["store"], False)
         self.assertEqual(record["scores"], [["s1", 1, 0, 2]])

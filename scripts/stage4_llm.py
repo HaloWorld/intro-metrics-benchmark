@@ -49,14 +49,34 @@ def api(key, path, body=None):
 
 
 def score(key, doc_id, packet):
+    sids = [row[0] for row in packet["sentences"]]
+    triple = {
+        "type": "array",
+        "items": {"type": "integer", "enum": [0, 1, 2, 3, 4]},
+        "minItems": 3,
+        "maxItems": 3,
+    }
+    schema = {
+        "type": "object",
+        "properties": {sid: triple for sid in sids},
+        "required": sids,
+        "additionalProperties": False,
+    }
     request = dict(
         model=MODEL,
         instructions=sem.LLM_PROMPT,
         input="Manuscript JSON:\n" + json.dumps(packet, ensure_ascii=False),
         reasoning={"effort": "low"},
-        text={"format": {"type": "json_object"}},
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "sentence_risks",
+                "strict": True,
+                "schema": schema,
+            }
+        },
         store=False,
-        max_output_tokens=max(2400, 40 * len(packet["sentences"]) + 1024),
+        max_output_tokens=max(4096, 40 * len(sids) + 2048),
     )
     for attempt in range(2):
         response = api(key, "responses", request)
@@ -70,12 +90,15 @@ def score(key, doc_id, packet):
         try:
             if response["status"] != "completed" or response["model"] != MODEL:
                 raise ValueError("incomplete response or changed model")
+            by_id = json.loads(text)
+            if set(by_id) != set(sids):
+                raise ValueError("sentence keys do not match")
             record = dict(
                 doc_id=doc_id,
                 model=MODEL,
                 provider="openai",
                 input_sha256=sem.digest([sem.LLM_PROMPT, packet]),
-                scores=json.loads(text)["scores"],
+                scores=[[sid, *by_id[sid]] for sid in sids],
                 usage=response["usage"],
             )
             sem.validate_llm(doc_id, packet, record)
