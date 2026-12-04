@@ -24,6 +24,52 @@ BOILER = re.compile(
     r"^arxiv:\s*\d|copyright ©|^©\s*\d{4}|^anonymous (?:authors?|submission)\b",
     re.I,
 )
+# PDF text layers sometimes splice a byline or publication footer into a prose sentence.
+ORCID = re.compile(
+    r"(?:\b[a-z]\s+(?=https?://))?(?:(?:https?://(?:www\.)?orcid\.org/)|"
+    r"(?:\bORCID(?:\s+iD)?\s*:?\s*))?\b\d{4}-\d{4}-\d{4}-[\dX]{4}\b",
+    re.I,
+)
+EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b")
+PUBLICATION = re.compile(
+    r"\b(?:e[ -]?mail\s*:|orcid\.org|is with (?:the )?[^,.;]{0,85}(?:university|institute|department)|"
+    r"proceedings published by|\d{4} (?:IEEE|ACM) international conference|"
+    r"\d+\s+proceedings of the|et al\s*\.:\s+[A-Z]|this is an open access article|"
+    r"creative commons attribution licen[cs]e|CC[- ]BY [\d.]|copyright holder for this preprint|"
+    r"this version posted|licen[cs]e to display the preprint|this work is licensed|"
+    r"permission to make digital|acm reference format)",
+    re.I,
+)
+ACK_TAIL = re.compile(
+    r"\backnowledg(?:e)?ments?\s*(?=[:.]|\s+(?:the authors|we thank|the work|this work))", re.I
+)
+
+
+def without_metadata(text):
+    if match := ACK_TAIL.search(text):
+        text = text[: match.start()].rstrip()
+    if ORCID.search(text):
+        if re.search(r"\b(?:university|institute|department|school of)\b", text, re.I):
+            return ""
+        # Keep the sentence on both sides of a run of clearly delimited footnote IDs.
+        text = re.sub(r"(\w)-\s{2,}(?=[a-z])", r"\1", ORCID.sub("", text))
+        text = " ".join(text.split())
+    if PUBLICATION.search(text) or EMAIL.search(text):
+        return ""
+    return text
+
+
+def safe_chunks(chunks):
+    result = []
+    for chunk in chunks:
+        text = without_metadata(chunk["text"])
+        if text:
+            result.append(
+                {**chunk, "text": text, "section": without_metadata(chunk["section"]) or "Body"}
+            )
+    if not result:
+        raise ValueError("NO_CLEAN_BODY_EVIDENCE")
+    return result
 
 
 def normalized(text):

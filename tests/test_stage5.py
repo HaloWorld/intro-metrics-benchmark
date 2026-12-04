@@ -186,6 +186,10 @@ class Stage5Tests(unittest.TestCase):
             chunks,
         )
         self.assertEqual(set(packet["candidates"]), set(sids[:5] + sids[-5:]))
+        duplicate = [{"sid": s, "risk_score": 90 - i} for i, s in enumerate(sids[:4] + sids[:1])]
+        recovered = fp.verify_packet(row, intro, {s: ([], []) for s in sids}, duplicate, chunks)
+        tied_fifth = fp.top_ids("fixture", sids[4:], dict.fromkeys(sids[4:], 0.0), 1)
+        self.assertEqual(set(recovered["candidates"]), set(sids[:4] + tied_fifth + sids[-5:]))
         for refs in packet["candidates"].values():
             self.assertTrue(set(refs) <= packet["body"].keys())
             self.assertIn("c5", refs)
@@ -274,6 +278,42 @@ class Stage5Tests(unittest.TestCase):
                 req,
                 {"s1": {"supported": dict(assessment=assessment, body_evidence_ref="c9")}},
             )
+
+    def test_publication_footers_are_filtered_before_new_dispatch(self):
+        byline = "A. Example is with the Example University, Research Department"
+        header = "2024 IEEE International Conference on Example Systems"
+        footnote = "Flexi- a https://orcid.org/0000-0000-0000-0000 ble scheduling (Smith, 2022)."
+        intro = dict(
+            sentences=[["s1", "b1", footnote], ["s2", "b1", byline]],
+            captions=["Proceedings published by Example Press.", "Table 1. Cost."],
+        )
+        clean = fp.safe_intro(intro)
+        self.assertEqual(
+            clean["sentences"],
+            [["s1", "b1", "Flexible scheduling (Smith, 2022)."], ["s2", "b1", ""]],
+        )
+        self.assertEqual(clean["captions"], ["Table 1. Cost."])
+        chunks = ft.safe_chunks(
+            [
+                dict(section=header, text="Useful result. ACKNOWLEDGMENT We thank the organizers."),
+                dict(section="3 Results", text="This version posted June 1, 2024."),
+            ]
+        )
+        self.assertEqual(chunks, [dict(section="Body", text="Useful result.")])
+        self.assertTrue(fp.has_metadata(intro))
+        self.assertFalse(fp.has_metadata(clean))
+        self.assertEqual(ft.without_metadata("12345 Example City, Email:"), "")
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Cache(Path(tmp) / "cache.jsonl")
+            with self.assertRaisesRegex(ValueError, "MANUSCRIPT_METADATA"):
+                cache.batch(
+                    "dev",
+                    "intro",
+                    {"paper": fp.request("intro", intro)},
+                    "fixture",
+                    lambda *_: self.fail("metadata reached transport"),
+                )
+            self.assertEqual(cache.attempts, 0)
 
     def test_top_k_ties_recall_and_selective_denominators(self):
         scores = np.zeros(10)

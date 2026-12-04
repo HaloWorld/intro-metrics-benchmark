@@ -28,6 +28,7 @@ OFFLINE = sources.LOCAL / "stage5-reference-folds.json"
 HISTORY = sources.LOCAL / "stage5-historical.json"
 BLIND = sources.LOCAL / "stage5-blind.jsonl"
 KEY = sources.LOCAL / "stage5-blind-key.json"
+INPUT_AUDIT = sources.LOCAL / "stage5-input-audit.json"
 BASES = (oof.PAIR, "C_rank")
 
 
@@ -329,6 +330,17 @@ def blind():
     cache = scoring.Cache()
     hist_pred = scoring.collect("historical400", sorted(hist), hist, cache)
     dev_pred = scoring.collect("dev", sample, dev, cache)
+    write_json(
+        INPUT_AUDIT,
+        {
+            cohort: {
+                k: v["archived_metadata_inputs"]
+                for k, v in predicted.items()
+                if v["archived_metadata_inputs"]
+            }
+            for cohort, predicted in (("historical400", hist_pred), ("dev", dev_pred))
+        },
+    )
     # Local author-facing output resolves every model citation back to the original excerpt.
     evidence = sources.LOCAL / "stage5-verified.jsonl"
     tmp = evidence.with_suffix(".partial")
@@ -423,7 +435,12 @@ def record(path):
                 raise ValueError("judgment outside original PDF")
         judged[p["doc_id"], p["sid"]] = n
         audit.append(
-            dict(**n, block_id=p["block_id"], char_span=p["char_span"], pdf_sha256=p["pdf_sha256"])
+            {
+                **n,
+                "block_id": p["block_id"],
+                "char_span": p["char_span"],
+                "pdf_sha256": p["pdf_sha256"],
+            }
         )
     report = historical()
     pairs = []
@@ -441,6 +458,11 @@ def record(path):
         pairs=pairs,
         judgments=audit,
     )
+    flagged = sources.read(INPUT_AUDIT)
+    report["protocol"]["archived_metadata_inputs"] = flagged
+    clean = [p for p in pairs if p["doc_id"] not in flagged["dev"]]
+    if 0 < len(clean) < len(pairs):
+        report["dev_audit"]["excluding_archived_metadata"] = metrics.paired_audit(clean)
     report.update(status="complete", api=api_counts(scoring.Cache()))
     public_report(report)
     print("Paired original-PDF judgments and both alert denominators recorded.")

@@ -93,6 +93,22 @@ def manuscript(cohort, row, *, page_only_captions=False):
     return packet, query
 
 
+def safe_intro(packet):
+    return dict(
+        sentences=[
+            [sid, block, fulltext.without_metadata(t)] for sid, block, t in packet["sentences"]
+        ],
+        captions=[clean for t in packet["captions"] if (clean := fulltext.without_metadata(t))],
+    )
+
+
+def has_metadata(packet):
+    texts = [s[2] for s in packet.get("sentences", [])] + packet.get("captions", [])
+    for section, _, text in packet.get("body", {}).values():
+        texts.extend((section, text))
+    return any(fulltext.without_metadata(text) != text for text in texts)
+
+
 def excerpt(text, query, limit):
     words = text.split()
     if len(words) <= limit:

@@ -93,6 +93,8 @@ class Cache:
                 fp.validate(arm, req, entry["result"])
                 answers[doc_id] = entry["result"]
             else:
+                if fp.has_metadata(json.loads(req["input"])):
+                    raise ValueError("MANUSCRIPT_METADATA")
                 missing.append((doc_id, body, digest))
         if not missing:
             return answers
@@ -110,6 +112,7 @@ class Cache:
                 entry["prior_format_input_sha256"] = entry["input_sha256"]
                 entry["input_sha256"] = digest
             entry["format_version"] = 2 if arm == "verify" else 1
+            entry["metadata_scrubbed"] = True
             if arm == "intro":
                 entry["caption_scope"] = "intro"
             entry["attempts"] += 1
@@ -163,24 +166,32 @@ def collect(cohort, keys, rows, cache, key=None, progress=False):
     predictions = {}
     for pos in range(0, len(keys), 4):
         group = keys[pos : pos + 4]
-        src = {}
+        src, archive_metadata = {}, {k: [] for k in group}
         for k in group:
             # Replay completed requests byte for byte across the caption-placement correction.
             entry = cache.rows.get((cohort, k, "intro"))
             page_only = entry is not None and entry.get("caption_scope") is None
-            src[k] = fp.manuscript(cohort, rows[k], page_only_captions=page_only)
+            intro, query = fp.manuscript(cohort, rows[k], page_only_captions=page_only)
+            if entry and "result" in entry and not entry.get("metadata_scrubbed"):
+                if fp.has_metadata(intro):
+                    archive_metadata[k].append("intro")
+            else:
+                intro = fp.safe_intro(intro)
+            src[k] = intro, query
         intros = cache.batch(
             cohort, "intro", {k: fp.request("intro", src[k][0]) for k in group}, key
         )
-        packets = {
-            k: fp.verify_packet(
-                rows[k], *src[k], intros[k]["ranking"], fulltext.read_body(cohort, k)
-            )
-            for k in group
-        }
-        verify_requests = {}
+        packets, verify_requests = {}, {}
         for k in group:
             cached = cache.rows.get((cohort, k, "verify"), {})
+            intro, query = src[k]
+            chunks = fulltext.read_body(cohort, k)
+            archive = "result" in cached and not cached.get("metadata_scrubbed")
+            if not archive:
+                intro, chunks = fp.safe_intro(intro), fulltext.safe_chunks(chunks)
+            packets[k] = fp.verify_packet(rows[k], intro, query, intros[k]["ranking"], chunks)
+            if archive and fp.has_metadata(packets[k]):
+                archive_metadata[k].append("verify")
             original_format = "result" in cached and cached.get("format_version", 1) == 1
             verify_requests[k] = fp.request("verify", packets[k], original_format=original_format)
         verified = cache.batch(cohort, "verify", verify_requests, key)
@@ -191,7 +202,9 @@ def collect(cohort, keys, rows, cache, key=None, progress=False):
                 unique.setdefault(item["sid"], item)
             ranking = list(unique.values())
             predictions[k] = dict(
-                ranking=ranking, verified=located_verdicts(verified[k], packets[k])
+                ranking=ranking,
+                verified=located_verdicts(verified[k], packets[k]),
+                archived_metadata_inputs=archive_metadata[k],
             )
         if progress:
             print(
