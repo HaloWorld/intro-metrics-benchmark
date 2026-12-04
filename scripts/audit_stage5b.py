@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -13,14 +14,22 @@ from scipy.special import expit
 from scipy.stats import binomtest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import fullpaper as fp, fullpaper_protocol as spec, fullpaper_stats as metrics
+from pipeline import (
+    fullpaper as fp,
+    fullpaper_protocol as spec,
+    fullpaper_stats as metrics,
+)
 from pipeline import fulltext, sentence_oof as oof, sources
 from scripts import backtest_fullpaper as stage5
+from scripts.backtest_factors import write_tables
 
 REPORT = sources.DATA / "reports/stage5b_positive_audit.json"
 OLD_SHA = "51fd3e453d548e4b1a4d0f2f2f235b678abc046513d894fd0170b3b7b12aeca7"
+SEALED_NOTES_SHA = "7ee7f784177aa5ca7f5cfba5aa6d6bf92caa90d1673d26cbb90bfdde6e25929a"
 RAW = sources.LOCAL / "stage5-llm-cache.jsonl"
 VERIFIED = sources.LOCAL / "stage5-verified.jsonl"
+RAW_SHA = "956b9eae7cc2f68c74531a1f93df1ad61085e6e911ba14c8363dc4b461a01234"
+VERIFIED_SHA = "f3e4d01550949e23995c8975ea2009de3b0bf1fc94adc4ff3db48a20f87f2908"
 BLIND = sources.LOCAL / "stage5b-blind.jsonl"
 FORENSICS = sources.LOCAL / "stage5b-forensics.json"
 ERROR_WORK = sources.LOCAL / "stage5b-error-worklist.json"
@@ -62,6 +71,8 @@ def old_report():
 def cached_inputs():
     """Cross-check both saved artifacts; no collector, client, key or network fallback."""
     old = old_report()
+    sources.check_source(RAW, RAW_SHA)
+    sources.check_source(VERIFIED, VERIFIED_SHA)
     hist = fp.ir_rows("historical400")
     scopes, _, labels = stage5.design(hist)
     dev = fp.ir_rows("dev")
@@ -137,7 +148,9 @@ def fit_logit(train, nonnegative=False):
 
 def forensics(inputs):
     old, rows, pred, cols, main, _ = inputs
-    categories = sources.read(sources.DATA / "reports/stage2_summary.json")["readings"]["reviews"]
+    categories = sources.read(sources.DATA / "reports/stage2_summary.json")["readings"][
+        "reviews"
+    ]
     names = [IR, LOGIT, RANK, "Hybrid_nonnegative_logit"]
     observed, within, cross, folds = {n: [] for n in names}, [], {}, {}
     for k in main:
@@ -147,15 +160,24 @@ def forensics(inputs):
         free, bounded = fit_logit(train), fit_logit(train, True)
         folds[k] = dict(unconstrained=free, nonnegative=bounded)
         probability = expit(x @ free["raw_beta"] + free["raw_intercept"])
-        np.testing.assert_allclose(probability, fitted["logit"][0], atol=1e-12, rtol=1e-12)
+        np.testing.assert_allclose(
+            probability, fitted["logit"][0], atol=1e-12, rtol=1e-12
+        )
         bounded_score = expit(x @ bounded["raw_beta"] + bounded["raw_intercept"])
         for name, scores in zip(
-            names, (x[:, 0], fitted["logit"][0], fitted["rank"][0], bounded_score), strict=True
+            names,
+            (x[:, 0], fitted["logit"][0], fitted["rank"][0], bounded_score),
+            strict=True,
         ):
             observed[name].append(metrics.paper_metrics(scores, y))
         category = cross.setdefault(
             categories[k],
-            dict(papers=0, all_anchor_sentences=0, verdict=Counter(), pool_verdict_all=Counter()),
+            dict(
+                papers=0,
+                all_anchor_sentences=0,
+                verdict=Counter(),
+                pool_verdict_all=Counter(),
+            ),
         )
         category["papers"] += 1
         pool = pred[k]["verified"]
@@ -165,7 +187,9 @@ def forensics(inputs):
         for sid, positive in zip(sids, y, strict=True):
             if positive:
                 category["all_anchor_sentences"] += 1
-                category["verdict"][pool[sid]["verdict"] if sid in pool else "outside_pool"] += 1
+                category["verdict"][
+                    pool[sid]["verdict"] if sid in pool else "outside_pool"
+                ] += 1
         if y[mask].any():
             within.append(
                 dict(
@@ -200,7 +224,9 @@ def forensics(inputs):
         n_folds=len(folds),
         negative_per_column=(beta < 0).sum(0).tolist(),
         both_llm_negative=int(((beta[:, 1:] < 0).all(1)).sum()),
-        all39=dict(unconstrained=fit_logit(all_train), nonnegative=fit_logit(all_train, True)),
+        all39=dict(
+            unconstrained=fit_logit(all_train), nonnegative=fit_logit(all_train, True)
+        ),
         lopo=table,
         pool_by_paper=within,
         categories=cross,
@@ -223,10 +249,14 @@ def choices(inputs):
         ir3 = fp.top_ids(k, sids, ir, 3)
         pool = pred[k]["verified"]
         # Stable severity sort preserves IR order and the frozen hash tie-break.
-        body = sorted(fp.top_ids(k, pool, ir, len(pool)), key=lambda s: -pool[s]["severity"])
+        body = sorted(
+            fp.top_ids(k, pool, ir, len(pool)), key=lambda s: -pool[s]["severity"]
+        )
         arms = {C: prior[k]["stage4"], IR: ir3[0], VERIFY: body[0]}
         for name, method in ((LOGIT, "logit"), (RANK, "rank")):
-            arms[name] = fp.top_ids(k, sids, dict(zip(sids, fits[method][j], strict=True)), 1)[0]
+            arms[name] = fp.top_ids(
+                k, sids, dict(zip(sids, fits[method][j], strict=True)), 1
+            )[0]
         if arms[LOGIT] != prior[k]["stage5"]:
             raise ValueError("frozen dev Top-1 changed")
         selections[k] = dict(arms=arms, ir3=ir3, pool=pool)
@@ -297,15 +327,22 @@ def masked_packets(inputs, selected):
 
 def write_blind(packets, path):
     text = "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in packets)
-    if path.exists() and path.read_text() != text:
-        raise ValueError("existing blind packet differs")
+    if path.exists():
+        if path.read_text() != text:
+            raise ValueError("existing blind packet differs")
+        return
     path.write_text(text, encoding="utf-8")
 
 
 def validate_notes(packets, notes):
     import pymupdf
 
-    if len(notes) != len(packets) or len({n["blind_id"] for n in notes}) != len(packets):
+    if any(set(p) != FIELDS for p in packets):
+        raise ValueError("unexpected blind packet fields")
+
+    if len(notes) != len(packets) or len({n["blind_id"] for n in notes}) != len(
+        packets
+    ):
         raise ValueError("incomplete or duplicate blind judgments")
     by_id = {p["blind_id"]: p for p in packets}
     registered = fulltext.roster("dev")
@@ -330,10 +367,21 @@ def validate_notes(packets, notes):
         if (
             not isinstance(n["body_pages"], list)
             or not n["body_pages"]
-            or not all(type(i) is int and 1 <= i <= pages[k] for i in [n["page"], *n["body_pages"]])
+            or not all(
+                type(i) is int and 1 <= i <= pages[k]
+                for i in [n["page"], *n["body_pages"]]
+            )
         ):
             raise ValueError("invalid original-PDF evidence page")
-        validated.append({**n, **{f: p[f] for f in ("block_id", "char_span", "pdf_sha256")}})
+        validated.append(
+            {
+                **n,
+                **{
+                    f: p[f]
+                    for f in ("block_id", "char_span", "pdf_sha256", "source_pages")
+                },
+            }
+        )
     return validated
 
 
@@ -341,7 +389,9 @@ def pair_stats(a, b):
     d = np.asarray(a, dtype=int) - np.asarray(b, dtype=int)
     wins, losses = int((d > 0).sum()), int((d < 0).sum())
     draws = (
-        np.random.default_rng(spec.BLIND_SEED).choice(d, (oof.PAIRED_DRAWS, len(d))).mean(axis=1)
+        np.random.default_rng(spec.BLIND_SEED)
+        .choice(d, (oof.PAIRED_DRAWS, len(d)))
+        .mean(axis=1)
     )
     return dict(
         difference=d.mean(),
@@ -368,7 +418,9 @@ def summarize(keys, selected, judged):
         alerts[name] = {
             **metrics.proportion(sum(sentences), len(sentences)),
             "papers": len(groups),
-            "covered_papers_with_hit": metrics.proportion(sum(map(any, groups)), len(groups)),
+            "covered_papers_with_hit": metrics.proportion(
+                sum(map(any, groups)), len(groups)
+            ),
             "coverage": len(groups) / len(keys),
             "abstained": len(keys) - len(groups),
             "abstention": 1 - len(groups) / len(keys),
@@ -388,6 +440,11 @@ def record(inputs, path, errors_path=None):
     old, rows, pred, cols, _, draw = inputs
     supplied = sources.read(path)
     notes = supplied["new_judgments"] if isinstance(supplied, dict) else supplied
+    fields = ("blind_id", "doc_id", "sid", "page", "body_pages", "useful", "reason")
+    notes = [{k: n[k] for k in fields} for n in notes]
+    sealed = json.dumps(notes, ensure_ascii=False, indent=2).encode()
+    if hashlib.sha256(sealed).hexdigest() != SEALED_NOTES_SHA:
+        raise ValueError("published audit requires the sealed new judgments")
     packets = sources.rows(BLIND)
     # Authenticate the physical source and the sealed notes before joining to arm labels.
     notes = validate_notes(packets, notes)
@@ -427,7 +484,9 @@ def record(inputs, path, errors_path=None):
         stage5.write_json(
             ERROR_WORK,
             [
-                dict(doc_id=k, sid=s, judgment=judged[k, s], model=pred[k]["verified"][s])
+                dict(
+                    doc_id=k, sid=s, judgment=judged[k, s], model=pred[k]["verified"][s]
+                )
                 for k, s in errors
             ],
         )
@@ -453,20 +512,47 @@ def record(inputs, path, errors_path=None):
             ("intro_top5", s in top5),
         ):
             if test:
-                previously[name].append(n["useful"])
+                previously[name].append((k, n["useful"]))
     papers = {}
     for k in draw:
         papers[k] = dict(
             arms=selected[k]["arms"],
             ir_top3=selected[k]["ir3"],
-            triggers={name: sorted(sids) for name, sids in triggers(selected[k]).items()},
+            triggers={
+                name: sorted(sids) for name, sids in triggers(selected[k]).items()
+            },
+        )
+    history = forensics(inputs)
+    raw_beta = history["all39"]["unconstrained"]["raw_beta"]
+    examples = []
+    # These three previously adjudicated sentences were named in the follow-up question.
+    for k, sid in (("C01-2024", "s013"), ("A02-2025", "s016"), ("B07-2025", "s017")):
+        sids = [s["sid"] for s in rows[k]["sentences"]]
+        x = cols[k]["x"]
+        index = sids.index(sid)
+        scores = {"ir_only_rank": x[:, 0], "unconstrained_rank": x @ raw_beta}
+        examples.append(
+            dict(
+                doc_id=k,
+                sid=sid,
+                useful=locked[k, sid]["useful"],
+                intro_score=x[index, 1],
+                severity=x[index, 2],
+                **{
+                    label: fp.top_ids(
+                        k, sids, dict(zip(sids, score, strict=True)), len(sids)
+                    ).index(sid)
+                    + 1
+                    for label, score in scores.items()
+                },
+            )
         )
     report = dict(
         status="complete",
         protocol=dict(
             stage5_sha256=OLD_SHA,
-            cache_sha256=sources.digest(RAW),
-            verified_sha256=sources.digest(VERIFIED),
+            cache_sha256=RAW_SHA,
+            verified_sha256=VERIFIED_SHA,
             model_calls=0,
             draw_seed=spec.DRAW_SEED,
             blind_seed=SEED,
@@ -474,13 +560,25 @@ def record(inputs, path, errors_path=None):
             bootstrap_draws=oof.PAIRED_DRAWS,
             old_judgments=45,
             new_judgments=len(notes),
+            positive_targets=sum(
+                len({p["arms"][a] for a in POSITIVE} | triggers(p)["all60"])
+                for p in selected.values()
+            ),
             blind_sha256=sources.digest(BLIND),
+            sealed_judgments_sha256=SEALED_NOTES_SHA,
         ),
-        historical=forensics(inputs),
+        historical=history,
+        previously_named_examples=examples,
         subsets=subsets,
         dev={n: summarize(keys, selected, judged) for n, keys in subsets.items()},
         previously_judged_pool={
-            n: metrics.proportion(sum(v), len(v)) for n, v in previously.items()
+            subset: {
+                name: metrics.proportion(
+                    sum(hit for k, hit in v if k in ids), sum(k in ids for k, _ in v)
+                )
+                for name, v in previously.items()
+            }
+            for subset, ids in subsets.items()
         },
         papers=papers,
         frozen_judgments=list(locked.values()),
@@ -488,9 +586,7 @@ def record(inputs, path, errors_path=None):
         false_positives=[reviewed[key] for key in errors],
     )
     tmp = REPORT.with_suffix(".partial")
-    tmp.write_text(
-        json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
-    )
+    write_tables(tmp, report)
     tmp.replace(REPORT)
     print(f"Recorded {len(notes)} new judgments and {len(errors)} false positives.")
 
@@ -511,7 +607,9 @@ def main():
     elif args.phase == "blind":
         packets = masked_packets(inputs, choices(inputs))
         write_blind(packets, BLIND)
-        print(f"{len(packets)} new masked sentences. All 45 published judgments are frozen.")
+        print(
+            f"{len(packets)} new masked sentences. All 45 published judgments are frozen."
+        )
     else:
         record(inputs, args.judgments, args.errors)
 
