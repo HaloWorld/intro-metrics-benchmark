@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -268,6 +269,83 @@ def tokenize_inline_nodes(
     return segments or [{"t": "text", "v": ""}]
 
 
+def checked_intro_lines(lines):
+    """Clip a registered numbered introduction at an earlier, explicit peer section."""
+    if not lines:
+        return lines, None
+    start = re.match(r"^\s*(#{1,6})\s+(\d+)[.)]?\s+introduction\b", lines[0], re.I)
+    if not start:
+        return lines, None
+    section = int(start[2])
+    for i, line in enumerate(lines[1:], 1):
+        peer = re.match(r"^\s*(#{1,6})\s+(\d+)[.)]?\s+\S", line)
+        if not peer or len(peer[1]) > len(start[1]) or int(peer[2]) <= section:
+            continue
+        # Text export can glue the next all-caps heading to the preceding paragraph.
+        # Require a later numbered peer as corroboration and a unique earlier marker.
+        if int(peer[2]) > section + 1:
+            folded = re.compile(
+                rf"(?<=[.!?])\s+({section + 1}\s+[A-Z][A-Z -]{{1,65}})\s*$"
+            )
+            matches = [
+                (j, m)
+                for j, previous in enumerate(lines[:i])
+                if (m := folded.search(previous))
+            ]
+            if len(matches) == 1:
+                j, marker = matches[0]
+                return [*lines[:j], lines[j][: marker.start()]], marker[1]
+        return lines[:i], line.strip()
+    return lines, None
+
+
+class _TableCells(HTMLParser):
+    """Keep physical HTML cells in source order. Raw markup preserves merged cells."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+        elif tag == "br" and self.cell is not None:
+            self.cell.append(" ")
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None:
+            self.row.append(clean_ws("".join(self.cell)))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+
+
+def table_blocks(lines):
+    """Keep standalone HTML tables together even when cells span blank lines."""
+    text = "\n".join(lines)
+    cursor = 0
+    for m in re.finditer(
+        r"^[ \t]*<table\b.*?</table\s*>[ \t]*$", text, re.I | re.M | re.S
+    ):
+        first = text.count("\n", 0, m.start())
+        for a, b, raw in markdown_blocks(lines[cursor:first]):
+            yield cursor + a, cursor + b, raw
+        last = first + m[0].count("\n") + 1
+        yield first + 1, last, m[0].strip()
+        cursor = last
+    for a, b, raw in markdown_blocks(lines[cursor:]):
+        yield cursor + a, cursor + b, raw
+
+
 def markdown_blocks(lines):
     """Yield paragraphs with their original one-based offsets within the excerpt."""
     pending = []
@@ -332,7 +410,7 @@ def ingest_markdown_intro(
             f"{doc_id}: could not locate headings {start_heading!r} -> {next_heading!r}"
         )
 
-    intro_lines = lines[start_idx:end_idx]
+    intro_lines, recovered_end = checked_intro_lines(lines[start_idx:end_idx])
     nodes: dict[str, list[dict[str, Any]]] = {
         "citations": [],
         "equations": [],
@@ -348,7 +426,26 @@ def ingest_markdown_intro(
     current_list_group: str | None = None
     block_num = 0
 
-    for first, last, raw in markdown_blocks(intro_lines):
+    pieces = list(table_blocks(intro_lines))
+    tables, positions = [], []
+    captions, consumed = {}, set()
+    caption = re.compile(r"^Table\s+(\d+|[IVX]+)\s*[:.]\s+\S", re.I)
+    for i, (_, _, raw) in enumerate(pieces):
+        if re.match(r"^<table\b", raw, re.I) and re.search(r"</table\s*>$", raw, re.I):
+            for j in (i - 1, i + 1):
+                if (
+                    0 <= j < len(pieces)
+                    and j not in consumed
+                    and (match := caption.match(pieces[j][2]))
+                ):
+                    captions[i] = (match[1], pieces[j][2], pieces[j][0])
+                    consumed.add(j)
+                    break
+            captions.setdefault(i, (None, None, None))
+
+    for i, (first, last, raw) in enumerate(pieces):
+        if i in consumed:
+            continue
         src_line = (
             start_idx
             + first
@@ -358,6 +455,35 @@ def ingest_markdown_intro(
         span = {"file": md_path.name, "line": src_line}
         if first != last:
             span["end_line"] = src_line + last - first
+        if i in captions:
+            number, label, label_line = captions[i]
+            aid = f"table_{number}" if number else f"table_md_{src_line}"
+            if any(t["id"] == aid for t in tables):
+                aid = f"table_md_{src_line}"
+            cells = _TableCells()
+            cells.feed(raw)
+            cells.close()
+            tables.append(
+                dict(
+                    id=aid,
+                    caption=label,
+                    headers=[],
+                    rows=cells.rows,
+                    markdown=raw,
+                    source_spans=[span],
+                    caption_line=src_line + label_line - first if label_line else None,
+                )
+            )
+            positions.append(
+                dict(
+                    asset_id=aid,
+                    kind="table",
+                    placement="in_intro_source",
+                    after_block=blocks[-1]["block_id"] if blocks else None,
+                )
+            )
+            current_list_group = None
+            continue
         s = raw.strip()
         if not s:
             continue
@@ -472,13 +598,17 @@ def ingest_markdown_intro(
         "schema_version": "bundle-v1",
         "doc_id": doc_id,
         "blocks": blocks,
-        "asset_positions": [],
+        "asset_positions": positions,
         "stripped_noise": stripped_noise,
     }
     baseline_words = len(" ".join(intro_lines).split())
     qa = run_bundle_qa(
-        content, nodes, [], [], baseline_words, mentions=metadata.get("mentions", ())
+        content, nodes, tables, [], baseline_words, mentions=metadata.get("mentions", ())
     )
+    if recovered_end:
+        qa["warnings"].append(f"registered_end_crosses_section: {recovered_end}")
+        if qa["status"] == "pass":
+            qa["status"] = "warn"
     if unresolved:
         qa["warnings"].append(
             "footnote_definition_unavailable: " + ", ".join(unresolved)
@@ -500,5 +630,5 @@ def ingest_markdown_intro(
         },
         "qa": qa,
     }
-    write_bundle(bundle_dir, manifest, content, nodes, [], [])
+    write_bundle(bundle_dir, manifest, content, nodes, tables, [])
     return manifest
