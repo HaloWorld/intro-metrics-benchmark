@@ -245,7 +245,7 @@ def style(rows, name):
     valid = [r for r in rows if r["factors"][name] is not None]
     values = [r["factors"][name] for r in valid]
     exposure = (
-        correlations(np.asarray(values), np.log([r["factors"]["words"] for r in valid]))
+        float(correlations(np.asarray(values), np.log([r["factors"]["words"] for r in valid])))
         if valid
         else None
     )
