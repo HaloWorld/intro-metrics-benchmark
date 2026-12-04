@@ -132,3 +132,31 @@ class Stage4FoldTests(unittest.TestCase):
         self.assertAlmostEqual(result["hit5"], (5 / 6 + 1) / 2)
         self.assertAlmostEqual(result["nonlong"]["lift3"], 1)
         self.assertEqual(result["q"]["hit5"], 1)
+
+
+class Stage4ApiTests(unittest.TestCase):
+    def test_responses_json_marker_and_manuscript_only_payload(self):
+        import json
+        from scripts import stage4_llm
+
+        packet = {"sentences": [["s1", "b1", "The method needs a comparison."]], "captions": []}
+        response = {
+            "status": "completed",
+            "model": stage4_llm.MODEL,
+            "usage": {},
+            "output": [
+                {
+                    "type": "message",
+                    "content": [{"type": "output_text", "text": '{"scores":[["s1",1,0,2]]}'}],
+                }
+            ],
+        }
+        with patch.object(stage4_llm, "api", return_value=response) as api:
+            record = stage4_llm.score("unit-test-only", "fixture", packet)
+        request = api.call_args.args[2]
+        marker, encoded = request["input"].split("\n", 1)
+        self.assertIn("json", marker.lower())
+        self.assertEqual(json.loads(encoded), packet)
+        self.assertEqual(request["instructions"], sem.LLM_PROMPT)
+        self.assertIs(request["store"], False)
+        self.assertEqual(record["scores"], [["s1", 1, 0, 2]])

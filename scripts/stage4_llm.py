@@ -52,7 +52,7 @@ def score(key, doc_id, packet):
     request = dict(
         model=MODEL,
         instructions=sem.LLM_PROMPT,
-        input=json.dumps(packet, ensure_ascii=False),
+        input="Manuscript JSON:\n" + json.dumps(packet, ensure_ascii=False),
         reasoning={"effort": "low"},
         text={"format": {"type": "json_object"}},
         store=False,
