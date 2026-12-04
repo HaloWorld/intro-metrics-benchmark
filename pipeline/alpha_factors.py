@@ -512,13 +512,13 @@ def _result(d, family, name, value):
     )
 
 
-def _single(ir, content, *, family, name):
+def _single(family, name, ir, content) -> FactorResult:
     d = _Intro(ir, content)
     return _result(d, family, name, FAMILIES[family][0](d)[name])
 
 
 REGISTRY = {
-    name: partial(_single, family=family, name=name)
+    name: partial(_single, family, name)
     for family, (_, directions) in FAMILIES.items()
     for name in directions
 }
