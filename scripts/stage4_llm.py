@@ -134,6 +134,10 @@ def collect(key, universe):
         temp.replace(CACHE)
 
     if unseen:
+        if not key and sys.stdin.isatty():
+            key = getpass("OpenAI project key (hidden): ")
+        if not key:
+            raise SystemExit("Missing scores: set OPENAI_API_KEY or use the hidden terminal prompt")
         save(score(key, *unseen[0]))
         print("First complete sentence response validated and cached.", flush=True)
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -147,6 +151,7 @@ def collect(key, universe):
                     f"{universe}: {min(pos + 4, len(unseen))}/{len(unseen)} new records cached",
                     flush=True,
                 )
+        sem.llm_cache.cache_clear()
     print(f"{universe}: all requested LLM rows validated.")
 
 
@@ -154,9 +159,4 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("universe", choices=["historical400", "dev"])
     args = p.parse_args()
-    credential = os.getenv("OPENAI_API_KEY")
-    if not credential and sys.stdin.isatty():
-        credential = getpass("OpenAI project key (hidden): ")
-    if not credential:
-        p.error("configure OPENAI_API_KEY or use the hidden terminal prompt")
-    collect(credential, args.universe)
+    collect(os.getenv("OPENAI_API_KEY"), args.universe)
