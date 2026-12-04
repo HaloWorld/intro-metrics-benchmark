@@ -739,8 +739,9 @@ def ingest_latex_intro(
     def last_bid() -> str | None:
         return blocks[-1]["block_id"] if blocks else None
 
-    def process_section(sec: ET.Element, level: int) -> None:
+    def process_section(sec: ET.Element, level: int, parent_id=None) -> None:
         nonlocal list_group_num
+        xml_id = sec.get("{http://www.w3.org/XML/1998/namespace}id") or parent_id
         t_el = sec.find("l:title", NS)
         if t_el is not None:
             heading_txt = _element_plain_text(t_el, skip_tags={"tag"})
@@ -758,7 +759,7 @@ def ingest_latex_intro(
                     "level": level,
                     "segments": [{"t": "text", "v": full_h}],
                     "source_spans": [
-                        {"xml_id": sec.get("{http://www.w3.org/XML/1998/namespace}id")}
+                        {"xml_id": xml_id}
                     ],
                 }
             )
@@ -767,8 +768,14 @@ def ingest_latex_intro(
             lname = _local(child.tag)
             if lname in ("title", "tags"):
                 continue
-            elif lname == "subsection":
-                process_section(child, level + 1)
+            elif lname in (
+                "subsection",
+                "subsubsection",
+                "paragraph",
+                "subparagraph",
+                "theorem",
+            ):
+                process_section(child, level + 1, xml_id)
             elif lname == "figure":
                 fig = _extract_figure_asset(
                     child,

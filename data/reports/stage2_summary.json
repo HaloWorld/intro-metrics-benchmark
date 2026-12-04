@@ -1,0 +1,148 @@
+{
+  "seed": 20261203,
+  "excluded": ["A01-2023", "A01-2024", "A01-2025", "A07-2023", "A08-2023", "A08-2025", "B07-2024", "B08-2024"],
+  "factor_order": ["words", "paragraphs", "sentences", "contribution_list", "list_items", "figures", "tables", "inline_math_per_1k", "display_math_per_1k", "cites_per_1k", "first_para_cite_share", "last_para_cite_share", "quantities", "quantity_support_share", "first_gap_position", "gap_sentence_share", "comparison_sentence_share", "prompts"],
+  "distribution_columns": ["valid_n", "p25", "median", "p75"],
+  "effects_columns": ["valid_n", "area_fraction", "tier_fraction_after_area_year", "permutation_p"],
+  "trigger_columns": ["papers", "papers_prompted", "prompt_predicates", "prose_sentences"],
+  "dev_by_rank": {
+    "A": [[30, 786.5, 966.0, 1242.5], [30, 6.0, 7.5, 12.5], [30, 33.0, 42.0, 55.25], [30, 0.0, 0.0, 1.0], [30, 0.0, 3.0, 4.0], [30, 0.0, 1.0, 1.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.7089], [30, 0.0, 0.0, 0.0], [30, 9.1188, 12.4127, 16.4762], [28, 0.0609, 0.2444, 0.4583], [28, 0.0, 0.0, 0.0096], [30, 0.0, 0.0, 2.0], [14, 0.0, 1.0, 1.0], [29, 0.0519, 0.125, 0.2188], [30, 0.0416, 0.0766, 0.0983], [30, 0.0838, 0.1541, 0.2], [30, 0.0, 0.0, 1.0]],
+    "B": [[30, 622.25, 758.0, 1000.75], [30, 5.0, 7.0, 10.5], [30, 29.0, 37.0, 45.75], [30, 0.0, 0.0, 1.0], [30, 0.0, 3.0, 3.0], [30, 0.0, 0.0, 1.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 2.2489], [30, 0.0, 0.0, 0.0], [30, 12.5095, 15.8652, 20.5183], [29, 0.0714, 0.2105, 0.4118], [29, 0.0, 0.0, 0.0526], [30, 0.0, 0.0, 0.75], [8, 0.0, 0.4583, 1.0], [27, 0.0801, 0.2222, 0.393], [30, 0.0301, 0.0563, 0.0958], [30, 0.0706, 0.1201, 0.1613], [30, 0.0, 0.0, 0.0]],
+    "C": [[30, 565.5, 736.0, 942.25], [30, 5.0, 6.0, 9.75], [30, 24.25, 31.5, 47.5], [30, 0.0, 0.0, 1.0], [30, 0.0, 1.5, 3.0], [30, 0.0, 0.0, 1.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.0], [30, 9.5648, 13.7716, 20.0671], [28, 0.0667, 0.2967, 0.5], [28, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 1.0], [10, 0.0, 0.25, 0.875], [25, 0.1034, 0.15, 0.2353], [30, 0.032, 0.0436, 0.0762], [30, 0.0557, 0.1112, 0.1509], [30, 0.0, 0.0, 0.0]],
+    "outside": [[30, 477.5, 578.5, 899.5], [30, 4.0, 6.0, 9.0], [30, 18.25, 25.5, 37.5], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 3.0], [30, 0.0, 0.0, 1.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.0], [30, 9.6564, 14.517, 22.8954], [28, 0.1215, 0.3125, 0.525], [28, 0.0, 0.0, 0.0], [30, 0.0, 0.0, 0.0], [5, 1.0, 1.0, 1.0], [26, 0.069, 0.1615, 0.3542], [30, 0.0397, 0.068, 0.0909], [30, 0.0568, 0.0871, 0.2], [30, 0.0, 0.0, 0.0]]
+  },
+  "dev_by_area": {
+    "交叉/综合/新兴": [[12, 545.5, 630.5, 765.5], [12, 4.75, 5.5, 6.0], [12, 23.75, 30.0, 37.75], [12, 0.0, 0.0, 1.0], [12, 0.0, 3.0, 3.25], [12, 0.0, 0.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 9.7315, 20.4021, 27.7642], [12, 0.1147, 0.3667, 0.5641], [12, 0.0, 0.0, 0.0263], [12, 0.0, 0.0, 0.0], [1, 0.0, 0.0, 0.0], [11, 0.0658, 0.1034, 0.1564], [12, 0.0484, 0.0822, 0.1], [12, 0.1187, 0.1665, 0.2021], [12, 0.0, 0.5, 1.0]],
+    "人工智能": [[12, 527.0, 681.5, 908.5], [12, 4.75, 6.0, 7.0], [12, 25.0, 29.0, 35.0], [12, 0.0, 0.0, 0.25], [12, 0.0, 0.0, 3.25], [12, 0.0, 1.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 12.8485, 15.6128, 21.4195], [12, 0.0656, 0.2538, 0.6], [12, 0.0, 0.0, 0.0633], [12, 0.0, 0.0, 0.25], [3, 0.0, 0.0, 0.5], [11, 0.102, 0.125, 0.276], [12, 0.0378, 0.0711, 0.1114], [12, 0.0631, 0.1153, 0.1899], [12, 0.0, 0.0, 0.25]],
+    "人机交互与普适计算": [[12, 469.75, 682.5, 880.75], [12, 5.75, 6.5, 7.5], [12, 18.75, 26.5, 34.0], [12, 0.0, 0.0, 1.0], [12, 0.0, 1.5, 3.0], [12, 0.0, 0.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 11.065, 14.8239, 23.9161], [11, 0.1952, 0.2857, 0.3824], [11, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [2, 0.125, 0.25, 0.375], [11, 0.025, 0.1667, 0.3121], [12, 0.0556, 0.0911, 0.1118], [12, 0.0635, 0.0969, 0.1945], [12, 0.0, 0.0, 0.0]],
+    "数据库/数据挖掘/内容检索": [[12, 609.5, 826.0, 1050.25], [12, 4.75, 5.5, 9.25], [12, 27.0, 41.5, 45.25], [12, 0.0, 0.0, 0.25], [12, 0.0, 1.5, 3.0], [12, 0.0, 1.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 10.4773, 13.5959, 21.4493], [12, 0.1562, 0.265, 0.3529], [12, 0.0, 0.0, 0.0312], [12, 0.0, 0.0, 0.25], [3, 0.5, 1.0, 1.0], [11, 0.0714, 0.1562, 0.2601], [12, 0.0348, 0.0471, 0.0852], [12, 0.0833, 0.1177, 0.138], [12, 0.0, 0.0, 0.0]],
+    "网络与信息安全": [[12, 650.5, 1119.5, 1302.0], [12, 6.0, 9.5, 13.75], [12, 34.25, 46.0, 53.0], [12, 0.0, 1.0, 1.0], [12, 0.0, 3.0, 3.0], [12, 0.0, 0.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.5351], [12, 0.0, 0.0, 0.0], [12, 9.7005, 14.0627, 18.1229], [10, 0.2158, 0.2762, 0.4115], [10, 0.0, 0.0, 0.0455], [12, 0.0, 0.0, 1.75], [4, 0.3125, 0.7083, 1.0], [11, 0.111, 0.1522, 0.3346], [12, 0.026, 0.0641, 0.105], [12, 0.0604, 0.1141, 0.179], [12, 0.0, 0.0, 0.0]],
+    "计算机体系结构/并行与分布计算/存储系统": [[12, 593.75, 772.5, 923.5], [12, 4.75, 6.0, 9.25], [12, 26.5, 36.0, 40.75], [12, 0.0, 0.5, 1.0], [12, 0.0, 3.0, 4.0], [12, 0.0, 0.0, 1.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 2.6246], [12, 0.0, 0.0, 0.0], [12, 14.062, 16.5571, 17.6319], [12, 0.1478, 0.2301, 0.5357], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.5, 1.25], [6, 0.0, 0.5, 1.0], [12, 0.081, 0.1271, 0.2238], [12, 0.0608, 0.0785, 0.0833], [12, 0.0304, 0.0527, 0.1611], [12, 0.0, 0.0, 0.25]],
+    "计算机图形学与多媒体": [[12, 560.25, 650.0, 789.25], [12, 4.75, 5.0, 6.5], [12, 22.75, 27.0, 37.25], [12, 0.0, 0.0, 0.0], [12, 0.0, 1.0, 3.0], [12, 1.0, 1.0, 1.25], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 5.4226, 12.5525, 15.6025], [10, 0.3783, 0.4773, 0.5958], [10, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [2, 0.25, 0.5, 0.75], [12, 0.12, 0.2017, 0.4196], [12, 0.045, 0.0745, 0.1109], [12, 0.0808, 0.1262, 0.1423], [12, 0.0, 0.0, 0.25]],
+    "计算机科学理论": [[12, 991.5, 1193.0, 1408.0], [12, 9.75, 11.0, 18.25], [12, 43.0, 51.0, 63.5], [12, 0.0, 0.0, 0.0], [12, 0.0, 1.0, 3.25], [12, 0.0, 0.0, 0.25], [12, 0.0, 0.0, 0.25], [12, 1.2146, 4.023, 25.3736], [12, 0.0, 0.0, 1.0158], [12, 11.0647, 15.8652, 18.876], [11, 0.0384, 0.0625, 0.2785], [11, 0.0, 0.0, 0.087], [12, 0.0, 0.0, 1.0], [5, 1.0, 1.0, 1.0], [9, 0.0714, 0.15, 0.2917], [12, 0.0142, 0.0289, 0.0429], [12, 0.0687, 0.1171, 0.1699], [12, 0.0, 0.0, 0.0]],
+    "计算机网络": [[12, 645.0, 961.5, 1225.25], [12, 5.75, 8.0, 10.25], [12, 28.75, 47.0, 55.75], [12, 0.0, 0.0, 1.0], [12, 0.0, 1.5, 3.25], [12, 0.0, 0.0, 1.25], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.3467], [12, 0.0, 0.0, 0.0], [12, 10.1505, 11.3415, 12.1981], [12, 0.0, 0.1736, 0.3571], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 1.25], [5, 0.5, 1.0, 1.0], [10, 0.0639, 0.0972, 0.1335], [12, 0.0326, 0.0634, 0.0778], [12, 0.0811, 0.1033, 0.1724], [12, 0.0, 0.0, 0.0]],
+    "软件工程/系统软件/程序设计语言": [[12, 529.0, 726.0, 968.25], [12, 4.75, 7.5, 9.0], [12, 23.75, 32.5, 44.25], [12, 0.0, 0.0, 0.25], [12, 0.0, 2.5, 4.0], [12, 0.0, 0.0, 0.25], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 0.0, 0.0, 0.0], [12, 12.4595, 15.5295, 18.5363], [11, 0.0958, 0.2632, 0.3438], [11, 0.0, 0.0, 0.0], [12, 0.0, 0.5, 2.25], [6, 0.0833, 0.4167, 0.875], [9, 0.0769, 0.2424, 0.5179], [12, 0.0132, 0.0308, 0.0608], [12, 0.0821, 0.126, 0.1514], [12, 0.0, 0.0, 1.0]]
+  },
+  "dev_effects": {
+    "cites_per_1k": [120, 0.1075, 0.0253, 0.512],
+    "comparison_sentence_share": [120, 0.0353, 0.0265, 0.539],
+    "contribution_list": [120, 0.0788, 0.0558, 0.19],
+    "display_math_per_1k": [120, 0.1082, 0.04, 0.373],
+    "figures": [120, 0.1113, 0.0283, 0.495],
+    "first_gap_position": [107, 0.0637, 0.0505, 0.237],
+    "first_para_cite_share": [113, 0.0866, 0.0399, 0.339],
+    "gap_sentence_share": [120, 0.1141, 0.0486, 0.209],
+    "inline_math_per_1k": [120, 0.2618, 0.0962, 0.015],
+    "last_para_cite_share": [113, 0.0641, 0.0281, 0.54],
+    "list_items": [120, 0.043, 0.0981, 0.037],
+    "paragraphs": [120, 0.1981, 0.0893, 0.027],
+    "prompts": [120, 0.1313, 0.0802, 0.063],
+    "quantities": [120, 0.0974, 0.0508, 0.202],
+    "quantity_support_share": [37, 0.1455, 0.1172, 0.377],
+    "sentences": [120, 0.1837, 0.1402, 0.003],
+    "tables": [120, 0.0562, 0.041, 0.359],
+    "words": [120, 0.186, 0.1395, 0.001]
+  },
+  "audit_pool": {
+    "False": 560,
+    "True": 23
+  },
+  "tier_q": {
+    "cites_per_1k": 0.54,
+    "comparison_sentence_share": 0.54,
+    "contribution_list": 0.418,
+    "display_math_per_1k": 0.4847,
+    "figures": 0.54,
+    "first_gap_position": 0.4266,
+    "first_para_cite_share": 0.4847,
+    "gap_sentence_share": 0.418,
+    "inline_math_per_1k": 0.09,
+    "last_para_cite_share": 0.54,
+    "list_items": 0.1332,
+    "paragraphs": 0.1215,
+    "prompts": 0.189,
+    "quantities": 0.418,
+    "quantity_support_share": 0.4847,
+    "sentences": 0.027,
+    "tables": 0.4847,
+    "words": 0.018
+  },
+  "dev_by_route": {
+    "latex": [[42, 639.75, 808.0, 1073.75], [42, 5.0, 6.0, 9.0], [42, 25.5, 38.0, 45.0], [42, 0.0, 0.0, 1.0], [42, 0.0, 2.5, 3.0], [42, 0.0, 0.0, 1.0], [42, 0.0, 0.0, 0.0], [42, 0.0, 0.0, 3.2281], [42, 0.0, 0.0, 0.0], [42, 11.9753, 16.0289, 21.7373], [42, 0.1542, 0.2667, 0.4026], [42, 0.0, 0.0, 0.0], [42, 0.0, 0.0, 1.0], [14, 0.0, 0.1667, 1.0], [39, 0.0546, 0.1562, 0.3403], [42, 0.0378, 0.0645, 0.0909], [42, 0.0679, 0.117, 0.1452], [42, 0.0, 0.0, 0.0]],
+    "pdf_layout": [[78, 536.25, 752.5, 1141.25], [78, 5.0, 7.0, 11.0], [78, 24.0, 33.0, 48.75], [78, 0.0, 0.0, 1.0], [78, 0.0, 3.0, 3.0], [78, 0.0, 0.5, 1.0], [78, 0.0, 0.0, 0.0], [78, 0.0, 0.0, 0.0], [78, 0.0, 0.0, 0.0], [78, 9.4845, 13.2253, 18.3106], [71, 0.0667, 0.2632, 0.5], [71, 0.0, 0.0, 0.0], [78, 0.0, 0.0, 1.0], [23, 0.0, 1.0, 1.0], [68, 0.0866, 0.1361, 0.2303], [78, 0.0323, 0.0612, 0.0981], [78, 0.0611, 0.1235, 0.2], [78, 0.0, 0.0, 0.0]]
+  },
+  "sensitivity": {
+    "pdf": {"inline_math_per_1k": [78, 0.3727, 0.0436, 0.62], "sentences": [78, 0.2729, 0.1757, 0.005], "words": [78, 0.2837, 0.1366, 0.039]},
+    "qa_pass": {"inline_math_per_1k": [91, 0.1198, 0.1028, 0.026], "sentences": [91, 0.2174, 0.1229, 0.035], "words": [91, 0.2541, 0.1407, 0.018]}
+  },
+  "unseen_dev": {
+    "A": [24, 7, 8, 1299],
+    "B": [28, 5, 6, 1066],
+    "C": [30, 3, 7, 1205],
+    "all": [112, 17, 23, 4505],
+    "outside": [30, 2, 2, 935],
+    "交叉/综合/新兴": [12, 6, 9, 434],
+    "人工智能": [9, 1, 1, 339],
+    "人机交互与普适计算": [12, 0, 0, 336],
+    "数据库/数据挖掘/内容检索": [12, 1, 1, 503],
+    "网络与信息安全": [12, 1, 2, 587],
+    "计算机体系结构/并行与分布计算/存储系统": [9, 1, 1, 327],
+    "计算机图形学与多媒体": [10, 1, 1, 299],
+    "计算机科学理论": [12, 0, 0, 741],
+    "计算机网络": [12, 2, 2, 544],
+    "软件工程/系统软件/程序设计语言": [12, 4, 6, 395]
+  },
+  "reviewer_grounded": {
+    "A": [45, 19, 25, 1600],
+    "B": [0, 0, 0, 0],
+    "C": [0, 0, 0, 0],
+    "all": [45, 19, 25, 1600],
+    "outside": [0, 0, 0, 0],
+    "交叉/综合/新兴": [0, 0, 0, 0],
+    "人工智能": [45, 19, 25, 1600],
+    "人机交互与普适计算": [0, 0, 0, 0],
+    "数据库/数据挖掘/内容检索": [0, 0, 0, 0],
+    "网络与信息安全": [0, 0, 0, 0],
+    "计算机体系结构/并行与分布计算/存储系统": [0, 0, 0, 0],
+    "计算机图形学与多媒体": [0, 0, 0, 0],
+    "计算机科学理论": [0, 0, 0, 0],
+    "计算机网络": [0, 0, 0, 0],
+    "软件工程/系统软件/程序设计语言": [0, 0, 0, 0]
+  },
+  "runs": {
+    "before_dev": {"bundled": 120, "fallback_docs": {"asset_number": ["A07-2024", "A10-2024", "C01-2023"], "compiler_exit": ["A06-2023", "B03-2025", "C06-2023"], "intro_section_missing": ["A07-2025", "B07-2025", "C04-2024", "O02-2023", "O02-2024"]}, "fallbacks": {"asset_number": 3, "compiler_exit": 3, "intro_section_missing": 5}, "ingest_failures": {}, "official_anchors": 0, "primary_ir": 120, "qa": {"pass": 86, "warn": 34}, "registered": 120, "routes": {"latex": 42, "pdf_layout": 78}, "warnings": {"asset_image_missing": 7, "assets_not_in_bundle_or_outside_intro": 2, "dangling_block_ends": 5, "display_equation_is_pdf_text": 8, "equation_text_unavailable": 8, "missing_registered_assets": 1, "suspect_paragraph_starts": 14, "word_count_drift": 13}},
+    "before_review": {"bundled": 32, "fallback_docs": {}, "fallbacks": {}, "ingest_failures": {"3Y5Uhf5KgGK": "anchor", "CRNwGauQpb6": "anchor", "JLulsRraDc": "anchor", "LiXDW7CF94J": "anchor", "PvLnIaJbt9": "anchor", "Q-WfHzmiG9m": "anchor", "RgUPdudkWlN": "anchor", "SrC-nwieGJ": "anchor", "U_T8-5hClV": "anchor", "V9oT5Jmxpu": "anchor", "h5OpjGd_lo6": "anchor", "j1FLTvgyAh": "anchor", "xjxUjHa_Wpa": "anchor"}, "official_anchors": 32, "primary_ir": 32, "qa": {"pass": 15, "warn": 17}, "registered": 45, "routes": {"markdown": 29, "pdf_layout": 2, "plaintext": 1}, "warnings": {"assets_not_in_bundle_or_outside_intro": 16, "dangling_block_ends": 2, "plaintext_only": 1, "suspect_paragraph_starts": 6}},
+    "dev": {"bundled": 120, "fallback_docs": {"asset_number": ["A07-2024", "A10-2024", "C01-2023"], "compiler_exit": ["A06-2023", "B03-2025", "C06-2023"], "intro_section_missing": ["A07-2025", "B07-2025", "C04-2024", "O02-2023", "O02-2024"]}, "fallbacks": {"asset_number": 3, "compiler_exit": 3, "intro_section_missing": 5}, "ingest_failures": {}, "official_anchors": 0, "primary_ir": 120, "qa": {"pass": 91, "warn": 29}, "registered": 120, "routes": {"latex": 42, "pdf_layout": 78}, "warnings": {"asset_image_missing": 7, "assets_not_in_bundle_or_outside_intro": 2, "dangling_block_ends": 4, "display_equation_is_pdf_text": 8, "equation_text_unavailable": 8, "missing_registered_assets": 1, "suspect_paragraph_starts": 16, "word_count_drift": 4}},
+    "review": {"bundled": 45, "fallback_docs": {}, "fallbacks": {}, "ingest_failures": {}, "official_anchors": 45, "primary_ir": 45, "qa": {"pass": 16, "warn": 29}, "registered": 45, "routes": {"markdown": 30, "pdf_layout": 3, "plaintext": 12}, "warnings": {"assets_not_in_bundle_or_outside_intro": 25, "dangling_block_ends": 2, "plaintext_only": 12, "suspect_paragraph_starts": 13}}
+  },
+  "readings": {
+    "audit": {"A02-2023/s035": "resolved_in_context", "A02-2024/s056": "resolved_in_context", "A03-2024/s007": "not_author_result", "A03-2024/s008": "not_author_result", "A03-2024/s013": "not_author_result", "A03-2024/s022": "not_author_result", "A04-2023/s034": "resolved_in_context", "A05-2023/s044": "needs_opponent", "A06-2024/s027": "not_author_result", "A07-2024/s021": "resolved_in_context", "A09-2024/s030": "not_author_result", "A10-2023/s034": "needs_opponent", "A10-2024/s041": "needs_opponent", "B01-2024/s035": "resolved_in_context", "B02-2024/s020": "not_author_result", "B04-2023/s017": "resolved_in_context", "B04-2023/s026": "resolved_in_context", "B06-2024/s040": "resolved_in_context", "B08-2025/s015": "not_author_result", "B10-2024/s037": "needs_opponent", "B10-2025/s010": "not_author_result", "B10-2025/s014": "not_author_result", "B10-2025/s023": "needs_opponent", "C04-2023/s019": "resolved_in_context", "C04-2023/s025": "resolved_in_context", "C08-2023/s045": "not_author_result", "C08-2023/s084": "resolved_in_context", "C10-2023/s042": "not_author_result", "C10-2023/s092": "resolved_in_context", "C10-2023/s094": "resolved_in_context", "C10-2023/s095": "resolved_in_context", "O01-2023/s014": "not_author_result", "O02-2024/s027": "not_author_result", "O03-2023/s030": "not_author_result", "O04-2024/s022": "not_author_result", "O07-2025/s029": "not_author_result", "O08-2025/s013": "resolved_in_context", "O10-2025/s028": "needs_opponent"},
+    "incidental_misses": {"A10-2024/s039": "best F1 score … compared with unspecified SOTA methods"},
+    "reviews": {"1mNssCWt_v": "claim_evidence_scope", "2YQrqe4RNv": "comparison_coverage", "3Y5Uhf5KgGK": "organization_contribution", "5N0wtJZ89r9": "comparison_coverage", "7JsGYvjE88d": "claim_evidence_scope", "BqrPeZ_e5P": "concept_clarity", "CRNwGauQpb6": "comparison_coverage", "DEGjDDV22pI": "concept_clarity", "FZdJQgy05rz": "concept_clarity", "FkSp8VW8RjH": "claim_evidence_scope", "Hnk1WRMAYqg": "motivation", "JLulsRraDc": "claim_evidence_scope", "JpbLyEI5EwW": "claim_evidence_scope", "LiXDW7CF94J": "organization_contribution", "MhuFzFsrfvH": "motivation", "Ojpb1y8jflw": "claim_evidence_scope", "PLUXnnxUdr4": "organization_contribution", "PhanPLSHRt": "claim_evidence_scope", "PvLnIaJbt9": "body_request", "Q-WfHzmiG9m": "claim_evidence_scope", "RgUPdudkWlN": "claim_evidence_scope", "RlpJmARXqj": "claim_evidence_scope", "SMYdcXjJh1q": "claim_evidence_scope", "SrC-nwieGJ": "claim_evidence_scope", "U_T8-5hClV": "motivation", "V9oT5Jmxpu": "comparison_coverage", "VD-AYtP0dve": "comparison_coverage", "WzGdBqcBicl": "claim_evidence_scope", "ZMz-sW6gCLF": "claim_evidence_scope", "ZTK3SefE8_Z": "claim_evidence_scope", "cCFqcrq0d8": "concept_clarity", "fk7RbGibe1": "concept_clarity", "g2YraF75Tj": "positive", "gU5sJ6ZggcX": "concept_clarity", "h5OpjGd_lo6": "presentation", "hJqGbUpDGV": "claim_evidence_scope", "hy0a5MMPUv": "concept_clarity", "j1FLTvgyAh": "presentation", "l6CpxixmUg": "concept_clarity", "mRieQgMtNTQ": "claim_evidence_scope", "sd90a2ytrt": "organization_contribution", "ueYYgo2pSSU": "presentation", "uqg3FhRZaq": "presentation", "w9WUQkBvpI": "claim_evidence_scope", "xjxUjHa_Wpa": "motivation"},
+    "wrong_predicate": {"B10-2025/s023": {"flagged": "outperforms", "missed": "surpasses"}}
+  },
+  "audit_labels": {
+    "no_prompt/not_author_result": 12,
+    "no_prompt/resolved_in_context": 3,
+    "prompt/needs_opponent": 6,
+    "prompt/not_author_result": 5,
+    "prompt/resolved_in_context": 12
+  },
+  "audit_precision": {
+    "correctly_targeted_prompts": 5,
+    "prompt_sentences_reviewed": 23,
+    "sampled_silent_cues": 15,
+    "sampled_silent_misses": 0,
+    "sentences_needing_a_prompt": 6
+  },
+  "review_overlap": {
+    "body_request": {"list_item": 1, "papers": 1, "sentence": 1},
+    "claim_evidence_scope": {"asset_ref": 1, "citation": 2, "comparator": 2, "comparison_cue": 6, "gap_marker": 2, "inline_equation": 2, "list_item": 1, "papers": 18, "prompt": 1, "sentence": 18},
+    "comparison_coverage": {"citation": 3, "comparator": 1, "comparison_cue": 1, "papers": 5, "sentence": 5},
+    "concept_clarity": {"asset_ref": 2, "comparison_cue": 2, "gap_marker": 1, "papers": 8, "sentence": 8},
+    "motivation": {"citation": 1, "comparison_cue": 1, "papers": 4, "sentence": 4},
+    "organization_contribution": {"citation": 1, "comparator": 1, "comparison_cue": 1, "papers": 4, "sentence": 4},
+    "positive": {"asset_ref": 1, "papers": 1, "sentence": 1},
+    "presentation": {"citation": 1, "comparison_cue": 1, "gap_marker": 1, "papers": 4, "quantity": 1, "sentence": 4}
+  }
+}
