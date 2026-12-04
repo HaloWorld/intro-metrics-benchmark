@@ -227,16 +227,20 @@ def llm_payload(ir, content):
     }
 
 
-def llm_results(ir, content, record):
-    packet = llm_payload(ir, content)
-    if record["input_sha256"] != digest([LLM_PROMPT, packet]) or record["doc_id"] != ir["doc_id"]:
+def validate_llm(doc_id, packet, record):
+    if record["input_sha256"] != digest([LLM_PROMPT, packet]) or record["doc_id"] != doc_id:
         raise ValueError("LLM cache does not match manuscript and frozen prompt")
-    sentences = inputs(ir, content)[0]
     rows = record["scores"]
-    if [r[0] for r in rows] != [s["sid"] for s in sentences] or any(
+    if [r[0] for r in rows] != [s[0] for s in packet["sentences"]] or any(
         len(r) != 4 or any(type(v) is not int or not 0 <= v <= 4 for v in r[1:]) for r in rows
     ):
         raise ValueError("invalid LLM sentence IDs or scores")
+    return rows
+
+
+def llm_results(ir, content, record):
+    rows = validate_llm(ir["doc_id"], llm_payload(ir, content), record)
+    sentences = inputs(ir, content)[0]
     return as_results(sentences, {k: [r[i] for r in rows] for i, k in enumerate(LLM, 1)}, "llm")
 
 
