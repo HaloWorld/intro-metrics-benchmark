@@ -10,6 +10,7 @@ from scipy.stats import rankdata
 from . import backtest_stats as stats, sentence_alpha as alpha, sentence_semantics as sem
 
 KS = (1, 3, 5)
+NONLONG_MAX_TOKENS = 40
 METRICS = ("auc", "hit1", "hit3", "hit5")
 METHODS = ("rank", "logit")
 PAIRED_DRAWS = 19999
@@ -73,24 +74,38 @@ def summary(observed, baseline):
     return record
 
 
+def nonlong_table(keys, rows, labels, scores_by_name):
+    """Re-rank saved sentence scores among eligible short sentences in each paper."""
+    observed = {name: [] for name in scores_by_name}
+    chances = []
+    for i, key in enumerate(keys):
+        take = np.asarray(rows[key]["tokens"]) <= NONLONG_MAX_TOKENS
+        restricted = labels[key][take]
+        if restricted.any() and not restricted.all():
+            chances.append(chance(restricted))
+            for name, scores in scores_by_name.items():
+                observed[name].append(measurements(np.asarray(scores[i])[take], restricted))
+    if not chances:
+        return {name: {"n": 0} for name in scores_by_name}
+    baseline = np.mean(chances, axis=0)
+    return {
+        name: dict(n=len(chances), **summary(values, baseline)) for name, values in observed.items()
+    }
+
+
 def single_table(keys, rows, scored, labels, names, family):
     tables = {name: [] for name in names}
-    short = {name: [] for name in names}
-    chances, short_chances = [], []
+    chances = []
     for key in keys:
         y = labels[key]
         masks = null_masks(key, y)
-        take = np.asarray(rows[key]["tokens"]) <= 40
-        restricted = y[take]
-        eligible = restricted.any() and not restricted.all()
         chances.append(chance(y))
-        if eligible:
-            short_chances.append(chance(restricted))
         for name in names:
             scores = scored[key][name]
             tables[name].append(measurements(scores, masks))
-            if eligible:
-                short[name].append(measurements(scores[take], restricted))
+    short = nonlong_table(
+        keys, rows, labels, {name: [scored[k][name] for k in keys] for name in names}
+    )
     out = {}
     for name in names:
         avg = np.mean(tables[name], axis=0)
@@ -101,10 +116,7 @@ def single_table(keys, rows, scored, labels, names, family):
             **summary([obs], np.mean(chances, axis=0)),
             p=dict(zip(METRICS, p, strict=True)),
             q={},
-            nonlong=dict(
-                n=len(short_chances),
-                **(summary(short[name], np.mean(short_chances, axis=0)) if short_chances else {}),
-            ),
+            nonlong=short[name],
         )
     for metric in METRICS:
         adjusted = stats.bh({k: out[k]["p"][metric] for k in family})

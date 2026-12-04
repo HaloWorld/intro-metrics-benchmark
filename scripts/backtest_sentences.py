@@ -80,6 +80,7 @@ def backtest(llm=False):
         {k: papers[k] for k in main}, [papers[k] for k in controls], columns
     )
     chance = np.mean([oof.chance(labels[k]) for k in main], axis=0)
+    nonlong = oof.nonlong_table(main, rows, labels, predictions)
     combos = {}
     for name, values in obs.items():
         alert = np.mean(alarms[name], axis=0)
@@ -87,6 +88,7 @@ def backtest(llm=False):
             n=len(main),
             **oof.summary(values, chance),
             alarm_auc=dict(max=alert[0], top3_mean=alert[1]),
+            nonlong=nonlong[name],
         )
     base = {
         name: [oof.measurements(scored[k][name], labels[k]) for k in main]
@@ -115,7 +117,7 @@ def backtest(llm=False):
             factors_bh=len(family),
             paired_holm=len(paired),
             nonmodal_min=5,
-            nonlong_max_ir_tokens=40,
+            nonlong_max_ir_tokens=oof.NONLONG_MAX_TOKENS,
             embedding=sem.EMBED,
             nli=sem.NLI,
             llm_run=llm,
