@@ -250,7 +250,7 @@ def review_archive(ids, group, collect):
     proofs = {}
     for row in rows(inventory):
         key = row["forum_id"]
-        if (key == PILOT[-1] and group != "reviewer-grounded") or not (
+        if not (
             key in ids
             or group == "historical400"
             or group == "reviewer-grounded"
@@ -391,6 +391,11 @@ def select(ids, group=None, external=None, on_error=None):
         return specs
     if group == "pilot":
         ids = PILOT
+    if group in {"historical400", "reviewer-grounded"}:
+        review_archive(ids, group, collect)
+        if group == "historical400":
+            print(f"{len(specs)} verified manuscript versions among 400 registered forums")
+        return specs
     for split in ("dev", "test"):
         if group != split and not any(
             key.startswith("T-") == (split == "test") for key in ids
@@ -408,13 +413,11 @@ def select(ids, group=None, external=None, on_error=None):
     for row in papers:
         if row["id"] in ids or group == "historical":
             collect(row["id"], historical_spec, row, sections, recovery, stats)
-    if PILOT[-1] in ids or group == "historical400":
+    if PILOT[-1] in ids:
         collect(PILOT[-1], markdown_spec)
-    if group in {"historical400", "reviewer-grounded"} or set(ids) - selected:
-        review_archive(ids, group, collect)
+    if remaining := set(ids) - selected:
+        review_archive(remaining, group, collect)
     missing = set(ids) - selected
-    if group == "historical400":
-        print(f"{len(specs)} verified manuscript versions among 400 registered forums")
     if missing and on_error is None:
         raise ValueError(
             "no registered same-version input for " + ", ".join(sorted(missing))

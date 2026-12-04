@@ -228,7 +228,7 @@ def extract(ir, content):
     )
 
 
-def corpus_rows(root):
+def primary_bundles(root):
     works = {w["work_id"]: w for w in sources.rows(root / "works.jsonl")}
     catalog = sources.read(sources.DATA / "benchmark/sampling/venues.json")
     venues = {v["series"]: v for v in catalog["venues"]}
@@ -244,12 +244,7 @@ def corpus_rows(root):
         if venue := venues.get(w.get("venue_series")):
             rank = rank or ("outside" if venue["rank"] == "O" else venue["rank"])
             area = area or catalog["areas"][venue["area"]]
-        row = extract(
-            sources.read(directory / "ir.json"),
-            sources.read(directory / "content.json"),
-        )
-        yield dict(
-            **row,
+        yield directory, d, dict(
             split=d["split"],
             route=e["route"],
             qa=e["qa_status"],
@@ -258,6 +253,12 @@ def corpus_rows(root):
             area=area,
             venue_series=w.get("venue_series"),
         )
+
+
+def corpus_rows(root):
+    for directory, _, metadata in primary_bundles(root):
+        row = extract(sources.read(directory / "ir.json"), sources.read(directory / "content.json"))
+        yield {**row, **metadata}
 
 
 if __name__ == "__main__":
