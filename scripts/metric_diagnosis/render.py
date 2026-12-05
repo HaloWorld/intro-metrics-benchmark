@@ -58,7 +58,7 @@ def figs(v,systems,head):
     rows=[[NAME[m],f'{tally(st[m]["style"],"artificial")}/10',f'{tally(st[m]["repeat"],"artificial")}/10',f'{tally(st[m]["noise"],"undetermined")}/20'] for m in MET]
     arr.append('<figure><div class="kicker">无实质改动 · 同 10 篇，20 对</div><h2>'+e(head[1])+'</h2>'+image('noise.svg','紫色为同义改写，灰色为原文重复，显示产生确定偏好的次数')+table(['指标','同义改写','原样重复','合计待定'],rows,'mini')+'<figcaption>紫色为同义改写，灰色为原样重复。条形只计给等价意见分出高低。转为待定的次数在下文另列。</figcaption></figure>')
     rows=[[NAME[m],*[f'{data[m]["counts"][z]}/40' for z in ('B','C','tie','undetermined')]] for m in MET]
-    arr.append('<figure><div class="kicker">真实原答 · 同批 40 篇</div><h2>'+e(head[2])+'</h2>'+image('systems.svg','直读胜、加 IR 胜、打平及待定的全部论文计数')+table(['指标','直读胜','IR 胜','平','待定'],rows,'mini')+'<figcaption>依次为蓝色直读胜、绿色加 IR 胜、灰色平局、棕色待定。双边得分均可裁决时才判平。盲选列为模型回顾性判断。</figcaption></figure>')
+    arr.append('<figure><div class="kicker">真实原答 · 同批 40 篇</div><h2>'+e(head[2])+'</h2>'+image('systems.svg','直读胜、加 IR 胜、打平及待定的全部论文计数')+table(['指标','直读胜','IR 胜','平','待定'],rows,'mini')+'<figcaption>图中是 40 篇的换序盲选，表中另列两项旧评分。蓝色为直读胜，绿色为加 IR 胜。两种顺序未达成一致时保留待定。</figcaption></figure>')
     return '<div class="figgrid">'+''.join(arr)+'</div>'
 def validate_section(v,keys,control,ballots):
     st=v['metrics']
@@ -197,6 +197,11 @@ def main():
     if ss['legacy']['discordance_upper'] is not None:
         html+=f'<p>旧有用门槛在 40 篇没有产生胜负，配对重抽样区间在零点退化。按独立抽篇的二项模型，零次胜负对应的两侧 95% 精确区间上限仍为 {pct(ss["legacy"]["discordance_upper"])}。</p>'
     html+=f'<p class="note">另看未参与本轮构造试题的 {s2["n"]} 篇，盲选直读胜 {s2["counts"]["B"]}，加 IR 胜 {s2["counts"]["C"]}，平 {s2["counts"]["tie"]}，待定 {s2["counts"]["undetermined"]}。40 篇原本就已接受两轮评测。构造题和真实系统比较不合并计数。</p>'
+    waiting=get('pending_papers.json')
+    pending_rows=[]
+    for k,z in waiting.items():
+        pending_rows.append(['<a href="#paper-'+k+'">'+k+'</a>',e(z['reason']),'、'.join('<a href="'+pdf(k,i)+'">第 '+str(i)+' 页</a>' for i in z['pages'])])
+    html+=fold('4 篇待定，分别卡在哪里',table(['论文','两张票及原页复核','查原稿'],pending_rows)+'<p>如果只解除两处引文定位障碍，原票会增加 1 篇加 IR 胜及 1 篇平局，另 2 篇仍有实质分歧。这里保留冻结的 5 胜、6 胜、25 平、4 待定。<a href="pending_papers.json">四篇的机器可读记录</a></p>')
     for r in sysdata['rows']:
         k=r['id'];html+=fold(k+'　'+r['title']+'　·　'+RAW[r['metrics']['pair']['value']],'<p><a href="'+pdf(k)+'">本地同版 PDF</a>　<a href="'+e(r['url'])+'">登记来源</a></p>'+card(k,r,votes[k]),'paper-'+k)
     html+='</section><section class="section" id="methods"><h2>可以据此做什么决策</h2><p class="verdict">'+e(edit['decision'])+'</p>'

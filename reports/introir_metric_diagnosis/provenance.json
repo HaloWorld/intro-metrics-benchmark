@@ -1,0 +1,284 @@
+{
+  "baseline": "dcf2a4744c701fcff9b11be5426d542b3fa11cff",
+  "current_paper_versions_verified": 40,
+  "original_answer_pairs_verified": 40,
+  "holdout_papers": 10,
+  "controlled_pairs": 40,
+  "retrospective_pairs": 40,
+  "mirrored_request_fingerprints_verified": 160,
+  "mechanical_ballot_corrections_verified": [
+    [
+      "A08-2024",
+      "z1a519c417dc6e30b2e"
+    ],
+    [
+      "C06-2024",
+      "z850af76b46be149e7f"
+    ],
+    [
+      "C06-2024",
+      "z7c7dcc48df236cda32"
+    ],
+    [
+      "C06-2024",
+      "z109b1e031c3231a482"
+    ],
+    [
+      "B01-2023",
+      "zd675f8411677ba4ae3"
+    ],
+    [
+      "B04-2025",
+      "z53c677adeb4c106862"
+    ],
+    [
+      "B04-2025",
+      "zae04f99bc2555de979"
+    ],
+    [
+      "B06-2025",
+      "z476db6739bf721ecd0"
+    ],
+    [
+      "B06-2025",
+      "z4be342f74f63aff892"
+    ],
+    [
+      "B08-2023",
+      "z7077336dd0258f6794"
+    ],
+    [
+      "O01-2025",
+      "zbacea9358ce47c2e5e"
+    ]
+  ],
+  "stages": {
+    "key_utc": "2026-12-05T08:01:59+00:00",
+    "validation_lock_utc": "2026-12-05T09:35:49+00:00",
+    "first_natural_call_utc": "2026-12-05T09:35:50Z"
+  },
+  "completed": 525,
+  "failed": 25,
+  "transport_interrupted": 24,
+  "unclosed": 0,
+  "failed_attempts": [
+    {
+      "paper": "C06-2024",
+      "call": "z0f1aa274c8766edcd0-source",
+      "started_utc": "2026-12-05T07:54:26Z",
+      "seconds": 420.02,
+      "error": "client failure"
+    },
+    {
+      "paper": "C04-2025",
+      "call": "z05655232c912fa303d",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.19,
+      "error": "client failure"
+    },
+    {
+      "paper": "C04-2025",
+      "call": "z81d4cdfdc22d2d6582",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.04,
+      "error": "client failure"
+    },
+    {
+      "paper": "C06-2024",
+      "call": "z34011ebae3e0fc52f1",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.14,
+      "error": "client failure"
+    },
+    {
+      "paper": "O05-2024",
+      "call": "ze6d51817f7ccaf2788",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.04,
+      "error": "client failure"
+    },
+    {
+      "paper": "O09-2025",
+      "call": "z468059dbd1ae303a1b",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.2,
+      "error": "client failure"
+    },
+    {
+      "paper": "O09-2025",
+      "call": "z9c1cfb900daf5c99f6",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.19,
+      "error": "client failure"
+    },
+    {
+      "paper": "O10-2023",
+      "call": "z89cbc4fc78954349a0",
+      "started_utc": "2026-12-05T08:02:38Z",
+      "seconds": 420.02,
+      "error": "client failure"
+    },
+    {
+      "paper": "B10-2023",
+      "call": "z2da79745312d4a27c1",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.53,
+      "error": "client failure"
+    },
+    {
+      "paper": "B10-2023",
+      "call": "z6df592684b35d5c766",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.25,
+      "error": "client failure"
+    },
+    {
+      "paper": "B10-2023",
+      "call": "zefbdc87517a52f3703",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.32,
+      "error": "client failure"
+    },
+    {
+      "paper": "B10-2023",
+      "call": "zf1b1bc1bb600b189c7",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.22,
+      "error": "client failure"
+    },
+    {
+      "paper": "C03-2024",
+      "call": "z6480867c73d7c1d17d",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.29,
+      "error": "client failure"
+    },
+    {
+      "paper": "C04-2025",
+      "call": "z94bf840c1f21346fff",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.25,
+      "error": "client failure"
+    },
+    {
+      "paper": "C06-2024",
+      "call": "z31c8e4b3104d30d115",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.29,
+      "error": "client failure"
+    },
+    {
+      "paper": "C06-2024",
+      "call": "z8f1eca7758fabbb83c",
+      "started_utc": "2026-12-05T08:02:45Z",
+      "seconds": 420.14,
+      "error": "client failure"
+    },
+    {
+      "paper": "A04-2025",
+      "call": "za1e191f93df52c948d",
+      "started_utc": "2026-12-05T08:02:46Z",
+      "seconds": 420.13,
+      "error": "client failure"
+    },
+    {
+      "paper": "C03-2024",
+      "call": "z967a191c91c28db159",
+      "started_utc": "2026-12-05T08:02:46Z",
+      "seconds": 420.17,
+      "error": "client failure"
+    },
+    {
+      "paper": "C04-2025",
+      "call": "z23d994fb1fe6e711d2",
+      "started_utc": "2026-12-05T08:02:46Z",
+      "seconds": 420.06,
+      "error": "client failure"
+    },
+    {
+      "paper": "O09-2025",
+      "call": "z9d763b98d7ac40c8a1",
+      "started_utc": "2026-12-05T08:02:46Z",
+      "seconds": 420.12,
+      "error": "client failure"
+    },
+    {
+      "paper": "C06-2024",
+      "call": "zcc1588e980a8fe5125",
+      "started_utc": "2026-12-05T08:03:10Z",
+      "seconds": 420.03,
+      "error": "client failure"
+    },
+    {
+      "paper": "C06-2024",
+      "call": "z850af76b46be149e7f-source",
+      "started_utc": "2026-12-05T08:03:16Z",
+      "seconds": 420.02,
+      "error": "client failure"
+    },
+    {
+      "paper": "A08-2024",
+      "call": "z1a519c417dc6e30b2e",
+      "started_utc": "2026-12-05T08:03:18Z",
+      "seconds": 420.02,
+      "error": "client failure"
+    },
+    {
+      "paper": "B10-2023",
+      "call": "z7aa58150936199d68d",
+      "started_utc": "2026-12-05T08:03:19Z",
+      "seconds": 420.01,
+      "error": "client failure"
+    },
+    {
+      "paper": "O10-2023",
+      "call": "zd7b2dc7ff6880e5f26",
+      "started_utc": "2026-12-05T08:03:27Z",
+      "seconds": 420.02,
+      "error": "client failure"
+    }
+  ],
+  "model_counts": {
+    "gpt-6.1-terra": 190,
+    "gpt-6.2-astra": 41,
+    "gpt-6.2-sol": 294
+  },
+  "all_distinct_stateless_sessions": true,
+  "tokens": {
+    "input_tokens": 19849913,
+    "cached_input_tokens": 3189760,
+    "output_tokens": 530905,
+    "reasoning_output_tokens": 217532
+  },
+  "human_pairwise_ratings_found": 0,
+  "certainties": {
+    "fact": "source-backed",
+    "importance": "independent model proxy",
+    "style": "independent semantic check",
+    "repeat": "byte identity"
+  },
+  "inputs": {
+    "reports/introir_vs_llm/papers.json": "90b25b7951b75151b854e31101740f6b2663c7b3d09f4723b2dddbdfa700198d",
+    "reports/introir_vs_llm/blind_verdicts.json": "54da1d978f0d122c7e1aed4d937e97e4f9f26880b8283a54dfd3b3f535f47546",
+    "reports/introir_vs_llm/report.html": "c4e6d20c5116f2ebaf42ab8471f109c1e03c79d5c8b5dfc5d60963d4d457a7ff",
+    "reports/introir_judge_audit/papers.json": "502a7386c37990f50eb8a5009ede7d42c501bde6e2e23d63695e7e08041fa447",
+    "reports/introir_judge_audit/report.html": "07552c8ed39a8550d39db85dca547223e150ea006afa8919a31d94028a71f32c",
+    "reports/introir_judge_audit/control_keys.json": "b38276f98a109f0156f0c7874e7209d82d9dc5230b721468bd99fb3e7047219a",
+    "reports/introir_judge_audit/exam_answers.json": "5a504218ff1bf28df49776d33b06b7411b5292a9b0b056d20f31fe60aaff24b1",
+    "reports/introir_judge_audit/cached_references.json": "e018069050e394111d0e2ca084e38e92385b037562ad4a6e9365c6bbb145855a",
+    "scripts/metric_diagnosis/questions.py": "7f9b2491c1ec7222ed81f747769aaea23f9c47be6697473ec9d61850fd5fa545",
+    "scripts/introir_study/protocol.py": "e1576fdced55b8cdb1fc5a798c83a8bb36750fa3e5ba2074c5e56f7f8f12a4ab",
+    "scripts/introir_audit/rules.py": "0339ad8fc68f41b1a73b556ecb8641adbbbe187be4b9232b93ea5bf4feb47c5a",
+    "scripts/introir_audit/assess.py": "738437008a496b951405f2bce341c7b8f9d4aa92eef4499fec04b4e8ab9f5992",
+    "scripts/introir_audit/results.py": "c514908207631d65a83549b591c6df65cd001b5577b4d808060480a29407e19f"
+  },
+  "result_hashes": {
+    "prior_recount.json": "3521f1d7b96eca6ee3dc758d20ddb2c2e9805abba4b2437429e41941a8b32370",
+    "validation.json": "2fc1282228bea87f274c2223f12eb4351faddb948e0ab4700ebbc0dd3f990968",
+    "systems.json": "97b02173e3573efe6f572d12014b95bf593b787b3e5396e66a80e05ca9902829",
+    "validation_ratings.json": "e0e01c0eb6da25f5c1337a16c7a8c9644cc8890bff0eacfb61f86eb6fa19c78d",
+    "validation_ballots.json": "c70417dd45ccbc31703cf0c072e2465e62db57d6ba69a366f07307b1fac26608",
+    "retrospective_ballots.json": "c2e8cf966be846dd2ea931dcaf36a0742c46a338994f162efaccf8f8fe99d4a1",
+    "expert_cases.json": "bd800d719b1722ec2f951c5e6c8d0ef5353fd1b6151c8bc625eb6f20f5568524"
+  }
+}

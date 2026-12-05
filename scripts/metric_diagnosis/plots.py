@@ -42,13 +42,11 @@ def main():
             ax.text(10.24,i+offset,f'{n}/10',va='center',color=col,fontsize=9.5)
     finish(fig,'noise')
     fig,ax=axes(40);ax.set_xticks([0,10,20,30,40])
-    for i,m in enumerate(METHODS):
-        x=0
-        for key,col in zip(['B','C','tie','undetermined'],COL):
-            n=sys[m]['counts'][key]
-            ax.barh(i,n,left=x,height=.43,color=col,edgecolor='#fffefa',lw=.55)
-            if n>=6:ax.text(x+n/2,i,f'{n}/40',ha='center',va='center',color='white' if key in ('B','C') else '#263d3e',fontsize=9)
-            x+=n
-        ax.text(40.5,i,'40 篇',va='center',fontsize=9.5)
+    ax.set(ylim=(3.5,-.55),yticks=[0,1,2,3],yticklabels=['直读胜','加 IR 胜','平局','待定'])
+    for i,(key,col) in enumerate(zip(['B','C','tie','undetermined'],COL)):
+        n=sys['pair']['counts'][key]
+        ax.barh(i,40,height=.44,color='#e9ede7')
+        ax.barh(i,n,height=.44,color=col)
+        ax.text(40.5,i,f'{n}/40',va='center',fontsize=10.5)
     finish(fig,'systems')
 if __name__=='__main__':main()

@@ -1,0 +1,115 @@
+{
+  "A08-2024": {
+    "reason": "两种顺序各选一方。直读指出把测速配置与更高准确率放在同一结论中的问题，加 IR 指出另一数据集缺少相应测速。两票权衡不同。",
+    "pages": [
+      2,
+      7,
+      9,
+      13
+    ],
+    "metric": {
+      "value": "undetermined",
+      "cause": "order_or_session_disagreement",
+      "individual": [
+        "B",
+        "C"
+      ]
+    }
+  },
+  "B03-2024": {
+    "reason": "两票都认可分母错了。一票认为附带 92% 估算足以影响编辑，一票认为双方提出相同的更正要求。",
+    "pages": [
+      4,
+      6,
+      11
+    ],
+    "metric": {
+      "value": "undetermined",
+      "cause": "order_or_session_disagreement",
+      "individual": [
+        "B",
+        "equal_useful"
+      ]
+    }
+  },
+  "B04-2025": {
+    "reason": "两票均优先加 IR。一票引用的表号与 Wrong Logic 数据行之间还有表头及其他行。六个数可在同一张表核实，原引连续性要求未通过。",
+    "pages": [
+      7
+    ],
+    "metric": {
+      "value": "undetermined",
+      "cause": "source",
+      "individual": [
+        "C",
+        "C"
+      ]
+    },
+    "original_page_checks": [
+      {
+        "source": "B",
+        "page": 7,
+        "quote": "TABLE I\nWrong Logic 9.76 39.63 57.93 35.77 2.22 3.64",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "原页表 I 的 Wrong Logic 数据行确有六个所引数值。表号和数据行在同一表，二者之间还有列头和其他行，并非连续原引。"
+      }
+    ]
+  },
+  "B06-2025": {
+    "reason": "两票均判同样有用。一票的原引是第 17 页表 3 标题。纸面可连续读到标题，文本层插入了表头。原表也确认 1,456 道 UEQ 题和 51.6%、18.0% 两个比例。",
+    "pages": [
+      17
+    ],
+    "metric": {
+      "value": "undetermined",
+      "cause": "source",
+      "individual": [
+        "equal_useful",
+        "equal_useful"
+      ]
+    },
+    "original_page_checks": [
+      {
+        "source": "B",
+        "page": 17,
+        "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation compared to total instruction count,",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。"
+      },
+      {
+        "source": "C",
+        "page": 17,
+        "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation compared to total instruction count, within UEQ problems (1456 problems).",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。"
+      },
+      {
+        "source": "independent",
+        "page": 17,
+        "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。"
+      },
+      {
+        "source": "independent",
+        "page": 17,
+        "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。"
+      },
+      {
+        "source": "independent",
+        "page": 17,
+        "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation",
+        "matched": false,
+        "context": "",
+        "original_page_reading": "打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。"
+      }
+    ]
+  }
+}

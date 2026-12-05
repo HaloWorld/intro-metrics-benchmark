@@ -11,7 +11,7 @@
 python3 scripts/metric_diagnosis/render.py
 ```
 
-进行中的报告另附 [逐例进度快照](progress.json)。未收到整对判词的题标成待运行。完整结果锁定后，正式结果和门槛判定使用下列专用文件。
+[实验状态与文件索引](progress.json)记录全部完成的盲票和逐例数据入口。正式结果和门槛判定使用下列专用文件。
 
 如需从统计值重画图，使用有 Matplotlib 和中文字体的 Python 运行 `scripts/metric_diagnosis/plots.py`。图中文字已嵌入 SVG，浏览报告不需要该绘图环境。
 
@@ -47,7 +47,7 @@ python3 scripts/metric_diagnosis/render.py
 
 - [背景数字逐篇重算](prior_recount.json) · [试题及原意见来源](controlled.json) · [答案键锁](validation_key_lock.json) · [正式评分结果锁](validation_result_lock.json)
 - [十篇事实键的原稿核对](physical_fact_checks.json) · [诊断稿引文上下文与机械定位结果](diagnostic_source_index.json) · [独立算术与有限枚举](diagnostic_calculations.json) · [公式盲票与原版量词](typeset_ballot_check.json)
-- [留出单条评分和仲裁](validation_ratings.json) · [留出左右盲选原票](validation_ballots.json) · [十六篇及指定分母案例的独立读稿](deep_readings.json) · [四十篇系统盲选原票](retrospective_ballots.json)
-- [调用账本](calls.json) · [限流与恢复记录](transport.json) · [稿件版本、盲包输入和时间顺序](provenance.json)
+- [留出单条评分和仲裁](validation_ratings.json) · [留出左右盲选原票](validation_ballots.json) · [十六篇及指定分母案例的独立读稿](deep_readings.json) · [四十篇系统盲选原票](retrospective_ballots.json) · [4 篇待定的逐项原因](pending_papers.json)
+- [调用账本](calls.json) · [限流与恢复记录](transport.json) · [稿件版本、盲包输入和时间顺序](provenance.json) · [离线打开与干净检出复算记录](verification.json)
 
 专家可单独打开评审表，也可运行 `python3 scripts/metric_diagnosis/expert.py --portable`，得到 `local/introir-metric-diagnosis/anonymous-expert-packet.zip`。包内有独立入口、80 对匿名完整意见和 40 份指纹一致的 PDF。填好的判词由专家自行导出。本轮没有收到人类答卷。组织者映射保存在报告目录，未进入外发盲包。

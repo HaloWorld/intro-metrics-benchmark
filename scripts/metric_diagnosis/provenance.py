@@ -68,4 +68,8 @@ def main():
              inputs=f['input_sha256'],result_hashes={s:sig(ROOT/s) for s in ['prior_recount.json','validation.json','systems.json','validation_ratings.json','validation_ballots.json','retrospective_ballots.json','expert_cases.json']})
     assert not out['unclosed']
     write(ROOT/'provenance.json',out)
+    write(ROOT/'progress.json',dict(status='complete',validation_pairs=40,retrospective_papers=40,validated_ballot_orders=160,completed_model_sessions=len(ok),
+          files=dict(controlled='validation.json',controlled_raw='validation_ratings.json',controlled_ballots='validation_ballots.json',
+                     systems='systems.json',system_ballots='retrospective_ballots.json',diagnostic='deep_readings.json',provenance='provenance.json')))
+
 if __name__=='__main__':main()
