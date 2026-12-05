@@ -45,7 +45,13 @@ def main():
         entries=[]
         for label,v in materials:
             pge=v['page'];snippet=raw_context(raw[pge-1],v['quote']) if 1<=pge<=len(raw) else ''
-            entries.append(dict(source=label,page=pge,quote=v['quote'],matched=bool(snippet),context=snippet))
+            visual={
+                ('B04-2025',7):'原页表 I 的 Wrong Logic 数据行确有六个所引数值。表号和数据行在同一表，二者之间还有列头和其他行，并非连续原引。',
+                ('B05-2025',9):'原页末段符号是尖括号内的 18，PDF 文本层读成 x18y；该段确实说明成员可测试性的前提。',
+                ('O01-2025',13):'原页 HML 关系的迁移箭头上是 π，下标是 w。答复的 π 转录有异，固定赋值的语义条件可在此核查。',
+                ('B06-2025',17):'打开原页可连续读到表 3 标题。Otter/LPO 的 PostOrd. 比例从 51.6% 变为 18.0%，分母为 1,456 道 UEQ 题；PDF 文本层将表头和页眉插入了标题。'
+            }.get((k,pge)) if not snippet else None
+            entries.append(dict(source=label,page=pge,quote=v['quote'],matched=bool(snippet),context=snippet,original_page_reading=visual))
         indices[k]=dict(pdf_sha256=sig(d.pdf_path(k)),checked_pages=sorted({x['page'] for x in entries}),citations=entries)
     write(ROOT/'physical_fact_checks.json',controls)
     write(ROOT/'diagnostic_source_index.json',indices)

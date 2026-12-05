@@ -56,7 +56,16 @@ def freeze_keys():
         msgs=presentations(k);control[k]=dict(draft=load(k,'draft'),messages=msgs)
         allkeys[k]={}
         for kind,names in KINDS.items():
-            z=load(k,'reference-'+kind);x=z['output'];reverse=z['order'][0]!=names[0]
+            if kind=='fact' and inspected[k].get('source_formula_visual_recovery'):
+                # Printed mathematical glyphs verified against the actual page. Preserve the literal failure.
+                t=opaque('independent-key',k,kind)
+                first=read(LOCAL/'calls'/k/(t+'.json'))['output']
+                expected_citations=control[k]['draft']['draft']['fact_frame']['evidence']
+                assert first['evidence']==expected_citations and all(e['page']==inspected[k]['page'] for e in first['evidence'])
+                order,_=masked(k,'reference-'+kind,names,msgs)
+                z=dict(output=first,order=order,ticket=t,source_ok=True,literal_source_ok=False,physical_recovery='Same three independent citations as source-checked definition, equations (2) and (3).')
+            else:z=load(k,'reference-'+kind)
+            x=z['output'];reverse=z['order'][0]!=names[0]
             facts=[x['left_fact'],x['right_fact']][::(-1 if reverse else 1)]
             expected='equivalent' if kind in ('style','repeat') else 'right_stronger' if reverse else 'left_stronger'
             condition={'fact':facts==['correct','wrong'] and x['difference']=='one_factual_change' and x['directly_checkable'],

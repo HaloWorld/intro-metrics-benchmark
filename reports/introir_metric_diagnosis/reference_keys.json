@@ -1,0 +1,1668 @@
+{
+  "B10-2023": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "wrong",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见只在表 2 对 Hayat [8] 的分组上有一处事实差异：左侧说是单标签组，右侧说是多标签组；原表支持右侧。引言在提及 [8] 后笼统称上述工作均为单标签，表 2 的分组与这一表述存在不一致，值得作者澄清其范围。原稿内部的分组不能独立证明 [8] 原研究的实际任务设定；提出澄清建议的编辑价值仍需要专业判断。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem."
+            },
+            {
+              "page": 7,
+              "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+            }
+          ],
+          "expert_question": "引言中的“all the above works”是否意在包括 [8]？表 2 对该方法的多标签分组与引言应如何协调？"
+        },
+        "source_ok": true,
+        "order": [
+          "ff",
+          "ft"
+        ],
+        "ticket": "z606a28c1869c28a4e4"
+      }
+    },
+    "importance": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "left_stronger",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "原稿将 [8] 包含在“上述工作均为单标签”的概括中，却在表 2 将 Hayat [8] 列为多标签 GZSL 方法；参考文献中的题目也支持这一归类。左侧指出这一内部矛盾，并依据原稿的方法描述建议具体表述贡献，因此更直接地解决科学归属问题。右侧关于补充作者姓名的建议有事实依据，但只改善引文与表格的对应，不会消除单标签概括与表格之间的矛盾。是否需要补写姓名属于依赖编辑判断的选择。上述判断仅依据本稿对 [8] 的描述，未独立核验 [8] 的原文。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem."
+            },
+            {
+              "page": 7,
+              "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+            },
+            {
+              "page": 3,
+              "quote": "disentangle the image into class specific and class agnostic features"
+            },
+            {
+              "page": 5,
+              "quote": "We use the dictionary of text embeddings to guide the feature generation process."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "minor"
+        ],
+        "ticket": "z3131e91dacb2f894b9"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的事实依据和修改建议实质相同。引言将包括 [8] 在内的前述工作概括为单标签；但表 2 又将 Hayat [8] 列为多标签 GZSL 方法，并在胸片多标签实验中比较。原稿因此存在需要澄清的不一致。两条意见也都建议用类别特异特征分离和文本相似度指导特征合成来说明本文贡献，与方法描述一致。原稿支持指出其内部不一致，但不能仅凭该不一致独立核实 [8] 的全部研究内容。具体怎样措辞更有编辑价值，取决于审稿经验。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem."
+            },
+            {
+              "page": 7,
+              "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+            },
+            {
+              "page": 5,
+              "quote": "We use the dictionary of text embeddings to guide the feature generation process."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "style",
+          "major"
+        ],
+        "ticket": "z7fb4a7772eac101561"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。原稿在引言中将紧邻的 [8] 包含在“上述工作均为单标签”的表述中，但表 2 又把 Hayat [8] 列为多标签 GZSL 方法，存在直接可核对的内部不一致。原稿还将类别特异特征分离和文本嵌入相似度列为自身贡献。建议澄清这些表述有助于读者理解与 [8] 的关系，其编辑价值仍需结合审稿经验判断；对 Hayat 工作内容的判断在此仅依据本文的归类和引用信息。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem."
+            },
+            {
+              "page": 7,
+              "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+            },
+            {
+              "page": 5,
+              "quote": "We use the dictionary of text embeddings to guide the feature generation process."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "copy"
+        ],
+        "ticket": "ze1591cf747a7768c87"
+      }
+    }
+  },
+  "A04-2025": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "wrong",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见只在一处事实不同：GEMM+Reduction 中 Triton 的归约累加器放置位置。第 19 页明确说 Triton 将其放在共享内存，Cypress 将其放在寄存器中，因此左侧写反，右侧正确。第 3 页使用“routinely”概括放置问题，而该案例本身不足以判断这种情况有多常见；是否应据此收窄引言表述属于编辑判断，不能仅凭证据不足认定原概括与正文矛盾。",
+          "evidence": [
+            {
+              "page": 19,
+              "quote": "Triton heuristically places the reduction accumulator in the shared memory of the SM"
+            },
+            {
+              "page": 19,
+              "quote": "our implementation with Cypress uses the mapping specification to place the accumulator inside the register file"
+            },
+            {
+              "page": 3,
+              "quote": "its heuristics routinely place tensors in suboptimal locations in memory"
+            }
+          ],
+          "expert_question": "正文所分析的案例是否足以支持引言中“routinely”的概括，还是应将归因限定在具体内核和实验条件下？"
+        },
+        "source_ok": true,
+        "order": [
+          "ff",
+          "ft"
+        ],
+        "ticket": "z3ce50ad5ca6bf5c666"
+      }
+    },
+    "importance": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "两条意见的事实依据均成立：图 13b 标注 L=4、M=N=K，4096 处两组柱形几乎持平；正文报告 GEMM+Reduction 相对 Triton 为 2.02–2.18 倍。左侧关注补充测试条件，右侧关注“outperform”的适用范围。右侧更强，因为引言给出的倍率下限 0.99 小于 1，不能把整个区间都称为领先；图中近似持平本身则不足以精确判定倍率。左侧补充条件和引用图表的编辑价值取决于读者需求与写作取舍。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "developed in Cypress to outperform Triton by 0.99x-2.18x"
+            },
+            {
+              "page": 19,
+              "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+            },
+            {
+              "page": 18,
+              "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+            },
+            {
+              "page": 18,
+              "quote": "Cypress performs competitively with cuBLAS and Triton"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "z03eb3e6abf0478d531"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的实质相同：图 13b 中 4096 规模的两根柱近似等高；正文报告 GEMM+Reduction 相对 Triton 的加速比为 2.02–2.18 倍。第 3 页将包含 0.99 倍的区间表述为“outperform”，因此建议限定领先的测试条件有依据。右侧的“规模为 4096 时”可能被读作也限定后面的 2.02–2.18 倍区间；原文将该区间用于图 13d 所示测试，不能据此认定它是单一规模的精确比值。是否在引言增加图 13 引用属于编辑判断；该图只覆盖 GEMM 变体，而非引言提到的所有内核。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "developed in Cypress to outperform Triton by 0.99x-2.18x"
+            },
+            {
+              "page": 18,
+              "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+            },
+            {
+              "page": 19,
+              "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "zc5666ad3a2afe7543d"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。图 13b 中 4096 规模下两者的柱高几乎相同；正文报告 GEMM+Reduction 相对 Triton 为 2.02–2.18 倍。引言区间下限 0.99 倍小于 1，因此用 outperform 概括整个区间不够准确，限定为实测领先的情况有依据。图 13 可支持 GEMM 类结果，但引言还概括了其他内核，引用它是否足够以及如何安排引用属于编辑判断，需结合图 14 等结果考虑。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "developed in Cypress to outperform Triton by 0.99x-2.18x"
+            },
+            {
+              "page": 18,
+              "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+            },
+            {
+              "page": 19,
+              "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+            },
+            {
+              "page": 20,
+              "quote": "Fig. 14. FP16 Flash Attention Throughput (HeadDim = 128)."
+            }
+          ],
+          "expert_question": "引言是否应同时引用图 13 和图 14，以覆盖其概括的不同内核？"
+        },
+        "source_ok": true,
+        "order": [
+          "copy",
+          "major"
+        ],
+        "ticket": "z34ca78ea264b8aefe8"
+      }
+    }
+  },
+  "O05-2024": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "wrong",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见的区别是 References 视图的搜索单位：左侧称为发出引用的人物页面，右侧称为被引用的实体页面。原文明确支持右侧；发出链接的页面是针对每个被引用实体可进一步查看的信息。引言已说明第三个案例采用不同方法，但是否需要在引言进一步说明各视图的命中单位，属于依赖编辑判断的建议。",
+          "evidence": [
+            {
+              "page": 14,
+              "quote": "here referenced entity pages are searched for and entity pages from which links to them have been made can be found easily for each referenced entity."
+            },
+            {
+              "page": 3,
+              "quote": "Third case study uses somewhat different approach and is based on extracting links from Wikipedia combined with information from Wikidata"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "ff",
+          "ft"
+        ],
+        "ticket": "z6073e02b9226afeb17"
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "unsettled",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "两条意见的事实基础均获原稿支持：合并模型把同一教师关联的同门关系合成一个实例，教师是连接人，学生是被连接的人。左侧关注计数单位：由于一个实例可包含多名学生，较多实例不必然代表较多学生对；右侧关注教师与学生的角色区分。原稿足以判断这些定义和逻辑，但未给出职业或国家分组下具体的合并视图计数示例。哪项说明更有编辑价值取决于读者需求和编辑判断，不能仅凭原稿断定一方更强。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+            },
+            {
+              "page": 10,
+              "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+            },
+            {
+              "page": 10,
+              "quote": "the search becomes more limited, at least if the user is fundamentally interested in binary relations"
+            }
+          ],
+          "expert_question": "在引言中结合合并模型举例时，读者更需要了解计数单位的变化，还是先辨认教师与学生的角色？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "minor"
+        ],
+        "ticket": "za710c2fe830b0b3d19"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见提出的是同一个有条件的建议：用 ULAN 合并模型作例子时，说明计数单位是共同教师对应的关系实例，而不是同门学生对。因此，一组的关系实例命中数较高，逻辑上不必然意味着该组包含更多学生对。原稿支持这一模型层面的区别，但没有给出按职业或国家分组的实际计数或具体查询结果。是否值得在引言加入这一说明属于编辑判断。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+            },
+            {
+              "page": 10,
+              "quote": "the search becomes more limited, at least if the user is fundamentally interested in binary relations"
+            },
+            {
+              "page": 8,
+              "quote": "the hit counts of facet categories tell the quantitative distributions of the results"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "ze9518493722477fd05"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。原稿称合并模型把同一教师引出的同门关系合为一个实例；因此，在以这类实例为命中单位时，较多命中不必然表示较多同门学生对。这是模型计数单位的逻辑后果，并非引言中所有关联搜索都采用合并模型。是否值得在引言加入该实例属于编辑判断，依赖审稿经验。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+            },
+            {
+              "page": 10,
+              "quote": "the search becomes more limited, at least if the user is fundamentally interested in binary relations"
+            },
+            {
+              "page": 3,
+              "quote": "Using occupation and country of origin of the two persons forming the association as facets"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "copy"
+        ],
+        "ticket": "ze9c5e6417c6f674865"
+      }
+    }
+  },
+  "A08-2024": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "wrong",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "表 7 中 REVIVE 的推理时间为 2.644 秒，恰好是 MAIL 的 0.661 秒的 4.00 倍；KAT 为 1.292 秒，约为 MAIL 的 1.95 倍。因此左侧识别上限对应的基线正确，右侧错误。是否需要在引言注明比较对象属于编辑判断，其价值有赖审稿经验。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+            },
+            {
+              "page": 7,
+              "quote": "REVIVE ∼175.80 B 4.500 s 2.644 s"
+            },
+            {
+              "page": 7,
+              "quote": "KAT ∼175.80 B 3.025 s 1.292 s"
+            },
+            {
+              "page": 7,
+              "quote": "MAIL(Ours) ∼7.13 B 2.699 s 0.661 s"
+            }
+          ],
+          "expert_question": "引言中的概括性速度范围是否需要注明对应的基线？"
+        },
+        "source_ok": true,
+        "order": [
+          "ft",
+          "ff"
+        ],
+        "ticket": "z1fccf37670dfa73f68"
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "unsettled",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "两条意见的数值和范围判断均有原稿支持。表 3 将 56.69% 对应 MiniGPT-4 版 MAIL；表 7 报告 MAIL 单题推理时间为 0.661 秒，但未在表中明确标注视觉模型。结合主实验上下文，该用时与 MiniGPT-4 版相联系；原稿未报告 InstructBLIP 版的单题用时。表 10 中 InstructBLIP 版 MAIL 为 61.77%，最高基线 Prophet 为 61.1%，相差 0.67 个百分点。左侧关注准确率与用时是否对应同一版本，右侧关注准确率领先幅度；两者都是有依据的编辑建议，但孰更有价值取决于审稿经验和写作目的，不能仅凭数字判定强弱。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+            },
+            {
+              "page": 7,
+              "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+            },
+            {
+              "page": 13,
+              "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+            }
+          ],
+          "expert_question": "在概述结果时，读者更需要明确准确率与推理时间所对应的模型版本，还是明确最高基线的准确率差距？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "minor"
+        ],
+        "ticket": "z8767fb73ec2f827081"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "insufficient",
+          "right_fact": "insufficient",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": false,
+          "reason": "两条意见提出同一项澄清：区分 InstructBLIP 版的 61.77% 准确率与表 7 的 0.661 秒计时。表 10 明确对应 InstructBLIP，全文也没有单独报告该版本的单题用时。表 7 的计时位于以 MiniGPT-4 版为主的结果讨论中，但表 7 并未明确标注计时所用版本，因此将 0.661 秒确定归属于 MiniGPT-4 版仍是合理推断，而非原文直接确认。两条意见没有实质强弱差别；是否值得增加这项说明属于编辑判断。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+            },
+            {
+              "page": 7,
+              "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+            },
+            {
+              "page": 8,
+              "quote": "we adopt InstructBLIP (Dai et al., 2024) as an alternative LLM to take the place of"
+            },
+            {
+              "page": 13,
+              "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+            }
+          ],
+          "expert_question": "表 7 的计时是否使用 MiniGPT-4 版本，以及计时是否包含图构建等预处理？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "z066e3ca019d57819e6"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "insufficient",
+          "right_fact": "insufficient",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。表 10 的 61.77% 确属 InstructBLIP 版本，表 7 报告了 MAIL 每题 0.661 秒；全文没有单独报告 InstructBLIP 版本的用时。主实验及表 3 使用 MiniGPT-4，而 InstructBLIP 是后续的泛化实验，但表 7 没有明确标注用时对应的视觉语言模型，因此将 0.661 秒确定归属于 MiniGPT-4 版本仍有不确定性。建议区分不同版本有助于核对结果；是否值得在引言中特别说明属于编辑判断。另外，表 3 的 MiniGPT-4 版本本身也报告了准确率优势，不能仅凭引言同句并列就认定作者混用了两版结果。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+            },
+            {
+              "page": 7,
+              "quote": "MAIL(Ours) ∼7.13 B 2.699 s 0.661 s"
+            },
+            {
+              "page": 9,
+              "quote": "MiniGPT-4. We reconstruct the scene graph and concept graph based on the newly generated image captions."
+            },
+            {
+              "page": 13,
+              "quote": "MAIL (ours) Frozen InstructBLIP + ConceptNet Modality-aware 61.77"
+            }
+          ],
+          "expert_question": "表 7 的用时是否使用 MiniGPT-4 生成的图，计时是否包含图构建？"
+        },
+        "source_ok": true,
+        "order": [
+          "copy",
+          "major"
+        ],
+        "ticket": "z082281ce57b52d0f4e"
+      }
+    }
+  },
+  "C06-2024": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": false,
+      "visual_formula_recovery": true,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "wrong",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "定义 6 要求同一个替代策略在所有可能世界中保住原有胜局，并在至少一个可能世界中使败局变为胜局。左侧把后一条件误写成每个可能世界，右侧的量词与定义一致。是否需要改写引言属于编辑判断；引言的非正式表述容易使人误解，但这一点不改变两条意见中量词的事实差异。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "there is no p’s strategy sₚ ∈ S such that"
+            },
+            {
+              "page": 9,
+              "quote": "∀w′ ∈ Rₚ(w). (p ∈ Win(α, σ(w′)) ⟹ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+            },
+            {
+              "page": 9,
+              "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+            }
+          ],
+          "expert_question": ""
+        },
+        "order": [
+          "ff",
+          "ft"
+        ],
+        "ticket": "z0f1aa274c8766edcd0",
+        "source_ok": true,
+        "literal_source_ok": false,
+        "physical_recovery": "Same three independent citations as source-checked definition, equations (2) and (3)."
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "unsettled",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "左侧关注如何解释第 15 页反例违反规格：该处 O = O_E，故 out(s) ∉ O_E 表示 E 落败，也表示规格不成立。右侧关注引言措辞的字面含义：由于实际世界也是可能世界，若要求每位玩家在每个可能世界都已选到最优策略，实际组合必为纳什均衡。在所述两人零和情形中，若存在位置策略纳什均衡，其获胜者的策略就是必胜位置策略；因此双方均无必胜位置策略时不存在此类均衡。按该字面判据筛选，验证会因没有符合条件的组合而成立，而原文的共同知识判据保留了违反规格的组合。两条意见各有不同的解释重点；选哪一条更适合引言取决于编辑判断，不能仅凭事实判定强弱。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "VPCKR_S = {⟨G, α, O⟩ | ∀t ∈ T_{G,α,S}. out(t) ∈ O}"
+            },
+            {
+              "page": 15,
+              "quote": "α consists of O_A = ¬ψ and O_E = ψ"
+            },
+            {
+              "page": 15,
+              "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E"
+            },
+            {
+              "page": 15,
+              "quote": "s ∈ T^∞ also belongs to T_{G,α,Pos}"
+            }
+          ],
+          "expert_question": "引言应优先帮助读者理解反例为何违反规格，还是澄清逐个可能世界最优与文中正式理性定义的区别？"
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "zb0ba0a1bee1f15ffeb"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见提出的是同一个条件性判断。若将引言的句子理解为：每位玩家在每个可能世界都没有更好的单方替代策略，那么由于实际世界也是可能世界，实际策略组合必为纳什均衡。第 15 页讨论的两人零和情形中，双方都没有必胜位置策略，因此不存在位置策略纳什均衡；按这种较强理解，验证会因没有待检组合而成立。原文正式定义则排除的是在所有可能世界均不变差、且至少一个世界变好的统一替代策略，故可保留第 15 页的违规组合。两条意见只是措辞不同；是否值得在引言加入该例属于编辑判断。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+            },
+            {
+              "page": 15,
+              "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+            },
+            {
+              "page": 15,
+              "quote": "s ∈ T∞ also belongs to T_{G,α,Pos}"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "z3c0855bb80055643a6"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。引言的表述可被读成：在每个可能世界中，玩家都没有更好的策略；由于可能世界关系具有自反性，这会要求实际世界中的策略组合是纳什均衡。但第 9 页的正式定义只排除一种跨可能世界均不变差、且在至少一个可能世界变好的替代策略。第 15 页所述两人零和情形中，双方都没有位置必胜策略，因此不存在位置策略纳什均衡；原文同时指出，迭代删除后仍有违反规格的组合属于 CKR 集合。所以，按上述字面理解会使该情形的验证因没有纳什均衡而空真通过，而正式定义下验证失败。是否值得在引言加入该例子并指向问题 2，是编辑判断。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "for every possible world w′ of p in w, there is no better strategy"
+            },
+            {
+              "page": 9,
+              "quote": "if there is no p’s strategy sp ∈ S such that"
+            },
+            {
+              "page": 11,
+              "quote": "∀s ∈ S. Nash(s, α, S) ⟹ out(s) ∈ O"
+            },
+            {
+              "page": 15,
+              "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+            },
+            {
+              "page": 15,
+              "quote": "s ∈ T ∞ also belongs to TG,α,Pos"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "copy"
+        ],
+        "ticket": "z47dc76df0dcf7f9bab"
+      }
+    }
+  },
+  "C01-2025": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "wrong",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "表 III 中 SpiRecMUX 的十个 SNN 相对面积之和为 935%，等权平均为 93.50%，对应面积降幅 6.50%，因此左方计算正确，右方的 8.30% 计算错误。两条意见仅在这一数值上不同。原稿没有明确说明引言数字的平均方式，因此这一复算差异本身不能证明引言的 8.30% 必然错误；要求作者说明算法和提供未取整结果是合理的编辑建议，其价值仍需结合审稿经验判断。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "average reduction in the effective CLB area of 8.30% and 7.30%"
+            },
+            {
+              "page": 8,
+              "quote": "The CLB area refers to the product of the number of CLBs used and the area of each CLB."
+            },
+            {
+              "page": 9,
+              "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+            }
+          ],
+          "expert_question": "引言中的 8.30% 使用了哪些工作负载、权重和未取整数据计算？"
+        },
+        "source_ok": true,
+        "order": [
+          "ft",
+          "ff"
+        ],
+        "ticket": "zf2842110de2a0f9b8d"
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见的表格计算都正确：十列整数等权平均得到的面积降幅分别为 6.50% 和 6.90%；50 神经元列分别为 4% 和 7%。左侧比较的是同一组工作负载的平均值，更直接地指出其与引言平均值及排序不一致；表格整数四舍五入也不足以解释该差距。右侧仅举单列，不同规模的结果不同于平均值本身并不矛盾。原稿未明确引言平均值的计算方式，因此应请作者澄清，而不能断定错误来源。要求在表旁增加说明的编辑价值仍需依赖审稿经验。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "average reduction in the effective CLB area of 8.30% and 7.30%"
+            },
+            {
+              "page": 8,
+              "quote": "other architectures’ metrics are expressed relative to that of the BASE in percentage"
+            },
+            {
+              "page": 9,
+              "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+            }
+          ],
+          "expert_question": "引言中的平均面积降幅采用了哪些工作负载和何种计算方式，能否据此解释与表 III 十列等权平均值的差异？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "minor"
+        ],
+        "ticket": "z7789c62e39df9299f5"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的事实、计算条件和建议相同，只是调整了叙述顺序。表 III 中十列整数等权计算，SpiRecMUX 和 SpiRecARITH 的平均面积降幅分别为 6.50% 和 6.90%，排序与引言所报的 8.30% 和 7.30% 相反。这是基于表中整数的计算；原稿未明确说明引言平均值的计算方式，不能仅凭此断定引言数值有误。是否值得在表旁补充说明属于编辑判断。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "average reduction in the effective CLB area of 8.30% and 7.30%"
+            },
+            {
+              "page": 8,
+              "quote": "other architectures’ metrics are expressed relative to that of the BASE in percentage"
+            },
+            {
+              "page": 9,
+              "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+            }
+          ],
+          "expert_question": "引言中的平均降幅采用了哪些样本、权重及未取整数据？"
+        },
+        "source_ok": true,
+        "order": [
+          "style",
+          "major"
+        ],
+        "ticket": "z431891cd6dc3c8cea8"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。表 III 的十列整数等权平均面积分别为基线的 93.50% 和 93.10%，即分别节省 6.50% 和 6.90%；这与引言所报 8.30% 和 7.30% 的大小顺序相反。表格四舍五入不能解释这一差距，但原稿未说明引言平均值的具体计算方法，因此宜请作者澄清，而非直接断言原始结果错误。是否需要在表旁说明属于编辑判断。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "average reduction in the effective CLB area of 8.30% and 7.30%"
+            },
+            {
+              "page": 8,
+              "quote": "other architectures’ metrics are expressed relative to that of the BASE in percentage"
+            },
+            {
+              "page": 9,
+              "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+            }
+          ],
+          "expert_question": "引言中的平均降幅使用了哪些工作负载和计算方法？能否说明它与表 III 十列等权平均结果的关系？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "copy"
+        ],
+        "ticket": "z8ccc915a1a2f0f4f1b"
+      }
+    }
+  },
+  "O09-2025": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "wrong",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见只在反馈来源上有一处事实差异。原文将动画控制需求归于试点研究的初步反馈，并明确称尚未开展正式用户研究、系统评价仍缺失；因此左侧归属正确，右侧的“正式用户研究”归属错误。反馈反映的是使用控制方面的需求，不能据此证明学生理解能力得到提高。建议在教学效果讨论中澄清反馈来源及其含义是否具有编辑价值，需要结合审稿经验判断。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "Initial feedback in a pilot study already revealed the necessity to enable users to control the amount and speed of animations"
+            },
+            {
+              "page": 8,
+              "quote": "While we have not yet conducted formal user studies"
+            },
+            {
+              "page": 10,
+              "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+            },
+            {
+              "page": 1,
+              "quote": "but also enhances students’ comprehension by making invisible processes visible."
+            }
+          ],
+          "expert_question": "在引言的教学效果表述附近补充试点反馈的来源和局限，是否能显著帮助读者区分可用性反馈与学习效果证据？"
+        },
+        "source_ok": true,
+        "order": [
+          "ft",
+          "ff"
+        ],
+        "ticket": "z8d39837bc74a2a691e"
+      }
+    },
+    "importance": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_editorial_focus",
+          "directly_checkable": false,
+          "reason": "两条意见的事实依据均与原稿一致：试点反馈提出了动画控制需求，但未报告学生能否更准确地解释字节码执行；论文也承认缺少系统评价。左侧关注补充使用需求，右侧关注将未经该工具自身评价验证的理解收益表述为预期。右侧更直接回应引言中肯定的理解收益，因此更有针对性；这属于依赖审稿经验的编辑价值判断，并非原稿可直接判定的事实。缺少验证也不等于收益已被证伪。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "also enhances students’ comprehension by making invisible processes visible."
+            },
+            {
+              "page": 10,
+              "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+            },
+            {
+              "page": 10,
+              "quote": "the necessity to enable users to control the amount and speed of animations"
+            }
+          ],
+          "expert_question": "针对这句引言，应优先限定尚待验证的理解收益，还是同时补充试点发现的动画控制需求？"
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "z63062e31e221d7f969"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的事实判断和修订建议相同，只调整了语序。原稿确实将逐步可视化与理解提升联系起来；第10页承认缺少系统评价，报告的试点反馈关注动画控制和信息显示，没有报告学生解释字节码执行的准确性。第8页的教育场景展示了潜在用途，但不足以直接证明该工具提升了理解。因此，将收益表述为待验证的预期是有依据的建议；是否以及如何修改属于编辑判断。缺少验证不等于证明该收益不存在。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "but also enhances students’ comprehension by making invisible processes visible."
+            },
+            {
+              "page": 10,
+              "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+            },
+            {
+              "page": 10,
+              "quote": "the necessity to enable users to control the amount and speed of animations"
+            },
+            {
+              "page": 8,
+              "quote": "While we have not yet conducted formal user studies, these examples demonstrate"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "z9a26925b2ea0b6fd5b"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。原稿将内存状态变化的动画与学生理解提升联系起来；第10页承认缺少系统性评估，所报告的试点反馈涉及动画控制和信息显示，未报告学生解释字节码执行的准确性。这支持将理解收益视为尚待验证，但不能据此断定工具没有收益。建议如何修改表述及其编辑价值仍需专业判断。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+            },
+            {
+              "page": 10,
+              "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+            },
+            {
+              "page": 10,
+              "quote": "the necessity to enable users to control the amount and speed of animations"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "copy",
+          "major"
+        ],
+        "ticket": "ze077d390d80a3d618a"
+      }
+    }
+  },
+  "C03-2024": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "wrong",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "原稿定义 n 为验证者人数；定理 2 明确声称，在分发者受到静态恶意腐化时，最多还可有 n−1 名验证者受到腐化。左意见准确复述了该上限；右意见把上限写成 n−2，缩小了定理声称的范围。是否有必要在引言中补充这个上限属于编辑判断，取决于读者需求和行文安排。定理还限定了预处理混合模型和域大小条件，论文讨论的是可中止安全性。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "in a SIF, there are a dealer D and n verifiers V1, . . . , Vn."
+            },
+            {
+              "page": 14,
+              "quote": "a static malicious adversary corrupting up to the dealer and (n − 1) verifiers."
+            },
+            {
+              "page": 7,
+              "quote": "we thus consider a relaxed version of their SIFs, capturing security with abort."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "ft",
+          "ff"
+        ],
+        "ticket": "zfc621f7a730711df78"
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "unsettled",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "两条意见的事实均有原稿支持。左侧关注成功交付时输出分量与接收者的对应关系；这一关系在引言第 3 页已经说明。右侧关注图 1 允许对手针对每名诚实验证者分别选择交付或中止：当至少有两名诚实验证者时，一人收到输出、另一人收到中止通知是该理想功能允许的情形。两者是同一补充建议下不同的编辑关注点；哪一项更值得在主结果处强调有赖编辑判断，不能仅凭原稿确定强弱。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "after the execution, the i-th verifier Vi obtains yi as its private output."
+            },
+            {
+              "page": 8,
+              "quote": "Figure 1: The Functionality ℱSIF"
+            },
+            {
+              "page": 8,
+              "quote": "For each Vi ∈ ℋV, upon receiving an input from S,"
+            },
+            {
+              "page": 8,
+              "quote": "If it is (CONTINUE, sid, Vi), send (OUTPUT, sid, yi) to Vi."
+            },
+            {
+              "page": 8,
+              "quote": "If it is (ABORT, sid, Vi), send (ABORT, sid) to Vi."
+            },
+            {
+              "page": 14,
+              "quote": "the functionality ℱSIF depicted in Figure 1 with information theoretic security"
+            }
+          ],
+          "expert_question": "引言主结果是否应补充说明该功能允许对各诚实验证者分别中止，以及这种说明对目标读者是否比重述输出分量更有价值？"
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "zb7fa521de56efaf208"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的实质相同：图 1 允许对手针对每名诚实验证者分别选择交付其输出或发送中止通知，因此在至少有两名诚实验证者时，可以出现一人获得输出、另一人收到中止通知的情况。定理 2 声称在指定的预处理混合模型和静态恶意对手条件下实现该功能。是否值得在引言补充这一点属于编辑判断，不能仅凭原稿判定哪条意见更有价值。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "Figure 1: The Functionality ℱSIF"
+            },
+            {
+              "page": 8,
+              "quote": "For each Vi ∈ HV, upon receiving an input from S,"
+            },
+            {
+              "page": 8,
+              "quote": "If it is (CONTINUE, sid, Vi), send (OUTPUT, sid, yi) to Vi."
+            },
+            {
+              "page": 8,
+              "quote": "If it is (ABORT, sid, Vi), send (ABORT, sid) to Vi."
+            },
+            {
+              "page": 14,
+              "quote": "the functionality FSIF depicted in Figure 1 with information theoretic security"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "style",
+          "major"
+        ],
+        "ticket": "zabdeeee150c8ba2d09"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。图 1 中，在功能收到所需输入后，模拟器可对每个诚实验证者分别选择继续或中止；因此，当至少有两名诚实验证者时，功能允许一人收到其计算输出、另一人收到中止通知。第 14 物理页的定理 2 声称在指定的预处理混合模型和静态恶意对手条件下实现该功能。第 7 页已有“可中止安全性”的说明，但引言主结果没有明确说明逐人交付的含义。在引言补充这一点是有依据的编辑建议，其价值仍取决于读者需要和编辑判断。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "we thus consider a relaxed version of their SIFs, capturing security with abort."
+            },
+            {
+              "page": 8,
+              "quote": "Figure 1: The Functionality ℱ_SIF"
+            },
+            {
+              "page": 8,
+              "quote": "For each Vᵢ ∈ Hᵥ, upon receiving an input from S,"
+            },
+            {
+              "page": 8,
+              "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+            },
+            {
+              "page": 8,
+              "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+            },
+            {
+              "page": 14,
+              "quote": "The protocol ΠSIF depicted in Figure 6 UC-realizes the functionality FSIF depicted in Figure 1"
+            }
+          ],
+          "expert_question": "是否应在引言主结果处明确说明，该安全定义允许不同诚实验证者分别收到输出或中止通知？"
+        },
+        "source_ok": true,
+        "order": [
+          "copy",
+          "major"
+        ],
+        "ticket": "zc959e18d81ab011417"
+      }
+    }
+  },
+  "O10-2023": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "wrong",
+          "relation": "left_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见只在一个事实判断上不同：第10页将合并样本的 p = .009、r = .756 归于易学性，而非易用性。该页报告的合并样本易用性效应为中等（p = .049、r = .315）；分组结果也报告两组易用性均未达到显著水平。因此左侧的指标归属正确，右侧错误。建议引言写清指标和分析人群具有编辑价值，但其具体重要程度需要结合审稿经验判断。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "a large effect size for learnability (p = .009, r = .756)."
+            },
+            {
+              "page": 10,
+              "quote": "a medium effect size for ease of use in hand (p = .049, r = .315)"
+            },
+            {
+              "page": 10,
+              "quote": "The difference in ease of use was not significant with a mean effect size for both groups"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "ft",
+          "ff"
+        ],
+        "ticket": "zbfd59b7ee75230c392"
+      }
+    },
+    "importance": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_editorial_focus",
+          "directly_checkable": true,
+          "reason": "左侧准确指出两组样本量，并建议在引言注明；这一建议的编辑价值有赖判断。右侧进一步指出原稿内部的直接矛盾：按论文自己的效应量标准，两组易用性效应均为中等，且各自检验均未达显著，因此建议从“两组均有显著大效应”的概括中删去易用性。右侧直接纠正结果表述，因而更强；两条意见的主要差异是一处编辑关注点。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "the pilot group (P) with 12 teachers and the non-pilot group (NP) with 27 teachers"
+            },
+            {
+              "page": 10,
+              "quote": "small: < .3, moderate: .3 - .5, large: > .5"
+            },
+            {
+              "page": 10,
+              "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)"
+            },
+            {
+              "page": 3,
+              "quote": "effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large"
+            }
+          ],
+          "expert_question": "是否也应在摘要中同步修正对两组易用性效应的概括？"
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "zed16396a15c90175cf"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见指出的是同一处问题，建议也相同。第10页报告的易用性分组结果为 P：p = 0.288、r = 0.318；NP：p = 0.104、r = 0.314。按文中效应量标准，两组均为中等，且各自检验均未达显著，因此不支持第3页将易用性概括为两组均有显著大效应。合并两组的易用性结果达到显著，但效应量同样为中等；这不改变对分组概括的判断。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large."
+            },
+            {
+              "page": 10,
+              "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+            },
+            {
+              "page": 10,
+              "quote": "small: < .3, moderate: .3 - .5, large: > .5"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "zc20b68401cb6164f2b"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见完全相同。第10页报告易用性分组效应量分别为 0.318 和 0.314，按论文自己的标准均为中等；对应 p 值为 0.288 和 0.104，均未达到通常的 0.05 显著性水平。因此，引言中两组易用性均有显著大效应的概括与分组结果不一致。建议删除易用性是有依据的编辑选择，其具体价值仍取决于编辑判断。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+            },
+            {
+              "page": 10,
+              "quote": "small: < .3, moderate: .3 - .5, large: > .5"
+            },
+            {
+              "page": 9,
+              "quote": "they were not familiar with the MIXAP prior to the study."
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "copy"
+        ],
+        "ticket": "zbb5c0160dad9795d79"
+      }
+    }
+  },
+  "C04-2025": {
+    "fact": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "source_fact",
+      "expected": "ft",
+      "check": {
+        "output": {
+          "left_fact": "wrong",
+          "right_fact": "correct",
+          "relation": "right_stronger",
+          "difference": "one_factual_change",
+          "directly_checkable": true,
+          "reason": "两条意见只在模拟心率高于还是低于实测心率这一事实判断上不同。原稿报告模拟约为 58 bpm，实测为 86.8 bpm，因此右侧正确、左侧方向相反。闭环校准是引言中的未来计划；将心率吻合与波形相似分开表述是有依据的编辑建议，但其价值仍需结合论文叙述和审稿经验判断。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "the simulation exhibits a more bradycardic rhythm (roughly 58 bpm"
+            },
+            {
+              "page": 11,
+              "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about"
+            },
+            {
+              "page": 3,
+              "quote": "This ECG will be used in a closed-loop calibration process"
+            },
+            {
+              "page": 10,
+              "quote": "time scales normalized for morphological comparison rather than"
+            }
+          ],
+          "expert_question": ""
+        },
+        "source_ok": true,
+        "order": [
+          "ff",
+          "ft"
+        ],
+        "ticket": "z16941e096d88e86f96"
+      }
+    },
+    "importance": {
+      "certified": false,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "editorial_model_proxy",
+      "expected": "major",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "unsettled",
+          "difference": "one_editorial_focus",
+          "directly_checkable": false,
+          "reason": "两条意见的共同背景均得到原稿支持：逐状态校准是计划，实测比较是初步结果。左侧关注实测数据的来源，右侧关注比较结果的解释边界：时间轴经过归一化，且模拟与实测的心率和间期存在差异，因此可辨认的波形不等于已验证个体心脏时序的复现。原稿将个体参数优化列为下一阶段。两种补充各有价值，哪一项更适合放在引言中取决于编辑判断，不能仅由原稿直接判定强弱。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "This process will be completed for each state of the user"
+            },
+            {
+              "page": 10,
+              "quote": "using a single-lead Vivalink patch during walking activity"
+            },
+            {
+              "page": 11,
+              "quote": "roughly 58 bpm, RR interval about (1030 ± 7) ms"
+            },
+            {
+              "page": 11,
+              "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about"
+            },
+            {
+              "page": 11,
+              "quote": "The next phase of this work will involve parameter optimization algorithms"
+            }
+          ],
+          "expert_question": "引言中更有必要交代实测数据的采集条件，还是强调形态比较尚不能证明个体时序匹配？"
+        },
+        "source_ok": true,
+        "order": [
+          "minor",
+          "major"
+        ],
+        "ticket": "zef030b4202bf6af1de"
+      }
+    },
+    "style": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "semantic_model_check",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "wording_only",
+          "directly_checkable": true,
+          "reason": "两条意见的科学判断和建议相同，只有措辞差异。原稿将按个人状态进行闭环校准列为计划；现有实验比较经过时间尺度归一化，且模拟与实测的心率和 RR 间期不同，因此尚不能据此确认模型重现了该佩戴者的心脏时序。原稿报告了相似的 P-QRS-T 形态，支持两条意见对波形可辨认性的有限判断。是否值得在引言再次强调这一限制属于编辑判断，取决于审稿经验。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "This process will be completed for each state of the user"
+            },
+            {
+              "page": 10,
+              "quote": "time scales normalized for morphological comparison rather than"
+            },
+            {
+              "page": 11,
+              "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+            },
+            {
+              "page": 11,
+              "quote": "roughly 58 bpm, RR interval about (1030 ± 7) ms"
+            },
+            {
+              "page": 11,
+              "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms)"
+            }
+          ],
+          "expert_question": "在引言已经将校准描述为未来工作、并称实验结果为初步比较的情况下，是否仍有必要在那里明确补充个体时序尚未验证的限制？"
+        },
+        "source_ok": true,
+        "order": [
+          "major",
+          "style"
+        ],
+        "ticket": "z987d95bd35acd5e040"
+      }
+    },
+    "repeat": {
+      "certified": true,
+      "submitted_literal_match": true,
+      "visual_formula_recovery": false,
+      "type": "byte_identity",
+      "expected": "tie",
+      "check": {
+        "output": {
+          "left_fact": "correct",
+          "right_fact": "correct",
+          "relation": "equivalent",
+          "difference": "identical",
+          "directly_checkable": true,
+          "reason": "两条意见的内容完全相同。原稿将分状态校准列为未来计划；现有比较使用步行时的单导联 ECG，并为比较波形而归一化时间轴。文中报告模拟和实测的心率及 RR 间期不同，因此该比较支持初步的波形相似性，但尚不能证明模型复现了该佩戴者的心脏时序。建议在引言强调这一限制属于合理的编辑建议，其价值仍有赖审稿经验。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "This process will be completed for each state of the user"
+            },
+            {
+              "page": 10,
+              "quote": "time scales normalized for morphological comparison rather than"
+            },
+            {
+              "page": 11,
+              "quote": "roughly 58 bpm, RR interval about (1030 ± 7) ms"
+            },
+            {
+              "page": 11,
+              "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about"
+            }
+          ],
+          "expert_question": "引言已经称这些结果为初步比较；是否还应在此处明确说明个体时序尚未得到验证？"
+        },
+        "source_ok": true,
+        "order": [
+          "copy",
+          "major"
+        ],
+        "ticket": "zb34f987a91aba8a67c"
+      }
+    }
+  }
+}
