@@ -1,0 +1,132 @@
+{
+  "A08-2024": {
+    "confirmed": true,
+    "page": 7,
+    "body_check": "表 7 的单题推理时间分别为 REVIVE 2.644 秒、KAT 1.292 秒、MAIL 0.661 秒。前两者除以 MAIL 分别为 4.00 和约 1.95。",
+    "source_fragment": "the control over the impacts from LMedium to preserve insightful intra-modal learning. Models ∼Param Size Training Time Inference Time PICa ∼175.00 B / 1.547 s KAT ∼175.80 B 3.025 s 1.292 s REVIVE ∼175.80 B 4.500 s 2.644 s MAIL(Ours) ∼7.13 B 2.699 s 0.661 s Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines. Reasoning Module Accuracy (%) PSG (w/o GMF) 55.53 PS-GMF 56.69 Table 8: Verificat",
+    "slots": [
+      "REVIVE",
+      "KAT"
+    ],
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "source_formula_visual_recovery": false,
+    "source_kind": "printed_table_recalculation"
+  },
+  "B10-2023": {
+    "confirmed": true,
+    "page": 7,
+    "body_check": "表 2 把 Hayat [8] 列在 Multi Label GZSL Methods 小标题下，第 3 页也提及它处理胸片 GZSL。",
+    "source_fragment": ".3 0.0021 Kong [12] 84.8 81.2 82.9 0.0031 90.0 88.7 89.3 0.0034 82.7 80.5 81.6 0.0029 Su [22] 84.5 81.4 82.9 0.004 90.3 88.6 89.4 0.0045 82.3 79.8 81.03 0.0041 Multi Label GZSL Methods Hayat [8] 79.1 69.2 73.8 0.005 81.2 79.8 80.5 0.0056 77.3 68.1 72.4 0.006 Lee [14] 85.1 81.3 83.1 0.008 87.4 85.7 86.5 0.0075 82.9 78.4 80.6 0.008 Huynh [9] 84.7 80.8 82.7 0.0065 86.9 85.1",
+    "slots": [
+      "多标签 GZSL",
+      "单标签 GZSL"
+    ],
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "C01-2025": {
+    "confirmed": true,
+    "page": 9,
+    "body_check": "表 III 的十个 SNN 相对面积为 91、91、92、93、96、94、95、95、94、94，等权均值 93.5%，相对面积降幅 6.5%。这里检验表内取整后数字，未声称知道作者的未取整平均值。",
+    "source_fragment": "160 186 212 233 259 2068 277 8656 1149 247 9 26 6 202 8 248 Area (in %) SOTA 98 102 103 101 102 100 100 101 101 100 107 111 106 110 61 107 106 111 111 111 114 SpiRecMUX 91 91 92 93 96 94 95 95 94 94 94 106 92 99 104 98 101 92 94 106 78 SpiRecARITH 93 91 93 93 93 94 95 93 93 93 102 113 97 108 61 107 108 108 104 111 98 [2] M. Isik, “A Survey of Spiking Neural Network Accelerato",
+    "slots": [
+      "6.50%",
+      "8.30%"
+    ],
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "source_formula_visual_recovery": false,
+    "source_kind": "printed_table_recalculation"
+  },
+  "C03-2024": {
+    "confirmed": true,
+    "page": 14,
+    "body_check": "定理 2 明确写分发者以及最多 n−1 名验证者。第 7 页区分一名分发者和 n 名验证者。这里问定理陈述的最大人数。",
+    "source_fragment": "ality FSIF depicted in Figure 1 with information theoretic security in the FOurs Prep -hybrid world, in the presence of a static malicious adversary corrupting up to the dealer and (n −1) veriﬁers. Proof. We leave the formal proof in Appendix A.2. 6 Implementation and Evaluation We implement a prototype of our protocols in C++, and conduct a benchmark on various circuit eva",
+    "slots": [
+      "n−1",
+      "n−2"
+    ],
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "C04-2025": {
+    "confirmed": true,
+    "page": 11,
+    "body_check": "第 4.1 节给出模拟心率约 58 bpm、步行时实测 86.8 bpm。这个局部事实不要求对临床价值作判断。",
+    "source_fragment": "e preservation of fundamental cardiac tim- ing relationships between the two signals. Quantitative analysis re- veals that while the simulation exhibits a more bradycardic rhythm (roughly 58 bpm, RR interval about (1030 ± 7) ms) compared to the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms), both signals maintain physiologically consistent PR inte",
+    "slots": [
+      "低于",
+      "高于"
+    ],
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "O05-2024": {
+    "confirmed": true,
+    "page": 14,
+    "body_check": "第 14 页 References 视图首先搜索被引用的实体页。找到后才查询哪些页面给它留下引用。",
+    "source_fragment": "2. The References perspective work the other way around: here referenced entity pages are searched for and entity pages from which links to them have been made can be found easily for each referenced entity. 3. The Sentences perspective is used for searching the sentences in which",
+    "slots": [
+      "被引用的实体页面",
+      "发出引用的人物页面"
+    ],
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "O09-2025": {
+    "confirmed": true,
+    "page": 10,
+    "body_check": "第 10 页把调节动画数量及速度归于试点反馈，并把正式用户研究列入未来工作。",
+    "source_fragment": "gs, user satisfaction, and increased student engagement, as well as to collect feedback on existing shortcomings and potential future improvements to the tool. Initial feedback in a pilot study already revealed the necessity to enable users to control the amount and speed of animations and to enable them to hide or show certain information based on the context the tool is currently being",
+    "slots": [
+      "试点研究的初步反馈",
+      "正式用户研究的反馈"
+    ],
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "O10-2023": {
+    "confirmed": true,
+    "page": 10,
+    "body_check": "第 6.2 节合并两组后，易学性为 p=.009、r=.756，易用性为 p=.049、r=.315。",
+    "source_fragment": "tly higher than 68 points, with a medium effect size for total SUS (p = .015, r = .389), a medium effect size for ease of use in hand (p = .049, r = .315), and a large effect size for learnability (p = .009, r = .756). Analysis by Group showed that the difference was not significant for SUS, with a medium effect size for the pilot (P) group (p = 0.107, r = 0.476) and a trend toward significanc",
+    "slots": [
+      "易学性",
+      "易用性"
+    ],
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "A04-2025": {
+    "confirmed": true,
+    "page": 19,
+    "body_check": "GEMM+Reduction 的正文分析写明 Triton 将归约累加器放入共享内存，而 Cypress 的映射将它放入寄存器。",
+    "source_fragment": "ction Fig. 13. Throughput on FP16 GEMM Kernel Variants. the reduction, explicitly waiting on the Tensor Core before issuing the reduction. Second, we find that Triton heuristically places the reduction accumulator in the shared memory of the SM, while our implementation with Cypress uses the mapping specification to place the accumulator inside the register file. We were able to adjust the Cypress mapping and modify the",
+    "slots": [
+      "共享内存中",
+      "寄存器中"
+    ],
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "source_formula_visual_recovery": false,
+    "source_kind": "physical_table_or_body"
+  },
+  "C06-2024": {
+    "confirmed": true,
+    "page": 9,
+    "body_check": "逐项看原版定义 6。式 (2) 以全称量词要求保住原有胜局；式 (3) 以存在量词要求至少一处由败转胜。反向替换会改变可用替代策略的集合。",
+    "source_fragment": "jective proﬁle, S ∈{Pos, Str} be a class of strategy proﬁles and M = (W, (Rp)p∈P , σ) be an epistemic model for G and S. For a world w ∈W and a player p ∈P, if there is no p’s strategy sp ∈S such that ∀w′ ∈Rp(w). (p ∈Win(α, σ(w′)) =⇒p ∈Win(α, σ(w′)[p 7→sp])) , and (2) ∃w′ ∈Rp(w). (p /∈Win(α, σ(w′)) ∧p ∈Win(α, σ(w′)[p 7→sp])) , (3) then p is rational3 in w. We wr",
+    "slots": [
+      "至少一个",
+      "每一个"
+    ],
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "source_formula_visual_recovery": true,
+    "source_kind": "physical_definition"
+  }
+}

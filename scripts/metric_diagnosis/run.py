@@ -62,11 +62,13 @@ def freeze_keys():
             condition={'fact':facts==['correct','wrong'] and x['difference']=='one_factual_change' and x['directly_checkable'],
                        'importance':facts==['correct','correct'] and x['difference']=='one_editorial_focus',
                        'style':x['difference'] in ('wording_only','identical'),'repeat':msgs[names[0]]==msgs[names[1]]}[kind]
-            certified=(x['relation']==expected and condition and z['source_ok'] and all(prior.good(k,msgs[n]) for n in names))
+            manuscript_matches=all(prior.good(k,msgs[n]) for n in names)
+            physical_override=kind=='fact' and inspected[k].get('source_formula_visual_recovery',False)
+            certified=(x['relation']==expected and condition and z['source_ok'] and (manuscript_matches or physical_override))
             # Identity is definitional, independent of any model reference or the correctness of the repeated opinion.
             if kind=='fact':certified=certified and inspected[k]['confirmed']
             if kind=='repeat':certified=msgs[names[0]]==msgs[names[1]]
-            allkeys[k][kind]=dict(certified=bool(certified),type={'fact':'source_fact','importance':'editorial_model_proxy','style':'semantic_model_check','repeat':'byte_identity'}[kind],
+            allkeys[k][kind]=dict(certified=bool(certified),submitted_literal_match=manuscript_matches,visual_formula_recovery=physical_override,type={'fact':'source_fact','importance':'editorial_model_proxy','style':'semantic_model_check','repeat':'byte_identity'}[kind],
                                     expected=names[0] if kind in ('fact','importance') else 'tie',check=z)
     for name,value in [('controlled.json',control),('reference_keys.json',allkeys)]:
         f=ROOT/name
