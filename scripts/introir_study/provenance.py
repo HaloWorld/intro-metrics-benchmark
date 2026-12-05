@@ -56,6 +56,26 @@ def main():
     native=Counter(p['native']['origin'] or p['native']['reason'] for p in papers)
     native_path=LOCAL/'native-cache.jsonl'
     native_calls=[json.loads(l) for l in native_path.read_text().splitlines()] if native_path.exists() else []
+    literal={}
+    for g in ('primary','regression'):
+        for a in ('A','B','C'):
+            checked=with_support=marked_effective=marked_and_traced=0
+            for r in papers:
+                if r['group']!=g:continue
+                v=r['free'][a]
+                ans=v.get('answer') or {}
+                if not ans.get('quote'):continue
+                checked+=1
+                pg=manuscript(r['id'])[1]
+                original=any(1<=e['page']<=e.get('end_page',e['page'])<=len(pg) and
+                    match(e['quote'],' '.join(pg[e['page']-1:e.get('end_page',e['page'])])) for e in ans.get('evidence',[]))
+                with_support+=bool(original)
+                if v['quality']=='effective':
+                    marked_effective+=1
+                    marked_and_traced+=bool(original)
+            literal[g+'_'+a]=dict(issued=checked,at_least_one_literal_citation=with_support,effective=marked_effective,
+                                   effective_with_literal_citation=marked_and_traced)
+    result['supplement_free_answer_citation_trace']=literal
     result['native']=dict(pure_locations=len(pure),origins=dict(native),new_api_attempts=sum(r['attempts'] for r in native_calls),
             completions=sum('result' in r for r in native_calls),usage=dict(sum((Counter(r.get('usage',{})) for r in native_calls),Counter())))
     for group in ('primary','regression'):
@@ -66,6 +86,12 @@ def main():
             reference_labels=dict(Counter(refs[k]['label'] for k in cohort[group])),
             source_recoveries=[k for k in cohort[group] if refs[k].get('source_recovery')],
             initial_reference_disagreements=[k for k in cohort[group] if refs[k]['initially_disagreed']])
+    from summarize import pairing,free_success
+    old=read(ROOT/'data/reports/stage5b_positive_audit.json')['subsets']
+    clean=[r for r in papers if r['group']=='regression' and r['id'] in old['clean22']]
+    result['prior_metadata_sensitivity']=dict(excluded=sorted(set(cohort['regression'])-set(r['id'] for r in clean)),
+        n=len(clean),A_effective=sum(free_success(r,'A') is True for r in clean),B_effective=sum(free_success(r,'B') is True for r in clean),
+        paired=pairing([free_success(r,'A') for r in clean],[free_success(r,'B') for r in clean]))
     difficult={}
     for k in ids:
         ref=refs[k]
