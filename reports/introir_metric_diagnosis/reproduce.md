@@ -19,7 +19,7 @@ python3 scripts/metric_diagnosis/render.py
 
 起点为 `dcf2a4744c701fcff9b11be5426d542b3fa11cff`。[预登记](registration.json)保留抽样种子、逐篇角色、模型、旧文件和提示指纹。[执行说明](execution_notes.json)记录系统比较的解释门槛。原有 600 篇测试稿及 70 篇历史留出稿继续封存。本轮使用研发库内的同版论文，读取原有意见，两套系统均未重写答复。
 
-有同版 PDF 和本次逐步缓存的环境，可从以下命令恢复。真实模型调用经仓库已有的独立客户端完成，每个呈现用独立会话。命令验证输入指纹。历史的同一请求优先读取已完成的回包；全新采样不会保证逐字相同，应另设实验目录。先运行 prepare 与 references 获取稿件读数和独立参照，再核验物理页。C06-2024 的量词以原版第 9 页定义为准，逐字引文的文本层失败也单独保存。
+有同版 PDF 和本次逐步缓存的环境，可从以下命令恢复。真实模型调用经仓库已有的独立客户端完成，每个呈现用独立会话。命令验证输入指纹。历史的同一请求优先读取已完成的回包。全新采样不会保证逐字相同，应另设实验目录。先运行 prepare 与 references 获取稿件读数和独立参照，再核验物理页。C06-2024 的量词以原版第 9 页定义为准，逐字引文的文本层失败也单独保存。
 
 ```sh
 .venv/bin/python scripts/metric_diagnosis/run.py prepare
@@ -33,6 +33,7 @@ python3 scripts/metric_diagnosis/render.py
 .venv/bin/python scripts/metric_diagnosis/score.py validation
 .venv/bin/python scripts/metric_diagnosis/run.py natural
 .venv/bin/python scripts/metric_diagnosis/score.py natural
+.venv/bin/python scripts/metric_diagnosis/calculations.py
 python3 scripts/metric_diagnosis/expert.py --portable
 .venv/bin/python scripts/metric_diagnosis/provenance.py
 .venv/bin/python scripts/metric_diagnosis/interpret.py
@@ -45,7 +46,7 @@ python3 scripts/metric_diagnosis/render.py
 ## 证据和盲包
 
 - [背景数字逐篇重算](prior_recount.json) · [试题及原意见来源](controlled.json) · [答案键锁](validation_key_lock.json) · [正式评分结果锁](validation_result_lock.json)
-- [十篇事实键的原稿核对](physical_fact_checks.json) · [诊断稿引文上下文与机械定位结果](diagnostic_source_index.json) · [独立算术与有限枚举](diagnostic_calculations.json)
+- [十篇事实键的原稿核对](physical_fact_checks.json) · [诊断稿引文上下文与机械定位结果](diagnostic_source_index.json) · [独立算术与有限枚举](diagnostic_calculations.json) · [公式盲票与原版量词](typeset_ballot_check.json)
 - [留出单条评分和仲裁](validation_ratings.json) · [留出左右盲选原票](validation_ballots.json) · [十六篇及指定分母案例的独立读稿](deep_readings.json) · [四十篇系统盲选原票](retrospective_ballots.json)
 - [调用账本](calls.json) · [限流与恢复记录](transport.json) · [稿件版本、盲包输入和时间顺序](provenance.json)
 

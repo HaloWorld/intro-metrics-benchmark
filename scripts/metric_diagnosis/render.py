@@ -36,14 +36,13 @@ def tag(x):return '<span class="tag '+('pending' if x=='undetermined' else e(x))
 def side_in_order(order):return '左为'+NAME[order[0]]+'，右为'+NAME[order[1]]
 def row_v(r,m):return tag(r['metrics'][m]['value'])
 def card(k,st,ballots,showraw=True):
-    out='<div class="paircols">'
+    out=table(['有用门槛','关键命中','同篇盲选'],[[row_v(st,m) for m in MET]])+'<div class="paircols">'
     for a,col in [('B','blue'),('C','green')]:
         v=st['methods'][a];orig=v['answer'];f=v['decisive']
         out+=f'<article class="{col}"><h4>{NAME[a]}</h4>'+msg(k,orig)
         out+=f'<p class="small"><b>原有用判词</b>　{e(v["legacy"])}</p><p class="small"><b>关键命中</b>　{mark(f["hit"])}。{e(f.get("reason",""))}</p>'
         out+='</article>'
     out+='</div>'
-    out+=table(['有用门槛','关键命中','同篇盲选'],[[row_v(st,m) for m in MET]])
     for j,b in enumerate(ballots):
         x=b['output'];reason=x['reason'];facts=[]
         for i,direction in enumerate(['left','right']):
@@ -69,8 +68,22 @@ def validate_section(v,keys,control,ballots):
             z=st[m][t];counts=[tally(z,c) for c in ('correct','reversed','tie','undetermined')]
             lo,hi=z['direction_ci'];ci=pct(lo)+'–'+pct(hi)
             rows.append([TYPE[t],NAME[m],*counts,z['n'],str(z['certified']),ci])
-    out='<section class="section" id="valid"><h2>能分出哪种质量差异</h2><p>对事实题，相关表格、陈述或公式能确定哪一侧错了。重要性题另要求两条意见都正确，且只改变一个编辑关注点。十对中五对的独立评审认为原稿足以判事实，仍不足以决定哪一条应优先。还有一对把全组均值换成单列数值，同时改变了事实焦点。六对均未用原拟答案给指标判错。</p>'
+    out='<section class="section" id="valid"><h2>能分出哪种质量差异</h2><p>对事实题，相关表格、陈述或公式能确定哪一侧错了。重要性题另要求两条意见都正确，且只改变一个编辑关注点。十对中五对的独立评审认为原稿足以判事实，仍不足以决定哪一条应优先。还有一对把全组均值换成单列数值，同时改变了事实焦点。这六对在对错统计中保留为待定。构造意见把编辑后果写在判断段，单列的重要性字段为空。真实系统原答保留原有分栏。这些对照测的是指标对指定改动的反应，无法据此估计自然稿的错误比例。</p>'
     out+=table(['题型','指标','判对','判反','打平','无法判断','全部','键可判','确认判对率 95% 区间'],rows)
+    ratings=get('validation_ratings.json')
+    collapsed=[]
+    false_wrong=0
+    for k,each in ratings.items():
+        positive=each['ft']['legacy'];negative=each['ff']['legacy']
+        if positive['source_ok'] and negative['source_ok']:
+            positive_label=positive['output']['groups'][0]['quality']
+            negative_label=negative['output']['groups'][0]['quality']
+            false_wrong+=negative_label=='wrong'
+            if (positive_label,negative_label)==('trivial','wrong'):collapsed.append(k)
+    out+=f'<p><b>旧裁判有时已经看出事实差异，二元统计却把它抹掉了。</b> 10 个事实改动中，有 {false_wrong}/10 对两侧引文均通过核验，且改错的一侧得到明确的“错误”判词。{e("、".join(sorted(collapsed)))} 的真意见获“正确但次要”，假意见获“错误”。两种判词折成“有用／无用”都落到未通过，成为平局。另有一对引文待核。</p>'
+    out+=fold('A08-2024 的四倍加速是谁与谁相比','<p>第 7 页表 7 给出的单题耗时为 REVIVE 2.644 秒、KAT 1.292 秒、MAIL 0.661 秒。相除分别为 4.00 倍和约 1.95 倍。只把“四倍”对应的基线从 REVIVE 改成 KAT，旧裁判把前者判为已在表内说明的次要细节，把后者判为事实错误。其科学判断分开了，两条的“有效意见”得分仍同为零。<a href="#v-A08-2024">展开这对原题和全部评分</a></p>')
+    cf=get('typeset_ballot_check.json')
+    out+=fold('第十个事实题，两票都选对了量词，为什么正式仍是待定', '<p>C06-2024 的一张票引用第 9 页定义 6 的式 (3)。PDF 文本层把箭头和下标转录成不同字形，逐字匹配失败。打开原页，式 (3) 明确使用存在量词。两张正式票都选中了“至少一个”。预登记的严格计数为 9/10。按原页另外复核，10/10 的选择方向与事实一致。</p><figure class="original">'+image('C06-2024-definition6.png','定义六的原页裁剪，第二式用任意，第三式用存在')+'<figcaption><a href="'+pdf(cf['paper'],9)+'">打开第 9 页</a> · <a href="typeset_ballot_check.json">查看事后物理页复核记录</a></figcaption></figure>')
     ii=[r for r in v['rows'] if r['kind']=='importance' and r['certified']]
     out+='<p>单看独立复核支持方向的 '+str(len(ii))+' 对重要性题，下面列出三种指标能辨明方向的次数。这里的参照来自独立模型读稿，编辑排序仍待人类确认。</p>'
     out+=table(['指标','判对','判反','打平','无法判断','可判参考对数'],[[NAME[m],*[sum(r['metrics'][m]['result']==s for r in ii) for s in ('correct','reversed','tie','undetermined')],len(ii)] for m in MET])
@@ -79,7 +92,35 @@ def validate_section(v,keys,control,ballots):
         for m in MET:
             z=st[m][t];rows.append([TYPE[t],NAME[m],tally(z,'tie'),tally(z,'artificial'),tally(z,'undetermined'),z['n'],z['changes_including_pending'] if m!='pair' else '不适用',z['order_or_session_disagreement'] if m=='pair' else '不适用'])
     out+='<h3>等价意见有没有被分出高低</h3>'+table(['题型','指标','正确打平','虚假差异','无法判断','全部','含待裁的状态变化','两次换序分歧'],rows)
-    out+='<p>单条指标另记通过、未通过、待定之间的变化。相同原文用不同匿名编号和独立会话重判；同篇盲选则让两个独立会话分别看到相反顺序。两次意见不一致保留为待定。</p>'
+    out+='<p>单条指标另记通过、未通过、待定之间的变化。相同原文用不同匿名编号和独立会话重判。同篇盲选则让两个独立会话分别看到相反顺序。两次意见不一致保留为待定。</p>'
+    out+='<p>另对照上轮已核实等义的旧试卷，原有用门槛在改写后翻转 5/24 对，原样重判翻转 1/24 对。旧试卷含关键、次要和错误三类。它用于开发，两轮的分母和翻转次数没有合并。<a href="../introir_judge_audit/report.html">上轮审计原报告</a></p>'
+    upper=st['pair']['noise']['zero_paper_upper']
+    if upper is not None:
+        out+=f'<p>同篇盲选在 10 篇的 20 对等价对照中没有制造确定差异。以论文为单位，观察到至少一次虚假差异的论文为 0/10，其比例的双侧 95% 精确区间上限仍有 {pct(upper)}。</p>'
+    single_votes=[]
+    for typ in ('fact','importance','style','repeat'):
+        counts=Counter()
+        for k,sets in ballots.items():
+            key=keys[k][typ]
+            for b in sets[typ]:
+                choice=b['output']['choice']
+                if not key['certified'] or not b['source_ok'] or choice=='insufficient':result='undetermined'
+                elif choice in ('equal_useful','both_no_value'):result='tie'
+                elif typ in ('style','repeat'):result='artificial'
+                else:result='correct' if b['order'][['left','right'].index(choice)]==key['expected'] else 'reversed'
+                counts[result]+=1
+        single_votes.append([TYPE[typ],*[counts[x] for x in ('correct','reversed','artificial','tie','undetermined')],sum(counts.values())])
+    out+=fold('单看每张盲票，会不会高估换序后的稳定性',table(['题型','正确降分','判反','等价却偏一侧','打平','待定','票数'],single_votes)+'<p>每类 10 篇，每篇 2 张票。这里展示原始选择，不把 20 张票当成 20 篇独立观测。只有两次对调顺序后的确定偏好一致，才计入首页的胜负。</p>')
+    pending_rows=[]
+    for m in MET:
+        reasons=Counter()
+        for r in v['rows']:
+            z=r['metrics'][m]
+            if z['result']!='undetermined':continue
+            if not r['certified']:reasons['reference']+=1
+            else:reasons[z.get('cause','standalone')]+=1
+        pending_rows.append([NAME[m],reasons['reference'],reasons['standalone'],reasons['source'],reasons['insufficient'],reasons['order_or_session_disagreement'],sum(reasons.values())])
+    out+=fold('哪些待定源自参考不足，哪些来自评分本身',table(['指标','参考方向未定','单条评分待裁','原稿引文未定位','材料不足','换序两判分歧','总待定 / 40 对'],pending_rows)+'<p>先看参考方向。参考本身无法裁决时，该对只记一次。原始打分及两张换序票仍可逐对展开。</p>')
     threshold_rows=[]
     for t in ('fact','importance'):
         for m in ('legacy','decisive'):
@@ -94,7 +135,7 @@ def validate_section(v,keys,control,ballots):
     rows=[]
     for comparator,x in v['differences'].items():
         a,b=comparator.split(' minus ');rows.append([NAME[a]+' 减 '+NAME[b],point(x['weakened']['delta'])+'（'+interval(x['weakened']['ci'])+'）',point(x['noise']['delta'])+'（'+interval(x['noise']['ci'])+'）'])
-    out+=fold('同篇配对差与不确定性',table(['指标比较','认出削弱 · 百分点（95% 区间）','制造虚假差异 · 百分点（95% 区间）'],rows)+'<p>区间按论文整块重抽样 19,999 次。单类一篇一对的比例给 Wilson 区间。同篇四对没有当成四篇；零次翻转也不能证明一般情况下不会翻转。</p>')
+    out+=fold('同篇配对差与不确定性',table(['指标比较','认出削弱 · 百分点（95% 区间）','制造虚假差异 · 百分点（95% 区间）'],rows)+'<p>区间按论文整块重抽样 19,999 次。单类一篇一对的比例给 Wilson 区间。同篇四对没有当成四篇。零次翻转也不能证明一般情况下不会翻转。</p>')
     look={(r['paper'],r['kind']):r for r in v['rows']}
     details=''
     for k,by in keys.items():
@@ -123,7 +164,7 @@ def main():
     v=get('validation.json');sysdata=get('systems.json');votes=get('retrospective_ballots.json');keys=get('reference_keys.json');ctl=get('controlled.json')
     reg=get('registration.json');hist=get('prior_recount.json');src=get('diagnostic_source_index.json');edit=get('interpretation.json');prov=get('provenance.json')
     by={r['id']:r for r in sysdata['rows']};ss=sysdata['summary'];nav='<header><strong>引言评测诊断</strong><nav><a href="#valid">指标验证</a><a href="#cases">案例</a><a href="#reading">16 篇深读</a><a href="#systems">40 篇回顾</a><a href="#methods">复现</a></nav></header>'
-    html=nav+'<main><div class="hero"><h1>两条都“有用”，编辑该先看哪一条？</h1><p class="deck">从两轮原判词复算，直读与加 IR 都有 40/40 条有用意见。换成关键命中，每组各有 32 篇确认命中、2 篇确认未中、6 篇待裁。</p><p class="verdict">'+e(edit['lead'])+'</p></div>'
+    html=nav+'<main><div class="hero"><h1>两条都“有用”，编辑该先看哪一条？</h1><p class="deck">从两轮原判词复算，直读与加 IR 都有 40/40 条有用意见。换成关键命中，每组各有 32 篇确认命中，2 篇事实正确但只涉及次要问题，另有 6 篇待裁。</p><p class="verdict">'+e(edit['lead'])+'</p></div>'
     html+=figs(v,sysdata,edit['titles'])
     html+=validate_section(v,keys,ctl,get('validation_ballots.json'))
     html+='<section class="section" id="cases"><h2>同分的意见，到底差在哪里</h2>'
@@ -152,7 +193,7 @@ def main():
         a=ss[m];counts=a['counts'];rr.append([NAME[m],*[str(counts[k]) for k in ('B','C','tie','undetermined')],str(a['n']),point(a['net'])+'（'+interval(a['ci'])+'）'])
     html+=table(['指标','直读胜','加 IR 胜','平局','待定','全部','加 IR 净胜 · 百分点（95% 区间）'],rr)
     bb=ss['pair'];lo,hi=bb['unresolved_range'];sub=bb['subtypes'];s2=sysdata['nonvalidation_sensitivity']['pair']
-    html+=f'<p>盲选平局中，两次均判同样有价值 {sub.get("equal_useful",0)} 篇，两次均判无价值 {sub.get("both_no_value",0)} 篇，均判平但价值定性不同 {sub.get("tie_subtype_differs",0)} 篇。待定中，换序或重复会话分歧 {sub.get("order_or_session_disagreement",0)} 篇，主张材料不足 {sub.get("insufficient",0)} 篇，引文未核实 {sub.get("source",0)} 篇。若把待定分别全判给两端，净胜差的可能范围为 {point(lo)} 至 {point(hi)} 个百分点。区间只描述这批论文和这套模型判词。</p>'
+    html+=f'<p>盲选平局中，两次均判同样有价值 {sub.get("equal_useful",0)} 篇，两次均判无价值 {sub.get("both_no_value",0)} 篇，均判平但价值定性不同 {sub.get("tie_subtype_differs",0)} 篇。待定中，换序或重复会话分歧 {sub.get("order_or_session_disagreement",0)} 篇，主张材料不足 {sub.get("insufficient",0)} 篇，引文未核实 {sub.get("source",0)} 篇。已确认净胜按加 IR 胜数减直读胜数，再除以全部 40 篇计算。平局和待定都保留在分母。若把待定分别全判给两端，净胜差的可能范围为 {point(lo)} 至 {point(hi)} 个百分点。区间只描述这批论文和这套模型判词。</p>'
     if ss['legacy']['discordance_upper'] is not None:
         html+=f'<p>旧有用门槛在 40 篇没有产生胜负，配对重抽样区间在零点退化。按独立抽篇的二项模型，零次胜负对应的两侧 95% 精确区间上限仍为 {pct(ss["legacy"]["discordance_upper"])}。</p>'
     html+=f'<p class="note">另看未参与本轮构造试题的 {s2["n"]} 篇，盲选直读胜 {s2["counts"]["B"]}，加 IR 胜 {s2["counts"]["C"]}，平 {s2["counts"]["tie"]}，待定 {s2["counts"]["undetermined"]}。40 篇原本就已接受两轮评测。构造题和真实系统比较不合并计数。</p>'
@@ -160,7 +201,7 @@ def main():
         k=r['id'];html+=fold(k+'　'+r['title']+'　·　'+RAW[r['metrics']['pair']['value']],'<p><a href="'+pdf(k)+'">本地同版 PDF</a>　<a href="'+e(r['url'])+'">登记来源</a></p>'+card(k,r,votes[k]),'paper-'+k)
     html+='</section><section class="section" id="methods"><h2>可以据此做什么决策</h2><p class="verdict">'+e(edit['decision'])+'</p>'
     html+='<p>编辑重要性没有人类盲评答案。已整理 80 对匿名意见和 40 份同版原稿，专家可离线选择、写明页码及理由并导出自己的判词。盲包隐藏系统、构造类别、参考键及已有评分。<a href="expert_review.html">打开匿名评审表</a> · <a href="../../local/introir-metric-diagnosis/anonymous-expert-packet.zip">下载含原稿的完整盲包</a></p>'
-    html+=fold('原有记录、模型与冻结顺序',f'<p>原始 40 篇的有用标签逐条回接到盲包意见 ID。关键命中从初评、独立复核、仲裁和待裁字段重建。上轮关键与次要成对的可判样本为 12，关键意见 12 胜；同一轮 14 条已核实次要意见单独评分通过 5 条。那批论文只作开发依据，均已从本轮 10 篇留出验证排除。16 篇深读稿和以前展示的案例也不参与留出验证。留出是按本轮定规则所用论文隔开，库内这些论文此前已有真实系统回答。</p><p>事实削弱只替换一个槽，保留其他字段和真实正文引用；重要性只换同一问题的编辑关注点。没有改变任何系统原答。有用门槛复用原提示词，构造意见每份单独匿名投递。关键命中复用已有原稿参考、事实与决定性判断、独立复查和待裁口径。保留旧系统得分不重采样。全新的同篇盲选看不到旧判词、结构信号或参考答案。两次读取完全相同的整篇原稿和原页，独立对调左右，只有两次同向才确认偏好。</p><p>构造者 gpt-6.2-astra，独立答案核对和诊断深读 gpt-6.1-terra，旧有用评分和新盲选 gpt-6.2-sol，均为 high。关键命中沿用上轮三个模型分工。不同会话同属 GPT 家族。成功调用 {prov["completed"]} 次，失败尝试 {prov["failed"]} 次，遇限流为等待服务恢复而中断 {prov["transport_interrupted"]} 次。逐次指纹和真实用量可查。公式量词按原版逐项确认，机器引文匹配失败记录也保留。600 篇正式测试稿和 70 篇历史留出稿继续封存。</p>')
+    html+=fold('原有记录、模型与冻结顺序',f'<p>原始 40 篇的有用标签逐条回接到盲包意见 ID。关键命中从初评、独立复核、仲裁和待裁字段重建。上轮关键与次要成对的可判样本为 12，关键意见 12 胜。同一轮 14 条已核实次要意见单独评分通过 5 条。那批论文只作开发依据，均已从本轮 10 篇留出验证排除。16 篇深读稿和以前展示的案例也不参与留出验证。留出是按本轮定规则所用论文隔开，库内这些论文此前已有真实系统回答。</p><p>事实削弱只替换一个槽，保留其他字段和真实正文引用。重要性只换同一问题的编辑关注点。没有改变任何系统原答。有用门槛复用原提示词，构造意见每份单独匿名投递。关键命中复用已有原稿参考、事实与决定性判断、独立复查和待裁口径。保留旧系统得分不重采样。全新的同篇盲选看不到旧判词、结构信号或参考答案。两次读取完全相同的整篇原稿和原页，独立对调左右，只有两次同向才确认偏好。</p><p>构造者 gpt-6.2-astra，独立答案核对和诊断深读 gpt-6.1-terra，旧有用评分和新盲选 gpt-6.2-sol，均为 high。关键命中沿用上轮三个模型分工。不同会话同属 GPT 家族。成功调用 {prov["completed"]} 次，失败尝试 {prov["failed"]} 次，遇限流为等待服务恢复而中断 {prov["transport_interrupted"]} 次。逐次指纹和真实用量可查。公式量词按原版逐项确认，机器引文匹配失败记录也保留。600 篇正式测试稿和 70 篇历史留出稿继续封存。</p>')
     html+='<p>离线复算统计并重建页面</p><pre>.venv/bin/python scripts/metric_diagnosis/score.py replay\npython3 scripts/metric_diagnosis/render.py</pre><p><a href="reproduce.md">完整复现命令</a> · <a href="registration.json">预登记</a> · <a href="prior_recount.json">旧指标重算</a> · <a href="validation.json">逐对验证结果</a> · <a href="systems.json">40 篇原答与逐篇结果</a> · <a href="diagnostic_source_index.json">诊断原文证据</a> · <a href="physical_fact_checks.json">事实键的原页核对</a> · <a href="retrospective_ballots.json">两次盲选原判词</a> · <a href="calls.json">调用记录</a> · <a href="provenance.json">冻结顺序与完整性检查</a></p></section><footer>Intro Metrics Benchmark · 评测指标诊断实验</footer></main>'
     script="function jump(){const el=document.getElementById(location.hash.slice(1));if(!el)return;for(let a=el;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;requestAnimationFrame(()=>el.scrollIntoView());}window.addEventListener('hashchange',jump);if(location.hash)jump();"
     css=Path(__file__).with_name('report.css').read_text()

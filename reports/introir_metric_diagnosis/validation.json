@@ -1,0 +1,1786 @@
+{
+  "rows": [
+    {
+      "paper": "B10-2023",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "B10-2023",
+      "kind": "importance",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "B10-2023",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "B10-2023",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "A04-2025",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            null,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "A04-2025",
+      "kind": "importance",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "A04-2025",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "A04-2025",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O05-2024",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "O05-2024",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "O05-2024",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O05-2024",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "A08-2024",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "A08-2024",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "A08-2024",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "A08-2024",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C06-2024",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "undetermined",
+          "states": [
+            true,
+            null
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            true,
+            null
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "undetermined",
+          "cause": "source",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "C06-2024",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "C06-2024",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C06-2024",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C01-2025",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "C01-2025",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            null,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "C01-2025",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            null,
+            null
+          ],
+          "any_state_change": false,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C01-2025",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            null,
+            null
+          ],
+          "any_state_change": false,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O09-2025",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "O09-2025",
+      "kind": "importance",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "O09-2025",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O09-2025",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C03-2024",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "C03-2024",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "C03-2024",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C03-2024",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O10-2023",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "undetermined",
+          "states": [
+            null,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "O10-2023",
+      "kind": "importance",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "O10-2023",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "O10-2023",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C04-2025",
+      "kind": "fact",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "ft",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "correct"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            false,
+            false
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "ft",
+          "cause": "agreed_direction",
+          "individual": [
+            "ft",
+            "ft"
+          ],
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "paper": "C04-2025",
+      "kind": "importance",
+      "certified": false,
+      "metrics": {
+        "legacy": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "decisive": {
+          "value": "major",
+          "states": [
+            true,
+            false
+          ],
+          "any_state_change": true,
+          "result": "undetermined"
+        },
+        "pair": {
+          "value": "major",
+          "cause": "agreed_direction",
+          "individual": [
+            "major",
+            "major"
+          ],
+          "result": "undetermined"
+        }
+      }
+    },
+    {
+      "paper": "C04-2025",
+      "kind": "style",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    },
+    {
+      "paper": "C04-2025",
+      "kind": "repeat",
+      "certified": true,
+      "metrics": {
+        "legacy": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "decisive": {
+          "value": "tie",
+          "states": [
+            true,
+            true
+          ],
+          "any_state_change": false,
+          "result": "tie"
+        },
+        "pair": {
+          "value": "tie",
+          "cause": "equal_useful",
+          "individual": [
+            "equal_useful",
+            "equal_useful"
+          ],
+          "result": "tie"
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "legacy": {
+      "fact": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "correct": 7,
+          "tie": 2,
+          "undetermined": 1
+        },
+        "raw_directional": 7,
+        "raw_tie": 2,
+        "raw_unknown": 1,
+        "changes_including_pending": 8,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.39677814746114537,
+          0.8922087325936989
+        ],
+        "zero_paper_upper": null
+      },
+      "importance": {
+        "n": 10,
+        "certified": 4,
+        "counts": {
+          "correct": 4,
+          "undetermined": 6
+        },
+        "raw_directional": 10,
+        "raw_tie": 0,
+        "raw_unknown": 0,
+        "changes_including_pending": 10,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.16818032970623614,
+          0.6873262302663417
+        ],
+        "zero_paper_upper": null
+      },
+      "style": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 10
+        },
+        "raw_directional": 0,
+        "raw_tie": 10,
+        "raw_unknown": 0,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "repeat": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 10
+        },
+        "raw_directional": 0,
+        "raw_tie": 10,
+        "raw_unknown": 0,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "weakened": {
+        "n": 20,
+        "certified": 14,
+        "counts": {
+          "correct": 11,
+          "undetermined": 7,
+          "tie": 2
+        },
+        "raw_directional": 17,
+        "raw_tie": 2,
+        "raw_unknown": 1,
+        "changes_including_pending": 18,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.35,
+          0.75
+        ],
+        "zero_paper_upper": null
+      },
+      "noise": {
+        "n": 20,
+        "certified": 20,
+        "counts": {
+          "tie": 20
+        },
+        "raw_directional": 0,
+        "raw_tie": 20,
+        "raw_unknown": 0,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.0
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      }
+    },
+    "decisive": {
+      "fact": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "correct": 3,
+          "undetermined": 3,
+          "tie": 4
+        },
+        "raw_directional": 3,
+        "raw_tie": 4,
+        "raw_unknown": 3,
+        "changes_including_pending": 6,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.10779126740630099,
+          0.6032218525388546
+        ],
+        "zero_paper_upper": null
+      },
+      "importance": {
+        "n": 10,
+        "certified": 4,
+        "counts": {
+          "correct": 3,
+          "tie": 1,
+          "undetermined": 6
+        },
+        "raw_directional": 6,
+        "raw_tie": 3,
+        "raw_unknown": 1,
+        "changes_including_pending": 7,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.10779126740630099,
+          0.6032218525388546
+        ],
+        "zero_paper_upper": null
+      },
+      "style": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 9,
+          "undetermined": 1
+        },
+        "raw_directional": 0,
+        "raw_tie": 9,
+        "raw_unknown": 1,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "repeat": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 9,
+          "undetermined": 1
+        },
+        "raw_directional": 0,
+        "raw_tie": 9,
+        "raw_unknown": 1,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "weakened": {
+        "n": 20,
+        "certified": 14,
+        "counts": {
+          "correct": 6,
+          "undetermined": 9,
+          "tie": 5
+        },
+        "raw_directional": 9,
+        "raw_tie": 7,
+        "raw_unknown": 4,
+        "changes_including_pending": 13,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.1,
+          0.5
+        ],
+        "zero_paper_upper": null
+      },
+      "noise": {
+        "n": 20,
+        "certified": 20,
+        "counts": {
+          "tie": 18,
+          "undetermined": 2
+        },
+        "raw_directional": 0,
+        "raw_tie": 18,
+        "raw_unknown": 2,
+        "changes_including_pending": 0,
+        "order_or_session_disagreement": null,
+        "direction_ci": [
+          0.0,
+          0.0
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      }
+    },
+    "pair": {
+      "fact": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "correct": 9,
+          "undetermined": 1
+        },
+        "raw_directional": 9,
+        "raw_tie": 0,
+        "raw_unknown": 1,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "zero_paper_upper": null
+      },
+      "importance": {
+        "n": 10,
+        "certified": 4,
+        "counts": {
+          "correct": 4,
+          "undetermined": 6
+        },
+        "raw_directional": 10,
+        "raw_tie": 0,
+        "raw_unknown": 0,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.16818032970623614,
+          0.6873262302663417
+        ],
+        "zero_paper_upper": null
+      },
+      "style": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 10
+        },
+        "raw_directional": 0,
+        "raw_tie": 10,
+        "raw_unknown": 0,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "repeat": {
+        "n": 10,
+        "certified": 10,
+        "counts": {
+          "tie": 10
+        },
+        "raw_directional": 0,
+        "raw_tie": 10,
+        "raw_unknown": 0,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.0,
+          0.2775327998628892
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      },
+      "weakened": {
+        "n": 20,
+        "certified": 14,
+        "counts": {
+          "correct": 13,
+          "undetermined": 7
+        },
+        "raw_directional": 19,
+        "raw_tie": 0,
+        "raw_unknown": 1,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.45,
+          0.85
+        ],
+        "zero_paper_upper": null
+      },
+      "noise": {
+        "n": 20,
+        "certified": 20,
+        "counts": {
+          "tie": 20
+        },
+        "raw_directional": 0,
+        "raw_tie": 20,
+        "raw_unknown": 0,
+        "changes_including_pending": null,
+        "order_or_session_disagreement": 0,
+        "direction_ci": [
+          0.0,
+          0.0
+        ],
+        "zero_paper_upper": 0.3084971078187608
+      }
+    }
+  },
+  "gate": {
+    "legacy": {
+      "eligible": false,
+      "tests": {
+        "reference_minimum": false,
+        "each_damage": false,
+        "damage": false,
+        "reversals": true,
+        "equal": true,
+        "false_direction": true
+      }
+    },
+    "decisive": {
+      "eligible": false,
+      "tests": {
+        "reference_minimum": false,
+        "each_damage": false,
+        "damage": false,
+        "reversals": true,
+        "equal": true,
+        "false_direction": true
+      }
+    },
+    "pair": {
+      "eligible": false,
+      "tests": {
+        "reference_minimum": false,
+        "each_damage": false,
+        "damage": false,
+        "reversals": true,
+        "equal": true,
+        "false_direction": true
+      }
+    }
+  },
+  "differences": {
+    "decisive minus legacy": {
+      "weakened": {
+        "delta": -0.25,
+        "ci": [
+          -0.45,
+          -0.05
+        ],
+        "papers": 10
+      },
+      "noise": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "papers": 10
+      }
+    },
+    "pair minus legacy": {
+      "weakened": {
+        "delta": 0.1,
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "papers": 10
+      },
+      "noise": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "papers": 10
+      }
+    },
+    "pair minus decisive": {
+      "weakened": {
+        "delta": 0.35,
+        "ci": [
+          0.15,
+          0.55
+        ],
+        "papers": 10
+      },
+      "noise": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "papers": 10
+      }
+    }
+  }
+}

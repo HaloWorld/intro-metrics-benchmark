@@ -8,6 +8,13 @@ from functools import lru_cache
 METRICS=['legacy','decisive','pair']
 TIES={'equal_useful','both_no_value','tie'}
 CATS=['correct','reversed','tie','undetermined']
+def preserve_result(name, data):
+    path=ROOT/name
+    if path.exists():
+        if read(path)!=data:
+            raise ValueError(f'Frozen result differs from recovered cache: {name}')
+    else:
+        write(path,data)
 def mirrored(ballots):
     sides=[]
     for b in ballots:
@@ -95,7 +102,8 @@ def validation(bundle=True):
         ex.locked()
         ratings={k:{n:frozen_ratings(k,n) for n in ex.PRES} for k in cfg['holdout']}
         ballots={k:{t:[ex.load(k,'control-'+t+'-'+str(j)) for j in (0,1)] for t in TARGETS} for k in cfg['holdout']}
-        write(ROOT/'validation_ratings.json',ratings);write(ROOT/'validation_ballots.json',ballots)
+        preserve_result('validation_ratings.json',ratings)
+        preserve_result('validation_ballots.json',ballots)
     else:ratings=read(ROOT/'validation_ratings.json');ballots=read(ROOT/'validation_ballots.json')
     rows=[dict(paper=k,kind=t,certified=keys[k][t]['certified'],metrics=outcomes(k,t,ratings,ballots,keys[k][t])) for k in cfg['holdout'] for t in TARGETS]
     return dict(rows=rows,**validation_stats(rows))
@@ -116,7 +124,8 @@ def natural(bundle=True):
     if bundle:
         votes={k:[ex.load(k,'natural-'+str(j)) for j in (0,1)] for k in cfg['primary']}
         deep={k:ex.load(k,'reading') for k in cfg['diagnostic_different']+cfg['diagnostic_same']+['B03-2024']}
-        write(ROOT/'retrospective_ballots.json',votes);write(ROOT/'deep_readings.json',deep)
+        preserve_result('retrospective_ballots.json',votes)
+        preserve_result('deep_readings.json',deep)
     else:votes=read(ROOT/'retrospective_ballots.json');deep=read(ROOT/'deep_readings.json')
     allrows=[]
     for k in cfg['primary']:
@@ -140,7 +149,7 @@ def main():
         else:write(lock,dict(utc=now(),sha256=fingerprints))
         print({m:{k:v['metrics'][m][k]['counts'] for k in ['weakened','noise']} for m in METRICS},v['gate'])
     elif phase=='natural':
-        v=natural();write(ROOT/'systems.json',v)
+        v=natural();preserve_result('systems.json',v)
         ledger=[read(f) for f in sorted((LOCAL/'attempts').glob('*/*.json'))]
         rate_failed=[r for r in ledger if r['status']=='failed' and '429' in r.get('diagnostic','')]
         events=LOCAL/'pacing/rate_events.jsonl'

@@ -49,4 +49,25 @@ def main():
         assert all(s in region for s in ['0.74','0.05','0.48','0.07','Normalized Category Co-occurrence'])
         page.get_pixmap(matrix=pymupdf.Matrix(2.5,2.5),clip=clip,alpha=False).save(figures/'B04-2025-fig3.png')
 
-if __name__=='__main__':main()
+
+def typeset_ballot_check():
+    from scripts.metric_diagnosis import run as ex,score
+    import pymupdf
+    k='C06-2024'
+    if any(not ex.out(k,'control-fact-'+str(i)).exists() for i in (0,1)):return
+    ballots=[ex.load(k,'control-fact-'+str(i)) for i in (0,1)]
+    settled=score.mirrored(ballots)
+    assert settled==dict(value='undetermined',cause='source',individual=['ft','ft'])
+    e=next(e for e in ballots[0]['output']['decisive_evidence'] if e['page']==9)
+    assert '∃' in e['quote']
+    box=pymupdf.Rect(130,495,487,606)
+    with pymupdf.open(d.pdf_path(k)) as doc:
+        pg=doc[8];text=pg.get_textbox(box)
+        assert '∃' in text and '∀' in text and '(3)' in text
+        pg.get_pixmap(matrix=pymupdf.Matrix(2.4,2.4),clip=box,alpha=False).save(ROOT/'figures/C06-2024-definition6.png')
+    write(ROOT/'typeset_ballot_check.json',dict(paper=k,kind='fact',pdf_sha256=sig(d.pdf_path(k)),page=9,location='Definition 6, equations (2) and (3)',original_crop='figures/C06-2024-definition6.png',physical_clip_points=list(box),
+          judged_tickets=[b['ticket'] for b in ballots],preferences=settled,literal_fragment=e['quote'],original_page_interpretation='式 (2) 用全称量词要求维持原有胜局，式 (3) 的量词是存在，满足至少一个可能世界从败转胜即可。两张正式票都选择这个有据的解释。',
+          note='正式共识仍为待定。一张票的第 9 页数学原引在原版中可定位，但用线性文本无法按原规则匹配。此处为看票后的物理页检查。'))
+if __name__=='__main__':
+    main()
+    typeset_ballot_check()
