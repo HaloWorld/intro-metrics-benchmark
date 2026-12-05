@@ -7,7 +7,7 @@
 从仓库根目录执行以下命令。项目使用 Python 3.12 和既有 Stage 5 分析环境，需 NumPy、SciPy、jsonschema 和 PyMuPDF。制作 HTML 只需要 Python 标准库。
 
 ```sh
-.venv/bin/python scripts/introir_study/replay.py
+.venv/bin/python -m scripts.introir_study replay
 python3 scripts/introir_study/render.py
 ```
 
@@ -19,10 +19,10 @@ python3 scripts/introir_study/render.py
 
 ```sh
 .venv/bin/python scripts/introir_study/run.py review --workers 8
-.venv/bin/python scripts/introir_study/native.py formal
+.venv/bin/python -m scripts.introir_study native formal
 .venv/bin/python scripts/introir_study/run.py audit --workers 8
-.venv/bin/python scripts/introir_study/summarize.py
-.venv/bin/python scripts/introir_study/replay.py
+.venv/bin/python -m scripts.introir_study summarize
+.venv/bin/python -m scripts.introir_study replay
 python3 scripts/introir_study/render.py
 ```
 
