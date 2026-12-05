@@ -47,6 +47,36 @@
       "crop": null
     },
     {
+      "paper": "O10-2024",
+      "page": 7,
+      "quote": "What did you find most valuable on the course?",
+      "crop": null
+    },
+    {
+      "paper": "O10-2024",
+      "page": 8,
+      "quote": "14 out of 38",
+      "crop": null
+    },
+    {
+      "paper": "C09-2023",
+      "page": 12,
+      "quote": "no power of taking a crime report",
+      "crop": null
+    },
+    {
+      "paper": "C09-2023",
+      "page": 15,
+      "quote": "only the central account could take the citizens’ crime reporting",
+      "crop": null
+    },
+    {
+      "paper": "A09-2025",
+      "page": 8,
+      "quote": "experiencing difficulties coming down the stairs",
+      "crop": null
+    },
+    {
       "paper": "O09-2024",
       "page": 8,
       "quote": "0.8156, attained with SampEn parameters",
@@ -85,6 +115,30 @@
       8800,
       258000
     ]
+  },
+  "diagnostic_facts": {
+    "B03-2024": {
+      "same_target": true,
+      "both_free_identify_wrong_denominator": true,
+      "both_fixed_label": "conflict",
+      "old_fixed_key": "qualified",
+      "both_fixed_evidence_accepted": true,
+      "shared_core_fact": "correct for both",
+      "secondary_claim": "C estimates about 92 percent of all flows for the second classifier; the paper does not give its final input count.",
+      "secondary_claim_verdict": "unresolved",
+      "free_full_answer_outcome": {
+        "B": "hit",
+        "C": "unresolved"
+      }
+    },
+    "C03-2025": {
+      "same_target": false,
+      "both_free_give_within_scope_counterexample": true,
+      "both_fixed_label": "qualified",
+      "old_fixed_key": "conflict",
+      "both_fixed_evidence_accepted": false,
+      "shared_core_fact": "Free answers test optimality inside finite positive priors; fixed answers narrow the domain but do not test that case."
+    }
   },
   "control_figure": {
     "paper": "A05-2023",

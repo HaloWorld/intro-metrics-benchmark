@@ -18,7 +18,11 @@ def fonts():
 plt.rcParams.update({'font.family':fonts(),'svg.fonttype':'path','svg.hashsalt':'editorial-audit-v1','axes.unicode_minus':False,'font.size':11,'text.color':INK,'axes.labelcolor':INK,'xtick.color':SOFT,'ytick.color':INK})
 def save(fig,name):
     dest=R/'figures';dest.mkdir(exist_ok=True)
-    fig.savefig(dest/(name+'.svg'),format='svg',facecolor='#fffefa',metadata={'Date':None});plt.close(fig)
+    from io import StringIO
+    svg=StringIO()
+    fig.savefig(svg,format='svg',facecolor='#fffefa',metadata={'Date':None})
+    (dest/(name+'.svg')).write_text('\n'.join(line.rstrip() for line in svg.getvalue().splitlines())+'\n')
+    plt.close(fig)
 def proportions(rows,name):
     fig,ax=plt.subplots(figsize=(6.2,2.45))
     fig.subplots_adjust(left=.215,right=.79,top=.96,bottom=.22)

@@ -19,7 +19,7 @@ def proportion(h,n):
     return dict(h=int(h),n=int(n),ci=ci_wilson(h,n))
 def crop_clusters(values):
     # Resample entire manuscripts. Multiple wording variants of a paper stay together.
-    pairs=[(sum(v),len(v)) for v in values.values() if len(v)]
+    pairs=[(sum(values[k]),len(values[k])) for k in sorted(values) if values[k]]
     if not pairs:return None
     a=np.array(pairs);ix=np.random.default_rng(20261205).integers(0,len(a),size=(19999,len(a)))
     draws=a[ix].sum(axis=1)
@@ -157,7 +157,7 @@ def exam_stats(keys,exams,styles,checks):
         paper_has_repeat_flip=proportion(sum(any(v) for v in repeat.values()),len(repeat)),
         style_by_category={label:{'flip':clustered(v['flip']),'repeat':clustered(v['repeat']),'directions':v['directions']} for label,v in style.items()},
         style_net=dict(delta=sum(sum(v) for v in net.values())/n if n else None,ci=crop_clusters(net)),preference=dict(pref),preference_critical=proportion(pref['critical'],sum(pref.values())),
-        false_pass=falsepass,unresolved=[(k,c) for k in keys for c in q.KEY_NAMES if not keys[k]['history'][-1]['verification'][c]['certified']])
+        false_pass=falsepass,unresolved=[[k,c] for k in keys for c in q.KEY_NAMES if not keys[k]['history'][-1]['verification'][c]['certified']])
 def group_stats(rows):
     arms=sorted(rows[0]['methods']) if rows else []
     res={};vec=[]

@@ -6,6 +6,8 @@
 
 [打开可离线阅读的中文报告](reports/introir_vs_llm/report.html)。主实验的 40 篇论文中，直接读稿判对 37 条固定主张，加 IntroIR 判对 36 条。两组的自由审查均有 40 条意见获模型盲核认可。现有融合只在另列的 20 篇旧稿有原模型输出，两次盲核均显示强模型直接读稿交付了更多有效意见。[逐篇数据与复现](reports/introir_vs_llm/reproduce.md)
 
+[打开 40/40 的评测审计](reports/introir_judge_audit/report.html)。这轮给原裁判出了一份有答案的试卷，逐字重评两组旧答，又用新指令实际读稿。报告将事实正确、命中预先登记的问题和经原稿核实的额外发现分别计数。[数据与最短复现命令](reports/introir_judge_audit/reproduce.md)
+
 ## 多模态引言样板
 
 9 篇引言提供正文、图表、引文、公式、来源位置和句法分析，其中 2 篇可对照同一版本的 LaTeX 与 PDF 结果。逐篇核查和写作提示实验见[试点报告](docs/PILOT.md)。离线验收、从原稿重建及接入新稿见[数据格式与命令](docs/DATA_SCHEMA.md)。

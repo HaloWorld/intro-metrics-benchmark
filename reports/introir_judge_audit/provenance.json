@@ -1,0 +1,122 @@
+{
+  "previous_artifacts_intact": {
+    "papers.json": true,
+    "cohort.json": true,
+    "blind_verdicts.json": true,
+    "summary.json": true,
+    "freeze.json": true,
+    "secondary.json": true
+  },
+  "first_calls_utc": {
+    "old_judge_exam": "2026-12-05T06:38:34Z",
+    "regrade": "2026-12-05T06:47:40Z",
+    "prospective_read": "2026-12-05T06:47:35Z"
+  },
+  "unique_sessions": 853,
+  "checked_manuscripts": 63,
+  "prospective": {
+    "B": {
+      "turns": 6,
+      "page_images": 12,
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pages_by_paper": {
+        "A03-2025": [
+          6,
+          7,
+          9,
+          24
+        ],
+        "C03-2023": [
+          7,
+          8,
+          12,
+          14
+        ],
+        "A06-2025": [
+          12,
+          13,
+          14,
+          17
+        ]
+      },
+      "explicit_ir_queries": {
+        "A06-2025": [],
+        "A03-2025": [],
+        "C03-2023": []
+      }
+    },
+    "C": {
+      "turns": 6,
+      "page_images": 12,
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pages_by_paper": {
+        "C03-2023": [
+          7,
+          8,
+          12,
+          14
+        ],
+        "A03-2025": [
+          6,
+          7,
+          12,
+          22
+        ],
+        "A06-2025": [
+          12,
+          13,
+          14,
+          17
+        ]
+      },
+      "explicit_ir_queries": {
+        "A06-2025": [],
+        "A03-2025": [],
+        "C03-2023": []
+      }
+    }
+  },
+  "scoring_counts": {
+    "primary": {
+      "papers": 40,
+      "submitted": 80,
+      "distinct_opinions": 80,
+      "reference_counts": {
+        "1": 9,
+        "2": 29,
+        "0": 2
+      },
+      "papers_with_reference_issue_omitted": 5
+    },
+    "regression": {
+      "papers": 20,
+      "submitted": 60,
+      "distinct_opinions": 60,
+      "reference_counts": {
+        "1": 5,
+        "2": 15
+      },
+      "papers_with_reference_issue_omitted": 1
+    },
+    "new": {
+      "papers": 3,
+      "submitted": 6,
+      "distinct_opinions": 6,
+      "reference_counts": {
+        "2": 3
+      },
+      "papers_with_reference_issue_omitted": 0
+    }
+  },
+  "old_effective_now_factually_wrong": [],
+  "group_hashes": {
+    "papers.json": "502a7386c37990f50eb8a5009ede7d42c501bde6e2e23d63695e7e08041fa447",
+    "exam_answers.json": "5a504218ff1bf28df49776d33b06b7411b5292a9b0b056d20f31fe60aaff24b1",
+    "exam_independent.json": "10f1f30a06ceaf7e3f036c5ac275b2db9d6ebbb39fbd389e7c7cc78c7f11d17d",
+    "calls.json": "f590061b2a1cd99010ad73c74961ec5dc0170317342395ec468c0d03a8e3f715",
+    "summary.json": "4e578c3ec872882508e01c54ec487b5a8f54f89284327dddcfd8a9dfb21d35dc",
+    "source_checks.json": "724e5a1cf49c0b562a86c5d32078a6b02fb3b0f6870c904f79e46b62f9873e00"
+  }
+}
