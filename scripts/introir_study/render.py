@@ -78,6 +78,37 @@ def flips(s,primary=False):
     f=s['paired']['fixed_BC'];w,l=f['table'][0][1],f['table'][1][0]
     return f"""<figure class="hero-figure"><h2>同一句主张，加 IR 后改对 {w} 篇，也改错 {l} 篇</h2>{''.join(pieces)}<figcaption>每篇一条固定主张。自由审查的“对”指交付正确且有实质意义的意见，未交付有效意见也计入该项翻转。固定主张净差为 {compare(f)}。</figcaption></figure>"""
 
+def flip_details(rows):
+    entries=[]
+    by_reason=Counter()
+    for r in rows:
+        b,c=(r['fixed'][a] for a in ('B','C'))
+        if not b or not c or b['correct'] is None or c['correct'] is None or b['correct']==c['correct']:
+            continue
+        direction='改对' if c['correct'] else '改错'
+        cause='类别改变' if b['exact']!=c['exact'] else '类别均对，证据合格性改变'
+        by_reason[direction,cause]+=1
+        loser=b if c['correct'] else c
+        k=r['id']
+        entries.append([f'<a href="#paper-{k}">{k}</a>',direction, LABELS[r['reference']['label']],
+            LABELS[b['answer']['label']],LABELS[c['answer']['label']],
+            h(cause)+'。'+h(loser['judge_reason'])])
+    lines='；'.join(f'{k[0]}中有 {n} 篇为{k[1]}' for k,n in sorted(by_reason.items()))
+    text=(f'<p>{h(lines)}。</p>' if lines else '<p>本批没有出现固定题翻转。</p>')
+    if entries:
+        text+=table(['论文','加 IR 后','参考','直接读稿','加 IR','失分原因'],entries,'audit-table')
+    free=[]
+    for r in rows:
+        b,c=(r['free'][a] for a in ('B','C'))
+        if b['quality'] in ('unavailable','unreviewed') or c['quality'] in ('unavailable','unreviewed'):
+            continue
+        if (b['quality']=='effective')==(c['quality']=='effective'):
+            continue
+        k=r['id']
+        free.append([f'<a href="#paper-{k}">{k}</a>',badge(b['quality']),badge(c['quality']),
+                    h((c if c['quality']=='effective' else b).get('judge_reason',''))])
+    return '<details><summary>逐条查看加 IR 改对、改错了什么</summary>'+text+('<h4>自由意见交付发生翻转</h4>'+table(['论文','直读','加 IR','有效意见的依据'],free,'audit-table') if free else '')+'</details>'
+
 def confusion(s):
     boxes=[]
     for arm,rgb in [('B','41,94,145'),('C','20,118,101')]:
@@ -107,7 +138,12 @@ def locations_chart(s,old):
         [m(a),minibar(a,vals[a]['worth']),minibar(a,vals[a]['after_correct']) if a!='IR' else '不适用',showrate(vals[a]['after']) if a!='IR' else '不适用'] for a in ('A','B','C','IR')])
     oldtxt=table(['历史定位器','正式评语 Hit@1'],[[m(a),f'<div class="minibar"><span style="width:{100*old[k]["hit1"]}%;background:var(--{a})"></span></div>{pct(old[k]["hit1"])} · 39 篇'] for a,k in [('A','Hybrid_clean_rank'),('IR','IR_clean')]])
     b,c=vals['B']['worth'],vals['C']['worth']
-    return f"""<figure><h3 class="figuretitle">盲核认为直接读稿选中的 {b['h']} 句、加 IR 选中的 {c['h']} 句值得作者回看</h3><div><h4>本批 {s['n']} 篇 · 原稿独立模型复核</h4>{new}</div><div><h4>历史 39 篇 · 正式评语的句子定位</h4>{oldtxt}</div><figcaption>上表先看该句是否存在实质问题或被低估的贡献，再看方法给出的意见。判断正确包括正确但琐碎。下表用原协议的同分期望，仅作定位背景；两批分母各自独立。没有全引言穷尽标注，无法估计召回率。</figcaption></figure>"""
+    a=vals['A']['worth']; cond=vals['B']['after_correct']; with_ir=vals['C']['after_correct']
+    paired=s['paired']['fixed_BC']
+    diagnostic=f'在各自选中且值得看的句上，直接读稿有 {showrate(cond)} 判断正确，加 IR 为 {showrate(with_ir)}。换成完全相同的固定主张，两组差为 {compare(paired)}。前一项的入选句会随方法变化，后一项才控制了选句差异。'
+    if a['n']:
+        diagnostic+=f'现有融合的定位为 {showrate(a)}，定位后的正确判断为 {showrate(vals["A"]["after_correct"])}。'
+    return f"""<figure><h3 class="figuretitle">盲核认为直接读稿选中的 {b['h']} 句、加 IR 选中的 {c['h']} 句值得作者回看</h3><div><h4>本批 {s['n']} 篇 · 原稿独立模型复核</h4>{new}</div><div><h4>历史 39 篇 · 正式评语的句子定位</h4>{oldtxt}</div><figcaption>上表先看该句是否存在实质问题或被低估的贡献，再看方法给出的意见。判断正确包括正确但琐碎。下表用原协议的同分期望，仅作定位背景；两批分母各自独立。没有全引言穷尽标注，无法估计召回率。</figcaption><p>{diagnostic}</p></figure>"""
 
 def paper_table(rows):
     tab=[]
@@ -238,6 +274,7 @@ def main():
         bands+=endpoints(b)
         if g=='regression':
             bands+=flips(b)
+        bands+=flip_details(by[g])
         bands+=confusion(b)+locations_chart(b,s['historical'])+paper_table(by[g])+band_summary(b)+'</div>'
     bands+='</section>'
     picked,missing=case_candidates(rows)
@@ -275,12 +312,18 @@ def main():
         for k in s[g]['uncertain_papers']:
             disputed.append(f'<a href="#paper-{k}">{k}</a>')
     disputes='、'.join(disputed) or '无'
+    initial_rows=[]
+    for k,v in get('reference_checks.json').items():
+        if v['locked']['initially_disagreed'] or v['locked']['contested']:
+            initial_rows.append([f'<a href="#paper-{k}">{k}</a>',LABELS[v['proposal']['label']],
+               LABELS[v['blind_reference']['label']],LABELS[v['locked']['label']],h(v['locked']['reason'])])
+    refdisputes=table(['主张','首次选题','独立复读','锁定参考','为什么如此裁定'],initial_rows)
     methods=f"""<section id="methods"><h2>方法、调用与复现</h2>
     <details><summary>研究对象、分组和历史暴露</summary><p>主分支基线 <code>{cohort['baseline']}</code>，对应已合并 PR #7。方案先登记在 <code>40e97a8</code>，全部题目和参考答案封存于 <code>{provenance["freeze_commit"][:8]}</code>。首次正式参评调用在 {provenance["first_contender_utc"]} 发出。Stage 4 比较的是句子定位，Stage 5 用历史评语拟合得到负权重，Stage 5B 提名正向等权融合用于前瞻验证。该报告的 20/30 衡量首选句是否值得提示，本轮逐条核实方法实际写出的判断。A 按原实现合并八项纯 IR 因子的篇内分数、引言模型风险以及正文模型严重度的历史百分位。冻结的 mini/low 模型先从引言选前五句，与 IR 前五句取并集，再对检索到的正文块做核验。并列沿用原哈希，取融合首选的原生判词，不另写一条代替它。</p>
     <p>B 和 C 均为 <code>gpt-6.2-astra</code>，推理档位 high。每篇每题两次推理，第一步读完整引言与逐页全文，可做笔记、主动查询正文并任选至多四张原件页图；第二步取得页图和搜索结果后作答。C 额外收到原有句子、实体、八项因子和 IR 排序信号，并可按句查询语法、实体与图边。B 和 C 的自由审查与固定题互不共享上下文。客户端仅暴露模型标识和推理档位，两组使用相同的服务默认单次输出上限，实际用量另行记录。</p>
-    <p>对照共 60 篇，每篇只用一个登记版本。主实验分层篇数为 {h('，'.join(k+' '+str(v) for k,v in area_counts.items()))}。所有研发论文都经过材料提取和因子运算。“仅因子”指在可查记录中没有针对该文的科学判断回读或已登记的修复。20 篇回归稿全部参加过 Stage 5/5B。600 篇测试稿及 70 篇历史留出稿保持封存。</p><p><a href="cohort.json">全部 120 篇的纳入、排除、既往使用记录与版本指纹</a> · <a href="../../docs/STAGE5B_POSITIVE_AUDIT.md">Stage 5B 原报告</a></p></details>
-    <details><summary>盲评、证据和争议</summary><p>先登记样本、方法、并列处理及判分规则，再由只看原稿的会话选出一篇一条的自然主张。另一会话独立判定，分歧回到原页后封存。不含人工改写。正式意见按随机编码打乱，去除臂名与分数，同义同证据判一次，方向相反则分别裁决。主实验发出的 {provenance["primary"]["issued_messages"]} 条意见合并为 {provenance["primary"]["distinct_blind_verdicts"]} 项判词；回归稿对应 {provenance["regression"]["issued_messages"]} 条和 {provenance["regression"]["distinct_blind_verdicts"]} 项。另有一个会话只看原句与论文，独立裁决该句是否值得提示。匿名固定题证据复核不见参考标签。语体和字段丰富度仍可能透露方法线索。</p><p>参考与盲核使用 <code>gpt-6.2-sol / high</code> 的独立会话，两者与参评模型同属一个模型家族。原页引文、物理页码和独立的证据判词都随逐篇数据提供。机器核对引文只能证明来源可追溯，科学解释仍可能有误。</p><p>以下论文曾出现参考类别分歧或盲核标记的争议。{disputes}。</p></details>
-    <details><summary>运行记录和最短复现命令</summary><p>正式强模型、选题及裁决共 {u['formal']['completed']} 次成功调用，登记尝试 {u['formal']['attempts']} 次，失败 {u['formal']['failed']} 次。排除在统计外的试运行成功 {u['pilot']['completed']} 次。正式调用累计输入 {u['formal']['usage'].get('input_tokens',0):,} token，输出 {u['formal']['usage'].get('output_tokens',0):,} token（其中推理 {u['formal']['usage'].get('reasoning_output_tokens',0):,}）。另计现有模型的新 API 请求 {provenance["native"]["new_api_attempts"]} 次。强模型原页附件实发数量为直接读稿 {provenance["formal_reads"]["B"]["source_page_images"]} 页次、加 IR {provenance["formal_reads"]["C"]["source_page_images"]} 页次。这些是客户端记账，未取得按次账单金额。</p>
+    <p>对照共 60 篇，每篇只用一个登记版本。已逐篇核对原件与 IR 登记指纹，其中 38 篇为 PDF 版面路线，22 篇为同版 LaTeX 路线。主实验分层篇数为 {h('，'.join(k+' '+str(v) for k,v in area_counts.items()))}。所有研发论文都经过材料提取和因子运算。“仅因子”指在可查记录中没有针对该文的科学判断回读或已登记的修复。20 篇回归稿全部参加过 Stage 5/5B。本轮仅为现有方法回放这些稿件的真实机器输出，另行盲核其实际意见。强模型没有收到旧判词。仓库盘点列过测试目录中的文件名，600 篇测试稿及 70 篇历史留出稿的原文和答案均未进入本轮。</p><p><a href="cohort.json">全部 120 篇的纳入、排除、既往使用记录与版本指纹</a> · <a href="../../docs/STAGE5B_POSITIVE_AUDIT.md">Stage 5B 原报告</a></p></details>
+    <details><summary>盲评、证据和争议</summary><p>先登记样本、方法、并列处理及判分规则，再由只看原稿的会话选出一篇一条的自然主张。另一会话独立判定，分歧回到原页后封存。不含人工改写。正式意见按随机编码打乱，去除臂名与分数，同义同证据判一次，方向相反则分别裁决。主实验发出的 {provenance["primary"]["issued_messages"]} 条意见合并为 {provenance["primary"]["distinct_blind_verdicts"]} 项判词；回归稿对应 {provenance["regression"]["issued_messages"]} 条和 {provenance["regression"]["distinct_blind_verdicts"]} 项。另有一个会话只看原句与论文，独立裁决该句是否值得提示。匿名固定题证据复核不见参考标签。语体和字段丰富度仍可能透露方法线索。</p><p>参考与盲核使用 <code>gpt-6.2-sol / high</code> 的独立会话，两者与参评模型同属一个模型家族。原页引文、物理页码和独立的证据判词都随逐篇数据提供。机器核对引文只能证明来源可追溯，科学解释仍可能有误。</p><p>以下论文曾出现参考类别分歧或盲核标记的争议。{disputes}。</p>{refdisputes}<p><a href="reference_checks.json">有分歧或修订过引文的参考记录</a></p></details>
+    <details><summary>运行记录和最短复现命令</summary><p>正式强模型、选题及裁决共 {u['formal']['completed']} 次成功调用，登记尝试 {u['formal']['attempts']} 次，失败 {u['formal']['failed']} 次。排除在统计外的试运行成功 {u['pilot']['completed']} 次，另有 2 次不含论文的连通性检查。正式调用累计输入 {u['formal']['usage'].get('input_tokens',0):,} token，输出 {u['formal']['usage'].get('output_tokens',0):,} token（其中推理 {u['formal']['usage'].get('reasoning_output_tokens',0):,}）。另计现有模型的新 API 请求 {provenance["native"]["new_api_attempts"]} 次。强模型原页附件实发数量为直接读稿 {provenance["formal_reads"]["B"]["source_page_images"]} 页次、加 IR {provenance["formal_reads"]["C"]["source_page_images"]} 页次。这些是客户端记账，未取得按次账单金额。</p>
     <p>从仓库根目录离线重算统计并生成本页：</p><pre>.venv/bin/python -m scripts.introir_study replay
 python3 scripts/introir_study/render.py</pre><p>有本地研发原稿、既有 IR/Stage 5 缓存和相应模型权限时，可复跑冻结的采集流程。新调用有采样波动；本轮实际回包逐次缓存。命令和依赖见<a href="reproduce.md">复现说明</a>。</p>
     <p><a href="papers.json">逐篇原答与裁决</a> · <a href="summary.json">统计与配对表</a> · <a href="protocol.json">冻结设计</a> · <a href="references.json">参考主张与证据</a> · <a href="freeze.json">冻结指纹</a> · <a href="calls.json">调用账目</a> · <a href="provenance.json">来源、时序和去重核查</a></p></details></section>"""

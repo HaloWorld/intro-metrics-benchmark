@@ -3,7 +3,8 @@ import json
 from collections import Counter
 from pathlib import Path
 import subprocess
-from design import LOCAL, REPORT, ROOT, digest, read, write, manuscript
+from design import LOCAL, REPORT, ROOT, digest, read, write, manuscript, keyed, features, ir_path, dev
+from pipeline.models import sha256_json
 from reader import match,source_checks
 
 def main():
@@ -22,12 +23,25 @@ def main():
     assert earliest>=seal
     result=dict(baseline=cohort['baseline'],freeze_commit=commit,freeze_utc=seal,first_contender_utc=earliest,
                 papers=len(ids),reference_quotes=0,reference_evidence_quotes=0,formal_reads={})
+    documents=keyed(ROOT/'local/corpus-dev/documents.jsonl','doc_id')
+    routes=Counter()
     for k in ids:
+        row=features()[k]
+        bundle=ROOT/row['bundle']
+        ir=read(ir_path(k))
+        assert documents[k]['version_sha256']==meta[k]['pdf_sha256']
+        assert digest(ir_path(k).read_bytes())==meta[k]['ir_sha256']
+        assert ir['parser_meta']['content_sha256']==row['content_sha256']==sha256_json(read(bundle/'content.json'))
+        assert any(e['content_sha256']==row['content_sha256'] for e in documents[k]['extractions'])
+        routes[bundle.name]+=1
         intro,_=manuscript(k)
         assert match(refs[k]['quote'],intro)
         assert all(ok for _,ok in source_checks(k,refs[k]))
         result['reference_quotes']+=1
         result['reference_evidence_quotes']+=len(refs[k]['evidence'])
+    result['document_ir_route_counts']=dict(routes)
+    result['connectivity_probes_outside_manuscript_ledger']={'gpt-6.2-astra':1,'gpt-6.2-sol':1,
+        'prompt':'Reply only READY, no manuscript supplied','output':'READY for both'}
     for arm in ('B','C'):
         calls=[r for r in formal if r['call'].startswith(arm+'-') and r['status']=='completed']
         assert all(r['model']=='gpt-6.2-astra' and r['effort']=='high' and r['thread'] for r in calls)
@@ -52,6 +66,19 @@ def main():
             reference_labels=dict(Counter(refs[k]['label'] for k in cohort[group])),
             source_recoveries=[k for k in cohort[group] if refs[k].get('source_recovery')],
             initial_reference_disagreements=[k for k in cohort[group] if refs[k]['initially_disagreed']])
+    difficult={}
+    for k in ids:
+        ref=refs[k]
+        if not (ref['initially_disagreed'] or ref['contested'] or ref.get('source_recovery')):
+            continue
+        folder=LOCAL/'calls'/k
+        original='ref-exact-quote' if (folder/'ref-exact-quote.json').exists() else 'ref-proposal'
+        check='ref-blind-check' if (folder/'ref-blind-check.json').exists() else 'reference-transcription-blind-check'
+        initial=read(folder/(original+'.json'))['output']
+        independent=read(folder/(check+'.json'))['output']
+        difficult[k]=dict(proposal=initial,blind_reference=independent,locked=ref,
+                          citation_recovered=bool(ref.get('source_recovery')))
+    write(REPORT/'reference_checks.json',difficult)
     write(REPORT/'provenance.json',result)
     print('Manuscript hashes, all reference quotes, timestamps and reader isolation verified.')
 

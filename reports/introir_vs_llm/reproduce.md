@@ -21,11 +21,13 @@ python3 scripts/introir_study/render.py
 .venv/bin/python scripts/introir_study/run.py review --workers 8
 .venv/bin/python -m scripts.introir_study native formal
 .venv/bin/python scripts/introir_study/run.py audit --workers 8
+.venv/bin/python scripts/introir_study/audit_sources.py
 .venv/bin/python -m scripts.introir_study summarize
+.venv/bin/python scripts/introir_study/provenance.py
 .venv/bin/python -m scripts.introir_study replay
 python3 scripts/introir_study/render.py
 ```
 
 无缓存的 B/C 与裁决通过已登录的官方 Codex CLI 0.172.0 运行，各题使用独立临时目录、禁用工具和项目指令。A 的新调用使用仓库原有的 OpenAI API 及 `OPENAI_API_KEY`，原快照为 `gpt-5.4-mini-2026-03-17`。已有回归缓存校验 SHA-256；重放不会改写 Stage 5 的原缓存。缺少凭证的调用记为缺失。
 
-[参考题构建代码](../../scripts/introir_study/reader.py) 和 [提示词](../../scripts/introir_study/protocol.py) 随库提供。初次运行依次完成排除在外的 pilot、reference、原页转录复核和 seal，再运行正式评测。复算本次固定题应直接使用已交付的 references.json；重新抽取模型参考答案会产生一个新的实验。
+[参考题构建代码](../../scripts/introir_study/reader.py) 和 [提示词](../../scripts/introir_study/protocol.py) 随库提供。匿名裁决的决定性引文若没有对上物理页，单独的引文复核只核实已锁定的判词，不能改变判词或替参评模型补证据。初次运行依次完成排除在外的 pilot、reference、原页转录复核和 seal，再运行正式评测。复算本次固定题应直接使用已交付的 references.json；重新抽取模型参考答案会产生一个新的实验。
