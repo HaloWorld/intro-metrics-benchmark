@@ -1,0 +1,2178 @@
+{
+  "C09-2024": {
+    "quote": "Through thematic analysis [20–22] of our data, we identifed three player experience themes.",
+    "label": "supported",
+    "interpretation": "引言中的「三个」指本文报告的三项定性玩家体验主题。",
+    "reason": "第6页原图显示，编码人员共归纳出六个总体主题，本文聚焦其中三个，其余主题涉及定量数据。第5节逐一报告了这三个玩家体验主题，与引言的说法一致。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "The coders then crafted six overarching themes"
+      },
+      {
+        "page": 6,
+        "quote": "Our study focuses on three themes"
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits",
+    "source_recovery": true
+  },
+  "B05-2024": {
+    "quote": "Within our approach, the SN forces the representation learning model to keep distributional shifts in embedding space, leading to superior empirical performance.",
+    "label": "qualified",
+    "interpretation": "引文与第 1 页引言一致。谱归一化在满足相应映射和检验条件时有助于保留可检测的分布变化。F₁ 的提升取决于数据集、模型和检测设置。",
+    "reason": "残差分支严格收缩可保证残差部分可逆。若前置线性映射消去了发生变化的方向，整个嵌入仍会丢失该变化。实验中 Yahoo 上有明显收益，但第 6 页表 II 显示，USC-HAD 在检测容差为 400 时，加入谱归一化使 TS-BYOL 的 F₁ 从 0.933 降到 0.722。",
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "does not change the type II error rate of convergence to zero"
+      },
+      {
+        "page": 6,
+        "quote": "the SN-TS2Vec strongly outperforms its vanilla version"
+      },
+      {
+        "page": 6,
+        "quote": "TABLE II\nF₁ MEASURE FOR DIFFERENT DETECTION MARGINS FOR THE PROPOSED SN-TS2VEC APPROACH VS EXISTING CPD METHODS."
+      }
+    ],
+    "source_checks": [
+      [
+        3,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "B02-2023": {
+    "quote": "Our work adheres to ethical considerations by reducing the number of visited YouTube channel profiles to 2.46% of total commenting users.",
+    "label": "supported",
+    "interpretation": "研究先筛选机器人候选账号，再由第二个爬虫访问其频道主页。访问量降至样本中评论用户总数的 2.46%，这是作者为减少数据采集范围而采取的一项伦理措施。",
+    "reason": "引文与第 2 页引言一致。附录 A 直接报告了候选筛选后的访问比例，第 3 页的数据采集说明界定了分母所指的样本。",
+    "evidence": [
+      {
+        "page": 14,
+        "quote": "number of channel page visits by the second crawler to only 2.46% of the total number of commenters."
+      },
+      {
+        "page": 3,
+        "quote": "From the remaining videos, more than 22 million comments were collected from more than 12 million commenters."
+      }
+    ],
+    "source_checks": [
+      [
+        14,
+        true
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "A08-2024": {
+    "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+    "label": "qualified",
+    "interpretation": "MAIL 在表 3 和表 4 中的准确率分别为 56.69%（OK-VQA）和 73.95%（FVQA），均高于各表所列基线。约 2–4 倍的加速适用于表 7 中与三种 LLM 增强基线的单题推理比较。",
+    "reason": "批量大小为 1 时，MAIL 每题耗时 0.661 秒。PICa、KAT 和 REVIVE 的耗时分别是其约 2.34、1.95 和 4.00 倍，符合约 2–4 倍的说法。计时对应使用预先生成并保存的图像描述进行推理的实验设置，端到端耗时仍未由这组数据确定。",
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+      },
+      {
+        "page": 7,
+        "quote": "Table 4: Performance comparison on FVQA."
+      },
+      {
+        "page": 7,
+        "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+      },
+      {
+        "page": 6,
+        "quote": "The generated caption is stored for further multimodal learning."
+      }
+    ],
+    "source_checks": [
+      [
+        7,
+        true
+      ],
+      [
+        7,
+        true
+      ],
+      [
+        7,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O10-2023": {
+    "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+    "label": "conflict",
+    "interpretation": "引言称，试点组和非试点组在易用性、情绪体验和低认知负荷这三项指标上，各组都达到统计显著，且效应量均为大。",
+    "reason": "第 6.2 节报告，易用性在试点组（p = 0.288，r = 0.318）和非试点组（p = 0.104，r = 0.314）均未达到统计显著，两个效应量也都属于论文定义的中等范围。合并两组后，易用性达到统计显著（p = 0.049），效应量仍为中等（r = 0.315）。第 6.4 节支持情绪体验和低认知负荷的分组结论，但易用性的分组结果直接反驳了三项均成立的说法。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "The difference in ease of use was not significant with a mean effect size for both groups:"
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "O07-2024": {
+    "quote": "Afterwards, we introduce MA to compute error-free means at all levels of detail (see Section 5.1).",
+    "label": "supported",
+    "interpretation": "引言紧接着把“无误差”定义为：在算法提供的每个细节层级，汇总均值与对同一批原始样本直接求得的均值一致。",
+    "reason": "MA 按各块包含的原始样本数合并均值，因此即使末尾块较短，逐层合并在精确算术下也等价于直接求均值。第 9 页对使用 MA 滤波器的外存扩展 MMA 做了对照实验，并单独报告单精度重建的最大数值误差为 2.4 × 10⁻⁵。该误差属于引言所定义的汇总误差之外的有限精度误差。",
+    "evidence": [
+      {
+        "page": 5,
+        "quote": "each element contributes proportionally to the size of the chunk it was derived from."
+      },
+      {
+        "page": 9,
+        "quote": "the reconstructions with our MMA approach are free of summarization errors."
+      },
+      {
+        "page": 9,
+        "quote": "the reconstruction will introduce small additional errors, due to the numerical imprecision of the data types."
+      }
+    ],
+    "source_checks": [
+      [
+        5,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "C06-2025": {
+    "quote": "If system has a winning strategy, it provides integer values that will ensure that the specification is always met in all enabled branches of the control flow.",
+    "label": "supported",
+    "interpretation": "引文与第 2 页原文一致。在该具体博弈中，SYSTEM 按对局历史选择整数。只要它采用获胜策略，SPOILER 沿仍然启用的分支走出的每一条无限对局轨迹都满足给定的 CLTL 规范。",
+    "reason": "定义 10 对所有遵循同一策略的对局作出保证，胜负由整条无限轨迹是否满足规范决定。这正对应引文中该策略下的所有启用分支。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "if all plays conforming to it are won by SYSTEM."
+      },
+      {
+        "page": 8,
+        "quote": "wins the play if the infinite trace generated by the play satisfies the CLTL specification."
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        8,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "B04-2025": {
+    "quote": "Our study results in a taxonomy spanning five categories: General Logic, Performance, Readability, Maintainability, and Errors, comprising 19 subcategories.",
+    "label": "supported",
+    "interpretation": "引言报告的是本研究对生成的 Python 代码归纳出的分类体系，共五个大类、19 个子类。",
+    "reason": "第 4 页结果明确报告五个大类和 19 个子类。第 5 页图 2 的五个大类名称与引言一致，末级子类分别为一般逻辑 4 个、性能 6 个、可读性 2 个、可维护性 4 个和错误 3 个，合计 19 个。",
+    "evidence": [
+      {
+        "page": 4,
+        "quote": "five categories with 19 subcategories. The complete taxonomy is shown in Figure 2."
+      },
+      {
+        "page": 5,
+        "quote": "Fig. 2. LLM-generated Code Inefficiencies: A comprehensive Taxonomy"
+      }
+    ],
+    "source_checks": [
+      [
+        4,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "B01-2023": {
+    "quote": "Our experimental results demonstrate ISC-FLAT quasi-negligible overhead when compared to an existing CFA technique that does not support secure interrupts.",
+    "label": "qualified",
+    "interpretation": "引言中“开销近乎可忽略”的结论适用于三个受测应用在 100 Hz 和 1 kHz 下启用中断安全模块（ISM）所增加的运行时间。实验用同一原型中仅启用 CFA 引擎的配置代表普通 CFA。",
+    "reason": "第 12 页表 III 以未启用 CFA 的应用为共同基准。按表中精度，两种 CFA 配置的运行时间开销在 100 Hz 和 1 kHz 下最多相差 0.1 个百分点，到 70 kHz 时相差 5.1–6.4 个百分点。第 11 页也指出，额外开销从 10 kHz 起已可察觉，因此引言需要明确低中断频率这一条件。",
+    "evidence": [
+      {
+        "page": 11,
+        "quote": "with the CFA engine only, and with both the ISM and CFA engines activated."
+      },
+      {
+        "page": 11,
+        "quote": "ISM overhead added atop the CFA engine is negligible when utilizing low interrupt frequencies"
+      },
+      {
+        "page": 12,
+        "quote": "TABLE III\nOVERHEAD GENERATED BY ISC-FLAT MODULES OVER THE BASELINE."
+      }
+    ],
+    "source_checks": [
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        12,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "B03-2024": {
+    "quote": "In this dataset, C-Cert (resp. C-Behav) identified 99.13% (resp. 96.35%) of all TLS 1.3 flows as benign.",
+    "label": "qualified",
+    "interpretation": "在 UCNet 中，两种分类器的随机森林版本分别将各自实际分类的 TLS 1.3 流量中的 99.13% 和 96.35% 判为良性。",
+    "reason": "引言引文准确，但“所有”扩大了分母。C-Cert 只对成功推断出证书大小的约 320 万条流进行分类。C-Behav 在提取应用行为前后分别剔除了约 8800 条和 25.8 万条缺少应用数据的流。UCNet 没有真实标签，因此这两个比例只反映模型判为良性的比例，实际真负率无法确定。",
+    "evidence": [
+      {
+        "page": 11,
+        "quote": "obtain certificate sizes for 3.2M flows (other 1.4M flows used PSKs,"
+      },
+      {
+        "page": 11,
+        "quote": "The inferred sizes were given to C-Cert (DTC/RF), resulting in TNRs of 99.07%/99.13% respectively."
+      },
+      {
+        "page": 11,
+        "quote": "258K TLS 1.3 flows were also discarded for having no application data after applying behavior extraction."
+      },
+      {
+        "page": 11,
+        "quote": "and 92.28%/96.35% on TLS 1.3 traffic."
+      }
+    ],
+    "source_checks": [
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "A09-2025": {
+    "quote": "We illustrate how worker’s heuristic decision-making result in data practices that provide care [61] for clients but also complicates how AI developers can use homelessness data for model building.",
+    "label": "supported",
+    "interpretation": "引文与物理第 2 页的引言一致。它概括了多伦多无家可归者服务的田野研究，说明一线人员如何在照护目标之间作取舍，以及这些取舍给使用服务记录建模带来的困难。",
+    "reason": "一线人员看到刚出院的来访者身体虚弱，仍按其自述填写健康状况，让对方先完成入住、上床休息，之后再跟进。同一来访者在不同站点的自述可能不一致，使建模者必须判断哪条记录可作为真值。原句所说的困难在于如何使用这些记录，属于田野发现对建模的直接推论。",
+    "evidence": [
+      {
+        "page": 8,
+        "quote": "workers recorded on the intake form that the client has no medical issues"
+      },
+      {
+        "page": 8,
+        "quote": "to complete the intake process so the client could rest on a bed."
+      },
+      {
+        "page": 11,
+        "quote": "clients can provide inconsistent answers across sites out of frustration."
+      },
+      {
+        "page": 11,
+        "quote": "would thus need to determine which client’s information to use as the ground truth."
+      }
+    ],
+    "source_checks": [
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "B05-2023": {
+    "quote": "We demonstrate by our experimental setup that the dynamic history selection works better than question rewriting and that the presence of negative samples or irrelevant turns results in a decline in the model’s performance.",
+    "label": "supported",
+    "interpretation": "引文与第 3 页引言一致。按上下文，结论限定在本文测试的问题改写基线和噪声设置内。",
+    "reason": "四组配对比较中，DHS-ConvQA 在 F1、HEQ-Q 和 HEQ-D 上均高于采用 GPT-2 的问题改写流水线。注入来自 QuAC 同主题不同段落的负样本后，F1 随注入数量增加从 67.5 降至 52.4。无关轮次剪枝的准确率降低时，答案预测表现也随之下降。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "Table 2: Performance evaluation of the pipeline approach and our model using the QuAC and CANARD datasets."
+      },
+      {
+        "page": 11,
+        "quote": "Table 4: The evaluation of the model’s performance where the model receives Negative Samples (NS)"
+      },
+      {
+        "page": 11,
+        "quote": "adding negative samples results in the decline of the model’s F1 score."
+      },
+      {
+        "page": 11,
+        "quote": "Table 5: Effect of pruning (in %) on the rest of the modules"
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O08-2023": {
+    "quote": "We observe an increase in the 1.8 BLEU score in the English→Spanish direction.",
+    "label": "supported",
+    "interpretation": "引言第 2 页确有此句。结合摘要，1.8 指完整错误增强模型在 JFLEG-es 英译西的非流利输入测试集上，相对仅用干净语料训练的基线所提升的 BLEU 点数。",
+    "reason": "表 3 的非流利测试列显示，实验 #8 得 27.2 BLEU，干净基线得 25.4，差值正好是 1.8。两者在流利输入上均为 27.4。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "Table 3: NMT Performance on Fluent (manually corrected) and Disfluent (L2) sentences."
+      },
+      {
+        "page": 9,
+        "quote": "0 Clean 2.0M 27.4 60.8 0.868 25.4 62.5 0.858 2.0"
+      },
+      {
+        "page": 9,
+        "quote": "8 T & R + G + P 9.0M 27.4 60.4 0.868 27.2 60.8 0.863 0.2"
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O10-2024": {
+    "quote": "The findings affirm the effectiveness of the course in bolstering students’ readiness for the workforce and provide insights into the dynamics of cross-discipline collaboration in developing innovation.",
+    "label": "qualified",
+    "interpretation": "引文见引言第 2–3 页。两届问卷的答题者自述在展示、公开演讲和团队合作方面受益。团队项目也提供了关于专业构成与原型类型的描述性观察。",
+    "reason": "技能收益来自期末选答题，38 名学生中有 14 人作答。研究没有用前后测、对照组或就业结果检验课程是否提高了就业准备度。8 支团队中有 7 支展示了带嵌入式软件的硬件，唯一的手机应用由该队技术负责人独立开发。这些结果有助于了解团队产出，但无法据此判断跨专业协作如何促进创新。",
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "students perceived a benefit to their pitching/presenting/public speaking skills, as well their team work ability."
+      },
+      {
+        "page": 8,
+        "quote": "most teams (i.e., 87.5%) utilize hardware with embedded software."
+      },
+      {
+        "page": 8,
+        "quote": "and therefore took it upon themselves to develop it entirely by themselves."
+      }
+    ],
+    "source_checks": [
+      [
+        7,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "O07-2023": {
+    "quote": "Furthermore, our method shows promising results in generating 2D poses for other types of animals, e.g. horses.",
+    "label": "supported",
+    "interpretation": "引言第 2 页的原句称，同一方法经过针对马的训练后，在二维姿态估计上显示出潜力。",
+    "reason": "图 5 中，未用于训练的马图像上，预测骨架大致贴合头部和四肢。结论也明确将马的结果限定为定性展示，与引言中「有潜力」的表述相符。",
+    "evidence": [
+      {
+        "page": 11,
+        "quote": "approximately 30k horse images and a prior of 10k synthetic 2D poses."
+      },
+      {
+        "page": 11,
+        "quote": "Fig. 5. First row: Predictions using images from [5]."
+      },
+      {
+        "page": 12,
+        "quote": "We demonstrate the latter qualitatively using a dataset of horse images."
+      }
+    ],
+    "source_checks": [
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        12,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "B06-2025": {
+    "quote": "Note that this analysis has to be performed only once, so all consequent checks of f(x, y)σ′ ≻ f(y, x)σ′ for any substitution σ′ can be immediately reduced to checking xσ′ ≻ yσ′.",
+    "label": "supported",
+    "interpretation": "主张出自物理第 3 页，承接第 2 页的常数权重 KBO 示例。对这对固定的项，化简只需做一次，所得判据适用于任意后续替换。物理第 5 页的例 1 给出了推导。",
+    "reason": "任意替换后，两项仍有相同的总权重和顶层符号，KBO 因此按参数的字典序比较。若第一对参数相等，交换后的第二对也相等，无法产生严格大于。因此原比较成立当且仅当 xσ′ ≻ yσ′。",
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "Let us illustrate the post-ordering problem using a KBO with a constant weight function."
+      },
+      {
+        "page": 3,
+        "quote": "Note that this analysis has to be performed only once"
+      },
+      {
+        "page": 5,
+        "quote": "As (x = y ∧ y ≻ x)σ is false, this further simplifies into (x ≻ y)σ."
+      }
+    ],
+    "source_checks": [
+      [
+        2,
+        true
+      ],
+      [
+        3,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "A04-2024": {
+    "quote": "Significantly, the inference speed achieved on an NVIDIA RTX 4090 GPU (priced at approximately $2,000) is only 18% slower compared to the performance on a top-tier A100 GPU (costing around $20,000) that can fully accommodate the model.",
+    "label": "qualified",
+    "interpretation": "引文与第 2 页引言一致。18% 对应的是在配有 RTX 4090 的 PC-High 上用 PowerInfer 运行 OPT-30B、输入长度为 1 个 token 时的生成速度，基线是在单张 80GB A100 上运行同一模型的 vLLM。",
+    "reason": "图 18 显示，输入同为 1 个 token 时，Falcon-40B 慢 23%。输入增至 64 个 token 时，OPT-30B 和 Falcon-40B 分别慢 28% 和 29%。因此，引言中的 18% 需要注明模型和输入长度。",
+    "evidence": [
+      {
+        "page": 13,
+        "quote": "Figure 18. Generation speed of NVIDIA RTX 4090 compared with single A100."
+      },
+      {
+        "page": 13,
+        "quote": "input lengths of 1 and 64 to measure pure generation speed and conversational interactions, respectively."
+      },
+      {
+        "page": 13,
+        "quote": "for OPT-30B and Falcon-40B, respectively, but PowerInfer reduces this to 18% and 23%."
+      },
+      {
+        "page": 13,
+        "quote": "still reduces the performance gap to 28% and 29%."
+      }
+    ],
+    "source_checks": [
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O01-2025": {
+    "quote": "Additionally, we maintain the classical logical interpretation of bisimulation, based on the HML logic [14].",
+    "label": "conflict",
+    "interpretation": "引言的表述对应定理 3。该定理称，对有限且像有限的 CCS+e 进程，双模拟等价当且仅当它们在每个赋值下都满足相同的 HML+e 公式。按定义 1，匹配后继必须属于同一个对所有赋值有效的双模拟关系。定理的反向蕴含在这个范围内已有反例。",
+    "reason": "令 G(ψ) 表示以 ψ 为守卫的 b.0。取 P = a.G(p) + a.G(¬p)，Q = a.G(p ∨ ¬p) + a.G(p ∧ ¬p)。固定任一赋值，当 p 为 T 或 F 时，两边的 a 后继都表现为一个可执行 b、一个无动作。当 p 为 M 时，两边的 a 后继都只执行 μ 后终止。因此每个固定赋值下，两者满足相同的 HML+e 公式。但 P 的后继 G(p) 在 p 为 T 时只能匹配 Q 的第一个后继，在 p 为 F 时只能匹配第二个。两个候选各自在某个赋值下匹配失败，所以 P 与 Q 按定义 1 不双模拟。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "if for every evaluation w ∈ 𝒲, it holds that for all process terms"
+      },
+      {
+        "page": 13,
+        "quote": "processes that satisfy the same set of HML+e formulas."
+      },
+      {
+        "page": 13,
+        "quote": "the following result to processes that are finite and image-finite"
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "C03-2025": {
+    "quote": "The proposed solution achieves this without any loss of utility and remains optimal regardless of the prior knowledge the central exchange may have about the input data.",
+    "label": "conflict",
+    "interpretation": "引言原句见物理第 2 页。“无效用损失”指汇总结果与原查询完全相同。“最优”指在问题 1 的等价查询分解中，按第 5 节的指标最小化中央交换方对源表的信息泄漏。",
+    "reason": "取两张单列表 T(A)、S(B)，值域均为 {0,1}。查询筛选 A=0 且 A=B，再输出 B，符合扩展范式。算法 1 在 T 上筛选 A=0，却从 S 返回全部 B 值供中央比较。另一种合法分解在 S 上也先筛选 B=0，对所有输入都给出相同的查询结果。若 S 的真表为 {0,1}，且四张可能的 S 表先验等概率，按论文的候选表规则，算法 1 的返回值只与真表相容，真表后验为 1。替代分解只返回 {0}，与 {0} 和 {0,1} 都相容，真表后验为 1/2。按论文的指标，替代分解在保持查询结果的同时泄漏更少，直接反驳了对任意先验均最优的主张。",
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "Each source evaluates its query on its local data and returns the results"
+      },
+      {
+        "page": 10,
+        "quote": "We show that Algorithm 1 minimizes leakage, regardless of the exchange’s prior knowledge."
+      },
+      {
+        "page": 10,
+        "quote": "we assess the probability of the data exchange correctly reconstructing the full tables"
+      }
+    ],
+    "source_checks": [
+      [
+        7,
+        true
+      ],
+      [
+        10,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "B09-2025": {
+    "quote": "These snapshots overlap with the data collection window leveraged by a number of popular LLM training datasets derived from Common Crawl, thus allowing researchers to directly analyze how filtering decisions affect dataset compositions.",
+    "label": "supported",
+    "interpretation": "引文与第 1 页引言一致。结合上下文，“直接分析”指把清洗后的训练语料与对应的来源快照作比较，观察整个筛选流程如何改变语料组成。",
+    "reason": "第 4 页说明，96 个快照与多个主要训练语料的采集时段重叠，并提供域名层面的比较基线。第 5 页用 C4 与其实际来源快照作对照，发现 nytimes.com 的记录占比从 0.02% 升至 0.05%，展示了如何直接衡量筛选前后的组成变化。",
+    "evidence": [
+      {
+        "page": 4,
+        "quote": "covering the time period leveraged by many prominent training datasets"
+      },
+      {
+        "page": 4,
+        "quote": "providing a baseline for analyzing how subsequent filtering affects source distribution."
+      },
+      {
+        "page": 5,
+        "quote": "this share grows to 0.05% in C4 (170,000 records)."
+      }
+    ],
+    "source_checks": [
+      [
+        4,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "O05-2024": {
+    "quote": "This paper presents case studies where the approach is extended to searching relations between persons and applied to the Getty ULAN knowledge graph of artists3 and InTaVia4 knowledge graph of biographies from multiple European countries.",
+    "label": "supported",
+    "interpretation": "引言准确概括了两个案例。论文将此前用于检索人物与地点关系的方法扩展到人物之间的关系，并在 Getty ULAN 和 InTaVia 上进行了演示。",
+    "reason": "InTaVia 案例用奥地利、芬兰和斯洛文尼亚的传记数据检索人物关系，符合引言所说的多国范围。Getty ULAN 案例则用分面检索查找艺术家之间的师生、友谊等关系。",
+    "evidence": [
+      {
+        "page": 8,
+        "quote": "Relations were extracted between persons from the InTaVia data using SPARQL CONSTRUCT queries."
+      },
+      {
+        "page": 8,
+        "quote": "Currently the relations are only for Austrian, Finnish, and Slovenian persons."
+      },
+      {
+        "page": 9,
+        "quote": "relational search and knowledge discovery on a well-curated dataset of artists and their mutual relations."
+      }
+    ],
+    "source_checks": [
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "C08-2024": {
+    "quote": "We derive a specific formula for a discrete-time mirror descent scheme that encompasses Sinkhorn iterates as a special case by setting the step-size to 1.",
+    "label": "supported",
+    "interpretation": "引言第 2 页的主张成立。第 3.2 节给出了带步长参数的离散镜像下降更新。引言将经典 Sinkhorn 与单位步长镜像下降的等价关系归于已有研究。",
+    "reason": "将定义 1 中每一步的步长设为 1，更新式即为式 (10)。引理 1 中，第一步仍将 Y 边缘投影到目标分布，第二步中相对于上一轮迭代的 KL 项系数变为 0，只保留从半步结果出发的 X 边缘投影。两步和初始化均与经典 Sinkhorn 相同，因此逐轮得到相同的迭代。",
+    "evidence": [
+      {
+        "page": 4,
+        "quote": "the classical Sinkhorn corresponds to MD with constant step-size 1."
+      },
+      {
+        "page": 4,
+        "quote": "the half-iteration updates are exactly the same as in the classical Sinkhorn"
+      }
+    ],
+    "source_checks": [
+      [
+        4,
+        true
+      ],
+      [
+        4,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "B10-2023": {
+    "quote": "We solve the GZSL classiﬁcation problem in terms of cluster assignment.",
+    "label": "supported",
+    "interpretation": "引言第 3 项的原文与引句一致。这里的“solve”指作者在多标签胸片 GZSL 中用簇分配来判定类别标签。",
+    "reason": "推理时，模型逐类比较胸片的类别特异特征与对应簇中心。每个余弦相似度超过 0.5 的类别都会被赋予该胸片，因此同一胸片可以获得多个标签。这一判定规则直接实现了引言所说的簇分配。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "calculate the cosine similarity of the class specific features with the corresponding class centroids."
+      },
+      {
+        "page": 6,
+        "quote": "If the cosine similarity is above 0.5 then the sample is assigned to the class."
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "C06-2024": {
+    "quote": "Epistemic rationality does not always imply NE.",
+    "label": "supported",
+    "interpretation": "第 3 页的引文准确。按论文的定义，即使所有玩家的理性是共同知识，某个策略组合仍可能不构成纳什均衡。",
+    "reason": "在第 15 页的两人零和构造中，令 E 在双方选值相同时获胜，A 在选值不同时获胜。任一位置策略组合中的输家都能单独改选而获胜，因此四种组合均不构成纳什均衡。但对每位玩家，改选也会使其在同样采用原策略的另一个可能世界中由胜转负。因此迭代删除不会移除任何组合，四种组合都可满足理性的共同知识。",
+    "evidence": [
+      {
+        "page": 15,
+        "quote": "there is a one-to-one correspondence between the strategy profiles in Pos and the truth assignments"
+      },
+      {
+        "page": 15,
+        "quote": "As shown in [3, Proposition 9.4 (B)], s ∈ T∞ also belongs to T_{G,α,Pos}."
+      }
+    ],
+    "source_checks": [
+      [
+        15,
+        true
+      ],
+      [
+        15,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "A04-2025": {
+    "quote": "The logical description of a Cypress program describes the computation sequentially in terms of designated functions called tasks that operate on first-class tensors.",
+    "label": "supported",
+    "interpretation": "Cypress 的逻辑描述用称为任务的指定函数来表达对一等张量的计算，并遵循顺序语义。",
+    "reason": "引言原句见物理第 2 页。第 6 页第 3.2 节说明，prange 启动的任务可以并行执行，其效果与用 srange 按顺序执行相同。因此，引言中的“sequentially”描述的是程序的逻辑语义。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "Computations in Cypress are described as tasks. A task is a designated function"
+      },
+      {
+        "page": 6,
+        "quote": "Cypress has a first-class representation of data collections as tensors, or multi-dimensional arrays. Tasks operate on tensors"
+      },
+      {
+        "page": 6,
+        "quote": "the sequential semantics ensure that the effects of execution are the same as if srange was used."
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "C01-2025": {
+    "quote": "With the proposed designs, we report up to 23.6% and 12.9% lesser CLB usage compared to the Intel Stratix 10 and state-of-the-art design respectively.",
+    "label": "supported",
+    "interpretation": "在 SNN 加速器的层模块映射实验中，SpiRecARITH 相比 Intel Stratix 10 基线和文献 [13] 的先进设计，CLB 用量最多分别减少 23.6% 和 12.9%。",
+    "reason": "引言原句见物理第 3 页。第 6 页报告了神经元数从 10 到 100 的层模块映射结果。两项最大降幅均由 SpiRecARITH 取得，原句中的「分别」对应两个比较基准。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "with the baseline Intel Stratix 10 (BASE) and an SOTA architecture [13]."
+      },
+      {
+        "page": 6,
+        "quote": "mapping of the layer module with the number of neurons ranging from 10 to 100"
+      },
+      {
+        "page": 6,
+        "quote": "than the baseline, with up to 23.6% lower using SpiRecARITH."
+      },
+      {
+        "page": 6,
+        "quote": "respectively, representing a reduction in CLB utilization by up to 5.16% and 12.90%."
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "O03-2025": {
+    "quote": "We demonstrate empirical evidence of applying SYNQP and synthetic data identity disclosure risk to CTGAN.",
+    "label": "supported",
+    "interpretation": "引言声称，作者通过案例展示了如何用 SYNQP 和合成数据身份披露风险指标（SD-IDR）评估 CTGAN 生成的数据。",
+    "reason": "作者用基于去标识化糖尿病数据构建的模拟人群训练 CTGAN。表 2 报告了不同匹配阈值下的 SD-IDR，例如仅允许精确匹配时，不使用和使用差分隐私的得分分别为 0.0494 和 0.0345。这些结果支持引言所述的案例演示。",
+    "evidence": [
+      {
+        "page": 5,
+        "quote": "We demonstrate SYNQP by evaluating IDR and SD-IDR on synthetic data generated from CTGAN [4]"
+      },
+      {
+        "page": 6,
+        "quote": "Table 2: Privacy evaluations across models and differential privacy (DP) variants"
+      }
+    ],
+    "source_checks": [
+      [
+        5,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "C09-2023": {
+    "quote": "In this paper, we examine the police-citizen interactions based on Davis et al.’s STS framework [12], which comprises six pillars: people, goals, culture, infrastructure, process, and technology.",
+    "label": "supported",
+    "interpretation": "引言所述与正文一致。研究借鉴 Davis 等人的社会技术系统框架，从人员、目标、文化、基础设施、流程和技术六个维度分析日常警民互动。",
+    "reason": "第5页交代了六边形模型的来源，也说明本文借鉴了 Davis 等人的工作。第7页明确用这六个维度组织演绎分析。引言的 process 和结果部分的 processes 指同一维度。",
+    "evidence": [
+      {
+        "page": 5,
+        "quote": "Challenger and Clegg [47] further extend the diamond model into a hexagon model"
+      },
+      {
+        "page": 5,
+        "quote": "Inspired by Davis et al.’s work [12, 47], we deploy a socio-technical systems"
+      },
+      {
+        "page": 7,
+        "quote": "police-citizen interactions: people, goals, culture, infrastructure, processes, and technology (deductive analysis)"
+      }
+    ],
+    "source_checks": [
+      [
+        5,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        7,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "O05-2023": {
+    "quote": "Our experiments show that our method can reduce sector workload unbalanced level by over 50% in different traffic conditions.",
+    "label": "supported",
+    "interpretation": "引言的“can”表示该方法在多种实测交通条件下能够将扇区工作负荷不均衡指标降低超过 50%。",
+    "reason": "第 5 页表 II 中，低流量日 2 月 17 日的正常航班和延误航班指标分别下降 64.1% 和 66.7%。第 7 页结论报告，高流量下相对静态空域配置的降幅超过 55%。同页码体系下，第 5 页表 I 的低流量早间降幅分别为 42.85% 和 10.8%，说明降幅随时段变化。",
+    "evidence": [
+      {
+        "page": 5,
+        "quote": "2/17\n64.1%\n66.7%"
+      },
+      {
+        "page": 7,
+        "quote": "reducing workload imbalance by over 55% under high traffic volume"
+      }
+    ],
+    "source_checks": [
+      [
+        5,
+        true
+      ],
+      [
+        7,
+        true
+      ]
+    ],
+    "initially_disagreed": true,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits",
+    "source_recovery": true
+  },
+  "B08-2023": {
+    "quote": "In contrast to the saturation-based algorithm described in the Introduction, this algorithm always terminates, even when the single-objective solver is inaccurate.",
+    "label": "supported",
+    "interpretation": "引言第 2 页的原句与所引主张一致。在论文设定下，即使单目标求解器只返回近似解，算法 1 也会在完成固定轮数后终止。引言中的饱和算法则可能因求解误差而停滞。",
+    "reason": "论文假定求解器每次调用都会返回可行解。算法 1 的轮数由目标个数 n 决定，求解误差不会改变轮数。饱和算法的例子中，求解器返回 0.49 时，两个目标各自在另一个目标至少为 0.49 的条件下都可达到 0.51，因此这一轮没有目标被判为饱和。若误差反复出现，算法就可能一直达不到停止条件。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "Algorithm 1 activates the solver n times overall"
+      },
+      {
+        "page": 1,
+        "quote": "none of the objective functions would be determined saturated, and the algorithm may not terminate."
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        1,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "B06-2023": {
+    "quote": "Our next result improves this upper bound when k + 2 is congruent to 0 or 1 mod 4.",
+    "label": "supported",
+    "interpretation": "对固定的 d 和 k，当 k + 2 模 4 余 0 或 1 时，定理 2 给出的 a(d,k,n) 渐近上界比前文引用的 Lefmann 上界更紧。",
+    "reason": "第 9 页先证明整除情形，再利用 a(d,k,n) 随 k 不增，将该界推广到余 1 的情形。两种情形都满足 ⌊(k+2)/2⌋ = 2⌊(k+2)/4⌋，因此新旧上界的指数分母相同，而新指数额外乘了一个严格小于 1 的正因子。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "Notice that Theorem 2 follows from Theorem 11. Indeed, when k + 2 is divisible by 4,"
+      },
+      {
+        "page": 9,
+        "quote": "this implies that for all k ≥ 2, we have"
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "C04-2025": {
+    "quote": "A pre-existing abstract cardiac model ( 2○) is used, which is based on the University of Auckland (UoA) model [3, 6, 32].",
+    "label": "supported",
+    "interpretation": "方案第②步采用已有的抽象心脏传导模型，以奥克兰大学（UoA）模型为基础。",
+    "reason": "引言引文与原页一致。正文说明了如何用 UoA 细胞模型构建传导网络，并报告用该抽象网络生成了 II 导联心电图。引文所述范围是基础模型的来源和使用，个体化参数拟合仍属后续工作。",
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "which is based on the University of Auckland (UoA) model [3, 6, 32]."
+      },
+      {
+        "page": 5,
+        "quote": "Figure 4: The Hybrid Automaton of the UoA Cell Model, reproduced from [33]"
+      },
+      {
+        "page": 5,
+        "quote": "capture each node in the cardiac conduction network, which are then connected through an equivalent path model"
+      },
+      {
+        "page": 10,
+        "quote": "using the techniques discussed in this paper with our abstract conduction network."
+      }
+    ],
+    "source_checks": [
+      [
+        3,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim"
+  },
+  "C03-2024": {
+    "quote": "Compared to the state-of-the-art MPC protocols against a dishonest majority [WRK17b,CDE+18], our improvement ranges from 1.2× to 1.7× w.r.t. the total running time, and ranges from 2.2× to 4.4× w.r.t. the online phase running time.",
+    "label": "supported",
+    "interpretation": "引言中的倍数承接前一句，指三方 SHA-256 电路基准测试中，本文 SIF 协议相对 WRK 和 SPDZ₂ₖ 的加速比。",
+    "reason": "用两个基线的耗时分别除以本文协议的对应耗时，再四舍五入到一位小数。总耗时加速比分别为 1.2× 和 1.7×，在线阶段分别为 2.2× 和 4.4×，与引言一致。",
+    "evidence": [
+      {
+        "page": 16,
+        "quote": "For SIF among three parties, our protocol takes 302.43ms to evaluate a SHA-256 circuit"
+      },
+      {
+        "page": 16,
+        "quote": "a SHA-256 circuit with 7.20ms online running time; while WRK"
+      },
+      {
+        "page": 16,
+        "quote": "takes 361.75ms (resp. 523.49ms) to evaluate the same circuit with 16.13ms (resp. 31.85ms) online"
+      }
+    ],
+    "source_checks": [
+      [
+        16,
+        true
+      ],
+      [
+        16,
+        true
+      ],
+      [
+        16,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "O09-2025": {
+    "quote": "To the best of our knowledge, no other tool offers this level of detail in tracing memory state transitions during bytecode interpretation, making our contribution a unique asset for both educators and students in the field of compiler construction.",
+    "label": "supported",
+    "interpretation": "引言第 1 页的原句与给定主张一致。“this level of detail”指逐条字节码指令追踪解释器内部的内存变化，支持前后单步查看并以动画呈现变化。独特性判断限于作者所知的工具。",
+    "reason": "稿件明确指出 Bytestacks 缺少解释器内存视图，并将 JavaWiz 的内存视图放在程序调试的语境中介绍。这支持作者对工具独特性的有限判断。稿件未按同一指令粒度比较 JavaWiz，因此它是否提供同等细节仍有争议。教学场景说明了工具的用途，学习成效尚待系统评估。",
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+      },
+      {
+        "page": 9,
+        "quote": "a detailed memory visualization, a tabular view of variable changes"
+      },
+      {
+        "page": 10,
+        "quote": "but it does not provide supporting visualization such as looking at the interpreter’s memory"
+      },
+      {
+        "page": 10,
+        "quote": "a systematic evaluation of the tool is currently missing."
+      }
+    ],
+    "source_checks": [
+      [
+        1,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        10,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": true,
+    "contested": true,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "C05-2023": {
+    "quote": "They often perform better than optical-based and ultrasonic-based navigations, as RF waves can penetrate materials such as walls and human bodies.",
+    "label": "insufficient",
+    "interpretation": "引文与第 1 页引言一致。They 指室内射频定位系统。前文提到覆盖范围，作者据此把射频穿透墙体和人体的能力作为其常优于光学及超声定位的理由。",
+    "reason": "约 0.78 是蓝牙标签的网格定位准确率。稿件缺少与光学和超声系统在相同条件下的对照，也未检验墙体或人体遮挡对相对表现的影响，因此无法判断射频是否经常占优，或优势是否来自穿透能力。",
+    "evidence": [
+      {
+        "page": 4,
+        "quote": "The evaluation metric is prediction accuracy which measures the ratio of correctly classified instances"
+      },
+      {
+        "page": 4,
+        "quote": "The accuracy of the 20s time window is stable (staying at about 0.78) by KNN"
+      }
+    ],
+    "source_checks": [
+      [
+        4,
+        true
+      ],
+      [
+        4,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O06-2025": {
+    "quote": "There exists a one-sided error Monte-Carlo algorithm (with false negatives only), that given a graph G together with a k-expression of G, and a positive integer b, solves the Connected Odd Cycle Transversal problem in time O∗(12k), and outputs the correct answer with probability at least 1/2.",
+    "label": "supported",
+    "interpretation": "引文对应第 3 页的定理 1。给定图 G、其 k-表达式和正整数 b，算法以 O∗(12ᵏ) 时间判断是否存在大小至多为 b 的连通奇环横截集。有解时至少以 1/2 的概率接受，无解时总是拒绝。",
+    "reason": "推论 9 给出计算全部表项的时间界。证明概要按固定大小说明正确性，检查所有不超过 b 的大小即可处理预算上限，枚举大小和根顶点只增加多项式开销。有解时，固定一个解的大小及其中一个顶点，引理 17 保证至少以 1/2 的概率得到唯一最小权重序列，其计数为奇数，因此算法接受。无解时，所有候选的接受表项均为零。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "All tables T[x, b, w] for all values of x, b, w can be computed in time 𝒪∗(12ᵏ)."
+      },
+      {
+        "page": 11,
+        "quote": "Then τ is unique with probability at least 1/2."
+      },
+      {
+        "page": 11,
+        "quote": "0 for all values w, any coloring c and any choice of v₀."
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "O03-2024": {
+    "quote": "Furthermore, using the embedded audit log, all code transformation and build steps will be recorded providing accountability to the entities in charge of development operations, hence, creating a trusted immutable audit log & version history comprising all file modifications and transformations over time.",
+    "label": "qualified",
+    "interpretation": "引文与第 1 页引言一致。TICAL 的审计覆盖启用 GITFS 的目录中被拦截的文件操作。逐次写入的版本历史需要细粒度模式，防回滚还依赖持续向可信服务传送根哈希。",
+    "reason": "即使在受保护目录内，粗粒度模式也只在特定事件时提交，两次提交之间的多次写入可能只留下最终状态。论文支持用受保护的文件变更记录追踪构建产物，但引言中的“所有”还涵盖了未产生受记录文件变更的构建步骤，超出了该机制的覆盖范围。",
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "Write operations that map to other regions are sent directly to the host system"
+      },
+      {
+        "page": 5,
+        "quote": "single write call while in coarse-grained mode only upon a clone, fork and sync."
+      },
+      {
+        "page": 5,
+        "quote": "if the in-memory root hash value is continuously transferred to a trusted service."
+      }
+    ],
+    "source_checks": [
+      [
+        3,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "B09-2023": {
+    "quote": "We present the results of a formative evaluation with the head of a general hospital IS department and discuss the benefits and limits of our approach and future work for MADRAE.",
+    "label": "supported",
+    "interpretation": "引文与第 3 页引言一致。它概述了论文报告的一次形成性评估，以及对 MADRAE 的用途、局限和后续研究方向的讨论。",
+    "reason": "作者报告了对一名综合医院信息系统负责人的访谈。反馈显示，模型有助于讨论现有系统和拟议设计，但专家认为它不足以覆盖整个 IT 项目。论文也提出了后续方向，包括改进政策建模，并在其他工作场景中进一步评估。引言的表述符合这项单专家形成性评估的范围。",
+    "evidence": [
+      {
+        "page": 16,
+        "quote": "a 45-minute interview with the Head of the Hospital Information System (HHIS) in June 2022."
+      },
+      {
+        "page": 17,
+        "quote": "MADRAE seems effective in referencing existing systems and discussing future ones."
+      },
+      {
+        "page": 17,
+        "quote": "the approach appears incomplete to our expert for dealing with whole IT projects"
+      },
+      {
+        "page": 19,
+        "quote": "the issue of finding a way to account for regulations and policies in healthcare is a current line"
+      }
+    ],
+    "source_checks": [
+      [
+        16,
+        true
+      ],
+      [
+        17,
+        true
+      ],
+      [
+        17,
+        true
+      ],
+      [
+        19,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "B05-2025": {
+    "quote": "Our system is incomplete (which is the case for every effective inference system for deriving an undecidable property), but we provide some basic relative completeness results, showing that our system can capture computability (up to query equivalence) in some restricted cases.",
+    "label": "supported",
+    "interpretation": "引言第 3 页的原句概括了两项结果。推理系统在一般情形下不完备。若每个外部谓词只允许在给定完整元组时检查成员资格，则每个一致可计算的关系代数查询都有一个等价表达式，系统可以推出该表达式的可测试性和所有输出位置的有效安全性。",
+    "reason": "定理 20 保证推导可靠，命题 21 保证可判定是否存在推导。若系统也一般完备，就能判定命题 18 所列的不可判定性质。定理 23 在上述访问限制下保证存在可推导的等价表达式，因此引言所说的受限情形确有对应结果。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "it cannot be complete, because both testability and effective safety for RA are undecidable"
+      },
+      {
+        "page": 11,
+        "quote": "complete up to query equivalence when only trivial access patterns are used in the access schema."
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "O06-2023": {
+    "quote": "Then, the arithmetic components can be smaller but operate in a reduced cycle time.",
+    "label": "supported",
+    "interpretation": "引言原句说的是一种可能性。把操作数分成更窄的位组，可以缩小算术部件并缩短单个时钟周期。",
+    "reason": "第 6 页说明，较窄的分组乘法器具有更短的内部时序路径。RMM 从 (5, 5) 改为分组更窄的 (6, 6) 时，时钟周期从约 1.8 ns 缩短到约 1.7 ns，所需周期数却从 17 增至 20。这符合引言所述的取舍：单个周期可以缩短，但完成一次运算可能需要更多周期。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "the timing paths within the smaller digit multipliers are shorter"
+      },
+      {
+        "page": 6,
+        "quote": "RMM (5, 5) computes a result in 17 cycles of about 1.8 ns each"
+      },
+      {
+        "page": 6,
+        "quote": "although the clock period improves to about 1.7 ns, the number of cycles jumps to 20"
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O04-2024": {
+    "quote": "The soundness theorem states that, for any function F that is weight-preserving for a preorder ≾, a semi-progression from R to F(R) allows us to conclude that the relation R is contained in ≾.",
+    "label": "qualified",
+    "interpretation": "引言第 3 页确有此句。定理 1 的结论还要求 R 保持该预序所用的原子可观察量。满足这一条件时，若 F 保持权重且 R 半推进到 F(R)，则 R ⊆ ≾。",
+    "reason": "半推进只检查动作匹配。取 F 为恒等函数，R 只包含 (P, Q)，其中 P 无可执行动作，Q 能执行 μ。此时 F 保持权重，R 也满足半推进条件，但 P 满足拒绝 μ 的原子观察，Q 不满足，因此 R 不包含于相应的预序。",
+    "evidence": [
+      {
+        "page": 6,
+        "quote": "Then for any relation ℛ that is compliant with 𝒪,"
+      },
+      {
+        "page": 6,
+        "quote": "To handle atomic observables such as refusals, the following compliance requirement is needed."
+      }
+    ],
+    "source_checks": [
+      [
+        6,
+        true
+      ],
+      [
+        6,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "C01-2024": {
+    "quote": "Generating unary HVs is straightforward and cost-efficient, offering a promising alternative to conventional random HVs.",
+    "label": "supported",
+    "interpretation": "引文与第 1 页引言一致。上下文讨论的是用一元编码生成像素强度超向量（Level HV），替代传统的随机翻位方法。像素位置超向量另由准随机序列生成。",
+    "reason": "一元生成器只需移位器、计数器和比较器。在 45 nm 工艺库的综合比较中，对 8 位灰度像素生成 1024 位 Level HV 时，面积从 10,587 降至 287 μm²，功耗从 49.621 降至 0.725 mW。这些结果支持引言在该基线下对生成简便、硬件成本低的判断。",
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "includes a left shifter module, an up-counter (CNT), and a comparator (CMP)."
+      },
+      {
+        "page": 4,
+        "quote": "Table 2: Hardware Cost Comparison of Generating a Single Level HV"
+      },
+      {
+        "page": 4,
+        "quote": "the Baseline HDC with random bit-flipping consumes significantly higher area and power."
+      }
+    ],
+    "source_checks": [
+      [
+        3,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        4,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "A06-2024": {
+    "quote": "They achieved eO(n2+4/7) deterministic update time but failed to improve the randomized update time and instead only managed to improve space usage to eO(n2).",
+    "label": "conflict",
+    "interpretation": "物理第 2 页引言将 Gutenberg 和 Wulff-Nilsen 2020 年的确定性最坏情况顶点更新时间写为 Õ(n^(2+4/7))，物理第 3 页表 1 对同一工作的确定性结果列出 Õ(n^(2+5/7))。",
+    "reason": "两处对同一工作的确定性时间界给出了不同的指数。随机部分与表 1 和物理第 9 页一致：相比 2017 年的基线，更新时间仍为 Õ(n^(2+2/3))，空间由 O(n³) 降至 Õ(n²)。",
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "deterministic update time but failed to improve the randomized update time"
+      },
+      {
+        "page": 3,
+        "quote": "eO(n2+5/7) eO(n3) Y Y Det Y Gutenberg and Wulﬀ-Nilsen [GWN20b] 2020"
+      }
+    ],
+    "source_checks": [
+      [
+        2,
+        true
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a theorem assumption or attribution of a technical claim",
+    "source_recovery": true
+  },
+  "C10-2025": {
+    "quote": "Introduced a novel dataset of 45 annotated floorplans, covering 34 unique service key classes and a total of 2450 instances across the service keys.",
+    "label": "supported",
+    "interpretation": "作者整理并标注了 DELP 数据集，包含 45 张平面图、34 个保留的设施符号类别，共 2450 个标注实例。",
+    "reason": "引文与第 2 页原文一致。方法节确认了图纸数和类别数，并说明整理时剔除了 4 个各仅有 1 个实例的类别。表 III 列出保留的 34 类，训练集频数合计 1856，测试集频数合计 594，两列相加正好是 2450。",
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "covering 34 unique service key classes and a total of 2450 instances across the service keys."
+      },
+      {
+        "page": 2,
+        "quote": "45 curated floor plans annotated with 34 distinct classes of service keys relevant to electrical systems."
+      },
+      {
+        "page": 2,
+        "quote": "Class-wise instance frequencies across the annotated dataset are summarised in Table III."
+      },
+      {
+        "page": 4,
+        "quote": "TABLE III: Performance metrics for different service keys on test set"
+      }
+    ],
+    "source_checks": [
+      [
+        2,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        4,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "O09-2024": {
+    "quote": "This paper presents findings regarding the influence of motion predictability on individuals’ adjustment of their behaviour within a dynamic 3D obstacle avoidance scenario (see Figure 1).",
+    "label": "supported",
+    "interpretation": "引文与第 3 页引言一致。它概述的是图 1 所示三维虚拟避障实验中，参与者如何随障碍物运动的可预测性调整绕行。",
+    "reason": "在平均速度相近的低速条件下，参与者绕过周期运动障碍时，与场景中心的最近距离显著小于随机运动条件。两种条件下，参与者与障碍物并排时的距离也有显著差异。这些结果支持引文在该实验场景内的表述。",
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "the Clearance distance to the center was significantly lower (p = 0.04) for the former"
+      },
+      {
+        "page": 7,
+        "quote": "a significant difference (p-value = 0.048) was observed between periodic and stochastic obstacle motion at low speeds"
+      }
+    ],
+    "source_checks": [
+      [
+        7,
+        true
+      ],
+      [
+        7,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "O08-2024": {
+    "quote": "As a result, we come up with organizational capabilities in the ﬁelds of structure, technology, people, and task following Leavitt’s Diamond model [13].",
+    "label": "conflict",
+    "interpretation": "引言确有此句，称案例研究在结构、技术、人员和任务四个维度都识别出了组织能力。",
+    "reason": "方法和结果明确将十二项能力归入人员、结构和任务三个维度，每个维度四项。技术在框架中是驱动因素。引言把技术也列为识别出组织能力的维度，与正文报告的分类直接冲突。",
+    "evidence": [
+      {
+        "page": 4,
+        "quote": "assign the identified organizational capabilities to the three dimensions [13]: people, structure, and task."
+      },
+      {
+        "page": 5,
+        "quote": "four capabilities for each of the dimensions of people, structure, and task"
+      },
+      {
+        "page": 5,
+        "quote": "with the technology dimension considered as an influencing factor"
+      }
+    ],
+    "source_checks": [
+      [
+        4,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "A02-2025": {
+    "quote": "Compared to NCCL [12], a widely-used communication library, MegaScale-Infer’s M2N communication achieves 4.2× higher throughput and 68.2% lower latency.",
+    "label": "conflict",
+    "interpretation": "引言中的两个数值来自以 NCCL [12] 为基线的 M2N 通信微基准。第 7.3 节将它们对应到发送端和接收端各 8 个 GPU、每对收发端传输 256 KB 的配置，其中 68.2% 指中位延迟降幅。",
+    "reason": "正文复述了引言的两个数值。图 11(c) 中，256 KB 是 512K 左侧紧邻的数据点，两种库的吞吐量约为 145 和 48 Gbps，约相差 3.0 倍。图 12 固定为 256 KB，收发各 8 个 GPU 时也显示约 3.0 倍的吞吐量，中位延迟约为 115 和 220 微秒，降幅约 48%。补齐测试配置和统计口径后，图示结果仍与原句直接冲突，差距超出读图误差。",
+    "evidence": [
+      {
+        "page": 11,
+        "quote": "In this experiment, we set the number of senders and receivers to 8."
+      },
+      {
+        "page": 11,
+        "quote": "For commonly used data sizes in model serving, such as 256KB, MegaScale-Infer achieves"
+      },
+      {
+        "page": 11,
+        "quote": "improvements of 68.2% in median latency, 92.9% in tail latency, and a 4.2× increase in throughput."
+      },
+      {
+        "page": 11,
+        "quote": "keeping the data size fixed at 256 KB. The results are shown in Figure 12."
+      },
+      {
+        "page": 11,
+        "quote": "Figure 11: Performance of M2N communication under different data sizes."
+      },
+      {
+        "page": 11,
+        "quote": "Figure 12: Performance of M2N communication under different number of senders (M) and receivers (N)."
+      }
+    ],
+    "source_checks": [
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": true,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "O05-2025": {
+    "quote": "Interestingly, transforming the target variable can also play a crucial role in facilitating learning a model.",
+    "label": "supported",
+    "interpretation": "引文与第 2 页引言原句一致。结合后面的船舶航行时间和电影评分示例，这句话主张，在某些任务中，转换目标变量可以大幅改善预测。",
+    "reason": "在 10 个目标分布不平衡的公开数据集上，与不做变换的基线相比，正态分位数变换使 Lasso、Ridge 和 SVR 的两项预测误差指标均取得明显的中位改善。相同变换使梯度提升树的两项误差中位数上升，说明收益随模型而异，符合原句中“可以”的表述。",
+    "evidence": [
+      {
+        "page": 8,
+        "quote": "We compare the baseline regression model, without transformations, with the following 4 transformations:"
+      },
+      {
+        "page": 9,
+        "quote": "The QN transformation significantly improves performance for Lasso, Ridge, and SVR,"
+      },
+      {
+        "page": 9,
+        "quote": "yielding median improvements of between 11% and 63% for RSE and between 10% and 19% for SMAPE."
+      }
+    ],
+    "source_checks": [
+      [
+        8,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "C07-2023": {
+    "quote": "However, planning can also make the techniques more complex and cumbersome for simple movements, since more steps are required to move.",
+    "label": "supported",
+    "interpretation": "引文与跨第 1、2 页的引言一致。原句说的是一种可能的操作负担：规划步骤可能让简单移动变得繁琐。",
+    "reason": "普通传送在瞄准后松开扳机即可移动。使用连续移动垫前往新位置时，玩家要先放垫，再短按扳机出发。作者指出，反复为简单的点选移动铺垫可能变得繁琐。复用已有垫时可以省去放置步骤，符合原句“可能”的范围。",
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "Players can place pads on the ground by holding the trigger button for 0.5 second"
+      },
+      {
+        "page": 3,
+        "quote": "To initiate the movement the player quickly presses the trigger button (< 0.5 second)."
+      },
+      {
+        "page": 9,
+        "quote": "repeatedly laying down the pads could become bothersome if one tries to move"
+      }
+    ],
+    "source_checks": [
+      [
+        3,
+        true
+      ],
+      [
+        3,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "A03-2023": {
+    "quote": "We find that these commercial detection tools are all but useless, even in a controlled lab environment.",
+    "label": "supported",
+    "interpretation": "引言原句见物理第 3 页，指紧接前文所说的受测样本：11 款商用检测应用和 1 台硬件检测器。这些工具即使在受控实验室里，也几乎无法用于可靠查找隐藏设备。",
+    "reason": "多数应用未能检出测试设备。少数应用和硬件的射频扫描器出现了较一致的读数变化，但读数对摆放位置敏感，红外镜头检测也出现大量误报。这些结果支持原句对受测工具实际可用性的判断。",
+    "evidence": [
+      {
+        "page": 12,
+        "quote": "we find that nearly all of the detectors are ineffective and unusable."
+      },
+      {
+        "page": 13,
+        "quote": "During our experiment, we observed that most of the apps do not detect our spy devices."
+      },
+      {
+        "page": 13,
+        "quote": "including AS1 and PS1, are extremely sensitive to their position within the room"
+      },
+      {
+        "page": 13,
+        "quote": "many reflective, convex things in our lab resulted in an overwhelming amount of false positives."
+      }
+    ],
+    "source_checks": [
+      [
+        12,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        13,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "B04-2023": {
+    "quote": "Finally, we demonstrate the feasibility and concrete benefits of our technique by deploying a random peer sampling service derived from BASALT within a live cryptocurrency network [1, 30].",
+    "label": "supported",
+    "interpretation": "作者把源自 BASALT 的随机对等节点采样机制集成到 AvalancheGo，并在运行中的公共 AVA 网络上进行了 10 小时的实验。",
+    "reason": "引文与引言原文一致。第 5 节报告，实验节点的样本中恶意节点平均占 17.5%，接近掌握全网信息的采样基线（18.4%）及全网实际比例（18.8%）。这支持引言所述的部署可行性和具体采样收益，结论限于本次现场实验。",
+    "evidence": [
+      {
+        "page": 11,
+        "quote": "we have applied BASALT to the AvalancheGo engine [3],"
+      },
+      {
+        "page": 11,
+        "quote": "on the public AVA network (corresponding to about 20% of all active nodes)"
+      },
+      {
+        "page": 11,
+        "quote": "to deliver samples containing 17.5% of malicious nodes on average"
+      },
+      {
+        "page": 11,
+        "quote": "protocol (18.4%) and very close to the true proportion of Byzantine nodes (18.8%)."
+      }
+    ],
+    "source_checks": [
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        11,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "C01-2023": {
+    "quote": "Figure 1b shows the excessively high actual density of the hard-threshold sparsifier [14] where the user-set density was 0.01.",
+    "label": "supported",
+    "interpretation": "引言准确描述了图 1b。用 ResNet-18 在 CIFAR-10 上训练时，目标密度设为 0.01，硬阈值稀疏器 [14] 的实际密度在训练的大部分时间里明显高于目标。",
+    "reason": "图 1b 中，2、4、8 和 16 个 worker 的曲线在第 150 轮前大部分时间分别维持在约 0.09、0.15、0.24 和 0.34，均远高于图 1 图注给出的 0.01。曲线在约第 150 轮后明显下降，原句描述的是图中观察到的偏高现象。",
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "sparsifier [14] where the user-set density was 0.01."
+      },
+      {
+        "page": 1,
+        "quote": "All experiments were conducted using d = 0.01 and n = {2, 4, 8, 16} with ResNet-18 on CIFAR-10."
+      },
+      {
+        "page": 7,
+        "quote": "sparsifier exhibited the excessively high actual density owing to inappropriate threshold in every experiment."
+      }
+    ],
+    "source_checks": [
+      [
+        1,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        7,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "C06-2023": {
+    "quote": "Speciﬁcally, we show that for any number of items m, there is a one-player combinatorial auction so that the cardinality of the set of items received by the player changes by at most 1 when the reported type is slightly perturbed (Proposition 12).",
+    "label": "supported",
+    "interpretation": "引言第 3 页准确引用了命题 12。在论文的加性估值模型下，对任意正整数 m，都存在一种占优策略激励相容的单玩家拍卖，使申报类型受到足够小的扰动时，玩家获得的物品数量最多增减 1 件。",
+    "reason": "命题 12 按坐标和将单位立方体分成规则切片。根据定理 6，这些切片对应可实现的机制，局部扰动可能切换的分配对应同一切片中的顶点。顶点的坐标和就是获配件数，同一切片内的坐标和至多相差 1，因此该构造给出了引言所称的存在性保证。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "The cardinality sensitivity of DSIC one-player auctions is μ_c(m) = 1."
+      },
+      {
+        "page": 10,
+        "quote": "the difference in the coordinate sums of two of its vertices differ by at most one."
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "scope or quantifier whose boundary matters"
+  },
+  "B10-2025": {
+    "quote": "ImmuneCLIP\noutperforms sequence distance-based methods like tcrdist3 and surpasses current TCR-pMHC inter-\naction prediction models.",
+    "label": "conflict",
+    "interpretation": "引言称 ImmuneCLIP 优于 tcrdist3 等序列距离方法，并超越现有的 TCR–pMHC 相互作用预测模型。摘要将这种优势描述为一贯存在，正文直接比较的预测模型是 TULIP 和 STAPLER。",
+    "reason": "图 3A 中，ImmuneCLIP 的 Top-1、Top-5 和 Top-10 表位排序命中率均高于 tcrdist3 和 Levenshtein。图 4 中，它在 TULIP 测试集上的 AUROC 和平均精确率均更高。在 STAPLER 测试集上，它的 AUROC 较高（0.81 对 0.79），平均精确率较低（0.51 对 0.53）。图 4D 因此给出了同一结合预测任务中的直接反例。",
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "where it consistently outperforms sequence-similarity based methods and existing deep learning models."
+      },
+      {
+        "page": 6,
+        "quote": "Figure 3: (a) Hit ratios of correct epitopes to test set TCRs for different methods"
+      },
+      {
+        "page": 7,
+        "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP (A, B) and STAPLER (C, D)"
+      }
+    ],
+    "source_checks": [
+      [
+        1,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        7,
+        true
+      ]
+    ],
+    "initially_disagreed": true,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "A09-2023": {
+    "quote": "This is 56% of smartphones typing speed, after only 30 minutes of practice.",
+    "label": "supported",
+    "interpretation": "在该实验中，练习 30 分钟后，STAR 第 5 轮的平均打字速度达到同一批参与者实体手机打字基线的约 56%。",
+    "reason": "引句与引言原文一致。第 5 轮的平均速度为每分钟 21.9 词，除以实验前后两轮手机测试的平均基线 39.4 词，得到约 55.6%，四舍五入为 56%。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "text entry speed (i.e., 21.9 WPM / 39.4 WPM = 0.56)."
+      },
+      {
+        "page": 10,
+        "quote": "similar error rates in terms of UER and CER with 30 minutes of training."
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a baseline or comparison with its actual conditions"
+  },
+  "B02-2025": {
+    "quote": "In addition, we validated INTA in a switch scenario from Cisco to Huawei, achieving a syntactic correctness of 96.50%.",
+    "label": "supported",
+    "interpretation": "引言所述的 96.50% 是 INTA 在 Cisco 到 Huawei 交换机配置翻译实验中的语法正确率。",
+    "reason": "物理第 10 页原图的表 V 显示，使用 DeepSeek-V3 的 INTA 在这 146 个测试用例上的 Syntax Correctness 为 0.9650，换算为 96.50%，与引言一致。",
+    "evidence": [
+      {
+        "page": 10,
+        "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+      },
+      {
+        "page": 10,
+        "quote": "INTA (DeepSeek-V3) 0.9650 0.6431 0.7884"
+      }
+    ],
+    "source_checks": [
+      [
+        10,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population",
+    "source_recovery": true
+  },
+  "A05-2023": {
+    "quote": "Experimental results demonstrated that Law-Match could significantly improve the underlying models’ performance and outperform the baselines, verifying the importance of the law articles in legal case matching.",
+    "label": "supported",
+    "interpretation": "在论文报告的实验范围内，Law-Match 显著提升了基础模型的匹配表现，整体优于 Cat-Law 和 EPM。实验也支持相关法条对案件匹配的预测价值。",
+    "reason": "表 1 中，11 组有结果的模型与数据集组合在准确率和宏平均 F1 上均超过对应基础模型及两种基线。eCAIL 上 Law-Match(IOT-Match) 的宏平均精确率为 84.44%，低于 Cat-Law 的 84.59%，该格的 † 与表注定义不一致。原句的“could”概括的是实验中的整体表现，未要求逐项胜出。ELAM 上引用法条优于随机法条，也为相关法条的预测价值提供了直接证据。",
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "IOT-Match on ELAM and eCAIL, with statistical significance"
+      },
+      {
+        "page": 8,
+        "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+      },
+      {
+        "page": 8,
+        "quote": "Cat-Law(IOT-Match) 74.55 73.22 72.63 72.89 — — — — 83.86 84.59 83.72 83.95"
+      },
+      {
+        "page": 8,
+        "quote": "Law-Match(IOT-Match) 76.75† 75.51† 75.78† 75.59† — — — — 84.60† 84.44† 84.53† 84.45†"
+      },
+      {
+        "page": 9,
+        "quote": "high-quality law articles can further enhance the matching accuracy."
+      }
+    ],
+    "source_checks": [
+      [
+        7,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        9,
+        true
+      ]
+    ],
+    "initially_disagreed": true,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  },
+  "C07-2024": {
+    "quote": "Qualitative and quantitative experiments demonstrate that our method can achieve better results in both reference-guided image-to-image style transfer and text-guided image stylization.",
+    "label": "supported",
+    "interpretation": "引言第 3 页的原句表明，在论文所比较的基线和实验条件下，FreeStyler 在参考图像引导和文本引导两类任务中都能取得更好的整体视觉质量。",
+    "reason": "两类任务均有定性对比。表 1 的两两评比中，FreeStyler 对九个基线均获得多数整体质量偏好。表 2 中，它的整体质量和风格一致性评分均居首。参考图像任务中有基线的风格损失更低，文本任务中 CLIPstyler 的内容保真度也更高（4.354 对 4.301）。这些差异与原句的“can achieve better results”相容。",
+    "evidence": [
+      {
+        "page": 13,
+        "quote": "our method outperforms other methods in overall quality and style consistency"
+      },
+      {
+        "page": 14,
+        "quote": "our method achieves better results in style and overall quality than other methods."
+      }
+    ],
+    "source_checks": [
+      [
+        13,
+        true
+      ],
+      [
+        14,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "O01-2024": {
+    "quote": "In this way, GSACO overcomes limitations of a state-of-the-art Constraint Programming approach (Perron et al., 2023) on large-scale SMSP instances.",
+    "label": "supported",
+    "interpretation": "引言原句承接前文的短时响应，指 GSACO 在论文测试的大规模 SMSP 实例上缓解了 OR-Tools 生成可行排程慢的问题。",
+    "reason": "在 SMT2020 两种场景、每个作业最多安排后续 1 至 5 道工序的 10 个实例中，GSACO 在第 1 分钟均已有可行排程，OR-Tools 当时均无可行排程。LV/HM 的最短规划时域是后期解质量的例外：到第 7 分钟，OR-Tools 的总完工时间为 3723，略优于 GSACO 的 3725。该结果与引言所指的短时求解优势相容。",
+    "evidence": [
+      {
+        "page": 9,
+        "quote": "for the other SMSP instances, OR-Tools is unable to improve over GSACO within 9 minutes"
+      },
+      {
+        "page": 9,
+        "quote": "a marginally better solution obtained by OR-Tools after 7 minutes."
+      },
+      {
+        "page": 10,
+        "quote": "Table 7: SMSP results obtained with CP and GSACO."
+      }
+    ],
+    "source_checks": [
+      [
+        9,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        10,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a numerical or qualitative experimental result with its tested population"
+  },
+  "A10-2025": {
+    "quote": "Experimental results on four knowledge-intensive QA datasets demonstrate the effectiveness of DPA-RAG.",
+    "label": "supported",
+    "interpretation": "引言第 3 页的原句主张，DPA-RAG 在四个知识密集型问答数据集上能改善问答表现。",
+    "reason": "表 2 显示，在 NQ、TriviaQA、HotpotQA 和 WebQSP 上，使用相同阅读模型与传统 DPR RAG 比较时，六种受测模型的 Hit@1 和 F1 均有提升。",
+    "evidence": [
+      {
+        "page": 8,
+        "quote": "Table 2: The main results of DPA-RAG and different kinds of baselines on four QA benchmarks."
+      },
+      {
+        "page": 8,
+        "quote": "consistent across various models, including LLaMA2-13B, Qwen2-7B, LLaMA3-8B, GPT-3.5, and GPT-4."
+      }
+    ],
+    "source_checks": [
+      [
+        8,
+        true
+      ],
+      [
+        8,
+        true
+      ]
+    ],
+    "initially_disagreed": false,
+    "contested": false,
+    "focus": "a concrete positive result with its stated limits"
+  }
+}

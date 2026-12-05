@@ -50,6 +50,11 @@ def prepare(key,pilot=False):
     rng.shuffle(quotes)
     locs={f'T{i+1}':q for i,q in enumerate(quotes)}
     code={normalized(q):t for t,q in locs.items()}
+    # Remove explicit method self-identification in explanatory fields only. Original quotes and
+    # evidence stay verbatim. Unedited answers remain in the per-paper result artifact.
+    for m in msgs.values():
+        for field in ('interpretation','judgment','importance'):
+            m[field]=re.sub(r'(?i)\b(?:IntroIR|IR_clean|Hybrid_clean_rank)\b','[辅助材料]',m[field])
     grouped={}
     for arm,msg in msgs.items():
         grouped.setdefault(hashed(msg),[]).append(arm)
@@ -130,3 +135,23 @@ def judge_fixed(key):
     if sorted(i for g in result['groups'] for i in g['ids'])!=sorted(answers):
         raise ValueError('missing fixed evidence audit IDs')
     return dict(key=mapping,groups=result['groups'],source_checks=[source_checks(key,g) for g in result['groups']])
+
+def judge_locations(key,pilot=False):
+    from design import dev
+    packet,_=prepare(key,pilot)
+    targets=packet['targets']
+    schema=p.obj(targets=p.arr(p.obj(id=p.enum(targets),worth=p.BOOL,reason=p.S,evidence=p.EVID)))
+    prompt="""Independently inspect these introduction sentences and the manuscript. Each ID is simply a location, with no submitted verdict, scores or method visible. For each, could an author or editor receive a scientifically substantial accurate observation specifically about this sentence in context (scope overreach, omitted material condition or supported contribution seriously understated)? Mere checkability, style, novelty adjectives and generic caveats do not suffice. Specify the concrete opportunity, or why none is supported. Use a short exact BODY quotation with its physical PDF page for each finding. Return each supplied ID exactly once.\nTargets: """+encode(targets)
+    images=dev()[key]['intro_pages'][:4]
+    v=call(key,'masked-locations-only',p.READER,prompt,schema,images)
+    def valid(row):
+        return sorted(x['id'] for x in row['targets'])==sorted(targets) and all(
+            all(ok for _,ok in source_checks(key,t)) for t in row['targets'])
+    if not valid(v):
+        ev=[e for t in v['targets'] for e in t['evidence']]
+        v=call(key,'masked-locations-source-check',p.READER,prompt+
+            '\nCheck the physical pages carefully; use exact short body passages and cover every ID once.',
+            schema,evidence_pages(key,ev)[:8])
+    if sorted(t['id'] for t in v['targets'])!=sorted(targets):
+        raise ValueError('target-only audit does not cover registered targets')
+    return {t['id']:dict(**t,source_checks=source_checks(key,t)) for t in v['targets']}

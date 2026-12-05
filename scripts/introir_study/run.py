@@ -12,7 +12,7 @@ def roster():
 
 def task_seal():
     files=['cohort.json','protocol.json','references.json']
-    paths=[REPORT/n for n in files]+[Path(__file__).with_name(n) for n in ('design.py','client.py','reader.py','protocol.py','native.py','blind.py')]
+    paths=[REPORT/n for n in files]+[Path(__file__).with_name(n) for n in ('design.py','client.py','reader.py','protocol.py','native.py','blind.py','run.py','summarize.py','repair_ref.py')]
     return {p.name:digest(p.read_bytes()) for p in paths}
 
 def require_seal():
@@ -31,6 +31,7 @@ def perform(job):
         value=blind.judge(key)
         write(root/'judgment.json',value)
         write(root/'fixed-audit.json',blind.judge_fixed(key))
+        write(root/'location-audit.json',blind.judge_locations(key))
     else:
         arm,task=phase.split('-')
         if task=='fixed':
