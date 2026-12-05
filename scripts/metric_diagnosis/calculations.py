@@ -40,4 +40,13 @@ def main():
     out['A04-2024']=dict(peak_platform_excess=8/4.28-1,sources=[check_page('A04-2024',4,['75% in LLaMA2 (SwiGLU)-70B are responsible for 80%']),
         check_page('A04-2024',10,['for Falcon-40B, up to 11.69']),check_page('A04-2024',11,['On a lower-end setup (PC-Low)'])])
     write(ROOT/'diagnostic_calculations.json',out)
+    # Keep the printed heat-map, including both axis labels and its caption, with the offline report.
+    import pymupdf
+    figures=ROOT/'figures';figures.mkdir(exist_ok=True)
+    with pymupdf.open(d.pdf_path('B04-2025')) as doc:
+        page=doc[6];clip=pymupdf.Rect(43,334,302,559)
+        region=page.get_textbox(clip)
+        assert all(s in region for s in ['0.74','0.05','0.48','0.07','Normalized Category Co-occurrence'])
+        page.get_pixmap(matrix=pymupdf.Matrix(2.5,2.5),clip=clip,alpha=False).save(figures/'B04-2025-fig3.png')
+
 if __name__=='__main__':main()

@@ -18,8 +18,10 @@ def pack():
     rng.shuffle(pairs);export=[];mapping={}
     for k,g,names,opinions in pairs:
         order=list(names);rng.shuffle(order);ticket='E'+str(rng.getrandbits(45)).zfill(14)
+        def opinion(side):
+            return {field:opinions[side][field] for field in ('quote','interpretation','judgment','evidence','importance')}
         export.append(dict(code=ticket,paper=k,title=rows[k]['title'],url=rows[k]['url'],pdf_sha256=rows[k]['pdf_sha256'],
-                           left=opinions[order[0]],right=opinions[order[1]]))
+                           left=opinion(order[0]),right=opinion(order[1])))
         mapping[ticket]=dict(paper=k,comparison=g,order=order)
     return export,mapping
 def html(items,pdfroot):

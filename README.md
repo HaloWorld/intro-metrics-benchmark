@@ -8,6 +8,8 @@
 
 [打开 40/40 的评测审计](reports/introir_judge_audit/report.html)。这轮给原裁判出了一份有答案的试卷，逐字重评两组旧答，又用新指令实际读稿。报告将事实正确、命中预先登记的问题和经原稿核实的额外发现分别计数。[数据与最短复现命令](reports/introir_judge_audit/reproduce.md)
 
+[打开评测指标诊断](reports/introir_metric_diagnosis/report.html)。这轮对照同一篇论文的两条完整原答，用有独立答案的事实改动、编辑重点变化、同义改写及原样重复，检验三种评法。报告列出逐篇意见和原稿证据。[数据与复现](reports/introir_metric_diagnosis/reproduce.md)
+
 ## 多模态引言样板
 
 9 篇引言提供正文、图表、引文、公式、来源位置和句法分析，其中 2 篇可对照同一版本的 LaTeX 与 PDF 结果。逐篇核查和写作提示实验见[试点报告](docs/PILOT.md)。离线验收、从原稿重建及接入新稿见[数据格式与命令](docs/DATA_SCHEMA.md)。

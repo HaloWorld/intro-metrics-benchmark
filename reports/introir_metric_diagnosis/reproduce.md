@@ -11,6 +11,8 @@
 python3 scripts/metric_diagnosis/render.py
 ```
 
+进行中的报告另附 [逐例进度快照](progress.json)。未收到整对判词的题标成待运行。完整结果锁定后，正式结果和门槛判定使用下列专用文件。
+
 如需从统计值重画图，使用有 Matplotlib 和中文字体的 Python 运行 `scripts/metric_diagnosis/plots.py`。图中文字已嵌入 SVG，浏览报告不需要该绘图环境。
 
 ## 实测顺序
@@ -33,6 +35,7 @@ python3 scripts/metric_diagnosis/render.py
 .venv/bin/python scripts/metric_diagnosis/score.py natural
 python3 scripts/metric_diagnosis/expert.py --portable
 .venv/bin/python scripts/metric_diagnosis/provenance.py
+.venv/bin/python scripts/metric_diagnosis/interpret.py
 python3 scripts/metric_diagnosis/plots.py
 python3 scripts/metric_diagnosis/render.py
 ```

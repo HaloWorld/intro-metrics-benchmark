@@ -17,6 +17,7 @@ def main():
     for k in f['primary']:
         assert sig(d.pdf_path(k))==original[k]['pdf_sha256']==audit[k]['pdf_sha256']
         for a in 'BC':assert getmsg(k,a)==audit[k]['methods'][a]['answer']
+    ballot_retries=[]
     def validate_ballots(k,tag,names,msgs,ballots,min_time):
         assert ballots[0]['order']==ballots[1]['order'][::-1]
         for flip,b in enumerate(ballots):
@@ -27,6 +28,20 @@ def main():
             hashes=[sig(client.render(k,i)) for i in imgs];assert hashes==c['image_sha256']
             prompt=(p.BASE_INSTRUCTION+'\n'+q.PICK+'\n匿名完整意见：'+short(packet)+'\nOriginal images (in attachment order), physical pages '+json.dumps(imgs)+'.\n'+client.body(k))
             assert H([ex.JUDGE,client.FLAGS,prompt,q.BALLOT,imgs,hashes,'codex-cli 0.172.0'])==c['request_sha256']
+            native=read(LOCAL/'calls'/k/(b['ticket']+'.json'))['output']
+            retry=by.get((k,b['ticket']+'-source'))
+            if retry:
+                # Rebuild the historical mechanical source retry, including its attachment ordering.
+                liked=prior.pages(k,[e for x in ex.records(native) for e in x['evidence']])
+                adjusted=list(dict.fromkeys(liked+imgs))[:8]
+                assert adjusted==retry['page_images']
+                repair='\nCheck every requested ID and use short, exact CONTIGUOUS body text physically on the named pages. For graphics quote an actual caption fragment and explain the values in your reason. Previous request failed the ID or literal-source check.'
+                prompt=(p.BASE_INSTRUCTION+'\n'+q.PICK+'\n匿名完整意见：'+short(packet)+repair+'\nOriginal images (in attachment order), physical pages '+json.dumps(adjusted)+'.\n'+client.body(k))
+                shas=[sig(client.render(k,i)) for i in adjusted]
+                assert H([ex.JUDGE,client.FLAGS,prompt,q.BALLOT,adjusted,shas,'codex-cli 0.172.0'])==retry['request_sha256']
+                ballot_retries.append([k,b['ticket']])
+                native=read(LOCAL/'calls'/k/(b['ticket']+'-source.json'))['output']
+            assert b['output']==native
     vb=read(ROOT/'validation_ballots.json')
     for k in f['holdout']:
         for t in ex.KINDS:validate_ballots(k,'validation-'+t,list(ex.KINDS[t]),controls[k]['messages'],vb[k][t],lock['utc'])
@@ -44,7 +59,7 @@ def main():
             'first_natural_call_utc':min(by[k,z['ticket']]['started_utc'] for k,zs in nv.items() for z in zs)}
     expert=read(ROOT/'expert_cases.json');assert len(expert)==len({v['code'] for v in expert})==80
     out=dict(baseline=f['baseline'],current_paper_versions_verified=len(f['primary']),original_answer_pairs_verified=len(f['primary']),
-             holdout_papers=len(f['holdout']),controlled_pairs=40,retrospective_pairs=40,mirrored_request_fingerprints_verified=160,
+             holdout_papers=len(f['holdout']),controlled_pairs=40,retrospective_pairs=40,mirrored_request_fingerprints_verified=160,mechanical_ballot_corrections_verified=ballot_retries,
              stages=stages,completed=len(ok),failed=sum(z['status']=='failed' for z in ledger),transport_interrupted=sum(z['status']=='interrupted_for_backoff' for z in ledger),unclosed=sum(z['status']=='started' for z in ledger),
              failed_attempts=[{j:z.get(j) for j in ['paper','call','started_utc','seconds','error']} for z in ledger if z['status']=='failed'],
              model_counts=dict(Counter(z['model'] for z in ok)),all_distinct_stateless_sessions=True,

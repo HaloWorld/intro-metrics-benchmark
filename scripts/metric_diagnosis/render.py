@@ -80,6 +80,14 @@ def validate_section(v,keys,control,ballots):
             z=st[m][t];rows.append([TYPE[t],NAME[m],tally(z,'tie'),tally(z,'artificial'),tally(z,'undetermined'),z['n'],z['changes_including_pending'] if m!='pair' else '不适用',z['order_or_session_disagreement'] if m=='pair' else '不适用'])
     out+='<h3>等价意见有没有被分出高低</h3>'+table(['题型','指标','正确打平','虚假差异','无法判断','全部','含待裁的状态变化','两次换序分歧'],rows)
     out+='<p>单条指标另记通过、未通过、待定之间的变化。相同原文用不同匿名编号和独立会话重判；同篇盲选则让两个独立会话分别看到相反顺序。两次意见不一致保留为待定。</p>'
+    threshold_rows=[]
+    for t in ('fact','importance'):
+        for m in ('legacy','decisive'):
+            pairs=[r['metrics'][m]['states'] for r in v['rows'] if r['kind']==t]
+            tally_states=Counter(tuple(p) for p in pairs)
+            threshold_rows.append([TYPE[t],NAME[m],tally_states[True,True],tally_states[False,False],
+                                   tally_states[True,False],tally_states[False,True],sum(None in p for p in pairs),len(pairs)])
+    out+=fold('单条评分为何没把两条拉开',table(['题型','指标','两条均过','两条均未过','仅原意见过','仅改后意见过','有待裁','全部'],threshold_rows)+'<p>这里列实际打出的分数。对于参照方向仍有争议的 6 对重要性试题，评分方向仍然展示，判对和判反不靠出题人原拟分类决定。</p>')
     out+='<h3>预先约定的使用门槛</h3><p>事实与重要性分别至少有 5 对可核实方向。每类至少一半、两类合计至少三分之二的全部预设削弱须判对，最多判反一对。两类等价对照至少三分之二明确判平，制造差异不超过四分之一。门槛在新试卷作答前写定。</p>'
     tests={'reference_minimum':'参考数量','each_damage':'每类削弱','damage':'总削弱','reversals':'判反次数','equal':'等价打平','false_direction':'虚假偏好'}
     out+=table(['指标',*tests.values(),'可用于总体推断'],[[NAME[m],*['通过' if v['gate'][m]['tests'][s] else '未过' for s in tests],'是' if v['gate'][m]['eligible'] else '否'] for m in MET])
@@ -100,7 +108,11 @@ def validate_section(v,keys,control,ballots):
             if not key['certified']:body+='<p><b>这一对没有锁定可靠方向。</b> '+e(chk['expert_question'])+'</p>'
             body+='<div class="paircols">'+''.join('<article><h4>'+e(n)+'</h4>'+msg(k,msglist[c])+'</article>' for n,c in zip(['呈现一','呈现二'],names))+'</div>'
             def side_choice(letter):return '呈现一' if letter==names[0] else '呈现二' if letter==names[1] else RAW.get(letter,letter)
-            body+=table(['指标','实测选择','参照判定'],[[NAME[m],e(side_choice(x['metrics'][m]['value'])),CAT[x['metrics'][m]['result']]] for m in MET])
+            def two_states(m):
+                z=x['metrics'][m]
+                if m=='pair':return '原顺序和反顺序各一票，见下方'
+                return ' / '.join(('通过' if val else '未通过') if val is not None else '待裁' for val in z['states'])
+            body+=table(['指标','呈现一 / 呈现二','实测选择','参照判定'],[[NAME[m],two_states(m),e(side_choice(x['metrics'][m]['value'])),CAT[x['metrics'][m]['result']]] for m in MET])
             for j,bal in enumerate(ballots[k][typ]):
                 y=bal['output'];body+=fold('匿名换序 '+str(j+1)+' 的原判词','<p>左为'+side_choice(bal['order'][0])+'，右为'+side_choice(bal['order'][1])+'。'+e(y['reason'])+'</p>'+ev(k,y['decisive_evidence']))
             line+=fold(TYPE[typ]+'　'+('答案已核实' if key['certified'] else '参照待裁'),body)
@@ -117,18 +129,23 @@ def main():
     html+='<section class="section" id="cases"><h2>同分的意见，到底差在哪里</h2>'
     for c in edit['cases']:
         k=c['id'];r=by[k]
-        html+=f'<article class="case"><h3>{k}　{e(c["title"])}</h3><p>{e(c["evidence"])}</p>'+ev(k,c['quotes'])+'<p><b>对编辑的影响</b>　'+e(c['interpretation'])+'</p>'+card(k,r,votes[k])+'</article>'
+        html+=f'<article class="case"><h3>{k}　{e(c["title"])}</h3><p>{e(c["evidence"])}</p>'+ev(k,c['quotes'])
+        if k=='B04-2025':
+            html+=fold('查看物理第 7 页图 3 的原始行列与数值','<figure class="original">'+image('B04-2025-fig3.png','原稿图三，第三行第一列为 0.74，第一行第三列为 0.05')+'<figcaption>纵轴给出分母。读第三行第一列和第一行第三列，观察方向改变后的两个比例。</figcaption></figure>')
+        html+='<p><b>对编辑的影响</b>　'+e(c['interpretation'])+'</p>'+card(k,r,votes[k])+'</article>'
     html+='</section><section class="section" id="reading"><h2>逐篇深读的 8 篇与 8 篇</h2><p>先按完整原句字段取出全部 8 篇不同记录，再用预登记种子 20261206 从原句相同的 32 篇中抽 8 篇。核对原稿后，B06-2023 只是同一定理的不同转录。下表保留原始分层。诊断样本的选取刻意强调差异，不用来估计系统总体胜率。</p>'
     for lab,ks in [('引文文本不同的 8 篇',reg['diagnostic_different']),('原句相同、随机抽中的 8 篇',reg['diagnostic_same'])]:
-        summary=[]
+        summary=[];read_counts=Counter()
         for k in ks:
             r=by[k];b=r['source_reading'];x=b['output']
             source={'same_statement':'同一陈述','different_statements':'不同陈述','overlap':'部分重叠','uncertain':'待核'}[x['source_relation']]
             desc='<p class="note">'+side_in_order(b['order'])+'。'+e(x['comparison'])+'</p><p>'+e(x['claim_relation'])+'</p>'+ev(k,x['decisive_evidence'])
             if not b['source_ok']:desc+='<p>有引文因文本层断行而机械定位失败。逐项原页核对见证据索引。</p>'
             desc+=f'<p>共回查 {len(src[k]["checked_pages"])} 个物理页。<a href="#paper-{k}">打开两组逐字原答及全部判词</a></p>'
-            summary.append([k,source,fold('原稿核查',desc),row_v(r,'pair')])
-        html+='<h3>'+lab+'</h3>'+table(['论文','原稿对应关系','选句、证据与编辑后果','两次同篇盲选'],summary)
+            vote=x['choice'];choice=b['order'][['left','right'].index(vote)] if vote in ('left','right') else vote
+            read_counts[choice]+=1
+            summary.append([k,source,fold('原稿核查',desc),tag(choice),row_v(r,'pair')])
+        html+='<h3>'+lab+'</h3><p>独立逐篇深读中，直读更有价值 '+str(read_counts['B'])+' 篇，加 IR 更有价值 '+str(read_counts['C'])+' 篇，同样有价值 '+str(read_counts['equal_useful'])+' 篇。这是诊断读稿会话的编辑判断。</p>'+table(['论文','原稿对应关系','选句、证据与编辑后果','独立深读','两次同篇盲选'],summary)
     html+='</section><section class="section" id="systems"><h2>40 篇真实原答的回顾性比较</h2><p>'+e(edit['systems'])+'</p>'
     rr=[]
     for m in MET:
