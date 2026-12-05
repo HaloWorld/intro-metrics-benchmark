@@ -20,6 +20,7 @@ def execute(ph,n):
     if ph=='new-refs':parallel(ks,reference,n)
     elif ph=='new-lock':lock('new_references',ks,'reference')
     elif ph=='new-read':
+        sealed('exam_answers')
         sealed('new_references')
         # This process runs only free reviews; every other phase is a distinct process.
         # Reuse exactly the original read, search, image, IR and final response path.

@@ -139,16 +139,23 @@ def cross(k,mid,rec,ref):
     decide=('fact','false_charge','pre','extra','severity','hit')
     conflict=any(firstv[t]!=secondv[t] for t in decide) or not firstv['source_ok'] or not secondv['source_ok']
     resolution=None
+    unsettled=[]
+    expert_question=''
     if conflict or (firstv['disputed'] and secondv['disputed']) or (firstv['inconsistent'] and secondv['inconsistent']):
         anons=random_order([{'fact':x['fact']['output'],'match':x['match']['output']} for x in (old,second)],'reconcile'+mid)
         extra=q.VERIFY+data+'\nRecheck these anonymous competing assessments against original evidence. Decide from the source, not by voting. Set disputed true only where a domain expert could reasonably reverse the relevant outcome after considering the concrete alternative: '+short(anons)
         loc=pages(k,[e for x in anons for f in ('fact','match') for e in x[f]['evidence']])
-        review=checked(k,'resolve-'+mid,MODEL,extra,q.VERIFY_SCHEMA,list(dict.fromkeys(loc+imgs))[:8],records,valid)
+        domains=['fact','severity','false_charge','decisive','prespecified_match','extra']
+        schema=p.obj(fact_review=q.FACT_SCHEMA,reference_match=q.MATCH_SCHEMA,unsettled_fields=p.arr(p.enum(domains)),expert_question=p.S)
+        extra+=' List unsettled_fields ONLY for specific remaining decisions the supplied source cannot settle without a domain expert. Name the exact expert question. If only severity is unsettled, retain the factual and decisive judgments. Use [] and empty expert_question when resolved.'
+        review=checked(k,'resolve-'+mid,MODEL,extra,schema,list(dict.fromkeys(loc+imgs))[:8],records,valid)
         resolution=unpack(review)
+        unsettled=review['output']['unsettled_fields']
+        expert_question=review['output']['expert_question']
     final=resolution or (old if firstv['source_ok'] else second)
     fv=verdict(final)
-    pending=not fv['source_ok'] or bool(resolution and (fv['disputed'] or fv['inconsistent']) and (conflict or firstv['disputed'] and secondv['disputed'] or firstv['inconsistent'] and secondv['inconsistent']))
-    return put(k,'cross-'+mid,dict(second=second,conflict=conflict,resolution=resolution,expert=pending))
+    pending=not fv['source_ok'] or bool(unsettled)
+    return put(k,'cross-'+mid,dict(second=second,conflict=conflict,resolution=resolution,expert=pending,unsettled_fields=unsettled,expert_question=expert_question))
 def cross_groups(groups,n):
     selection=crosslist(groups)
     for g,items in selection.items():
@@ -192,7 +199,16 @@ def execute(ph,n):
     if ph=='exam':
         keys=sealed('control_keys')
         parallel(exam_jobs(keys),lambda job:exam_one(keys,job),n)
-    elif ph=='grade':run_grade(['primary','regression'],n)
+    elif ph=='exam-lock':
+        keys=sealed('control_keys')
+        records={k:{} for k in keys}
+        for k,cat,style in exam_jobs(keys):
+            records[k][cat+'-'+style]=get(k,'exam-'+cat+'-'+style)
+        for k,v in records.items():put(k,'exam-results',v)
+        lock('exam_answers',list(keys),'exam-results')
+    elif ph=='grade':
+        sealed('exam_answers')
+        run_grade(['primary','regression'],n)
     elif ph=='check':cross_groups(['primary','regression'],n)
     elif ph=='exam-check':cross_exam(sealed('control_keys'),n)
     elif ph=='diagnose':sealed('cached_references');diagnostics(n)
