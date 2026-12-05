@@ -1,0 +1,26 @@
+{
+  "paper": "C03-2025",
+  "pdf_sha256": "cb00c426be091430655957f30ee2edf53c7e9864c61cd6efdc8d770c92fe7a65",
+  "review": "visual examination of physical PDF pages; transcription only; scientific diagnoses and old scores untouched",
+  "original_machine_source_ok": false,
+  "confirmed": [
+    {
+      "page": 9,
+      "quote": "foreach x ∈ F do // x is a set representing a clause",
+      "original_page_checked": true,
+      "note": "第 9 页算法 1 第 7 行。原图是集合隶属符号，文本提取把它读成大写 P。"
+    },
+    {
+      "page": 10,
+      "quote": "We consider only discrete pⁱ, where pⁱ(T̃) > 0 holds for a finite number of T̃",
+      "original_page_checked": true,
+      "note": "第 10 页第 5 节中部，明确写出只考虑离散先验，取正值的候选表只有有限多个。上标、波浪号和大于号见原版。"
+    },
+    {
+      "page": 11,
+      "quote": "respectively with pⁱ(Tᵢ) > 0 for any i",
+      "original_page_checked": true,
+      "note": "第 11 页定理 2 末行给出每张真表的正先验概率条件。式中的上标、下标和括号也在原图上可辨。"
+    }
+  ]
+}

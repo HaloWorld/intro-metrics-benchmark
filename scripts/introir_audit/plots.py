@@ -49,11 +49,13 @@ def legacy(s):
     save(fig,'cached-change')
 def flips(s):
     v=s['pairs']['determinate'];n=s['n']
-    pairs=[('加 IR 独中',v['right'],GREEN),('直接读稿独中',v['left'],BLUE),('两组都命中',v['both'],'#52696c'),('两组都未命中',v['neither'],GRAY),('结果待定',n-v['n'],'#aa8050')]
-    fig,ax=plt.subplots(figsize=(7.5,3.05));fig.subplots_adjust(left=.21,right=.89,bottom=.15,top=.96);ax.set_facecolor('#fffefa')
+    pairs=[('加 IR 独中',v['right'],GREEN),('直接读稿独中',v['left'],BLUE),('两组都命中',v['both'],'#52696c'),('两组都未命中',v['neither'],GRAY),('结果待定',n-v['n'],'#aa8050'),
+           ('直读错误指控',s['methods']['B']['false_charge']['h'],BLUE),('加 IR 错误指控',s['methods']['C']['false_charge']['h'],GREEN)]
+    fig,ax=plt.subplots(figsize=(7.5,3.65));fig.subplots_adjust(left=.21,right=.89,bottom=.13,top=.96);ax.set_facecolor('#fffefa')
     for i,(lab,c,col) in enumerate(pairs):
         ax.barh(i,c,height=.53,color=col);ax.text(c+.028*max(n,1),i,f'{c} 篇',va='center',color=INK)
-    ax.set(ylim=(4.5,-.5),xlim=(0,max(n,1)*1.12),yticks=range(5),yticklabels=[a for a,_,_ in pairs])
+    ax.axhline(4.5,color='#bbc9c2',lw=1.1)
+    ax.set(ylim=(6.5,-.5),xlim=(0,max(n,1)*1.12),yticks=range(7),yticklabels=[a for a,_,_ in pairs])
     ax.tick_params(length=0);ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True,nbins=5));ax.grid(axis='x',color='#dce4df',lw=.6)
     [sp.set_visible(False) for sp in ax.spines.values()]
     save(fig,'new-flips')

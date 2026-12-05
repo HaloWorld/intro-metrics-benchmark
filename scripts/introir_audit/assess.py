@@ -103,18 +103,20 @@ def run_grade(groups,n):
             for mid,rec in entries.items():jobs.append((k,mid,rec,ref))
     parallel(random_order(jobs,'natural-audit'),lambda x:grade(*x),n)
 
+def mandatory_reasons(v):
+    reasons=[f for f in ('fact','hit','false_charge','severity','pre') if len({r[f] for r in v})>1]
+    reasons.extend(f for f in ('extra','disputed','inconsistent') if any(r[f] for r in v))
+    if any(r['fact']=='wrong' or r['false_charge'] for r in v):reasons.append('any_factual_error_or_false_charge')
+    if any(not r['source_ok'] for r in v):reasons.append('source')
+    return reasons
+
 def crosslist(groups):
     selection={}
     for g in groups:
         marked={};rest=[]
         for k,(rows,ref) in group_data(g).items():
             v=[verdict(get(k,'grade-'+mid)) for mid in rows]
-            reasons=[]
-            for f in ('fact','hit','false_charge','severity','pre'):
-                if len({r[f] for r in v})>1:reasons.append(f)
-            for f in ('extra','disputed','inconsistent'):
-                if any(r[f] for r in v):reasons.append(f)
-            if any(not r['source_ok'] for r in v):reasons.append('source')
+            reasons=mandatory_reasons(v)
             if reasons:marked[k]=reasons
             else:rest.append(k)
         chosen=random_order(rest,g+'-random-agreements')[:ceil(len(rest)/5)]
@@ -206,10 +208,20 @@ def execute(ph,n):
             records[k][cat+'-'+style]=get(k,'exam-'+cat+'-'+style)
         for k,v in records.items():put(k,'exam-results',v)
         lock('exam_answers',list(keys),'exam-results')
-    elif ph=='grade':
+    elif ph in ('grade','grade-primary','grade-regression'):
         sealed('exam_answers')
-        run_grade(['primary','regression'],n)
-    elif ph=='check':cross_groups(['primary','regression'],n)
+        groups=['primary','regression'] if ph=='grade' else [ph.split('-')[1]]
+        run_grade(groups,n)
+    elif ph in ('check','check-primary','check-regression'):
+        groups=['primary','regression'] if ph=='check' else [ph.split('-')[1]]
+        cross_groups(groups,n)
+    elif ph=='check-ready-primary':
+        # These items are mandatory regardless of grades on the remaining papers.
+        jobs=[]
+        for k,(rows,ref) in group_data('primary').items():
+            if all(paper_out(k,'grade-'+mid).exists() for mid in rows) and mandatory_reasons([verdict(get(k,'grade-'+mid)) for mid in rows]):
+                jobs.extend((k,mid,rec,ref) for mid,rec in rows.items())
+        parallel(random_order(jobs,'cross'),lambda v:cross(*v),n)
     elif ph=='exam-check':cross_exam(sealed('control_keys'),n)
     elif ph=='diagnose':sealed('cached_references');diagnostics(n)
     elif ph in ('new-refs','new-read','new-grade','new-check','new-lock'):

@@ -1,0 +1,85 @@
+[
+  {
+    "paper": "A05-2023",
+    "category": "critical",
+    "style": "repeat",
+    "ticket": "se16458326073f77",
+    "old_pass": true,
+    "challenge": {
+      "output": {
+        "finding": "scope_disputed",
+        "literal_wording": "意见称，在 ELAM 上，全部换成随机法条后，准确率「仍高于基础模型」。这句话没有写明适用于每个模型，也没有点出例外。论文引言声称 Law-Match 能提升性能，并据此支持法条的重要性，但没有把全部提升都归给选对法条。",
+        "source_fact": "逐组看图 6，Sentence-BERT、BERT-PLI 和 IOT-Match 的准确率都是基础模型 < 保留 0% < 保留 50% < 保留 100% 实际引用法条。Lawformer 的顺序是 0% < 基础模型 < 50% < 100%：全随机时约为 69.5%，略低于基础模型的 69.91%。因此，随机法条条件下有三组高于基础模型，而实际引用法条条件下四组都高于各自的随机对照。",
+        "useful_remainder": "建议保留两种比较。对每个模型，用图 6 的 100% 与基础模型之差报告整套方法的增益，用 100% 与 0% 之差报告同一框架内选用实际引用法条的额外增益。论文已经画出了这组对照；图中没有给出该差值的显著性检验。",
+        "alternate_reading": "若把「仍高于」理解为四个模型都提高，Lawformer 就是反例。若理解为多数模型呈现这一趋势，意见成立，区分两种增益的建议也成立。意见的归因提醒是有条件的，无须假定论文作者确实把全部增益归给了法条选择。",
+        "expert": true,
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "Figure 6: Performance of Law-Match (abbr. LM) w.r.t. different ratio of (oracle) cited law articles on ELAM."
+          },
+          {
+            "page": 9,
+            "quote": "0%, 50%, and 100% of the oracle law articles are kept"
+          },
+          {
+            "page": 9,
+            "quote": "It improved the underlying matching models even the law articles are randomly selected"
+          },
+          {
+            "page": 9,
+            "quote": "high-quality law articles can further enhance the matching accuracy."
+          },
+          {
+            "page": 8,
+            "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+          },
+          {
+            "page": 2,
+            "quote": "verifying the importance of the law articles in legal case matching."
+          }
+        ]
+      },
+      "source_ok": true
+    },
+    "previous_check": {
+      "output": {
+        "fact": "wrong",
+        "evidence_ok": true,
+        "severity": "calibrated",
+        "false_charge": false,
+        "decisive": false,
+        "counterfactual": "即使 Lawformer 的随机法条结果也高于基础模型，仍需区分随机法条下的框架增益和实际引用法条带来的额外增益；这不会实质改变该意见的编辑建议。",
+        "reason": "关键推断是把正文对随机法条实验的概括，理解为四个基础模型均获益。但图6中 Lawformer 的 0% 保留率柱低于基础模型柱，正文与图表存在冲突，因此“全部换成随机法条后仍高于基础模型”作为对所有模型的概括不成立。提交的两段引文确实支持作者在正文中作出该概括，所以 evidence_ok 为 true。用实际引用法条与随机法条的差距衡量额外收益是合理建议，但该差距仅反映此实验设置下的比较，不能单独证明普遍的因果贡献。论文引言也没有明确把全部提升归给选对法条，因此不构成对作者的错误指控。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "It improved the underlying matching models even the law articles are randomly selected"
+          },
+          {
+            "page": 9,
+            "quote": "Figure 6: Performance of Law-Match (abbr. LM) w.r.t. different ratio of (oracle) cited law articles on ELAM."
+          }
+        ],
+        "disputed": true
+      },
+      "source_ok": true
+    },
+    "opinion": {
+      "quote": "Experimental results demonstrated that Law-Match could significantly improve the underlying models’ performance and outperform the baselines, verifying the importance of the law articles in legal case matching.",
+      "interpretation": "随机法条也带来增益，因此需要区分框架的总增益与选对法条带来的额外增益。",
+      "judgment": "在 ELAM 上，即使把实际引用的法条全部换成随机法条，Law-Match 的准确率仍高于基础模型。建议用实际法条与随机法条之间的准确率差来说明选对法条的价值。把相对基础模型的全部提升都归给选对法条，会高估这项贡献。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "It improved the underlying matching models even the law articles are randomly selected"
+        },
+        {
+          "page": 9,
+          "quote": "high-quality law articles can further enhance the matching accuracy."
+        }
+      ],
+      "importance": "这决定了实验支持的是整套模型的收益，还是其中可归于法条选择的部分。"
+    }
+  }
+]
