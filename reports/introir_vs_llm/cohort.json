@@ -1,0 +1,2392 @@
+{
+  "baseline": "b403a2e0487e88a0c4a51157ac56b4b24e06da21",
+  "seed": "introir-paper-trial-v1",
+  "primary": [
+    "C09-2024",
+    "B05-2024",
+    "B02-2023",
+    "A08-2024",
+    "O10-2023",
+    "O07-2024",
+    "C06-2025",
+    "B04-2025",
+    "B01-2023",
+    "B03-2024",
+    "A09-2025",
+    "B05-2023",
+    "O08-2023",
+    "O10-2024",
+    "O07-2023",
+    "B06-2025",
+    "A04-2024",
+    "O01-2025",
+    "C03-2025",
+    "B09-2025",
+    "O05-2024",
+    "C08-2024",
+    "B10-2023",
+    "C06-2024",
+    "A04-2025",
+    "C01-2025",
+    "O03-2025",
+    "C09-2023",
+    "O05-2023",
+    "B08-2023",
+    "B06-2023",
+    "C04-2025",
+    "C03-2024",
+    "O09-2025",
+    "C05-2023",
+    "O06-2025",
+    "O03-2024",
+    "B09-2023",
+    "B05-2025",
+    "O06-2023"
+  ],
+  "regression": [
+    "O04-2024",
+    "C01-2024",
+    "A06-2024",
+    "C10-2025",
+    "O09-2024",
+    "O08-2024",
+    "A02-2025",
+    "O05-2025",
+    "C07-2023",
+    "A03-2023",
+    "B04-2023",
+    "C01-2023",
+    "C06-2023",
+    "B10-2025",
+    "A09-2023",
+    "B02-2025",
+    "A05-2023",
+    "C07-2024",
+    "O01-2024",
+    "A10-2025"
+  ],
+  "pilot": "A05-2024",
+  "roster": [
+    {
+      "id": "A01-2023",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2023,
+      "title": "Scoped Buffered Persistency Model for GPUs.",
+      "url": "https://akkamath.github.io/files/ASPLOS23_SBRP.pdf",
+      "version": "author_hosted_copy",
+      "pages": 14,
+      "pdf_sha256": "3dda1ba5a578b8403eb1cb5cb3a7c644622718ba081e042c8a9c9b6f1096a175",
+      "intro_sha256": "84998e41a4e9637b918d55cade2a3022587e4d56ded6db88862b29f681659fda",
+      "ir_sha256": null,
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A01-2024",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2024,
+      "title": "Static Generation of Efficient OpenMP Offload Data Mappings.",
+      "url": "https://arxiv.org/pdf/2406.13881",
+      "version": "author_preprint",
+      "pages": 12,
+      "pdf_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
+      "intro_sha256": "d3bf0a84489b0f0243643eede3d9616d553ee6cce815705d1d4eb33af3d21ec4",
+      "ir_sha256": null,
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A01-2025",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2025,
+      "title": "Uni-Render: A Unified Accelerator for Real-Time Rendering Across Diverse Neural Renderers.",
+      "url": "https://arxiv.org/pdf/2503.23644",
+      "version": "author_preprint",
+      "pages": 15,
+      "pdf_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+      "intro_sha256": "0c8165031431e4b3ed07e41fb6cb11373445ec2235fb67f99db5edd37f032eb3",
+      "ir_sha256": null,
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A02-2023",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2023,
+      "title": "DUNE: Improving Accuracy for Sketch-INT Network Measurement Systems.",
+      "url": "https://arxiv.org/pdf/2212.04816",
+      "version": "author_preprint",
+      "pages": 12,
+      "pdf_sha256": "8640e7303a72697d18db832c95f72853dc7bc650c618e794a5d35cd1c2b7429c",
+      "intro_sha256": "9712e36dc042543b5231f08d96b0f1c59f81dd22b3b51740bfba032a94aa5840",
+      "ir_sha256": "d00548192ffc6d1e39b78137f8742f0f56c3291a842f49ccf950b5628407ff2a",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A02-2024",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2024,
+      "title": "Parcae: Proactive, Liveput-Optimized DNN Training on Preemptible Instances.",
+      "url": "https://www.usenix.org/system/files/nsdi24-duan.pdf",
+      "version": "published",
+      "pages": 20,
+      "pdf_sha256": "87a1a901ee9a3fc7f56cd2f5149db7b7f65c85dda807f65aef7e9eb31e9c1f8b",
+      "intro_sha256": "1397c5c1735dbea0ceeb7842271dbdec18d3d0181f123ce682050d7eecb13c1e",
+      "ir_sha256": "08f60af29130199fb590b9a1d4492c63b78e2a9f845dbbacc8a9f7b60f220920",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A02-2025",
+      "group": "regression",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2025,
+      "title": "MegaScale-Infer: Efficient Mixture-of-Experts Model Serving with Disaggregated Expert Parallelism.",
+      "url": "https://chaojin0310.github.io/files/papers/SIGCOMM25-MegaScale-Infer.pdf",
+      "version": "author_hosted_copy",
+      "pages": 17,
+      "pdf_sha256": "210556a46abfc87dd6386f081ecce8d64e191bb05fb5d0d7ce87862d829e314e",
+      "intro_sha256": "9510e1bb54ce572f1735e881b75aaa2e1803f29b88684888718bf34d1cd75f76",
+      "ir_sha256": "e414b5ac1c56646b167b7cb6f10b4d27d91089616b2a53c8ee15bac5b1e940fb",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A03-2023",
+      "group": "regression",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2023,
+      "title": "Sneaky Spy Devices and Defective Detectors: The Ecosystem of Intimate Partner Surveillance with Covert Devices.",
+      "url": "https://www.usenix.org/system/files/usenixsecurity23-ceccio.pdf",
+      "version": "published",
+      "pages": 19,
+      "pdf_sha256": "f5a39e8f9d198e1b72dd9ddaddd8c951a349f988ce3e63e0ab6d84cfa691713d",
+      "intro_sha256": "0357e4840f3f06f7769bc4f7e991e64fd08b2e8664e90e3773455a69fe9eff0b",
+      "ir_sha256": "b1a74c478ed7e9c4692bbfe5aa739f285cf3b4383684f86f4b91b2a47a3153d9",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A03-2024",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2024,
+      "title": "On Sequential Functions and Fine-Grained Cryptography.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-68388-6_14.pdf",
+      "version": "published",
+      "pages": 36,
+      "pdf_sha256": "5c6b77deccee19744abe5e4a000d13bdafa851aba035ad19fc14b019e13ab94f",
+      "intro_sha256": "594a0986f12b228e77931b0a78102f7d759fcd6f3a585be8b715082f1c22714f",
+      "ir_sha256": "0476397a31ff8dcf74a4fed6ef68489cde744a356df1d3265029861f28418a6e",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A03-2025",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2025,
+      "title": "Halving Differential Additions on Kummer Lines.",
+      "url": "https://hal.science/hal-04724019v1/file/main.pdf",
+      "version": "author_preprint",
+      "pages": 28,
+      "pdf_sha256": "013770618dadbd442b83e9873bef6de84a99ff902fe818f24149e97d8c309a97",
+      "intro_sha256": "dc1b9f57376e5c50e226e927b4d4e0ff2257f4efe344b89d61b3ea1e6526cf6e",
+      "ir_sha256": "687e52619f81c2f69d59c52208872386bd3d5870819300e38ee13ccee2835a28",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": [
+        "stratified draw"
+      ]
+    },
+    {
+      "id": "A04-2023",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2023,
+      "title": "Scalable Program Clone Search through Spectral Analysis.",
+      "url": "https://arxiv.org/pdf/2210.13063",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "365d953e24bfb2638d2c3aa507aae7de08b81b7c514ddae69ac93ef9cd0dd25a",
+      "intro_sha256": "688ba2fe6e2d13b481c20514a6c66fdd0eb40350be59f2aae8d22a1fa1de4ee6",
+      "ir_sha256": "88fcc303e41c4322bb1ff49457c4523ac97ae528f88ec7e907bf3ceebd12dcde",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A04-2024",
+      "group": "primary",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2024,
+      "title": "PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU.",
+      "url": "https://arxiv.org/pdf/2312.12456",
+      "version": "author_preprint",
+      "pages": 17,
+      "pdf_sha256": "a527a2a55cf5752786a4936c20adcc06d63f0ed62c472542fb74d8e72c886e67",
+      "intro_sha256": "b49b063ef2191c5576030e98111833414d5bebc2017fceab2ba02a0aab92687a",
+      "ir_sha256": "ebb051a847ca55d6dd59a56ce60df74d742f4ff6954e5a5d6bd4c4b10002632a",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A04-2025",
+      "group": "primary",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2025,
+      "title": "Task-Based Tensor Computations on Modern GPUs.",
+      "url": "https://arxiv.org/pdf/2504.07004",
+      "version": "author_preprint",
+      "pages": 25,
+      "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+      "intro_sha256": "d305c7f5c7dc1ec39d825f5625d41bdb9cf026091b1a760f0edc4abbee7b5d19",
+      "ir_sha256": "ade888835d1e9d2d04f478838adaa2886d8485b1d2e10bd0b15eb74b47172ed1",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A05-2023",
+      "group": "regression",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2023,
+      "title": "Law Article-Enhanced Legal Case Matching: A Causal Learning Approach.",
+      "url": "https://arxiv.org/pdf/2210.11012",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "56135dc29ceffb8fd2b917d250e426797b08d97717f3f513c95a16c52f765174",
+      "intro_sha256": "0d508cfef5fe05d0ecbd92db45877544001bde1ca8bfe887ef1faf7b694b78e2",
+      "ir_sha256": "db890c2437a31bf7ee5be93d143d3e7e2ffbec6b0683be838996ad851bd04b49",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A05-2024",
+      "group": "pilot",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2024,
+      "title": "HYPPO: Using Equivalences to Optimize Pipelines in Exploratory Machine Learning.",
+      "url": "https://upcommons.upc.edu/bitstreams/ab9906b1-3da1-4b53-8d61-2d3c26dd2a01/download",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "934761b5377c6b0e62898d21babc54275399b09a80d6f04210e22c740199a7d1",
+      "intro_sha256": "ccc62fd976fa93e679b63d40f6b11f03d8e002a53fe03cea1f302285cd7ec7cf",
+      "ir_sha256": "5d0dd6663ebfc263de65928d8eeaf40dc70bdaf7ef14656328c814c6ef39a988",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A05-2025",
+      "group": "excluded",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2025,
+      "title": "Rewarding Graph Reasoning Process makes LLMs more Generalized Reasoners.",
+      "url": "https://arxiv.org/pdf/2503.00845",
+      "version": "author_preprint",
+      "pages": 19,
+      "pdf_sha256": "aad9ca9bb7c4d7452c7c420e67368933a6875480c2bcb94986f5b16e6c94a078",
+      "intro_sha256": "b636617526026f4e2edfa9b484b9bed704d9333372ca4249c35b4ca7efe4ea32",
+      "ir_sha256": "40eee40c938ad9208cbd3dcf4b1e8c497458d1d6d9b0fcb43aec13033da30de7",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A06-2023",
+      "group": "excluded",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2023,
+      "title": "From Algorithms to Connectivity and Back: Finding a Giant Component in Random k-SAT.",
+      "url": "https://arxiv.org/pdf/2207.02841",
+      "version": "author_preprint",
+      "pages": 41,
+      "pdf_sha256": "30f060389714f67f595c5e57e9c2c9f44c37ef725bafc507abd1d8d58301db14",
+      "intro_sha256": "165f4e2b4166de76113a0c3ade21c2fa219b75a40d626513ddba6382bf6e5399",
+      "ir_sha256": "de801b1b8c1d91200c4a1559fc656ea21bb23dfe1cca2cd0c1ede9709c6ee2ab",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A06-2024",
+      "group": "regression",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2024,
+      "title": "Fully Dynamic All-Pairs Shortest Paths: Likely Optimal Worst-Case Update Time.",
+      "url": "https://arxiv.org/pdf/2306.02662",
+      "version": "author_preprint",
+      "pages": 41,
+      "pdf_sha256": "d5bb51a08770e61cd08f8a07f5ca88218b372b9ef840f01995a7b5dab3908e7a",
+      "intro_sha256": "b5d9da18e21515dcb259fb75d4e774858c2f4c6e6b2e3345eba82c36cb1393ea",
+      "ir_sha256": "6174543d30b3b9162a06ad5cf81526d472e3129d478baf1042633de3aba920df",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A06-2025",
+      "group": "excluded",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2025,
+      "title": "Approximating Fixpoints of Approximated Functions.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-98679-6_9.pdf",
+      "version": "published",
+      "pages": 23,
+      "pdf_sha256": "16e178111bf8780a8c23a73ab2706a4bd772a4152957d2a03adebdb24f86c4dd",
+      "intro_sha256": "4a3cc52d403d71c485194ea35319b43229a962b4ec672e6471b98dcba7704f2c",
+      "ir_sha256": "8798e7fd659958365f553158337fab51eab9d040a36317aab7264f71855253a2",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": [
+        "stratified draw"
+      ]
+    },
+    {
+      "id": "A07-2023",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2023,
+      "title": "COFS: COntrollable Furniture layout Synthesis.",
+      "url": "https://arxiv.org/pdf/2205.14657",
+      "version": "author_preprint",
+      "pages": 25,
+      "pdf_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+      "intro_sha256": "d23017f3e751ae9895b5ef35e4a8b053ee7264f5b80be06d0e65d47c235b16e1",
+      "ir_sha256": null,
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A07-2024",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2024,
+      "title": "Exposure Completing for Temporally Consistent Neural High Dynamic Range Video Rendering.",
+      "url": "https://arxiv.org/pdf/2407.13309",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "95e88cbe49bedd39411be3e5c2bf9692a8cae4115857947da6c9b4ffe1484e1b",
+      "intro_sha256": "13bb00dfe912869f6477ef041dd520d1890aece95fdf93e33db310a0c98d097a",
+      "ir_sha256": "b12c19cef6a43760ff56f89b4e1a2f5f0adc5efcdcda1b271e0449c4a03284ac",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A07-2025",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2025,
+      "title": "Spatial Bar: Exploring Window Switching Techniques for Large Virtual Displays.",
+      "url": "https://arxiv.org/pdf/2501.11754",
+      "version": "author_preprint",
+      "pages": 9,
+      "pdf_sha256": "a880c5a7b7afa9aa0b93922cf90e71799d5bde26cf6eb138af2689fb13c79d55",
+      "intro_sha256": "701a54fcbfb57170ff202bf9369feda9944b4dbc184aed37eb6b5470f3d61072",
+      "ir_sha256": "c18ef022cbedf3e8d50294adc7b7da7e8bdbc15e8fad0d80ec7f2e2cd1cbc708",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A08-2023",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2023,
+      "title": "MixPHM: Redundancy-Aware Parameter-Efficient Tuning for Low-Resource Visual Question Answering.",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Jiang_MixPHM_Redundancy-Aware_Parameter-Efficient_Tuning_for_Low-Resource_Visual_Question_Answering_CVPR_2023_paper.pdf",
+      "version": "published",
+      "pages": 11,
+      "pdf_sha256": "b4cc71275c7e005620b9af3bdf3677190a85cfe3484d0962a01a123d4c1bd01f",
+      "intro_sha256": "3d8b647a6925de336c3f67194fc3c1754e4d6a2c3cf17b4818b1779635e808d9",
+      "ir_sha256": null,
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A08-2024",
+      "group": "primary",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2024,
+      "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+      "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+      "version": "published",
+      "pages": 13,
+      "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+      "intro_sha256": "fc5c3dc587ab4c3c7e65e91e3ec2239952174ab05c9f13a34f71bd91e0dd1d25",
+      "ir_sha256": "4d9df61514d514c9677840e8351f0bc299dc670542dcc0f3d27686f3252f06c7",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A08-2025",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2025,
+      "title": "SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction.",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/8d8cd154b01f5eb9ba3c2f2aad9b730a-Paper-Conference.pdf",
+      "version": "published",
+      "pages": 26,
+      "pdf_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
+      "intro_sha256": "75c3bde0e72bd870b4fe48921ab93caf583a46c90a65de00637bb7704a527d52",
+      "ir_sha256": null,
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "A09-2023",
+      "group": "regression",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2023,
+      "title": "STAR: Smartphone-analogous Typing in Augmented Reality.",
+      "url": "https://arxiv.org/pdf/2511.21143",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "7d7289fa145b7ac08c50c165efa4e2ce2298143bab42f6846d0474d80d7254e7",
+      "intro_sha256": "736970c9300ef8b4e1753577697c0560b0776a6afcf6e5f13748768ac3016a10",
+      "ir_sha256": "64db0613e595381a636b47eb45fa0a69ab764cb9247c0d7ad0817e706aee1f19",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A09-2024",
+      "group": "excluded",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2024,
+      "title": "Articulation Work and Tinkering for Fairness in Machine Learning.",
+      "url": "https://arxiv.org/pdf/2407.16496",
+      "version": "author_preprint",
+      "pages": 23,
+      "pdf_sha256": "73a9fc54ecae5466356e651f9183483ef501ef720454c23497acd75c4b319c22",
+      "intro_sha256": "584d1604bdd0dd582727682f485044df6ff6866886e389c2024f56b8b958f983",
+      "ir_sha256": "c8236a70e50d76d7a02c854111b7b910472dac6d6e6def6b309a30674542b493",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A09-2025",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2025,
+      "title": "The Datafication of Care in Public Homelessness Services.",
+      "url": "https://arxiv.org/pdf/2502.09043",
+      "version": "author_preprint",
+      "pages": 16,
+      "pdf_sha256": "d32d59b48549289b17a3d638fef0c576e841a8a4ab657f133cca88e5930de0d6",
+      "intro_sha256": "443bce66f9f3f2b0d2250df3b268516ea44a5f845b2383e5a06e45005469ca9a",
+      "ir_sha256": "443560b9d21e7047252bdffd6768ed1c8ee9333e2602e4dfd1247c9430b9d58e",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "A10-2023",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2023,
+      "title": "Progressive Neural Compression for Adaptive Image Offloading Under Timing Constraints.",
+      "url": "https://arxiv.org/pdf/2310.05306",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "0b55a9a427eb59d3624b00b2784c646c472295ed929ef6cc26b71e7e6d2a01f2",
+      "intro_sha256": "8dba0551090b035a05db66c284885c5cb581372e14506ae27923b2f4fbe7db35",
+      "ir_sha256": "866b2f877f33e4a0b7a7b3ca7fbcfc5f4f12cb892ede914de36da57d10fa705e",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A10-2024",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2024,
+      "title": "LARA: A Light and Anti-overfitting Retraining Approach for Unsupervised Time Series Anomaly Detection.",
+      "url": "https://arxiv.org/pdf/2310.05668",
+      "version": "author_preprint",
+      "pages": 12,
+      "pdf_sha256": "b8beeaf207de5b6f97b85efb956a0d58db969f2dec8f432976797e55f02ddd92",
+      "intro_sha256": "d3e10f8e029530d6363ff4cb16bb77ee92e526ce329e2e5e839168b80b7ef951",
+      "ir_sha256": "48224f0d84b8c4296c6c0a5142c6033eccc86c1d3c21a8bca6ba9ba29efa995c",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "A10-2025",
+      "group": "regression",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2025,
+      "title": "Understand What LLM Needs: Dual Preference Alignment for Retrieval-Augmented Generation.",
+      "url": "https://arxiv.org/pdf/2406.18676",
+      "version": "author_preprint",
+      "pages": 37,
+      "pdf_sha256": "177249673817c704ab09f70a22ca3abe823dba0db123e206e858752cf2ad351a",
+      "intro_sha256": "090d705dea8e486c3be150cf98cdfa2b5d5c3b461d70d8d5e47cda9df70f8b7e",
+      "ir_sha256": "024c42f95fb1f70751674dbe0151dc052a36c4b882aa299b3b92534cb5bd23d9",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B01-2023",
+      "group": "primary",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2023,
+      "title": "ISC-FLAT: On the Conflict Between Control Flow Attestation and Real-Time Operations.",
+      "url": "https://arxiv.org/pdf/2303.03561",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "d336affa2e68054a5bec469711da6ae4531c940d3c533ce67083fb50e1ce8176",
+      "intro_sha256": "9c344876c1f2a8275e3856462744306f280ceaac053640ce7bd3daa9a09520a1",
+      "ir_sha256": "e4db12953074d2e93364cb9f9b456ca526274a79fd2c9fc6d450b1848b98bb9e",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B01-2024",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2024,
+      "title": "A Nearly Quadratic Improvement for Memory Reallocation.",
+      "url": "https://arxiv.org/pdf/2405.12152",
+      "version": "author_preprint",
+      "pages": 15,
+      "pdf_sha256": "73b7ac7d90d1a3f675771c50827a5be6c3252712719246f71c56cfa9c764aa7a",
+      "intro_sha256": "a9ac810b260324adc68b18ccbec9403e7efa4a38acf8f7eb15b02441c51173a0",
+      "ir_sha256": "e082359a68a141287522d8963106e583430f42833f5bc206a230b4087ba0ee6c",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B01-2025",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2025,
+      "title": "A Fully Hardware Implemented Accelerator Design in ReRAM Analog Computing without ADCs.",
+      "url": "https://arxiv.org/pdf/2412.19869",
+      "version": "author_preprint",
+      "pages": 5,
+      "pdf_sha256": "d1d66dad338ae5aff83456788cea9d5d7bcf27c24e35c9e6736e3ce311ae4420",
+      "intro_sha256": "37c3d37a5eb5fe660950d23d90416993ef65b214da19a6209c6f8091e02b1a81",
+      "ir_sha256": "b8f09eee1c89250475c4d7f33fbe5d9b53fbcbf5086d309e9a086a1bd9e9f197",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B02-2023",
+      "group": "primary",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2023,
+      "title": "Evolving Bots: The New Generation of Comment Bots and their Underlying Scam Campaigns in YouTube.",
+      "url": "https://seunghona.github.io/pdfs/IMC_youtube.pdf",
+      "version": "author_hosted_copy",
+      "pages": 16,
+      "pdf_sha256": "4528d8de9e7bf7d00dcfe04856681d5d3838388b4624192b43ba577b969133d5",
+      "intro_sha256": "12bf75e62390054a060e4b08a3f221eab97c764146e4aef0196210902ce0b4e4",
+      "ir_sha256": "b6cf6984d7b20bfd55146cb17b811fe44e4b971b1105e657022672a93ca9684f",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B02-2024",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2024,
+      "title": "TADAR: Thermal Array-based Detection and Ranging for Privacy-Preserving Human Sensing.",
+      "url": "https://arxiv.org/pdf/2409.17742",
+      "version": "author_preprint",
+      "pages": 11,
+      "pdf_sha256": "94a17c900bbf81c1cffa86036a1e924511321a6585c1dfd4920ac79cd040155c",
+      "intro_sha256": "73bf4ed65a42abf5b1ef8e33931fd85e281e892fae8f897eee18314202d9389f",
+      "ir_sha256": "acb102dc76041b3930ac015c995eb4afdd816c848b99d64818c3d50f620d5ad0",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B02-2025",
+      "group": "regression",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2025,
+      "title": "INTA: Intent-Based Translation for Network Configuration with LLM Agents.",
+      "url": "https://arxiv.org/pdf/2501.08760",
+      "version": "author_preprint",
+      "pages": 16,
+      "pdf_sha256": "cbbdf8388e2e2ee90ed6e860182c26229e6205e7b12aae5450dc6c0294462bd0",
+      "intro_sha256": "e871c5c22f16891df352602b7f7975e82d5da5f1aabe1b69ada2c09219f84024",
+      "ir_sha256": "d1b5b4e0e4b60e7d3302fd618ed3dddc4cddb6776325b6de34ebd35a00e1942b",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B03-2023",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2023,
+      "title": "FLARE: Fingerprinting Deep Reinforcement Learning Agents using Universal Adversarial Masks.",
+      "url": "https://arxiv.org/pdf/2307.14751",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "b3429dc2451af14394b81dbb568da0c534ce36579fc4306a8fc34c404543ed2a",
+      "intro_sha256": "5601e4ad8135df19b3a8224c836124b25f917230f533aa8cc1d841b745912439",
+      "ir_sha256": "7a6821e29a95aff4da3c8ff12003c203ab79fbe12662c2c35521bc5a00538771",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B03-2024",
+      "group": "primary",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2024,
+      "title": "Extending C2 Traffic Detection Methodologies: From TLS 1.2 to TLS 1.3-enabled Malware.",
+      "url": "https://repositorio.inesctec.pt/server/api/core/bitstreams/d4d2130a-3bba-4a0a-94d6-510422c80c27/content",
+      "version": "author_preprint",
+      "pages": 16,
+      "pdf_sha256": "e07452f68393f7775718c0316b20bbe40952de933391683458bf9190a762cd3c",
+      "intro_sha256": "45041acd0c8481129159bc9d827a13790251bfa80e336ad7e0503300833cad32",
+      "ir_sha256": "59d436507e9cdf181b753f9d827ce40f66ab432ca66d3d04870f160bb22a6f40",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B03-2025",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2025,
+      "title": "Atomic Transfer Graphs: Secure-by-Design Protocols for Heterogeneous Blockchain Ecosystems.",
+      "url": "https://arxiv.org/pdf/2501.17786",
+      "version": "author_preprint",
+      "pages": 53,
+      "pdf_sha256": "633f6d0ced0d0c3c07d96d8a28418ba39c9ca33efaf46f1352c6f09d6437d184",
+      "intro_sha256": "7d04443a991aa6dab457adffce2d5db0c374bec4f5c6cbd3562c13913cde805d",
+      "ir_sha256": "7c4a99f43fef167ed517f2101a658ffe38988bbf6bd573ed2481e217d092016d",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B04-2023",
+      "group": "regression",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2023,
+      "title": "Basalt: A Rock-Solid Byzantine-Tolerant Peer Sampling for Very Large Decentralized Networks.",
+      "url": "https://inria.hal.science/hal-04394966/document",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "92d73beee5c4729af5718ba35175074ab0a2323b935e8db02bb841360c1587a0",
+      "intro_sha256": "39f6928c3568b5f17fe9d0d19669e502719518b1f7a9ded3037ab4ffe9c6a1d5",
+      "ir_sha256": "1eec4dd8b16dc43f1a97142f88c9ae5d2ba738cf6a2554d8ae629b694cdb9560",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B04-2024",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2024,
+      "title": "Quantitative Static Timing Analysis.",
+      "url": "https://hal.science/hal-04669723/document",
+      "version": "author_preprint",
+      "pages": 33,
+      "pdf_sha256": "157d041c53259051d8ab70afd7479e2f001b5fadecf6fc3754a098c5c80d3bd0",
+      "intro_sha256": "7489ce74ffec1dfd2cd883f67d07dc239ef74b62863e315a5252a4bf9935790a",
+      "ir_sha256": "0c815aeda830c6378f2b0d45ed96fece535ef30becc3f6b9a9b19cf504909fd6",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B04-2025",
+      "group": "primary",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2025,
+      "title": "A Taxonomy of Inefficiencies in LLM-Generated Python Code.",
+      "url": "https://arxiv.org/pdf/2503.06327",
+      "version": "author_preprint",
+      "pages": 12,
+      "pdf_sha256": "dbca4dbc1a00aa3c81d32dc408ec2263aacb573e01bf26708a6e79649f5fecb5",
+      "intro_sha256": "c77060dd0daa175da40ea36b1ff8ea0c9a3557d299e4db8281a1f0afd4b911a7",
+      "ir_sha256": "a03b8768572d42ce5de31c8eded5f0688a43fdb8d7cb40d2eee330804ad011c4",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B05-2023",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2023,
+      "title": "Learning to Select the Relevant History Turns in Conversational Question Answering.",
+      "url": "https://arxiv.org/pdf/2308.02294",
+      "version": "author_preprint",
+      "pages": 15,
+      "pdf_sha256": "7cbb1b73694c62dda3c3bf75232706bc3e212358415ac5176b7ea4c947bd5643",
+      "intro_sha256": "6cf399973b31227ad68a26a1d5de6b2d8b7a2d20fdbef9c929b9886d91a3ebcb",
+      "ir_sha256": "25240bc818698362282e6b95bcdd8c26e7fbf28ecfd46709267f176f3acfc9e9",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B05-2024",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2024,
+      "title": "Normalizing Self-Supervised Learning for Provably Reliable Change Point Detection.",
+      "url": "https://arxiv.org/pdf/2410.13637",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "d90a69bc4dba58e016d8bebc56c8b49eb04b3f79f13b6f795ade5c6b4fcd334a",
+      "intro_sha256": "b0a7165bc9727223f173f32ffeb77e9335879786e1bddc16f34d4a1fafb59228",
+      "ir_sha256": "3e1ccaaa78b2e2d45f759c5cf8999cc80217d37cc2c4456c9bc580ea6ea30b31",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B05-2025",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2025,
+      "title": "Queries with External Predicates.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol328-icdt2025/LIPIcs.ICDT.2025.22/LIPIcs.ICDT.2025.22.pdf",
+      "version": "published",
+      "pages": 20,
+      "pdf_sha256": "badf8a8c8e5bbcfa68ce002987dea7eff956216e393f5d25c77acbeda4962a80",
+      "intro_sha256": "188abeb55001d153d5df9e2733309f5bef8d1171f73485ef56a6cf812646eeb5",
+      "ir_sha256": "6c7f1397b1789d6920062ed4a9dd6cd1dd62f2cc12c16b528e735be2eb5a91eb",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B06-2023",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2023,
+      "title": "On Higher Dimensional Point Sets in General Position.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol258-socg2023/LIPIcs.SoCG.2023.59/LIPIcs.SoCG.2023.59.pdf",
+      "version": "published",
+      "pages": 13,
+      "pdf_sha256": "3b469b0d87f759cbee3008c4168d0970fc55697aea4c10fe23c1c947c59f0e97",
+      "intro_sha256": "400a461373e8826040b96bdfd9b2b56bfaed7458c38a93993f92bba16a302e3c",
+      "ir_sha256": "3d8389abb207e0f942bf286e6b6ac67e6f8f58af1dd920572458cb743a6f819c",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B06-2024",
+      "group": "excluded",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2024,
+      "title": "The Complexity of Strong Conflict-Free Vertex-Connection k-colorability.",
+      "url": "https://arxiv.org/pdf/2408.05865",
+      "version": "author_preprint",
+      "pages": 18,
+      "pdf_sha256": "d767e55825d68a466357846defa91c267de842d921998d7eb04c0e59c384b5a6",
+      "intro_sha256": "2a97716f76aaea5cc7c3532952024d57d977f96d0895b1c3251d71eab1fbb157",
+      "ir_sha256": "d4d0a487a6c7b3d91d8f2d4d4172ae8982294691927607b2b39d6579aba8eea2",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B06-2025",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2025,
+      "title": "Term Ordering Diagrams.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-99984-0_29.pdf",
+      "version": "published",
+      "pages": 18,
+      "pdf_sha256": "cddb0e40e5a48f436212c110b1d7f6dd40930beb8ef78b203e8495c08328fac4",
+      "intro_sha256": "c3e1f8e1b94b8b20ba982a1601c051a357246b2fb01d539b8dc4794ecfa9409e",
+      "ir_sha256": "783df29d12bfeb28d972082ac1760f172daf0a33f721f2e1ad4e3222951d5f2f",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B07-2023",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2023,
+      "title": "A Microfacet Model for Specular Fluorescent Surfaces and Fluorescent Volume Rendering using Quantum Dots.",
+      "url": "https://diglib.eg.org/bitstream/handle/10.2312/sr20231121/011-023.pdf",
+      "version": "published",
+      "pages": 13,
+      "pdf_sha256": "6e915c9cfe83f1fe65c7d2d129bfdae9bb3ba542d71e452d517a4d2f0184f4bd",
+      "intro_sha256": "db96ddca112ab8dd3d1d69387b5d73c5b1eb6d54b6f48b1bdf33a2924a7a1c7e",
+      "ir_sha256": "c29797b62466a29bf9a116bec4e23de7a775a93dd15b6f36257c9dce4c1556cf",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B07-2024",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2024,
+      "title": "Anchor-aware Deep Metric Learning for Audio-visual Retrieval.",
+      "url": "https://arxiv.org/pdf/2404.13789",
+      "version": "author_preprint",
+      "pages": 9,
+      "pdf_sha256": "5d5b32fd0d4319c179f60bee57bcb5189c78688b94191eeb0ce99d7594e3b786",
+      "intro_sha256": "2adf0e44edec809d8fbf891092b017028fb4e97e3249c192f1555b488aa25724",
+      "ir_sha256": null,
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "B07-2025",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2025,
+      "title": "Long-Term Experiences from Working with Extended Reality in the Wild.",
+      "url": "https://arxiv.org/pdf/2509.05067",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "042dcacd5c0695012cccbddeb2d73765ae6948311be24535b181109d64567345",
+      "intro_sha256": "85dcdf93298fbcf9fbf8002ed573c23e5c0a6a993fd69f46dfb04fcf12236269",
+      "ir_sha256": "ffca76914c58f043ddb986367f9610e79e15a21af9c022955224e7bdffa5a2cf",
+      "history": [
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B08-2023",
+      "group": "primary",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2023,
+      "title": "Leximin Approximation: From Single-Objective to Multi-Objective.",
+      "url": "https://arxiv.org/pdf/2303.12506",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "9a558b002b747ae2661fd215df884eddd0313e37d1dd571033ee258c6a7b65b6",
+      "intro_sha256": "19d49984b7a1013aaf756aecf9377c78d00a329263eea7694decea7357b1f5b1",
+      "ir_sha256": "b76e4e3024e0a3a12603fd2529ce699a9a6f26f78564e2f1d9eb0354d2692d32",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B08-2024",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2024,
+      "title": "Put Myself in Your Shoes: Lifting the Egocentric Perspective from Exocentric Videos.",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/05558.pdf",
+      "version": "published",
+      "pages": 19,
+      "pdf_sha256": "64b52d0ceebae4d15c63ca810015e85058ca74cf1074751c172a8c9bcc565c64",
+      "intro_sha256": "718b0130278796b80847bf585e68c61f0f9653f63296f758200a63b49d62c1a4",
+      "ir_sha256": null,
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "no matching Stage 4 factor row/IR"
+      ]
+    },
+    {
+      "id": "B08-2025",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2025,
+      "title": "Distributionally and Adversarially Robust Logistic Regression via Intersecting Wasserstein Balls.",
+      "url": "https://raw.githubusercontent.com/mlresearch/v286/main/assets/selvi25a/selvi25a.pdf",
+      "version": "published",
+      "pages": 34,
+      "pdf_sha256": "a772291b0bb5e399dd35735439ef7223894fdddd419bcd36ee9d2ab49ce904a6",
+      "intro_sha256": "60654250ce99d44330d608fd856cb2844ecbe4bd69043a8e53301fcec3987039",
+      "ir_sha256": "d99382846cb4f841948ff11baf438bbd0b1f047c51bbb076c144c5e4e2283fc4",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B09-2023",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2023,
+      "title": "Modeling for Analysis and Design in Regulated Artifacts Ecologies (MADRAE): a Case for Cooperative Practices in Telemedicine.",
+      "url": "http://dl.eusset.eu/bitstreams/3a99c20e-048a-44e1-afea-fcab05f6c258/download",
+      "version": "published",
+      "pages": 22,
+      "pdf_sha256": "2c8f3e87837566c36bbfded21529fb11499811e0d94b05bf55adfd6016d4ad99",
+      "intro_sha256": "f716147c0586c47d58b0a6f31d3668952705c93ab0d24ca3e088ef5e0afa9ea7",
+      "ir_sha256": "071b740a85f2d9e4f1b1d8495850a3eba9ae301c80762a6091969d4adf47327e",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B09-2024",
+      "group": "excluded",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2024,
+      "title": "Jamplate: Exploring LLM-Enhanced Templates for Idea Reflection.",
+      "url": "https://tonexu.com/assets/pdf/jamplate.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 15,
+      "pdf_sha256": "6ca645f47b9835996aec5790a3551f4b3e5a066efb96a55a513b3e6dd5c289ca",
+      "intro_sha256": "346e736afdc214cf1b0f8424f9c05f9bf17744c3611d40ea9c456be1d6183dcf",
+      "ir_sha256": "09bda8c7dfb88028044559e70c094a47103a75308580cd068b171f3bbbe7ffd5",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B09-2025",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2025,
+      "title": "Practical Datasets for Analyzing LLM Corpora Derived from Common Crawl.",
+      "url": "https://ojs.aaai.org/index.php/ICWSM/article/download/35948/38102",
+      "version": "published",
+      "pages": 11,
+      "pdf_sha256": "3f7996574bddf9caf9ab228fb9e4a69b6221f187f5a0ec08d3934573da7e4740",
+      "intro_sha256": "bca83340d106063856957b25cf85ee589dbbf63cbab62675e0e683a1ab3f8ad6",
+      "ir_sha256": "bae32a7dd17ad7c23b382395f9966520d934d0fbbfe51be610308ffa3d1f1cfa",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B10-2023",
+      "group": "primary",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2023,
+      "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+      "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+      "version": "published",
+      "pages": 11,
+      "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+      "intro_sha256": "03e0a4b8bb8a3e64e11d5a7e483e7b83332f5a345dcb13ac4371e7c55362693d",
+      "ir_sha256": "3b1d3907071596f5aa8eb2bca1cb7f6b33d9ccfd3dbd4d0d97827302bbcebeed",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "B10-2024",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2024,
+      "title": "MiRGraph: A hybrid deep learning approach to identify microRNA-target interactions by integrating heterogeneous regulatory network and genomic sequences.",
+      "url": "https://www.biorxiv.org/content/biorxiv/early/2024/10/02/2023.11.04.565620.full.pdf",
+      "version": "author_preprint",
+      "pages": 8,
+      "pdf_sha256": "fb01830e1dcf4abcd23ebf6fd2500c09e45666a75dbce9d75db150f7e1ba97e5",
+      "intro_sha256": "cc89f5c89c0dc10fed97d2375ece92122ab7ceb22be8dcd571446b3ac47f9283",
+      "ir_sha256": "551142511e96793c9ccf9a9978322215f9726ca7acdc15fb18678112f14bcdcc",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "B10-2025",
+      "group": "regression",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2025,
+      "title": "Sequence-Based TCR-Peptide Representations Using Cross-Epitope Contrastive Fine-Tuning of Protein Language Models.",
+      "url": "https://www.biorxiv.org/content/biorxiv/early/2024/10/29/2024.10.25.619698.full.pdf",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "c256563f48115118b084f91079067c8016a312bd7c0d0775327299b54cce386f",
+      "intro_sha256": "15712c46490219074f3682294c46ec650694d922a5aea7da0b62feacc9004b8d",
+      "ir_sha256": "641ab5570c8a360a644f5230746410676a13c8afb1ef02b8afc60ba60809ad78",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C01-2023",
+      "group": "regression",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2023,
+      "title": "MiCRO: Near-Zero Cost Gradient Sparsification for Scaling and Accelerating Distributed DNN Training.",
+      "url": "https://arxiv.org/pdf/2310.00967",
+      "version": "author_or_institutional_copy",
+      "pages": 10,
+      "pdf_sha256": "7fb5fb4e4700147838b21bc6a0e5a0567959912ed55f38fa31705dac97dd4862",
+      "intro_sha256": "48915f4b9cb462b02de14c70c9216430bd0de494e621ab7f115e38ef8987251e",
+      "ir_sha256": "67d34c9a881701ec4ce877ad28ef02c331659661c14f2153074d17135fd783d0",
+      "history": [
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C01-2024",
+      "group": "regression",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2024,
+      "title": "All You Need is Unary: End-to-End Unary Bit-stream Processing in Hyperdimensional Computing.",
+      "url": "https://prefer-nsf.org/pdf/ISLPED-2024.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 6,
+      "pdf_sha256": "b9e88d115c1ebe6a10f53968a8d4f806e0f3440259f9c2541db3214315e701ed",
+      "intro_sha256": "5a69e6419c08baa52c93ac37d912f3d90b06744c637039e3364f2d55579e541c",
+      "ir_sha256": "f0e078ea9e6b5b6127987a30a6f53cd41790c7a279e798e16cca9c1ee103e84f",
+      "history": [
+        "known_parser_repair",
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C01-2025",
+      "group": "primary",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2025,
+      "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+      "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+      "version": "published",
+      "pages": 9,
+      "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+      "intro_sha256": "9df4281cc6bf573fcbf97744f4a0f77018c45256468bbaa12fe6e04217a57228",
+      "ir_sha256": "cc01a22b9ac46fcd4ff51a1e46e45cc003940186d7c6866b95d9bd7cd3fd9785",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C02-2023",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2023,
+      "title": "LNMesh: Who Said You need Internet to send Bitcoin? Offline Lightning Network Payments using Community Wireless Mesh Networks.",
+      "url": "https://arxiv.org/pdf/2304.14559",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "c73beb0cd9e5d411cc3982e0bb3bc0b15d4441709a7b595d7d0cd436496b009d",
+      "intro_sha256": "600390f0a7c10a348cf8e0d8f4cfd67182b908fd1de1244e3b2be18fa0c68408",
+      "ir_sha256": "536b87d4d1f5da5e4707f2b90ae616dd001b549596cb4e801ddddbd2f9c76c70",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C02-2024",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2024,
+      "title": "An Edge/Cloud Continuum with Wearable Kinetic Energy Harvesting IoT Devices in Remote Areas.",
+      "url": "https://zenodo.org/records/14381915/files/a155-dizdarevic%20stamped-e_20240530173622.pdf",
+      "version": "author_preprint",
+      "pages": 6,
+      "pdf_sha256": "4ebb0bc89c5f753adcc649796224ae6585a8b3e0da6b3835f109edf5080a0937",
+      "intro_sha256": "ba2151cc9c2aa11063f5474eebba72d9f37bf0673aa6b55427fd8b9a065760c3",
+      "ir_sha256": "a68879a362079a68a38b2ac701100da25b949773a7955927a6c9768324b9ff08",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C02-2025",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2025,
+      "title": "Performance of LoRaWAN CSMA in Dense LoRa Networks.",
+      "url": "https://hal.science/hal-05411772/document",
+      "version": "author_preprint",
+      "pages": 23,
+      "pdf_sha256": "9ad5afa6fb4cab0e93aaab468c2c26f90e6e6480a2148e5c642940ab1ba18396",
+      "intro_sha256": "078b1e478bfcc30a6050546e3d23030eb92788926acedb067aae53f7cf602407",
+      "ir_sha256": "79230585143ca8070a570a9d2acb97d0ec90c13729e0a525a2060217698f6c69",
+      "history": [
+        "known_parser_repair"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C03-2023",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2023,
+      "title": "CloudShield: Real-time Anomaly Detection in the Cloud.",
+      "url": "https://arxiv.org/pdf/2108.08977",
+      "version": "author_preprint",
+      "pages": 16,
+      "pdf_sha256": "7d58aec93faa0dc197c00004eb21d070b127ebe2239b25628fec2e5463400b71",
+      "intro_sha256": "d1b8d6f326a3037e8112a0253a526b61d526c865997db1bd875b72fb888de1ca",
+      "ir_sha256": "e62c88c402f262900d4ea4b1b627354d1a208c8c06645f7c8f1a3a429548ca8c",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": [
+        "stratified draw"
+      ]
+    },
+    {
+      "id": "C03-2024",
+      "group": "primary",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2024,
+      "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+      "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 24,
+      "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+      "intro_sha256": "a941c29e106a43929739064761c00f4f6e417f6b9c0305d27bba9b2593c960c2",
+      "ir_sha256": "b5e007dc047157258e5e3cb7f7091905bbb1d98f9e84288d46ae3b821d1aff7e",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C03-2025",
+      "group": "primary",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2025,
+      "title": "PrivTru: A Privacy-by-Design Data Trustee Minimizing Information Leakage.",
+      "url": "https://arxiv.org/pdf/2506.06124",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "cb00c426be091430655957f30ee2edf53c7e9864c61cd6efdc8d770c92fe7a65",
+      "intro_sha256": "7f1b53461e1b8a5bfd308a5a5929d8490a05924b0498d4ab96e99f6dc2ef12e1",
+      "ir_sha256": "8ada4e20e502c1fb6e15871517109142cfa4f08ff9a14b9a3e672b080be552dc",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C04-2023",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2023,
+      "title": "Heap Fuzzing: Automatic Garbage Collection Testing with Expert-Guided Random Events.",
+      "url": "https://inria.hal.science/hal-03962007v1/document",
+      "version": "author_preprint",
+      "pages": 11,
+      "pdf_sha256": "e3e03fd1aaa33e78f298343f31fc5ef63b82bdf52954710eff2f0b7ad6b37fc6",
+      "intro_sha256": "e26b335eb549d3c8d4d0688f8478c4880dc6368bf2fc3e4ddd47ecf7a9f440fc",
+      "ir_sha256": "ca69233d3b04d8bdec1b6f47001d82ba700e492f8046ff7c622608d383930539",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C04-2024",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2024,
+      "title": "Tuning Trains Speed in Railway Scheduling.",
+      "url": "https://arxiv.org/pdf/2412.04730",
+      "version": "author_preprint",
+      "pages": 15,
+      "pdf_sha256": "5fd68b7fa96d16422f26da626fdfcdb30375714462a9820836f158812ebd27d3",
+      "intro_sha256": "5686d31dc0681830a4070f8e0ccdc172cc23ade0dca05020e8c410690a32f8fd",
+      "ir_sha256": "43daf36b21aecae5d98c95b3bce17413d332c6aed4eeb37a617494394e27a05d",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C04-2025",
+      "group": "primary",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2025,
+      "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+      "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+      "version": "author_preprint",
+      "pages": 12,
+      "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+      "intro_sha256": "c2fabf0bd539093378127dfed37a5f1dc5dfb67c6dd5f5595cd545db80acdf9e",
+      "ir_sha256": "6c0817a7142222e9377ebf8445ea734cbc2f68896ab26230bac1eb629bcf6fcd",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C05-2023",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2023,
+      "title": "A System of Monitoring and Analyzing Human Indoor Mobility and Air Quality.",
+      "url": "https://arxiv.org/pdf/2306.11773",
+      "version": "author_preprint",
+      "pages": 7,
+      "pdf_sha256": "34e5f8a77cb33718ee816226ab4e0a0645186026fd5812bd1046b55e030fe5c8",
+      "intro_sha256": "3099b49fb2e5181631333c8305b8f5eab39a615614046ed1cc51fd0d9d72df02",
+      "ir_sha256": "e86c844db094e4d31552c7abd82ab8e36239f7dc83048d1207ec45ffc6242aca",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C05-2024",
+      "group": "excluded",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2024,
+      "title": "LaQuE: Enabling Entity Search at Scale.",
+      "url": "https://ls3.rnet.torontomu.ca/wp-content/uploads/2024/01/ECIR_2024__LaQue_Arabzadeh.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 16,
+      "pdf_sha256": "58ec8890b61a1b188996071d9bb4b3dc17b4b5d0418766e991bd1d64fa591e24",
+      "intro_sha256": "19f72a1f8ec374a2a09c557fd014f01923b5cbaff229f8b722262e77f2bd3af9",
+      "ir_sha256": "5ad9b34e2061dfea84365e892814bbb75057cc0048a1cd7c1fed67f13c6dfe85",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C05-2025",
+      "group": "excluded",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2025,
+      "title": "Predicting the Road Ahead: A Knowledge Graph Based Foundation Model for Scene Understanding in Autonomous Driving.",
+      "url": "https://arxiv.org/pdf/2503.18730",
+      "version": "author_preprint",
+      "pages": 18,
+      "pdf_sha256": "47223cf99b6e2b324f141bb219c40a79ac5157a2a2c2230265ad05aeabc08a87",
+      "intro_sha256": "c6ba8b2fe45f5d57acd19eccc4fca017cf5468daf79e5357d0c3d53c253d8a35",
+      "ir_sha256": "44f47f562f8b213b78cd987a3df70aa33eb8d40cdb50e51dc371ad14b333962d",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C06-2023",
+      "group": "regression",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2023,
+      "title": "The Polyhedral Geometry of Truthful Auctions.",
+      "url": "https://arxiv.org/pdf/2211.01907",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "7152ba869ae661500f2f03fc0cb43cd7170edae7fdb7c2e6ba7d4e21dd34a567",
+      "intro_sha256": "77c8c28d68ce7243986706c1c881c4b88d887ef0ac288312323e06cbdba136f9",
+      "ir_sha256": "2bae64ec552e2ec7cbc1a12e3861d1c9baa9fd2b15253ed185581027472bd04a",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C06-2024",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2024,
+      "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+      "url": "https://arxiv.org/pdf/2409.12461",
+      "version": "author_preprint",
+      "pages": 17,
+      "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+      "intro_sha256": "ff40a41c0253518a4230c3adc08f12f3f4b7920f1e595ef4c3f7ebdd2663f95d",
+      "ir_sha256": "bb594279dbd43e22f078312191ff03f1e8a6a07648457114552dbe6366f0af51",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C06-2025",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2025,
+      "title": "Regulating Synchronous Data Exchange to Meet Control Flow and Data Specifications.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol360-fsttcs2025/LIPIcs.FSTTCS.2025.14/LIPIcs.FSTTCS.2025.14.pdf",
+      "version": "published",
+      "pages": 19,
+      "pdf_sha256": "31a1c4b0ebbff0538338e361c1e96f310bc6fc3d6ad6105f5b60b152534af3b0",
+      "intro_sha256": "36509f4442fb29afe26b0b053d2ad7b6ee96c7545e3703bbf79de8aac1ee550e",
+      "ir_sha256": "83fa73e489a16d0153b8653d0c132b15895e971eaedd21f6203df12957b0defe",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C07-2023",
+      "group": "regression",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2023,
+      "title": "Planning Locomotion Techniques for Virtual Reality Games.",
+      "url": "https://vtechworks.lib.vt.edu/bitstreams/c74e19b0-f0f0-40ed-b20e-f37e7725bbd8/download",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "d922a8fd75284410f4555321406a02cd887e29dbb4986a87ea602cfa93680e9f",
+      "intro_sha256": "d6dd5dbcd1f24159216ed2196e792af02769dc32ca82cd2168eea83f5e94d7b0",
+      "ir_sha256": "1d669d77546397c23358521a37dd3f53b87f2ae80634c74bc10b45f8e087b2eb",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C07-2024",
+      "group": "regression",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2024,
+      "title": "FreeStyler: A Free-Form Stylization Method via Multimodal Vector Quantization.",
+      "url": "https://iccvm.org/2024/papers/lncs/234.pdf",
+      "version": "published",
+      "pages": 20,
+      "pdf_sha256": "b5fd22e7daad13f94352302ede67292ae42fc4acc4cbf4d052ce6bec9b2519a8",
+      "intro_sha256": "b486c451f4664a5440e429e7cc6822365e5a9e9fd6b571301d5b97e1492cf77a",
+      "ir_sha256": "79521138eb5a74077083042f47d81285eb909966a2850aab1d87b25af152e9ea",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C07-2025",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2025,
+      "title": "MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion.",
+      "url": "https://arxiv.org/pdf/2409.19152",
+      "version": "author_preprint",
+      "pages": 18,
+      "pdf_sha256": "d53225bf13fa5652a924454365a8490d023fd3b7a0c0f301b1e844483d0294ea",
+      "intro_sha256": "fbd6f6e7987ce8c39d691d759e8a00a0e2f2d0ff037c9d3dc4ba0d62a10ff7f6",
+      "ir_sha256": "4dad190eee88020a93f831ea6c47d46914f7b236c06b6b1b50c40524ff0f84a9",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C08-2023",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2023,
+      "title": "Private Stochastic Optimization with Large Worst-Case Lipschitz Parameter: Optimal Rates for (Non-Smooth) Convex Losses and Extension to Non-Convex Losses.",
+      "url": "https://proceedings.mlr.press/v201/lowy23a/lowy23a.pdf",
+      "version": "published",
+      "pages": 69,
+      "pdf_sha256": "fe702e169f21677f803eb9c364e5eafeae55a0beaabfb92e833eca345d994fe8",
+      "intro_sha256": "d20e0d17eceb2c59f9db0ba04a7ea12683d279b09523e016b716e1df2bdfe492",
+      "ir_sha256": "d515be4d70df607164a97e25a237d3074c3777b37f6e996fc6bf743f6e724a52",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C08-2024",
+      "group": "primary",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2024,
+      "title": "Sinkhorn Flow as Mirror Flow: A Continuous-Time Framework for Generalizing the Sinkhorn Algorithm.",
+      "url": "https://proceedings.mlr.press/v238/reza-karimi24a/reza-karimi24a.pdf",
+      "version": "published",
+      "pages": 26,
+      "pdf_sha256": "e6433bbbda0b0ea144876c67a9773bfa2729a514dc055e47abd13cb6b4a04668",
+      "intro_sha256": "2b678d56b2382f87808726cb1b3980041f845de285c566b104e485b501df703a",
+      "ir_sha256": "ce348afbd3b1e921e39319c88f51e0c26386071364d8525e9af8a8b06d410f23",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C08-2025",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2025,
+      "title": "Exploring Experimental Approaches for Enhancing Alzheimer's Disease Prediction with MRI Data and Deep Learning.",
+      "url": "https://hal.science/hal-05298990v1/document",
+      "version": "author_preprint",
+      "pages": 9,
+      "pdf_sha256": "b25fb29a4b098bff865d381805bb01c76f8645fc4118410720738d5815c5a2f2",
+      "intro_sha256": "e13cd086545cb7c09828b89e1be7d7f6f6a20dc1c2402c33f68c207af017b5a8",
+      "ir_sha256": "345dd063ad7921dfb3c3714025ecc8783e304daff30273855780020370326d9f",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C09-2023",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2023,
+      "title": "Towards a Socio-Technical Understanding of Police-Citizen Interactions.",
+      "url": "https://openaccess.city.ac.uk/id/eprint/37820/1/CF_INTERACT2023.pdf",
+      "version": "author_preprint",
+      "pages": 23,
+      "pdf_sha256": "c375a6b09aa432f50a3e23b86337972d52bce22382d257a7df749c62b1165595",
+      "intro_sha256": "119aba3f0fd366dc682c0d63ea178458d2bf12cd72370c3a5057f1e016bc9777",
+      "ir_sha256": "1efa44424f9916a4a19eea4dd611f341dc63e652776db83fa5d575758a0d412a",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C09-2024",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2024,
+      "title": "Shared Bodily Fusion: Leveraging Inter-Body Electrical Muscle Stimulation for Social Play.",
+      "url": "https://exertiongameslab.org/wp-content/uploads/2024/07/shared_bodily_fusion_dis2024.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 19,
+      "pdf_sha256": "55b547bffb859d257668b734e7b81ded92d6a9231cc1831ec38865ae4dc814c2",
+      "intro_sha256": "6188780138c13b4b1612a4c61a62b03bb42399fd2dd323c7beacfb74a9349c3c",
+      "ir_sha256": "717c53b39f95f64842685b0c6777be7c5dd1f36ed7d4177bf4b1c3d28163d504",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "C09-2025",
+      "group": "excluded",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2025,
+      "title": "GestureVoice: Enabling Multimodal Text Editing for Blind Users Using Gestures and Voice.",
+      "url": "https://netsys.cs.stonybrook.edu/sites/netsys.cs.stonybrook.edu/files/2025-10/GestureVoice_camera_ready.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 15,
+      "pdf_sha256": "3310989fe30fea14ddaf881b2c280e50c00f0b5cfeb7f3ceb579e7e81dfb3a39",
+      "intro_sha256": "dc31a648ddac67318cf4b96d63a4af8fe5a22c4a6923085b7fa2fcaed7c55bd8",
+      "ir_sha256": "b3393cfa7443876efbbebbef7166512f60aaeebe5ec6692c956493203d68944c",
+      "history": [
+        "known_layout_inspection",
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C10-2023",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2023,
+      "title": "Proofs of Proof-Of-Stake with Sublinear Complexity.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol282-aft2023/LIPIcs.AFT.2023.14/LIPIcs.AFT.2023.14.pdf",
+      "version": "published",
+      "pages": 24,
+      "pdf_sha256": "5a3635fefbca3aa7a148b4393b617f05c34e6d07241da1167f261dc99d0c41b4",
+      "intro_sha256": "9b18f780224622352b6031e93a9ae93b1197486a88ba7f22a945e06bf4b7d700",
+      "ir_sha256": "1c0e7ae75ef92313c4b3949d3656d9f2b659571d32e8b260f047425b7ab9260e",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C10-2024",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2024,
+      "title": "Novel Creative Technologies Decision Support System for Small and Medium Enterprises: Exploring the Potential, Current Findings and Future Research Consideration.",
+      "url": "https://lutpub.lut.fi/bitstream/10024/170088/1/Sosunova_et_al_24_Noviel_Creative.pdf",
+      "version": "accepted_manuscript",
+      "pages": 8,
+      "pdf_sha256": "304a73896a5551c2cf252a00f3503139bfc59c9fba217cd3cba63d1bd10aa5ab",
+      "intro_sha256": "c98799b5d1bb56b3db87f73d8a93578580821c357e71745d56dada0d7f024ffe",
+      "ir_sha256": "615f5969929653110a716708706196a4eb3c5e96ea3e328da94c8a344223c438",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "C10-2025",
+      "group": "regression",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2025,
+      "title": "SkeySpot: Automating Service Key Detection for Digital Electrical Layout Plans in the Construction Industry.",
+      "url": "https://arxiv.org/pdf/2508.10449",
+      "version": "author_preprint",
+      "pages": 6,
+      "pdf_sha256": "29d91cf7f190620baaf54701b71a8b2bc1404694e6c186ee3cf03442e03f8f89",
+      "intro_sha256": "8d7267e66b58e67dc48b968832476792aefed9dcdc086559c6ace98f03d2c222",
+      "ir_sha256": "823ecec240df300bc166aaff3685d63eadbf55b59960a5642c4e255b1d98db93",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O01-2023",
+      "group": "excluded",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2023,
+      "title": "Remote Monitoring of Markov Sources over Random Access Channels: False Alarm and Detection Probability.",
+      "url": "https://upcommons.upc.edu/bitstreams/648efcb1-3432-45b2-affe-bc9cc977c6d1/download",
+      "version": "author_preprint",
+      "pages": 11,
+      "pdf_sha256": "c26d4fda440da3b1fe2fdcde21adae6b10726e4bcba4266f0977db00e314bcef",
+      "intro_sha256": "b7f779ea21e6a4e17d90179a356fb8d910c689987a20a2c176c9a242f4e580b3",
+      "ir_sha256": "47fe14d8abcc81296e5f84130be02200b9ed195e10c2175478842f5e2a5d078c",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O01-2024",
+      "group": "regression",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2024,
+      "title": "A Greedy Search Based Ant Colony Optimization Algorithm for Large-Scale Semiconductor Production.",
+      "url": "https://www.scitepress.org/Papers/2024/128131/128131.pdf",
+      "version": "published",
+      "pages": 12,
+      "pdf_sha256": "015cb600e0a4cac21b8b5f6d7d25ab7e9ba5757e8b0e38bc50b0e7674e320f27",
+      "intro_sha256": "14983413b0464ef4d03a9438896fb5f39eeae1ff9440c15208a8ff1c9ff34294",
+      "ir_sha256": "9ffb3fb1a3a7e24921afbbe4066536652001269c645d0e14001a716d93f55963",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O01-2025",
+      "group": "primary",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "area_index": 1,
+      "year": 2025,
+      "title": "Formalizing Errors in CCS with 3-Valued Logic.",
+      "url": "https://zenodo.org/records/14882282/files/ccs_error.pdf",
+      "version": "repository_version_unspecified",
+      "pages": 20,
+      "pdf_sha256": "81e7fcb682f780409788d55c3a05c63556be4a1dd28f5db1453d26b7cfdcc9b4",
+      "intro_sha256": "198b333dc63bea353e310245ed0fe43d2d57532c612a8ac9c985610b1ef83da3",
+      "ir_sha256": "14f3efc70c98ed25d65f1f52c588691d4d35b912b2dd62d7f5a8715ea68e528d",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O02-2023",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2023,
+      "title": "Run for Cover: Dominating Set via Mobile Agents.",
+      "url": "https://arxiv.org/pdf/2309.02200",
+      "version": "author_preprint",
+      "pages": 18,
+      "pdf_sha256": "6445bb43c08e27bec00387c19eca8e23364877c4594d3e8eabd89175064b83b4",
+      "intro_sha256": "62b954a97d8863d3d995e7eb7f7569608b4a9e8c8021ab064ea0a5b0b2d0b1f2",
+      "ir_sha256": "2a03b61939610eb3efb861830bddfa452026ff4e69f2ed5811e2040a38b8f34b",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O02-2024",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2024,
+      "title": "Sublinear Message Bounds of Authenticated Implicit Byzantine Agreement.",
+      "url": "https://arxiv.org/pdf/2307.05922",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "81470c6b6fc573a427e09ca8d786c34dac4161416794be5647fd81188367f625",
+      "intro_sha256": "d233db59e3cad2d2384a80e36d52d0dcb6d8c7454dab65f06d1454e1281d779d",
+      "ir_sha256": "8b55f360bef5e653a9f1fa0738b43e7094f1c9ed64207e3223ddce3138347f37",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O02-2025",
+      "group": "excluded",
+      "area": "计算机网络",
+      "area_index": 2,
+      "year": 2025,
+      "title": "OpenRASE: Service Function Chain Emulation.",
+      "url": "https://arxiv.org/pdf/2507.22131",
+      "version": "author_preprint",
+      "pages": 6,
+      "pdf_sha256": "0f9fead53cb3292475c6a70855c9adcd79e5513dc0c21ec06121dc4e9a794fa7",
+      "intro_sha256": "c913e9ec0c40e3cd5a943daab5d0b617b945c6c36b79eec3695612a2e590e010",
+      "ir_sha256": "d3e7d81fb45a94b7caaf1ae278e56eb6b08dc4b37e384177ee576ae423b4790a",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O03-2023",
+      "group": "excluded",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2023,
+      "title": "New Results on Distributed Secret Sharing Protocols.",
+      "url": "https://ifip.hal.science/hal-05633930v1/document",
+      "version": "author_preprint",
+      "pages": 20,
+      "pdf_sha256": "7807e25e342cb9071414fcf6c5e989a629538957116a519f619ade4cc43508d8",
+      "intro_sha256": "299da6172b4f44483a41c9e716d11d415fdb5b359f8f82b2a111190a9c4492aa",
+      "ir_sha256": "34719a7e8cd76db806f049cddcbfbdcdfb8e0f9a167b3423fab10d9809676839",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O03-2024",
+      "group": "primary",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2024,
+      "title": "TICAL: Trusted and Integrity-protected Compilation of AppLications.",
+      "url": "https://arxiv.org/pdf/2511.17070",
+      "version": "author_preprint",
+      "pages": 8,
+      "pdf_sha256": "6d27f087da7dc8eb3f02fcb5c5d942829a38b07c1ba012643db064871bf2f99a",
+      "intro_sha256": "6d6e3ddb2084d8a4699b1d47db39f7ee2425035038a22df78415949bdf956189",
+      "ir_sha256": "70e12b059eff07fc46b221fa93b1a114381b8c176769089475f9f620b918f1d5",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O03-2025",
+      "group": "primary",
+      "area": "网络与信息安全",
+      "area_index": 3,
+      "year": 2025,
+      "title": "SynQP: A Framework and Metrics for Evaluating the Quality and Privacy Risk of Synthetic Data.",
+      "url": "https://arxiv.org/pdf/2601.12124",
+      "version": "author_preprint",
+      "pages": 9,
+      "pdf_sha256": "5770328e9cb8ae43133fc38ecfc05be628124e530e23954e4a472ccdd2bcccc9",
+      "intro_sha256": "74811a5511c6bbb4290c724be6f77e2b3270310eeaeca17502c01c1130d9da6c",
+      "ir_sha256": "5809b68513ad89fcc308ddb4f0aa3c86ef25e96de8311ee03bba9bba4841ad6d",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O04-2023",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2023,
+      "title": "Multi-device, Robust, and Integrated Android GUI Testing: A Conceptual Framework.",
+      "url": "https://iris.polito.it/retrieve/handle/11583/2991426/65dc5364-fc4b-40fc-ab13-e80a6d3ebab4/GEM_Framework.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 12,
+      "pdf_sha256": "b72eb31e174f1f52bf7fa3e9b684a427253e7ffd51320254cf5f48d7b58569f1",
+      "intro_sha256": "1c788fc02922a5665183f087b0bca9fb990eb569e1411d20c826451bacddb291",
+      "ir_sha256": "894807b0125412755d47a332634a9ab968a3b11c911e5ab1d9dcc86db5432a93",
+      "history": [
+        "stage2_named_example"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O04-2024",
+      "group": "regression",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2024,
+      "title": "An Abstract Account of Up-to Techniques for Inductive Behavioural Relations.",
+      "url": "https://arxiv.org/pdf/2412.07351",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "b61f2d5b03a4861a99e31823e71176eeb0cc4a8b6266eff614d1deb85b45d041",
+      "intro_sha256": "150fc27a0b90d9c78b38880f5bab7e928d563680fa88314059f1d2ef9ef38ecd",
+      "ir_sha256": "4b57eab6a2bfe64cc6dd4e475e408aac303035e1194e74bae54512b331eda24e",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O04-2025",
+      "group": "excluded",
+      "area": "软件工程/系统软件/程序设计语言",
+      "area_index": 4,
+      "year": 2025,
+      "title": "Bridging Language Gaps in Healthcare: Multilingual NLP for Enhanced Health Literacy and Data Analysis.",
+      "url": "https://hal.science/hal-05599595v1/document",
+      "version": "author_preprint",
+      "pages": 11,
+      "pdf_sha256": "da1018bab856f13b67dcc9a264beb5a2bd815741f80b8b94e39aaa83fda0eebe",
+      "intro_sha256": "ab7b81a98792cc6b94894c8444ac50b16c8d772b18a6030e01f611aa0b42caa8",
+      "ir_sha256": "ae41a9871aea6e1a848bab3d55e843f9c70f5521c71da98a622775212f71b65d",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O05-2023",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2023,
+      "title": "GraphDAC: A Graph-Analytic Approach to Dynamic Airspace Configuration.",
+      "url": "https://arxiv.org/pdf/2307.15876",
+      "version": "author_preprint",
+      "pages": 7,
+      "pdf_sha256": "324f9859cf1e6b673ea6ad482c09ad8038d28553146eab6871af7c83d088e07d",
+      "intro_sha256": "a0e0d48f3984ece241ecca6f46c31dd4a021f40de7ccfa153eb836115420bce0",
+      "ir_sha256": "13fc343959c246d244830b1d426d688116d183113e40a6485534ee926ef49780",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O05-2024",
+      "group": "primary",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2024,
+      "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+      "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+      "version": "author_or_institutional_copy",
+      "pages": 17,
+      "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+      "intro_sha256": "459f03be24d6715c0ba6838c5a226583997adf528ab6dff46eedb1d46c67f1f6",
+      "ir_sha256": "a748bc2aa3e40a3283829c4f3ead02ad6da23b6fc4430df8d678a22b53053253",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O05-2025",
+      "group": "regression",
+      "area": "数据库/数据挖掘/内容检索",
+      "area_index": 5,
+      "year": 2025,
+      "title": "The When and How of Target Variable Transformations.",
+      "url": "https://arxiv.org/pdf/2504.20821",
+      "version": "author_preprint",
+      "pages": 14,
+      "pdf_sha256": "2e1af7874ae994e00fd020da2884185faa35be97eb860bec649d9cbff0edee6d",
+      "intro_sha256": "a1a958b1a6373a4aa1c3670da66cc1b97f43e8220200840f9246e4fc744975f4",
+      "ir_sha256": "53c86516a68bdc7409a684bab6e42900b8141f884fccbe0e88bb07e6484a7502",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O06-2023",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2023,
+      "title": "Improved Montgomery Multiplication.",
+      "url": "https://arith2023.arithsymposium.org/papers/Improved%20Montgomery%20Multiplication.pdf",
+      "version": "published",
+      "pages": 8,
+      "pdf_sha256": "5739333c1eb99138728d557362536b120ec0f17f329ffda510bcefe62f41a0d8",
+      "intro_sha256": "1a93c5e2d2455376663a890ecd972cfde9ef38f9d221f3844a4629786e7482d0",
+      "ir_sha256": "4e40a89edd877637d0460a036fb3ab3413bb12e3c6e9a89945a48ab66c7c0c04",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O06-2024",
+      "group": "excluded",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2024,
+      "title": "Computing Threshold Circuits with Void Reactions in Step Chemical Reaction Networks.",
+      "url": "https://arxiv.org/pdf/2402.08220",
+      "version": "author_preprint",
+      "pages": 20,
+      "pdf_sha256": "00cbd0b91eb83d474a3a65d3a5a330f9188dd827be758502c9327ae619bda80e",
+      "intro_sha256": "c9c839699344936195434c6d952940b043fb5c93aca5533e9ce05f305eba5eb8",
+      "ir_sha256": "6bd9b33fb8561d7ee2313db5c3508e6eb11e47fa9cec6566678688ef9f848619",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O06-2025",
+      "group": "primary",
+      "area": "计算机科学理论",
+      "area_index": 6,
+      "year": 2025,
+      "title": "Tight Bounds for Connected Odd Cycle Transversal Parameterized by Clique-Width.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol358-ipec2025/LIPIcs.IPEC.2025.19/LIPIcs.IPEC.2025.19.pdf",
+      "version": "published",
+      "pages": 15,
+      "pdf_sha256": "2c4995974f74b2b5c3413ab2651f97dd2e23afbe0f13bf96a7a1441ecae64f84",
+      "intro_sha256": "6c7e0c184aad833a32f770f51e68c357e44e6e436e25315a6a52ccb95ba8ddb0",
+      "ir_sha256": "00f4d75cb4223bfe97b82c1420d3cdccd776a7f02fef1f92e6cac480be5e6004",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O07-2023",
+      "group": "primary",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2023,
+      "title": "Of Mice and Pose: 2D Mouse Pose Estimation from Unlabelled Data and Synthetic Prior.",
+      "url": "https://arxiv.org/pdf/2307.13361",
+      "version": "author_preprint",
+      "pages": 16,
+      "pdf_sha256": "f6400a22ac92745b8a3e02ceedc09ea3e9f7ff1f59fbcfd0fce94e2c7f4ce5c1",
+      "intro_sha256": "bf6519abf2ab8ac5f7148e2a78329a9d8fb705a84635016a6029e4159fe76643",
+      "ir_sha256": "fecad1cd42df0378a5612587db1b873a1422f75f55571cce07bf2d35bb5178af",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O07-2024",
+      "group": "primary",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2024,
+      "title": "Efficient Adaptive Multiresolution Aggregations of Spatio-temporal Ensembles.",
+      "url": "https://diglib.eg.org/server/api/core/bitstreams/c70c23ef-bded-448e-b3ff-5bccc6173c15/content",
+      "version": "published",
+      "pages": 11,
+      "pdf_sha256": "367087e560014bcbe51350d9a05626e2f290c274b843378ec05bca942a5c96e1",
+      "intro_sha256": "409a18be754bcec067fd03cdd97488900bb7e0bf2907b308d3cf92b498380ea8",
+      "ir_sha256": "975b2b28345372aacccf31a5cdeebba5c7247ce6a0fd751ea055e269cc1da5d3",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O07-2025",
+      "group": "excluded",
+      "area": "计算机图形学与多媒体",
+      "area_index": 7,
+      "year": 2025,
+      "title": "LAST: Utilizing Synthetic Image Style Transfer to Tackle Domain Shift in Aerial Image Segmentation.",
+      "url": "https://www.scitepress.org/Papers/2025/131450/131450.pdf",
+      "version": "published",
+      "pages": 11,
+      "pdf_sha256": "f8a5e8963a4b59363be1e414ff2bb47f0a64f14f6e0430d3c9d3ac43262dabb2",
+      "intro_sha256": "7484adc2658002b067cabb09bbd88da3fb5f4fb95e882e0ad2f70b7c238c4131",
+      "ir_sha256": "6d92a8d801d327d1589603ea8feec12e25add05be5cb0879592c93508f43508e",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O08-2023",
+      "group": "primary",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2023,
+      "title": "Learning from Mistakes: Towards Robust Neural Machine Translation for Disfluent L2 Sentences.",
+      "url": "https://aclanthology.org/2023.mtsummit-research.20.pdf",
+      "version": "published",
+      "pages": 13,
+      "pdf_sha256": "3dba0633bf0d42bd2fae93a2b0dac45b41f2afaf6521c4877d2f61ea9da3508b",
+      "intro_sha256": "c454f76af3bca0c6b4f1e4ea97aa7bee8a58c2d3f7d3e155b6368c8038646a8a",
+      "ir_sha256": "faf5763b8cc56a3b498238b95ab4d0a8ff4d1a98076f6c6e156f17de71e306b2",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O08-2024",
+      "group": "regression",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2024,
+      "title": "Organizational Capabilities for Business-IT Integration in Digital Enterprises.",
+      "url": "https://annals-csis.org/Volume_39/drp/pdf/9800.pdf",
+      "version": "published",
+      "pages": 8,
+      "pdf_sha256": "1dd43368761f03162c9d92b150b45748970303ead9d9e9e73ba123a25f56136d",
+      "intro_sha256": "8ff8e1bb863862cdd893db221ac813f793583a8aec2fa8ccfad9499ef2d493e3",
+      "ir_sha256": "538095c5a6a83435e60587f2aca0efced7bb7f8573b91e93052f50128c1f877c",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O08-2025",
+      "group": "excluded",
+      "area": "人工智能",
+      "area_index": 8,
+      "year": 2025,
+      "title": "Population Diversity, Information Theory and Genetic Improvement.",
+      "url": "https://solar.cs.ucl.ac.uk/pdf/Langdon_2025_EuroGP.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 19,
+      "pdf_sha256": "494507970350331a3d22a62e870d551dd9548a321f16b5b80de574004fbb0fb5",
+      "intro_sha256": "19b3bbc0800a9f97e20824f42cccce73783eaba33f50e353d8548a94517e989b",
+      "ir_sha256": "1c4956128150410737b5ab30292ff31bd7531f8f449508ad5c09ffd2d30bded5",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O09-2023",
+      "group": "excluded",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2023,
+      "title": "JPEG AIC-3 Dataset: Towards Defining the High Quality to Nearly Visually Lossless Quality Range.",
+      "url": "https://kops.uni-konstanz.de/bitstreams/11bb2651-2cc2-4444-b8ce-d3ec4329f761/download",
+      "version": "author_preprint",
+      "pages": 6,
+      "pdf_sha256": "6a35869681d7969401c483d574d2f9c917b48684b9e7a0d5c4bd175b4ff75419",
+      "intro_sha256": "8502c7e5383aa3d170b4b4fcd9ac56fa0e55117fda7afaa168a192705c2f7240",
+      "ir_sha256": "17e43d68ccdc2c654504a046b235e1fddcca87403220f1e2787ff12635038219",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    },
+    {
+      "id": "O09-2024",
+      "group": "regression",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2024,
+      "title": "Entropy and Speed: Effects of Obstacle Motion Properties on Avoidance Behavior in Virtual Environment.",
+      "url": "https://inria.hal.science/hal-04681152v1/file/2024-SAP-Entropy.pdf",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "e7559961727967744814f9e5f401e5a99e77b8197c927756d0a0e06edb17fa39",
+      "intro_sha256": "bd5e9f798203e48c2645f47d01b64e59d0c1ce79ddc74945fd14794043194e3f",
+      "ir_sha256": "440862bc639e4e14f22cd1ed07b6809ff0d84f8f61d53feab9190da79886b7c6",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O09-2025",
+      "group": "primary",
+      "area": "人机交互与普适计算",
+      "area_index": 9,
+      "year": 2025,
+      "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+      "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+      "version": "author_or_institutional_copy",
+      "pages": 12,
+      "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+      "intro_sha256": "547fadc1e6a136e5b6ade112dcf2099ee5e19b1ebf7f7456fd530bfcb4d6d401",
+      "ir_sha256": "4b2ab15e23ca2fa3daef445d64281435fe750bf9ce3a45fd1c9fe72c54bbcdbb",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O10-2023",
+      "group": "primary",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2023,
+      "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+      "url": "https://hal.science/hal-04052449/document",
+      "version": "author_preprint",
+      "pages": 13,
+      "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+      "intro_sha256": "9e23dc88548d2ab60aa8e7ebd1f4a46904f72487b1e022275ce5ca99b2bf7c3e",
+      "ir_sha256": "6ee0179e0c6d972e27daf2a4c9fd7721976717ffbbf8bd839986f28192d629f3",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O10-2024",
+      "group": "primary",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2024,
+      "title": "A Cross-Discipline Technopreneurship Course: Student Perceived Benefits and Considerations.",
+      "url": "https://pureadmin.qub.ac.uk/ws/files/614982807/FIE_24_A_Cross_Discipline_Technopreneurship_Course_Student_Perceived_Benefits_and_Considerations_1_.pdf",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "a15b9604944b5164f4e41ad3003f110a8bf040df6a2e7ff31e03ae061cab7825",
+      "intro_sha256": "e4c2edf9e019cc07f54a6ae3dc27dcb54c6e738341afa7922f58962b2c2f013b",
+      "ir_sha256": "9606c2a8e7e2d8f2d95315e4d9e92690b2576e30ed364746b438ac8905136c3f",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "exclusion": []
+    },
+    {
+      "id": "O10-2025",
+      "group": "excluded",
+      "area": "交叉/综合/新兴",
+      "area_index": 10,
+      "year": 2025,
+      "title": "DigiGuide: A DT-Based Occupant Guiding System for Optimizing Comfort and Energy Consumption.",
+      "url": "https://hal.science/hal-05066406v1/file/DigiGuide_SmartComp_2025.pdf",
+      "version": "author_preprint",
+      "pages": 10,
+      "pdf_sha256": "f5148856576e04c74bc652de9da8ee41339bf657ef860804b3016592c044ad52",
+      "intro_sha256": "2d0684d55eaefc98046896ac3b186c93590671d9312d47883314418f234c5dda",
+      "ir_sha256": "605e228f68d956ffba773844e7cba90c1ddc4bb29e6ac0970b6838bb2cdce18e",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "exclusion": [
+        "prior exposure"
+      ]
+    }
+  ]
+}
