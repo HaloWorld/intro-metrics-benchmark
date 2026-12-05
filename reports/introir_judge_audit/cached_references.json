@@ -1,0 +1,5145 @@
+{
+  "C09-2024": {
+    "issues": [
+      {
+        "issue": "框架的社会效益和设计效果仍需进一步验证",
+        "fact": "论文的研究能提供 Hidden Touch 玩家体验的定性证据，但没有设置比较条件，不能据此确定框架或 EMS 相对于其他玩法带来的社会效益。摘要对框架促进社会游戏益处的表述，比研究直接支持的范围更广。",
+        "counterfactual": "如果研究比较并证实了框架相对其他设计能提升社会效益，编辑就有理由减少对该效益是否成立的进一步检验要求；现有证据不足以得出这一结论。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "This framework facilitates the creation of future digital games where IBIs are intrinsic"
+          },
+          {
+            "page": 6,
+            "quote": "we recruited groups of three participants who knew each other"
+          },
+          {
+            "page": 8,
+            "quote": "Playing the game made the atmosphere around us a lot more comfortable"
+          }
+        ],
+        "caveat": "参与者对亲近感和沟通的描述支持其作为探索性设计研究的贡献；这并不证明相关体验不存在。作者也明确承认只研究了一款游戏和相识的小组。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件及原始页面，页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "框架的社会效益和设计效果仍需进一步验证",
+          "fact": "论文的研究能提供 Hidden Touch 玩家体验的定性证据，但没有设置比较条件，不能据此确定框架或 EMS 相对于其他玩法带来的社会效益。摘要对框架促进社会游戏益处的表述，比研究直接支持的范围更广。",
+          "counterfactual": "如果研究比较并证实了框架相对其他设计能提升社会效益，编辑就有理由减少对该效益是否成立的进一步检验要求；现有证据不足以得出这一结论。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "This framework facilitates the creation of future digital games where IBIs are intrinsic"
+            },
+            {
+              "page": 6,
+              "quote": "we recruited groups of three participants who knew each other"
+            },
+            {
+              "page": 8,
+              "quote": "Playing the game made the atmosphere around us a lot more comfortable"
+            }
+          ],
+          "caveat": "参与者对亲近感和沟通的描述支持其作为探索性设计研究的贡献；这并不证明相关体验不存在。作者也明确承认只研究了一款游戏和相识的小组。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及原始页面，页码为 PDF 物理页码。"
+    },
+    "pages": [
+      2,
+      4,
+      6,
+      8,
+      14
+    ]
+  },
+  "B05-2024": {
+    "issues": [
+      {
+        "issue": "残差部分可逆不足以保证整个表示映射保留变化和似然比。",
+        "fact": "第 3 页的模型包含线性映射 g 和残差映射 h，但谱归一化约束的是后者。即使 h 可逆，g 仍可能丢失信息：例如 g 丢弃某个坐标，而两个高斯分布只在该坐标的均值上不同，变换后的分布就相同，原始空间中可检测的变化消失。第 9 页的证明使用 A 的逆，因而没有覆盖这种允许的降维情形。",
+        "counterfactual": "如果 h 的可逆性足以保证整个映射保留似然比，编辑就可以接受论文关于变化与检验功效保持的核心理论结论；实际仍需限制 g 或另证其保留相关信息。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "where g(X) = AX + B, and h(X) is a composition of L residual blocks"
+          },
+          {
+            "page": 3,
+            "quote": "the same is true for the aforementioned mapping G(X) = h ◦ g(X)"
+          },
+          {
+            "page": 9,
+            "quote": "This implies that the linear transformation preserves the likelihood-ratio of the intervals."
+          }
+        ],
+        "caveat": "这不排除在线性部分也可逆，或它恰好保留检验所需信息的特定条件下成立。第 3 页给出的残差下界在 α = 1 时也为零，不能据此保证严格的距离保持。"
+      },
+      {
+        "issue": "MMD 的集中界不足以推出所述第二类错误收敛结论。",
+        "fact": "第 10 页从统计量的集中界和核上界改变推断第二类错误以 O(n⁻¹ᐟ²) 收敛，但还需要变换后的总体 MMD 在备择假设下大于零。逐点核值相差正的常数倍并不保证这一点：即使映射为恒等映射，常数核也满足所列有界及保持条件，却无法区分任何两个分布，检验不会因此一致。",
+        "counterfactual": "如果该集中界和所列核条件本身足以保证所述收敛，编辑就无需进一步检查核的区分能力和变换后分布的可区分性；现有论证不能支持这一普遍结论。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "We suppose that the kernel k is preserved under G"
+          },
+          {
+            "page": 10,
+            "quote": "The equation (23) shows that the type II error converges to zero at rate O(n−1/2)"
+          }
+        ],
+        "caveat": "对于具有适当区分能力的核、可区分的固定备择分布及满足相应条件的映射，可以另行建立一致性；上述反例针对论文所列的一般条件，而非断言实验中的 RBF 检验必然失败。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文文本及对应物理页审阅；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "残差部分可逆不足以保证整个表示映射保留变化和似然比。",
+          "fact": "第 3 页的模型包含线性映射 g 和残差映射 h，但谱归一化约束的是后者。即使 h 可逆，g 仍可能丢失信息：例如 g 丢弃某个坐标，而两个高斯分布只在该坐标的均值上不同，变换后的分布就相同，原始空间中可检测的变化消失。第 9 页的证明使用 A 的逆，因而没有覆盖这种允许的降维情形。",
+          "counterfactual": "如果 h 的可逆性足以保证整个映射保留似然比，编辑就可以接受论文关于变化与检验功效保持的核心理论结论；实际仍需限制 g 或另证其保留相关信息。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "where g(X) = AX + B, and h(X) is a composition of L residual blocks"
+            },
+            {
+              "page": 3,
+              "quote": "the same is true for the aforementioned mapping G(X) = h ◦ g(X)"
+            },
+            {
+              "page": 9,
+              "quote": "This implies that the linear transformation preserves the likelihood-ratio of the intervals."
+            }
+          ],
+          "caveat": "这不排除在线性部分也可逆，或它恰好保留检验所需信息的特定条件下成立。第 3 页给出的残差下界在 α = 1 时也为零，不能据此保证严格的距离保持。"
+        },
+        {
+          "issue": "MMD 的集中界不足以推出所述第二类错误收敛结论。",
+          "fact": "第 10 页从统计量的集中界和核上界改变推断第二类错误以 O(n⁻¹ᐟ²) 收敛，但还需要变换后的总体 MMD 在备择假设下大于零。逐点核值相差正的常数倍并不保证这一点：即使映射为恒等映射，常数核也满足所列有界及保持条件，却无法区分任何两个分布，检验不会因此一致。",
+          "counterfactual": "如果该集中界和所列核条件本身足以保证所述收敛，编辑就无需进一步检查核的区分能力和变换后分布的可区分性；现有论证不能支持这一普遍结论。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "We suppose that the kernel k is preserved under G"
+            },
+            {
+              "page": 10,
+              "quote": "The equation (23) shows that the type II error converges to zero at rate O(n−1/2)"
+            }
+          ],
+          "caveat": "对于具有适当区分能力的核、可区分的固定备择分布及满足相应条件的映射，可以另行建立一致性；上述反例针对论文所列的一般条件，而非断言实验中的 RBF 检验必然失败。"
+        }
+      ],
+      "scope_note": "仅依据所给论文文本及对应物理页审阅；未使用外部资料。"
+    },
+    "pages": [
+      3,
+      6,
+      7,
+      9,
+      10
+    ]
+  },
+  "B02-2023": {
+    "issues": [
+      {
+        "issue": "自互动与评论排名的因果关系尚未确定",
+        "fact": "第10页的案例观察到账号间回复，以及该活动的评论出现在默认评论批次中；但文中没有识别这些回复本身对排名的影响。引言将自互动列为提高可见度的策略，因果表述强于现有证据。",
+        "counterfactual": "如果回复本身确实导致排名上升，编辑就有理由将提高可见度视为已验证的效果；在现有证据下，这一效果仍需进一步检验。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "This form of endorsing the comment may help the comment get more exposure"
+          },
+          {
+            "page": 10,
+            "quote": "As a result of this strategy of self-engagement"
+          },
+          {
+            "page": 2,
+            "quote": "a tactic that leverages the YouTube algorithm and volume of SSB for more visibility"
+          }
+        ],
+        "caveat": "观察结果与作者的解释相容，也支持自互动现象本身；第10页部分文字使用了审慎的“may help”。"
+      },
+      {
+        "issue": "预期曝光差异依赖未经验证的估计假设",
+        "fact": "对追踪到的活跃与封禁账号，论文用视频观看量和创作者互动率的平方估计曝光，再据此比较潜在影响。所用互动率描述一般内容互动，并非文中实测的账号主页访问及外链访问概率，因此15.4K与12.0K的差异不能直接证明真实受众触达差异。",
+        "counterfactual": "如果该指标经过验证，能可靠估计实际触达人数，编辑就可把两组差异作为评估平台应对效果的较强证据；否则这一结论需要独立验证。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "the engagement rate is squared to properly address the sequence of actions"
+          },
+          {
+            "page": 8,
+            "quote": "Table 6: Active and banned SSBs. Active SSBs have a higher average expected exposure than banned SSBs."
+          },
+          {
+            "page": 8,
+            "quote": "the active SSBs have an accumulated value 1.28 times greater"
+          }
+        ],
+        "caveat": "该指标仍可作为作者定义的潜在曝光代理；论文也将其称为预期曝光，而非直接报告实测访问人数。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及其物理页码审查。样本来自美国头部创作者及默认排序评论；结论不应自动推广到整个 YouTube。",
+    "original": {
+      "issues": [
+        {
+          "issue": "自互动与评论排名的因果关系尚未确定",
+          "fact": "第10页的案例观察到账号间回复，以及该活动的评论出现在默认评论批次中；但文中没有识别这些回复本身对排名的影响。引言将自互动列为提高可见度的策略，因果表述强于现有证据。",
+          "counterfactual": "如果回复本身确实导致排名上升，编辑就有理由将提高可见度视为已验证的效果；在现有证据下，这一效果仍需进一步检验。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "This form of endorsing the comment may help the comment get more exposure"
+            },
+            {
+              "page": 10,
+              "quote": "As a result of this strategy of self-engagement"
+            },
+            {
+              "page": 2,
+              "quote": "a tactic that leverages the YouTube algorithm and volume of SSB for more visibility"
+            }
+          ],
+          "caveat": "观察结果与作者的解释相容，也支持自互动现象本身；第10页部分文字使用了审慎的“may help”。"
+        },
+        {
+          "issue": "预期曝光差异依赖未经验证的估计假设",
+          "fact": "对追踪到的活跃与封禁账号，论文用视频观看量和创作者互动率的平方估计曝光，再据此比较潜在影响。所用互动率描述一般内容互动，并非文中实测的账号主页访问及外链访问概率，因此15.4K与12.0K的差异不能直接证明真实受众触达差异。",
+          "counterfactual": "如果该指标经过验证，能可靠估计实际触达人数，编辑就可把两组差异作为评估平台应对效果的较强证据；否则这一结论需要独立验证。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "the engagement rate is squared to properly address the sequence of actions"
+            },
+            {
+              "page": 8,
+              "quote": "Table 6: Active and banned SSBs. Active SSBs have a higher average expected exposure than banned SSBs."
+            },
+            {
+              "page": 8,
+              "quote": "the active SSBs have an accumulated value 1.28 times greater"
+            }
+          ],
+          "caveat": "该指标仍可作为作者定义的潜在曝光代理；论文也将其称为预期曝光，而非直接报告实测访问人数。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及其物理页码审查。样本来自美国头部创作者及默认排序评论；结论不应自动推广到整个 YouTube。"
+    },
+    "pages": [
+      3,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "A08-2024": {
+    "issues": [
+      {
+        "issue": "对齐损失不能保证同一实体的跨模态表示逐对接近",
+        "fact": "第5页式（10）比较的是两组实体表示的平均特征：即使两组表示的对应关系发生交换，只要集合不变，损失仍可为零。因此，该损失本身不能保证论文所述的同一实体逐对对齐，也不能单凭它证明保留了各模态的独有信息。",
+        "counterfactual": "如果该损失确实保证每个对应实体都接近，编辑就可能认为论文的对齐机制已在公式层面得到保证，无需进一步检查逐实体对齐及其对预测的作用。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "learned representations for the same medium from two modalities to be similar"
+          },
+          {
+            "page": 5,
+            "quote": "the final MMD loss for cross-modal alignment is demonstrated hereunder"
+          }
+        ],
+        "caveat": "这不否认损失可能在训练中改善整体分布对齐或准确率；第7页表6显示非零权重在所测设置下有收益，但不能单独证明逐对对齐。"
+      },
+      {
+        "issue": "报告的推理速度优势不能直接解释为完整处理流程的速度优势",
+        "fact": "论文先生成并保存图像描述，再用于后续学习；表7报告 MAIL 每题推理时间为 0.661 秒，但未清楚说明该计时是否包含描述生成、图构建等准备工作，也未说明各基线计时边界是否一致。",
+        "counterfactual": "如果计时明确覆盖从新图像和问题到答案的完整流程，且各方法采用可比的计时边界，编辑就可以更有把握地把 2–4 倍速度优势用于端到端使用场景，无需进一步核查预处理成本。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "The generated caption is stored for further multimodal learning."
+          },
+          {
+            "page": 7,
+            "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+          },
+          {
+            "page": 7,
+            "quote": "MAIL(Ours) ∼7.13 B 2.699 s 0.661 s"
+          }
+        ],
+        "caveat": "表中结果仍支持所报告计时设置下的比较；稿件没有充分说明计时边界，不能据此断言预处理一定被排除，或断言端到端比较一定不成立。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的完整稿件和原始页面；页码均为文件物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "对齐损失不能保证同一实体的跨模态表示逐对接近",
+          "fact": "第5页式（10）比较的是两组实体表示的平均特征：即使两组表示的对应关系发生交换，只要集合不变，损失仍可为零。因此，该损失本身不能保证论文所述的同一实体逐对对齐，也不能单凭它证明保留了各模态的独有信息。",
+          "counterfactual": "如果该损失确实保证每个对应实体都接近，编辑就可能认为论文的对齐机制已在公式层面得到保证，无需进一步检查逐实体对齐及其对预测的作用。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "learned representations for the same medium from two modalities to be similar"
+            },
+            {
+              "page": 5,
+              "quote": "the final MMD loss for cross-modal alignment is demonstrated hereunder"
+            }
+          ],
+          "caveat": "这不否认损失可能在训练中改善整体分布对齐或准确率；第7页表6显示非零权重在所测设置下有收益，但不能单独证明逐对对齐。"
+        },
+        {
+          "issue": "报告的推理速度优势不能直接解释为完整处理流程的速度优势",
+          "fact": "论文先生成并保存图像描述，再用于后续学习；表7报告 MAIL 每题推理时间为 0.661 秒，但未清楚说明该计时是否包含描述生成、图构建等准备工作，也未说明各基线计时边界是否一致。",
+          "counterfactual": "如果计时明确覆盖从新图像和问题到答案的完整流程，且各方法采用可比的计时边界，编辑就可以更有把握地把 2–4 倍速度优势用于端到端使用场景，无需进一步核查预处理成本。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "The generated caption is stored for further multimodal learning."
+            },
+            {
+              "page": 7,
+              "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+            },
+            {
+              "page": 7,
+              "quote": "MAIL(Ours) ∼7.13 B 2.699 s 0.661 s"
+            }
+          ],
+          "caveat": "表中结果仍支持所报告计时设置下的比较；稿件没有充分说明计时边界，不能据此断言预处理一定被排除，或断言端到端比较一定不成立。"
+        }
+      ],
+      "scope_note": "仅依据提供的完整稿件和原始页面；页码均为文件物理页码。"
+    },
+    "pages": [
+      3,
+      5,
+      6,
+      7,
+      13
+    ]
+  },
+  "O10-2023": {
+    "issues": [
+      {
+        "issue": "引言夸大了两组教师的易用性效果。",
+        "fact": "引言称两组的易用性、情绪体验和低认知负荷效应量均显著且大；但第10页报告易用性在试点组为 p = 0.288、r = 0.318，在非试点组为 p = 0.104、r = 0.314。按论文自身标准，这两个效应量均为中等，且均未达到统计显著。",
+        "counterfactual": "如果两组的易用性效应确实都显著且大，编辑会更有理由认为易用性结果在两类教师中都有强证据支持；实际结果需要进一步检验。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large"
+          },
+          {
+            "page": 10,
+            "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)"
+          }
+        ],
+        "caveat": "这一问题针对分组后的易用性结论；论文同时报告总体易用性结果显著，且两组的情绪体验和认知负荷结果较积极。"
+      },
+      {
+        "issue": "组间差异不显著不足以证明方法可迁移到更广泛的教师群体。",
+        "fact": "研究比较了12名试点教师与27名首次使用者，组别分析未发现显著差异。这个结果与两组表现相近相容，但也与研究未能检出实际差异相容，不能单凭不显著结果验证等效或推广性。",
+        "counterfactual": "如果研究确实证明了预先界定范围内的组间等效，并在更有代表性的教师群体中得到支持，编辑会更有理由认为可迁移性已获验证；现有结果仍需要进一步检验。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "the pilot group (P) with 12 teachers and the non-pilot group (NP) with 27 teachers"
+          },
+          {
+            "page": 11,
+            "quote": "no significant difference between the pilot and non-pilot teachers, validating H6 and H7"
+          },
+          {
+            "page": 3,
+            "quote": "highlighting the transfer of our approach to a wider audience"
+          }
+        ],
+        "caveat": "非试点教师首次使用工具的结果仍是有价值的初步证据；作者也在结论中提出继续研究课堂使用和工具适用过程。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件及对应原始物理页审查；页码以 PDF 文件首页为第1页。",
+    "original": {
+      "issues": [
+        {
+          "issue": "引言夸大了两组教师的易用性效果。",
+          "fact": "引言称两组的易用性、情绪体验和低认知负荷效应量均显著且大；但第10页报告易用性在试点组为 p = 0.288、r = 0.318，在非试点组为 p = 0.104、r = 0.314。按论文自身标准，这两个效应量均为中等，且均未达到统计显著。",
+          "counterfactual": "如果两组的易用性效应确实都显著且大，编辑会更有理由认为易用性结果在两类教师中都有强证据支持；实际结果需要进一步检验。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large"
+            },
+            {
+              "page": 10,
+              "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)"
+            }
+          ],
+          "caveat": "这一问题针对分组后的易用性结论；论文同时报告总体易用性结果显著，且两组的情绪体验和认知负荷结果较积极。"
+        },
+        {
+          "issue": "组间差异不显著不足以证明方法可迁移到更广泛的教师群体。",
+          "fact": "研究比较了12名试点教师与27名首次使用者，组别分析未发现显著差异。这个结果与两组表现相近相容，但也与研究未能检出实际差异相容，不能单凭不显著结果验证等效或推广性。",
+          "counterfactual": "如果研究确实证明了预先界定范围内的组间等效，并在更有代表性的教师群体中得到支持，编辑会更有理由认为可迁移性已获验证；现有结果仍需要进一步检验。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "the pilot group (P) with 12 teachers and the non-pilot group (NP) with 27 teachers"
+            },
+            {
+              "page": 11,
+              "quote": "no significant difference between the pilot and non-pilot teachers, validating H6 and H7"
+            },
+            {
+              "page": 3,
+              "quote": "highlighting the transfer of our approach to a wider audience"
+            }
+          ],
+          "caveat": "非试点教师首次使用工具的结果仍是有价值的初步证据；作者也在结论中提出继续研究课堂使用和工具适用过程。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及对应原始物理页审查；页码以 PDF 文件首页为第1页。"
+    },
+    "pages": [
+      3,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "O07-2024": {
+    "issues": [
+      {
+        "issue": "非二次幂尺寸的均值保持是方法的核心贡献",
+        "fact": "MA 在各层按每个近似值覆盖的原始元素数加权，使末尾不完整数据块能够参与计算，而不会被当成与完整块等大的样本。这支持对非二次幂尺寸数据计算具有均值含义的多分辨率汇总。",
+        "counterfactual": "如果各近似值被一律等权处理，编辑就会错误地认为该方法能在不完整块出现时仍保持原始数据的算术均值，从而高估其相对于文中 FWT 方案的实质改进。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "leaving the last element unchanged when the number of elements is uneven"
+          },
+          {
+            "page": 5,
+            "quote": "each element contributes proportionally to the size of the chunk it was derived from"
+          }
+        ],
+        "caveat": "这里的均值正确性是相对于对应层级的数据块直接求均值而言；实际浮点计算仍有数值误差，且文中实作聚合的是算术均值。"
+      },
+      {
+        "issue": "重构误差优势针对零填充的 FWT 基线",
+        "fact": "实验中的 FWT 对非二次幂块补零，因此其与直接聚合之间的误差包含补零改变均值的影响。该比较支持 MMA 优于这一具体基线，不能据此断言所有处理边界的 FWT 方案都会出现同样误差。",
+        "counterfactual": "如果忽略基线的零填充条件，编辑可能错误地把报告的误差优势归因于所有 FWT 实现，从而高估论文相对于其他边界处理方案的证据范围。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "blocks that are not powers of two are filled with zeros"
+          },
+          {
+            "page": 9,
+            "quote": "the FWT approach requires the data to be padded to the next power of two"
+          }
+        ],
+        "caveat": "论文明确披露了零填充，也解释了它改变聚合结果；这一范围限制不否定所测基线的结果，或 MA 加权设计本身的价值。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据提供的完整稿件文本及可见原始页图审阅；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "非二次幂尺寸的均值保持是方法的核心贡献",
+          "fact": "MA 在各层按每个近似值覆盖的原始元素数加权，使末尾不完整数据块能够参与计算，而不会被当成与完整块等大的样本。这支持对非二次幂尺寸数据计算具有均值含义的多分辨率汇总。",
+          "counterfactual": "如果各近似值被一律等权处理，编辑就会错误地认为该方法能在不完整块出现时仍保持原始数据的算术均值，从而高估其相对于文中 FWT 方案的实质改进。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "leaving the last element unchanged when the number of elements is uneven"
+            },
+            {
+              "page": 5,
+              "quote": "each element contributes proportionally to the size of the chunk it was derived from"
+            }
+          ],
+          "caveat": "这里的均值正确性是相对于对应层级的数据块直接求均值而言；实际浮点计算仍有数值误差，且文中实作聚合的是算术均值。"
+        },
+        {
+          "issue": "重构误差优势针对零填充的 FWT 基线",
+          "fact": "实验中的 FWT 对非二次幂块补零，因此其与直接聚合之间的误差包含补零改变均值的影响。该比较支持 MMA 优于这一具体基线，不能据此断言所有处理边界的 FWT 方案都会出现同样误差。",
+          "counterfactual": "如果忽略基线的零填充条件，编辑可能错误地把报告的误差优势归因于所有 FWT 实现，从而高估论文相对于其他边界处理方案的证据范围。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "blocks that are not powers of two are filled with zeros"
+            },
+            {
+              "page": 9,
+              "quote": "the FWT approach requires the data to be padded to the next power of two"
+            }
+          ],
+          "caveat": "论文明确披露了零填充，也解释了它改变聚合结果；这一范围限制不否定所测基线的结果，或 MA 加权设计本身的价值。"
+        }
+      ],
+      "scope_note": "依据提供的完整稿件文本及可见原始页图审阅；未使用外部资料。"
+    },
+    "pages": [
+      4,
+      5,
+      8,
+      9,
+      10
+    ]
+  },
+  "C06-2025": {
+    "issues": [
+      {
+        "issue": "符号博弈的初始取值限制与具体模型不一致，需进一步检查核心等价性证明。",
+        "fact": "第5页的具体语义允许首次输出选择任意满足守卫的整数；初始寄存器为 0，但输出值不必为 0。第13页却规定初始符号帧中的 d 与所有寄存器相等。这会漏掉首次输出值非零时才启用的接收分支，即使输出守卫采用定理25的受限语法也是如此。因此，按现有定义，具体博弈到符号博弈的对应关系需要进一步论证或修正。",
+        "counterfactual": "如果首次输出确实必须等于初始寄存器值，那么这处初始帧限制就不会造成所述偏差；编辑可能据此认为引理24中的初始对应无需进一步检查。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "provided none of the transitions in S can fire to receive the value v"
+          },
+          {
+            "page": 13,
+            "quote": "all register variables and the variable d equal to each other"
+          },
+          {
+            "page": 15,
+            "quote": "the inital values of all the register variables are 0"
+          }
+        ],
+        "caveat": "这指出的是所写符号构造及其等价性证明中的具体疑点，并不单独证明定理25的可判定性结论为假；允许初始帧表达其他次序关系可能足以修正这一问题。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据提供的全文和原始页面审阅；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "符号博弈的初始取值限制与具体模型不一致，需进一步检查核心等价性证明。",
+          "fact": "第5页的具体语义允许首次输出选择任意满足守卫的整数；初始寄存器为 0，但输出值不必为 0。第13页却规定初始符号帧中的 d 与所有寄存器相等。这会漏掉首次输出值非零时才启用的接收分支，即使输出守卫采用定理25的受限语法也是如此。因此，按现有定义，具体博弈到符号博弈的对应关系需要进一步论证或修正。",
+          "counterfactual": "如果首次输出确实必须等于初始寄存器值，那么这处初始帧限制就不会造成所述偏差；编辑可能据此认为引理24中的初始对应无需进一步检查。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "provided none of the transitions in S can fire to receive the value v"
+            },
+            {
+              "page": 13,
+              "quote": "all register variables and the variable d equal to each other"
+            },
+            {
+              "page": 15,
+              "quote": "the inital values of all the register variables are 0"
+            }
+          ],
+          "caveat": "这指出的是所写符号构造及其等价性证明中的具体疑点，并不单独证明定理25的可判定性结论为假；允许初始帧表达其他次序关系可能足以修正这一问题。"
+        }
+      ],
+      "scope_note": "依据提供的全文和原始页面审阅；未使用外部资料。"
+    },
+    "pages": [
+      5,
+      7,
+      13,
+      15,
+      19
+    ]
+  },
+  "B04-2025": {
+    "issues": [
+      {
+        "issue": "调查支持问题类型具有实践相关性，但不能确认其适用于所有模型。",
+        "fact": "引言将调查结果概括为与所用模型无关；但代码分析只覆盖三个小型开源模型，调查也未按模型验证分类。论文自身报告，样本中最常见的 Wrong Logic 在受访者那里遇见频率较低。",
+        "counterfactual": "如果调查确实逐一验证了不同模型上的问题类型和频率，编辑就可以更有把握地认为分类具有跨模型适用性；现有证据仍需要进一步检验这一点。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "real-world inefficiencies in LLM-generated code regardless of the model used"
+          },
+          {
+            "page": 3,
+            "quote": "the models must be open source and (ii) have fewer than 8B parameters"
+          },
+          {
+            "page": 9,
+            "quote": "it receives a relatively low popularity score (2.22/5)"
+          }
+        ],
+        "caveat": "受访者使用多种模型，其反馈为问题类型的实践相关性提供了支持；频率差异也可能来自任务和使用方式，而不只是模型差异。"
+      },
+      {
+        "issue": "共现图的条件方向被混淆，且不能单独支持因果解释。",
+        "fact": "图 3 按行归一化：0.74 表示有 Readability 问题的样本中有 74% 同时有 General Logic 问题；反方向为 0.05。正文却将 0.74 描述为 General Logic 与 Readability 的共现率，并据此推测逻辑缺陷导致其他质量问题。",
+        "counterfactual": "如果 0.74 确实是以 General Logic 样本为分母的比例，编辑会认为逻辑问题通常伴随可读性问题；即便如此，仍需额外证据才能判断前者是否造成后者。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "Fig. 3. Normalized Category Co-occurrence"
+          },
+          {
+            "page": 7,
+            "quote": "normalized row-wise by the total occurrences of the corresponding category"
+          },
+          {
+            "page": 7,
+            "quote": "particularly Readability (0.74), Errors (0.64), and Maintainability (0.58)"
+          }
+        ],
+        "caveat": "图中较高的反向条件比例仍说明这些问题在部分样本中同时出现；论文的因果措辞也使用了 suggests，而非声称已证明因果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件及原始页面，挑选对编辑判断最关键的两项；页码均为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "调查支持问题类型具有实践相关性，但不能确认其适用于所有模型。",
+          "fact": "引言将调查结果概括为与所用模型无关；但代码分析只覆盖三个小型开源模型，调查也未按模型验证分类。论文自身报告，样本中最常见的 Wrong Logic 在受访者那里遇见频率较低。",
+          "counterfactual": "如果调查确实逐一验证了不同模型上的问题类型和频率，编辑就可以更有把握地认为分类具有跨模型适用性；现有证据仍需要进一步检验这一点。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "real-world inefficiencies in LLM-generated code regardless of the model used"
+            },
+            {
+              "page": 3,
+              "quote": "the models must be open source and (ii) have fewer than 8B parameters"
+            },
+            {
+              "page": 9,
+              "quote": "it receives a relatively low popularity score (2.22/5)"
+            }
+          ],
+          "caveat": "受访者使用多种模型，其反馈为问题类型的实践相关性提供了支持；频率差异也可能来自任务和使用方式，而不只是模型差异。"
+        },
+        {
+          "issue": "共现图的条件方向被混淆，且不能单独支持因果解释。",
+          "fact": "图 3 按行归一化：0.74 表示有 Readability 问题的样本中有 74% 同时有 General Logic 问题；反方向为 0.05。正文却将 0.74 描述为 General Logic 与 Readability 的共现率，并据此推测逻辑缺陷导致其他质量问题。",
+          "counterfactual": "如果 0.74 确实是以 General Logic 样本为分母的比例，编辑会认为逻辑问题通常伴随可读性问题；即便如此，仍需额外证据才能判断前者是否造成后者。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Fig. 3. Normalized Category Co-occurrence"
+            },
+            {
+              "page": 7,
+              "quote": "normalized row-wise by the total occurrences of the corresponding category"
+            },
+            {
+              "page": 7,
+              "quote": "particularly Readability (0.74), Errors (0.64), and Maintainability (0.58)"
+            }
+          ],
+          "caveat": "图中较高的反向条件比例仍说明这些问题在部分样本中同时出现；论文的因果措辞也使用了 suggests，而非声称已证明因果。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及原始页面，挑选对编辑判断最关键的两项；页码均为 PDF 物理页码。"
+    },
+    "pages": [
+      3,
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "B01-2023": {
+    "issues": [
+      {
+        "issue": "“相对既有 CFA 技术的开销几乎可忽略”需要限定比较对象和中断频率。",
+        "fact": "三项应用实验比较的是作者实现的 CFA 引擎与该引擎加 ISM，并未直接测量一项已发表的 CFA 系统。表 III 显示，70 kHz 时加入 ISM 后，三项应用相对于无 CFA 基线的运行时间开销分别增加 6.4、5.1 和 5.8 个百分点；低频时增量则接近零。",
+        "counterfactual": "如果误认为实验直接比较了既有 CFA 系统，且所有测试频率下增量均可忽略，编辑可能高估该方案相对前人工作的性能优势，并低估高频场景下进一步评估实时性需求的必要性。",
+        "evidence": [
+          {
+            "page": 11,
+            "quote": "it isolates the overhead due to the ISM module"
+          },
+          {
+            "page": 11,
+            "quote": "The overhead becomes noticeable when the frequency reaches 10kHz"
+          },
+          {
+            "page": 12,
+            "quote": "TABLE III: OVERHEAD GENERATED BY ISC-FLAT MODULES OVER THE BASELINE."
+          }
+        ],
+        "caveat": "这种消融比较能直接衡量所测实现中 ISM 的增量，低频结果也支持较小开销的限定结论；表中数值经过四舍五入，不能据此推断其他应用或平台的精确开销。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文全文与原始页面评估；未独立核验前人工作的优先权或实现。",
+    "original": {
+      "issues": [
+        {
+          "issue": "“相对既有 CFA 技术的开销几乎可忽略”需要限定比较对象和中断频率。",
+          "fact": "三项应用实验比较的是作者实现的 CFA 引擎与该引擎加 ISM，并未直接测量一项已发表的 CFA 系统。表 III 显示，70 kHz 时加入 ISM 后，三项应用相对于无 CFA 基线的运行时间开销分别增加 6.4、5.1 和 5.8 个百分点；低频时增量则接近零。",
+          "counterfactual": "如果误认为实验直接比较了既有 CFA 系统，且所有测试频率下增量均可忽略，编辑可能高估该方案相对前人工作的性能优势，并低估高频场景下进一步评估实时性需求的必要性。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "it isolates the overhead due to the ISM module"
+            },
+            {
+              "page": 11,
+              "quote": "The overhead becomes noticeable when the frequency reaches 10kHz"
+            },
+            {
+              "page": 12,
+              "quote": "TABLE III: OVERHEAD GENERATED BY ISC-FLAT MODULES OVER THE BASELINE."
+            }
+          ],
+          "caveat": "这种消融比较能直接衡量所测实现中 ISM 的增量，低频结果也支持较小开销的限定结论；表中数值经过四舍五入，不能据此推断其他应用或平台的精确开销。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文全文与原始页面评估；未独立核验前人工作的优先权或实现。"
+    },
+    "pages": [
+      6,
+      8,
+      10,
+      11,
+      12
+    ]
+  },
+  "B03-2024": {
+    "issues": [
+      {
+        "issue": "跨版本适配有实证支持，但效果限于所测流量",
+        "fact": "在所测 Metasploit TLS 1.3 流量上，直接使用的 C-Basic 未检出任何 C2 流量；经过应用行为提取后，C-Behav 的检出率约为 93%，且短、长证书测试结果接近。这支持论文提出的适配方法在该测试范围内有价值。",
+        "counterfactual": "如果直接迁移的基线也有相近检出率，编辑就不应把这些实验视为所提适配步骤带来明显改进的证据。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "no MS flows are detected when using chained certificates or when simply upgrading to TLS 1.3"
+          },
+          {
+            "page": 11,
+            "quote": "performance on the MS test set is slightly lower, with TPRs of around 93%"
+          }
+        ],
+        "caveat": "部分 Metasploit TLS 1.2 流量用于 C-Behav 训练；结果不能证明对未见过的恶意软件家族同样有效，也不能证明优于所有既有方法。"
+      },
+      {
+        "issue": "引言将校园事件的发现归因于两种分类器，正文只支持其中一种",
+        "fact": "引言称两种分类器预测出了与该事件相关的地址，但正文将事件发现归于 C-Cert，并明确说 C-Behav 没有标记该事件。校园流量未完整标注，因此这也不能用于估计两种方法在真实网络中的总体检出率。",
+        "counterfactual": "如果 C-Behav 也标记了该事件，编辑就可将这一案例视为两种方法均有真实场景发现能力的个案证据；现有正文不支持这一归因。",
+        "evidence": [
+          {
+            "page": 12,
+            "quote": "while analyzing the positives pointed out by the C-Cert (DTC) classifier"
+          },
+          {
+            "page": 12,
+            "quote": "the “malware incident” was not flagged by C-Behav"
+          }
+        ],
+        "caveat": "C-Cert 的结果结合专家分析促成了事件发现；单个案例不能衡量其总体检出性能。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及原始物理页面；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "跨版本适配有实证支持，但效果限于所测流量",
+          "fact": "在所测 Metasploit TLS 1.3 流量上，直接使用的 C-Basic 未检出任何 C2 流量；经过应用行为提取后，C-Behav 的检出率约为 93%，且短、长证书测试结果接近。这支持论文提出的适配方法在该测试范围内有价值。",
+          "counterfactual": "如果直接迁移的基线也有相近检出率，编辑就不应把这些实验视为所提适配步骤带来明显改进的证据。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "no MS flows are detected when using chained certificates or when simply upgrading to TLS 1.3"
+            },
+            {
+              "page": 11,
+              "quote": "performance on the MS test set is slightly lower, with TPRs of around 93%"
+            }
+          ],
+          "caveat": "部分 Metasploit TLS 1.2 流量用于 C-Behav 训练；结果不能证明对未见过的恶意软件家族同样有效，也不能证明优于所有既有方法。"
+        },
+        {
+          "issue": "引言将校园事件的发现归因于两种分类器，正文只支持其中一种",
+          "fact": "引言称两种分类器预测出了与该事件相关的地址，但正文将事件发现归于 C-Cert，并明确说 C-Behav 没有标记该事件。校园流量未完整标注，因此这也不能用于估计两种方法在真实网络中的总体检出率。",
+          "counterfactual": "如果 C-Behav 也标记了该事件，编辑就可将这一案例视为两种方法均有真实场景发现能力的个案证据；现有正文不支持这一归因。",
+          "evidence": [
+            {
+              "page": 12,
+              "quote": "while analyzing the positives pointed out by the C-Cert (DTC) classifier"
+            },
+            {
+              "page": 12,
+              "quote": "the “malware incident” was not flagged by C-Behav"
+            }
+          ],
+          "caveat": "C-Cert 的结果结合专家分析促成了事件发现；单个案例不能衡量其总体检出性能。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及原始物理页面；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      4,
+      5,
+      7,
+      11,
+      12
+    ]
+  },
+  "A09-2025": {
+    "issues": [
+      {
+        "issue": "受支持的贡献：揭示隐私保护与重复采集之间的实际取舍",
+        "fact": "在所研究的多伦多服务体系中，部分服务机构只能查看本机构内的服务历史，因而需要再次询问类似问题。论文还记录了工作人员如何在尊重当事人自主权和满足即时需求之间作判断。",
+        "counterfactual": "如果各机构能够完整查看相关历史且无须重复采集，编辑就不应将这种隐私与数据采集之间的张力视为本案例的重要发现。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "can only see the client’s service history within their organization"
+          },
+          {
+            "page": 8,
+            "quote": "the housing worker can delve into this further as they build rapport with the client"
+          }
+        ],
+        "caveat": "这是特定城市的定性案例；每日重复询问也可能用于更新变化的情况，不能全部归因于跨机构共享限制。"
+      },
+      {
+        "issue": "持续评估改善数据准确性的效果仍需检验",
+        "fact": "论文记录了工作人员持续更新资料的做法，并据此推断能够随时间获得更准确的数据；但文中没有提供与真实情况或其他评估方式的准确性比较。",
+        "counterfactual": "如果持续更新已被直接证明能提高准确性，编辑可以把数据质量改善视为经过验证的效果；现有证据更适合支持其作为值得进一步检验的机制。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "workers have no way to establish ground truths about a client’s circumstances"
+          },
+          {
+            "page": 9,
+            "quote": "to collecting more accurate client data over time"
+          }
+        ],
+        "caveat": "这不否定持续评估在该市的实际存在或其潜在价值。工作人员的描述支持后续分享信息可能增加；论文也承认资料随时间变化。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给手稿及原始页面判断；页码为 PDF 物理页码。对预测模型的影响属于基于数据实践提出的风险，并非本研究直接测得的模型结果。",
+    "original": {
+      "issues": [
+        {
+          "issue": "受支持的贡献：揭示隐私保护与重复采集之间的实际取舍",
+          "fact": "在所研究的多伦多服务体系中，部分服务机构只能查看本机构内的服务历史，因而需要再次询问类似问题。论文还记录了工作人员如何在尊重当事人自主权和满足即时需求之间作判断。",
+          "counterfactual": "如果各机构能够完整查看相关历史且无须重复采集，编辑就不应将这种隐私与数据采集之间的张力视为本案例的重要发现。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "can only see the client’s service history within their organization"
+            },
+            {
+              "page": 8,
+              "quote": "the housing worker can delve into this further as they build rapport with the client"
+            }
+          ],
+          "caveat": "这是特定城市的定性案例；每日重复询问也可能用于更新变化的情况，不能全部归因于跨机构共享限制。"
+        },
+        {
+          "issue": "持续评估改善数据准确性的效果仍需检验",
+          "fact": "论文记录了工作人员持续更新资料的做法，并据此推断能够随时间获得更准确的数据；但文中没有提供与真实情况或其他评估方式的准确性比较。",
+          "counterfactual": "如果持续更新已被直接证明能提高准确性，编辑可以把数据质量改善视为经过验证的效果；现有证据更适合支持其作为值得进一步检验的机制。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "workers have no way to establish ground truths about a client’s circumstances"
+            },
+            {
+              "page": 9,
+              "quote": "to collecting more accurate client data over time"
+            }
+          ],
+          "caveat": "这不否定持续评估在该市的实际存在或其潜在价值。工作人员的描述支持后续分享信息可能增加；论文也承认资料随时间变化。"
+        }
+      ],
+      "scope_note": "仅依据所给手稿及原始页面判断；页码为 PDF 物理页码。对预测模型的影响属于基于数据实践提出的风险，并非本研究直接测得的模型结果。"
+    },
+    "pages": [
+      5,
+      7,
+      8,
+      9,
+      12
+    ]
+  },
+  "B05-2023": {
+    "issues": [],
+    "omitted": [
+      {
+        "issue": "表 3 中竞争方法的结果与表 2 中标为“Ours”的结果重复，影响对该方法相对于竞争方法的提升幅度的判断。",
+        "fact": "三个共同模型的全部指标均一致：例如，表 2 中 BERT-HAM 的“Ours”行与表 3 中 BERT-HAM 行均为 65.4、61.8、6.7。如果表 2 的标签表示这些结果已加入本文方法，表 3 就不能清楚地提供未加入本文方法的独立基线。",
+        "counterfactual": "如果表 3 的行确实是未加入本文方法的独立竞争方法结果，那么完整配置高于这些行的结果可直接支持所报告的竞争方法比较；按当前标注，编辑需要先请作者澄清这些数值的来源和配置。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "Table 2: Performance evaluation of the pipeline approach and our model"
+          },
+          {
+            "page": 9,
+            "quote": "Ours 65.4 (+2.0) 61.8 (+1.7) 6.7 (+0.6)"
+          },
+          {
+            "page": 10,
+            "quote": "Table 3: The evaluation results of our proposed model with the competing methods"
+          },
+          {
+            "page": 10,
+            "quote": "BERT-HAM 65.4 61.8 6.7"
+          }
+        ],
+        "caveat": "数值重复也可能源于表格标签或实验配置的未说明含义，不能仅凭这一点断定实验结果错误。表 2 中与所列重写流水线的比较，以及表 3 中的消融比较，是不同证据，不因此一并失效。"
+      }
+    ],
+    "scope_note": "仅依据所提供的稿件和原始页面；问题针对所报告的竞争方法比较，不推断未报告实验的结果。",
+    "original": {
+      "issues": [
+        {
+          "issue": "表 3 的竞争方法结果与表 2 中标为“Ours”的结果完全相同，使论文相对于竞争方法的提升难以判断。",
+          "fact": "在所列的三个共同模型上，表 3 的 BERT-HAE、BERT-HAM 和 BERT-CoQAC 的三项指标，分别与表 2 中对应模型的“Ours”行完全一致。例如，BERT-HAM 均为 F1 65.4、HEQ-Q 61.8、HEQ-D 6.7。若表 2 的标签含义无误，表 3 可能将本方法的结果作为竞争方法结果列出，因此不能据此确定对这些竞争方法的提升幅度。",
+          "counterfactual": "如果表 3 的这些行是可核实的、未加入本方法的竞争方法结果，那么完整配置高于这些行的结果就能直接支持论文相对于所列竞争方法取得提升的主张；目前需要作者澄清并提供对应的独立基线结果。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "Table 2: Performance evaluation of the pipeline approach and our model"
+            },
+            {
+              "page": 9,
+              "quote": "Ours 65.4 (+2.0) 61.8 (+1.7) 6.7 (+0.6)"
+            },
+            {
+              "page": 10,
+              "quote": "Table 3: The evaluation results of our proposed model with the competing methods"
+            },
+            {
+              "page": 10,
+              "quote": "BERT-HAM 65.4 61.8 6.7"
+            }
+          ],
+          "caveat": "表格标签或实验配置可能另有未说明的含义，不能仅凭数值一致断定结果有误。表 2 中本方法高于所列重写流水线的比较，以及表 3 的消融结果，属于不同证据，不能因此一并否定。"
+        }
+      ],
+      "scope_note": "仅依据提供的完整稿件和原始页面审阅；上述问题针对表中竞争方法比较的解释，不推断其他未报告实验的结果。"
+    },
+    "pages": [
+      6,
+      7,
+      9,
+      10,
+      11
+    ]
+  },
+  "O08-2023": {
+    "issues": [
+      {
+        "issue": "主要实验结果支持该增强方法在所测数据上的有效性。",
+        "fact": "在英语→西班牙语的 JFLEG 非流畅句子评测中，完整增强模型的 BLEU 为 27.2，干净数据基线为 25.4；同规模增强控制模型为 26.4，对比同为 2.0M 的干净基线高 1.0 BLEU。",
+        "counterfactual": "如果同规模增强模型没有优于干净基线，编辑就更可能认为报告的增益主要依赖增加训练数据，而不是增强数据本身。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Therefore, our work focuses on the English→Spanish translation direction."
+          },
+          {
+            "page": 9,
+            "quote": "Table 3: NMT Performance on Fluent (manually corrected) and Disfluent (L2) sentences."
+          },
+          {
+            "page": 9,
+            "quote": "9 TRGP Control 2.0M 27.3 61.1 0.867 26.4 61.9 0.859 0.9"
+          }
+        ],
+        "caveat": "1.8 BLEU 是 9.0M 完整模型相对 2.0M 干净基线的差值；同规模比较显示增益仍在，但较小。论文没有据此证明对其他语言对或学习者群体也有相同效果。"
+      },
+      {
+        "issue": "错误分布可用于构造增强数据，但不能单凭这些标注确认其反映学习者的认知成因。",
+        "fact": "作者从 100 个 JFLEG 句子的流畅改写中标注错误，写作者的母语未说明；作者也指出改写自由度和编码方式可能增加某些错误的计数。因此，观察到的类别频率同时受到改写和标注方式影响。",
+        "counterfactual": "如果这些计数不受改写方式影响，且学习者母语和认知过程得到独立验证，编辑就有更强依据将其视为学习者错误成因及真实分布的证据，而不只是生成数据的经验依据。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "We randomly select 100 sentences from the JFLEG dataset to perform manual error annotations"
+          },
+          {
+            "page": 4,
+            "quote": "various (but unspecified) native languages"
+          },
+          {
+            "page": 6,
+            "quote": "Since the rewrites have minimal constraints, a higher degree of freedom would cause more diverse rewrites, and thus more errors."
+          }
+        ],
+        "caveat": "这些限制不否定观察到的翻译效果，也不排除该分布近似真实错误分布；论文自己已承认改写和编码方式可能影响计数。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及原始页图判断；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "主要实验结果支持该增强方法在所测数据上的有效性。",
+          "fact": "在英语→西班牙语的 JFLEG 非流畅句子评测中，完整增强模型的 BLEU 为 27.2，干净数据基线为 25.4；同规模增强控制模型为 26.4，对比同为 2.0M 的干净基线高 1.0 BLEU。",
+          "counterfactual": "如果同规模增强模型没有优于干净基线，编辑就更可能认为报告的增益主要依赖增加训练数据，而不是增强数据本身。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "Therefore, our work focuses on the English→Spanish translation direction."
+            },
+            {
+              "page": 9,
+              "quote": "Table 3: NMT Performance on Fluent (manually corrected) and Disfluent (L2) sentences."
+            },
+            {
+              "page": 9,
+              "quote": "9 TRGP Control 2.0M 27.3 61.1 0.867 26.4 61.9 0.859 0.9"
+            }
+          ],
+          "caveat": "1.8 BLEU 是 9.0M 完整模型相对 2.0M 干净基线的差值；同规模比较显示增益仍在，但较小。论文没有据此证明对其他语言对或学习者群体也有相同效果。"
+        },
+        {
+          "issue": "错误分布可用于构造增强数据，但不能单凭这些标注确认其反映学习者的认知成因。",
+          "fact": "作者从 100 个 JFLEG 句子的流畅改写中标注错误，写作者的母语未说明；作者也指出改写自由度和编码方式可能增加某些错误的计数。因此，观察到的类别频率同时受到改写和标注方式影响。",
+          "counterfactual": "如果这些计数不受改写方式影响，且学习者母语和认知过程得到独立验证，编辑就有更强依据将其视为学习者错误成因及真实分布的证据，而不只是生成数据的经验依据。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "We randomly select 100 sentences from the JFLEG dataset to perform manual error annotations"
+            },
+            {
+              "page": 4,
+              "quote": "various (but unspecified) native languages"
+            },
+            {
+              "page": 6,
+              "quote": "Since the rewrites have minimal constraints, a higher degree of freedom would cause more diverse rewrites, and thus more errors."
+            }
+          ],
+          "caveat": "这些限制不否定观察到的翻译效果，也不排除该分布近似真实错误分布；论文自己已承认改写和编码方式可能影响计数。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及原始页图判断；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      4,
+      6,
+      8,
+      9,
+      10
+    ]
+  },
+  "O10-2024": {
+    "issues": [
+      {
+        "issue": "课程后的学生感知不能单独证实技能显著提升",
+        "fact": "研究用课程结束后的可选开放题收集学生认为最有价值的内容；两届共38人中14人回答，7人提到演讲或公开表达。论文没有报告技能的课前测量或比较组，却在结论中声称专业技能显著提升。",
+        "counterfactual": "如果这些数据能够可靠测出技能变化并支持课程效果，编辑就可能认为技能提升的幅度和课程作用已经得到证实，无需进一步评估。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "question 4.1 is an open text based question aimed to understand what the students found beneficial about the course."
+          },
+          {
+            "page": 8,
+            "quote": "TABLE V: Categorization of text responses from optional question 4.1"
+          },
+          {
+            "page": 9,
+            "quote": "significantly improving professional skills deemed critical by industry employers"
+          }
+        ],
+        "caveat": "回答者确实报告了感知收益，这支持论文关于学生感知的较窄结论；它也不证明课程没有提升技能。两届问卷回应率分别为17.4%和86.7%，推广到所有学生时还需谨慎。"
+      },
+      {
+        "issue": "团队及技术负责人背景与原型类型无关的结论过强",
+        "fact": "两届共8个团队中，7个展示硬件类原型，仅1个展示软件类原型；唯一的软件类团队由计算机工程专业学生担任技术负责人。这些观察不足以排除团队构成或负责人背景对原型类型的影响。",
+        "counterfactual": "如果这些数据足以排除背景影响，编辑就可能认为跨专业团队构成及技术负责人专业与产出类型的关系已得到明确回答，无需更多团队或进一步比较。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Inspection of Table VI shows that regardless of the makeup of the teams degree program most teams (i.e., 87.5%) utilize hardware with embedded software."
+          },
+          {
+            "page": 8,
+            "quote": "The CTO within that team was from the CE degree program"
+          },
+          {
+            "page": 9,
+            "quote": "the demonstrative prototype each team produces for their pitch presentation is not dependent on the degree program"
+          }
+        ],
+        "caveat": "数据确实显示不同专业背景的团队和技术负责人都可能产出硬件类原型；这与存在背景影响并不矛盾。原型分类还将含嵌入式软件的硬件归为硬件类。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所提供的完整稿件及对应实体页码审查研究主张和证据；未核查外部文献。",
+    "original": {
+      "issues": [
+        {
+          "issue": "课程后的学生感知不能单独证实技能显著提升",
+          "fact": "研究用课程结束后的可选开放题收集学生认为最有价值的内容；两届共38人中14人回答，7人提到演讲或公开表达。论文没有报告技能的课前测量或比较组，却在结论中声称专业技能显著提升。",
+          "counterfactual": "如果这些数据能够可靠测出技能变化并支持课程效果，编辑就可能认为技能提升的幅度和课程作用已经得到证实，无需进一步评估。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "question 4.1 is an open text based question aimed to understand what the students found beneficial about the course."
+            },
+            {
+              "page": 8,
+              "quote": "TABLE V: Categorization of text responses from optional question 4.1"
+            },
+            {
+              "page": 9,
+              "quote": "significantly improving professional skills deemed critical by industry employers"
+            }
+          ],
+          "caveat": "回答者确实报告了感知收益，这支持论文关于学生感知的较窄结论；它也不证明课程没有提升技能。两届问卷回应率分别为17.4%和86.7%，推广到所有学生时还需谨慎。"
+        },
+        {
+          "issue": "团队及技术负责人背景与原型类型无关的结论过强",
+          "fact": "两届共8个团队中，7个展示硬件类原型，仅1个展示软件类原型；唯一的软件类团队由计算机工程专业学生担任技术负责人。这些观察不足以排除团队构成或负责人背景对原型类型的影响。",
+          "counterfactual": "如果这些数据足以排除背景影响，编辑就可能认为跨专业团队构成及技术负责人专业与产出类型的关系已得到明确回答，无需更多团队或进一步比较。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "Inspection of Table VI shows that regardless of the makeup of the teams degree program most teams (i.e., 87.5%) utilize hardware with embedded software."
+            },
+            {
+              "page": 8,
+              "quote": "The CTO within that team was from the CE degree program"
+            },
+            {
+              "page": 9,
+              "quote": "the demonstrative prototype each team produces for their pitch presentation is not dependent on the degree program"
+            }
+          ],
+          "caveat": "数据确实显示不同专业背景的团队和技术负责人都可能产出硬件类原型；这与存在背景影响并不矛盾。原型分类还将含嵌入式软件的硬件归为硬件类。"
+        }
+      ],
+      "scope_note": "仅依据所提供的完整稿件及对应实体页码审查研究主张和证据；未核查外部文献。"
+    },
+    "pages": [
+      2,
+      4,
+      7,
+      8,
+      9
+    ]
+  },
+  "O07-2023": {
+    "issues": [
+      {
+        "issue": "与 DeepLabCut 的性能比较需要进一步核查",
+        "fact": "在同一人工标注真值上的小鼠实验中，本文方法的平均 MPJPE 为 14.1 像素，DeepLabCut 为 8.5 像素。论文未报告支持“差异不显著”的统计检验或不确定性结果。",
+        "counterfactual": "如果两者的误差实际上接近且有充分统计证据支持，编辑就会较少需要追问无标注训练带来的精度代价；现有结果则要求进一步检查差异大小及其不确定性。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "Table 1. MPJPE of predicted poses."
+          },
+          {
+            "page": 10,
+            "quote": "Table 2. MPJPE of predicted poses with DLC."
+          },
+          {
+            "page": 10,
+            "quote": "the overall MPJPE is lower for DLC"
+          },
+          {
+            "page": 11,
+            "quote": "is not significantly different from DLC"
+          }
+        ],
+        "caveat": "平均误差不能说明每个关节上的表现；论文也承认 DLC 整体更优。DeepLabCut 仅用一个视频中的 100 张连续标注图像训练，结果受这一基线设置影响；没有显著性检验也不等于已经证明差异具有统计显著性。"
+      },
+      {
+        "issue": "合成姿态先验是相对前作的具体贡献",
+        "fact": "论文将人体自监督姿态估计方法适配小鼠，并以三维小鼠模型生成的二维姿态先验替代来自数据集的人工姿态标注，使训练不需要真实图像的人工姿态标注。",
+        "counterfactual": "如果训练仍须依赖真实数据集的人工姿态标注，编辑就会错误地认为该方法相对前作降低了标注要求。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "The method extends the self-supervised approach of [18]"
+          },
+          {
+            "page": 5,
+            "quote": "We also generate an empirical prior for 2D mouse pose"
+          },
+          {
+            "page": 7,
+            "quote": "We entirely generate the 2D pose prior required for the discriminator D using synthetic data."
+          }
+        ],
+        "caveat": "这一贡献依赖已有的三维动物模型及其生成的姿态先验，并不意味着无需模型准备，也不证明对任意动物或拍摄条件均有效。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文正文和物理页码判断；小鼠结果主要来自 ALS 啮齿动物模型的跑台视频，马和斑马结果为定性展示。",
+    "original": {
+      "issues": [
+        {
+          "issue": "与 DeepLabCut 的性能比较需要进一步核查",
+          "fact": "在同一人工标注真值上的小鼠实验中，本文方法的平均 MPJPE 为 14.1 像素，DeepLabCut 为 8.5 像素。论文未报告支持“差异不显著”的统计检验或不确定性结果。",
+          "counterfactual": "如果两者的误差实际上接近且有充分统计证据支持，编辑就会较少需要追问无标注训练带来的精度代价；现有结果则要求进一步检查差异大小及其不确定性。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "Table 1. MPJPE of predicted poses."
+            },
+            {
+              "page": 10,
+              "quote": "Table 2. MPJPE of predicted poses with DLC."
+            },
+            {
+              "page": 10,
+              "quote": "the overall MPJPE is lower for DLC"
+            },
+            {
+              "page": 11,
+              "quote": "is not significantly different from DLC"
+            }
+          ],
+          "caveat": "平均误差不能说明每个关节上的表现；论文也承认 DLC 整体更优。DeepLabCut 仅用一个视频中的 100 张连续标注图像训练，结果受这一基线设置影响；没有显著性检验也不等于已经证明差异具有统计显著性。"
+        },
+        {
+          "issue": "合成姿态先验是相对前作的具体贡献",
+          "fact": "论文将人体自监督姿态估计方法适配小鼠，并以三维小鼠模型生成的二维姿态先验替代来自数据集的人工姿态标注，使训练不需要真实图像的人工姿态标注。",
+          "counterfactual": "如果训练仍须依赖真实数据集的人工姿态标注，编辑就会错误地认为该方法相对前作降低了标注要求。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "The method extends the self-supervised approach of [18]"
+            },
+            {
+              "page": 5,
+              "quote": "We also generate an empirical prior for 2D mouse pose"
+            },
+            {
+              "page": 7,
+              "quote": "We entirely generate the 2D pose prior required for the discriminator D using synthetic data."
+            }
+          ],
+          "caveat": "这一贡献依赖已有的三维动物模型及其生成的姿态先验，并不意味着无需模型准备，也不证明对任意动物或拍摄条件均有效。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文和物理页码判断；小鼠结果主要来自 ALS 啮齿动物模型的跑台视频，马和斑马结果为定性展示。"
+    },
+    "pages": [
+      5,
+      7,
+      9,
+      10,
+      11
+    ]
+  },
+  "B06-2025": {
+    "issues": [
+      {
+        "issue": "TOD 的实测贡献：在所测配置中，shared 降低了后排序检查开销，并增加了限时内解出的问题数。",
+        "fact": "在 Vampire 前向 demodulation 的四组配置中，shared 相比 off 的限时求解总数均有增加。例如 Otter/LPO 从 3064 增至 3092；同组后排序检查指令占比从 20.0% 降至 7.7%。这为方法在所测任务上的实际价值提供了直接证据。",
+        "counterfactual": "如果这些结果反向，编辑就不能依据该实验认定 TOD 在所测配置中同时降低了后排序开销并提高了限时求解总数，需要进一步审查方法的实际收益。",
+        "evidence": [
+          {
+            "page": 14,
+            "quote": "We ignored problems where TODs are not used at all"
+          },
+          {
+            "page": 15,
+            "quote": "Table 1. Number of problems solved by Vampire within 60s."
+          },
+          {
+            "page": 16,
+            "quote": "Table 2. Number of instructions spent on post-ordering checks"
+          }
+        ],
+        "caveat": "评估排除了完全未使用 TOD 的问题，只涉及 Vampire 的前向 demodulation；Otter/LPO 的 shared 也失去了 off 能解出的两个问题。局部指令占比下降不等于整体运行时间按相同比例下降，论文还报告部分配置达到内存上限的问题增多。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件和原始页面判断。正确性定理是方法的关键主张，但仅凭证明篇幅有限，不能认定其错误；材料也不足以独立核实相对既有工作的首创性。",
+    "original": {
+      "issues": [
+        {
+          "issue": "TOD 的实测贡献：在所测配置中，shared 降低了后排序检查开销，并增加了限时内解出的问题数。",
+          "fact": "在 Vampire 前向 demodulation 的四组配置中，shared 相比 off 的限时求解总数均有增加。例如 Otter/LPO 从 3064 增至 3092；同组后排序检查指令占比从 20.0% 降至 7.7%。这为方法在所测任务上的实际价值提供了直接证据。",
+          "counterfactual": "如果这些结果反向，编辑就不能依据该实验认定 TOD 在所测配置中同时降低了后排序开销并提高了限时求解总数，需要进一步审查方法的实际收益。",
+          "evidence": [
+            {
+              "page": 14,
+              "quote": "We ignored problems where TODs are not used at all"
+            },
+            {
+              "page": 15,
+              "quote": "Table 1. Number of problems solved by Vampire within 60s."
+            },
+            {
+              "page": 16,
+              "quote": "Table 2. Number of instructions spent on post-ordering checks"
+            }
+          ],
+          "caveat": "评估排除了完全未使用 TOD 的问题，只涉及 Vampire 的前向 demodulation；Otter/LPO 的 shared 也失去了 off 能解出的两个问题。局部指令占比下降不等于整体运行时间按相同比例下降，论文还报告部分配置达到内存上限的问题增多。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件和原始页面判断。正确性定理是方法的关键主张，但仅凭证明篇幅有限，不能认定其错误；材料也不足以独立核实相对既有工作的首创性。"
+    },
+    "pages": [
+      8,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "A04-2024": {
+    "issues": [
+      {
+        "issue": "核心局部性现象对模型的适用范围有明显差异",
+        "fact": "在作者的全模型统计中，OPT-30B 约 17% 的神经元承担 80% 的激活；LLaMA2（SwiGLU）-70B 则需要约 75%。因此，介绍中“小部分热神经元承担超过 80% 激活”的概括不能同等适用于所有所测模型。",
+        "counterfactual": "如果所测模型都只需很小一部分神经元即可覆盖 80% 的激活，编辑就会更有理由认为这一局部性是跨模型普遍成立的基础，并对方法在不同激活函数上的适用性有更强信心。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "approximately 17% of neurons in OPT-30B, 26% in LLaMA2 (ReGLU)-70B, and 75% in LLaMA2 (SwiGLU)-70B"
+          },
+          {
+            "page": 13,
+            "quote": "PowerInfer achieves a speedup of 1.47× to 1.7×"
+          }
+        ],
+        "caveat": "75% 的结果仍体现一定程度的激活集中，且所测 SwiGLU 模型仍有加速；这不否定方法有效。论文也明确指出高稀疏模型更适合该方法。"
+      },
+      {
+        "issue": "消融实验支持混合执行和放置策略在所测配置中的增量贡献",
+        "fact": "相对 llama.cpp，仅加入预测器和神经元算子时，Bamboo-7B 和 Falcon-40B 分别加速 1.87 倍和 3.32 倍；依次加入混合执行与放置策略后，分别达到 3.62 倍和 11.69 倍。这支持整体收益不只来自已有的预测激活思路。",
+        "counterfactual": "如果加入混合执行和放置策略后速度没有进一步改善，编辑就会更难认定系统设计相对预测器与稀疏算子的组合提供了实质性增量，需要进一步审查其贡献来源。",
+        "evidence": [
+          {
+            "page": 12,
+            "quote": "performance boosts of 1.87× and 3.32× for Bamboo-7B and Falcon-40B, respectively"
+          },
+          {
+            "page": 12,
+            "quote": "Finally, incorporating +Policy results in improvements of 3.62× and 11.69×."
+          }
+        ],
+        "caveat": "这是两个模型和两种硬件配置上的逐步消融；各步骤改变多个相关机制，不能据此把全部增量精确归因于单一机制，也不能推断其他模型均有相同收益。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文和原始页面判断；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "核心局部性现象对模型的适用范围有明显差异",
+          "fact": "在作者的全模型统计中，OPT-30B 约 17% 的神经元承担 80% 的激活；LLaMA2（SwiGLU）-70B 则需要约 75%。因此，介绍中“小部分热神经元承担超过 80% 激活”的概括不能同等适用于所有所测模型。",
+          "counterfactual": "如果所测模型都只需很小一部分神经元即可覆盖 80% 的激活，编辑就会更有理由认为这一局部性是跨模型普遍成立的基础，并对方法在不同激活函数上的适用性有更强信心。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "approximately 17% of neurons in OPT-30B, 26% in LLaMA2 (ReGLU)-70B, and 75% in LLaMA2 (SwiGLU)-70B"
+            },
+            {
+              "page": 13,
+              "quote": "PowerInfer achieves a speedup of 1.47× to 1.7×"
+            }
+          ],
+          "caveat": "75% 的结果仍体现一定程度的激活集中，且所测 SwiGLU 模型仍有加速；这不否定方法有效。论文也明确指出高稀疏模型更适合该方法。"
+        },
+        {
+          "issue": "消融实验支持混合执行和放置策略在所测配置中的增量贡献",
+          "fact": "相对 llama.cpp，仅加入预测器和神经元算子时，Bamboo-7B 和 Falcon-40B 分别加速 1.87 倍和 3.32 倍；依次加入混合执行与放置策略后，分别达到 3.62 倍和 11.69 倍。这支持整体收益不只来自已有的预测激活思路。",
+          "counterfactual": "如果加入混合执行和放置策略后速度没有进一步改善，编辑就会更难认定系统设计相对预测器与稀疏算子的组合提供了实质性增量，需要进一步审查其贡献来源。",
+          "evidence": [
+            {
+              "page": 12,
+              "quote": "performance boosts of 1.87× and 3.32× for Bamboo-7B and Falcon-40B, respectively"
+            },
+            {
+              "page": 12,
+              "quote": "Finally, incorporating +Policy results in improvements of 3.62× and 11.69×."
+            }
+          ],
+          "caveat": "这是两个模型和两种硬件配置上的逐步消融；各步骤改变多个相关机制，不能据此把全部增量精确归因于单一机制，也不能推断其他模型均有相同收益。"
+        }
+      ],
+      "scope_note": "仅依据所给论文和原始页面判断；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      4,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "O01-2025": {
+    "issues": [
+      {
+        "issue": "定理 3 的逆向结论存在量词次序问题。",
+        "fact": "第 10 页要求同一个双模拟关系适用于所有赋值，而第 13 页的逻辑条件只要求在每个固定赋值下，两进程满足相同公式。有限且像有限的反例是 P = a.0 + a.b.0 + a.μ.0，Q = P + a.(p :→ b.0)。固定赋值时，Q 的新增分支后继分别等价于 0、b.0 或 μ.0，因此 P、Q 满足相同公式；但 P 没有一个固定的 a 后继能在所有赋值下与 p :→ b.0 双模拟。",
+        "counterfactual": "如果逐赋值的逻辑等价足以推出跨赋值的统一双模拟，编辑便可以接受定理 3 的逆向结论。上述反例表明，该核心刻画需要修正，或需要改变双模拟定义。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "if for every evaluation w ∈ W, it holds that for all process terms P, Q with P R Q"
+          },
+          {
+            "page": 13,
+            "quote": "P ∼ Q iff for every w ∈ W and for every ϕ ∈ LHM"
+          }
+        ],
+        "caveat": "这针对定理 3 的逆向及文中跨赋值的双模拟定义；不否定固定赋值下的逻辑刻画，也不直接否定定理 2 的可靠性结论。"
+      }
+    ],
+    "omitted": [
+      {
+        "issue": "案例对服务器崩溃后原客户端能否重试的表述前后不一致。",
+        "fact": "第 14 页称服务器崩溃后客户端仍可向另一服务器重试；第 16 页对所展示的服务器崩溃执行则明确指出客户端死锁。所列客户端只在收到网络故障或服务不可用消息后重试，而所展示的崩溃路径没有发送此类消息。",
+        "counterfactual": "如果崩溃后的原请求确实会重试，编辑可能认为案例已展示该请求的恢复能力；实际展示的是原客户端受阻，而另一客户端在特定条件下仍可能完成请求。",
+        "evidence": [
+          {
+            "page": 14,
+            "quote": "the client can still retry its request to the other server"
+          },
+          {
+            "page": 16,
+            "quote": "Note that now the client deadlocks"
+          },
+          {
+            "page": 17,
+            "quote": "accepted by LB and S2, assuming that all the conditions are evaluated to true"
+          }
+        ],
+        "caveat": "第 17 页提出可使用超时，并给出另一客户端成功的一条条件执行路径。这支持局部故障不必使整个系统停止，但不证明原请求会恢复。"
+      }
+    ],
+    "scope_note": "仅依据所给论文正文和原始页面判断；页码为物理 PDF 页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "定理 3 的逻辑刻画存在量词次序问题，且有有限进程反例。",
+          "fact": "第 10 页的双模拟要求同一个关系适用于所有赋值；第 13 页的逻辑条件只要求每个赋值下的公式结果相同。令 P = a.0 + a.b.0 + a.μ.0，Q = P + a.(p :→ b.0)。对任意固定赋值，新增分支的后继分别等价于 0、b.0 或 μ.0，因此 P、Q 在该赋值下满足相同公式；但没有 P 的单个 a 后继能在所有赋值下与 p :→ b.0 双模拟。因此按文中定义 P ≁ Q。两者均为有限且像有限进程。",
+          "counterfactual": "如果逐赋值的逻辑等价确实足以推出统一双模拟，编辑就可以接受定理 3 的逆向结论；实际反例表明该核心刻画需要修正或改变定义。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "if for every evaluation w ∈ W, it holds that for all process terms P, Q with P R Q"
+            },
+            {
+              "page": 13,
+              "quote": "P ∼ Q iff for every w ∈ W and for every ϕ ∈ LHM"
+            }
+          ],
+          "caveat": "这针对定理 3 的逆向及文中跨赋值的双模拟定义；它不否定固定赋值下的逻辑刻画，也不直接否定有限进程的公理可靠性定理。"
+        },
+        {
+          "issue": "案例对故障请求能否重试的描述前后不一致。",
+          "fact": "第 14 页称服务器崩溃后客户端仍可向另一服务器重试；但第 16 页对这一执行明确指出客户端死锁。所列客户端仅在收到网络故障或服务不可用消息后重试，而服务器崩溃路径没有发送此类消息。",
+          "counterfactual": "如果故障请求确实会自动重试，编辑可能认为案例已展示该请求的恢复能力；实际案例只展示其他客户端在特定条件下仍可能完成请求。",
+          "evidence": [
+            {
+              "page": 14,
+              "quote": "the client can still retry its request to the other server"
+            },
+            {
+              "page": 16,
+              "quote": "Note that now the client deadlocks"
+            },
+            {
+              "page": 17,
+              "quote": "accepted by LB and S2, assuming that all the conditions are evaluated to true"
+            }
+          ],
+          "caveat": "第 17 页提出可使用超时，并给出另一客户端成功的一条条件执行路径；这支持局部故障不必使整个系统终止，但不证明原请求会恢复。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文及所附原始页面判断；页码为物理 PDF 页码。"
+    },
+    "pages": [
+      10,
+      11,
+      13,
+      16,
+      17
+    ]
+  },
+  "C03-2025": {
+    "issues": [],
+    "omitted": [
+      {
+        "issue": "论文定义的候选表集合没有充分利用已知子查询及其完整结果，因此不能直接代表交换方实际观察到结果后的信息状态。",
+        "fact": "第 11 页的候选集合只要求返回结果中的每一行能与候选原表中的不同行兼容，并未要求候选表执行已知子查询后恰好产生该结果。例如，子查询筛选 A=1 并返回 A，若结果为空，交换方可以排除含 A=1 的表；但论文的候选集合仍会包含这些表。按该集合计算的后验概率因此可能低估交换方获得的信息。",
+        "counterfactual": "如果候选集合恰好包含所有能产生所观察结果的原表，编辑便可将其后验比较视为对该观察模型下信息最小化的支持。由于集合不满足这一条件，论文从形式化比较推及实际信息最小化的核心主张需要进一步审查。",
+        "evidence": [
+          {
+            "page": 11,
+            "quote": "under the condition that Rᵢ is the result of the evaluation of q̂ᵢ"
+          },
+          {
+            "page": 11,
+            "quote": "all entries in Rᵢ must have exactly one compatible entry in T̃"
+          },
+          {
+            "page": 10,
+            "quote": "correctly reconstructing the full tables T₁, . . . Tₛ"
+          }
+        ],
+        "caveat": "这一问题针对候选集合作为观察结果后信息状态的解释，本身不证明算法在论文定义的指标下不最优。该指标关注完整表的重构，也不直接衡量所有形式的隐私泄露。"
+      }
+    ],
+    "scope_note": "仅依据所给手稿及原始页面审阅；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "候选表集合没有充分利用已知子查询的结果，因而最优性指标未必反映交换方实际获得的信息。",
+          "fact": "第 11 页的候选集合只要求返回结果中的每一行能在候选原表中找到兼容行，没有要求候选表执行已知子查询后恰好得到该结果。例如，子查询筛选 A=1 并返回 A，若结果为空，交换方可排除所有含 A=1 的候选表；但文中定义会将这些表也纳入候选集合。由此计算的后验概率可能低估实际信息泄露，论文中的最优性证明不能直接支持其所述的实际信息最小化结论。",
+          "counterfactual": "如果该候选集合确实包含且仅包含所有会产生所观测结果的表，编辑便可将定理中的后验比较视为对该观测模型下实际信息最小化的支持；事实并非如此，因此核心最优性主张需要进一步审查。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "all entries in Ri must have exactly one compatible entry in T̃"
+            },
+            {
+              "page": 11,
+              "quote": "under the condition that Ri is the result of the evaluation of q̂i"
+            },
+            {
+              "page": 10,
+              "quote": "correctly reconstructing the full tables T1, . . . Ts"
+            }
+          ],
+          "caveat": "这一问题针对论文将候选集合解释为观测结果后的信息状态；它本身不证明算法在该文形式化指标下的最优性定理为假。指标还专门衡量完整表的重构，而非所有形式的隐私泄露。"
+        }
+      ],
+      "scope_note": "仅依据所给手稿及附件中的原始页面审阅；未使用外部资料。"
+    },
+    "pages": [
+      5,
+      7,
+      10,
+      11,
+      12
+    ]
+  },
+  "B09-2025": {
+    "issues": [
+      {
+        "issue": "最新快照的域名占比存在数量级不一致",
+        "fact": "第 5 页正文称前十个域名合计占 0.06%，但表 3 列出的十个百分比合计约 0.65%，其中首行单独就为 0.10%。两处不能同时按相同分母和百分比单位成立，需要核对表格、分母或正文。",
+        "counterfactual": "如果表中百分比与正文一致，编辑就不需要进一步核查这一展示案例的比例计算；目前若直接采信两者，可能错误判断该快照的来源集中程度及汇总数据的可靠性。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "the top 10 domains only make up 0.06% of records"
+          },
+          {
+            "page": 5,
+            "quote": "Table 3: Top 10 domains by number of URLs in the CC-MAIN-2024-18 snapshot"
+          },
+          {
+            "page": 5,
+            "quote": "www.ncbi.nlm.nih.gov 326,881 0.10"
+          }
+        ],
+        "caveat": "不一致可能来自表格百分比的标注或计算错误，不能仅凭论文断定底层域名计数有误；正文的 0.06% 与图 2 所示约数十亿条 URL 的规模大致相容。"
+      },
+      {
+        "issue": "纽约时报案例支持资源的描述性用途，但需要额外索引",
+        "fact": "作者报告纽约时报域名在对应 Common Crawl 快照和 C4 中的占比分别为 0.02% 和 0.05%；进一步查询原始索引后，图 1 显示站内栏目分布也有变化，档案栏目在 C4 中的占比差约为 −0.042。该案例展示了资源可用于发现来源和内容分布差异。",
+        "counterfactual": "如果两者没有这些可观察的分布差异，编辑就不应将该案例视为资源能够揭示筛选前后内容构成变化的实证示范。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "this share grows to 0.05% in C4 (170,000 records)"
+          },
+          {
+            "page": 5,
+            "quote": "By querying the index of this Common Crawl snapshot"
+          },
+          {
+            "page": 5,
+            "quote": "Figure 1: Differences in content distribution across sections between C4 and Common Crawl datasets."
+          }
+        ],
+        "caveat": "Common Crawl 发布汇总是域名级；栏目比较还查询了原始索引。观察到的差异不能单独归因于某一条过滤规则，也不能据此推广到其他网站或训练语料。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给完整稿件及所附物理页图像审阅；页码按 PDF 物理页计。未核验外部数据或资源。",
+    "original": {
+      "issues": [
+        {
+          "issue": "最新快照的域名占比存在数量级不一致",
+          "fact": "第 5 页正文称前十个域名合计占 0.06%，但表 3 列出的十个百分比合计约 0.65%，其中首行单独就为 0.10%。两处不能同时按相同分母和百分比单位成立，需要核对表格、分母或正文。",
+          "counterfactual": "如果表中百分比与正文一致，编辑就不需要进一步核查这一展示案例的比例计算；目前若直接采信两者，可能错误判断该快照的来源集中程度及汇总数据的可靠性。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "the top 10 domains only make up 0.06% of records"
+            },
+            {
+              "page": 5,
+              "quote": "Table 3: Top 10 domains by number of URLs in the CC-MAIN-2024-18 snapshot"
+            },
+            {
+              "page": 5,
+              "quote": "www.ncbi.nlm.nih.gov 326,881 0.10"
+            }
+          ],
+          "caveat": "不一致可能来自表格百分比的标注或计算错误，不能仅凭论文断定底层域名计数有误；正文的 0.06% 与图 2 所示约数十亿条 URL 的规模大致相容。"
+        },
+        {
+          "issue": "纽约时报案例支持资源的描述性用途，但需要额外索引",
+          "fact": "作者报告纽约时报域名在对应 Common Crawl 快照和 C4 中的占比分别为 0.02% 和 0.05%；进一步查询原始索引后，图 1 显示站内栏目分布也有变化，档案栏目在 C4 中的占比差约为 −0.042。该案例展示了资源可用于发现来源和内容分布差异。",
+          "counterfactual": "如果两者没有这些可观察的分布差异，编辑就不应将该案例视为资源能够揭示筛选前后内容构成变化的实证示范。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "this share grows to 0.05% in C4 (170,000 records)"
+            },
+            {
+              "page": 5,
+              "quote": "By querying the index of this Common Crawl snapshot"
+            },
+            {
+              "page": 5,
+              "quote": "Figure 1: Differences in content distribution across sections between C4 and Common Crawl datasets."
+            }
+          ],
+          "caveat": "Common Crawl 发布汇总是域名级；栏目比较还查询了原始索引。观察到的差异不能单独归因于某一条过滤规则，也不能据此推广到其他网站或训练语料。"
+        }
+      ],
+      "scope_note": "仅依据所给完整稿件及所附物理页图像审阅；页码按 PDF 物理页计。未核验外部数据或资源。"
+    },
+    "pages": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "O05-2024": {
+    "issues": [
+      {
+        "issue": "相对既有方法的贡献",
+        "fact": "论文将既有知识驱动关系搜索从人与地点扩展到人与人，并在 InTaVia 示例中用关系两端各自的分面筛选人群。",
+        "counterfactual": "如果既有方法已经以相同方式支持两个人群之间的分面关系搜索，编辑就可能高估本文相对于前作的方法推进。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "the approach is extended to searching relations between persons"
+          },
+          {
+            "page": 8,
+            "quote": "properties can be defined separately in a search"
+          }
+        ],
+        "caveat": "这一定位依据本文对前作的描述；仅凭本文不能独立核实前作的全部功能，也不能据此判断该扩展在整个领域中的新颖性。"
+      },
+      {
+        "issue": "跨数据集数量差异的历史解释需要进一步检验",
+        "fact": "InTaVia 示例中，作者从不同传记数据集记录的师生关系数量推测奥地利与斯洛文尼亚的联系更多，并联系地理和文化距离解释；但这些计数受所收录人物和关系的覆盖范围影响。",
+        "counterfactual": "如果各数据集的收录和关系记录差异足以造成这一数量差距，编辑就不能把示例中的计数差异当作历史联系强弱差异的可靠证据；这一解释需要进一步考察。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "There are only 11 relations to Finland, while there is over one hundred relations to persons in the Slovenian data."
+          },
+          {
+            "page": 8,
+            "quote": "Slovenia is geographically and culturally much closer to Austria than Finland."
+          }
+        ],
+        "caveat": "作者使用了“seems”这一谨慎表述，并明确讨论的是数据集中的关系；观察到的计数差异本身仍可作为探索性结果。本文未证明覆盖差异实际造成了该差距。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文和原始页面判断；页码为文件的物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "相对既有方法的贡献",
+          "fact": "论文将既有知识驱动关系搜索从人与地点扩展到人与人，并在 InTaVia 示例中用关系两端各自的分面筛选人群。",
+          "counterfactual": "如果既有方法已经以相同方式支持两个人群之间的分面关系搜索，编辑就可能高估本文相对于前作的方法推进。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "the approach is extended to searching relations between persons"
+            },
+            {
+              "page": 8,
+              "quote": "properties can be defined separately in a search"
+            }
+          ],
+          "caveat": "这一定位依据本文对前作的描述；仅凭本文不能独立核实前作的全部功能，也不能据此判断该扩展在整个领域中的新颖性。"
+        },
+        {
+          "issue": "跨数据集数量差异的历史解释需要进一步检验",
+          "fact": "InTaVia 示例中，作者从不同传记数据集记录的师生关系数量推测奥地利与斯洛文尼亚的联系更多，并联系地理和文化距离解释；但这些计数受所收录人物和关系的覆盖范围影响。",
+          "counterfactual": "如果各数据集的收录和关系记录差异足以造成这一数量差距，编辑就不能把示例中的计数差异当作历史联系强弱差异的可靠证据；这一解释需要进一步考察。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "There are only 11 relations to Finland, while there is over one hundred relations to persons in the Slovenian data."
+            },
+            {
+              "page": 8,
+              "quote": "Slovenia is geographically and culturally much closer to Austria than Finland."
+            }
+          ],
+          "caveat": "作者使用了“seems”这一谨慎表述，并明确讨论的是数据集中的关系；观察到的计数差异本身仍可作为探索性结果。本文未证明覆盖差异实际造成了该差距。"
+        }
+      ],
+      "scope_note": "仅依据所给论文和原始页面判断；页码为文件的物理页码。"
+    },
+    "pages": [
+      3,
+      8,
+      10,
+      11,
+      13
+    ]
+  },
+  "C08-2024": {
+    "issues": [
+      {
+        "issue": "允许渐近消失偏差的末次迭代收敛，是有条件支持的理论贡献",
+        "fact": "对广义 Sinkhorn 迭代，正式定理在步长平方可和但总和发散、偏差渐近消失、噪声二阶矩有界，以及梯度正则性和势函数轨迹预紧等条件下，给出末次迭代几乎必然收敛。它比文中无偏估计下的平均迭代结果覆盖了不同情形。",
+        "counterfactual": "如果这一结论只覆盖无偏估计或只保证平均迭代收敛，编辑就不能据此认为连续时间分析支持了有偏噪声下的末次迭代收敛。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "Theorem 3.4 establishes asymptotic last-iterate convergence when one employs stochastic and biased gradient estimates."
+          },
+          {
+            "page": 21,
+            "quote": "δF is Lipschitz and bounded on a neighborhood of (πⁿ)ₙ∈ℕ"
+          },
+          {
+            "page": 21,
+            "quote": "(g(t))ₜ≥₀ is a precompact set in the topology of L∞"
+          }
+        ],
+        "caveat": "第 6 页明确将定理标为非正式表述；完整条件在第 21 页。该结果没有给出非渐近收敛速率，也不能直接推广到偏差持续存在的情形。"
+      },
+      {
+        "issue": "一般扩散系数下，附录的控制问题与漂移递推所需公式不一致",
+        "fact": "第 8 页定理 4.2 的辅助过程漂移为 vⁿ+γσ²∇log ℓⁿ；第 24 页推导出的控制代价中对应项为 σ⁴γ(1−γ)|∇log ℓⁿ|²/2。第 25 页命题 C.2 分别写成 vⁿ+γ∇log ℓⁿ 和 σ²γ(1−γ)|∇log ℓⁿ|²/2。因而按原文公式，命题 C.2 在一般 σ 下不能直接给出定理 4.2 所需的控制问题。",
+        "counterfactual": "如果这些系数在一般 σ 下相互一致，编辑就无需因这一内部矛盾要求作者重新核对命题 C.2 及其计算额外漂移项的依据。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "provided we can calculate the additional ∇Vₜ component"
+          },
+          {
+            "page": 25,
+            "quote": "Consider the following controlled SDE with drift bₜ = vⁿₜ + γ∇log ℓⁿₜ and control uₜ"
+          },
+          {
+            "page": 25,
+            "quote": "with cₜ = ½σ²γ(1 − γ)|∇log ℓⁿₜ|²"
+          }
+        ],
+        "caveat": "这些系数在 σ=1 时相合；第 8 页后续的流构造也明确采用了 σ=1。这里的问题针对命题 C.2 的一般 σ 表述，不足以单独推翻定理 4.2 的漂移公式或全文的收敛结论。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文正文及对应物理页审阅；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "允许渐近消失偏差的末次迭代收敛，是有条件支持的理论贡献",
+          "fact": "对广义 Sinkhorn 迭代，正式定理在步长平方可和但总和发散、偏差渐近消失、噪声二阶矩有界，以及梯度正则性和势函数轨迹预紧等条件下，给出末次迭代几乎必然收敛。它比文中无偏估计下的平均迭代结果覆盖了不同情形。",
+          "counterfactual": "如果这一结论只覆盖无偏估计或只保证平均迭代收敛，编辑就不能据此认为连续时间分析支持了有偏噪声下的末次迭代收敛。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "Theorem 3.4 establishes asymptotic last-iterate convergence when one employs stochastic and biased gradient estimates."
+            },
+            {
+              "page": 21,
+              "quote": "δF is Lipschitz and bounded on a neighborhood of (πⁿ)ₙ∈ℕ"
+            },
+            {
+              "page": 21,
+              "quote": "(g(t))ₜ≥₀ is a precompact set in the topology of L∞"
+            }
+          ],
+          "caveat": "第 6 页明确将定理标为非正式表述；完整条件在第 21 页。该结果没有给出非渐近收敛速率，也不能直接推广到偏差持续存在的情形。"
+        },
+        {
+          "issue": "一般扩散系数下，附录的控制问题与漂移递推所需公式不一致",
+          "fact": "第 8 页定理 4.2 的辅助过程漂移为 vⁿ+γσ²∇log ℓⁿ；第 24 页推导出的控制代价中对应项为 σ⁴γ(1−γ)|∇log ℓⁿ|²/2。第 25 页命题 C.2 分别写成 vⁿ+γ∇log ℓⁿ 和 σ²γ(1−γ)|∇log ℓⁿ|²/2。因而按原文公式，命题 C.2 在一般 σ 下不能直接给出定理 4.2 所需的控制问题。",
+          "counterfactual": "如果这些系数在一般 σ 下相互一致，编辑就无需因这一内部矛盾要求作者重新核对命题 C.2 及其计算额外漂移项的依据。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "provided we can calculate the additional ∇Vₜ component"
+            },
+            {
+              "page": 25,
+              "quote": "Consider the following controlled SDE with drift bₜ = vⁿₜ + γ∇log ℓⁿₜ and control uₜ"
+            },
+            {
+              "page": 25,
+              "quote": "with cₜ = ½σ²γ(1 − γ)|∇log ℓⁿₜ|²"
+            }
+          ],
+          "caveat": "这些系数在 σ=1 时相合；第 8 页后续的流构造也明确采用了 σ=1。这里的问题针对命题 C.2 的一般 σ 表述，不足以单独推翻定理 4.2 的漂移公式或全文的收敛结论。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文及对应物理页审阅；未使用外部资料。"
+    },
+    "pages": [
+      4,
+      6,
+      8,
+      21,
+      25
+    ]
+  },
+  "B10-2023": {
+    "issues": [
+      {
+        "issue": "式 6 的目标函数不能保证类别间相似度逐项接近",
+        "fact": "按论文写出的式 6，文本相似度与聚类中心相似度的差值直接求和。正负差值可以抵消；最小化该项还会推动聚类中心的相似度总和增大，并不必然使每一对类别的相似度接近文本字典。因此，正文声称这一公式确保聚类中心遵循各类别的语义关系，在数学上不成立。",
+        "counterfactual": "如果该损失对每一项偏差都施加非负惩罚，编辑就有理由认为目标函数直接约束了逐项匹配；按现有写法，这一核心机制需要进一步核查。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "their cosine similarity values are close to those obtained in Table 1"
+          },
+          {
+            "page": 6,
+            "quote": "LML−Cluster = 1/N² ∑ᵢ ∑ⱼ DictText(i, j) − CentAll(i, j)"
+          },
+          {
+            "page": 6,
+            "quote": "This formulation ensures that the cluster output is well separated semantically"
+          }
+        ],
+        "caveat": "这是对论文所写公式及其保证的判断；实际实现可能采用了不同的损失，其他损失项也可能影响最终结果。表 3 的消融结果仍可支持所实现组件对性能有影响，但不能单独证明逐项语义匹配。"
+      },
+      {
+        "issue": "对已有多标签胸片 GZSL 工作的定位与文内证据不一致",
+        "fact": "引言将包括文献 [8] 在内的上述胸片工作全部归为单标签；但表 2 将 Hayat [8] 列为多标签 GZSL 方法，参考文献题名也明确写有多标签广义零样本胸片分类。这使引言对前人工作范围的概括不成立。",
+        "counterfactual": "如果这些前作确实都只处理单标签，编辑可能认为本文相对于所列胸片 GZSL 文献首次进入多标签设定；现有文内证据要求将进展定位在相对于已有多标签方法的具体方法和结果上。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "However all the above works operate in the single label setting"
+          },
+          {
+            "page": 7,
+            "quote": "Multi Label GZSL Methods"
+          },
+          {
+            "page": 7,
+            "quote": "Hayat [8] 79.1 69.2 73.8"
+          },
+          {
+            "page": 10,
+            "quote": "Multi-label generalized zero shot learning for the classification of disease in chest radiographs"
+          }
+        ],
+        "caveat": "这不否定本文具体方法的新意或报告的性能优势。表 2 比较时以聚类中心代替属性向量，因而对各基线结果的解释也受该设定限制。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文全文和原始页面判断；页码为物理 PDF 页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "式 6 的目标函数不能保证类别间相似度逐项接近",
+          "fact": "按论文写出的式 6，文本相似度与聚类中心相似度的差值直接求和。正负差值可以抵消；最小化该项还会推动聚类中心的相似度总和增大，并不必然使每一对类别的相似度接近文本字典。因此，正文声称这一公式确保聚类中心遵循各类别的语义关系，在数学上不成立。",
+          "counterfactual": "如果该损失对每一项偏差都施加非负惩罚，编辑就有理由认为目标函数直接约束了逐项匹配；按现有写法，这一核心机制需要进一步核查。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "their cosine similarity values are close to those obtained in Table 1"
+            },
+            {
+              "page": 6,
+              "quote": "LML−Cluster = 1/N² ∑ᵢ ∑ⱼ DictText(i, j) − CentAll(i, j)"
+            },
+            {
+              "page": 6,
+              "quote": "This formulation ensures that the cluster output is well separated semantically"
+            }
+          ],
+          "caveat": "这是对论文所写公式及其保证的判断；实际实现可能采用了不同的损失，其他损失项也可能影响最终结果。表 3 的消融结果仍可支持所实现组件对性能有影响，但不能单独证明逐项语义匹配。"
+        },
+        {
+          "issue": "对已有多标签胸片 GZSL 工作的定位与文内证据不一致",
+          "fact": "引言将包括文献 [8] 在内的上述胸片工作全部归为单标签；但表 2 将 Hayat [8] 列为多标签 GZSL 方法，参考文献题名也明确写有多标签广义零样本胸片分类。这使引言对前人工作范围的概括不成立。",
+          "counterfactual": "如果这些前作确实都只处理单标签，编辑可能认为本文相对于所列胸片 GZSL 文献首次进入多标签设定；现有文内证据要求将进展定位在相对于已有多标签方法的具体方法和结果上。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "However all the above works operate in the single label setting"
+            },
+            {
+              "page": 7,
+              "quote": "Multi Label GZSL Methods"
+            },
+            {
+              "page": 7,
+              "quote": "Hayat [8] 79.1 69.2 73.8"
+            },
+            {
+              "page": 10,
+              "quote": "Multi-label generalized zero shot learning for the classification of disease in chest radiographs"
+            }
+          ],
+          "caveat": "这不否定本文具体方法的新意或报告的性能优势。表 2 比较时以聚类中心代替属性向量，因而对各基线结果的解释也受该设定限制。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文全文和原始页面判断；页码为物理 PDF 页码。"
+    },
+    "pages": [
+      3,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "C06-2024": {
+    "issues": [
+      {
+        "issue": "多项式大小限制的量词不明确，影响受限验证问题的定义和复杂度结论。",
+        "fact": "第10页对每个给定博弈的模型集合使用“某个多项式”。如果该多项式可以随单个模型任意选择，那么任何有限模型都可被某个常数多项式界定，限制就不起作用。要支持统一的多项式时间复杂度论证，需要明确界限如何对所有输入统一固定。",
+        "counterfactual": "如果每个模型都可以自行选择界限，却被误认为已有统一固定的界限，编辑可能错误地认为受限问题及其复杂度上界已按文中形式得到充分确立，无需进一步核查。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "whose size is not greater than p(n) for some polynomial p"
+          },
+          {
+            "page": 16,
+            "quote": "the size of an epistemic model is not greater than p(n) for some polynomial p"
+          }
+        ],
+        "caveat": "作者可能意在让同一个多项式对所有输入统一固定；若如此，需要说明它如何作为问题定义的一部分。这个量词问题本身不证明相应复杂度结论必然错误。"
+      },
+      {
+        "issue": "对既有理性验证研究的概括与同页列出的前作不一致。",
+        "fact": "论文先将文献[14]描述为采用帕累托最优性作为理性标准，随后却称上述所有研究都采用纳什均衡或其精化。前者至少使后一个全称概括需要收窄或解释。",
+        "counterfactual": "如果编辑接受所有所列前作都以纳什均衡或其精化为标准，就可能高估本文相对于既有非纳什理性标准的定位差异。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "taking Pareto-optimality as the notion of rationality"
+          },
+          {
+            "page": 3,
+            "quote": "all of them take NE or its refinement as criteria of rationality"
+          }
+        ],
+        "caveat": "稿件仍可因把知识模型和理性的共同知识用于图博弈验证而具有独立贡献；仅凭这一内部不一致，不能否定该贡献的新颖性。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文正文及原始页面判断；未核查外部文献。",
+    "original": {
+      "issues": [
+        {
+          "issue": "多项式大小限制的量词不明确，影响受限验证问题的定义和复杂度结论。",
+          "fact": "第10页对每个给定博弈的模型集合使用“某个多项式”。如果该多项式可以随单个模型任意选择，那么任何有限模型都可被某个常数多项式界定，限制就不起作用。要支持统一的多项式时间复杂度论证，需要明确界限如何对所有输入统一固定。",
+          "counterfactual": "如果每个模型都可以自行选择界限，却被误认为已有统一固定的界限，编辑可能错误地认为受限问题及其复杂度上界已按文中形式得到充分确立，无需进一步核查。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "whose size is not greater than p(n) for some polynomial p"
+            },
+            {
+              "page": 16,
+              "quote": "the size of an epistemic model is not greater than p(n) for some polynomial p"
+            }
+          ],
+          "caveat": "作者可能意在让同一个多项式对所有输入统一固定；若如此，需要说明它如何作为问题定义的一部分。这个量词问题本身不证明相应复杂度结论必然错误。"
+        },
+        {
+          "issue": "对既有理性验证研究的概括与同页列出的前作不一致。",
+          "fact": "论文先将文献[14]描述为采用帕累托最优性作为理性标准，随后却称上述所有研究都采用纳什均衡或其精化。前者至少使后一个全称概括需要收窄或解释。",
+          "counterfactual": "如果编辑接受所有所列前作都以纳什均衡或其精化为标准，就可能高估本文相对于既有非纳什理性标准的定位差异。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "taking Pareto-optimality as the notion of rationality"
+            },
+            {
+              "page": 3,
+              "quote": "all of them take NE or its refinement as criteria of rationality"
+            }
+          ],
+          "caveat": "稿件仍可因把知识模型和理性的共同知识用于图博弈验证而具有独立贡献；仅凭这一内部不一致，不能否定该贡献的新颖性。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文正文及原始页面判断；未核查外部文献。"
+    },
+    "pages": [
+      3,
+      9,
+      10,
+      15,
+      16
+    ]
+  },
+  "A04-2025": {
+    "issues": [
+      {
+        "issue": "所测融合算子体现了 Cypress 的性能贡献",
+        "fact": "在 H100 上的 GEMM+Reduction 测试中，Cypress 报告达到 Triton 的 2.02–2.18 倍吞吐量。作者检查了 Triton 的执行方式，并通过调整 Cypress 的映射和生成代码复现了 Triton 的性能，为计算重叠和累加器位置的解释提供了支持。",
+        "counterfactual": "如果 Cypress 在该测试中没有明显优势，或改变这两项条件后不能复现 Triton 的性能，编辑就不应把这一案例视为映射控制与异步执行带来实际收益的有力证据。",
+        "evidence": [
+          {
+            "page": 18,
+            "quote": "achieving a 2.02-2.18x speedup over Triton"
+          },
+          {
+            "page": 19,
+            "quote": "code to reproduce the performance achieved by Triton."
+          }
+        ],
+        "caveat": "结果限于论文所测硬件、程序及基线设置；复现尝试同时改变了映射和生成代码，不能据此分别量化两种因素的贡献。"
+      },
+      {
+        "issue": "Flash Attention 3 的自动化依赖人工重写算法",
+        "fact": "Cypress 能在所测 Flash Attention 3 程序中推断交错的通信和同步，但作者先将主循环改写成所需的流水线形式；论文没有表明编译器自动发现了这一算法变换。",
+        "counterfactual": "如果编译器也能从原始循环自动得到所需流水线，编辑会低估 Cypress 在算法调度自动化方面相对于现有实现的进展。",
+        "evidence": [
+          {
+            "page": 19,
+            "quote": "once the main loop has been rewritten in the desired pipelined manner"
+          },
+          {
+            "page": 19,
+            "quote": "infers all of the interleaved communication and synchronization"
+          }
+        ],
+        "caveat": "人工改写并不否定编译器自动处理通信和同步的贡献；论文已在该段明确说明这一前提。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给论文全文及原始页面审阅；性能判断限定于文中报告的实验条件。",
+    "original": {
+      "issues": [
+        {
+          "issue": "所测融合算子体现了 Cypress 的性能贡献",
+          "fact": "在 H100 上的 GEMM+Reduction 测试中，Cypress 报告达到 Triton 的 2.02–2.18 倍吞吐量。作者检查了 Triton 的执行方式，并通过调整 Cypress 的映射和生成代码复现了 Triton 的性能，为计算重叠和累加器位置的解释提供了支持。",
+          "counterfactual": "如果 Cypress 在该测试中没有明显优势，或改变这两项条件后不能复现 Triton 的性能，编辑就不应把这一案例视为映射控制与异步执行带来实际收益的有力证据。",
+          "evidence": [
+            {
+              "page": 18,
+              "quote": "achieving a 2.02-2.18x speedup over Triton"
+            },
+            {
+              "page": 19,
+              "quote": "code to reproduce the performance achieved by Triton."
+            }
+          ],
+          "caveat": "结果限于论文所测硬件、程序及基线设置；复现尝试同时改变了映射和生成代码，不能据此分别量化两种因素的贡献。"
+        },
+        {
+          "issue": "Flash Attention 3 的自动化依赖人工重写算法",
+          "fact": "Cypress 能在所测 Flash Attention 3 程序中推断交错的通信和同步，但作者先将主循环改写成所需的流水线形式；论文没有表明编译器自动发现了这一算法变换。",
+          "counterfactual": "如果编译器也能从原始循环自动得到所需流水线，编辑会低估 Cypress 在算法调度自动化方面相对于现有实现的进展。",
+          "evidence": [
+            {
+              "page": 19,
+              "quote": "once the main loop has been rewritten in the desired pipelined manner"
+            },
+            {
+              "page": 19,
+              "quote": "infers all of the interleaved communication and synchronization"
+            }
+          ],
+          "caveat": "人工改写并不否定编译器自动处理通信和同步的贡献；论文已在该段明确说明这一前提。"
+        }
+      ],
+      "scope_note": "依据所给论文全文及原始页面审阅；性能判断限定于文中报告的实验条件。"
+    },
+    "pages": [
+      3,
+      6,
+      18,
+      19,
+      20
+    ]
+  },
+  "C01-2025": {
+    "issues": [
+      {
+        "issue": "支持的贡献：在所测 SNN 层模块上，两种设计均减少了相对基线和论文所选前代架构的 CLB 用量。",
+        "fact": "对 10 至 100 个神经元的层模块，SpiRecMUX 和 SpiRecARITH 相对 Intel Stratix 10 平均分别少用 13.49% 和 20.13% 的 CLB；相对论文选取的 SOTA 架构，平均用量分别为其 95.29% 和 87.99%。",
+        "counterfactual": "如果这些下降不存在，编辑就不能据此认为新设计在该工作负载上比所选前代架构更节省逻辑资源。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "use, on average, 13.49% and 20.13% fewer CLBs than the baseline"
+          },
+          {
+            "page": 6,
+            "quote": "SpiRecARITH utilize, on average, 95.29% and 87.99% of the CLBs, respectively"
+          }
+        ],
+        "caveat": "这是建模和映射得到的层模块结果；SNN 应用采用单一加速器架构和全连接 MNIST 模型，不能直接推及其他 SNN 实现。"
+      },
+      {
+        "issue": "结论中相对 SOTA 的延迟优势与表中结果不一致。",
+        "fact": "表 III 中，十个 SNN 规模的 CPD 均以 BASE 为 100%。按所列百分比等权平均，SOTA 为 86.2%，SpiRecMUX 为 97.2%，SpiRecARITH 为 96.7%；两种新设计的平均 CPD 均高于 SOTA。各规模结果也并非一致改善。",
+        "counterfactual": "如果两种新设计的平均 CPD 确实低于 SOTA，编辑可将延迟也视为其相对前代的优势；现有数据要求进一步审查结论中对 SOTA 的延迟比较。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "considerable area and delay benefits for SNN workloads compared to baseline and state-of-the-art architectures"
+          },
+          {
+            "page": 9,
+            "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+          },
+          {
+            "page": 9,
+            "quote": "SOTA 60 59 68 74 88 91 134 98 93 93"
+          },
+          {
+            "page": 9,
+            "quote": "SpiRecMUX 66 83 114 108 107 94 108 104 79 109"
+          },
+          {
+            "page": 9,
+            "quote": "SpiRecARITH 64 63 93 94 103 107 114 133 79 117"
+          }
+        ],
+        "caveat": "表中结果仍支持两种设计相对 BASE 的平均 CPD 下降，以及相对 SOTA 的 CLB 资源优势；上述均值依据表内取整后的百分比计算。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及其物理页码评估；CPD 比较限于表 III 所列的十个 SNN 层模块规模。",
+    "original": {
+      "issues": [
+        {
+          "issue": "支持的贡献：在所测 SNN 层模块上，两种设计均减少了相对基线和论文所选前代架构的 CLB 用量。",
+          "fact": "对 10 至 100 个神经元的层模块，SpiRecMUX 和 SpiRecARITH 相对 Intel Stratix 10 平均分别少用 13.49% 和 20.13% 的 CLB；相对论文选取的 SOTA 架构，平均用量分别为其 95.29% 和 87.99%。",
+          "counterfactual": "如果这些下降不存在，编辑就不能据此认为新设计在该工作负载上比所选前代架构更节省逻辑资源。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "use, on average, 13.49% and 20.13% fewer CLBs than the baseline"
+            },
+            {
+              "page": 6,
+              "quote": "SpiRecARITH utilize, on average, 95.29% and 87.99% of the CLBs, respectively"
+            }
+          ],
+          "caveat": "这是建模和映射得到的层模块结果；SNN 应用采用单一加速器架构和全连接 MNIST 模型，不能直接推及其他 SNN 实现。"
+        },
+        {
+          "issue": "结论中相对 SOTA 的延迟优势与表中结果不一致。",
+          "fact": "表 III 中，十个 SNN 规模的 CPD 均以 BASE 为 100%。按所列百分比等权平均，SOTA 为 86.2%，SpiRecMUX 为 97.2%，SpiRecARITH 为 96.7%；两种新设计的平均 CPD 均高于 SOTA。各规模结果也并非一致改善。",
+          "counterfactual": "如果两种新设计的平均 CPD 确实低于 SOTA，编辑可将延迟也视为其相对前代的优势；现有数据要求进一步审查结论中对 SOTA 的延迟比较。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "considerable area and delay benefits for SNN workloads compared to baseline and state-of-the-art architectures"
+            },
+            {
+              "page": 9,
+              "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+            },
+            {
+              "page": 9,
+              "quote": "SOTA 60 59 68 74 88 91 134 98 93 93"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecMUX 66 83 114 108 107 94 108 104 79 109"
+            },
+            {
+              "page": 9,
+              "quote": "SpiRecARITH 64 63 93 94 103 107 114 133 79 117"
+            }
+          ],
+          "caveat": "表中结果仍支持两种设计相对 BASE 的平均 CPD 下降，以及相对 SOTA 的 CLB 资源优势；上述均值依据表内取整后的百分比计算。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及其物理页码评估；CPD 比较限于表 III 所列的十个 SNN 层模块规模。"
+    },
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      9
+    ]
+  },
+  "O03-2025": {
+    "issues": [
+      {
+        "issue": "摘要对隐私评估结果的概括与表 2 不符",
+        "fact": "在本次模拟实验中，TVAE 的精确匹配结果加入所称 DP 后，SD-IDR 从 0.0644 升至 0.0688，SD-MIA 从 0.00888 升至 0.0144。多个模型在较大匹配阈值下的加入 DP 后 SD-IDR 也超过 0.09。",
+        "counterfactual": "如果这些结果确实一致下降且全部低于 0.09，编辑可能认为摘要的统一结论得到实验支持，无须要求作者按模型和匹配阈值修正结论。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "DP consistently lowers both identity disclosure risk (SD-IDR) and membership-inference attack risk (SD-MIA)"
+          },
+          {
+            "page": 1,
+            "quote": "with all DP-augmented models staying below the 0.09 regulatory threshold"
+          },
+          {
+            "page": 6,
+            "quote": "TVAE 0 6.44e-02 6.88e-02 8.88e-03 1.44e-02"
+          },
+          {
+            "page": 6,
+            "quote": "Table 2: Privacy evaluations across models and differential privacy (DP) variants"
+          }
+        ],
+        "caveat": "第 6 页正文将结论限定为总体趋势，并指出应考察多个匹配阈值；多数表格比较确实显示风险下降。表中的阈值比较本身也不能单独证明满足监管要求。"
+      },
+      {
+        "issue": "所称差分隐私机制缺少与其保证相对应的论证",
+        "fact": "论文将训练前的噪声注入称为局部差分隐私，并将混合权重 ε 称为隐私预算；但所给公式使用数据分布的均值和标准差确定噪声，文中没有说明这些参数如何取得、保护或校准，也没有证明该机制达到所称预算的隐私保证。",
+        "counterfactual": "如果文中给出了覆盖参数获取与噪声校准的有效隐私证明，编辑就可能将这些变体视为具有明确差分隐私保证，而不必首先核查这一核心方法前提。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "We utilize a local DP approach [23], similar to dχ [24]"
+          },
+          {
+            "page": 3,
+            "quote": "DP(x, ϵ) = (1 − ϵ)x + ϵ × Laplace(µX, σX)"
+          },
+          {
+            "page": 3,
+            "quote": "Given ϵ ∈ [0, 1] is the privacy budget"
+          }
+        ],
+        "caveat": "这指出的是稿件未建立所声称的保证，并非证明任何可能的参数选择都不能满足某种隐私定义。实验中的经验风险数值仍可作为所测试扰动方案的观察结果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所提供的完整稿件文本及实际提供的第 1、3、4、5、6 页原图；未核查外部资料或代码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "摘要对隐私评估结果的概括与表 2 不符",
+          "fact": "在本次模拟实验中，TVAE 的精确匹配结果加入所称 DP 后，SD-IDR 从 0.0644 升至 0.0688，SD-MIA 从 0.00888 升至 0.0144。多个模型在较大匹配阈值下的加入 DP 后 SD-IDR 也超过 0.09。",
+          "counterfactual": "如果这些结果确实一致下降且全部低于 0.09，编辑可能认为摘要的统一结论得到实验支持，无须要求作者按模型和匹配阈值修正结论。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "DP consistently lowers both identity disclosure risk (SD-IDR) and membership-inference attack risk (SD-MIA)"
+            },
+            {
+              "page": 1,
+              "quote": "with all DP-augmented models staying below the 0.09 regulatory threshold"
+            },
+            {
+              "page": 6,
+              "quote": "TVAE 0 6.44e-02 6.88e-02 8.88e-03 1.44e-02"
+            },
+            {
+              "page": 6,
+              "quote": "Table 2: Privacy evaluations across models and differential privacy (DP) variants"
+            }
+          ],
+          "caveat": "第 6 页正文将结论限定为总体趋势，并指出应考察多个匹配阈值；多数表格比较确实显示风险下降。表中的阈值比较本身也不能单独证明满足监管要求。"
+        },
+        {
+          "issue": "所称差分隐私机制缺少与其保证相对应的论证",
+          "fact": "论文将训练前的噪声注入称为局部差分隐私，并将混合权重 ε 称为隐私预算；但所给公式使用数据分布的均值和标准差确定噪声，文中没有说明这些参数如何取得、保护或校准，也没有证明该机制达到所称预算的隐私保证。",
+          "counterfactual": "如果文中给出了覆盖参数获取与噪声校准的有效隐私证明，编辑就可能将这些变体视为具有明确差分隐私保证，而不必首先核查这一核心方法前提。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "We utilize a local DP approach [23], similar to dχ [24]"
+            },
+            {
+              "page": 3,
+              "quote": "DP(x, ϵ) = (1 − ϵ)x + ϵ × Laplace(µX, σX)"
+            },
+            {
+              "page": 3,
+              "quote": "Given ϵ ∈ [0, 1] is the privacy budget"
+            }
+          ],
+          "caveat": "这指出的是稿件未建立所声称的保证，并非证明任何可能的参数选择都不能满足某种隐私定义。实验中的经验风险数值仍可作为所测试扰动方案的观察结果。"
+        }
+      ],
+      "scope_note": "仅依据所提供的完整稿件文本及实际提供的第 1、3、4、5、6 页原图；未核查外部资料或代码。"
+    },
+    "pages": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "C09-2023": {
+    "issues": [
+      {
+        "issue": "访谈为权衡案件反馈与警方顾虑提供了具体经验依据。",
+        "fact": "在受访者描述中，公民希望跟进案件进展，警察则提出工作量和数据敏感性方面的顾虑；同时，部分警察支持匿名报告。这支持论文提出的、需要兼顾不同互动需求的设计方向。",
+        "counterfactual": "如果访谈没有呈现这些具体需求和顾虑，编辑就不应认为这一设计方向已有直接的跨角色经验依据，而需进一步考察其依据。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "Citizens also expected to be able to follow up the updates on the reported case"
+          },
+          {
+            "page": 9,
+            "quote": "concerned about the workload [P18] and sensitivity of the crime data [P17]"
+          },
+          {
+            "page": 9,
+            "quote": "some police officers were also positive about anonymous reporting [P2]"
+          }
+        ],
+        "caveat": "这是特定英格兰样本中的定性发现，不能说明双方内部观点一致，也不能证明所提设计措施有效；其中 P24 的角色归属仍需核对。"
+      }
+    ],
+    "omitted": [
+      {
+        "issue": "部分参与者身份与观点归属不一致，影响警民比较的可信度。",
+        "fact": "表 1 将 P24 列为公民，但正文将 P24 称为控制室人员；正文还用表中警察人员 P11 和 P13 的编号支持一项关于公民观点的发现。这涉及论文核心的跨角色比较。",
+        "counterfactual": "如果参与者身份和引用一致，编辑就有更充分的理由直接采纳这些发现的角色归属；现有矛盾需要作者核对代码及受影响的分析。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "Table 1. Participant code and stakeholders’ roles."
+          },
+          {
+            "page": 6,
+            "quote": "P24 Citizen – Victim, volunteer"
+          },
+          {
+            "page": 6,
+            "quote": "P11 Police constable"
+          },
+          {
+            "page": 9,
+            "quote": "uniformed police officers could increase reassurance [P3, P6, P11, P13, P23-24]"
+          },
+          {
+            "page": 10,
+            "quote": "the control room officer P24 mentioned"
+          }
+        ],
+        "caveat": "可能只是代码或文字标注错误，并不能单独证明访谈资料或其他发现无效。表 1 也将 P13 列为警察机构人员；仅凭稿件无法确定各处正确归属。"
+      }
+    ],
+    "scope_note": "依据所提供的完整稿件及原始页面审阅；页码为 PDF 物理页码。未使用外部资料判断首创性或结果的普遍适用性。",
+    "original": {
+      "issues": [
+        {
+          "issue": "参与者身份在表格和正文中不一致，影响对警民观点的归属。",
+          "fact": "表1将 P24 列为公民，但正文另一处称其为控制室人员；此外，一项归为公民观点的发现引用了表中属于警察人员的 P11 和 P13。这使读者无法可靠判断部分陈述来自哪一方。",
+          "counterfactual": "如果这些身份和引用均一致，编辑就更有理由直接采纳论文对警察与公民观点差异的归属；现有矛盾需要作者核对参与者代码及受影响的分析。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "Table 1. Participant code and stakeholders’ roles."
+            },
+            {
+              "page": 6,
+              "quote": "P24 Citizen – Victim, volunteer"
+            },
+            {
+              "page": 6,
+              "quote": "P11 Police constable"
+            },
+            {
+              "page": 9,
+              "quote": "uniformed police officers could increase reassurance [P3, P6, P11, P13, P23-24]"
+            },
+            {
+              "page": 10,
+              "quote": "the control room officer P24 mentioned"
+            }
+          ],
+          "caveat": "这些不一致可能只是代码或文字标注错误，并不单独证明访谈资料或其他发现无效；但仅凭稿件无法确定正确归属。"
+        },
+        {
+          "issue": "访谈提供了警民对报告信息和案件反馈存在不同需求的具体证据。",
+          "fact": "在受访者描述中，公民希望获得案件进展反馈，警察则提出工作量和数据敏感性方面的顾虑；同时部分警察支持匿名报告。这为论文提出需要权衡不同需求的设计方向提供了经验依据。",
+          "counterfactual": "如果访谈没有呈现这些具体需求与顾虑，编辑就不应认为稿件已为这一设计方向提供直接的跨角色经验依据，而需要进一步考察其依据。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "Citizens also expected to be able to follow up the updates on the reported case"
+            },
+            {
+              "page": 9,
+              "quote": "concerned about the workload [P18] and sensitivity of the crime data [P17]"
+            },
+            {
+              "page": 9,
+              "quote": "some police officers were also positive about anonymous reporting [P2]"
+            }
+          ],
+          "caveat": "这是特定英国样本中的定性访谈发现，不能据此认定双方内部观点一致，也不能证明所提设计措施有效；参与者代码归属仍需核对。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件和原始页面审阅；页码为 PDF 物理页码。未使用外部文献核验首创性或研究结果的普遍适用性。"
+    },
+    "pages": [
+      6,
+      9,
+      14,
+      16,
+      19
+    ]
+  },
+  "O05-2023": {
+    "issues": [
+      {
+        "issue": "“不同交通条件下均降低超过50%”的贡献表述过宽。",
+        "fact": "第1页声称不同交通条件下工作量不均衡程度降低超过50%；但第5页表I中，低流量时段正常航班和延误航班指标分别降低42.85%和10.8%，中等流量时段正常航班指标降低42.86%。因此，这一阈值并不适用于表中所有时段和指标。",
+        "counterfactual": "如果这些结果都超过50%，编辑就可将该阈值视为所报告时段和指标上的一致结果；实际数据要求收窄这一贡献表述。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "reduce sector workload unbalanced level by over 50% in different traffic conditions"
+          },
+          {
+            "page": 5,
+            "quote": "7:00-9:00 (Low traffic) 42.85% 10.8%"
+          },
+          {
+            "page": 5,
+            "quote": "19:00-21:00 (Medium traffic) 42.86% 60.1%"
+          }
+        ],
+        "caveat": "这不否定各项指标均有下降，也不否定第7页针对高流量条件的更窄表述。"
+      },
+      {
+        "issue": "报告的均衡改善是航班指标的模拟结果，不能直接等同于实际管制员工作量改善。",
+        "fact": "方法以航班指标在机场群组间的方差衡量不均衡，并假设同组机场能够协作；图的工作量代理使用延误航班比例。实验数据来自2015年佛罗里达州21个机场，文中没有展示这些代理指标与实际管制员工作量或实际资源转移效果的验证。",
+        "counterfactual": "如果代理指标已得到实际管制员工作量和协作效果的验证，编辑就能更有把握地把模拟中的方差下降理解为实际工作量均衡改善；现有证据仍需对这一应用解释作进一步检验。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "airports within the same cluster are collaborating with each other to handle emerging workloads"
+          },
+          {
+            "page": 3,
+            "quote": "We only use the percentage of delayed flights as an indicator of the ATC workload"
+          },
+          {
+            "page": 3,
+            "quote": "We focused on the 21 airports in Florida."
+          }
+        ],
+        "caveat": "作者明确承认延误比例只是代理指标，并提出未来扩展工作量评估；因此这是对实际应用结论的证据边界，并非证明代理指标无效。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文正文和原始页图审阅；页码为PDF物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "“不同交通条件下均降低超过50%”的贡献表述过宽。",
+          "fact": "第1页声称不同交通条件下工作量不均衡程度降低超过50%；但第5页表I中，低流量时段正常航班和延误航班指标分别降低42.85%和10.8%，中等流量时段正常航班指标降低42.86%。因此，这一阈值并不适用于表中所有时段和指标。",
+          "counterfactual": "如果这些结果都超过50%，编辑就可将该阈值视为所报告时段和指标上的一致结果；实际数据要求收窄这一贡献表述。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reduce sector workload unbalanced level by over 50% in different traffic conditions"
+            },
+            {
+              "page": 5,
+              "quote": "7:00-9:00 (Low traffic) 42.85% 10.8%"
+            },
+            {
+              "page": 5,
+              "quote": "19:00-21:00 (Medium traffic) 42.86% 60.1%"
+            }
+          ],
+          "caveat": "这不否定各项指标均有下降，也不否定第7页针对高流量条件的更窄表述。"
+        },
+        {
+          "issue": "报告的均衡改善是航班指标的模拟结果，不能直接等同于实际管制员工作量改善。",
+          "fact": "方法以航班指标在机场群组间的方差衡量不均衡，并假设同组机场能够协作；图的工作量代理使用延误航班比例。实验数据来自2015年佛罗里达州21个机场，文中没有展示这些代理指标与实际管制员工作量或实际资源转移效果的验证。",
+          "counterfactual": "如果代理指标已得到实际管制员工作量和协作效果的验证，编辑就能更有把握地把模拟中的方差下降理解为实际工作量均衡改善；现有证据仍需对这一应用解释作进一步检验。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "airports within the same cluster are collaborating with each other to handle emerging workloads"
+            },
+            {
+              "page": 3,
+              "quote": "We only use the percentage of delayed flights as an indicator of the ATC workload"
+            },
+            {
+              "page": 3,
+              "quote": "We focused on the 21 airports in Florida."
+            }
+          ],
+          "caveat": "作者明确承认延误比例只是代理指标，并提出未来扩展工作量评估；因此这是对实际应用结论的证据边界，并非证明代理指标无效。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文和原始页图审阅；页码为PDF物理页码。"
+    },
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "B08-2023": {
+    "issues": [
+      {
+        "issue": "实际适用范围取决于求解器能否处理新增约束",
+        "fact": "算法每轮需要近似求解包含此前轮次结果所形成约束的 P2 或 P3。拥有原始单目标问题的近似求解器，并不自动意味着也能近似求解这些受约束问题；论文将推广现有算法以处理额外约束列为未来工作。",
+        "counterfactual": "如果原始单目标求解器总能满足各轮 P2 或 P3 的要求，编辑就可以认为该结果已直接覆盖相应问题类，无需进一步考察新增约束对求解能力的影响。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "given an approximation algorithm for a single-objective problem, computes a leximin approximation"
+          },
+          {
+            "page": 6,
+            "quote": "Can these algorithms be generalized to consider the additional constraints described in Section 4?"
+          }
+        ],
+        "caveat": "正式定理明确假设存在 P2 或 P3 的近似求解过程，因此这一点限制的是较宽泛表述的直接适用性，并非定理的反例。"
+      }
+    ],
+    "omitted": [
+      {
+        "issue": "核心贡献：为已有算法建立近似保证",
+        "fact": "论文称算法原用于精确 leximin 优化；定理 9 进一步证明，若每轮 P2 或 P3 求解器满足给定近似保证，则输出满足论文定义的 leximin 近似界，该界不依赖目标数量。论文还给出反例，说明不能一般地直接保留求解器原有的近似参数。",
+        "counterfactual": "如果该近似界不成立，编辑就不能将论文视为对已有精确算法的有界近似扩展，而需要重新审查其核心理论贡献。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "The algorithm was first presented by Ogryczak and Śliwiński [17] for exact leximin-optimization."
+          },
+          {
+            "page": 6,
+            "quote": "approximation procedure to (P2) or (P3). Then Algorithm 1 outputs"
+          },
+          {
+            "page": 6,
+            "quote": "it might return a solution that is not an (α, ϵ)-leximin-approximation."
+          }
+        ],
+        "caveat": "保证使用论文自定义的近似 leximin 顺序，并以每轮求解器满足定理条件为前提。这里只依据稿件对前人工作的描述判断归属。"
+      }
+    ],
+    "scope_note": "仅依据所给稿件及所附原始页面审阅；未核对外部文献。",
+    "original": {
+      "issues": [
+        {
+          "issue": "主要贡献：给已有算法建立近似保证",
+          "fact": "论文沿用 Ogryczak 和 Śliwiński 的精确 leximin 算法，证明当每轮 P2 或 P3 的求解器具有给定近似保证时，输出的 leximin 近似界不依赖目标数量。第 6 页的反例同时表明，不能一般地直接保留求解器原有的近似参数。",
+          "counterfactual": "如果该保证不成立，编辑就不能把这项工作视为对既有精确算法的有界近似扩展，而需要重新审查其核心理论贡献。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "The algorithm was first presented by Ogryczak and Śliwiński [17] for exact leximin-optimization."
+            },
+            {
+              "page": 5,
+              "quote": "output a solution that is not an (α, ϵ)-leximin-approximation."
+            },
+            {
+              "page": 6,
+              "quote": "Then Algorithm 1 outputs"
+            }
+          ],
+          "caveat": "这是以论文自定义的近似 leximin 顺序衡量的保证，并以每轮求解器满足定理条件为前提；它不是对任意已有单目标近似算法的无条件保证。"
+        },
+        {
+          "issue": "适用范围取决于求解器能否处理新增约束",
+          "fact": "算法各轮要求近似求解包含此前轮次结果所形成约束的 P2 或 P3。仅有原始单目标问题的近似求解器，并不能据此确定它也能近似求解这些受约束问题；论文将如何推广现有算法以处理额外约束列为未来工作。",
+          "counterfactual": "如果原始单目标求解器总能满足各轮 P2 或 P3 的要求，编辑就可以认为该结果已直接覆盖相应问题类，而无需进一步考察新增约束对求解能力的影响。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "the constants z1, . . . , zt−1 are only approximately-optimal solutions for the previous iterations."
+            },
+            {
+              "page": 6,
+              "quote": "Can these algorithms be generalized to consider the additional constraints described in Section 4?"
+            }
+          ],
+          "caveat": "论文的正式定理明确假设 P2 或 P3 的近似求解过程，因此这限制的是摘要和引言中较宽泛表述的直接适用性，并不构成对定理的反例。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及原始页面审阅；未核对外部文献。"
+    },
+    "pages": [
+      2,
+      3,
+      5,
+      6,
+      10
+    ]
+  },
+  "B06-2023": {
+    "issues": [
+      {
+        "issue": "定理 1 将高维问题的上界从近线性推进到多项式程度",
+        "fact": "论文对每个固定奇数维 d≥3 给出 α_d(N)<N^(1/2+1/(2d)+o(1))，对固定偶数维 d≥4 给出 α_d(N)<N^(1/2+1/(d−1)+o(1))。例如 d=3 时指数为 2/3；按文中对前人成果的描述，此前高维上界是 o(N)。",
+        "counterfactual": "如果新界仍只是近线性的 o(N)，编辑就不能据此认为论文在固定高维下取得了多项式尺度的上界改进。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "these upper bounds in [18], just like that in [10], are still almost linear in N."
+          },
+          {
+            "page": 2,
+            "quote": "Let d ≥ 3 be a fixed integer. If d is odd"
+          }
+        ],
+        "caveat": "这是相对于论文自身所述基线的贡献判断；定理的成立仍取决于证明。"
+      },
+      {
+        "issue": "随机构造中删点后的集中性需要补充论证",
+        "fact": "第 7 页先独立抽样得到 S，再从违禁点组中删点得到 S′；第 8 页直接对 |S′| 引用 Chernoff 不等式。删点后的保留事件一般不再独立，文中没有说明所用删点规则或为何该集中性结论适用。这一步用于同时得到足够大的点集和没有大独立集的性质。",
+        "counterfactual": "如果独立抽样本身就足以证明文中所声称的 |S′| 集中，编辑便无需进一步检查删点与概率估计之间的关系；现有表述则需要补充论证。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "we randomly select a subset of [n]d by keeping each point independently"
+          },
+          {
+            "page": 7,
+            "quote": "Then for each (r + 3)-tuple T in S that lies on an r-flat, we delete one point from T."
+          },
+          {
+            "page": 8,
+            "quote": "Notice that |S′| is exponentially concentrated around its mean by Chernoff’s inequality."
+          }
+        ],
+        "caveat": "这指出的是证明步骤未获充分支持，并非定理为假。文中的删点数期望上界、对 |S| 的集中估计和对 X 的期望估计，可能足以通过另一种概率论证修补。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给完整稿件及对应实体页判断；前人成果按稿件内部的表述比较，未作外部核验。",
+    "original": {
+      "issues": [
+        {
+          "issue": "定理 1 将高维问题的上界从近线性推进到多项式程度",
+          "fact": "论文对每个固定奇数维 d≥3 给出 α_d(N)<N^(1/2+1/(2d)+o(1))，对固定偶数维 d≥4 给出 α_d(N)<N^(1/2+1/(d−1)+o(1))。例如 d=3 时指数为 2/3；按文中对前人成果的描述，此前高维上界是 o(N)。",
+          "counterfactual": "如果新界仍只是近线性的 o(N)，编辑就不能据此认为论文在固定高维下取得了多项式尺度的上界改进。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "these upper bounds in [18], just like that in [10], are still almost linear in N."
+            },
+            {
+              "page": 2,
+              "quote": "Let d ≥ 3 be a fixed integer. If d is odd"
+            }
+          ],
+          "caveat": "这是相对于论文自身所述基线的贡献判断；定理的成立仍取决于证明。"
+        },
+        {
+          "issue": "随机构造中删点后的集中性需要补充论证",
+          "fact": "第 7 页先独立抽样得到 S，再从违禁点组中删点得到 S′；第 8 页直接对 |S′| 引用 Chernoff 不等式。删点后的保留事件一般不再独立，文中没有说明所用删点规则或为何该集中性结论适用。这一步用于同时得到足够大的点集和没有大独立集的性质。",
+          "counterfactual": "如果独立抽样本身就足以证明文中所声称的 |S′| 集中，编辑便无需进一步检查删点与概率估计之间的关系；现有表述则需要补充论证。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "we randomly select a subset of [n]d by keeping each point independently"
+            },
+            {
+              "page": 7,
+              "quote": "Then for each (r + 3)-tuple T in S that lies on an r-flat, we delete one point from T."
+            },
+            {
+              "page": 8,
+              "quote": "Notice that |S′| is exponentially concentrated around its mean by Chernoff’s inequality."
+            }
+          ],
+          "caveat": "这指出的是证明步骤未获充分支持，并非定理为假。文中的删点数期望上界、对 |S| 的集中估计和对 X 的期望估计，可能足以通过另一种概率论证修补。"
+        }
+      ],
+      "scope_note": "仅依据所给完整稿件及对应实体页判断；前人成果按稿件内部的表述比较，未作外部核验。"
+    },
+    "pages": [
+      2,
+      3,
+      5,
+      8,
+      9
+    ]
+  },
+  "C04-2025": {
+    "issues": [
+      {
+        "issue": "个体化数字孪生的验证范围",
+        "fact": "现有实验比较了一条步行时采集的单导联心电图与模拟信号；两者心率分别约为 86.8 和 58 bpm。参与者多状态数据采集、ECG 与 PPG 融合及个体参数校准仍是后续工作，因此这项比较支持初步的波形形态相似性，尚不能验证个体化响应匹配或干预预测。",
+        "counterfactual": "如果作者已经完成多状态个体校准，并验证模型对同一人的响应和干预预测，编辑就有理由将其视为已验证的个体化数字孪生，而非需要进一步检验的方案。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "we will obtain recordings from participants through an ethics approved protocol"
+          },
+          {
+            "page": 10,
+            "quote": "using a single-lead Vivalink patch during walking activity"
+          },
+          {
+            "page": 11,
+            "quote": "the simulation exhibits a more bradycardic rhythm"
+          },
+          {
+            "page": 11,
+            "quote": "The next phase of this work will involve parameter optimization algorithms"
+          }
+        ],
+        "caveat": "论文将整体方案描述为面向数字孪生的初步工作，并未声称已经完成干预预测；单导联比较仍为后续研究提供了初步依据。"
+      },
+      {
+        "issue": "相对原模型的具体改进",
+        "fact": "在文中的转角示例中，旋转偶极子消除了原先在 5 秒处出现的电压突变；改进后的心内电图示例也不再出现原图中明显的平坦段。这是对原信号生成方法的具体改进，而非仅提出未来方案。",
+        "counterfactual": "如果这些突变和平坦段在改进后仍然存在，编辑就不应认为文中示例展示了相对于原方法的这一项改进。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "Figure 10: Rotating dipoles as a solution"
+          },
+          {
+            "page": 7,
+            "quote": "there remains a discontinuity in the derivative of this signal"
+          },
+          {
+            "page": 10,
+            "quote": "Figure 17: Generated Electrograms before and after the improvements"
+          }
+        ],
+        "caveat": "这是文中模型及示例内的前后对照；电压导数仍可不连续，也不能据此认定所有生成信号都具有真实的生理形态。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给完整稿件及原始物理页面；页码从文件第一页算起。",
+    "original": {
+      "issues": [
+        {
+          "issue": "个体化数字孪生的验证范围",
+          "fact": "现有实验比较了一条步行时采集的单导联心电图与模拟信号；两者心率分别约为 86.8 和 58 bpm。参与者多状态数据采集、ECG 与 PPG 融合及个体参数校准仍是后续工作，因此这项比较支持初步的波形形态相似性，尚不能验证个体化响应匹配或干预预测。",
+          "counterfactual": "如果作者已经完成多状态个体校准，并验证模型对同一人的响应和干预预测，编辑就有理由将其视为已验证的个体化数字孪生，而非需要进一步检验的方案。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "we will obtain recordings from participants through an ethics approved protocol"
+            },
+            {
+              "page": 10,
+              "quote": "using a single-lead Vivalink patch during walking activity"
+            },
+            {
+              "page": 11,
+              "quote": "the simulation exhibits a more bradycardic rhythm"
+            },
+            {
+              "page": 11,
+              "quote": "The next phase of this work will involve parameter optimization algorithms"
+            }
+          ],
+          "caveat": "论文将整体方案描述为面向数字孪生的初步工作，并未声称已经完成干预预测；单导联比较仍为后续研究提供了初步依据。"
+        },
+        {
+          "issue": "相对原模型的具体改进",
+          "fact": "在文中的转角示例中，旋转偶极子消除了原先在 5 秒处出现的电压突变；改进后的心内电图示例也不再出现原图中明显的平坦段。这是对原信号生成方法的具体改进，而非仅提出未来方案。",
+          "counterfactual": "如果这些突变和平坦段在改进后仍然存在，编辑就不应认为文中示例展示了相对于原方法的这一项改进。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Figure 10: Rotating dipoles as a solution"
+            },
+            {
+              "page": 7,
+              "quote": "there remains a discontinuity in the derivative of this signal"
+            },
+            {
+              "page": 10,
+              "quote": "Figure 17: Generated Electrograms before and after the improvements"
+            }
+          ],
+          "caveat": "这是文中模型及示例内的前后对照；电压导数仍可不连续，也不能据此认定所有生成信号都具有真实的生理形态。"
+        }
+      ],
+      "scope_note": "仅依据所给完整稿件及原始物理页面；页码从文件第一页算起。"
+    },
+    "pages": [
+      3,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  "C03-2024": {
+    "issues": [
+      {
+        "issue": "实测支持在线阶段的性能优势，但优势伴随预处理和证明大小的代价。",
+        "fact": "在四名验证者的 AES-128 测试中，本文协议的在线时间为 7.36 ms，Feta 为 16.24 ms；但本文预处理时间为 144.98 ms，Feta 为 2.01 ms，证明大小也更大。两者的腐化容忍范围不同。",
+        "counterfactual": "如果在线时间的结果相反，编辑就不应据此认为本文在该测试中比 Feta 更快；如果忽略预处理成本，又可能错误地认为本文的总运行时间也更短。",
+        "evidence": [
+          {
+            "page": 16,
+            "quote": "Table 5: Performance comparison between ours and Feta [BJO+22]."
+          },
+          {
+            "page": 16,
+            "quote": "Feta [BJO+22] t< n/3 +1 2.01 16.24 2.75"
+          },
+          {
+            "page": 16,
+            "quote": "This Work t<n+1 144.98 7.36 12.75"
+          }
+        ],
+        "caveat": "这是指定布尔电路、参与方数量和实验条件下的比较；Feta 数值取自其论文。两种协议的安全阈值和适用功能不同，不能仅凭速度判定哪一种整体更优。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件及原始页面判断。安全结论限于文中静态恶意腐化、允许中止及理想预处理混合模型等条件；未独立验证外部文献或实现。",
+    "original": {
+      "issues": [
+        {
+          "issue": "实测支持在线阶段的性能优势，但优势伴随预处理和证明大小的代价。",
+          "fact": "在四名验证者的 AES-128 测试中，本文协议的在线时间为 7.36 ms，Feta 为 16.24 ms；但本文预处理时间为 144.98 ms，Feta 为 2.01 ms，证明大小也更大。两者的腐化容忍范围不同。",
+          "counterfactual": "如果在线时间的结果相反，编辑就不应据此认为本文在该测试中比 Feta 更快；如果忽略预处理成本，又可能错误地认为本文的总运行时间也更短。",
+          "evidence": [
+            {
+              "page": 16,
+              "quote": "Table 5: Performance comparison between ours and Feta [BJO+22]."
+            },
+            {
+              "page": 16,
+              "quote": "Feta [BJO+22] t< n/3 +1 2.01 16.24 2.75"
+            },
+            {
+              "page": 16,
+              "quote": "This Work t<n+1 144.98 7.36 12.75"
+            }
+          ],
+          "caveat": "这是指定布尔电路、参与方数量和实验条件下的比较；Feta 数值取自其论文。两种协议的安全阈值和适用功能不同，不能仅凭速度判定哪一种整体更优。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及原始页面判断。安全结论限于文中静态恶意腐化、允许中止及理想预处理混合模型等条件；未独立验证外部文献或实现。"
+    },
+    "pages": [
+      7,
+      14,
+      16,
+      17,
+      24
+    ]
+  },
+  "O09-2025": {
+    "issues": [
+      {
+        "issue": "教学效果的结论超出本文证据",
+        "fact": "引言称该工具能增强学生的理解，但论文呈现的是教育使用场景；作者明确说明尚缺系统性评估。因此，本文尚不能确定该工具是否实际改善学习或调试表现。",
+        "counterfactual": "如果论文已有足以支持这些效果的系统性评价，编辑就不必将教学效果视为仍需实证检验的核心结论。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "but also enhances students’ comprehension by making invisible processes visible"
+          },
+          {
+            "page": 10,
+            "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+          }
+        ],
+        "caveat": "作者也承认评估尚待开展，并报告试点反馈；缺少系统性评价不等于工具没有教学价值。"
+      },
+      {
+        "issue": "跨字节码格式的扩展性仍需验证",
+        "fact": "DSL 为描述不同字节码操作和内存区域提供了扩展机制，但文中实现以 MicroJava 为参照；作者将更复杂的 JVM 作为未来的扩展性测试。因此，架构设计支持扩展的主张，尚不足以证明它已适用于任意字节码格式。",
+        "counterfactual": "如果论文已在 JVM 等不同且更复杂的字节码环境中验证该机制，编辑就可以对其跨格式适用性给予更高信心，而不必主要依赖设计上的可扩展性。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "domain-specific language (DSL) which enables developers to describe new bytecode formats"
+          },
+          {
+            "page": 10,
+            "quote": "serve as a valuable test case for our extensibility mechanisms"
+          },
+          {
+            "page": 4,
+            "quote": "extending it to a more complex VM, such as the JVM, could be more challenging"
+          }
+        ],
+        "caveat": "论文已明确将 JVM 支持列为未来工作；尚未验证不代表该机制无法扩展。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所提供的稿件和物理页图判断；未独立验证工具、所引文献或外部系统。",
+    "original": {
+      "issues": [
+        {
+          "issue": "教学效果的结论超出本文证据",
+          "fact": "引言称该工具能增强学生的理解，但论文呈现的是教育使用场景；作者明确说明尚缺系统性评估。因此，本文尚不能确定该工具是否实际改善学习或调试表现。",
+          "counterfactual": "如果论文已有足以支持这些效果的系统性评价，编辑就不必将教学效果视为仍需实证检验的核心结论。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "but also enhances students’ comprehension by making invisible processes visible"
+            },
+            {
+              "page": 10,
+              "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+            }
+          ],
+          "caveat": "作者也承认评估尚待开展，并报告试点反馈；缺少系统性评价不等于工具没有教学价值。"
+        },
+        {
+          "issue": "跨字节码格式的扩展性仍需验证",
+          "fact": "DSL 为描述不同字节码操作和内存区域提供了扩展机制，但文中实现以 MicroJava 为参照；作者将更复杂的 JVM 作为未来的扩展性测试。因此，架构设计支持扩展的主张，尚不足以证明它已适用于任意字节码格式。",
+          "counterfactual": "如果论文已在 JVM 等不同且更复杂的字节码环境中验证该机制，编辑就可以对其跨格式适用性给予更高信心，而不必主要依赖设计上的可扩展性。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "domain-specific language (DSL) which enables developers to describe new bytecode formats"
+            },
+            {
+              "page": 10,
+              "quote": "serve as a valuable test case for our extensibility mechanisms"
+            },
+            {
+              "page": 4,
+              "quote": "extending it to a more complex VM, such as the JVM, could be more challenging"
+            }
+          ],
+          "caveat": "论文已明确将 JVM 支持列为未来工作；尚未验证不代表该机制无法扩展。"
+        }
+      ],
+      "scope_note": "仅依据所提供的稿件和物理页图判断；未独立验证工具、所引文献或外部系统。"
+    },
+    "pages": [
+      1,
+      4,
+      8,
+      9,
+      10
+    ]
+  },
+  "C05-2023": {
+    "issues": [
+      {
+        "issue": "人员移动对空气质量的因果影响尚未由所示结果确立",
+        "fact": "两处工作场所的分析主要展示访问量与污染物随工作时间变化；这不能排除通风、工作活动等同时变化的因素。论文据此声称访客数量变化对空气质量有显著影响，结论超出所展示证据。",
+        "counterfactual": "如果研究已排除这些共同变化的因素并可靠识别人员移动的影响，编辑就不必仅因因果解释不足而要求进一步检验。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "we demonstrate the changes in air quality with human visit statistics in Fig. 7."
+          },
+          {
+            "page": 5,
+            "quote": "CO2, PM2.5, and PM10 are relatively higher during busy hours"
+          },
+          {
+            "page": 5,
+            "quote": "there is a significant influence on indoor air quality when the indoor visitor numbers have shifted."
+          },
+          {
+            "page": 6,
+            "quote": "Fig. 7. Visit number VS air quality in the grids of two study areas."
+          }
+        ],
+        "caveat": "观察结果与人员活动影响空气质量的解释相容，也可作为相关性探索；它们本身不能证明该解释错误。参与监测的只是部分员工，进一步限制了访问统计的代表性。"
+      },
+      {
+        "issue": "引言声称已建立空气质量学习模型，但正文未展示该模型",
+        "fact": "引言将基于参与者移动特征分析空气质量变化的学习模型列为已完成贡献。正文报告的 KNN 模型用于位置推断，结论则将基于移动模式预测空气质量的机器学习模型列为未来工作；文中没有说明或评估引言所称的空气质量分析模型。",
+        "counterfactual": "如果论文实际描述并验证了这一空气质量学习模型，编辑可以将其计入已完成的方法贡献，而无需就模型是否存在及其结果要求澄清。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "A learning model has been established for analyzing the changes in air quality"
+          },
+          {
+            "page": 4,
+            "quote": "we select the trained KNN in the third case as the final prediction model"
+          },
+          {
+            "page": 5,
+            "quote": "to forecast the trend of IAQ changes based on movement patterns."
+          }
+        ],
+        "caveat": "分析空气质量变化与预测未来趋势并非完全相同的任务；未来工作表述本身不构成严格矛盾。问题在于论文没有交代引言所称分析模型的具体内容和验证结果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文全文及原始物理页审查；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "人员移动对空气质量的因果影响尚未由所示结果确立",
+          "fact": "两处工作场所的分析主要展示访问量与污染物随工作时间变化；这不能排除通风、工作活动等同时变化的因素。论文据此声称访客数量变化对空气质量有显著影响，结论超出所展示证据。",
+          "counterfactual": "如果研究已排除这些共同变化的因素并可靠识别人员移动的影响，编辑就不必仅因因果解释不足而要求进一步检验。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "we demonstrate the changes in air quality with human visit statistics in Fig. 7."
+            },
+            {
+              "page": 5,
+              "quote": "CO2, PM2.5, and PM10 are relatively higher during busy hours"
+            },
+            {
+              "page": 5,
+              "quote": "there is a significant influence on indoor air quality when the indoor visitor numbers have shifted."
+            },
+            {
+              "page": 6,
+              "quote": "Fig. 7. Visit number VS air quality in the grids of two study areas."
+            }
+          ],
+          "caveat": "观察结果与人员活动影响空气质量的解释相容，也可作为相关性探索；它们本身不能证明该解释错误。参与监测的只是部分员工，进一步限制了访问统计的代表性。"
+        },
+        {
+          "issue": "引言声称已建立空气质量学习模型，但正文未展示该模型",
+          "fact": "引言将基于参与者移动特征分析空气质量变化的学习模型列为已完成贡献。正文报告的 KNN 模型用于位置推断，结论则将基于移动模式预测空气质量的机器学习模型列为未来工作；文中没有说明或评估引言所称的空气质量分析模型。",
+          "counterfactual": "如果论文实际描述并验证了这一空气质量学习模型，编辑可以将其计入已完成的方法贡献，而无需就模型是否存在及其结果要求澄清。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "A learning model has been established for analyzing the changes in air quality"
+            },
+            {
+              "page": 4,
+              "quote": "we select the trained KNN in the third case as the final prediction model"
+            },
+            {
+              "page": 5,
+              "quote": "to forecast the trend of IAQ changes based on movement patterns."
+            }
+          ],
+          "caveat": "分析空气质量变化与预测未来趋势并非完全相同的任务；未来工作表述本身不构成严格矛盾。问题在于论文没有交代引言所称分析模型的具体内容和验证结果。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文全文及原始物理页审查；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "O06-2025": {
+    "issues": [
+      {
+        "issue": "对 Connected Odd Cycle Transversal 给出匹配的条件上下界",
+        "fact": "论文声称：给定 k-expression 时，可用单侧错误随机算法在 O*(12^k) 时间内求解；假设 SETH，即使给定线性 k-expression，也不能将指数底数降低到 12 以下。按论文的定位，这是将已有的代表元隔离方法用于此前未解决的另一问题，并给出匹配下界。",
+        "counterfactual": "如果匹配的下界不成立，编辑就不能据此认定底数 12 在 SETH 下最优；该工作仍可能提供一个有价值的算法上界，但其紧致性及相对前人成果的推进需要重新评估。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "There exists a one-sided error Monte-Carlo algorithm (with false negatives only)"
+          },
+          {
+            "page": 3,
+            "quote": "even when a linear k-expression of G is provided with G"
+          },
+          {
+            "page": 12,
+            "quote": "I has a satisfying assignment if and only if G admits a solution of size b"
+          }
+        ],
+        "caveat": "下界依赖 SETH，上界需要输入表达式且允许假阴性。第 12 页只给出归约概要，关键构造和证明留给完整版；因此仅凭本稿不能完整核验紧致性，也不能据此断定证明有误。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及附图中的原始物理页审阅。第 10 页的动作条件与第 6–7 页不一致，但后者说明算法实际遇到的模式满足较严格条件；现有材料不足以将其认定为影响主要结论的错误。",
+    "original": {
+      "issues": [
+        {
+          "issue": "对 Connected Odd Cycle Transversal 给出匹配的条件上下界",
+          "fact": "论文声称：给定 k-expression 时，可用单侧错误随机算法在 O*(12^k) 时间内求解；假设 SETH，即使给定线性 k-expression，也不能将指数底数降低到 12 以下。按论文的定位，这是将已有的代表元隔离方法用于此前未解决的另一问题，并给出匹配下界。",
+          "counterfactual": "如果匹配的下界不成立，编辑就不能据此认定底数 12 在 SETH 下最优；该工作仍可能提供一个有价值的算法上界，但其紧致性及相对前人成果的推进需要重新评估。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "There exists a one-sided error Monte-Carlo algorithm (with false negatives only)"
+            },
+            {
+              "page": 3,
+              "quote": "even when a linear k-expression of G is provided with G"
+            },
+            {
+              "page": 12,
+              "quote": "I has a satisfying assignment if and only if G admits a solution of size b"
+            }
+          ],
+          "caveat": "下界依赖 SETH，上界需要输入表达式且允许假阴性。第 12 页只给出归约概要，关键构造和证明留给完整版；因此仅凭本稿不能完整核验紧致性，也不能据此断定证明有误。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及附图中的原始物理页审阅。第 10 页的动作条件与第 6–7 页不一致，但后者说明算法实际遇到的模式满足较严格条件；现有材料不足以将其认定为影响主要结论的错误。"
+    },
+    "pages": [
+      3,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "O03-2024": {
+    "issues": [
+      {
+        "issue": "整条构建流水线的安全保证依赖配置和外部服务，不能按引言中的无条件表述理解。",
+        "fact": "GITFS 的版本记录只覆盖启用了该存储提供者的区域；其他区域的写入可以直接交给主机，是否加密取决于配置。跨回滚保护还以持续向可信服务传输根哈希为条件。",
+        "counterfactual": "如果这些条件不存在，编辑就可以把引言中的全流水线保密、完整性和不可变历史视为不依赖具体部署配置的保证，无须进一步审查覆盖范围与服务依赖。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Our approach guarantees that at no point of time, a malicious user can read or modify the source code"
+          },
+          {
+            "page": 3,
+            "quote": "Write operations that map to other regions are sent directly to the host system"
+          },
+          {
+            "page": 5,
+            "quote": "if the in-memory root hash value is continuously transferred to a trusted service"
+          }
+        ],
+        "caveat": "这不证明正确配置且满足服务条件的部署不安全；论文也明确将物理攻击排除在威胁模型之外。"
+      },
+      {
+        "issue": "现有结果不足以支持整个构建流水线具有可接受开销的结论。",
+        "fact": "摘要声称整体 CI/CD 流水线开销可接受，但评估正文报告的是 IOZone 文件系统基准；细粒度配置的写入吞吐量很低。论文虽预告真实案例研究，所给完整稿件中未报告相应案例结果。",
+        "counterfactual": "如果论文提供了具有合适基线的真实构建流水线结果，并显示相关配置的整体开销可接受，编辑就有更直接的依据接受其实际可行性，而不必仅从文件系统微基准推断。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "whole CI/CD pipelines with an acceptable performance overhead"
+          },
+          {
+            "page": 6,
+            "quote": "micro-benchmarks and a real-world case-study"
+          },
+          {
+            "page": 6,
+            "quote": "Variants that make use of the Fine-Grained mode show a steep performance decline and very low overall throughput"
+          }
+        ],
+        "caveat": "低吞吐量本身不能量化相对开销，也不能证明所有实际构建任务都不可行；粗粒度配置的性能和记录粒度均不同。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件和可见原始页面审阅；证据页码为物理 PDF 页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "整条构建流水线的安全保证依赖配置和外部服务，不能按引言中的无条件表述理解。",
+          "fact": "GITFS 的版本记录只覆盖启用了该存储提供者的区域；其他区域的写入可以直接交给主机，是否加密取决于配置。跨回滚保护还以持续向可信服务传输根哈希为条件。",
+          "counterfactual": "如果这些条件不存在，编辑就可以把引言中的全流水线保密、完整性和不可变历史视为不依赖具体部署配置的保证，无须进一步审查覆盖范围与服务依赖。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Our approach guarantees that at no point of time, a malicious user can read or modify the source code"
+            },
+            {
+              "page": 3,
+              "quote": "Write operations that map to other regions are sent directly to the host system"
+            },
+            {
+              "page": 5,
+              "quote": "if the in-memory root hash value is continuously transferred to a trusted service"
+            }
+          ],
+          "caveat": "这不证明正确配置且满足服务条件的部署不安全；论文也明确将物理攻击排除在威胁模型之外。"
+        },
+        {
+          "issue": "现有结果不足以支持整个构建流水线具有可接受开销的结论。",
+          "fact": "摘要声称整体 CI/CD 流水线开销可接受，但评估正文报告的是 IOZone 文件系统基准；细粒度配置的写入吞吐量很低。论文虽预告真实案例研究，所给完整稿件中未报告相应案例结果。",
+          "counterfactual": "如果论文提供了具有合适基线的真实构建流水线结果，并显示相关配置的整体开销可接受，编辑就有更直接的依据接受其实际可行性，而不必仅从文件系统微基准推断。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "whole CI/CD pipelines with an acceptable performance overhead"
+            },
+            {
+              "page": 6,
+              "quote": "micro-benchmarks and a real-world case-study"
+            },
+            {
+              "page": 6,
+              "quote": "Variants that make use of the Fine-Grained mode show a steep performance decline and very low overall throughput"
+            }
+          ],
+          "caveat": "低吞吐量本身不能量化相对开销，也不能证明所有实际构建任务都不可行；粗粒度配置的性能和记录粒度均不同。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件和可见原始页面审阅；证据页码为物理 PDF 页码。"
+    },
+    "pages": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  "B09-2023": {
+    "issues": [
+      {
+        "issue": "引言对模型表达范围的概括宽于文中展示的能力",
+        "fact": "引言称 MADRAE 表示人工制品、人员以及社会文化规范之间复杂而动态的关系；但论文明确说明模型不能直接表示时间顺序，政策约束也尚未纳入案例模型。因而，这一表述不能理解为模型已直接覆盖动态过程和规范。",
+        "counterfactual": "如果模型已直接表达时间顺序及相关政策约束，编辑就不必要求作者进一步核查或收窄这部分适用范围的表述。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "represent the complex and dynamic relationships between artifacts, tools, people, and social and cultural norms"
+          },
+          {
+            "page": 18,
+            "quote": "MADRAE does not allow specifying the temporal aspects directly."
+          },
+          {
+            "page": 14,
+            "quote": "an important issue that is not yet reflected in our model"
+          }
+        ],
+        "caveat": "作者明确选择结构建模，并提出用其他模型或文档补充时间维度；政策只是规范的一类。这些限制不否定模型表达人工数据工作和组件依赖的能力。"
+      },
+      {
+        "issue": "论文展示了把人工数据工作纳入系统依赖图的具体贡献",
+        "fact": "在远程会诊案例中，作者扩展接口记法来显示人员对组件间信息交换的贡献，并用模型呈现报销所需的医院系统连接缺口。这为围绕系统整合和人工工作展开讨论提供了具体依据。",
+        "counterfactual": "如果该记法不能呈现人工参与，且案例也未显示相关连接缺口，编辑就会缺少支持其核心方法贡献和案例实用性的关键依据。",
+        "evidence": [
+          {
+            "page": 11,
+            "quote": "extending the interface notation to show actors’ contributions to the information exchange"
+          },
+          {
+            "page": 14,
+            "quote": "no interface or data work link with a component of the HIS"
+          }
+        ],
+        "caveat": "报销问题也来自实地调查和访谈，不能据此断言图本身独立发现了问题。评价仅有一位熟悉该项目的医院信息系统负责人，尚不能证明其他场景中的效果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所提供的完整稿件与原始页面判断；以上分别涉及引言的表达范围和案例支持的方法贡献，不将作者已承认的限制本身视为矛盾。",
+    "original": {
+      "issues": [
+        {
+          "issue": "引言对模型表达范围的概括宽于文中展示的能力",
+          "fact": "引言称 MADRAE 表示人工制品、人员以及社会文化规范之间复杂而动态的关系；但论文明确说明模型不能直接表示时间顺序，政策约束也尚未纳入案例模型。因而，这一表述不能理解为模型已直接覆盖动态过程和规范。",
+          "counterfactual": "如果模型已直接表达时间顺序及相关政策约束，编辑就不必要求作者进一步核查或收窄这部分适用范围的表述。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "represent the complex and dynamic relationships between artifacts, tools, people, and social and cultural norms"
+            },
+            {
+              "page": 18,
+              "quote": "MADRAE does not allow specifying the temporal aspects directly."
+            },
+            {
+              "page": 14,
+              "quote": "an important issue that is not yet reflected in our model"
+            }
+          ],
+          "caveat": "作者明确选择结构建模，并提出用其他模型或文档补充时间维度；政策只是规范的一类。这些限制不否定模型表达人工数据工作和组件依赖的能力。"
+        },
+        {
+          "issue": "论文展示了把人工数据工作纳入系统依赖图的具体贡献",
+          "fact": "在远程会诊案例中，作者扩展接口记法来显示人员对组件间信息交换的贡献，并用模型呈现报销所需的医院系统连接缺口。这为围绕系统整合和人工工作展开讨论提供了具体依据。",
+          "counterfactual": "如果该记法不能呈现人工参与，且案例也未显示相关连接缺口，编辑就会缺少支持其核心方法贡献和案例实用性的关键依据。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "extending the interface notation to show actors’ contributions to the information exchange"
+            },
+            {
+              "page": 14,
+              "quote": "no interface or data work link with a component of the HIS"
+            }
+          ],
+          "caveat": "报销问题也来自实地调查和访谈，不能据此断言图本身独立发现了问题。评价仅有一位熟悉该项目的医院信息系统负责人，尚不能证明其他场景中的效果。"
+        }
+      ],
+      "scope_note": "依据所提供的完整稿件与原始页面判断；以上分别涉及引言的表达范围和案例支持的方法贡献，不将作者已承认的限制本身视为矛盾。"
+    },
+    "pages": [
+      11,
+      14,
+      16,
+      17,
+      18
+    ]
+  },
+  "B05-2025": {
+    "issues": [
+      {
+        "issue": "有效安全与可测试性共同刻画统一可计算性",
+        "fact": "在论文的外部谓词访问模型中，命题 15 给出双向刻画：查询统一可计算，当且仅当它既有效安全又可测试。第 19 页的例 33 进一步说明，有效安全单独不足以保证统一可计算性。",
+        "counterfactual": "如果有效安全本身就足以保证统一可计算性，编辑会错误地把可测试性视为多余条件，低估该区分对计算精确答案的作用。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "is uniformly computable iff it is effectively safe and testable"
+          },
+          {
+            "page": 19,
+            "quote": "the query is not uniformly computable because any hypothetical"
+          }
+        ],
+        "caveat": "结论针对论文定义的、通过访问模式调用外部谓词且对所有允许解释统一工作的算法；不等同于对某个固定数据库和固定外部函数的所有计算能力作判断。"
+      },
+      {
+        "issue": "组合语言的规则系统提供可判定的充分条件，而非完整判定",
+        "fact": "论文对组合语言 FO/RA 声称规则系统可靠且有效：可推导的结论具有相应语义保证，推导问题可判定。其一般不完备；第 11 页的相对完备性结果针对 RA、仅限平凡访问模式，且保证的是存在等价的可推导表达式。",
+        "counterfactual": "如果该系统完整，编辑可能错误地认为无法推导就足以判定查询不可计算，或认为作者已解决一般访问模式下的完备性问题。",
+        "evidence": [
+          {
+            "page": 15,
+            "quote": "is sound (Theorem 31), and effective (Proposition 32)"
+          },
+          {
+            "page": 11,
+            "quote": "complete up to query equivalence when only trivial access patterns are used"
+          }
+        ],
+        "caveat": "第 15 页给出 FO/RA 的可靠性与有效性陈述；第 11 页的受限相对完备性不能直接推广为 FO/RA 的一般完备性。理论上可推导也不等于论文已实现并验证实际查询引擎。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及所附原始物理页，以上记录受支持的理论贡献及其关键范围；引文页码均为文件物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "有效安全与可测试性共同刻画统一可计算性",
+          "fact": "在论文的外部谓词访问模型中，命题 15 给出双向刻画：查询统一可计算，当且仅当它既有效安全又可测试。第 19 页的例 33 进一步说明，有效安全单独不足以保证统一可计算性。",
+          "counterfactual": "如果有效安全本身就足以保证统一可计算性，编辑会错误地把可测试性视为多余条件，低估该区分对计算精确答案的作用。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "is uniformly computable iff it is effectively safe and testable"
+            },
+            {
+              "page": 19,
+              "quote": "the query is not uniformly computable because any hypothetical"
+            }
+          ],
+          "caveat": "结论针对论文定义的、通过访问模式调用外部谓词且对所有允许解释统一工作的算法；不等同于对某个固定数据库和固定外部函数的所有计算能力作判断。"
+        },
+        {
+          "issue": "组合语言的规则系统提供可判定的充分条件，而非完整判定",
+          "fact": "论文对组合语言 FO/RA 声称规则系统可靠且有效：可推导的结论具有相应语义保证，推导问题可判定。其一般不完备；第 11 页的相对完备性结果针对 RA、仅限平凡访问模式，且保证的是存在等价的可推导表达式。",
+          "counterfactual": "如果该系统完整，编辑可能错误地认为无法推导就足以判定查询不可计算，或认为作者已解决一般访问模式下的完备性问题。",
+          "evidence": [
+            {
+              "page": 15,
+              "quote": "is sound (Theorem 31), and effective (Proposition 32)"
+            },
+            {
+              "page": 11,
+              "quote": "complete up to query equivalence when only trivial access patterns are used"
+            }
+          ],
+          "caveat": "第 15 页给出 FO/RA 的可靠性与有效性陈述；第 11 页的受限相对完备性不能直接推广为 FO/RA 的一般完备性。理论上可推导也不等于论文已实现并验证实际查询引擎。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及所附原始物理页，以上记录受支持的理论贡献及其关键范围；引文页码均为文件物理页码。"
+    },
+    "pages": [
+      5,
+      8,
+      11,
+      15,
+      19
+    ]
+  },
+  "O06-2023": {
+    "issues": [
+      {
+        "issue": "算法 1 的最终归约边界需要修正",
+        "fact": "算法 1 仅在 P > M 时减去 M。对允许的合数模数，可能出现 P = M，此时返回 M 而不是标准余数 0。例如 M = 15、R = 16、M′ = 1、A = 3、B = 5 时，归约前 P = 15。这里涉及的是算法 1 的规范输出，不能仅凭此断定后文硬件实现也有同一错误。",
+        "counterfactual": "如果 P = M 不可能出现，编辑就无需因这一边界条件要求作者检查算法的正确性或明确限定输入范围。",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Algorithm 1 lists the steps in computing a Montgomery product."
+          },
+          {
+            "page": 4,
+            "quote": "compute the final Montgomery product P"
+          }
+        ],
+        "caveat": "该例使用合数模数；若作者有意只支持特定模数或允许非规范余数，应明确说明并检查后续运算的输入要求。"
+      },
+      {
+        "issue": "实现比较支持一项有范围的面积—延迟贡献",
+        "fact": "在文中实现的约 256 位设计及同一综合流程下，最小的 RMM 相比所比较的 Großschädl 实现，面积略超三倍、速度约快五倍。这支持 RMM 提供不同的面积—延迟取舍，而不是在面积上全面胜出。",
+        "counterfactual": "如果相同条件下 RMM 未提供这种延迟改善，编辑就不应依据该比较认为它在所实现架构之间提供了有意义的新取舍。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "All designs were written in Verilog HDL and synthesized using Synopsys Design Compiler"
+          },
+          {
+            "page": 6,
+            "quote": "The smallest RMM is just over three times the size of the Großschädl architectures, but is five times as fast."
+          }
+        ],
+        "caveat": "结论限于论文实际实现的架构、参数和综合条件；比较结果本身不能证明对所有已有或未来设计均占优。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给完整稿件和实体页码 3—7 的原始页面审读；第 1 页证据取自所给稿件转录。",
+    "original": {
+      "issues": [
+        {
+          "issue": "算法 1 的最终归约边界需要修正",
+          "fact": "算法 1 仅在 P > M 时减去 M。对允许的合数模数，可能出现 P = M，此时返回 M 而不是标准余数 0。例如 M = 15、R = 16、M′ = 1、A = 3、B = 5 时，归约前 P = 15。这里涉及的是算法 1 的规范输出，不能仅凭此断定后文硬件实现也有同一错误。",
+          "counterfactual": "如果 P = M 不可能出现，编辑就无需因这一边界条件要求作者检查算法的正确性或明确限定输入范围。",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Algorithm 1 lists the steps in computing a Montgomery product."
+            },
+            {
+              "page": 4,
+              "quote": "compute the final Montgomery product P"
+            }
+          ],
+          "caveat": "该例使用合数模数；若作者有意只支持特定模数或允许非规范余数，应明确说明并检查后续运算的输入要求。"
+        },
+        {
+          "issue": "实现比较支持一项有范围的面积—延迟贡献",
+          "fact": "在文中实现的约 256 位设计及同一综合流程下，最小的 RMM 相比所比较的 Großschädl 实现，面积略超三倍、速度约快五倍。这支持 RMM 提供不同的面积—延迟取舍，而不是在面积上全面胜出。",
+          "counterfactual": "如果相同条件下 RMM 未提供这种延迟改善，编辑就不应依据该比较认为它在所实现架构之间提供了有意义的新取舍。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "All designs were written in Verilog HDL and synthesized using Synopsys Design Compiler"
+            },
+            {
+              "page": 6,
+              "quote": "The smallest RMM is just over three times the size of the Großschädl architectures, but is five times as fast."
+            }
+          ],
+          "caveat": "结论限于论文实际实现的架构、参数和综合条件；比较结果本身不能证明对所有已有或未来设计均占优。"
+        }
+      ],
+      "scope_note": "仅依据所给完整稿件和实体页码 3—7 的原始页面审读；第 1 页证据取自所给稿件转录。"
+    },
+    "pages": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "O04-2024": {
+    "issues": [
+      {
+        "issue": "零阶逼近不一定是全关系，影响具体理论向抽象框架的套用",
+        "fact": "第 5 页按菱形算子的嵌套深度定义权重，因此原子可观察量的权重为零。取原文允许的拒绝观察 refμ：若 P 不能执行 μ 而 Q 能执行 μ，则 P 满足 refμ、Q 不满足，故 P 不在零阶逼近关系中与 Q 相关。第 9 页据此声称零阶逼近等于全关系，对允许区分进程的原子观察不成立。于是该逼近序列不一定满足第 7 页要求从顶元素开始的链定义，后续可靠性推导需要补充论证。",
+        "counterfactual": "如果零阶逼近确实总是全关系，编辑就可以接受文中将具体逼近序列直接代入抽象链的这一步，无须进一步检查原子观察的基例。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "the depth of nesting of diamond operators in θ is not greater than n"
+          },
+          {
+            "page": 7,
+            "quote": "with x₀ = ⊤ and xₙ₊₁ ≤ xₙ, for all n"
+          },
+          {
+            "page": 9,
+            "quote": "as ≾ᴼ₀ = Pr × Pr and, for each n, we have ≾ᴼₙ₊₁ ⊆ ≾ᴼₙ"
+          },
+          {
+            "page": 10,
+            "quote": "We thus derive the soundness of weight-preserving functions"
+          }
+        ],
+        "caveat": "这指出的是本文抽象推导中的缺口，并不单独证明可靠性定理为假。文中的相容性条件可能为补证零阶基例提供途径；也可考虑在逼近序列前加入顶元素，但须核对相应定义和推导。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及提供的原始页面审阅；仅记录达到编辑判断重要性的可靠问题。",
+    "original": {
+      "issues": [
+        {
+          "issue": "零阶逼近不一定是全关系，影响具体理论向抽象框架的套用",
+          "fact": "第 5 页按菱形算子的嵌套深度定义权重，因此原子可观察量的权重为零。取原文允许的拒绝观察 refμ：若 P 不能执行 μ 而 Q 能执行 μ，则 P 满足 refμ、Q 不满足，故 P 不在零阶逼近关系中与 Q 相关。第 9 页据此声称零阶逼近等于全关系，对允许区分进程的原子观察不成立。于是该逼近序列不一定满足第 7 页要求从顶元素开始的链定义，后续可靠性推导需要补充论证。",
+          "counterfactual": "如果零阶逼近确实总是全关系，编辑就可以接受文中将具体逼近序列直接代入抽象链的这一步，无须进一步检查原子观察的基例。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "the depth of nesting of diamond operators in θ is not greater than n"
+            },
+            {
+              "page": 7,
+              "quote": "with x₀ = ⊤ and xₙ₊₁ ≤ xₙ, for all n"
+            },
+            {
+              "page": 9,
+              "quote": "as ≾ᴼ₀ = Pr × Pr and, for each n, we have ≾ᴼₙ₊₁ ⊆ ≾ᴼₙ"
+            },
+            {
+              "page": 10,
+              "quote": "We thus derive the soundness of weight-preserving functions"
+            }
+          ],
+          "caveat": "这指出的是本文抽象推导中的缺口，并不单独证明可靠性定理为假。文中的相容性条件可能为补证零阶基例提供途径；也可考虑在逼近序列前加入顶元素，但须核对相应定义和推导。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及提供的原始页面审阅；仅记录达到编辑判断重要性的可靠问题。"
+    },
+    "pages": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "C01-2024": {
+    "issues": [
+      {
+        "issue": "验证集参与每个训练样本的模型更新，影响分类结果的解释",
+        "fact": "论文用验证集准确率决定每个训练样本对类别向量的更新方向，并据验证表现选取模型。因此，验证集并非独立于训练过程的模型选择数据；图中的测试结果仍可作为测试集结果看待，但不能仅凭验证曲线判断对未见数据的泛化能力。",
+        "counterfactual": "如果验证集只用于独立选模、没有反复参与参数更新，编辑就不必因这种数据重复使用而特别追查模型选择偏差。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "During each sampling process, the model undergoes validation accuracy evaluation"
+          },
+          {
+            "page": 4,
+            "quote": "The best-performing model from the validation is tested based on heatmap confusion matrix metrics"
+          }
+        ],
+        "caveat": "论文称最终模型经过测试，但没有据此证明测试集也参与了更新；需要进一步核查测试集是否独立，以及验证集反复使用对结果的影响。"
+      },
+      {
+        "issue": "位置向量生成器的功耗优势取决于比较单位和基线硬件组织",
+        "fact": "在 D=1024 时，单个位置超向量生成器的功耗为 0.797 对 0.597 mW，约降低 25%；按表中每图比较则为 624.8 对 0.597 mW。后者依赖基线为各像素位置配置独立生成器，而提出方法共享一个生成器。论文正文将位置生成器的降幅写为 98%，与表中这两个位置生成器比较均不吻合。",
+        "counterfactual": "如果 98% 是在相同单向量生成条件下得到的，编辑就可以将它理解为单个生成器本身的功耗优势，而不必进一步核查每图比较的并行硬件假设和数值出处。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "The proposed design consumes 25% less power than the Baseline design"
+          },
+          {
+            "page": 4,
+            "quote": "Table 1: Hardware Cost Comparison of Generating Position HVs using the Baseline and the Proposed Method"
+          },
+          {
+            "page": 4,
+            "quote": "Per entire HV 0.380 246 0.797 0.310 0.430 288 0.597 0.263"
+          }
+        ],
+        "caveat": "表 2 的单个等级向量生成器功耗从 49.621 降至 0.725 mW，约降低 98.5%；这可能解释摘要中的近似数字，但不能解释正文将 98% 归给位置生成器。表 1 的每图能耗也显示约 15% 的改善，不能仅凭功耗比例推断同等幅度的能耗改善。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所提供的论文正文及物理页图像判断；未核对外部文献或作者的实验材料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "验证集参与每个训练样本的模型更新，影响分类结果的解释",
+          "fact": "论文用验证集准确率决定每个训练样本对类别向量的更新方向，并据验证表现选取模型。因此，验证集并非独立于训练过程的模型选择数据；图中的测试结果仍可作为测试集结果看待，但不能仅凭验证曲线判断对未见数据的泛化能力。",
+          "counterfactual": "如果验证集只用于独立选模、没有反复参与参数更新，编辑就不必因这种数据重复使用而特别追查模型选择偏差。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "During each sampling process, the model undergoes validation accuracy evaluation"
+            },
+            {
+              "page": 4,
+              "quote": "The best-performing model from the validation is tested based on heatmap confusion matrix metrics"
+            }
+          ],
+          "caveat": "论文称最终模型经过测试，但没有据此证明测试集也参与了更新；需要进一步核查测试集是否独立，以及验证集反复使用对结果的影响。"
+        },
+        {
+          "issue": "位置向量生成器的功耗优势取决于比较单位和基线硬件组织",
+          "fact": "在 D=1024 时，单个位置超向量生成器的功耗为 0.797 对 0.597 mW，约降低 25%；按表中每图比较则为 624.8 对 0.597 mW。后者依赖基线为各像素位置配置独立生成器，而提出方法共享一个生成器。论文正文将位置生成器的降幅写为 98%，与表中这两个位置生成器比较均不吻合。",
+          "counterfactual": "如果 98% 是在相同单向量生成条件下得到的，编辑就可以将它理解为单个生成器本身的功耗优势，而不必进一步核查每图比较的并行硬件假设和数值出处。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "The proposed design consumes 25% less power than the Baseline design"
+            },
+            {
+              "page": 4,
+              "quote": "Table 1: Hardware Cost Comparison of Generating Position HVs using the Baseline and the Proposed Method"
+            },
+            {
+              "page": 4,
+              "quote": "Per entire HV 0.380 246 0.797 0.310 0.430 288 0.597 0.263"
+            }
+          ],
+          "caveat": "表 2 的单个等级向量生成器功耗从 49.621 降至 0.725 mW，约降低 98.5%；这可能解释摘要中的近似数字，但不能解释正文将 98% 归给位置生成器。表 1 的每图能耗也显示约 15% 的改善，不能仅凭功耗比例推断同等幅度的能耗改善。"
+        }
+      ],
+      "scope_note": "仅依据所提供的论文正文及物理页图像判断；未核对外部文献或作者的实验材料。"
+    },
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "A06-2024": {
+    "issues": [
+      {
+        "issue": "实数边权下，有限扰动不保证保留最短路径",
+        "fact": "论文允许实数边权，但第 37 页的变换给每条边额外加上约 n⁹。原图中两条路径的权重差可以任意小；如果较短路径使用更多边，额外项可能使它在扰动后变得更长。因此，所给的破平局方法不能直接支持定理对一般实数边权的适用范围。",
+        "counterfactual": "如果该变换确实对所有允许的边权保序，编辑就无需因这一点要求作者补充适用于实数权重的破平局论证。",
+        "evidence": [
+          {
+            "page": 37,
+            "quote": "a hop-restricted shortest path in the new graph must be a corresponding hop-restricted shortest path in the original graph"
+          }
+        ],
+        "caveat": "这指出的是所述破平局方案的适用性问题，并不证明定理不存在其他证明；论文也提到过往工作的 extended weights 方法。"
+      },
+      {
+        "issue": "最终更新算法的队列循环缺少条件不成立时的进展",
+        "fact": "第 33 页算法 10 每次查看队列中权重最小的元素，但仅在第 16 行条件成立时才将其移除。若选中元素不满足条件，循环体不会改变队列或路径，下一轮会重复同一状态，无法终止。由于这一过程用于最终更新，是否能到达该状态关系到更新时间保证。",
+        "counterfactual": "如果所有可能被选中的队列元素都必然满足第 16 行条件，编辑就可以排除此处的停滞风险，无需要求作者补充进展性论证或修正伪代码。",
+        "evidence": [
+          {
+            "page": 33,
+            "quote": "while Q is not empty do"
+          },
+          {
+            "page": 32,
+            "quote": "we always extend the shortest unextended secondary path"
+          }
+        ],
+        "caveat": "现有证据确定了伪代码在条件不成立时会停滞，但尚未给出从合法输入到该状态的完整执行轨迹；也可能是遗漏了移除或跳过元素的语句。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给手稿和原始页面审阅；上述问题分别涉及定理的权重范围及所列最终算法的进展性，不断言核心定理本身已被反证。",
+    "original": {
+      "issues": [
+        {
+          "issue": "实数边权下，有限扰动不保证保留最短路径",
+          "fact": "论文允许实数边权，但第 37 页的变换给每条边额外加上约 n⁹。原图中两条路径的权重差可以任意小；如果较短路径使用更多边，额外项可能使它在扰动后变得更长。因此，所给的破平局方法不能直接支持定理对一般实数边权的适用范围。",
+          "counterfactual": "如果该变换确实对所有允许的边权保序，编辑就无需因这一点要求作者补充适用于实数权重的破平局论证。",
+          "evidence": [
+            {
+              "page": 37,
+              "quote": "a hop-restricted shortest path in the new graph must be a corresponding hop-restricted shortest path in the original graph"
+            }
+          ],
+          "caveat": "这指出的是所述破平局方案的适用性问题，并不证明定理不存在其他证明；论文也提到过往工作的 extended weights 方法。"
+        },
+        {
+          "issue": "最终更新算法的队列循环缺少条件不成立时的进展",
+          "fact": "第 33 页算法 10 每次查看队列中权重最小的元素，但仅在第 16 行条件成立时才将其移除。若选中元素不满足条件，循环体不会改变队列或路径，下一轮会重复同一状态，无法终止。由于这一过程用于最终更新，是否能到达该状态关系到更新时间保证。",
+          "counterfactual": "如果所有可能被选中的队列元素都必然满足第 16 行条件，编辑就可以排除此处的停滞风险，无需要求作者补充进展性论证或修正伪代码。",
+          "evidence": [
+            {
+              "page": 33,
+              "quote": "while Q is not empty do"
+            },
+            {
+              "page": 32,
+              "quote": "we always extend the shortest unextended secondary path"
+            }
+          ],
+          "caveat": "现有证据确定了伪代码在条件不成立时会停滞，但尚未给出从合法输入到该状态的完整执行轨迹；也可能是遗漏了移除或跳过元素的语句。"
+        }
+      ],
+      "scope_note": "仅依据所给手稿和原始页面审阅；上述问题分别涉及定理的权重范围及所列最终算法的进展性，不断言核心定理本身已被反证。"
+    },
+    "pages": [
+      3,
+      5,
+      33,
+      36,
+      37
+    ]
+  },
+  "C10-2025": {
+    "issues": [
+      {
+        "issue": "结论中的核心性能指标与结果表不一致，需要核对。",
+        "fact": "第3页表 II 的五折模型平均结果为 YOLOv8 的 mAP50 81.12%、mAP50–95 48.24%；第6页结论却报告 mAP@50 为 82.5%、average mAP 为 81.1%。因此不能直接把结论中的两个数字当作表 II 的对应结果。",
+        "counterfactual": "如果结论数字与表 II 指标一致，编辑就无须担心摘要和结论可能误述检测性能；目前需要作者说明 82.5% 的来源及 81.1% 的指标定义。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "YOLOv8 81.12 46.86 48.24"
+          },
+          {
+            "page": 6,
+            "quote": "achieving an mAP@50 of 82.5% and an average mAP of 81.1%."
+          }
+        ],
+        "caveat": "82.5% 可能来自另一模型或统计口径，但稿件没有清楚说明；仅凭这些数字不能断定实验计算本身错误。"
+      },
+      {
+        "issue": "在本数据集的留出测试上，YOLOv8 相比 Faster R-CNN 有明确优势，但优势的适用范围有限。",
+        "fact": "表 II 在 13 张留出图像、598 个实例上报告五折模型的平均结果：YOLOv8 的 mAP50 为 81.12%，Faster R-CNN 为 48.62%，相差 32.50 个百分点。这支持两模型在本次评测中的比较结论。",
+        "counterfactual": "如果两者结果相近或排序相反，编辑就不能把该实验视为支持选择 YOLOv8 的明显性能证据，需要重新审视部署模型的选择。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+          },
+          {
+            "page": 3,
+            "quote": "Faster R-CNN 48.62 25.54 26.13"
+          },
+          {
+            "page": 3,
+            "quote": "YOLOv8 81.12 46.86 48.24"
+          }
+        ],
+        "caveat": "这是针对英国住宅开发相关图纸的小规模测试，不能据此断言普遍优势。第4页逐类表采用最佳单折模型，其中五类在测试集中没有实例；它不能直接等同于表 II 的五折平均结果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的稿件文字和物理页 2–6 图像评审；物理页 1 依据提供的文字。未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "结论中的核心性能指标与结果表不一致，需要核对。",
+          "fact": "第3页表 II 的五折模型平均结果为 YOLOv8 的 mAP50 81.12%、mAP50–95 48.24%；第6页结论却报告 mAP@50 为 82.5%、average mAP 为 81.1%。因此不能直接把结论中的两个数字当作表 II 的对应结果。",
+          "counterfactual": "如果结论数字与表 II 指标一致，编辑就无须担心摘要和结论可能误述检测性能；目前需要作者说明 82.5% 的来源及 81.1% 的指标定义。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "YOLOv8 81.12 46.86 48.24"
+            },
+            {
+              "page": 6,
+              "quote": "achieving an mAP@50 of 82.5% and an average mAP of 81.1%."
+            }
+          ],
+          "caveat": "82.5% 可能来自另一模型或统计口径，但稿件没有清楚说明；仅凭这些数字不能断定实验计算本身错误。"
+        },
+        {
+          "issue": "在本数据集的留出测试上，YOLOv8 相比 Faster R-CNN 有明确优势，但优势的适用范围有限。",
+          "fact": "表 II 在 13 张留出图像、598 个实例上报告五折模型的平均结果：YOLOv8 的 mAP50 为 81.12%，Faster R-CNN 为 48.62%，相差 32.50 个百分点。这支持两模型在本次评测中的比较结论。",
+          "counterfactual": "如果两者结果相近或排序相反，编辑就不能把该实验视为支持选择 YOLOv8 的明显性能证据，需要重新审视部署模型的选择。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+            },
+            {
+              "page": 3,
+              "quote": "Faster R-CNN 48.62 25.54 26.13"
+            },
+            {
+              "page": 3,
+              "quote": "YOLOv8 81.12 46.86 48.24"
+            }
+          ],
+          "caveat": "这是针对英国住宅开发相关图纸的小规模测试，不能据此断言普遍优势。第4页逐类表采用最佳单折模型，其中五类在测试集中没有实例；它不能直接等同于表 II 的五折平均结果。"
+        }
+      ],
+      "scope_note": "仅依据提供的稿件文字和物理页 2–6 图像评审；物理页 1 依据提供的文字。未使用外部资料。"
+    },
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "O09-2024": {
+    "issues": [
+      {
+        "issue": "相近速度下，周期运动与随机运动的差异并非四项场景中心指标均达到显著性。",
+        "fact": "在 P_LF_1.2 与 Sto_1.4 的比较中，表 1 的四项指标 p 值分别为 0.040、0.378、0.052 和 0.084；只有净空距离低于文中设定的 0.05 阈值。这限制了第 9 页“所有四项指标均确认”的概括。",
+        "counterfactual": "如果这四项比较都显著，编辑会更有理由认为相近速度下的周期与随机运动差异得到了多种场景中心指标的一致支持，而不必特别追问该结论的指标范围。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "significantly shorter distances to the scene center (confirmed for all four metrics)"
+          },
+          {
+            "page": 13,
+            "quote": "Table 1: Tukey’s post hoc analysis, p-value summary for the metrics related to the center of the scene"
+          }
+        ],
+        "caveat": "非显著不等于不存在差异。作者在第 7 页准确报告了净空距离的显著结果，并把并排距离和平均距离描述为趋势；其他条件比较可能有不同结果。"
+      },
+      {
+        "issue": "熵与避障距离的最高拟合度来自针对同一空间指标选择熵参数，不能直接视为经过独立验证的预测优势。",
+        "fact": "作者通过空间指标的回归结果选择样本熵参数，并报告最高 R² 为 0.8708；不同指标使用的最优参数也不同。因此，该数值是探索性参数选择后的拟合结果，论文未展示独立数据上的预测表现。",
+        "counterfactual": "如果参数预先固定，且熵相对于速度的优势在独立数据上得到验证，编辑就更有理由认为该方法具有可推广的预测优势，而非需要进一步检验参数选择的影响。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "we computed SampEn and chose the optimal values through regression against spatial metrics"
+          },
+          {
+            "page": 8,
+            "quote": "obstacle exhibits the highest coefficient of determination R² value of 0.8708"
+          },
+          {
+            "page": 9,
+            "quote": "entropy more effectively explains the proximity concerning the obstacle itself"
+          }
+        ],
+        "caveat": "系统探索参数本身是论文明确提出的方法目标；这一限制不否定所观察到的样本内关联，也不证明独立验证后关联必然消失。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所提供的完整稿件及对应物理页图像审查；页码按 PDF 首页为第 1 页计。",
+    "original": {
+      "issues": [
+        {
+          "issue": "相近速度下，周期运动与随机运动的差异并非四项场景中心指标均达到显著性。",
+          "fact": "在 P_LF_1.2 与 Sto_1.4 的比较中，表 1 的四项指标 p 值分别为 0.040、0.378、0.052 和 0.084；只有净空距离低于文中设定的 0.05 阈值。这限制了第 9 页“所有四项指标均确认”的概括。",
+          "counterfactual": "如果这四项比较都显著，编辑会更有理由认为相近速度下的周期与随机运动差异得到了多种场景中心指标的一致支持，而不必特别追问该结论的指标范围。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "significantly shorter distances to the scene center (confirmed for all four metrics)"
+            },
+            {
+              "page": 13,
+              "quote": "Table 1: Tukey’s post hoc analysis, p-value summary for the metrics related to the center of the scene"
+            }
+          ],
+          "caveat": "非显著不等于不存在差异。作者在第 7 页准确报告了净空距离的显著结果，并把并排距离和平均距离描述为趋势；其他条件比较可能有不同结果。"
+        },
+        {
+          "issue": "熵与避障距离的最高拟合度来自针对同一空间指标选择熵参数，不能直接视为经过独立验证的预测优势。",
+          "fact": "作者通过空间指标的回归结果选择样本熵参数，并报告最高 R² 为 0.8708；不同指标使用的最优参数也不同。因此，该数值是探索性参数选择后的拟合结果，论文未展示独立数据上的预测表现。",
+          "counterfactual": "如果参数预先固定，且熵相对于速度的优势在独立数据上得到验证，编辑就更有理由认为该方法具有可推广的预测优势，而非需要进一步检验参数选择的影响。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "we computed SampEn and chose the optimal values through regression against spatial metrics"
+            },
+            {
+              "page": 8,
+              "quote": "obstacle exhibits the highest coefficient of determination R² value of 0.8708"
+            },
+            {
+              "page": 9,
+              "quote": "entropy more effectively explains the proximity concerning the obstacle itself"
+            }
+          ],
+          "caveat": "系统探索参数本身是论文明确提出的方法目标；这一限制不否定所观察到的样本内关联，也不证明独立验证后关联必然消失。"
+        }
+      ],
+      "scope_note": "仅依据所提供的完整稿件及对应物理页图像审查；页码按 PDF 首页为第 1 页计。"
+    },
+    "pages": [
+      5,
+      7,
+      8,
+      9,
+      13
+    ]
+  },
+  "O08-2024": {
+    "issues": [
+      {
+        "issue": "技术是组织变革关键驱动因素，在本研究中是预设，并非由案例独立验证的发现。",
+        "fact": "作者沿用既有模型，将技术预设为关键驱动因素，再把能力编码到人员、结构和任务三个维度；讨论中却称本框架证明了技术的驱动作用。该分析设计本身不能检验其他维度是否可能成为主要驱动因素。",
+        "counterfactual": "如果研究没有预设技术为关键驱动因素，而是比较了各维度的驱动作用并发现技术居首，编辑便可把这一结论视为案例提供的独立实证支持，而非需要进一步检验的理论假设。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "We followed those assumptions of technology as key driver"
+          },
+          {
+            "page": 5,
+            "quote": "our framework demonstrates that technology is a key driver of enterprise changes"
+          }
+        ],
+        "caveat": "将技术置于中心可以是合理的理论选择，也有助于组织案例发现；这一问题不否定作者提出的能力框架。作者同时承认其他能力会影响技术的选择和管理。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及可见原始页面审读。单一企业的多来源案例可以提出有实践依据的能力框架，但不足以单独确立十二项能力对所有数字企业的必要性或实施效果；作者也明确承认框架尚待操作化和长期效果评估。",
+    "original": {
+      "issues": [
+        {
+          "issue": "技术是组织变革关键驱动因素，在本研究中是预设，并非由案例独立验证的发现。",
+          "fact": "作者沿用既有模型，将技术预设为关键驱动因素，再把能力编码到人员、结构和任务三个维度；讨论中却称本框架证明了技术的驱动作用。该分析设计本身不能检验其他维度是否可能成为主要驱动因素。",
+          "counterfactual": "如果研究没有预设技术为关键驱动因素，而是比较了各维度的驱动作用并发现技术居首，编辑便可把这一结论视为案例提供的独立实证支持，而非需要进一步检验的理论假设。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "We followed those assumptions of technology as key driver"
+            },
+            {
+              "page": 5,
+              "quote": "our framework demonstrates that technology is a key driver of enterprise changes"
+            }
+          ],
+          "caveat": "将技术置于中心可以是合理的理论选择，也有助于组织案例发现；这一问题不否定作者提出的能力框架。作者同时承认其他能力会影响技术的选择和管理。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及可见原始页面审读。单一企业的多来源案例可以提出有实践依据的能力框架，但不足以单独确立十二项能力对所有数字企业的必要性或实施效果；作者也明确承认框架尚待操作化和长期效果评估。"
+    },
+    "pages": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "A02-2025": {
+    "issues": [
+      {
+        "issue": "系统级吞吐提升成立的范围：解码阶段的最大增益不等于端到端增益",
+        "fact": "在论文的同构 Ampere GPU 实验中，Scaled-MoE 的每 GPU 解码吞吐相比 TensorRT-LLM 提高 1.90 倍；计入预填充后，端到端吞吐的最大提升为 1.18 倍。两者衡量的工作范围不同。",
+        "counterfactual": "如果计入预填充后的提升仍达到 1.90 倍，编辑就有更强的依据认为论文报告的最大解码收益能直接转化为完整服务流程的同等收益；现有结果不支持这一判断。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "per GPU for Scaled-MoE by 7.11× and 1.90× compared to vLLM and TensorRT-LLM, respectively."
+          },
+          {
+            "page": 10,
+            "quote": "MegaScale-Infer still achieves up to a 1.18× improvement in throughput"
+          },
+          {
+            "page": 9,
+            "quote": "we exclude the prefill phase and consider only the iteration time and output tokens of the decoding phase."
+          }
+        ],
+        "caveat": "论文明确将解码效率作为主要目标，也报告了端到端结果，因此这不是正文内部的矛盾。1.18 倍是所测同构场景的最大值，不能推断所有模型或工作负载都有相同收益；异构实验使用每单位成本吞吐，不能与每 GPU 吞吐直接等同。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及原始页面，按物理 PDF 页码标注；结果限于论文报告的模型、工作负载、硬件和基线。",
+    "original": {
+      "issues": [
+        {
+          "issue": "系统级吞吐提升成立的范围：解码阶段的最大增益不等于端到端增益",
+          "fact": "在论文的同构 Ampere GPU 实验中，Scaled-MoE 的每 GPU 解码吞吐相比 TensorRT-LLM 提高 1.90 倍；计入预填充后，端到端吞吐的最大提升为 1.18 倍。两者衡量的工作范围不同。",
+          "counterfactual": "如果计入预填充后的提升仍达到 1.90 倍，编辑就有更强的依据认为论文报告的最大解码收益能直接转化为完整服务流程的同等收益；现有结果不支持这一判断。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "per GPU for Scaled-MoE by 7.11× and 1.90× compared to vLLM and TensorRT-LLM, respectively."
+            },
+            {
+              "page": 10,
+              "quote": "MegaScale-Infer still achieves up to a 1.18× improvement in throughput"
+            },
+            {
+              "page": 9,
+              "quote": "we exclude the prefill phase and consider only the iteration time and output tokens of the decoding phase."
+            }
+          ],
+          "caveat": "论文明确将解码效率作为主要目标，也报告了端到端结果，因此这不是正文内部的矛盾。1.18 倍是所测同构场景的最大值，不能推断所有模型或工作负载都有相同收益；异构实验使用每单位成本吞吐，不能与每 GPU 吞吐直接等同。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及原始页面，按物理 PDF 页码标注；结果限于论文报告的模型、工作负载、硬件和基线。"
+    },
+    "pages": [
+      5,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "O05-2025": {
+    "issues": [
+      {
+        "issue": "GBTR 对目标分布的“总体稳健性”需要谨慎解读。",
+        "fact": "在所测数据集中，GBTR 的变化并非总是很小：表 2 中 ONP 的 RSE 从无变换时的 11.281 增至 QN 的 25.422、YJ 的 42.679 和对数变换的 47.789。第 9 页报告的中位数结果不能排除单个数据集出现大幅恶化。",
+        "counterfactual": "如果各数据集上的变化都接近中位数，编辑就更有理由认为 GBTR 对这些变换较稳健，无须特别审查数据集层面的失败情况。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "GBTR shows a general robustness to the distribution of the target variable."
+          },
+          {
+            "page": 10,
+            "quote": "Table 2. Avg. ± std. RSE (↓) across all folds"
+          },
+          {
+            "page": 10,
+            "quote": "ONP 11.281 ± 8.56 25.422 ± 8.83 29.567 ± 5.62 42.679 ± 5.72 47.789 ± 6.25"
+          }
+        ],
+        "caveat": "作者使用的是“general”而非声称所有数据集均稳健，也报告了 GBTR 的中位 RSE 和 SMAPE 变化。ONP 的大幅恶化不能单独否定其中位数描述或证明变换总是有害。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及第 3、8、9、10、11 个物理页面审阅。实验结果限于文中四种模型、十个数据集和所报告的整体指标；表格未单独报告稀有目标区间的预测表现。",
+    "original": {
+      "issues": [
+        {
+          "issue": "GBTR 对目标分布的“总体稳健性”需要谨慎解读。",
+          "fact": "在所测数据集中，GBTR 的变化并非总是很小：表 2 中 ONP 的 RSE 从无变换时的 11.281 增至 QN 的 25.422、YJ 的 42.679 和对数变换的 47.789。第 9 页报告的中位数结果不能排除单个数据集出现大幅恶化。",
+          "counterfactual": "如果各数据集上的变化都接近中位数，编辑就更有理由认为 GBTR 对这些变换较稳健，无须特别审查数据集层面的失败情况。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "GBTR shows a general robustness to the distribution of the target variable."
+            },
+            {
+              "page": 10,
+              "quote": "Table 2. Avg. ± std. RSE (↓) across all folds"
+            },
+            {
+              "page": 10,
+              "quote": "ONP 11.281 ± 8.56 25.422 ± 8.83 29.567 ± 5.62 42.679 ± 5.72 47.789 ± 6.25"
+            }
+          ],
+          "caveat": "作者使用的是“general”而非声称所有数据集均稳健，也报告了 GBTR 的中位 RSE 和 SMAPE 变化。ONP 的大幅恶化不能单独否定其中位数描述或证明变换总是有害。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及第 3、8、9、10、11 个物理页面审阅。实验结果限于文中四种模型、十个数据集和所报告的整体指标；表格未单独报告稀有目标区间的预测表现。"
+    },
+    "pages": [
+      3,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "C07-2023": {
+    "issues": [
+      {
+        "issue": "研究未能单独验证规划能力带来的改进",
+        "fact": "在该游戏关卡中，CMP 的迷宫跌落次数少于 Smooth Locomotion，但参与者经常一次只规划一个点；CMP 与 Teleport 还同时改变了两点之间的移动方式。因此，结果不能单独归因于路线规划，也不足以直接验证复杂规划场景中的优势。",
+        "counterfactual": "如果参与者确实频繁使用多点规划，且对照条件只改变规划能力，编辑就能更有把握地把观察到的表现差异归因于规划，并对复杂规划用途作出判断。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "participants would often plan a single point at a time"
+          },
+          {
+            "page": 9,
+            "quote": "they also differ on how they move between two points"
+          },
+          {
+            "page": 9,
+            "quote": "This shows that planning can improve game locomotion"
+          }
+        ],
+        "caveat": "论文已明确承认规划能力只得到部分使用及移动方式的差异；CMP 在该测试环境中的表现仍有实际参考价值。"
+      },
+      {
+        "issue": "RSRT 胜场结果的结论需要限定对照对象",
+        "fact": "在 27 人的实验中，RSRT 的胜场数显著少于 Smooth Locomotion，但与 Teleport 的差异未达到论文采用的显著性水平（p = .085）。结论中将胜场数概括为显著更差，容易被理解为对两个对照均成立。",
+        "counterfactual": "如果 RSRT 相对 Teleport 的胜场差异也达到显著性水平，编辑就可以将胜场上的显著劣势同时归于两个对照条件；现有结果不支持这一概括。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "In comparison to Teleport (wins = 20), neither CMP"
+          },
+          {
+            "page": 6,
+            "quote": "participants had fewer wins with RSRT, primarily due to exceeding completion time"
+          },
+          {
+            "page": 9,
+            "quote": "was significantly worse regarding the overall number of victories, time, and falls"
+          }
+        ],
+        "caveat": "未达到显著性不等于两种技术胜率相同；RSRT 的实际胜场数为 11，Teleport 为 20。论文第 6 页已分别报告比较结果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及所附原始页面，聚焦影响主要结论解释的两项问题。",
+    "original": {
+      "issues": [
+        {
+          "issue": "研究未能单独验证规划能力带来的改进",
+          "fact": "在该游戏关卡中，CMP 的迷宫跌落次数少于 Smooth Locomotion，但参与者经常一次只规划一个点；CMP 与 Teleport 还同时改变了两点之间的移动方式。因此，结果不能单独归因于路线规划，也不足以直接验证复杂规划场景中的优势。",
+          "counterfactual": "如果参与者确实频繁使用多点规划，且对照条件只改变规划能力，编辑就能更有把握地把观察到的表现差异归因于规划，并对复杂规划用途作出判断。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "participants would often plan a single point at a time"
+            },
+            {
+              "page": 9,
+              "quote": "they also differ on how they move between two points"
+            },
+            {
+              "page": 9,
+              "quote": "This shows that planning can improve game locomotion"
+            }
+          ],
+          "caveat": "论文已明确承认规划能力只得到部分使用及移动方式的差异；CMP 在该测试环境中的表现仍有实际参考价值。"
+        },
+        {
+          "issue": "RSRT 胜场结果的结论需要限定对照对象",
+          "fact": "在 27 人的实验中，RSRT 的胜场数显著少于 Smooth Locomotion，但与 Teleport 的差异未达到论文采用的显著性水平（p = .085）。结论中将胜场数概括为显著更差，容易被理解为对两个对照均成立。",
+          "counterfactual": "如果 RSRT 相对 Teleport 的胜场差异也达到显著性水平，编辑就可以将胜场上的显著劣势同时归于两个对照条件；现有结果不支持这一概括。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "In comparison to Teleport (wins = 20), neither CMP"
+            },
+            {
+              "page": 6,
+              "quote": "participants had fewer wins with RSRT, primarily due to exceeding completion time"
+            },
+            {
+              "page": 9,
+              "quote": "was significantly worse regarding the overall number of victories, time, and falls"
+            }
+          ],
+          "caveat": "未达到显著性不等于两种技术胜率相同；RSRT 的实际胜场数为 11，Teleport 为 20。论文第 6 页已分别报告比较结果。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及所附原始页面，聚焦影响主要结论解释的两项问题。"
+    },
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      9
+    ]
+  },
+  "A03-2023": {
+    "issues": [
+      {
+        "issue": "筛选结果被当作已确认的监视设备总数",
+        "fact": "引言将 2,228 件筛选结果称为商业监视设备，但人工检查的 200 件样本中有 37 件不符合作者定义。因此，2,228 是分类器筛出的候选商品数，不是经确认的设备数。",
+        "counterfactual": "如果筛选结果均已确认符合定义，编辑可以把 2,228 当作调查范围内已核实的设备数量；实际则需进一步估计误报及漏报，才能判断数量。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "these classifiers helped us filter our data down to 2,228 spy devices"
+          },
+          {
+            "page": 6,
+            "quote": "Of the spy devices, 37 were false positives (19%)."
+          }
+        ],
+        "caveat": "抽样比例因零售商而异，不能直接用总体 19% 误报率修正 2,228。误报也不否定合格设备确实存在的发现。"
+      },
+      {
+        "issue": "商业检测工具的概括超出实际测试范围",
+        "fact": "作者测试了 11 款应用和一款硬件，并侧重非网络检测应用；这支持对所选产品和实验条件的判断，却不足以证明所有商业检测机制都不能兑现宣称。",
+        "counterfactual": "如果各种商业检测机制都经过充分测试且表现相同，编辑可接受引言对所有检测机制的概括；实际仍需检查其他产品、检测方式和使用条件。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "a sample of 11 detection apps, and one physical detection device."
+          },
+          {
+            "page": 7,
+            "quote": "we focused on those that claimed non-network-based ‘bug detection’"
+          },
+          {
+            "page": 13,
+            "quote": "AS1 and PS1 are the only apps that appear to be consistently detecting something."
+          }
+        ],
+        "caveat": "作者同时指出这两款应用对位置敏感、读数变化难以察觉；出现信号并不证明它们在实际场景中可靠。论文其他部分也承认样本和环境限制。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文原文及对应物理页审阅；页码为 PDF 物理页。",
+    "original": {
+      "issues": [
+        {
+          "issue": "筛选结果被当作已确认的监视设备总数",
+          "fact": "引言将 2,228 件筛选结果称为商业监视设备，但人工检查的 200 件样本中有 37 件不符合作者定义。因此，2,228 是分类器筛出的候选商品数，不是经确认的设备数。",
+          "counterfactual": "如果筛选结果均已确认符合定义，编辑可以把 2,228 当作调查范围内已核实的设备数量；实际则需进一步估计误报及漏报，才能判断数量。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "these classifiers helped us filter our data down to 2,228 spy devices"
+            },
+            {
+              "page": 6,
+              "quote": "Of the spy devices, 37 were false positives (19%)."
+            }
+          ],
+          "caveat": "抽样比例因零售商而异，不能直接用总体 19% 误报率修正 2,228。误报也不否定合格设备确实存在的发现。"
+        },
+        {
+          "issue": "商业检测工具的概括超出实际测试范围",
+          "fact": "作者测试了 11 款应用和一款硬件，并侧重非网络检测应用；这支持对所选产品和实验条件的判断，却不足以证明所有商业检测机制都不能兑现宣称。",
+          "counterfactual": "如果各种商业检测机制都经过充分测试且表现相同，编辑可接受引言对所有检测机制的概括；实际仍需检查其他产品、检测方式和使用条件。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "a sample of 11 detection apps, and one physical detection device."
+            },
+            {
+              "page": 7,
+              "quote": "we focused on those that claimed non-network-based ‘bug detection’"
+            },
+            {
+              "page": 13,
+              "quote": "AS1 and PS1 are the only apps that appear to be consistently detecting something."
+            }
+          ],
+          "caveat": "作者同时指出这两款应用对位置敏感、读数变化难以察觉；出现信号并不证明它们在实际场景中可靠。论文其他部分也承认样本和环境限制。"
+        }
+      ],
+      "scope_note": "仅依据所给论文原文及对应物理页审阅；页码为 PDF 物理页。"
+    },
+    "pages": [
+      6,
+      7,
+      10,
+      12,
+      13
+    ]
+  },
+  "B04-2023": {
+    "issues": [
+      {
+        "issue": "与 Brahms 的比较支持特定连续采样条件下的优势，但不能直接视为对原版 Brahms 的全面比较。",
+        "fact": "实验为 Brahms 增加了周期性重置，并关闭了其阻塞机制。图 2(b) 中，在所测攻击强度范围内，BASALT 的恶意样本比例约为 0.12–0.16，修改后的 Brahms 约为 0.26–0.31；这支持所测场景中的性能优势。",
+        "counterfactual": "如果实验使用的是未经修改的 Brahms，编辑就可以更直接地把图中的差异理解为相对于原版前作的性能提升；实际结果需要连同基线修改和连续采样目标一起判断。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "we therefore make Brahms multi-shot and add to it a mechanism"
+          },
+          {
+            "page": 9,
+            "quote": "we deactivate the blocking mechanism that causes Brahms to stall"
+          },
+          {
+            "page": 10,
+            "quote": "Figure 2. Our algorithm (crosses, green) consistently provides samples that contain fewer Byzantine nodes than our competitor, Brahms"
+          }
+        ],
+        "caveat": "作者说明了这些修改：原版只产生一次样本，而保留阻塞机制会在所比较的条件下使连续采样停滞。修改因此有比较目的，但也改变了结论适用的基线。图中数值为目测近似值。"
+      },
+      {
+        "issue": "无需权益证明进行采样，不等于 BASALT 单独解决了开放网络中的身份数量控制。",
+        "fact": "引言主张无需借助权益证明即可实现所需的抗拜占庭随机采样；论文后文明确限定，BASALT 本身不能抵御可生成任意大量身份的攻击者，限制身份获取需要独立机制。",
+        "counterfactual": "如果 BASALT 自身也限制攻击者可获得的身份数量，编辑就可将引言理解为一种独立替代权益证明的完整身份与采样安全方案；实际仍须考察部署环境如何控制身份及攻击者所占比例。",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "can be implemented more directly without resorting to Proof-of-Stake to ensure security"
+          },
+          {
+            "page": 12,
+            "quote": "it does not protect against an attacker capable of generating arbitrary large numbers of identifiers"
+          }
+        ],
+        "caveat": "这是一项明确披露的适用范围限制，不否定 BASALT 在身份数量受约束时抵御 Eclipse 攻击的贡献；论文也将身份控制视为独立问题。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文正文及原始物理页码审阅；图表数值为视觉估读。",
+    "original": {
+      "issues": [
+        {
+          "issue": "与 Brahms 的比较支持特定连续采样条件下的优势，但不能直接视为对原版 Brahms 的全面比较。",
+          "fact": "实验为 Brahms 增加了周期性重置，并关闭了其阻塞机制。图 2(b) 中，在所测攻击强度范围内，BASALT 的恶意样本比例约为 0.12–0.16，修改后的 Brahms 约为 0.26–0.31；这支持所测场景中的性能优势。",
+          "counterfactual": "如果实验使用的是未经修改的 Brahms，编辑就可以更直接地把图中的差异理解为相对于原版前作的性能提升；实际结果需要连同基线修改和连续采样目标一起判断。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "we therefore make Brahms multi-shot and add to it a mechanism"
+            },
+            {
+              "page": 9,
+              "quote": "we deactivate the blocking mechanism that causes Brahms to stall"
+            },
+            {
+              "page": 10,
+              "quote": "Figure 2. Our algorithm (crosses, green) consistently provides samples that contain fewer Byzantine nodes than our competitor, Brahms"
+            }
+          ],
+          "caveat": "作者说明了这些修改：原版只产生一次样本，而保留阻塞机制会在所比较的条件下使连续采样停滞。修改因此有比较目的，但也改变了结论适用的基线。图中数值为目测近似值。"
+        },
+        {
+          "issue": "无需权益证明进行采样，不等于 BASALT 单独解决了开放网络中的身份数量控制。",
+          "fact": "引言主张无需借助权益证明即可实现所需的抗拜占庭随机采样；论文后文明确限定，BASALT 本身不能抵御可生成任意大量身份的攻击者，限制身份获取需要独立机制。",
+          "counterfactual": "如果 BASALT 自身也限制攻击者可获得的身份数量，编辑就可将引言理解为一种独立替代权益证明的完整身份与采样安全方案；实际仍须考察部署环境如何控制身份及攻击者所占比例。",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "can be implemented more directly without resorting to Proof-of-Stake to ensure security"
+            },
+            {
+              "page": 12,
+              "quote": "it does not protect against an attacker capable of generating arbitrary large numbers of identifiers"
+            }
+          ],
+          "caveat": "这是一项明确披露的适用范围限制，不否定 BASALT 在身份数量受约束时抵御 Eclipse 攻击的贡献；论文也将身份控制视为独立问题。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文及原始物理页码审阅；图表数值为视觉估读。"
+    },
+    "pages": [
+      6,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "C01-2023": {
+    "issues": [
+      {
+        "issue": "分区选择不能证明模型保真度无损",
+        "fact": "每个工作节点只在自己的局部梯度分区内选择索引；即使每个参数位置都由某个节点检查，也不能保证其他节点在该位置的重要局部梯度会被选中。因此，分区前后阈值筛选结果不变的论证，不能直接推广到不同节点各有一份梯度的情形，更不能单独证明模型保真度无损。",
+        "counterfactual": "如果各节点始终有相同的局部梯度，且使用相同阈值，那么分区筛选可产生与检查完整向量相同的索引；编辑可能据此认为作者对无保真度损失的机制论证已经成立，无需进一步检验。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "MiCRO restricts the search space of each worker to one partitioned vector"
+          },
+          {
+            "page": 4,
+            "quote": "MiCRO does not suffer from model fidelity loss because all workers can participate"
+          },
+          {
+            "page": 5,
+            "quote": "the globally selected indices are collected and the averages of the selected gradients are computed"
+          }
+        ],
+        "caveat": "这不证明 MiCRO 在所测任务中精度更差。第 6 页 Fig. 4 显示各方法在所测设置下最终准确率相近；该经验结果也不构成普遍的无损保证。"
+      },
+      {
+        "issue": "对统计阈值方法的优势缺少直接实验比较",
+        "fact": "论文声称 MiCRO 的阈值调整比统计模型估计更快，并在讨论中点名 SIDCo，但主要性能实验比较的方法只有 Top-k、CLT-k 和固定阈值方法，没有 SIDCo。因此，现有结果不能直接确定相对这一相关前作的速度或密度控制优势。",
+        "counterfactual": "如果 SIDCo 已在相同训练设置和计时口径下被直接比较，且 MiCRO 仍表现更快并达到相近精度，编辑就有更充分的依据接受相对统计阈值前作的实证优势，而不必将其列为需要进一步比较的问题。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "is faster than statistical model-based threshold estimation"
+          },
+          {
+            "page": 5,
+            "quote": "other sparsifiers (Top-k, CLT-k, and hard-threshold sparsifiers)"
+          },
+          {
+            "page": 8,
+            "quote": "Fig. 6: Training time breakdown of sparsifiers on 16 GPUs."
+          }
+        ],
+        "caveat": "Fig. 6 的实测比较仍支持所测基线下的速度贡献：例如图 6(a) 中 MiCRO 约为每次迭代 0.025 秒，固定阈值约为 0.07 秒。图表读数为近似值，结论限于所列模型、数据集、密度和硬件设置。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所给完整稿件及可见原始页面审阅；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "分区选择不能证明模型保真度无损",
+          "fact": "每个工作节点只在自己的局部梯度分区内选择索引；即使每个参数位置都由某个节点检查，也不能保证其他节点在该位置的重要局部梯度会被选中。因此，分区前后阈值筛选结果不变的论证，不能直接推广到不同节点各有一份梯度的情形，更不能单独证明模型保真度无损。",
+          "counterfactual": "如果各节点始终有相同的局部梯度，且使用相同阈值，那么分区筛选可产生与检查完整向量相同的索引；编辑可能据此认为作者对无保真度损失的机制论证已经成立，无需进一步检验。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "MiCRO restricts the search space of each worker to one partitioned vector"
+            },
+            {
+              "page": 4,
+              "quote": "MiCRO does not suffer from model fidelity loss because all workers can participate"
+            },
+            {
+              "page": 5,
+              "quote": "the globally selected indices are collected and the averages of the selected gradients are computed"
+            }
+          ],
+          "caveat": "这不证明 MiCRO 在所测任务中精度更差。第 6 页 Fig. 4 显示各方法在所测设置下最终准确率相近；该经验结果也不构成普遍的无损保证。"
+        },
+        {
+          "issue": "对统计阈值方法的优势缺少直接实验比较",
+          "fact": "论文声称 MiCRO 的阈值调整比统计模型估计更快，并在讨论中点名 SIDCo，但主要性能实验比较的方法只有 Top-k、CLT-k 和固定阈值方法，没有 SIDCo。因此，现有结果不能直接确定相对这一相关前作的速度或密度控制优势。",
+          "counterfactual": "如果 SIDCo 已在相同训练设置和计时口径下被直接比较，且 MiCRO 仍表现更快并达到相近精度，编辑就有更充分的依据接受相对统计阈值前作的实证优势，而不必将其列为需要进一步比较的问题。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "is faster than statistical model-based threshold estimation"
+            },
+            {
+              "page": 5,
+              "quote": "other sparsifiers (Top-k, CLT-k, and hard-threshold sparsifiers)"
+            },
+            {
+              "page": 8,
+              "quote": "Fig. 6: Training time breakdown of sparsifiers on 16 GPUs."
+            }
+          ],
+          "caveat": "Fig. 6 的实测比较仍支持所测基线下的速度贡献：例如图 6(a) 中 MiCRO 约为每次迭代 0.025 秒，固定阈值约为 0.07 秒。图表读数为近似值，结论限于所列模型、数据集、密度和硬件设置。"
+        }
+      ],
+      "scope_note": "依据所给完整稿件及可见原始页面审阅；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "C06-2023": {
+    "issues": [
+      {
+        "issue": "主要刻画需要明确类型空间的范围",
+        "fact": "第 7 页定理将单玩家可实施的无差异复形与立方体的正则剖分对应，但前文允许一般类型空间。若类型空间只有一个点，真实机制可以始终选择同一个分配；此时其他分配的差集为空，而立方体剖分的极大单元顶点集必须覆盖所有立方体顶点。因此，定理按一般类型空间理解时不成立。",
+        "counterfactual": "如果这一对应在任意类型空间上都成立，编辑就可以接受定理的现有普遍表述；这一反例表明需要进一步核查并补充足够的类型空间假设。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "let RA = {θ ∈ Θ | f(θ) = A} be the preimage of A"
+          },
+          {
+            "page": 7,
+            "quote": "the facets of I are precisely the vertex sets of the maximal cells of S"
+          }
+        ],
+        "caveat": "定理可能意在使用完整的实数类型空间；第 7 页例 7 明确采用 θ ∈ R³。在这一解释下，上述反例不否定其限定范围内的结论。"
+      },
+      {
+        "issue": "集合变化的敏感度结果是有范围的实质贡献",
+        "fact": "对单玩家、m ≥ 3 的情形，命题 13 给出 Hamming 敏感度的上下界 2 和 m−1；特别地，m=3 时两界相等，得到精确值 2。这衡量物品集合的变化，强于只观察数量差异。",
+        "counterfactual": "如果上界构造不能排除同一单元中的相对顶点，编辑就不能据此认为论文已证明存在集合变化至多为 m−1 的机制，需要进一步审查该构造。",
+        "evidence": [
+          {
+            "page": 11,
+            "quote": "The Hamming sensitivity for DSIC one-player auctions on m ≥ 3 items is bounded by 2 ≤ μh(m) ≤ m − 1."
+          },
+          {
+            "page": 11,
+            "quote": "no cell of S contains two antipodal vertices"
+          }
+        ],
+        "caveat": "除 m=3 外，这些上下界本身不确定精确值；结论依赖文中单玩家、可加估值和拟线性效用的框架，以及相应的类型空间条件。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及原始物理页审阅；没有核验论文以外的前人结果或独立复算枚举数据。",
+    "original": {
+      "issues": [
+        {
+          "issue": "主要刻画需要明确类型空间的范围",
+          "fact": "第 7 页定理将单玩家可实施的无差异复形与立方体的正则剖分对应，但前文允许一般类型空间。若类型空间只有一个点，真实机制可以始终选择同一个分配；此时其他分配的差集为空，而立方体剖分的极大单元顶点集必须覆盖所有立方体顶点。因此，定理按一般类型空间理解时不成立。",
+          "counterfactual": "如果这一对应在任意类型空间上都成立，编辑就可以接受定理的现有普遍表述；这一反例表明需要进一步核查并补充足够的类型空间假设。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "let RA = {θ ∈ Θ | f(θ) = A} be the preimage of A"
+            },
+            {
+              "page": 7,
+              "quote": "the facets of I are precisely the vertex sets of the maximal cells of S"
+            }
+          ],
+          "caveat": "定理可能意在使用完整的实数类型空间；第 7 页例 7 明确采用 θ ∈ R³。在这一解释下，上述反例不否定其限定范围内的结论。"
+        },
+        {
+          "issue": "集合变化的敏感度结果是有范围的实质贡献",
+          "fact": "对单玩家、m ≥ 3 的情形，命题 13 给出 Hamming 敏感度的上下界 2 和 m−1；特别地，m=3 时两界相等，得到精确值 2。这衡量物品集合的变化，强于只观察数量差异。",
+          "counterfactual": "如果上界构造不能排除同一单元中的相对顶点，编辑就不能据此认为论文已证明存在集合变化至多为 m−1 的机制，需要进一步审查该构造。",
+          "evidence": [
+            {
+              "page": 11,
+              "quote": "The Hamming sensitivity for DSIC one-player auctions on m ≥ 3 items is bounded by 2 ≤ μh(m) ≤ m − 1."
+            },
+            {
+              "page": 11,
+              "quote": "no cell of S contains two antipodal vertices"
+            }
+          ],
+          "caveat": "除 m=3 外，这些上下界本身不确定精确值；结论依赖文中单玩家、可加估值和拟线性效用的框架，以及相应的类型空间条件。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及原始物理页审阅；没有核验论文以外的前人结果或独立复算枚举数据。"
+    },
+    "pages": [
+      4,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  "B10-2025": {
+    "issues": [
+      {
+        "issue": "对现有深度学习模型的全面超越缺少结果支持",
+        "fact": "在筛选后的 STAPLER 测试集上，图4显示 ImmuneCLIP 的平均精度为 0.51，低于 STAPLER 的 0.53；两者 AUROC 分别为 0.81 和 0.79。因此，引言中超越现有模型的概括，以及正文中在两个数据集的两项指标上均持平或领先的说法，都不能覆盖这一结果。",
+        "counterfactual": "如果 ImmuneCLIP 在每个所报指标上都至少持平，编辑就可能合理地认为这组实验支持其对所比较模型的一致优势，无需就这一概括要求修正。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "surpasses current TCR-pMHC interaction prediction models"
+          },
+          {
+            "page": 7,
+            "quote": "ImmuneCLIP matched or exceed all other methods on both datasets in terms of AUROC and AUPR"
+          },
+          {
+            "page": 7,
+            "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP"
+          }
+        ],
+        "caveat": "图例报告的是平均精度，正文称为 AUPR；两者不应未经说明就视为完全相同。该图仍显示 ImmuneCLIP 在 TULIP 测试集上的两项所报指标更高，在 STAPLER 测试集上的 AUROC 也更高。比较仅适用于文中筛选后的测试集。"
+      },
+      {
+        "issue": "已知结合表位的排序结果支持一项有范围的贡献",
+        "fact": "图3(a)中，ImmuneCLIP 在 Top-1、Top-5 和 Top-10 的命中率分别为 0.506、0.661 和 0.748，均高于 tcrdist3 的 0.464、0.614 和 0.700，也高于 Levenshtein 基线。这支持其在所报告测试集中排序已知结合表位的优势。",
+        "counterfactual": "如果这些数值没有高于序列距离基线，编辑就不能据此认定该方法在此排序任务上提供了超越这两种基线的实证进展。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "Figure 3: (a) Hit ratios of correct epitopes to test set TCRs"
+          },
+          {
+            "page": 6,
+            "quote": "rank the receptors by the inverse of their sequence distance"
+          }
+        ],
+        "caveat": "这是已知结合表位的排序实验，不能直接推广为对全新表位或所有二分类任务的优势。两类方法的排序过程也不同：距离基线先排序训练受体，再取其关联表位。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件及附图所示物理页判断；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "对现有深度学习模型的全面超越缺少结果支持",
+          "fact": "在筛选后的 STAPLER 测试集上，图4显示 ImmuneCLIP 的平均精度为 0.51，低于 STAPLER 的 0.53；两者 AUROC 分别为 0.81 和 0.79。因此，引言中超越现有模型的概括，以及正文中在两个数据集的两项指标上均持平或领先的说法，都不能覆盖这一结果。",
+          "counterfactual": "如果 ImmuneCLIP 在每个所报指标上都至少持平，编辑就可能合理地认为这组实验支持其对所比较模型的一致优势，无需就这一概括要求修正。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "surpasses current TCR-pMHC interaction prediction models"
+            },
+            {
+              "page": 7,
+              "quote": "ImmuneCLIP matched or exceed all other methods on both datasets in terms of AUROC and AUPR"
+            },
+            {
+              "page": 7,
+              "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP"
+            }
+          ],
+          "caveat": "图例报告的是平均精度，正文称为 AUPR；两者不应未经说明就视为完全相同。该图仍显示 ImmuneCLIP 在 TULIP 测试集上的两项所报指标更高，在 STAPLER 测试集上的 AUROC 也更高。比较仅适用于文中筛选后的测试集。"
+        },
+        {
+          "issue": "已知结合表位的排序结果支持一项有范围的贡献",
+          "fact": "图3(a)中，ImmuneCLIP 在 Top-1、Top-5 和 Top-10 的命中率分别为 0.506、0.661 和 0.748，均高于 tcrdist3 的 0.464、0.614 和 0.700，也高于 Levenshtein 基线。这支持其在所报告测试集中排序已知结合表位的优势。",
+          "counterfactual": "如果这些数值没有高于序列距离基线，编辑就不能据此认定该方法在此排序任务上提供了超越这两种基线的实证进展。",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "Figure 3: (a) Hit ratios of correct epitopes to test set TCRs"
+            },
+            {
+              "page": 6,
+              "quote": "rank the receptors by the inverse of their sequence distance"
+            }
+          ],
+          "caveat": "这是已知结合表位的排序实验，不能直接推广为对全新表位或所有二分类任务的优势。两类方法的排序过程也不同：距离基线先排序训练受体，再取其关联表位。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件及附图所示物理页判断；未使用外部资料。"
+    },
+    "pages": [
+      3,
+      6,
+      7,
+      8,
+      14
+    ]
+  },
+  "A09-2023": {
+    "issues": [
+      {
+        "issue": "实验结果不能直接证明无需手部穿戴传感器的 STAR 已达到报告性能。",
+        "fact": "评价中的 STAR 使用指尖电容胶带检测触碰。第 5 组的 21.9 WPM 因而是该辅助感测配置下的结果，不能直接视为仅依靠头显实现的纯裸手输入性能。",
+        "counterfactual": "如果实验实际上仅靠头显可靠检测触碰，编辑就可以把这一速度视为当前纯裸手实现的直接证据；由于事实并非如此，还需验证去掉胶带后的触碰检测与输入表现。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "We used thumb-tip-worn capacitive tapes (Figure 7a) to simulate accurate tap detection."
+          },
+          {
+            "page": 11,
+            "quote": "the contact detection is enhanced with the capacitive tapes."
+          }
+        ],
+        "caveat": "作者明确披露了胶带的使用及其动机；这一限制不否定在皮肤上使用双拇指输入这一交互设计。"
+      },
+      {
+        "issue": "0.3% 的结果需要限定为提交文本中的未纠正错误率。",
+        "fact": "第 5 组的未纠正错误率为 0.3%，纠正错误率为 8.8%。后者也计入退格，因此前者不能单独说明输入过程中很少出现需要纠正的错误。",
+        "counterfactual": "如果 0.3% 同时反映了输入过程中的纠正，那么编辑可以据此判断输入过程中的错误负担也很低；实际数据要求同时考察纠正行为。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "The UER counted the errors in the submitted text based on the Minimum String Distance [67]."
+          },
+          {
+            "page": 9,
+            "quote": "The CER was similar to the UER but also counted backspace usage as an error."
+          },
+          {
+            "page": 9,
+            "quote": "Table 2: The means and standard deviations of the text entry speeds, uncorrected error rates (UER), corrected error rates (CER)"
+          }
+        ],
+        "caveat": "0.3% 仍是有效的未纠正错误指标；论文也报告了纠正错误率，且手机基线的纠正错误率为 8.3%。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及第 7–11 个物理页面判断。速度和错误率来自 10 人的受控转录实验；词典外词语被排除，参与者可使用词语建议。",
+    "original": {
+      "issues": [
+        {
+          "issue": "实验结果不能直接证明无需手部穿戴传感器的 STAR 已达到报告性能。",
+          "fact": "评价中的 STAR 使用指尖电容胶带检测触碰。第 5 组的 21.9 WPM 因而是该辅助感测配置下的结果，不能直接视为仅依靠头显实现的纯裸手输入性能。",
+          "counterfactual": "如果实验实际上仅靠头显可靠检测触碰，编辑就可以把这一速度视为当前纯裸手实现的直接证据；由于事实并非如此，还需验证去掉胶带后的触碰检测与输入表现。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "We used thumb-tip-worn capacitive tapes (Figure 7a) to simulate accurate tap detection."
+            },
+            {
+              "page": 11,
+              "quote": "the contact detection is enhanced with the capacitive tapes."
+            }
+          ],
+          "caveat": "作者明确披露了胶带的使用及其动机；这一限制不否定在皮肤上使用双拇指输入这一交互设计。"
+        },
+        {
+          "issue": "0.3% 的结果需要限定为提交文本中的未纠正错误率。",
+          "fact": "第 5 组的未纠正错误率为 0.3%，纠正错误率为 8.8%。后者也计入退格，因此前者不能单独说明输入过程中很少出现需要纠正的错误。",
+          "counterfactual": "如果 0.3% 同时反映了输入过程中的纠正，那么编辑可以据此判断输入过程中的错误负担也很低；实际数据要求同时考察纠正行为。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "The UER counted the errors in the submitted text based on the Minimum String Distance [67]."
+            },
+            {
+              "page": 9,
+              "quote": "The CER was similar to the UER but also counted backspace usage as an error."
+            },
+            {
+              "page": 9,
+              "quote": "Table 2: The means and standard deviations of the text entry speeds, uncorrected error rates (UER), corrected error rates (CER)"
+            }
+          ],
+          "caveat": "0.3% 仍是有效的未纠正错误指标；论文也报告了纠正错误率，且手机基线的纠正错误率为 8.3%。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及第 7–11 个物理页面判断。速度和错误率来自 10 人的受控转录实验；词典外词语被排除，参与者可使用词语建议。"
+    },
+    "pages": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "B02-2025": {
+    "issues": [
+      {
+        "issue": "翻译报告的误报结论前后矛盾",
+        "fact": "第10页称评估数据集中的翻译报告没有误报；第9页的人类评估却报告三个模型分别有6、10和8个误报。论文将错误配置定义为正例，因此这些误报是把正确配置标为错误。第10页据此提出用户可以只关注标记出的错误，这一使用结论需要重新审视。",
+        "counterfactual": "如果评估中确实没有误报，编辑可能认为标记出的错误无需额外排查，从而低估人工复核告警的工作量。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "with no false positives observed in translation reports across the evaluated dataset"
+          },
+          {
+            "page": 9,
+            "quote": "misclassify correct configurations as incorrect ones (i.e., false positives)"
+          }
+        ],
+        "caveat": "第9页报告的是抽取的12份报告，样本中未观察到漏报；第10页随后也提到偶发误报。“no false positives”可能是将误报误写为漏报，但原文未澄清。"
+      },
+      {
+        "issue": "引言对数据来源的概括扩大了真实业界配置的范围",
+        "fact": "引言将评估数据集描述为来自业界的真实配置；但主实验的53个文件中，16个是业界真实配置，其余37个来自厂商手册示例。第二个迁移场景的146个测试案例也来自手册。因此，不能将全部测试结果视为真实业界配置上的表现。",
+        "counterfactual": "如果测试配置全部来自真实业界部署，编辑会更有理由把报告的性能直接用于判断真实运维场景，并可能降低对进一步现场验证的关注。",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "We implement INTA and evaluate it on a real-world configuration dataset collected from industry sources."
+          },
+          {
+            "page": 7,
+            "quote": "16 files are real configuration files from the industry"
+          },
+          {
+            "page": 10,
+            "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+          }
+        ],
+        "caveat": "论文确实包含16个业界文件；完整方法在三个基础模型上的各项端到端指标均高于各自的纯LLM基线。这些结果仍有价值，但应按所报告的混合来源数据和指标理解。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文及原始物理页码评估，未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "翻译报告的误报结论前后矛盾",
+          "fact": "第10页称评估数据集中的翻译报告没有误报；但第9页表IV显示，抽查的12份报告中，三个模型分别有6、10和8个误报。论文将错误配置定义为正例，因此这些误报是把正确配置标为错误。第10页还据此声称用户可以只关注被标记的错误，这一使用结论需要重新审视。",
+          "counterfactual": "如果评估中确实没有误报，编辑会认为报告不会产生额外的错误告警，可能低估人工复核这些告警的工作量。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "with no false positives observed in translation reports across the evaluated dataset"
+            },
+            {
+              "page": 9,
+              "quote": "TABLE IV QUALITY OF TRANSLATION REPORTS. GPT-4o 73 10 0 6 93.26%"
+            },
+            {
+              "page": 9,
+              "quote": "they do not miss incorrect configurations (i.e., zero false negatives), but sometimes"
+            }
+          ],
+          "caveat": "第9页明确报告了零漏报和存在误报，第10页随后也提到偶发误报；“no false positives”可能是将误报误写为漏报。零漏报仅是抽查样本中的观察结果。"
+        },
+        {
+          "issue": "引言对真实业界数据的描述扩大了评估数据的来源范围",
+          "fact": "引言称使用来自业界的真实配置数据集评估；主实验的53个文件中，只有16个是业界真实配置，其余37个来自厂商手册示例。第二个迁移场景的146个测试案例也来自手册。结果支持在所测场景下的改进，但不能将全部测试理解为真实业界配置。",
+          "counterfactual": "如果这些测试配置全部来自真实业界部署，编辑会更容易将报告的性能直接视为真实运维配置上的证据，并低估进一步验证的必要性。",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "We implement INTA and evaluate it on a real-world configuration dataset collected from industry sources."
+            },
+            {
+              "page": 7,
+              "quote": "16 files are real configuration files from the industry"
+            },
+            {
+              "page": 10,
+              "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+            }
+          ],
+          "caveat": "论文确实包含16个业界文件，且表II中完整方法在三个基础模型上的各项指标均高于各自的纯LLM基线；这一发现仍限于所报告的混合来源数据和指标。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文和原始物理页码评估；没有使用外部资料。"
+    },
+    "pages": [
+      4,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "A05-2023": {
+    "issues": [
+      {
+        "issue": "法条基线对照支持预测贡献，但并非每项指标都领先。",
+        "fact": "表1中，Law-Match 在全部已报告的模型与数据集组合上，宏平均 F1 都高于对应的 Cat-Law 和 EPM。例外出现在 eCAIL 的 IOT-Match 宏平均精确率：Cat-Law 为 84.59%，Law-Match 为 84.44%。",
+        "counterfactual": "如果这些 F1 优势不存在，编辑就会错误地认为该方法在所测组合中稳定优于两种法条基线；如果精确率例外不存在，编辑则可以认为表中每项指标均领先。",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "we use Accuracy, Macro-Precision, Macro-Recall, and Macro-F1"
+          },
+          {
+            "page": 8,
+            "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+          },
+          {
+            "page": 8,
+            "quote": "Cat-Law(IOT-Match) 74.55 73.22 72.63 72.89"
+          }
+        ],
+        "caveat": "IOT-Match 未在 LeCaRD 上比较。单项精确率例外不改变所报告的 F1 优势，也不能单独判定统计显著性。"
+      }
+    ],
+    "omitted": [
+      {
+        "issue": "核心因果分解的识别依据需要进一步审查。",
+        "fact": "论文将法条作为工具变量，并把拟合部分和残差分别解释为法条相关和无关的因果路径。第6页的距离相关性结果支持法条与案例有关，但不能据此确认排除限制或法条与混杂因素独立。此外，第4页的拟合部分使用案例表示参与计算的注意力权重；即使法条独立于混杂因素，也不能自动保证拟合部分独立于混杂因素。",
+        "counterfactual": "如果论文的论证足以确认这些工具变量条件，且拟合部分确实不受混杂因素影响，编辑就无需因识别条件和具体构造而进一步审查其因果路径解释。",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "The averaged dCor decreases to dCor= 0.2673."
+          },
+          {
+            "page": 6,
+            "quote": "Therefore, the law articles are independent of the confounder, satisfying the exogeneity assumption."
+          },
+          {
+            "page": 4,
+            "quote": "the input vector cₛ(Lₓ, Lᵧ) is a linear combination of the two law article embeddings"
+          }
+        ],
+        "caveat": "这些条件未被充分证明，并不意味着它们必然不成立，也不否定预测效果；注意力权重对混杂因素的实际依赖取决于学到的模型和数据生成过程。"
+      }
+    ],
+    "scope_note": "仅依据所给论文和对应物理页审查。预测表现与因果解释分别评价；实验结论限于文中所测数据集、模型和指标。",
+    "original": {
+      "issues": [
+        {
+          "issue": "因果分解的识别依据需要进一步审查。",
+          "fact": "论文以法条作为工具变量，将案例表示的拟合部分和残差解释为不同的因果路径。但第6页的相关性检验只能支持法条与案例有关，不能证明排除限制或法条与混杂因素独立。此外，第4页的拟合部分通过注意力权重使用了案例表示 e(X)；如果该表示受到混杂因素影响，法条本身独立并不自动保证拟合部分也独立于混杂因素。",
+          "counterfactual": "如果相关性检验和论文所给论证足以确认工具变量假设，且拟合部分不受混杂因素影响，编辑就可以更有把握地接受其因果路径分解；现有证据仍需要对识别条件和具体构造作进一步审查。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "The independence between the law articles and the missing variables as well as the key circumstances, provide us a chance to conduct the identification."
+            },
+            {
+              "page": 4,
+              "quote": "wₛ = exp{fˢ_attn(e(X), e(Lₓ))} / (exp{fˢ_attn(e(X), e(Lₓ))} + exp{fˢ_attn(e(X), e(Lᵧ))})"
+            },
+            {
+              "page": 6,
+              "quote": "The averaged dCor= 0.7327."
+            },
+            {
+              "page": 6,
+              "quote": "Therefore, the law articles are independent of the confounder, satisfying the exogeneity assumption."
+            }
+          ],
+          "caveat": "这并不证明这些假设必然不成立，也不否定方法的预测效果；实际依赖程度取决于学到的注意力权重及数据生成过程。"
+        },
+        {
+          "issue": "预测性能提升是有实验证据支持的贡献，但不能概括为每项指标都优于法条基线。",
+          "fact": "表1中，Law-Match 在所测模型和数据集组合上的宏平均 F1 均高于对应的 Cat-Law 和 EPM；但在 eCAIL 的 IOT-Match 组合中，Cat-Law 的宏平均精确率为84.59%，高于 Law-Match 的84.44%。",
+          "counterfactual": "如果这些优势不存在，编辑会错误地认为该方法已在多个模型和数据集上稳定改善宏平均 F1；反过来，若认为所有指标均领先，也会忽略精确率上的例外。",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "Law-Match(IOT-Match) outperform the corresponding baselines of Cat-Law/EPM"
+            },
+            {
+              "page": 8,
+              "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+            },
+            {
+              "page": 8,
+              "quote": "Cat-Law(IOT-Match) 74.55 73.22 72.63 72.89"
+            },
+            {
+              "page": 8,
+              "quote": "84.60† 84.44† 84.53† 84.45†"
+            }
+          ],
+          "caveat": "IOT-Match 未在 LeCaRD 上比较；精确率的单项例外不改变所报告的宏平均 F1 优势，也不能单独推翻统计显著性结论。"
+        }
+      ],
+      "scope_note": "仅依据所给论文及对应物理页审查。预测表现与因果解释分别评价；实验结果的适用范围限于文中所测数据集、模型和指标。"
+    },
+    "pages": [
+      4,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "C07-2024": {
+    "issues": [
+      {
+        "issue": "多模态统一框架的适用范围需要进一步验证",
+        "fact": "论文提出图像、文本和音频均可作为内容或风格输入，但正文的定量比较集中于图像和文本引导；音频引导主要以示例展示。现有证据因此不足以判断所有输入组合的可靠性或相对效果。",
+        "counterfactual": "如果所有模态及内容、风格组合都经过具有代表性的对照评估，编辑就更有理由认为其广泛适用性已得到验证，而不必将这些组合列为进一步考察的重点。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "Our goal is to achieve image, text, or audio guided stylization in arbitrary domains for both content and style."
+          },
+          {
+            "page": 15,
+            "quote": "Figure 8 shows the synesthetic effect of audio as style guidance."
+          }
+        ],
+        "caveat": "论文明确称重点展示图像到图像和文本到图像结果，并指向补充材料中的更多示例；缺少正文定量评估不等于这些输入组合无法工作。"
+      },
+      {
+        "issue": "比较实验支持部分优势，但优势依赖评价维度",
+        "fact": "图像风格迁移中，本方法内容损失最低，但风格损失并非最低；文本引导用户调查中，本方法的风格和总体评分最高，内容评分略低于 CLIPstyler。因此，实验支持特定维度上的竞争力，不能理解为各指标全面领先。",
+        "counterfactual": "如果本方法在这些内容与风格指标上均领先，编辑就可以更直接地将结果理解为对所比较方法的全面改进，而无需重点考察内容保真与风格相似性的取舍。",
+        "evidence": [
+          {
+            "page": 13,
+            "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+          },
+          {
+            "page": 14,
+            "quote": "Table 2: The user study of text-guided image stylization"
+          },
+          {
+            "page": 14,
+            "quote": "The scores demonstrate that our method achieves better results in style and overall quality than other methods."
+          }
+        ],
+        "caveat": "表 1 的用户调查显示，本方法在多数成对比较中更受偏好；表 2 的结果也支持其文本引导下的风格和总体质量优势。各项评分及损失衡量的性质不同，不能简单互相替代。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给论文正文和原始页面；未核查补充材料或外部文献，因而不对“首个”框架的优先权作判断。",
+    "original": {
+      "issues": [
+        {
+          "issue": "多模态统一框架的适用范围需要进一步验证",
+          "fact": "论文提出图像、文本和音频均可作为内容或风格输入，但正文的定量比较集中于图像和文本引导；音频引导主要以示例展示。现有证据因此不足以判断所有输入组合的可靠性或相对效果。",
+          "counterfactual": "如果所有模态及内容、风格组合都经过具有代表性的对照评估，编辑就更有理由认为其广泛适用性已得到验证，而不必将这些组合列为进一步考察的重点。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "Our goal is to achieve image, text, or audio guided stylization in arbitrary domains for both content and style."
+            },
+            {
+              "page": 15,
+              "quote": "Figure 8 shows the synesthetic effect of audio as style guidance."
+            }
+          ],
+          "caveat": "论文明确称重点展示图像到图像和文本到图像结果，并指向补充材料中的更多示例；缺少正文定量评估不等于这些输入组合无法工作。"
+        },
+        {
+          "issue": "比较实验支持部分优势，但优势依赖评价维度",
+          "fact": "图像风格迁移中，本方法内容损失最低，但风格损失并非最低；文本引导用户调查中，本方法的风格和总体评分最高，内容评分略低于 CLIPstyler。因此，实验支持特定维度上的竞争力，不能理解为各指标全面领先。",
+          "counterfactual": "如果本方法在这些内容与风格指标上均领先，编辑就可以更直接地将结果理解为对所比较方法的全面改进，而无需重点考察内容保真与风格相似性的取舍。",
+          "evidence": [
+            {
+              "page": 13,
+              "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+            },
+            {
+              "page": 14,
+              "quote": "Table 2: The user study of text-guided image stylization"
+            },
+            {
+              "page": 14,
+              "quote": "The scores demonstrate that our method achieves better results in style and overall quality than other methods."
+            }
+          ],
+          "caveat": "表 1 的用户调查显示，本方法在多数成对比较中更受偏好；表 2 的结果也支持其文本引导下的风格和总体质量优势。各项评分及损失衡量的性质不同，不能简单互相替代。"
+        }
+      ],
+      "scope_note": "仅依据所给论文正文和原始页面；未核查补充材料或外部文献，因而不对“首个”框架的优先权作判断。"
+    },
+    "pages": [
+      5,
+      13,
+      14,
+      15,
+      17
+    ]
+  },
+  "O01-2024": {
+    "issues": [
+      {
+        "issue": "大规模实例上的比较支持一项有范围的贡献",
+        "fact": "在两个 SMT2020 场景、规划范围为每个作业未来 1–5 道工序的实验中，GSACO 在报告的前 9 分钟内均给出可行解；OR-Tools 在其中一个实例上取得略优解，在多个较长规划范围实例上未给出解。",
+        "counterfactual": "如果这些结果相反，编辑就不应认为论文证明了 GSACO 在所测设置下相对该 CP 基线具有短时求解优势。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "Table 7: SMSP results obtained with CP and GSACO."
+          },
+          {
+            "page": 9,
+            "quote": "OR-Tools is unable to improve over GSACO within 9 minutes"
+          }
+        ],
+        "caveat": "这不是对所有精确方法或其他启发式方法的比较。论文说明，由于源码或已调参数不可得，未能复现其他启发式和元启发式方法；结果也不能证明 GSACO 的解接近最优。"
+      },
+      {
+        "issue": "动态生产中的重调度效果尚未得到直接验证",
+        "fact": "论文结论称 GSACO 达到了应对过程偏差、频繁重调度所需的性能，但实验比较的是简化模型下静态实例的求解结果；作者将动态生产仿真中的效果量化列为未来工作。",
+        "counterfactual": "如果论文已在含随机事件的生产仿真中验证了重调度效果，编辑就不必将实际动态环境中的适用性视为仍需进一步检验的核心问题。",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "achieves the performance required for frequent re-scheduling in reaction to process deviations"
+          },
+          {
+            "page": 11,
+            "quote": "requires their integration and evaluation in simulation"
+          }
+        ],
+        "caveat": "作者明确承认这一后续工作，并披露模型忽略换型、维护和故障等条件；因此这限制的是实际应用结论，不否定所报告的静态实例结果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给手稿和原始页面；页码为 PDF 物理页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "大规模实例上的比较支持一项有范围的贡献",
+          "fact": "在两个 SMT2020 场景、规划范围为每个作业未来 1–5 道工序的实验中，GSACO 在报告的前 9 分钟内均给出可行解；OR-Tools 在其中一个实例上取得略优解，在多个较长规划范围实例上未给出解。",
+          "counterfactual": "如果这些结果相反，编辑就不应认为论文证明了 GSACO 在所测设置下相对该 CP 基线具有短时求解优势。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "Table 7: SMSP results obtained with CP and GSACO."
+            },
+            {
+              "page": 9,
+              "quote": "OR-Tools is unable to improve over GSACO within 9 minutes"
+            }
+          ],
+          "caveat": "这不是对所有精确方法或其他启发式方法的比较。论文说明，由于源码或已调参数不可得，未能复现其他启发式和元启发式方法；结果也不能证明 GSACO 的解接近最优。"
+        },
+        {
+          "issue": "动态生产中的重调度效果尚未得到直接验证",
+          "fact": "论文结论称 GSACO 达到了应对过程偏差、频繁重调度所需的性能，但实验比较的是简化模型下静态实例的求解结果；作者将动态生产仿真中的效果量化列为未来工作。",
+          "counterfactual": "如果论文已在含随机事件的生产仿真中验证了重调度效果，编辑就不必将实际动态环境中的适用性视为仍需进一步检验的核心问题。",
+          "evidence": [
+            {
+              "page": 10,
+              "quote": "achieves the performance required for frequent re-scheduling in reaction to process deviations"
+            },
+            {
+              "page": 11,
+              "quote": "requires their integration and evaluation in simulation"
+            }
+          ],
+          "caveat": "作者明确承认这一后续工作，并披露模型忽略换型、维护和故障等条件；因此这限制的是实际应用结论，不否定所报告的静态实例结果。"
+        }
+      ],
+      "scope_note": "仅依据所给手稿和原始页面；页码为 PDF 物理页码。"
+    },
+    "pages": [
+      4,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "A10-2025": {
+    "issues": [
+      {
+        "issue": "增强数据的过滤规则前后不一致",
+        "fact": "第5页将自然语言推理结果分为蕴含、矛盾和中立，并称只排除矛盾样本；第23页算法则排除所有非蕴含样本，包括中立样本。两种规则会构造出不同的偏好训练集，因此需要核实实际实验采用哪一种。",
+        "counterfactual": "如果两处实际使用同一规则，编辑就不必因这一差异要求作者澄清数据构造和复现实验。",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "we exclude any augmented data labeled as \"contradiction\""
+          },
+          {
+            "page": 23,
+            "quote": "if scoreθ is not “entailment” then"
+          }
+        ],
+        "caveat": "论文没有说明实际运行代码采用哪条规则；仅凭文本不能断定报告的实验结果使用了错误数据。"
+      },
+      {
+        "issue": "主结果支持所测阅读模型上的改进，但闭源模型结果不能证明完整双重对齐",
+        "fact": "第8页表2中，各阅读模型的 DPA-RAG 结果均高于其对应的传统 RAG 基线；例如 LLaMA2-7B 在 NQ 上的 Hit@1 从 50.94 升至 56.03。表3在 NQ 和 TQA 上进一步显示，移除重排序或预对齐会使该开源模型的表现下降。第22页说明闭源阅读模型只使用偏好重排序，因而其结果支持该使用方式，不能单独证明阅读器自对齐的贡献。",
+        "counterfactual": "如果闭源模型也实际经过自对齐训练，其结果便可作为完整双重对齐适用于闭源模型的证据；按论文现有流程作此结论会扩大证据范围。",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "Table 2: The main results of DPA-RAG and different kinds of baselines on four QA benchmarks."
+          },
+          {
+            "page": 8,
+            "quote": "Table 3: Ablation study on NQ and TQA."
+          },
+          {
+            "page": 22,
+            "quote": "the preference-aligned reranker is used to sort documents in the test set"
+          }
+        ],
+        "caveat": "闭源模型的结果仍是重排序方案有效性的证据；开源 LLaMA2-7B 的消融也支持所测条件下两个组件各有贡献，但不能由此推断所有模型和任务都有相同效果。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文全文和原始页面；页码为物理 PDF 页码。",
+    "original": {
+      "issues": [
+        {
+          "issue": "增强数据的过滤规则前后不一致",
+          "fact": "第5页将自然语言推理结果分为蕴含、矛盾和中立，并称只排除矛盾样本；第23页算法则排除所有非蕴含样本，包括中立样本。两种规则会构造出不同的偏好训练集，因此需要核实实际实验采用哪一种。",
+          "counterfactual": "如果两处实际使用同一规则，编辑就不必因这一差异要求作者澄清数据构造和复现实验。",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "we exclude any augmented data labeled as \"contradiction\""
+            },
+            {
+              "page": 23,
+              "quote": "if scoreθ is not “entailment” then"
+            }
+          ],
+          "caveat": "论文没有说明实际运行代码采用哪条规则；仅凭文本不能断定报告的实验结果使用了错误数据。"
+        },
+        {
+          "issue": "主结果支持所测阅读模型上的改进，但闭源模型结果不能证明完整双重对齐",
+          "fact": "第8页表2中，各阅读模型的 DPA-RAG 结果均高于其对应的传统 RAG 基线；例如 LLaMA2-7B 在 NQ 上的 Hit@1 从 50.94 升至 56.03。表3在 NQ 和 TQA 上进一步显示，移除重排序或预对齐会使该开源模型的表现下降。第22页说明闭源阅读模型只使用偏好重排序，因而其结果支持该使用方式，不能单独证明阅读器自对齐的贡献。",
+          "counterfactual": "如果闭源模型也实际经过自对齐训练，其结果便可作为完整双重对齐适用于闭源模型的证据；按论文现有流程作此结论会扩大证据范围。",
+          "evidence": [
+            {
+              "page": 8,
+              "quote": "Table 2: The main results of DPA-RAG and different kinds of baselines on four QA benchmarks."
+            },
+            {
+              "page": 8,
+              "quote": "Table 3: Ablation study on NQ and TQA."
+            },
+            {
+              "page": 22,
+              "quote": "the preference-aligned reranker is used to sort documents in the test set"
+            }
+          ],
+          "caveat": "闭源模型的结果仍是重排序方案有效性的证据；开源 LLaMA2-7B 的消融也支持所测条件下两个组件各有贡献，但不能由此推断所有模型和任务都有相同效果。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文全文和原始页面；页码为物理 PDF 页码。"
+    },
+    "pages": [
+      5,
+      8,
+      22,
+      23,
+      28
+    ]
+  }
+}
