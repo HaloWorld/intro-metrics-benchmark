@@ -1,0 +1,210 @@
+{
+  "B03-2024": {
+    "core_coverage": 0.5546492432851042,
+    "all_flows_observed_benign_approx": 0.5498237948685238,
+    "conditional_all_flow_benign_approx": 0.9189440209851542,
+    "conditional_assumption": "Only the two specified exclusions reduce the second classifier input. Its final count is not reported.",
+    "sources": [
+      {
+        "page": 6,
+        "quotes": [
+          "5,769,412 relate to TLS 1.3"
+        ],
+        "context": [
+          "collected 10 traces from various days, which were then assembled into a single dataset of 10.1M flows. Specifically, 4,337,589 correspond to TLS 1.2 flows, and 5,769,412 relate to TLS 1.3. Appendix A, provides additional insights on the data, such as statistics on traffic volume. 186"
+        ]
+      },
+      {
+        "page": 11,
+        "quotes": [
+          "obtain certificate sizes for 3.2M flows",
+          "258K TLS 1.3 flows were also discarded"
+        ],
+        "context": [
+          "s were successfully extracted were classified using C-Cert (DTC/RF), both with 99.89% TNR. Using certificate size inference on TLS 1.3 traffic, we were able to obtain certificate sizes for 3.2M flows (other 1.4M flows used PSKs, nearly 1M had an “Hello Retry Request” and certificate size infer- ence failed for 144K flows). The inferred sizes were given to C-Cert (DTC/RF), resu",
+          "o TLS 1.3 traffic after using application behavior extraction. 192K TLS 1.2 flows and 8.8K TLS 1.3 flows were discarded for having no application data records. 258K TLS 1.3 flows were also discarded for having no application data after applying behavior extraction. C-Behav (DTC/RF) had negative rates of 90.39%/95.69% on TLS 1.2 traffic, and 92.28%/96.35% on TLS 1.3 traffic. I"
+        ]
+      }
+    ]
+  },
+  "O06-2023": {
+    "modulus": 9,
+    "radix": 16,
+    "input": [
+      3,
+      3
+    ],
+    "printed_algorithm": 9,
+    "canonical": 0,
+    "math": "The printed strict inequality leaves M as the representative of zero.",
+    "sources": [
+      {
+        "page": 1,
+        "quotes": [
+          "5. if (P > M): 6. P = P − M",
+          "Output: P = ABR"
+        ],
+        "context": [
+          "1. Montgomery Multiplication [1]. Input: A, B Output: P = ABR–1 mod M 1. T = AB T0 = T mod R 2. Q = T0M′ Q0 = Q mod R 3. U = Q0M 4. P = (T + U) / R 5. if (P > M): 6. P = P – M 7. end if 8. return P Over the preceding three decades, a variety of Montgomery multiplier implementations have been proposed. These implementations have ranged from software",
+          "rred to as the Montgomery domain. Algorithm 1 lists the steps in computing a Montgomery product. Algorithm 1. Montgomery Multiplication [1]. Input: A, B Output: P = ABR–1 mod M 1. T = AB T0 = T mod R 2. Q = T0M′ Q0 = Q mod R 3. U = Q0M 4. P = (T + U) / R 5. if (P > M): 6. P = P – M 7. end if 8. return P Over the preceding three dec"
+        ]
+      },
+      {
+        "page": 4,
+        "quotes": [
+          "a divide by R (a right shift by n bits"
+        ],
+        "context": [
+          "sed as the operand in the following step. In Step 3, the reduction term U = (U1, U0) is computed. In Step 4, U is added to the initial product T, followed by a divide by R (a right shift by n bits where R = 2n) to compute the final Montgomery product P. Some potential optimizations are readily apparent. After T is computed in Step 1, only its lower half, T0, is immediate"
+        ]
+      }
+    ]
+  },
+  "O06-2025": {
+    "vertices": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "allowed_budget": 4,
+    "all_feasible_vertex_sets": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "exact_size_four_feasible": false,
+    "sources": [
+      {
+        "page": 4,
+        "quotes": [
+          "size at most b"
+        ],
+        "context": [
+          "a witness. In the Connected Odd Cycle Transversal problem, given is a graph G and a positive integer b, asked is whether G admits an odd cycle transversal S of size at most b, such that S induces a connected subgraph of G. We denote the symmetric difference by ∆. A weight function ω is a mapping from a set U to some ring (usually Z). Given S ⊆U, we def"
+        ]
+      },
+      {
+        "page": 11,
+        "quotes": [
+          "a weight w such that",
+          "d-SAT problem cannot be solved"
+        ],
+        "context": [
+          "For each v ∈V fix v0 = v, and compute tables T \u0002 x, b, w \u0003 for all x ∈V, and all b, w. The algorithm accepts if there exist a choice of v0, a coloring c ∈C and a weight w such that T \u0002 r, b, w \u0003\u0002 ([0], c) \u0003 = 1, and rejects otherwise. The algorithms runs in time O∗(12cw) by Corollary 9. The correctness follows by the following observation: There exists a sol",
+          "e full version for details. We start by a formal statement of SETH. ▶Conjecture 18 ([27, 28]). For any positive value δ there exists an integer d such that the d-SAT problem cannot be solved in time O∗((2 −δ)n), where n is the number of variables. Construction of the graph. We build G by combining copies of constant components, called gadgets. We distinguish three kin"
+        ]
+      }
+    ]
+  },
+  "B06-2023": {
+    "k": 1,
+    "scaled_floor": 0,
+    "denominator": 0,
+    "same_theorem": true,
+    "sources": [
+      {
+        "page": 9,
+        "quotes": [
+          "this implies that for all k ≥ 2, we have"
+        ],
+        "context": [
+          "must lie on a k-flat. Hence, when k + 2 is divisible by 4, we have a(d, k, n) ≤O \u0012 n d (k+2)/2 \u00001− 1 (k+2)d/2+1 \u0001\u0013 . Since we have a(d, k, n) < a(d, k −1, n), this implies that for all k ≥2, we have a(d, k, n) ≤O \u0012 n d 2⌊(k+2)/4⌋ \u00001− 1 2⌊(k+2)/4⌋d+1 \u0001\u0013 . In the proof of Theorem 11, we need the following well-known lemma (see e.g. [6]Lemma 2.1 and [23]Theorem 4.1). For U, T ⊂Z"
+        ]
+      }
+    ]
+  },
+  "B05-2025": {
+    "identity": "L minus L equals the empty relation for any L",
+    "illustrative_checks": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "sources": [
+      {
+        "page": 9,
+        "quotes": [
+          "is not safe and hence not effectively safe"
+        ],
+        "context": [
+          "item 1, consider an empty database schema S and an access schema E with a single binary predicate L such that EpLq “ tt1, 2u⇝Hu. Then, the E expression E0 “ L is not safe and hence not effectively safe. Concerning testability, we show that there cannot be an E-algorithm A that uniformly decides whether a P JE1K pλ, Dq from input pD, aq where E1 “ π1pLq. The contradiction arises"
+        ]
+      },
+      {
+        "page": 10,
+        "quotes": [
+          "it defines a decidable class of safe and computable queries"
+        ],
+        "context": [
+          "idable (Proposition 18). From a practical view-point, an advantage of a decidable but incomplete inference system over an undecidable but complete one, is that it defines a decidable class of safe and computable queries. When such a system is integrated into a query engine, the user can get transparent guarantees, rather than best-effort behaviour based on opaque heuristics: the engine can show t"
+        ]
+      }
+    ]
+  },
+  "A04-2024": {
+    "peak_platform_excess": 0.8691588785046729,
+    "sources": [
+      {
+        "page": 4,
+        "quotes": [
+          "75% in LLaMA2 (SwiGLU)-70B are responsible for 80%"
+        ],
+        "context": [
+          "in- gle MLP block but extends throughout the entire model. As illustrated in Figure 4b, approximately 17% of neurons in OPT-30B, 26% in LLaMA2 (ReGLU)-70B, and 75% in LLaMA2 (SwiGLU)-70B are responsible for 80% of the total activations across all layers. Figure 5a clearly demonstrates that in the OPT-30B model, each transformer layer contains a small portion of hot neurons, while the ma"
+        ]
+      },
+      {
+        "page": 10,
+        "quotes": [
+          "for Falcon-40B, up to 11.69"
+        ],
+        "context": [
+          "ious models on PC-Low in FP16 format. The up and down figures represent input length of 64 and 128, respectively. with average speedups of 7.23× and 6.19×, and for Falcon- 40B, up to 11.69× compared with llama.cpp. Although SpecIn- fer utilizes speculative decoding, since the large model size exceeds the GPU’s capacity, there is still a significant amount of swappin"
+        ]
+      },
+      {
+        "page": 11,
+        "quotes": [
+          "On a lower-end setup (PC-Low)"
+        ],
+        "context": [
+          "n average speed of 13.20 tokens/s, reaching a peak of 29.08 tokens/s. The av- erage speedup achieved compared with llama.cpp is 2.89×, with a maximum of 4.28×. On a lower-end setup (PC-Low), the average speedup is 5.01×, peaking at 8.00×. The reduc- tion in memory requirements due to quantization enables PowerInfer to more efficiently manage larger models. For insta"
+        ]
+      }
+    ]
+  }
+}

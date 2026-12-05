@@ -1,0 +1,642 @@
+{
+  "E08218195725088": {
+    "paper": "B10-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E25996044869152": {
+    "paper": "O10-2024",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E10088742621939": {
+    "paper": "A08-2024",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E07342860565955": {
+    "paper": "C06-2024",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E00557614098813": {
+    "paper": "O09-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E13623792213125": {
+    "paper": "C04-2025",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E29494430790226": {
+    "paper": "B10-2023",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E15790309822992": {
+    "paper": "C01-2025",
+    "comparison": "repeat",
+    "order": [
+      "copy",
+      "major"
+    ]
+  },
+  "E11864035801830": {
+    "paper": "O05-2024",
+    "comparison": "fact",
+    "order": [
+      "ff",
+      "ft"
+    ]
+  },
+  "E34825646001841": {
+    "paper": "O08-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E33019109725122": {
+    "paper": "A04-2025",
+    "comparison": "repeat",
+    "order": [
+      "copy",
+      "major"
+    ]
+  },
+  "E33394759508151": {
+    "paper": "C06-2024",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E15282265346077": {
+    "paper": "O10-2023",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E02423579279705": {
+    "paper": "C08-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E13522106751041": {
+    "paper": "O05-2024",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E21744030679737": {
+    "paper": "A04-2025",
+    "comparison": "style",
+    "order": [
+      "style",
+      "major"
+    ]
+  },
+  "E25088259980123": {
+    "paper": "O01-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E23924887722498": {
+    "paper": "B05-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E11921640324567": {
+    "paper": "O09-2025",
+    "comparison": "fact",
+    "order": [
+      "ft",
+      "ff"
+    ]
+  },
+  "E28161342785474": {
+    "paper": "B08-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E19411701012441": {
+    "paper": "C03-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E16568749201766": {
+    "paper": "C05-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E19187835172037": {
+    "paper": "O05-2024",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E08990720445475": {
+    "paper": "O06-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E23554142735194": {
+    "paper": "B05-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E16161831021301": {
+    "paper": "C03-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E00519711864552": {
+    "paper": "O03-2024",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E21685071583973": {
+    "paper": "O10-2023",
+    "comparison": "fact",
+    "order": [
+      "ft",
+      "ff"
+    ]
+  },
+  "E23355071852299": {
+    "paper": "O05-2024",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E00406756171232": {
+    "paper": "O07-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E14821740571274": {
+    "paper": "A04-2025",
+    "comparison": "importance",
+    "order": [
+      "minor",
+      "major"
+    ]
+  },
+  "E18311576990479": {
+    "paper": "C04-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E23800296587700": {
+    "paper": "C03-2024",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E09355565093193": {
+    "paper": "B09-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E13839237595322": {
+    "paper": "O09-2025",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E22820711059533": {
+    "paper": "B05-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E22839272116384": {
+    "paper": "A08-2024",
+    "comparison": "fact",
+    "order": [
+      "ft",
+      "ff"
+    ]
+  },
+  "E09191488302428": {
+    "paper": "B06-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E07019858040044": {
+    "paper": "B04-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E14602849217515": {
+    "paper": "O10-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E30262808089505": {
+    "paper": "C03-2024",
+    "comparison": "style",
+    "order": [
+      "style",
+      "major"
+    ]
+  },
+  "E06003165868020": {
+    "paper": "A08-2024",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E31363599917997": {
+    "paper": "C04-2025",
+    "comparison": "fact",
+    "order": [
+      "ff",
+      "ft"
+    ]
+  },
+  "E13365199560154": {
+    "paper": "A08-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E13148962435992": {
+    "paper": "O07-2024",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E06437248222225": {
+    "paper": "B03-2024",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E30446212784868": {
+    "paper": "C01-2025",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E11976934719402": {
+    "paper": "C01-2025",
+    "comparison": "style",
+    "order": [
+      "style",
+      "major"
+    ]
+  },
+  "E17307072430522": {
+    "paper": "C06-2024",
+    "comparison": "fact",
+    "order": [
+      "ff",
+      "ft"
+    ]
+  },
+  "E30546392869376": {
+    "paper": "B01-2023",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E29734876222510": {
+    "paper": "C09-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E25562697470100": {
+    "paper": "O09-2025",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E04573886721794": {
+    "paper": "O10-2023",
+    "comparison": "repeat",
+    "order": [
+      "copy",
+      "major"
+    ]
+  },
+  "E02853452359824": {
+    "paper": "B02-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E06329131523151": {
+    "paper": "C03-2024",
+    "comparison": "fact",
+    "order": [
+      "ff",
+      "ft"
+    ]
+  },
+  "E12771345465881": {
+    "paper": "O09-2025",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E21132372680137": {
+    "paper": "A04-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E11890450571963": {
+    "paper": "C06-2024",
+    "comparison": "importance",
+    "order": [
+      "minor",
+      "major"
+    ]
+  },
+  "E02060645522218": {
+    "paper": "C03-2024",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E21685573610194": {
+    "paper": "C04-2025",
+    "comparison": "importance",
+    "order": [
+      "minor",
+      "major"
+    ]
+  },
+  "E22810762065293": {
+    "paper": "C06-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E01098460851471": {
+    "paper": "O06-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E23845616876543": {
+    "paper": "C01-2025",
+    "comparison": "fact",
+    "order": [
+      "ft",
+      "ff"
+    ]
+  },
+  "E17467875714936": {
+    "paper": "C09-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E17650798508394": {
+    "paper": "C04-2025",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E07739064291326": {
+    "paper": "A08-2024",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E20857197242867": {
+    "paper": "O05-2024",
+    "comparison": "style",
+    "order": [
+      "style",
+      "major"
+    ]
+  },
+  "E18341979414452": {
+    "paper": "B10-2023",
+    "comparison": "style",
+    "order": [
+      "major",
+      "style"
+    ]
+  },
+  "E23958160391481": {
+    "paper": "B10-2023",
+    "comparison": "repeat",
+    "order": [
+      "major",
+      "copy"
+    ]
+  },
+  "E01816082449551": {
+    "paper": "O03-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E11538834931718": {
+    "paper": "O05-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E33667380147317": {
+    "paper": "O10-2023",
+    "comparison": "importance",
+    "order": [
+      "major",
+      "minor"
+    ]
+  },
+  "E31206023387968": {
+    "paper": "B06-2025",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E23536152044887": {
+    "paper": "B09-2023",
+    "comparison": "natural",
+    "order": [
+      "C",
+      "B"
+    ]
+  },
+  "E26021928147940": {
+    "paper": "C01-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E14067502515424": {
+    "paper": "A09-2025",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E27887762997068": {
+    "paper": "B10-2023",
+    "comparison": "fact",
+    "order": [
+      "ft",
+      "ff"
+    ]
+  },
+  "E23452441438119": {
+    "paper": "C06-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E06929147916832": {
+    "paper": "A04-2024",
+    "comparison": "natural",
+    "order": [
+      "B",
+      "C"
+    ]
+  },
+  "E27306938242410": {
+    "paper": "A04-2025",
+    "comparison": "fact",
+    "order": [
+      "ff",
+      "ft"
+    ]
+  }
+}

@@ -134,15 +134,30 @@ def main():
         f=ROOT/'validation.json';v=validation()
         if f.exists():assert read(f)==v
         else:write(f,v)
+        fingerprints={name:sig(ROOT/name) for name in ('validation.json','validation_ratings.json','validation_ballots.json','reference_keys.json','execution_notes.json')}
+        lock=ROOT/'validation_result_lock.json'
+        if lock.exists():assert read(lock)['sha256']==fingerprints
+        else:write(lock,dict(utc=now(),sha256=fingerprints))
         print({m:{k:v['metrics'][m][k]['counts'] for k in ['weakened','noise']} for m in METRICS},v['gate'])
     elif phase=='natural':
         v=natural();write(ROOT/'systems.json',v)
         ledger=[read(f) for f in sorted((LOCAL/'attempts').glob('*/*.json'))]
+        rate_failed=[r for r in ledger if r['status']=='failed' and '429' in r.get('diagnostic','')]
+        events=LOCAL/'pacing/rate_events.jsonl'
+        statuses=Counter(r['status'] for r in ledger)
+        write(ROOT/'transport.json',dict(concurrent_slots=4,minimum_start_interval_seconds=3,
+              original_wall_timeout_seconds=420,recovery_wall_timeout_seconds=1800,
+              failures_with_429=len(rate_failed),attempt_states=dict(statuses),
+              rate_events=[json.loads(line) for line in events.read_text().splitlines()] if events.exists() else [],
+              retry_policy='Native client honors Retry-After. New starts share the requested cooldown. No account change. Each result must contain a completed structured response.'))
+        for entry in ledger:
+            if 'diagnostic' in entry:entry.pop('diagnostic')
         write(ROOT/'calls.json',sorted(ledger,key=lambda r:(r['started_utc'],r['paper'],r['call'])))
         print(v['summary'])
     elif phase=='replay':
         assert history()==read(ROOT/'prior_recount.json')
         ex.locked()
+        assert all(sig(ROOT/n)==h for n,h in read(ROOT/'validation_result_lock.json')['sha256'].items())
         assert validation(False)==read(ROOT/'validation.json')
         assert natural(False)==read(ROOT/'systems.json')
         done=[x for x in read(ROOT/'calls.json') if x['status']=='completed']

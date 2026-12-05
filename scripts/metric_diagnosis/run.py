@@ -129,6 +129,9 @@ def prepare(job):
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('phase');cli.add_argument('--workers',type=int,default=10);args=cli.parse_args()
     WORKERS=args.workers;f=verify();ks=f['holdout'];g=args.phase
+    if g!='lock':
+        import pacing
+        pacing.install(client,LOCAL)
     if g=='prepare':
         todo=[(k,'make') for k in ks]+[(k,'deep') for k in f['diagnostic_same']+f['diagnostic_different']+['B03-2024']]
         prior.parallel(hashed_order(todo,'prep'),prepare,WORKERS)
@@ -141,6 +144,7 @@ if __name__=='__main__':
         elif g=='secondary':secondary(single)
         elif g=='pairs':prior.parallel(hashed_order([(k,c,j) for k in ks for c in KINDS for j in (0,1)],'controls'),pair_control,WORKERS)
         elif g=='natural':
+            assert all(sig(ROOT/n)==h for n,h in read(ROOT/'validation_result_lock.json')['sha256'].items())
             gate=read(ROOT/'validation.json')['gate']
             print('Retrospective votes; eligible for interpretation:',gate['pair']['eligible'],flush=True)
             prior.parallel(hashed_order([(k,j) for k in f['primary'] for j in (0,1)],'natural'),natural,WORKERS)
