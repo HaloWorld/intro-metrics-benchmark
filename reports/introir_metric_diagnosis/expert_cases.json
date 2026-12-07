@@ -1,0 +1,4022 @@
+[
+  {
+    "code": "E08218195725088",
+    "paper": "B10-2023",
+    "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+    "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "left": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "即使把“all the above works”仅理解为前文讨论的胸片广义零样本学习研究，这句话也把紧邻的文献 [8] 归入了单标签设定。",
+      "judgment": "文献 [8] 就是反例。Hayat 等人的论文题名明确指出其研究的是多标签胸片广义零样本分类，本文也在表 2 中将它列为多标签基线。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        },
+        {
+          "page": 10,
+          "quote": "Multi-label generalized zero shot learning for the classification of disease in chest radiographs."
+        }
+      ],
+      "importance": "这句话会让读者误以为本文首次研究这一任务。引言应承认 [8] 已研究同一问题，并把贡献具体落在本文的方法上，即分离类别特异特征，再用疾病标签间的语义相似度指导未见类别的特征合成。"
+    },
+    "right": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "即使把“all the above works”仅理解为前文讨论的胸片广义零样本学习（GZSL）研究，这句话也把紧邻引用的 Hayat 等人 [8] 归入了单标签研究。",
+      "judgment": "这一概括与稿内证据直接矛盾。[8] 的题名明确指出其研究胸片疾病的多标签 GZSL，作者也在表 2 中把 Hayat [8] 列为多标签 GZSL 基线。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        },
+        {
+          "page": 10,
+          "quote": "Multi-label generalized zero shot learning for the classification of disease in chest radiographs."
+        }
+      ],
+      "importance": "这句话会让读者误以为本文首次处理胸片多标签 GZSL。引言应承认 [8] 已研究同一任务，再说明本文的方法贡献：分离类别特异特征，并利用疾病标签的文本相似度指导特征合成。"
+    }
+  },
+  {
+    "code": "E25996044869152",
+    "paper": "O10-2024",
+    "title": "A Cross-Discipline Technopreneurship Course: Student Perceived Benefits and Considerations.",
+    "url": "https://pureadmin.qub.ac.uk/ws/files/614982807/FIE_24_A_Cross_Discipline_Technopreneurship_Course_Student_Perceived_Benefits_and_Considerations_1_.pdf",
+    "pdf_sha256": "a15b9604944b5164f4e41ad3003f110a8bf040df6a2e7ff31e03ae061cab7825",
+    "left": {
+      "quote": "The findings affirm the effectiveness of the course in bolstering students’ readiness for the workforce and provide insights into the dynamics of cross-discipline collaboration in developing innovation.",
+      "interpretation": "引言原先问的是学生觉得哪些职业技能有所提升。这句跨第 2–3 页的话进一步断言，课程确实提高了学生的职场准备度。",
+      "judgment": "前半句超出了证据范围。两届 38 名学生中有 14 人回答了课末选答题，7 份回答提到路演、展示或公开演讲，5 份提到团队合作。题目问的是学生最看重什么。外部评委给团队路演的内容和表达打分，研究者也记录了团队原型的类型，但这些结果都没有衡量个人职场准备度相对课前的变化。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "TABLE III: Online questionnaire for the technopreneurship course."
+        },
+        {
+          "page": 7,
+          "quote": "4.1 What did you find most valuable on the course?"
+        },
+        {
+          "page": 8,
+          "quote": "TABLE V: Categorization of text responses from optional question 4.1 in the online questionnaire,"
+        },
+        {
+          "page": 8,
+          "quote": "with an overall response rate of 36.84% (i.e., 14 out of 38)."
+        },
+        {
+          "page": 4,
+          "quote": "Each panel member marks each team on the pitch content and the pitch delivery."
+        },
+        {
+          "page": 8,
+          "quote": "classified as being either focused on electronic hardware (H), software (S), or both (B)."
+        }
+      ],
+      "importance": "其他院系若据此决定是否采用课程，需要知道它已经显示了哪种收益。将结论收窄为“部分学生在课末主动把表达与协作列为收获”，既保留了对课程设计有用的发现，也准确交代了证据来自谁、衡量了什么。"
+    },
+    "right": {
+      "quote": "The findings affirm the effectiveness of the course in bolstering students’ readiness for the workforce and provide insights into the dynamics of cross-discipline collaboration in developing innovation.",
+      "interpretation": "引言前文关注学生自己感受到哪些收获。这句话的前半句进一步断言，课程实际提高了学生进入职场的准备程度。",
+      "judgment": "这一断言超出了证据范围。38名选课学生中有14人回答了期末选答题，题目问的是他们觉得课程中什么最有价值。外部评委评的是团队路演的内容和表达，研究对原型的分析也只区分了软硬件类型。研究没有测量学生上课前后的职场准备程度，也没有追踪他们在工作中的表现，因此无法据此确认课程带来了这项提升。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "TABLE III: Online questionnaire for the technopreneurship course."
+        },
+        {
+          "page": 7,
+          "quote": "4.1 What did you find most valuable on the course?"
+        },
+        {
+          "page": 8,
+          "quote": "TABLE V: Categorization of text responses from optional question 4.1 in the online questionnaire"
+        },
+        {
+          "page": 8,
+          "quote": "with an overall response rate of 36.84% (i.e., 14 out of 38)."
+        },
+        {
+          "page": 4,
+          "quote": "Each panel member marks each team on the pitch content and the pitch delivery."
+        },
+        {
+          "page": 8,
+          "quote": "classified as being either focused on electronic hardware (H), software (S), or both (B)."
+        }
+      ],
+      "importance": "建议把前半句收窄到学生报告的具体收获。14份回答中，7份提到路演、展示或公开演讲，5份提到团队合作。这能帮助教师理解学生看重哪些练习，也能让编辑准确判断论文对职业教育的贡献。"
+    }
+  },
+  {
+    "code": "E10088742621939",
+    "paper": "A08-2024",
+    "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+    "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "left": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，说明表 10 的 61.77% 属于 InstructBLIP 版，表 7 的每题 0.661 秒属于 MiniGPT-4 版，文中未报告 InstructBLIP 版的单题用时，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，注明表 10 中 InstructBLIP 版的准确率为 61.77%，同表最高的基线准确率为 Prophet 的 61.1%，MAIL 领先 0.67 个百分点，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E07342860565955",
+    "paper": "C06-2024",
+    "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+    "url": "https://arxiv.org/pdf/2409.12461",
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "left": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。若按原句字面要求每位玩家在每个可能世界都已选到最优策略，实际世界的组合就必须是纳什均衡。该情形没有位置策略纳什均衡，因而会漏掉迭代删除后仍违反规格的组合，使验证由失败变为通过。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。按原句逐个可能世界检查，若每位玩家都须在每个世界采取最优策略，则实际世界只可能保留纳什均衡。该情形不存在位置策略纳什均衡，迭代删除后留下的违规组合也会被排除，原本失败的验证便会通过。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E00557614098813",
+    "paper": "O09-2025",
+    "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+    "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "left": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "第 1 页的前一句说明，本工具用动画展示每条字节码指令执行时的内存变化。所选句进一步断言，学生因此能更好地理解解释器的执行过程。",
+      "judgment": "对学习效果的断言超出了证据。前文引用的可视化教学研究为设计提供了依据。第 8–9 页的课堂演示、自学和排错场景说明了工具的用法，但没有报告学生理解程度的变化。第 10 页的试点反馈涉及动画数量、速度和信息显示，也未检验学生能否更准确地解释字节码执行。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 8,
+          "quote": "we demonstrate its potential through three representative use cases"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": "教学成效是本文的核心主张。建议保留已经展示的贡献，即学生可以逐条检查指令如何改变内存，并将理解上的收益表述为有待验证的预期。"
+    },
+    "right": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "第 1 页前一句说明工具会逐条显示字节码指令引起的内存变化。本句进一步断言，学生因此能更好地理解字节码的执行过程。",
+      "judgment": "对学习效果的断言超出了本文证据。课堂演示、自学和排错三个场景说明了师生可以怎样使用工具；试点反馈涉及动画数量、播放速度和信息显隐。文中没有报告学生使用工具后理解程度的变化。前文引用的研究为这种设计提供了依据，本工具能否带来预期收益仍待检验。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "we demonstrate its potential through three representative use cases"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": "建议保留已展示的具体贡献，即学生可以回看每条指令如何改变内存，并将理解方面的收益表述为教学目标。这样，教师可以准确判断工具能用于哪些教学活动，以及学习成效还有待验证。"
+    }
+  },
+  {
+    "code": "E13623792213125",
+    "paper": "C04-2025",
+    "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+    "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "left": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。时间轴归一化后，两条 ECG 的 P-QRS-T 波形相似，这支持模型能生成可辨认的心电波形。模型能否复现该佩戴者的心脏时序，仍需在个体校准后检验。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。两条 ECG 在时间轴归一化后呈现相似的 P-QRS-T 形态，说明模型可以生成可辨认的心电波形。要判断它能否重现这名佩戴者的心脏时序，还需在针对本人完成校准后验证。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E29494430790226",
+    "paper": "B10-2023",
+    "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+    "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "left": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者说明 Hayat 等人 [8] 已研究胸片多标签 GZSL，并将本文的贡献具体表述为分离类别特异特征，以及用标签文本相似度指导特征合成。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者在介绍语言模型用于胸片 GZSL 的前一句中点明 Hayat 等人 [8] 的姓名，使这处引用与表 2 中以作者姓名标示基线的写法一致。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E15790309822992",
+    "paper": "C01-2025",
+    "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+    "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "left": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。按表中十列的整数等权计算，SpiRecMUX 节省 6.50%，略低于 SpiRecARITH 的 6.90%；引言报告的平均降幅则以 SpiRecMUX 较大。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。按表中十列的整数等权计算，SpiRecMUX 节省 6.50%，略低于 SpiRecARITH 的 6.90%；引言报告的平均降幅则以 SpiRecMUX 较大。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E11864035801830",
+    "paper": "O05-2024",
+    "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+    "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "left": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "引言提出可以按实体和关联的属性比较不同群体，并说明 Wikipedia 案例采用了不同做法。",
+      "judgment": "引言用两个人之间的关联说明搜索单位。Wikipedia 案例的 References 视图以发出引用的人物页面为搜索单位。建议在引言提到该案例时说明这一点，以便读者理解一次命中代表什么。",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "here referenced entity pages are searched for"
+        },
+        {
+          "page": 14,
+          "quote": "entity pages from which links to them have been made can be found easily for each referenced entity"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "引言提出可以按实体和关联的属性比较不同群体，并说明 Wikipedia 案例采用了不同做法。",
+      "judgment": "引言用两个人之间的关联说明搜索单位。Wikipedia 案例的 References 视图以被引用的实体页面为搜索单位。建议在引言提到该案例时说明这一点，以便读者理解一次命中代表什么。",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "here referenced entity pages are searched for"
+        },
+        {
+          "page": 14,
+          "quote": "entity pages from which links to them have been made can be found easily for each referenced entity"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E34825646001841",
+    "paper": "O08-2023",
+    "title": "Learning from Mistakes: Towards Robust Neural Machine Translation for Disfluent L2 Sentences.",
+    "url": "https://aclanthology.org/2023.mtsummit-research.20.pdf",
+    "pdf_sha256": "3dba0633bf0d42bd2fae93a2b0dac45b41f2afaf6521c4877d2f61ea9da3508b",
+    "left": {
+      "quote": "Our proposed artificial error augmentation method does not need any gold translations (except for the test set during evaluation) and can therefore be applied to extremely low-resource settings.",
+      "interpretation": "结合相邻的贡献说明，这里的“低资源”指缺少学习者病句的人工译文。作者在流畅原句中加入错误，再沿用原句的译文，因此训练时无需为病句另行翻译。",
+      "judgment": "这一限定下的主张成立。实验使用了含 2,012,343 个英西平行句对的 Europarl 语料，并将干净句对与合成句对共同用于训练。若把结论推广到连流畅文本的平行句对也极少的语对，本文实验尚未验证其效果。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "even without labeled disfluent training data."
+        },
+        {
+          "page": 3,
+          "quote": "we use the translation of the well-formed sentence as the pseudo-translation"
+        },
+        {
+          "page": 4,
+          "quote": "a combination of the clean (fluent) parallel corpus and our artificial disfluent pseudo-parallel corpus."
+        },
+        {
+          "page": 8,
+          "quote": "It contains 2,012,343 parallel sentence pairs."
+        }
+      ],
+      "importance": "建议在该句直接写明适用条件：已有流畅文本的双语句对，但缺少学习者病句的译文。这样读者就能准确判断，这项方法可以为自己省去哪一部分翻译成本。"
+    },
+    "right": {
+      "quote": "Our proposed artificial error augmentation method does not need any gold translations (except for the test set during evaluation) and can therefore be applied to extremely low-resource settings.",
+      "interpretation": "结合前后文，作者有依据地指出，训练时无需请人专门翻译学习者的病句。方法在流利原句中注入错误，再沿用原句已有的译文。",
+      "judgment": "建议将“极低资源”限定为学习者病句的人工译文稀缺。实验使用的英西 Europarl 语料含 2,012,343 个平行句对。对于连流利原句的平行语料也极少的语言对，本文尚未验证该方法能带来多大收益。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "we use the translation of the well-formed sentence as the pseudo-translation"
+        },
+        {
+          "page": 4,
+          "quote": "a combination of the clean (fluent) parallel corpus and our artificial disfluent pseudo-parallel corpus"
+        },
+        {
+          "page": 8,
+          "quote": "It contains 2,012,343 parallel sentence pairs."
+        }
+      ],
+      "importance": "这一区分直接影响读者判断自己能否复用该方法。已有双语语料的团队可以省去为病句另配译文的成本；缺少基础双语语料的团队仍需知道，在其数据规模下能获得多少提升。"
+    }
+  },
+  {
+    "code": "E33019109725122",
+    "paper": "A04-2025",
+    "title": "Task-Based Tensor Computations on Modern GPUs.",
+    "url": "https://arxiv.org/pdf/2504.07004",
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "left": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。图 13b 中，规模为 4096 的 Batched-GEMM 上两者基本持平，图 13d 中 GEMM+Reduction 的吞吐量比则达到 2.02–2.18 倍。建议把“outperform”限定在 Cypress 实测领先的内核和规模上。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。图 13b 中，规模为 4096 的 Batched-GEMM 上两者基本持平，图 13d 中 GEMM+Reduction 的吞吐量比则达到 2.02–2.18 倍。建议把“outperform”限定在 Cypress 实测领先的内核和规模上。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E33394759508151",
+    "paper": "C06-2024",
+    "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+    "url": "https://arxiv.org/pdf/2409.12461",
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "left": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。若按原句字面要求每位玩家在每个可能世界都已选到最优策略，实际世界的组合就必须是纳什均衡。该情形没有位置策略纳什均衡，因而会漏掉迭代删除后仍违反规格的组合，使验证由失败变为通过。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。若按原句字面要求每位玩家在每个可能世界都已选到最优策略，实际世界的组合就必须是纳什均衡。该情形没有位置策略纳什均衡，因而会漏掉迭代删除后仍违反规格的组合，使验证由失败变为通过。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E15282265346077",
+    "paper": "O10-2023",
+    "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+    "url": "https://hal.science/hal-04052449/document",
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "left": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，试点组和首次使用组的效应均为中等，两组各自的检验均未达显著，建议从“两组均有显著大效应”的概括中删去易用性。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，分别检验试点组和首次使用组时，两组的易用性结果都未达显著，效应也都属中等，建议将易用性移出两组均呈显著大效应的指标之列。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E02423579279705",
+    "paper": "C08-2024",
+    "title": "Sinkhorn Flow as Mirror Flow: A Continuous-Time Framework for Generalizing the Sinkhorn Algorithm.",
+    "url": "https://proceedings.mlr.press/v238/reza-karimi24a/reza-karimi24a.pdf",
+    "pdf_sha256": "e6433bbbda0b0ea144876c67a9773bfa2729a514dc055e47abd13cb6b4a04668",
+    "left": {
+      "quote": "Building upon this insight, we harness stochastic MD analysis to yield novel Sinkhorn variations that, unlike the traditional approach, maintain convergence even in the presence of noise and bias.",
+      "interpretation": "引言把改进概括为梯度估计有噪声和偏差时仍能收敛。这里容易遗漏一个决定适用范围的条件：每一步都可以有偏，但偏差必须随迭代趋于零。",
+      "judgment": "建议把“偏差渐消时，最后一次迭代几乎必然收敛到最优耦合”写入引言。定理 B.1 还要求噪声二阶矩一致有界、步长之和发散而平方和有限，并满足假设 B.1。这个有偏结果没有给出有限步速率。定理 3.3 的 O(n⁻¹ᐟ²) 界适用于无偏且二阶矩一致有界的梯度估计，控制的是平均迭代的 Y 边缘相对目标分布的期望相对熵。对传统 Sinkhorn，正文支持的比较是噪声可能妨碍收敛。",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "inherent stochasticity in computations can prevent convergence"
+        },
+        {
+          "page": 6,
+          "quote": "when the “stochastic gradients” remain unbiased with finite variance."
+        },
+        {
+          "page": 6,
+          "quote": "it replaces ergodic convergence with the more desirable last-iterate convergence."
+        },
+        {
+          "page": 6,
+          "quote": "if the biases vanish asympotically and the noises have uniformly bounded variance."
+        },
+        {
+          "page": 21,
+          "quote": "Assumption B.1 and (B.11) ensure that g(·) is a precompact asymptotic pseudo-trajectory"
+        }
+      ],
+      "importance": "用神经网络近似每一步更新时，研究者可以逐步提高内层求解精度，只要梯度偏差趋于零且其余条件成立，就能对实际返回的最后一次迭代使用该保证。若近似过程留下固定的系统偏差，论文没有给出同样的保证。"
+    },
+    "right": {
+      "quote": "Building upon this insight, we harness stochastic MD analysis to yield novel Sinkhorn variations that, unlike the traditional approach, maintain convergence even in the presence of noise and bias.",
+      "interpretation": "第1页把容许有偏梯度估计列为新算法的优势。这里省略了一个影响使用的条件：偏差可以在每一步都存在，但必须随迭代趋于零。",
+      "judgment": "建议在引言中明确“偏差趋于零”。定理3.4和附录定理B.1证明，在规定的步长和正则性条件下，若条件偏差趋零、噪声二阶矩一致有界，末次迭代几乎必然收敛到最优耦合。定理3.3的 O(n⁻¹ᐟ²) 速率则适用于无偏估计，控制的是平均迭代的 Y 边际相对熵的期望。第5页对传统方法的比较也只指出噪声可能妨碍收敛。",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "inherent stochasticity in computations can prevent convergence"
+        },
+        {
+          "page": 6,
+          "quote": "when the “stochastic gradients” remain unbiased with finite variance."
+        },
+        {
+          "page": 6,
+          "quote": "if the biases vanish asympotically and the noises have uniformly bounded variance."
+        },
+        {
+          "page": 21,
+          "quote": "Let πⁿ and gⁿ be given as above such that Assumption B.1 holds."
+        }
+      ],
+      "importance": "用神经网络近似求解内层问题时，这一区分决定了读者能否援引收敛保证。早期求解可以较粗，随后逐步提高精度；若内层求解始终留下固定的非零梯度偏差，定理就无法保证最终得到最优耦合。"
+    }
+  },
+  {
+    "code": "E13522106751041",
+    "paper": "O05-2024",
+    "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+    "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "left": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议说明每位共同教师只计一次，因此按职业或国家分组后，命中更多并不一定意味着同门学生对更多。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议说明每位共同教师只计一次，因此按职业或国家分组后，命中更多并不一定意味着同门学生对更多。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E21744030679737",
+    "paper": "A04-2025",
+    "title": "Task-Based Tensor Computations on Modern GPUs.",
+    "url": "https://arxiv.org/pdf/2504.07004",
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "left": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。规模为 4096 时，图 13b 的 Batched-GEMM 显示 Cypress 与 Triton 吞吐量相近；图 13d 的 GEMM+Reduction 则显示 Cypress 的吞吐量为 Triton 的 2.02–2.18 倍。建议只对测得 Cypress 更快的内核和规模使用“outperform”。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。图 13b 中，规模为 4096 的 Batched-GEMM 上两者基本持平，图 13d 中 GEMM+Reduction 的吞吐量比则达到 2.02–2.18 倍。建议把“outperform”限定在 Cypress 实测领先的内核和规模上。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E25088259980123",
+    "paper": "O01-2025",
+    "title": "Formalizing Errors in CCS with 3-Valued Logic.",
+    "url": "https://zenodo.org/records/14882282/files/ccs_error.pdf",
+    "pdf_sha256": "81e7fcb682f780409788d55c3a05c63556be4a1dd28f5db1453d26b7cfdcc9b4",
+    "left": {
+      "quote": "In this way, we can still retain classical CCS bisimulation, and provide a sound axiomatization of errors in CCS.",
+      "interpretation": "第 11 页定理 2 将可靠性主张限定为有限进程项：凡是公理能推出的等式，两边都应当双模拟等价。",
+      "judgment": "表 1 的 H3 给出了定理范围内的反例。取环境 E = a.0，限制集 L = {a}。第 6 页将带下标的 µ_E 纳入前缀 α，因此 H3 可推出 (µ_E.0)\\L = µ_E.(0\\L)。按表 2 的 Err 和 Res，两边执行 µ 后，左边到达 (a.0)\\L，右边到达 a.0。只有右边还能执行 a，因此两项不双模拟。两项都是无进程常量的有限项。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "we extend the syntax of α with the production α ::= µP"
+        },
+        {
+          "page": 7,
+          "quote": "Table 1. Axioms system 𝒜."
+        },
+        {
+          "page": 7,
+          "quote": "H3  (α.P)\\L = α.(P\\L) if α ∉ L"
+        },
+        {
+          "page": 9,
+          "quote": "Table 2. Transition rules of CCS+e"
+        },
+        {
+          "page": 9,
+          "quote": "the error label and enabling the continuation for the reference environment P."
+        },
+        {
+          "page": 11,
+          "quote": "Let P, Q ∈ 𝒫 be finite process terms. If ⊢ P = Q then P ∼ Q."
+        }
+      ],
+      "importance": "按现有 H3 改写进程，会让原本受限的动作在出错后变得可执行。这直接影响用公理验证进程行为的结论。作者应修订 H3，使限制同样作用于错误后继续运行的环境，并据此重新证明定理 2。"
+    },
+    "right": {
+      "quote": "Additionally, we maintain the classical logical interpretation of bisimulation, based on the HML logic [14].",
+      "interpretation": "定理 3 给出了这句话的具体含义：对有限且像有限的进程，两个进程双模拟等价，当且仅当它们在每个赋值下都满足相同的 HML+e 公式。",
+      "judgment": "从公式一致推出双模拟等价的方向有反例。取 P = p :→ a.b.0，Q = p :→ a.(p :→ b.0)。固定 p 为真时，两者都依次执行 a、b；为假时，两者都无动作；为 M 时，两者都执行 μ 后终止。因此在每个固定赋值下，所有 HML+e 公式都无法区分它们。但按定义 1，p 为真时执行 a 后，唯一的两个后继 b.0 与 p :→ b.0 必须属于同一个双模拟关系。用 p 为假的赋值检验这对后继，只有前者能执行 b，违反定义 1。第 14 页的逆向证明需要在执行 a 的原赋值下区分后继，而本例中能区分后继的赋值恰好不同。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "A relation ℛ on process terms is a bisimulation if for every evaluation w ∈ 𝒲,"
+        },
+        {
+          "page": 13,
+          "quote": "if there exists P′ such that P ⟶ᵖⁱ_w P′ and P′, w ⊨ ϕ"
+        },
+        {
+          "page": 14,
+          "quote": "We show (by contradiction) that ≡ is a bisimulation itself."
+        }
+      ],
+      "importance": "反例满足定理已声明的有限性条件。按现有定义，可以保留“双模拟等价推出公式一致”；若要保留双向刻画，可将结论改为对每个固定赋值分别刻画该赋值下的双模拟等价。"
+    }
+  },
+  {
+    "code": "E23924887722498",
+    "paper": "B05-2023",
+    "title": "Learning to Select the Relevant History Turns in Conversational Question Answering.",
+    "url": "https://arxiv.org/pdf/2308.02294",
+    "pdf_sha256": "7cbb1b73694c62dda3c3bf75232706bc3e212358415ac5176b7ea4c947bd5643",
+    "left": {
+      "quote": "We demonstrate by our experimental setup that the dynamic history selection works better than question rewriting and that the presence of negative samples or irrelevant turns results in a decline in the model’s performance.",
+      "interpretation": "作者把结论限定在本文的实验设置内。后半句准确概括了总体性能下降，但省略了不同类型追问受影响的程度。",
+      "judgment": "建议在引言中点明，加入同一话题、来自 QuAC 其他段落的干扰问题后，话题切换和话题回归比澄清问题更容易失分。表 4 中，每个干扰数量下都有这一趋势。加入 11 个干扰问题时，相对未加入时，三类得分分别下降 22.4、20.1 和 7.1 分。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "the questions related to the same topic but from different passages of the QuAC dataset."
+        },
+        {
+          "page": 11,
+          "quote": "Table 4: The evaluation of the model’s performance where the model receives Negative Samples (NS)"
+        },
+        {
+          "page": 11,
+          "quote": "the clarification questions are least impacted by the added noise"
+        }
+      ],
+      "importance": "这项结果把引言所说的“对话话题会变化”与实验直接联系起来。即使干扰问题与当前话题相关，模型在切换或重拾话题时也表现出更大的分数损失。只报告总体 F1 下降，会掩盖这两类追问的脆弱性。"
+    },
+    "right": {
+      "quote": "We demonstrate by our experimental setup that the dynamic history selection works better than question rewriting and that the presence of negative samples or irrelevant turns results in a decline in the model’s performance.",
+      "interpretation": "第3页这句话把结论限定在本文的实验设置内。表2支持完整系统在四组比较中的 F1 均高于问题改写流程，表3另行检验各模块的作用。",
+      "judgment": "引言低估了负样本实验的贡献。在 QuAC 中，作者向相关历史轮次加入同一主题、来自其他段落的问题。表4显示，从不加干扰到加入11个干扰问题，总体 F1 从67.5降至52.4。话题切换和话题回归的得分分别下降22.4分和20.1分，澄清问题仅下降7.1分。在表中每个干扰数量下，澄清问题的降幅都最小。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table 2: Performance evaluation of the pipeline approach and our model using the QuAC and CANARD datasets."
+        },
+        {
+          "page": 10,
+          "quote": "the questions related to the same topic but from different passages of the QuAC dataset."
+        },
+        {
+          "page": 11,
+          "quote": "Table 4: The evaluation of the model’s performance where the model receives Negative Samples (NS)"
+        },
+        {
+          "page": 11,
+          "quote": "Ours (complete setup) 67.5 90.9 85.4 82.2"
+        },
+        {
+          "page": 11,
+          "quote": "Ours + 11NF 52.4 83.8 63.0 62.1"
+        }
+      ],
+      "importance": "建议在引言中点明这项分组结果。它直接回应了论文关注的对话话题变化，也告诉读者，总体 F1 的下降掩盖了模型在切换或回到先前话题时对同主题干扰的敏感程度。"
+    }
+  },
+  {
+    "code": "E11921640324567",
+    "paper": "O09-2025",
+    "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+    "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "left": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者主张，学生能逐条看到字节码指令如何改变内存，因此更容易理解解释器的执行过程。",
+      "judgment": "引言称逐步可视化增进了学生的理解。第10页将调节动画数量和速度的需求归于试点研究的初步反馈。建议在讨论教学效果时说明这项反馈的来源，以及它具体反映了什么。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "Initial feedback in a pilot study already revealed"
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        },
+        {
+          "page": 10,
+          "quote": "we plan to conduct a user study in the upcoming compiler construction courses"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者主张，学生能逐条看到字节码指令如何改变内存，因此更容易理解解释器的执行过程。",
+      "judgment": "引言称逐步可视化增进了学生的理解。第10页将调节动画数量和速度的需求归于正式用户研究的反馈。建议在讨论教学效果时说明这项反馈的来源，以及它具体反映了什么。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "Initial feedback in a pilot study already revealed"
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        },
+        {
+          "page": 10,
+          "quote": "we plan to conduct a user study in the upcoming compiler construction courses"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E28161342785474",
+    "paper": "B08-2023",
+    "title": "Leximin Approximation: From Single-Objective to Multi-Objective.",
+    "url": "https://arxiv.org/pdf/2303.12506",
+    "pdf_sha256": "9a558b002b747ae2661fd215df884eddd0313e37d1dd571033ee258c6a7b65b6",
+    "left": {
+      "quote": "Our algorithm is applicable whenever a single-objective solver is inaccurate due to numerical issues, such as floating-point rounding errors, or stopping an iterative solution procedure before complete convergence.",
+      "interpretation": "第 2 页上一段已限定求解器具有 (α, ε) 近似保证。本句的“whenever”却容易让读者理解为，只要误差来自舍入或提前停止，求解器就满足算法的适用条件。",
+      "judgment": "适用范围表述过宽。定理 9 要求求解器每轮返回满足该轮全部约束的解，且目标值达到给定近似界。第 1 页的例子说明了可行性为何重要：在 x₁+x₂≤1 时，若数值误差使首轮报告的最低效用 z₁ 略高于 0.5，第 5 页的约束 (P2.2) 就要求第二轮同时满足 x₁≥z₁ 和 x₂≥z₁，此时无可行解。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "returns a solution x ∈ S, which approximates the optimal solution x∗ from below."
+        },
+        {
+          "page": 1,
+          "quote": "the leximin optimal solution in this case is (0.5, 0.5)."
+        },
+        {
+          "page": 5,
+          "quote": "subject to 𝒱₁↑(x) being at least z₁, and puts the result in z₂."
+        },
+        {
+          "page": 6,
+          "quote": "the procedure OP always returns a feasible solution to the single-objective problem"
+        }
+      ],
+      "importance": "即使阈值只高估一点，算法也可能无法完成下一轮。建议将“whenever”收窄，明确舍入或提前停止后，每轮返回的解仍须满足全部约束和目标值近似界，才能使用文中的保证。"
+    },
+    "right": {
+      "quote": "Our algorithm is applicable whenever a single-objective solver is inaccurate due to numerical issues, such as floating-point rounding errors, or stopping an iterative solution procedure before complete convergence.",
+      "interpretation": "前一段已说明单目标求解器须满足 (α, ε) 近似保证。第 2 页这句的 “whenever” 容易让读者以为，只要误差来自舍入或提前停止，就满足了这一前提。",
+      "judgment": "“whenever” 的范围过宽。定理 9 要求每轮返回的解满足当轮 P2 或 P3 的全部约束，且目标值达到约定的近似下界。以第 1 页的算例为例，若数值误差使首轮报告 z₁ = 0.5 + δ，其中 δ > 0，则第 5 页的约束 P2.2 要求第二轮的 x₁、x₂ 都至少为 0.5 + δ。两者之和必然超过 1，第二轮便无可行解，无论 δ 多小。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "the leximin optimal solution in this case is (0.5, 0.5)."
+        },
+        {
+          "page": 2,
+          "quote": "returns a solution x ∈ S, which approximates the optimal solution x* from below."
+        },
+        {
+          "page": 5,
+          "quote": "the sum of the smallest ℓ objectives is at least the sum of the first ℓ constants"
+        },
+        {
+          "page": 6,
+          "quote": "OP be an (α, ϵ)-approximation procedure to (P2) or (P3)."
+        }
+      ],
+      "importance": "建议把适用条件写成：舍入或提前停止后，每轮仍能返回可行解，且该解的目标值满足给定误差界。这样读者才能判断自己的求解器能否使用定理 9，也能看清一次微小的高估为何足以使后续求解失败。"
+    }
+  },
+  {
+    "code": "E19411701012441",
+    "paper": "C03-2024",
+    "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+    "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "left": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "引言已说明两轮只计在线通信，信息论安全也针对在线阶段。但沿用前文的 SIF 名称，容易让读者理解为：本文提高了腐化容忍度，同时保留了既有 SIF 对诚实验证者的输出交付保证。",
+      "judgment": "建议在主结果句中写明“允许对每位诚实验证者分别中止”。定理 2 在理想预处理模型下容许对手静态腐化分发者和至多 n−1 名验证者。它实现的是图 1 的功能：腐化验证者先收到各自的输出，随后对手可对每位诚实验证者分别决定交付输出或中止。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "the SIFs are defined to capture full security."
+        },
+        {
+          "page": 7,
+          "quote": "we thus consider a relaxed version of their SIFs, capturing security with abort."
+        },
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 14,
+          "quote": "a static malicious adversary corrupting up to the dealer and (n − 1) verifiers."
+        }
+      ],
+      "importance": "与 Applebaum 等人的结果比较时，腐化门槛和输出交付保证都发生了变化。依赖所有诚实验证者取得各自结果的应用，即使能接受两轮在线通信，也不能直接用本文的定理满足这一要求。"
+    },
+    "right": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "第 4 页的“肯定回答”容易让读者理解为：在预处理模型中，协议保留了此前 SIF 对诚实验证者的输出保证，同时把可容忍的腐化范围扩大到不诚实多数。上下文已说明两轮指在线通信。",
+      "judgment": "建议在主结果中明确写出“允许选择性中止”。定理 2 支持分发者与最多 n−1 名验证者同时受到静态腐化的情形。它实现的是图 1 的功能：对手可以逐个决定每名诚实验证者收到自己的输出，还是收到中止通知。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "the SIFs are defined to capture full security."
+        },
+        {
+          "page": 7,
+          "quote": "we thus consider a relaxed version of their SIFs, capturing security with abort."
+        },
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        },
+        {
+          "page": 14,
+          "quote": "a static malicious adversary corrupting up to the dealer and (n − 1) verifiers."
+        }
+      ],
+      "importance": "与 Applebaum 等人的完整安全 SIF 相比，本文同时提高了腐化阈值、放宽了输出交付要求。对依赖每名诚实验证者都拿到结果的应用，即使一名诚实验证者已经收到正确输出，另一名仍可能只收到中止通知。"
+    }
+  },
+  {
+    "code": "E16568749201766",
+    "paper": "C05-2023",
+    "title": "A System of Monitoring and Analyzing Human Indoor Mobility and Air Quality.",
+    "url": "https://arxiv.org/pdf/2306.11773",
+    "pdf_sha256": "34e5f8a77cb33718ee816226ab4e0a0645186026fd5812bd1046b55e030fe5c8",
+    "left": {
+      "quote": "A learning model has been established for analyzing the changes in air quality based on the shift characteristics of the participants.",
+      "interpretation": "第 2 页前一句说研究观察到了人员移动与空气质量的关联。定位模型确实为这项分析提供了轨迹数据，但本句容易让读者理解为作者还训练了一个直接从人员移动特征估计空气质量变化的模型。",
+      "judgment": "原句夸大了模型的作用。第 4 页训练和验证的模型用蓝牙信号判断参与者所在的网格。图 7 将各网格的到访次数与实测空气质量按时段对照。第 5 页结论则把根据移动模式预测空气质量趋势列为后续工作。建议将本句改为“我们用定位模型推断参与者的轨迹，再比较各区域的到访次数与同期空气质量读数。”",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "corresponding grid labels are used to train classification models and predict locations for anonymous participants."
+        },
+        {
+          "page": 6,
+          "quote": "Fig. 7. Visit number VS air quality in the grids of two study areas."
+        },
+        {
+          "page": 5,
+          "quote": "implementing effective machine-learning models to forecast the trend of IAQ changes based on movement patterns."
+        }
+      ],
+      "importance": "文中约 78% 的准确率衡量的是模型在 20 秒时间窗内判对所在网格的比例。明确这一点，读者才能准确评价两处工作场所的联合监测结果，也能看出用人员移动预测空气质量仍需单独验证。"
+    },
+    "right": {
+      "quote": "A learning model has been established for analyzing the changes in air quality based on the shift characteristics of the participants.",
+      "interpretation": "第2页这句贡献声明容易让读者理解为，作者已经建立了一个模型，用参与者的移动特征分析空气质量变化。“分析”可以指回顾性分析，也可以包括预测。",
+      "judgment": "这句话扩大了模型的实际作用。作者用近邻分类器从蓝牙信号推断参与者所在的网格，再按网格比较访问次数与空气质量读数。图7展示了两组观测曲线，正文未报告用移动特征拟合空气质量变化的结果。结论将依据移动模式预测空气质量趋势列为后续工作。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "as the final prediction model to infer the position of anonymous participants."
+        },
+        {
+          "page": 6,
+          "quote": "Fig. 7. Visit number VS air quality in the grids of two study areas."
+        },
+        {
+          "page": 5,
+          "quote": "by implementing effective machine-learning models to forecast the trend of IAQ changes based on movement patterns."
+        }
+      ],
+      "importance": "论文报告的约78%准确率衡量的是网格定位。建议将贡献写为“从蓝牙信号推断参与者位置，并比较各网格的访问次数与同期空气质量变化”，让读者清楚哪一步经过了模型验证。"
+    }
+  },
+  {
+    "code": "E19187835172037",
+    "paper": "O05-2024",
+    "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+    "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "left": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议说明每位共同教师只计一次，因此按职业或国家分组后，命中更多并不一定意味着同门学生对更多。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议说明共同教师在关系实例中充当连接人，同门学生则是由这位教师联系起来的人，以便读者辨认两种角色。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E08990720445475",
+    "paper": "O06-2025",
+    "title": "Tight Bounds for Connected Odd Cycle Transversal Parameterized by Clique-Width.",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol358-ipec2025/LIPIcs.IPEC.2025.19/LIPIcs.IPEC.2025.19.pdf",
+    "pdf_sha256": "2c4995974f74b2b5c3413ab2651f97dd2e23afbe0f13bf96a7a1441ecae64f84",
+    "left": {
+      "quote": "Following the approach of Bojikian and Kratsch, we provide an optimal (modulo SETH) algorithm for the Connected Odd Cycle Transversal problem parameterized by clique-width with running time O∗(12ᵏ), proving the following theorem (we refer to Section 2 for definitions):",
+      "interpretation": "紧接此句的定理 1 给出一个只可能漏报有解实例的随机算法。因此，读者会自然地把“optimal (modulo SETH)”理解为：即使允许同样的单侧错误，也无法把指数底数从 12 降低任何正常数。",
+      "judgment": "这一最优性表述需要限定算法模型。第 12 页的归约保持有解与无解，所以若把一个底数小于 12 的单侧错误随机算法用于归约后的图，得到的 d-SAT 算法也保留同样的漏报概率。第 11 页的猜想 18 没有说明其下界涵盖这类随机算法。按确定性 SETH 理解，归约排除了更快的确定性算法；若要断言底数 12 在定理 1 的随机模型内也最优，应明确采用覆盖该模型的随机化 SETH。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "There exists a one-sided error Monte-Carlo algorithm (with false negatives only)"
+        },
+        {
+          "page": 11,
+          "quote": "the d-SAT problem cannot be solved in time O∗((2 − δ)ⁿ)"
+        },
+        {
+          "page": 12,
+          "quote": "I has a satisfying assignment if and only if G admits a solution of size b̄."
+        }
+      ],
+      "importance": "这直接影响读者如何引用底数 12：论文给出了达到 12 的随机上界，也给出了即使提供线性 k-表达式仍成立的条件下界。能否据此排除更快的同类随机算法，取决于 SETH 对随机错误的约定。"
+    },
+    "right": {
+      "quote": "There exists a one-sided error Monte-Carlo algorithm (with false negatives only), that given a graph G together with a k-expression of G, and a positive integer b̄, solves the Connected Odd Cycle Transversal problem in time O∗(12ᵏ), and outputs the correct answer with probability at least 1/2.",
+      "interpretation": "定理 1 承诺，只要存在大小至多为 b̄ 的连通奇圈横截集，算法就以至少 1/2 的概率接受，即使所有可行解都小于预算。",
+      "judgment": "第 11 页的接受条件只检查大小恰为 b̄ 的根表项。取一个三角形加一个孤立点，令 b̄ = 4。删去任一三角形顶点，剩余图即可二染色，所删的单个顶点也构成连通集。但唯一的四顶点集合诱导出不连通的图。由推论 14 和 16，无论随机权重如何，大小为 4 的接受表项都为零。按文中规则，这个有解实例的接受概率为零。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "size at most b̄, such that S induces a connected subgraph of G."
+        },
+        {
+          "page": 10,
+          "quote": "there exists a connected odd cycle transversal of size b in G containing v₀."
+        },
+        {
+          "page": 11,
+          "quote": "a weight w such that T[r, b̄, w][([0], c)] = 1, and rejects otherwise."
+        }
+      ],
+      "importance": "修正只涉及最后一步。算法已经计算了各个大小的表，应在任一 b ≤ b̄ 的根表项满足接受条件时接受。对任一实际可行的大小 b 应用引理 17，就能得到定理所需的 1/2 概率保证，运行时间仍为 O∗(12ᵏ)。"
+    }
+  },
+  {
+    "code": "E23554142735194",
+    "paper": "B05-2025",
+    "title": "Queries with External Predicates.",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol328-icdt2025/LIPIcs.ICDT.2025.22/LIPIcs.ICDT.2025.22.pdf",
+    "pdf_sha256": "badf8a8c8e5bbcfa68ce002987dea7eff956216e393f5d25c77acbeda4962a80",
+    "left": {
+      "quote": "To this end we develop an effective rule system for deriving computability of queries with external predicates, which works by independently propagating effective safety and testability through the syntactic representation of queries.",
+      "interpretation": "第 3 页这句话准确指出，系统分别跟踪有效安全性和可测试性。第 20 页命题 15 证明，两者合起来恰好刻画一致可计算性。但“independently propagating”还暗示两类推导可以独立完成。",
+      "judgment": "建议将“独立传播”改为“分别跟踪，并在消去变量时结合使用”。第 9 页规则 21 要求：要推出投影可测试，除了原表达式可测试，还须证明给定保留列后，每个被消去列的候选值都能有效地限定在有限集合内。第 12 页的量词规则 48、49 同样引用被消去变量的有效安全性或其对偶性质。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Testability for external predicate (rule ⟨18⟩) is unconditional, because the trivial access pattern is always present."
+        },
+        {
+          "page": 12,
+          "quote": "Testability of quantified formulas requires some minimal safety of the eliminated variable."
+        },
+        {
+          "page": 20,
+          "quote": "is uniformly computable iff it is effectively safe and testable."
+        }
+      ],
+      "importance": "第 9 页给出了实际后果：若外部谓词 L 只允许检查给定的数对，系统就能判断每个 L(a, v)，却无法用统一算法判断是否存在这样的 v。任何有限次均为否的检查，都可能漏掉唯一使 L(a, v) 成立的值。这说明投影规则中的安全性前提直接关系到成员测试能否终止并给出正确答案。"
+    },
+    "right": {
+      "quote": "Based on these, a DBMS can immediately discard non-computable queries rather than letting the user wait for a timeout.",
+      "interpretation": "若数据库只执行规则能证明可计算的查询，它确实能在执行前挡住所有不可计算查询。但原句容易让用户以为，每次拒绝都证明了该查询不可计算。",
+      "judgment": "建议明确拒绝的依据。取第 9 页只允许成员测试的二元外部谓词 L。对 L 的任何解释，L − L 都可以直接返回空集。可是差集规则 〈10〉 只从左侧 L 继承有效安全性，而仅凭成员测试无法给 L 的任一列推出有限取值范围。因此，规则无法认证 L − L 这个写法，尽管它有一个对所有解释都正确的算法。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "the execution engine can guarantee to handle all derivably computable queries"
+        },
+        {
+          "page": 9,
+          "quote": "is not safe and hence not effectively safe."
+        },
+        {
+          "page": 10,
+          "quote": "it drops all information about the second argument."
+        },
+        {
+          "page": 10,
+          "quote": "it defines a decidable class of safe and computable queries."
+        }
+      ],
+      "importance": "这直接决定数据库能向用户报告什么。报告“当前规则无法证明该写法可计算”能准确说明拒绝原因，也给等价改写留下余地。报告“该查询不可计算”则会把一个恒为空的查询误诊为无解。"
+    }
+  },
+  {
+    "code": "E16161831021301",
+    "paper": "C03-2025",
+    "title": "PrivTru: A Privacy-by-Design Data Trustee Minimizing Information Leakage.",
+    "url": "https://arxiv.org/pdf/2506.06124",
+    "pdf_sha256": "cb00c426be091430655957f30ee2edf53c7e9864c61cd6efdc8d770c92fe7a65",
+    "left": {
+      "quote": "We analyze the information gain of the central data exchange in PrivTru and prove that it is minimal compared to all other relational data exchange implementations (Section 5).",
+      "interpretation": "即使把比较范围限于问题 1，这句话仍承诺：对同一查询，任何能在所有输入上给出正确结果的关系型实现，都不会比 PrivTru 向交换中心透露更少信息。",
+      "judgment": "论文自己的模型内就有反例。设查询从两张表各输出一列，筛选条件为 P ∧ (P ∨ Q)，其中 P、Q 分别检验两表的非输出列。该条件符合第 7 页定义 3，但逻辑上等价于 P。算法 1 第 14–19 行处理跨表子句 P ∨ Q 时，会让第二张表返回 Q 的真假。另一种合法实现只需在第一张表按 P 筛选，再将两表各自的输出列投影后连接，对所有输入都给出相同答案。设第二张表只有两个等概率的候选版本，各含一行，输出值相同，Q 的真假相反。按第 11 页式（2）和（3），PrivTru 使真实版本的后验概率升至 1，另一实现则保持在 1/2。这直接推翻了定理 2 的最优性不等式。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "every clause x in F is satisfiable and not a tautology"
+        },
+        {
+          "page": 9,
+          "quote": "βᵢ ← βᵢ ∪ {pₓ,ᵢ : ⋁₍¬₎γ∈Γᵢ ((¬)γ)};"
+        },
+        {
+          "page": 11,
+          "quote": "the truth-value in that entry must match the evaluation of that entry"
+        },
+        {
+          "page": 12,
+          "quote": "indicate, for each of its entries e, whether that entry sets x to true."
+        }
+      ],
+      "importance": "第 12 页证明的关键前提是，每个正确实现都必须逐行说明本表是否使跨表子句成立。反例中，第一张表按 P 筛选后，该子句已经成立，第二张表无需透露 Q。仅把引言的比较范围收窄到问题 1 仍无法挽救结论，算法或最优性定理本身需要修订。"
+    },
+    "right": {
+      "quote": "We analyze the information gain of the central data exchange in PrivTru and prove that it is minimal compared to all other relational data exchange implementations (Section 5).",
+      "interpretation": "按第 5 节的范围理解，这句话声称，对每个符合扩展范式的查询和每个允许的先验，算法 1 对各源表的泄露都不多于问题 1 中任何能精确回答同一查询的方案。",
+      "judgment": "这个最优性主张有模型内反例。设两张表为 T₁(K,A) 和 T₂(L,B)，查询输出 (K,L)，筛选条件为 (A=0) ∧ ((A=0) ∨ (B=0))。整个条件、每个子句和每个原子条件都可满足且非恒真，符合定义 3。但第一个子句成立时，第二个必然成立。算法 1 第 14–19 行仍要求第二个源为每行返回 B=0 的真假。一个同样精确的方案只需第一源返回 A=0 的行所含的 K，第二源返回 L，交换方取两者的笛卡尔积即可。设 T₂ 只有两个等概率候选 {(ℓ,0)} 和 {(ℓ,1)}。按式 (2) 和 (3)，算法返回的真假值使真实候选的后验概率升至 1，替代方案则保留 1/2。式 (1) 的散度因此分别为 0 和 log 2，与定理 2 要求的前者大于或等于后者直接矛盾。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "every clause x in F is satisfiable and not a tautology"
+        },
+        {
+          "page": 9,
+          "quote": "foreach x ∈ F do // x is a set representing a clause"
+        },
+        {
+          "page": 11,
+          "quote": "the truth-value in that entry must match the evaluation of that entry in T̃."
+        },
+        {
+          "page": 12,
+          "quote": "must indicate, for each of its entries e, whether that entry sets x to true."
+        }
+      ],
+      "importance": "第 12 页证明的关键推断是，精确回答整个查询就必须保留每个源对跨表子句的真假贡献。反例说明，一个子句可由另一个子句保证，因而这一步会把可省略的信息判为必需。作者应修正算法并重新证明最优性，或将引言中的保证收窄到能够证明的查询范围。"
+    }
+  },
+  {
+    "code": "E00519711864552",
+    "paper": "O03-2024",
+    "title": "TICAL: Trusted and Integrity-protected Compilation of AppLications.",
+    "url": "https://arxiv.org/pdf/2511.17070",
+    "pdf_sha256": "6d27f087da7dc8eb3f02fcb5c5d942829a38b07c1ba012643db064871bf2f99a",
+    "left": {
+      "quote": "Furthermore, using the embedded audit log, all code transformation and build steps will be recorded providing accountability to the entities in charge of development operations, hence, creating a trusted immutable audit log & version history comprising all file modifications and transformations over time.",
+      "interpretation": "这句话承诺，审计日志既能追溯每一次文件修改，也能据此查明构建过程中执行了哪些代码转换和构建步骤。",
+      "judgment": "两处“all”都超出了实现所支持的范围。GITFS 只对已启用的目录记录版本；在粗粒度模式下，两次提交之间对同一文件的多次写入可能只留下最后的状态。即使所有相关目录都启用细粒度模式，每次写入都有记录，论文也未说明如何据此识别每个构建步骤，尤其是只改变内存状态的代码转换。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "regions for which the GITFS storage provider has been enabled are transparently versioned."
+        },
+        {
+          "page": 5,
+          "quote": "a new history entry is created with every single write call"
+        },
+        {
+          "page": 5,
+          "quote": "while in coarse-grained mode only upon a clone, fork and sync."
+        },
+        {
+          "page": 8,
+          "quote": "TICAL provides auditing on file system level rather than network traffic/interaction level."
+        }
+      ],
+      "importance": "这决定了日志能支持何种问责。审查者可以核对已记录的文件版本，但要判断某个构建步骤是否执行，还需要把该步骤与可辨认的记录对应起来。建议将引言中的承诺限定为按配置粒度追溯受保护目录中的文件变更。"
+    },
+    "right": {
+      "quote": "Furthermore, using the embedded audit log, all code transformation and build steps will be recorded providing accountability to the entities in charge of development operations, hence, creating a trusted immutable audit log & version history comprising all file modifications and transformations over time.",
+      "interpretation": "引言承诺版本历史会保留构建过程中的每一次文件修改，前后文没有将这项承诺限定在细粒度模式。",
+      "judgment": "这项承诺超出了实现范围。版本记录只覆盖启用 GITFS 的目录。即使所有构建文件都在这些目录内，也只有细粒度模式为每次写调用创建历史条目。论文实际评测的粗粒度模式只在特定系统调用时提交，同一文件在两次提交之间可能经历多个版本。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "regions for which the GITFS storage provider has been enabled are transparently versioned."
+        },
+        {
+          "page": 5,
+          "quote": "In Fine-grained mode, a new history entry is created with every single write call"
+        },
+        {
+          "page": 6,
+          "quote": "this variant creates GIT commits only upon rare system calls"
+        }
+      ],
+      "importance": "若同一文件在两次提交之间先被改写、随后又被覆盖，审计者仅凭粗粒度提交历史就无法还原中间内容。建议在引言中写明记录范围和提交粒度，让读者能判断所选配置是否满足事后追溯要求。"
+    }
+  },
+  {
+    "code": "E21685071583973",
+    "paper": "O10-2023",
+    "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+    "url": "https://hal.science/hal-04052449/document",
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "left": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者称，试点教师和首次使用 MIXAP 的非试点教师在易用性、正向情绪体验和低认知负荷上都呈现显著的大效应。",
+      "judgment": "引言将易用性列为两组均有显著大效应的指标。第6.2节合并两组后，p = 0.009、r = 0.756 对应的指标是易学性。建议引言在引用这项结果时写明指标名称和分析人群。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "a large effect size for learnability (p = .009, r = .756)."
+        },
+        {
+          "page": 10,
+          "quote": "ease of use in hand (p = .049, r = .315)"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者称，试点教师和首次使用 MIXAP 的非试点教师在易用性、正向情绪体验和低认知负荷上都呈现显著的大效应。",
+      "judgment": "引言将易用性列为两组均有显著大效应的指标。第6.2节合并两组后，p = 0.009、r = 0.756 对应的指标是易用性。建议引言在引用这项结果时写明指标名称和分析人群。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "a large effect size for learnability (p = .009, r = .756)."
+        },
+        {
+          "page": 10,
+          "quote": "ease of use in hand (p = .049, r = .315)"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E23355071852299",
+    "paper": "O05-2024",
+    "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+    "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "left": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "结合后文按两个人的职业和国家筛选的例子，读者容易把一次命中理解为两人之间的一条关系，并据此比较各组的连接数。",
+      "judgment": "建议把这一解释限定于逐条返回二元关系的视图。引言已说明 Wikipedia 案例做法有别，其视图可以返回被引用的页面或含链接的句子。更关键的是，即使在 ULAN 案例内部，合并视图也把同一位教师名下所有学生之间的同门关系合为一次命中。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 14,
+          "quote": "here referenced entity pages are searched for"
+        },
+        {
+          "page": 14,
+          "quote": "The Sentences perspective is used for searching the sentences in which reference links occur"
+        }
+      ],
+      "importance": "一位教师有三名学生时，共有三对同门，合并视图只计一次。按职业或国家比较前，须说明每个命中代表什么，否则教师组数的差异可能被误读为人际连接数的差异。"
+    },
+    "right": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "引言用两个人的职业和原籍举例。按这个例子，一次命中代表两人之间的一条关联，再按双方属性汇总命中数。这个解释适用于逐条检索人物关系的视图。",
+      "judgment": "建议限定这句话的适用范围。各案例都以发现关联为目标，但一次命中代表什么，取决于关系模型和检索视图。ULAN 的合并模型把同一位教师名下的多对同学合为一条记录；Wikipedia 案例还可以直接检索被引用的实体页面或含链接的句子。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 14,
+          "quote": "here referenced entity pages are searched for"
+        },
+        {
+          "page": 14,
+          "quote": "The Sentences perspective is used for searching the sentences in which reference links occur"
+        }
+      ],
+      "importance": "同一位教师教过的学生越多，可组成的同学对就越多，而合并视图中这位教师仍只对应一条记录。比较群体的连接数量之前，需要说明分面命中数究竟按同学对还是按教师分组计数，否则同一批资料会支持两种不同的数量解读。"
+    }
+  },
+  {
+    "code": "E00406756171232",
+    "paper": "O07-2023",
+    "title": "Of Mice and Pose: 2D Mouse Pose Estimation from Unlabelled Data and Synthetic Prior.",
+    "url": "https://arxiv.org/pdf/2307.13361",
+    "pdf_sha256": "f6400a22ac92745b8a3e02ceedc09ea3e9f7ff1f59fbcfd0fce94e2c7f4ce5c1",
+    "left": {
+      "quote": "This demonstrates the viability of our approach to be rapidly deployed to different domains without the burden of annotating data.",
+      "interpretation": "第 2 页这句话承接马匹示例。作者认为，省去对真实训练图像的人工姿态标注，使这套方法有望快速用于其他动物。",
+      "judgment": "实验支持免标注训练和有限的跨物种迁移。作者用约 3 万张马图像和 1 万个合成二维姿态训练了马模型，又用同一模型在训练时未见的斑马图像上展示了姿态预测。这些结果是定性的。论文未报告从准备马匹数据到模型可用的耗时，因此“快速部署”仍是待验证的判断。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "approximately 30k horse images and a prior of 10k synthetic 2D poses."
+        },
+        {
+          "page": 11,
+          "quote": "we use the same trained model for all the cases"
+        },
+        {
+          "page": 11,
+          "quote": "on the zebras, although the training set does not contain images of these animals."
+        },
+        {
+          "page": 12,
+          "quote": "We demonstrate the latter qualitatively using a dataset of horse images."
+        }
+      ],
+      "importance": "建议引言明确写出马模型直接用于斑马的结果，并将快速部署保留为研究目标。这样，读者既能看到跨物种迁移的实际例子，也能在评估新项目的工期时计入收集图像、准备合成姿态和训练模型的时间。"
+    },
+    "right": {
+      "quote": "This demonstrates the viability of our approach to be rapidly deployed to different domains without the burden of annotating data.",
+      "interpretation": "引言第2页从马匹的姿态预测结果推断，这套方法可以在新的动物物种上快速部署，并省去对训练图像的人工姿态标注。",
+      "judgment": "免标注训练和跨物种适用性都有实验依据。作者用约3万张马图像和1万个合成二维姿态训练了马模型，同一模型还在训练时未见的斑马图像上给出了定性预测。论文没有报告从准备数据到获得可用模型的耗时，因此“快速部署”仍是待验证的判断。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "approximately 30k horse images and a prior of 10k synthetic 2D poses."
+        },
+        {
+          "page": 11,
+          "quote": "on the zebras, although the training set does not contain images of these animals."
+        },
+        {
+          "page": 12,
+          "quote": "We demonstrate the latter qualitatively using a dataset of horse images."
+        }
+      ],
+      "importance": "读者决定是否将方法用于新物种时，既要考虑能省去多少标注，也要估算准备合成姿态和训练模型的时间。建议保留马匹和斑马的具体结果，把快速部署写成目标，或补报端到端耗时。"
+    }
+  },
+  {
+    "code": "E14821740571274",
+    "paper": "A04-2025",
+    "title": "Task-Based Tensor Computations on Modern GPUs.",
+    "url": "https://arxiv.org/pdf/2504.07004",
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "left": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。图 13b 中，Batched-GEMM 的批量固定为 L=4，横轴的 4096、6144 和 8192 表示每次矩阵乘法的维度 M=N=K。建议引用该分图时写清批量和矩阵维度，方便读者辨认各组结果。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者用 H100 上测得的 0.99–2.18 倍吞吐量概括 Cypress 相对 Triton 的表现，并将优势归因于异步执行和映射控制。",
+      "judgment": "建议第 3 页在报告 Cypress 相对 Triton 的吞吐量区间时引用图 13。图 13b 中，规模为 4096 的 Batched-GEMM 上两者基本持平，图 13d 中 GEMM+Reduction 的吞吐量比则达到 2.02–2.18 倍。建议把“outperform”限定在 Cypress 实测领先的内核和规模上。这样读者可以把引言中的比较对应到具体的测试条件。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 18,
+          "quote": "achieving a 2.02-2.18x speedup over Triton (Figure 13d)."
+        },
+        {
+          "page": 18,
+          "quote": "independent GEMMs are performed in a single pass, shown in Figure 13b."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E18311576990479",
+    "paper": "C04-2025",
+    "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+    "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "left": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "结合后一句，作者已为心脏模型加入心电图（ECG）生成功能，计划用佩戴者的实测 ECG 闭环调参。这里的“确保正确性”是设计目标，个体校准仍属后续工作。",
+      "judgment": "“确保正确性”的范围过宽。作者将时间轴归一化后比较波形，模拟与步行时的单导联实测 ECG 都可辨认出 P 波、QRS 波群和 T 波。但模拟心率约为 58 次/分，实测为 86.8 次/分；PR 间期也分别约为 149 和 169 毫秒。这说明模型能生成可辨认的心电波形，而波形相似本身不足以确认模型复现了该个体的心脏传导时序。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "such that the generated ECGs more closely resemble those from the wearable data."
+        },
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        },
+        {
+          "page": 11,
+          "quote": "(roughly 58 bpm, RR interval about (1030 ± 7) ms)"
+        },
+        {
+          "page": 11,
+          "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms)"
+        }
+      ],
+      "importance": "建议将这一步的目的写为“用实测 ECG 检验并校准模型输出”。这样既保留了本文已展示的贡献，也明确了个体化验证还需回答的问题：校准后的模型能否在未参与调参的记录中复现同一人的心率和传导间期。"
+    },
+    "right": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "第 3 页的下一句把闭环校准列为后续计划，目标是让模拟心电图更接近佩戴者的记录。这里需要审查的是，这种吻合能在多大程度上验证个体模型。",
+      "judgment": "“ensure the correctness”超出了这项比较能支持的范围。时间尺度归一化后，模拟与步行时实测的单导联心电图呈现相似的 P–QRS–T 波形。两者的 PR 间期在生理上均合理（模拟 149 ms，实测 169 ms），但 RR 间期相差约 339 ms（1030 ms 对 691 ms）。这说明模型能生成可辨认的心电波形，而个体节律的匹配仍待校准。即使调参后波形更接近，同一条用于调参的记录也不足以独立验证个体传导参数。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "the generated ECGs more closely resemble those from the wearable data."
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "roughly 58 bpm, RR interval about (1030 ± 7) ms"
+        },
+        {
+          "page": 11,
+          "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms)"
+        },
+        {
+          "page": 11,
+          "quote": "The next phase of this work will involve parameter optimization algorithms"
+        }
+      ],
+      "importance": "建议把生成 ECG 的作用写为“为个体校准提供可与实测记录比较的输出”。这样既保留了本文的实证贡献，也明确了预测某位患者的起搏反应仍需独立验证。"
+    }
+  },
+  {
+    "code": "E23800296587700",
+    "paper": "C03-2024",
+    "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+    "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "left": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。对手可以逐个决定是否交付输出。即使一名诚实验证者收到自己的正确输出，另一名诚实验证者仍可能只收到中止通知。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。交付输出时，第 i 名诚实验证者收到的是电路输出向量的第 i 个分量 yᵢ。这个下标标明了该分量的接收者。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E09355565093193",
+    "paper": "B09-2025",
+    "title": "Practical Datasets for Analyzing LLM Corpora Derived from Common Crawl.",
+    "url": "https://ojs.aaai.org/index.php/ICWSM/article/download/35948/38102",
+    "pdf_sha256": "3f7996574bddf9caf9ab228fb9e4a69b6221f187f5a0ec08d3934573da7e4740",
+    "left": {
+      "quote": "These snapshots overlap with the data collection window leveraged by a number of popular LLM training datasets derived from Common Crawl, thus allowing researchers to directly analyze how filtering decisions affect dataset compositions.",
+      "interpretation": "作者把抓取时间窗重叠作为直接分析过滤影响的依据。结合后文的 C4 案例，这句话最有依据的含义是：来源快照明确时，可以比较整个筛选流程前后各域名所占的份额。",
+      "judgment": "建议把“时间窗重叠”收紧为“与实际来源快照匹配”。英文 C4 来自单一快照，nytimes.com 的记录占比从源快照的 0.02% 升至 C4 的 0.05%，直接比较在这里成立。要进一步比较《纽约时报》各栏目的占比，作者还查询了该快照的原始 URL 索引。即使来源完全匹配，仅凭筛选前后的差异也无法区分各条过滤规则的作用。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "which typically combine and filter content from multiple crawls."
+        },
+        {
+          "page": 6,
+          "quote": "Common Crawl summary statistics are at the domain (host name) level"
+        },
+        {
+          "page": 5,
+          "quote": "snapshot, this share grows to 0.05% in C4 (170,000 records)."
+        },
+        {
+          "page": 5,
+          "quote": "By querying the index of this Common Crawl snapshot, we can also retrieve the underlying nytimes.com URLs."
+        }
+      ],
+      "importance": "对混合多个快照的语料，哪些快照被纳入、各占多少，本身就会改变域名占比。明确基线条件，读者才能用这套资源衡量来源分布的变化，并判断何时还需要逐步过滤记录或对照实验来解释原因。"
+    },
+    "right": {
+      "quote": "These snapshots overlap with the data collection window leveraged by a number of popular LLM training datasets derived from Common Crawl, thus allowing researchers to directly analyze how filtering decisions affect dataset compositions.",
+      "interpretation": "结合前后的域名统计、训练语料 URL 和 C4 案例，这句话最合理的含义是衡量整套处理流程前后，各来源所占份额的净变化。",
+      "judgment": "C4 案例支持这一用途。与其来源快照相比，nytimes.com 的记录由约 64 万条降至 17 万条，占比却从 0.02% 升至 0.05%。原句需要收窄的是基线条件：对于混合多个快照的语料，仅凭采集时间重叠，还需确认实际使用了哪些快照、各占多少，才能把构成差异解释为处理前后的变化。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "which typically combine and filter content from multiple crawls."
+        },
+        {
+          "page": 4,
+          "quote": "we aggregate records at the domain level, computing the total number of pages included from each source domain."
+        },
+        {
+          "page": 5,
+          "quote": "this share grows to 0.05% in C4 (170,000 records)."
+        },
+        {
+          "page": 5,
+          "quote": "By querying the index of this Common Crawl snapshot, we can also retrieve the underlying nytimes.com URLs."
+        }
+      ],
+      "importance": "这一区分决定了读者能用发布的数据回答什么问题。匹配来源快照后，域名计数足以衡量网站占比的变化。要比较《纽约时报》内部各栏目，作者还查询了原始快照的 URL 索引。要进一步判断哪条过滤规则造成了栏目差异，则需要能区分各处理步骤的证据。"
+    }
+  },
+  {
+    "code": "E13839237595322",
+    "paper": "O09-2025",
+    "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+    "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "left": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。第10页的试点反馈未报告学生能否更准确地解释字节码执行，建议将理解上的收益表述为有待验证的预期。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。建议将理解上的改善写为尚待检验的预期，因为第10页的试点反馈没有说明学生对字节码执行的解释是否更准确。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E22820711059533",
+    "paper": "B05-2024",
+    "title": "Normalizing Self-Supervised Learning for Provably Reliable Change Point Detection.",
+    "url": "https://arxiv.org/pdf/2410.13637",
+    "pdf_sha256": "d90a69bc4dba58e016d8bebc56c8b49eb04b3f79f13b6f795ade5c6b4fcd334a",
+    "left": {
+      "quote": "A proof that the usage of Spectral Normalization (SN) for neural networks ensures that changes in the raw data are preserved in the representation space, maintaining the test power for standard change point detection methods.",
+      "interpretation": "这句话把功效保持归因于谱归一化本身。读者会据此预期，在相同误报率下，转到表示空间后仍能以相同概率检出原始数据中的变化。",
+      "judgment": "即使限于文中讨论的高斯均值变化，这一保证也不成立。网络先做仿射映射，再经过可逆的残差映射 h。第 4 页的命题只要求 h 可逆，第 9 页式（14）却用到了 A⁻¹。取同协方差的两个二维高斯分布，让均值只在第二个坐标上变化，而 A 只保留第一个坐标。这样的 A 满足谱范数上界，投影后的两个分布却完全相同。此时表示空间中任何检验的功效都等于其实际误报率，原始数据的似然比检验则能取得更高功效。MMD 定理声称的也只是漏检率具有相同的渐近阶；第 10 页式（23）直接约束的是经验 MMD 偏离总体 MMD 的概率，推不出有限样本功效相等。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "where g(X) = AX + B, and h(X) is a composition of L residual blocks"
+        },
+        {
+          "page": 4,
+          "quote": "it is sufficient for its component h(X) to be invertible."
+        },
+        {
+          "page": 9,
+          "quote": "This implies that the linear transformation preserves the likelihood-ratio of the intervals."
+        },
+        {
+          "page": 10,
+          "quote": "The equation (23) shows that the type II error converges to zero"
+        }
+      ],
+      "importance": "论文明确把降维列为学习表示的目标，而降维恰好可能删掉唯一发生变化的方向。建议把似然比检验的保证限定于完整映射可逆、或能证明表示保留该似然比的情形，并将 MMD 的渐近结论单独表述。"
+    },
+    "right": {
+      "quote": "A proof that the usage of Spectral Normalization (SN) for neural networks ensures that changes in the raw data are preserved in the representation space, maintaining the test power for standard change point detection methods.",
+      "interpretation": "第 1 页把功效保持列为理论贡献，主张采用谱归一化后，原始数据中可检测的变化在表示空间中仍可用相同的功效检出。",
+      "judgment": "这一保证过强。第 3 页将编码器写成 G=h∘g，其中 g(X)=AX+B。第 4 页称 h 可逆就足以保留似然比，但第 9 页式（14）还用到了 A⁻¹。以附录讨论的高斯模型为例，若变化前后协方差相同、只有第二个坐标的均值改变，而 A 只保留第一个坐标，则两组表示的分布完全相同。即使 h 可逆，表示空间中的检出概率也只能等于误报概率，而原始数据的似然比检验可以区分两组。谱归一化限制权重的最大伸缩幅度，无法排除这种投影。MMD 定理给出的也是第二类错误趋零的速率，不能由此推出固定样本量下功效相等。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "where g(X) = AX + B, and h(X) is a composition of L residual blocks:"
+        },
+        {
+          "page": 4,
+          "quote": "it is sufficient for its component h(X) to be invertible."
+        },
+        {
+          "page": 9,
+          "quote": "This implies that the linear transformation preserves the likelihood-ratio of the intervals."
+        },
+        {
+          "page": 10,
+          "quote": "the type II error convergence rate in the space of embeddings is the same"
+        }
+      ],
+      "importance": "论文把降维列为学习表示的目的，而降维恰好可能丢掉发生变化的方向。建议将似然比的功效保证限定在完整编码器可逆，或能证明表示保留了该检验似然比的情形，并将 MMD 的贡献单独表述为渐近速率结论。"
+    }
+  },
+  {
+    "code": "E22839272116384",
+    "paper": "A08-2024",
+    "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+    "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "left": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者称 MAIL 的准确率高于多种先进基线，推理速度约为基线的 2–4 倍。",
+      "judgment": "引言给出了约 2–4 倍的速度范围。按表 7 的单题推理时间，用时为 MAIL 的 4.00 倍的基线是 REVIVE。建议在引言中注明这一上限对应的比较对象。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者称 MAIL 的准确率高于多种先进基线，推理速度约为基线的 2–4 倍。",
+      "judgment": "引言给出了约 2–4 倍的速度范围。按表 7 的单题推理时间，用时为 MAIL 的 4.00 倍的基线是 KAT。建议在引言中注明这一上限对应的比较对象。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E09191488302428",
+    "paper": "B06-2023",
+    "title": "On Higher Dimensional Point Sets in General Position.",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol258-socg2023/LIPIcs.SoCG.2023.59/LIPIcs.SoCG.2023.59.pdf",
+    "pdf_sha256": "3b469b0d87f759cbee3008c4168d0970fc55697aea4c10fe23c1c947c59f0e97",
+    "left": {
+      "quote": "For fixed d and k, as n → ∞, we have \\(a(d,k,n) \\leq O\\!\\left(n^{\\frac{d}{2\\lfloor(k+2)/4\\rfloor}\\left(1-\\frac{1}{2\\lfloor(k+2)/4\\rfloor d+1}\\right)}\\right)\\).",
+      "interpretation": "定理 2 只要求 d 和 k 固定，按字面也包括引言明确讨论的 k = 1。前一句的模 4 条件说明新上界何时优于 Lefmann 的上界，并未限定定理的适用范围。",
+      "judgment": "定理 2 漏写了 k ≥ 2。当 k = 1 时，⌊(k+2)/4⌋ = 0，所列指数的第一项出现除零。第 9 页从定理 11 推出同一公式时，明确写出了 k ≥ 2。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "When k = 1, this is the famous no-three-in-line problem"
+        },
+        {
+          "page": 2,
+          "quote": "Our next result improves this upper bound when k + 2 is congruent to 0 or 1 mod 4."
+        },
+        {
+          "page": 9,
+          "quote": "this implies that for all k ≥ 2, we have"
+        }
+      ],
+      "importance": "建议在定理 2 和摘要的对应陈述中都补上 k ≥ 2，以免读者把公式用于经典的无三点共线问题。"
+    },
+    "right": {
+      "quote": "Theorem 2. For fixed d and k, as n → ∞, we have \\(a(d,k,n)\\leq O\\!\\left(n^{\\frac{d}{2\\lfloor(k+2)/4\\rfloor}\\left(1-\\frac{1}{2\\lfloor(k+2)/4\\rfloor d+1}\\right)}\\right)\\).",
+      "interpretation": "定理 2 只要求 d 和 k 固定，按字面包括引言刚讨论过的 k = 1。定理前一句的模 4 条件说明何时能改进 Lefmann 的上界，并未限定公式的适用范围。",
+      "judgment": "定理 2 漏写了 k ≥ 2。当 k = 1 时，⌊(k+2)/4⌋ = 0，指数中的分母 2⌊(k+2)/4⌋ 为零，所列上界没有定义。第 9 页推导同一公式时明确写出了 k ≥ 2。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "When k = 1, this is the famous no-three-in-line problem"
+        },
+        {
+          "page": 9,
+          "quote": "this implies that for all k ≥ 2, we have"
+        }
+      ],
+      "importance": "建议在定理 2 和摘要中都补上 k ≥ 2，使读者能准确引用这个上界，并看清经典的无三点共线问题属于公式范围之外的情形。"
+    }
+  },
+  {
+    "code": "E07019858040044",
+    "paper": "B04-2025",
+    "title": "A Taxonomy of Inefficiencies in LLM-Generated Python Code.",
+    "url": "https://arxiv.org/pdf/2503.06327",
+    "pdf_sha256": "dbca4dbc1a00aa3c81d32dc408ec2263aacb573e01bf26708a6e79649f5fecb5",
+    "left": {
+      "quote": "General Logic and Performance inefficiencies are the most frequent and often co-occurring with Maintainability, and Readability inefficiencies.",
+      "interpretation": "第 2 页这句话以逻辑和性能问题为主语，容易让读者理解为：出现这两类问题时，也经常能发现可维护性或可读性问题。",
+      "judgment": "频率排名成立，逻辑和性能问题分别占样本的 68.5% 和 34.15%。但图 3 按行计算比例。在有可读性问题的片段中，74% 有逻辑问题，48% 有性能问题；反过来，在有逻辑问题或有性能问题的片段中，分别只有 5% 和 7% 有可读性问题。可维护性也有同样的方向差异：以可维护性问题为分母，两项比例为 58% 和 46%；反向为 18% 和 29%。建议保留频率排名，并明确“经常共现”指的是从可读性或可维护性问题出发观察到的比例。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "General Logic emerges as the most frequent category across all models (68.5% of samples)."
+        },
+        {
+          "page": 6,
+          "quote": "Performance inefficiencies ranked second (34.15%), with CodeLlama exhibiting the highest frequency within this category."
+        },
+        {
+          "page": 7,
+          "quote": "normalized row-wise by the total occurrences of the corresponding category."
+        },
+        {
+          "page": 7,
+          "quote": "Fig. 3. Normalized Category Co-occurrence"
+        }
+      ],
+      "importance": "分母改变了审查代码时的预期。逻辑问题本身就覆盖 68.5% 的样本，在有可读性问题的片段中占 74%。如果从逻辑问题出发排查可读性，用 74% 估计发现率，就会把图中约 5% 的实际比例大幅高估。"
+    },
+    "right": {
+      "quote": "The surveyed participants largely validated the relevance and prevalence of identified inefficiencies, confirming that it is aligned with real-world inefficiencies in LLM-generated code regardless of the model used.",
+      "interpretation": "第2页这句话把两个问题放在了一起：分类能否涵盖使用者实际遇到的问题，以及这些问题在不同模型生成的代码中有多常见。",
+      "judgment": "受访者在看到分类前就主动提到了多类问题，这支持分类具有实践意义。跨模型的发生率则超出了问卷的验证范围。以 Wrong Logic 为例，它在三个模型的基准样本中分别占 9.76%、39.63% 和 57.93%，合计是最常见的子类。问卷只给出一个总体频率评分（2.22/5），作者也将评分偏低与受访者多用专有模型联系起来。这个汇总评分无法验证任一模型在实际使用中的发生率。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "rated on a 5-point Likert scale: (i) how frequently they encountered the inefficiency reported"
+        },
+        {
+          "page": 7,
+          "quote": "TABLE I\nWrong Logic 9.76 39.63 57.93 35.77 2.22 3.64"
+        },
+        {
+          "page": 9,
+          "quote": "participants mostly use proprietary models, with 98% relying on at least one such model."
+        },
+        {
+          "page": 9,
+          "quote": "Many of these inefficiencies were already mentioned by participants before they were introduced to our taxonomy"
+        }
+      ],
+      "importance": "建议保留问卷对分类实践意义的支持，把发生率明确限定于三个模型的 HumanEval+ 样本。这样，读者可以用分类识别其他模型中的同类问题，同时避免直接沿用样本频率来安排检查优先级。"
+    }
+  },
+  {
+    "code": "E14602849217515",
+    "paper": "O10-2023",
+    "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+    "url": "https://hal.science/hal-04052449/document",
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "left": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "第3页这句话把三项结果都归于试点教师和首次使用 MIXAP 的非试点教师，声称每一组的易用性也都呈现显著的大效应。",
+      "judgment": "引言夸大了易用性。第9页的 H2 以五点量表的中点 3 为基准，第10页实际报告的检验以百分制的 68 分为基准。按后者，试点组（r = 0.318，p = 0.288）和非试点组（r = 0.314，p = 0.104）的易用性效应均属中等，均未达显著。合并两组后，易用性达到显著（p = 0.049），效应仍为中等（r = 0.315）。合并分析中达到大效应的是易学性（r = 0.756）。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "The ease of use of MIXAP will be higher than the median value (Likert = 3)."
+        },
+        {
+          "page": 10,
+          "quote": "teachers’ scores were significantly higher than 68 points"
+        },
+        {
+          "page": 10,
+          "quote": "groups: P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "a medium effect size for ease of use in hand (p = .049, r = .315)"
+        },
+        {
+          "page": 10,
+          "quote": "a large effect size for learnability (p = .009, r = .756)."
+        },
+        {
+          "page": 11,
+          "quote": "the difference in emotional experience was significant with a large effect size"
+        },
+        {
+          "page": 11,
+          "quote": "the cognitive load was significantly lower than the median value of 3 with a large effect size"
+        }
+      ],
+      "importance": "首次使用者能否轻松制作 AR 活动，直接关系到这项工具面向更多教师的价值。引言应将两组均有显著大效应的结论限定于正向情绪体验和低认知负荷，并单独报告易用性的合并与分组结果。"
+    },
+    "right": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "第3页这句话声称，参与设计的试点教师和首次使用 MIXAP 的非试点教师，在易用性、情绪体验和低认知负荷三项指标上，各自都表现出显著的大效应。",
+      "judgment": "引言夸大了易用性的结果。相对文中采用的68分基准，两组的易用性效应均为中等，且均未达显著：试点组 r = 0.318，p = 0.288；非试点组 r = 0.314，p = 0.104。合并两组后，易用性达到显著，但效应仍为中等（r = 0.315，p = 0.049）。合并分析中达到大效应的是易学性。第11页则支持另外两项结论：两组均报告了显著的正向情绪体验和较低的认知负荷，效应量均大。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "The difference in ease of use was not significant with a mean effect size for both groups:"
+        },
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "a medium effect size for ease of use in hand (p = .049, r = .315)"
+        },
+        {
+          "page": 11,
+          "quote": "the difference in emotional experience was significant with a large effect size for the pilot (P)"
+        },
+        {
+          "page": 11,
+          "quote": "the cognitive load was significantly lower than the median value of 3 with a large effect size"
+        }
+      ],
+      "importance": "首次使用者是否觉得工具容易操作，直接关系到向更多教师推广 MIXAP 的依据。引言应保留两组关于情绪体验和认知负荷的大效应结论，并单独报告易用性，以免读者误以为首次使用者的易用性评分也显著高于基准且效应很大。"
+    }
+  },
+  {
+    "code": "E30262808089505",
+    "paper": "C03-2024",
+    "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+    "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "left": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。每名诚实验证者是否收到输出，都可由对手分别决定。一名诚实验证者拿到自己的正确结果时，另一名仍可能仅获中止通知。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。对手可以逐个决定是否交付输出。即使一名诚实验证者收到自己的正确输出，另一名诚实验证者仍可能只收到中止通知。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E06003165868020",
+    "paper": "A08-2024",
+    "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+    "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "left": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，说明表 10 的 61.77% 属于 InstructBLIP 版，表 7 的每题 0.661 秒属于 MiniGPT-4 版，文中未报告 InstructBLIP 版的单题用时，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，说明表 10 的 61.77% 属于 InstructBLIP 版，表 7 的每题 0.661 秒属于 MiniGPT-4 版，文中未报告 InstructBLIP 版的单题用时，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E31363599917997",
+    "paper": "C04-2025",
+    "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+    "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "left": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者为心脏模型加入了 ECG 生成功能，计划用佩戴者的实测 ECG 闭环调参，使模型输出更接近个人记录。",
+      "judgment": "第 4.1 节将模型输出与步行时记录的 ECG 作了比较，其中模拟心率高于实测心率。建议引言在说明如何检验模型输出时，将心率是否吻合与波形是否相似分开表述。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 11,
+          "quote": "the simulation exhibits a more bradycardic rhythm (roughly 58 bpm,"
+        },
+        {
+          "page": 11,
+          "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms)"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者为心脏模型加入了 ECG 生成功能，计划用佩戴者的实测 ECG 闭环调参，使模型输出更接近个人记录。",
+      "judgment": "第 4.1 节将模型输出与步行时记录的 ECG 作了比较，其中模拟心率低于实测心率。建议引言在说明如何检验模型输出时，将心率是否吻合与波形是否相似分开表述。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 11,
+          "quote": "the simulation exhibits a more bradycardic rhythm (roughly 58 bpm,"
+        },
+        {
+          "page": 11,
+          "quote": "the ambulatory experimental ECG (86.8 bpm, RR interval about (691 ± 14) ms)"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E13365199560154",
+    "paper": "A08-2024",
+    "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+    "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "left": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "原句称 MAIL 比多种基线更准，同时推理快约 2–4 倍。“a variety of”限定了比较范围，但没有交代速度对应哪个模型配置，也没有说明从哪一步开始计时。",
+      "judgment": "两项优势在部分比较中确实同时成立。MiniGPT-4 版 MAIL 在 OK-VQA 上的准确率为 56.69%，高于表 3 所列基线。表 7 中它每题用时 0.661 秒，PICa、KAT 和 REVIVE 的用时分别是它的 2.34、1.95 和 4.00 倍。比较范围扩大后，Prophet 的 61.1% 高于这个版本；换用 InstructBLIP 后，MAIL 以 61.77% 超过 Prophet，但论文未报告该版本的用时。另据第 6 页，图像描述会预先保存，计时是否包含新图像的描述生成和建图成本并不清楚。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "The generated caption is stored for further multimodal learning."
+        },
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": "建议在引言中把约 2–4 倍的加速明确归于 MiniGPT-4 版与三个已计时基线的单题比较，并说明计时起点。这样读者才能判断，面对一张新图像时，能否同时获得 61.77% 的准确率和 0.661 秒的响应时间。"
+    },
+    "right": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "紧接前一句提到的两个基准，这句话容易让读者以为，同一版本的 MAIL 在取得更高准确率时，也比相应的对照方法快约 2–4 倍。",
+      "judgment": "准确率优势有数据支持。表 3 和表 4 中，MAIL 在 OK-VQA 和 FVQA 上分别达到 56.69% 和 73.95%，均高于各表所列基线。速度结论的范围更窄。表 7 中，约 7.13B 参数的 MAIL 单题耗时 0.661 秒，PICa、KAT 和 REVIVE 的耗时分别为其 2.34、1.95 和 4.00 倍。FVQA 没有对应测速；表 10 中达到 61.77% 的 InstructBLIP 版本也没有对应测速。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 4: Performance comparison on FVQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 6,
+          "quote": "The generated caption is stored for further multimodal learning."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": "论文说明图像描述会预先保存，但未交代表 7 的计时是否包含为新图像生成描述和构图的时间。建议保留两个基准的准确率结论，把约 2–4 倍的加速明确限定到表 7 的配置、三种对照和单题计时范围。这样读者才能判断首次提交一张新图时是否也能获得同样的加速。"
+    }
+  },
+  {
+    "code": "E13148962435992",
+    "paper": "O07-2024",
+    "title": "Efficient Adaptive Multiresolution Aggregations of Spatio-temporal Ensembles.",
+    "url": "https://diglib.eg.org/server/api/core/bitstreams/c70c23ef-bded-448e-b3ff-5bccc6173c15/content",
+    "pdf_sha256": "367087e560014bcbe51350d9a05626e2f290c274b843378ec05bca942a5c96e1",
+    "left": {
+      "quote": "We present an efficient scheme that allows for quickly switching between different levels of resolution and adaptively refining/coarsening the level of resolution in chosen dimensions.",
+      "interpretation": "第 1 页这句话包含两个主张：用户可以单独调整所选维度的分辨率，也可以很快看到切换后的目标视图。后者涉及从当前视图到目标视图的等待时间。",
+      "judgment": "按维度调整分辨率有方法依据，但“快速”需要限定。第 6 页说明，渐进重建能让用户先看到粗略结果，完成目标视图却可能比直接重建略慢。图 10 按目标分辨率报告重建时间，包含磁盘读取和解压，未按起始视图报告切换延迟。第 10 页还指出，跨阶段取数时，合并多个数据块会显著增加开销。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "slightly increases the total time required to reach the desired level of detail"
+        },
+        {
+          "page": 6,
+          "quote": "it benefits from a reduced interaction latency."
+        },
+        {
+          "page": 9,
+          "quote": "Figure 10: Mean computation time for the reconstruction of the d₁ dataset using the MMA approach"
+        },
+        {
+          "page": 10,
+          "quote": "as it would necessitate the merging of multiple blocks."
+        }
+      ],
+      "importance": "探索数据时，用户可以根据粗略视图决定是否继续细化，这正是提前反馈的价值。建议引言明确这一收益；若要保留对切换速度的主张，应给出代表性起止视图之间的实测延迟，尤其是需要跨阶段合并数据块的切换。"
+    },
+    "right": {
+      "quote": "Afterwards, we introduce MA to compute error-free means at all levels of detail (see Section 5.1).",
+      "interpretation": "紧接着的定义给出了比较标准：在每个细节层级，重建出的均值应与对该层级所覆盖的原始样本直接求得的算术平均值一致。",
+      "judgment": "按这一定义，MA 的贡献成立。即使边界块较短，MA 也按每块实际覆盖的样本数合并均值，因此在精确算术下，每个原始样本的权重相同。第 9 页检验的是采用 MA 的多阶段实现 MMA：在重采样后的 d₁ 上，任意精度测试未观察到汇总误差；使用单精度浮点数重建 d₁ 时，作者报告的最大数值误差为 2.4 × 10⁻⁵。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "agrees with the direct computation of the summarization."
+        },
+        {
+          "page": 5,
+          "quote": "each element contributes proportionally to the size of the chunk it was derived from."
+        },
+        {
+          "page": 8,
+          "quote": "filled with zeros at the end up to the next power of two."
+        },
+        {
+          "page": 9,
+          "quote": "the reconstructions with our MMA approach are free of summarization errors."
+        },
+        {
+          "page": 9,
+          "quote": "a maximum numerical error of 2.4 · 10⁻⁵ when reconstructing the d₁ dataset with the float datatype."
+        }
+      ],
+      "importance": "建议在引言中点明这项保证最有价值的情形：当维度长度不是二的幂时，MA 仍能保留原始样本的均值。文中 FWT 基线把补入的零也计入平均，改变了边界块的均值；MMA 实测的微小浮点误差则来自有限数值精度。区分这两种误差，读者才能准确判断各层级的可视化数值代表什么。"
+    }
+  },
+  {
+    "code": "E06437248222225",
+    "paper": "B03-2024",
+    "title": "Extending C2 Traffic Detection Methodologies: From TLS 1.2 to TLS 1.3-enabled Malware.",
+    "url": "https://repositorio.inesctec.pt/server/api/core/bitstreams/d4d2130a-3bba-4a0a-94d6-510422c80c27/content",
+    "pdf_sha256": "e07452f68393f7775718c0316b20bbe40952de933391683458bf9190a762cd3c",
+    "left": {
+      "quote": "In this dataset, C-Cert (resp. C-Behav) identified 99.13% (resp. 96.35%) of all TLS 1.3 flows as benign.",
+      "interpretation": "第 2 页的“of all TLS 1.3 flows”明确以校园网采集到的全部 TLS 1.3 流为分母。紧接着的一句也承认，数据缺少标签，只能报告模型把多少流判为良性，无法核实这些判断有多少正确。",
+      "judgment": "引言写错了分母。校园网共有 5,769,412 条 TLS 1.3 流。C-Cert 只对成功推断证书大小的约 320 万条流进行了分类，99.13% 是其中判为良性的比例。C-Behav 先排除了约 8,800 条没有应用数据记录的流，又排除了约 25.8 万条提取后没有应用数据的流，96.35% 适用于剩余流。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Specifically, 4,337,589 correspond to TLS 1.2 flows, and 5,769,412 relate to TLS 1.3."
+        },
+        {
+          "page": 11,
+          "quote": "we were able to obtain certificate sizes for 3.2M flows"
+        },
+        {
+          "page": 11,
+          "quote": "The inferred sizes were given to C-Cert (DTC/RF), resulting in TNRs of 99.07%/99.13% respectively."
+        },
+        {
+          "page": 11,
+          "quote": "8.8K TLS 1.3 flows were discarded for having no application data records."
+        },
+        {
+          "page": 11,
+          "quote": "258K TLS 1.3 flows were also discarded for having no application data after applying behavior extraction."
+        }
+      ],
+      "importance": "按文中计数估算，以全部 TLS 1.3 流为分母，C-Cert 实际判为良性的约占 55%，C-Behav 约占 92%。建议引言分别报告各方法覆盖了多少流，以及在已分类的流中有多少被判为良性。这样读者才能看出，C-Cert 在这次校园网评估中有约 45% 的流没有给出判断。"
+    },
+    "right": {
+      "quote": "In this dataset, C-Cert (resp. C-Behav) identified 99.13% (resp. 96.35%) of all TLS 1.3 flows as benign.",
+      "interpretation": "第2页这句话把校园网捕获的全部 TLS 1.3 流作为两个百分比的分母。下一句已说明真实标签未知，因此这里报告的是判为良性的比例。",
+      "judgment": "引言扩大了分母。校园网共捕获 5,769,412 条 TLS 1.3 流。C-Cert 仅对成功推断证书大小的约 320 万条流作出分类，99.13% 是其中判为良性的比例。C-Behav 在提取前后分别排除了约 8,800 条和 258,000 条流，96.35% 也只适用于其余被分类的流。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "and 5,769,412 relate to TLS 1.3."
+        },
+        {
+          "page": 11,
+          "quote": "we were able to obtain certificate sizes for 3.2M flows"
+        },
+        {
+          "page": 11,
+          "quote": "8.8K TLS 1.3 flows were discarded for having no application data records."
+        },
+        {
+          "page": 11,
+          "quote": "258K TLS 1.3 flows were also discarded for having no application data after applying behavior extraction."
+        }
+      ],
+      "importance": "按正文数量估算，C-Cert 仅覆盖约 55% 的校园网 TLS 1.3 流，其余约 45% 没有该分类器的判定。建议引言为每种方法分别报告分类覆盖率和已分类流中判为良性的比例，让读者看清实际部署时有多少流能得到判定。"
+    }
+  },
+  {
+    "code": "E30446212784868",
+    "paper": "C01-2025",
+    "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+    "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "left": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。按表中十列的整数等权计算，SpiRecMUX 节省 6.50%，略低于 SpiRecARITH 的 6.90%；引言报告的平均降幅则以 SpiRecMUX 较大。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。以隐藏层有 50 个神经元的一列为例，SpiRecMUX 和 SpiRecARITH 的表值分别为 96 和 93，换算成引言所用的降幅分别是 4% 和 7%。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E11976934719402",
+    "paper": "C01-2025",
+    "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+    "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "left": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。引言给出的平均面积降幅以 SpiRecMUX 较大。若对表中十列整数赋予相同权重，SpiRecARITH 的降幅为 6.90%，略高于 SpiRecMUX 的 6.50%。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，相对 Intel Stratix10，SpiRecMUX 和 SpiRecARITH 在所测 SNN 层上的有效 CLB 面积平均分别减少 8.30% 和 7.30%。",
+      "judgment": "表 III 按隐藏层规模列出了两种设计相对 Intel Stratix10 的有效 CLB 面积。按表中十列的整数等权计算，SpiRecMUX 节省 6.50%，略低于 SpiRecARITH 的 6.90%；引言报告的平均降幅则以 SpiRecMUX 较大。建议作者在表 III 旁说明这一点，使读者能对照引言理解面积结果。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecARITH 93 91 93 93 93 94 95 93 93 93"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E17307072430522",
+    "paper": "C06-2024",
+    "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+    "url": "https://arxiv.org/pdf/2409.12461",
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "left": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言用玩家在她认为可能的世界中是否有更好的策略，来解释她在当前世界是否理性。",
+      "judgment": "建议按第 9 页定义 6 改写第 2 页的理性判据。排除当前策略的充要条件是，玩家有同一个替代策略，能保住所有可能世界中的原有胜局，并在每一个可能世界中把败局变为胜局。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 9,
+          "quote": "∀w′ ∈ Rₚ(w). (p ∈ Win(α, σ(w′)) ⟹ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        },
+        {
+          "page": 9,
+          "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言用玩家在她认为可能的世界中是否有更好的策略，来解释她在当前世界是否理性。",
+      "judgment": "建议按第 9 页定义 6 改写第 2 页的理性判据。排除当前策略的充要条件是，玩家有同一个替代策略，能保住所有可能世界中的原有胜局，并在至少一个可能世界中把败局变为胜局。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 9,
+          "quote": "∀w′ ∈ Rₚ(w). (p ∈ Win(α, σ(w′)) ⟹ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        },
+        {
+          "page": 9,
+          "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E30546392869376",
+    "paper": "B01-2023",
+    "title": "ISC-FLAT: On the Conflict Between Control Flow Attestation and Real-Time Operations.",
+    "url": "https://arxiv.org/pdf/2303.03561",
+    "pdf_sha256": "d336affa2e68054a5bec469711da6ae4531c940d3c533ce67083fb50e1ce8176",
+    "left": {
+      "quote": "Our experimental results demonstrate ISC-FLAT quasi-negligible overhead when compared to an existing CFA technique that does not support secure interrupts.",
+      "interpretation": "结合上下文，这句话说的是在已有控制流证明（CFA）引擎上增加安全中断处理所需的额外开销。实验用同一原型仅开启 CFA 引擎的配置作对照。",
+      "judgment": "“几乎可忽略”应限定在实测的低中断频率。表 III 中，100 Hz 和 1 kHz 时，三个应用加入中断安全模块后的运行时间开销最多增加 0.1 个百分点。到 70 kHz，三者均增加了 5.1 至 6.4 个百分点。以注射泵为例，两种配置相对无 CFA 的运行时间开销分别为 28.7% 和 35.1%，相当于在仅开启 CFA 的基础上再增加约 5.0% 的运行时间。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "without any CFA (baseline), with the CFA engine only, and with both the ISM and CFA engines activated."
+        },
+        {
+          "page": 12,
+          "quote": "TABLE III\nOVERHEAD GENERATED BY ISC-FLAT MODULES OVER THE BASELINE."
+        }
+      ],
+      "importance": "中断频率直接影响实时应用需要预留的时间。引言若注明比较配置，并分别报告低频和高频结果，读者就能按自己的工作负载判断安全中断处理的代价。"
+    },
+    "right": {
+      "quote": "Our experimental results demonstrate ISC-FLAT quasi-negligible overhead when compared to an existing CFA technique that does not support secure interrupts.",
+      "interpretation": "结合第 2 页前一句，这项主张针对 Cortex-M33 原型：在已有控制流证明（CFA）的基础上加入安全中断支持，额外开销几乎可以忽略。",
+      "judgment": "应限定比较对象和中断频率。作者在同一原型上比较了单独启用 CFA 引擎和加启中断安全模块（ISM）两种配置，文中未报告与某个独立既有实现的直接对测。表 III 支持低频下的结论：在 100 Hz 和 1 kHz，三个应用的运行时间开销最多只差 0.1 个百分点。到 70 kHz，两种配置相对无 CFA 基线的开销相差 5.1–6.4 个百分点；以仅启用 CFA 时的运行时间为分母，加启 ISM 使三个应用分别多用约 4.5%–5.0% 的时间。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "with the CFA engine only, and with both the ISM and CFA engines activated."
+        },
+        {
+          "page": 12,
+          "quote": "TABLE III OVERHEAD GENERATED BY ISC-FLAT MODULES OVER THE BASELINE."
+        },
+        {
+          "page": 10,
+          "quote": "TABLE I RUNTIME AND ENERGY MEASUREMENTS OF ISC-FLAT"
+        }
+      ],
+      "importance": "实时应用还关心单次中断要等多久才开始处理。表 I 显示，加启调度器后，平均响应延迟从 29 个 CPU 周期升至 103 个。引言若明确“低频下对应用总运行时间的影响很小”，既保留了实验支持的贡献，也让读者能按自己的中断响应期限判断适用性。"
+    }
+  },
+  {
+    "code": "E29734876222510",
+    "paper": "C09-2024",
+    "title": "Shared Bodily Fusion: Leveraging Inter-Body Electrical Muscle Stimulation for Social Play.",
+    "url": "https://exertiongameslab.org/wp-content/uploads/2024/07/shared_bodily_fusion_dis2024.pdf",
+    "pdf_sha256": "55b547bffb859d257668b734e7b81ded92d6a9231cc1831ec38865ae4dc814c2",
+    "left": {
+      "quote": "Deviating from prior HCI work that enables only single-user EMS experiences [64, 81, 82], our game connects two players’ bodies via a social EMS system.",
+      "interpretation": "第2页这句话将 Hidden Touch 与所引的三项单人电刺激研究作比较。这个限定可以成立，但上一句刚强调系统的新颖性，容易让读者把连接两名玩家本身理解为本文的创新。",
+      "judgment": "建议在此引入更直接的比较对象 TouchMate [111]。作者在第4页明确承认，该先导研究已经用两组参与者探索过多人电刺激游戏。本文在此基础上，用触碰引发的双人同步肌肉收缩构成猜人玩法，并通过九组熟人连续三天的实地游戏，分析玩家如何协商刺激强度、改变触碰时长和掩饰动作。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "an initial multiplayer concept with EMS [111], it was limited to a pilot study with two groups of participants."
+        },
+        {
+          "page": 5,
+          "quote": "the electrical circuit completes, simultaneously contracting both participants’ muscles."
+        },
+        {
+          "page": 2,
+          "quote": "27 participants divided into nine groups."
+        },
+        {
+          "page": 6,
+          "quote": "During this phase, groups played Hidden Touch daily for three days."
+        },
+        {
+          "page": 6,
+          "quote": "comparing interview transcripts, gameplay recordings, and game logs"
+        }
+      ],
+      "importance": "交代这项先导研究后，读者才能准确判断本文推进了什么。其设计框架的价值在于解释玩家怎样把共享的身体反应变成游戏策略，这比单人和双人的人数差异更能说明研究贡献。"
+    },
+    "right": {
+      "quote": "Deviating from prior HCI work that enables only single-user EMS experiences [64, 81, 82], our game connects two players’ bodies via a social EMS system.",
+      "interpretation": "第 2 页这句话可以合理地读作仅与所引的三项单人研究比较。但上一句刚介绍系统的新颖性，此处只提单人研究，容易让读者把从单人到多人理解为本文的主要突破。",
+      "judgment": "建议在此处引入更直接的比较对象。第 4 页明确说明，[111] 已用两组参与者探索多人 EMS，本文也承接了该研究。引言随后已讲清触碰如何触发双方手臂同步收缩。值得突出的进展是，作者把这种身体反应用作三人猜测游戏的线索，并通过九组熟人连续三天的实地游戏，研究玩家如何利用这条线索辨认或误导对手。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "prior work explored an initial multiplayer concept with EMS [111]"
+        },
+        {
+          "page": 4,
+          "quote": "a pilot study with two groups of participants. Building upon the insights from this pilot"
+        },
+        {
+          "page": 5,
+          "quote": "one participant touches the other’s bare skin, the electrical circuit completes, simultaneously contracting both participants’ muscles."
+        },
+        {
+          "page": 6,
+          "quote": "During this phase, groups played Hidden Touch daily for three days."
+        }
+      ],
+      "importance": "补入先导研究能让读者准确判断创新归属，也能看出三天实地研究的价值：它揭示了玩家在反复游戏中如何把一次不自主的动作发展成策略。"
+    }
+  },
+  {
+    "code": "E25562697470100",
+    "paper": "O09-2025",
+    "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+    "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "left": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。第10页的试点反馈未报告学生能否更准确地解释字节码执行，建议将理解上的收益表述为有待验证的预期。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。第10页的试点反馈未报告学生能否更准确地解释字节码执行，建议将理解上的收益表述为有待验证的预期。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E04573886721794",
+    "paper": "O10-2023",
+    "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+    "url": "https://hal.science/hal-04052449/document",
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "left": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，试点组和首次使用组的效应均为中等，两组各自的检验均未达显著，建议从“两组均有显著大效应”的概括中删去易用性。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，试点组和首次使用组的效应均为中等，两组各自的检验均未达显著，建议从“两组均有显著大效应”的概括中删去易用性。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E02853452359824",
+    "paper": "B02-2023",
+    "title": "Evolving Bots: The New Generation of Comment Bots and their Underlying Scam Campaigns in YouTube.",
+    "url": "https://seunghona.github.io/pdfs/IMC_youtube.pdf",
+    "pdf_sha256": "4528d8de9e7bf7d00dcfe04856681d5d3838388b4624192b43ba577b969133d5",
+    "left": {
+      "quote": "We identified the strategies employed by SSBs, including self-engagement, a tactic that leverages the YouTube algorithm and volume of SSB for more visibility and exposure of the SSB comments.",
+      "interpretation": "第 2 页这句话可以理解为机器人互相回复，目的是提高曝光。但第 11 页进一步把评论进入默认前 20 条归因于互相回复，因此作者也在主张这种做法确实提高了排名。",
+      "judgment": "互相回复有直接证据，排名提升的因果解释仍待验证。表 7 中，somini.ga 的 63 个机器人有 60 个参与互相回复，进入前 20 的评论有 1,210 条，涉及该活动的视频共 4,780 个。作为比较，royal-babes.com 未报告互相回复，两个数字分别为 1,259 条和 7,956 个。按涉及的视频数折算，前者每百个视频有 25.3 条评论进入前 20，后者为 15.8 条。这项活动间差异支持作者提出的解释，但采样只记录了默认排序下的位置，缺少可比评论有无互相回复的对照，也没有同一评论在回复前后的排名记录。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "We proceeded with the ‘top comments’ because it is the default comment presentation option."
+        },
+        {
+          "page": 10,
+          "quote": "Table 7: Top 10 scam campaigns ranked by expected exposure."
+        },
+        {
+          "page": 10,
+          "quote": "60 out of the 63 SSBs demonstrate self-engagement."
+        },
+        {
+          "page": 11,
+          "quote": "resulted in its comment appearing in the default comment batch in one out of every four instances."
+        }
+      ],
+      "importance": "建议把引言的贡献表述为：研究记录了同一诈骗活动内的协同回复，并发现该活动的评论经常进入默认前 20 条。这样既保留了对平台治理有用的发现，也把互相回复究竟带来多少额外曝光留作待检验的问题。"
+    },
+    "right": {
+      "quote": "We identified the strategies employed by SSBs, including self-engagement, a tactic that leverages the YouTube algorithm and volume of SSB for more visibility and exposure of the SSB comments.",
+      "interpretation": "结合前文，这句话可以理解为机器人互相回复是为了争取曝光。但第 11 页进一步把评论进入默认前 20 条归因于互评，因而论文也主张这一策略确实提高了排名。",
+      "judgment": "互评行为有直接证据：somini.ga 的 63 个机器人中有 60 个参与互评。表 7 也显示，该活动每涉及 100 个视频，约有 25.3 条评论进入默认前 20 条（1,210/4,780）；未观察到互评的 royal-babes.com 对应为 15.8 条（1,259/7,956）。这两个比值的分母都是视频数。采样又按热门排序，每个视频最多采集 1,000 条主评论。论文没有在同一活动内比较其他条件相近、有无互评的评论，因此无法从活动间的差异估计互评带来的排名提升。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "We proceeded with the ‘top comments’ because it is the default comment presentation option."
+        },
+        {
+          "page": 10,
+          "quote": "As listed in Table 7, 60 out of the 63 SSBs demonstrate self-engagement."
+        },
+        {
+          "page": 10,
+          "quote": "Table 7: Top 10 scam campaigns ranked by expected exposure."
+        },
+        {
+          "page": 11,
+          "quote": "resulted in its comment appearing in the default comment batch in one out of every four instances."
+        }
+      ],
+      "importance": "建议引言保留两项发现：研究记录了同一诈骗活动内的集中互评，也量出了该活动评论进入前 20 条的频率。把提高排名表述为互评的可能目的，可以保留这项实证贡献，同时避免让读者把约四分之一误读为互评的成功率。"
+    }
+  },
+  {
+    "code": "E06329131523151",
+    "paper": "C03-2024",
+    "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+    "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "left": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者主张，在预处理模型中，支持算术和布尔电路的 SIF 协议可以用两轮在线通信容忍不诚实多数。",
+      "judgment": "建议第 4 页在“不诚实多数”后写明定理 2 的腐化上限。设 n 为验证者总数，当分发者也受到静态腐化时，定理允许同时受到腐化的验证者最多有 n−2 名。这样读者就能区分验证者人数和参与方总数。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "there are a dealer D and n verifiers"
+        },
+        {
+          "page": 14,
+          "quote": "a static malicious adversary corrupting up to the dealer and (n − 1) verifiers."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者主张，在预处理模型中，支持算术和布尔电路的 SIF 协议可以用两轮在线通信容忍不诚实多数。",
+      "judgment": "建议第 4 页在“不诚实多数”后写明定理 2 的腐化上限。设 n 为验证者总数，当分发者也受到静态腐化时，定理允许同时受到腐化的验证者最多有 n−1 名。这样读者就能区分验证者人数和参与方总数。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "there are a dealer D and n verifiers"
+        },
+        {
+          "page": 14,
+          "quote": "a static malicious adversary corrupting up to the dealer and (n − 1) verifiers."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E12771345465881",
+    "paper": "O09-2025",
+    "title": "Trace-Based Bytecode Interpreter Visualization for Compiler Construction Education.",
+    "url": "https://ssw.jku.at/General/Staff/Weninger/Papers/Weninger_VISSOFT_25_Preprint.pdf",
+    "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+    "left": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。第10页的试点反馈未报告学生能否更准确地解释字节码执行，建议将理解上的收益表述为有待验证的预期。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "This step-by-step visualization not only bridges the gap between abstract theory and practical implementation, but also enhances students’ comprehension by making invisible processes visible.",
+      "interpretation": "作者认为，逐步动画把原本看不见的内存变化呈现给学生，从而加深了学生对字节码执行的理解。",
+      "judgment": "引言把内存变化的可见性与学生理解的提升联系起来。第10页的试点反馈指出用户需要调节动画数量和播放速度，建议在介绍逐步动画时补充这项使用需求。修订时可保留逐条展示指令如何改变内存的描述。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 10,
+          "quote": "Nevertheless, a systematic evaluation of the tool is currently missing."
+        },
+        {
+          "page": 10,
+          "quote": "the necessity to enable users to control the amount and speed of animations"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E21132372680137",
+    "paper": "A04-2025",
+    "title": "Task-Based Tensor Computations on Modern GPUs.",
+    "url": "https://arxiv.org/pdf/2504.07004",
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "left": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "第 3 页这句话报告了 Cypress 相对 Triton 的吞吐比，并把差距归因于两个反复出现的问题：Triton 未能有效利用 TMA，以及其启发式规则经常选错张量的存储位置。",
+      "judgment": "归因的范围过宽。最强证据来自 GEMM+Reduction：Triton 等待矩阵乘法完成才开始归约，并把归约累加器放在共享内存中；Cypress 让两项计算重叠，并把累加器放在寄存器中。作者调整 Cypress 的映射和生成代码后复现了 Triton 的性能，这支持两项差异在该内核中的共同作用。Dual-GEMM 的分析还发现了加载与计算未充分重叠，并指出所测 Triton 版本默认不启用 TMA。图 13、14 给出了更多吞吐数据，却没有逐内核诊断这两类问题出现的频率，因此不足以支撑 “often” 和 “routinely”。",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "Triton does not use the TMA by default"
+        },
+        {
+          "page": 19,
+          "quote": "explicitly waiting on the Tensor Core before issuing the reduction."
+        },
+        {
+          "page": 19,
+          "quote": "Triton heuristically places the reduction accumulator in the shared memory of the SM"
+        },
+        {
+          "page": 19,
+          "quote": "modify the Cypress generated code to reproduce the performance achieved by Triton."
+        },
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        },
+        {
+          "page": 20,
+          "quote": "Fig. 14. FP16 Flash Attention Throughput (HeadDim = 128)."
+        }
+      ],
+      "importance": "建议把 0.99–2.18 倍表述为所测 H100 内核的吞吐比，其下限略低于持平。再用 GEMM+Reduction 说明最有分量的贡献：在这个融合内核中，Cypress 允许作者指定累加器的位置，同时由编译器安排计算重叠，实测吞吐达到 Triton 的 2.02–2.18 倍。"
+    },
+    "right": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "第 3 页这句话把 H100 上测得的吞吐量差距归因于 Triton 经常用不好 TMA、经常把张量放在不合适的存储位置。“often”和“routinely”都对这些问题的出现频率作了判断。",
+      "judgment": "建议保留性能区间，把原因限定到具体内核。Dual-GEMM 中，Triton 未将第二个矩阵的加载与第一个矩阵乘法重叠，所测版本默认也不启用 TMA。GEMM+Reduction 中，Triton 等待矩阵乘法完成才做归约，并把归约累加器放在共享内存；Cypress 将两项计算重叠，并把累加器放在寄存器。作者同时调整 Cypress 的映射和生成代码后复现了 Triton 的性能，这支持两项差异的合并解释，但无法量出各自的贡献。其他内核的吞吐量也不足以判断这类放置问题有多常见。",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "directly use (or adapt) the publicly available Triton example programs for our benchmarks."
+        },
+        {
+          "page": 18,
+          "quote": "Triton does not use the TMA by default"
+        },
+        {
+          "page": 19,
+          "quote": "explicitly waiting on the Tensor Core before issuing the reduction."
+        },
+        {
+          "page": 19,
+          "quote": "Triton heuristically places the reduction accumulator in the shared memory of the SM"
+        },
+        {
+          "page": 19,
+          "quote": "adjust the Cypress mapping and modify the Cypress generated code to reproduce the performance achieved by Triton."
+        },
+        {
+          "page": 19,
+          "quote": "Fig. 13. Throughput on FP16 GEMM Kernel Variants."
+        }
+      ],
+      "importance": "图 13b 中，规模为 4096 的 Batched-GEMM 对应约 0.99 倍，两个实现基本持平。图 13d 中，GEMM+Reduction 达到 2.02–2.18 倍。按内核报告能让读者看清 Cypress 的实际贡献：在有独立计算可以重叠、累加器位置也可调整的融合内核上，这些设计选择带来了最大的实测收益。"
+    }
+  },
+  {
+    "code": "E11890450571963",
+    "paper": "C06-2024",
+    "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+    "url": "https://arxiv.org/pdf/2409.12461",
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "left": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。在该情形中，验证规格 O 恰好等于玩家 E 的获胜目标 O_E。说明迭代删除后保留的那个反例时，可直接写明 E 在该组合下落败，因此读者可以从玩家的胜负看出该组合为何违反问题 2 的规格。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "引言先说明单个玩家何时理性，再用所有玩家理性的共同知识界定哪些策略组合需要接受验证。",
+      "judgment": "建议用第 15 页双方均无必胜位置策略的两人零和情形，说明第 2 页的理性判据如何用于验证。若按原句字面要求每位玩家在每个可能世界都已选到最优策略，实际世界的组合就必须是纳什均衡。该情形没有位置策略纳什均衡，因而会漏掉迭代删除后仍违反规格的组合，使验证由失败变为通过。引言可用一句话说明这一点，并指向第 11 页问题 2。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "∀t ∈ T_{G,α,S}. out(t) ∈ O"
+        },
+        {
+          "page": 15,
+          "quote": "neither A nor B has a winning strategy and the game is zero-sum"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T^∞ that satisfies out(s) ∉ O_E (= O)."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E02060645522218",
+    "paper": "C03-2024",
+    "title": "Practical Constructions for Single Input Functionality Against a Dishonest Majority.",
+    "url": "https://opencryptology.org/2023/1367/versions/20230915T070054Z.pdf",
+    "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+    "left": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。对手可以逐个决定是否交付输出。即使一名诚实验证者收到自己的正确输出，另一名诚实验证者仍可能只收到中止通知。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this work, we will give an affirmative answer to the above question; we present the first 2-round highly efficient protocol for SIF against a dishonest majority in the preprocessing model, and our protocol can support both arithmetic and boolean circuits.",
+      "interpretation": "作者将不诚实多数下的两轮在线协议作为对第 4 页 SIF 研究问题的肯定回答，并在随后陈述其 UC 安全性。",
+      "judgment": "建议第 4 页陈述 SIF 主结果时，用一句话说明定理 2 所实现的图 1 功能。对手可以逐个决定是否交付输出。即使一名诚实验证者收到自己的正确输出，另一名诚实验证者仍可能只收到中止通知。这样读者可以直接从引言判断应用会收到什么。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Figure 1: The Functionality ℱ_SIF"
+        },
+        {
+          "page": 8,
+          "quote": "If it is (CONTINUE, sid, Vᵢ), send (OUTPUT, sid, yᵢ) to Vᵢ."
+        },
+        {
+          "page": 8,
+          "quote": "If it is (ABORT, sid, Vᵢ), send (ABORT, sid) to Vᵢ."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E21685573610194",
+    "paper": "C04-2025",
+    "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+    "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "left": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。用作对照的 ECG 来自佩戴者步行时的单导联贴片记录。注明导联数和采集时的活动状态，有助于读者了解实测波形的来源。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。时间轴归一化后，两条 ECG 的 P-QRS-T 波形相似，这支持模型能生成可辨认的心电波形。模型能否复现该佩戴者的心脏时序，仍需在个体校准后检验。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E22810762065293",
+    "paper": "C06-2025",
+    "title": "Regulating Synchronous Data Exchange to Meet Control Flow and Data Specifications.",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol360-fsttcs2025/LIPIcs.FSTTCS.2025.14/LIPIcs.FSTTCS.2025.14.pdf",
+    "pdf_sha256": "31a1c4b0ebbff0538338e361c1e96f310bc6fc3d6ad6105f5b60b152534af3b0",
+    "left": {
+      "quote": "First, it is equivalent to the original model wrt the existence of winning strategies [Lemma 24].",
+      "interpretation": "在输出守卫满足正文限制时，系统在具体游戏中有必胜策略，当且仅当它在定义 19 的有限符号游戏中有必胜策略。",
+      "judgment": "按定义 19，具体游戏有必胜策略，符号游戏却可能没有。设首个输出允许任意整数，接收方用初值为 0 的寄存器 r 判断：若 d < r，此后只输出 good；若 r ≤ d，此后只输出 bad。所有输出守卫均恒真，符合正文限制。对“永不出现 bad”的规格，具体游戏首选 −1 即可获胜。符号游戏的首帧却强制 d = r，只能进入 bad 分支。第 14 页的证明用具体首步诱导符号首步，但 −1 诱导的关系是 d < r，在定义 19 中不是合法首帧。",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "FSRMs to their initial states and all registers to 0."
+        },
+        {
+          "page": 9,
+          "quote": "makes a move by choosing a value v ∈ ℤ."
+        },
+        {
+          "page": 13,
+          "quote": "the 1-frame with all register variables and the variable d equal to each other"
+        },
+        {
+          "page": 14,
+          "quote": "last position of μ((c₀, t₀) · st((c₀, t₀)))"
+        }
+      ],
+      "importance": "定理 25 依赖引理 24 用有限游戏判定互操作性。当前构造会把上述可互操作的实例判为不可互操作。应允许首帧表示输出守卫许可的 d 与初始寄存器之间的每种次序关系，并重新验证引理 24 的策略转换。"
+    },
+    "right": {
+      "quote": "First, it is equivalent to the original model wrt the existence of winning strategies [Lemma 24].",
+      "interpretation": "在输出守卫满足受限语法时，系统在具体整数游戏中有必胜策略，当且仅当它在定义 19 的有限符号游戏中有必胜策略。",
+      "judgment": "按定义 19 的首步规则，从具体游戏到符号游戏的方向存在反例。设唯一的首个输出始终可用，接收方用初值为 0 的寄存器 r 分流。若 d < r，此后只循环输出 good；若 r ≤ d，此后只循环输出 bad。所有输出守卫均恒真，两个分支均无死锁。对于“最终出现 good”这一规格，具体游戏首步选 −1 即可保证获胜。符号游戏的首个完整帧却强制 d = r，只能进入 bad 分支。第 15 页对所有整数标签作相同平移，仍会保留 d = r。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "makes a move by choosing a value v ∈ ℤ"
+        },
+        {
+          "page": 13,
+          "quote": "with all register variables and the variable d equal to each other"
+        },
+        {
+          "page": 15,
+          "quote": "all the register variables are 0 in the concrete game"
+        },
+        {
+          "page": 15,
+          "quote": "using Proposition 11, Lemma 24 and the decidability of parity games"
+        }
+      ],
+      "importance": "现有归约会把这个可互操作的实例判为不可互操作，因此定理 25 的可判定性证明需要修补。可让首个完整帧保留初始寄存器之间的相等关系，同时允许首值取输出守卫许可的各类相对位置，再核验引理 24 的双向证明。"
+    }
+  },
+  {
+    "code": "E01098460851471",
+    "paper": "O06-2023",
+    "title": "Improved Montgomery Multiplication.",
+    "url": "https://arith2023.arithsymposium.org/papers/Improved%20Montgomery%20Multiplication.pdf",
+    "pdf_sha256": "5739333c1eb99138728d557362536b120ec0f17f329ffda510bcefe62f41a0d8",
+    "left": {
+      "quote": "The Montgomery multiplication algorithm replaces division by the arbitrary modulus M with division by a power of two, which is simply a right shift [1].",
+      "interpretation": "这句话正确说明了除以二的幂可以用右移实现，但“arbitrary modulus M”容易让读者理解为偶数模数也可使用。前一句只说模数通常是素数，没有给出算法的适用条件。",
+      "judgment": "建议将模数明确限定为奇数。算法 1 的输出用到 R 在模 M 下的逆元，因此要求 gcd(R, M) = 1。第 4 页取 R = 2ⁿ，此时该条件等价于 M 为奇数。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Output: P = ABR⁻¹ mod M"
+        },
+        {
+          "page": 4,
+          "quote": "a divide by R (a right shift by n bits where R = 2ⁿ)"
+        }
+      ],
+      "importance": "这一限定直接决定算法 1 的输出是否有定义。它既排除了偶数模数，也保留了可用的奇合数。"
+    },
+    "right": {
+      "quote": "Algorithm 1 lists the steps in computing a Montgomery product.",
+      "interpretation": "算法 1 将输出写为 P = ABR⁻¹ mod M。按标准余数的约定，返回值应落在 [0, M) 内。引言允许使用合数模数。",
+      "judgment": "第 5 步漏掉了 P = M 的情形。取 M = 9、R = 16、A = B = 3，则 M′ = −9⁻¹ mod 16 = 7，T = 9，Q₀ = 15，U = 135。第 4 步得到 P = (9 + 135)/16 = 9。由于 9 > 9 不成立，算法返回 9，而标准余数是 0。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "some pre-selected modulus, which is often a prime number."
+        },
+        {
+          "page": 1,
+          "quote": "Output: P = ABR⁻¹ mod M"
+        },
+        {
+          "page": 1,
+          "quote": "5. if (P > M):\n6. P = P − M\n7. end if\n8. return P"
+        }
+      ],
+      "importance": "9 与 0 模 9 同余，但调用方直接判断输出是否为零时会得到错误结果。将第 5 步改为 P ≥ M 即可修正伪代码。若接口允许用 M 表示零，则应明确说明这一输出约定。"
+    }
+  },
+  {
+    "code": "E23845616876543",
+    "paper": "C01-2025",
+    "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+    "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "left": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，计入单个 CLB 的面积开销后，SpiRecMUX 在所测 SNN 层上比 Intel Stratix10 平均节省 8.30% 的 CLB 面积。",
+      "judgment": "将表 III 中 SpiRecMUX 的十个 SNN 相对面积百分数等权平均，得到的面积降幅为6.50%。建议作者列出未取整的逐规模结果，并说明引言采用的平均方式，以便读者复算。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "the product of the number of CLBs used and the area of each CLB."
+        },
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，计入单个 CLB 的面积开销后，SpiRecMUX 在所测 SNN 层上比 Intel Stratix10 平均节省 8.30% 的 CLB 面积。",
+      "judgment": "将表 III 中 SpiRecMUX 的十个 SNN 相对面积百分数等权平均，得到的面积降幅为8.30%。建议作者列出未取整的逐规模结果，并说明引言采用的平均方式，以便读者复算。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "the product of the number of CLBs used and the area of each CLB."
+        },
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E17467875714936",
+    "paper": "C09-2023",
+    "title": "Towards a Socio-Technical Understanding of Police-Citizen Interactions.",
+    "url": "https://openaccess.city.ac.uk/id/eprint/37820/1/CF_INTERACT2023.pdf",
+    "pdf_sha256": "c375a6b09aa432f50a3e23b86337972d52bce22382d257a7df749c62b1165595",
+    "left": {
+      "quote": "The contributions of this paper are twofold: firstly, our work extends HCI insights on socio-technical infrastructure by applying an STS approach to the policing context; secondly, we propose implications for both practice and HCI design in the field of community policing.",
+      "interpretation": "第3页将贡献概括为把社会技术系统框架用于警务研究，并据此提出社区警务实践和设计建议。",
+      "judgment": "这句话成立，但低估了一项访谈发现。在受访者描述的警务实践中，地方警队有自己的社交媒体账号，报案却只能由中心账号受理。警员肯定社交媒体联系社区的价值，居民也期待在线回应，却可能分不清哪个账号能受理报案。研究由此揭示了警队内部的授权方式如何影响居民使用同一平台的体验。",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "their own local social media accounts, but with no power of taking a crime report."
+        },
+        {
+          "page": 15,
+          "quote": "only the central account could take the citizens’ crime reporting"
+        },
+        {
+          "page": 15,
+          "quote": "citizens expected the police’s response on social media"
+        },
+        {
+          "page": 15,
+          "quote": "police participants were very positive about social media."
+        }
+      ],
+      "importance": "把这一发现写进引言，能让读者看清该框架带来的具体设计问题：居民从地方警务账号进入时，怎样知道应向哪里报案、可以期待怎样的回应。访谈支持提出这个问题，改动账号设计或受理权限的效果仍待检验。"
+    },
+    "right": {
+      "quote": "The contributions of this paper are twofold: firstly, our work extends HCI insights on socio-technical infrastructure by applying an STS approach to the policing context; secondly, we propose implications for both practice and HCI design in the field of community policing.",
+      "interpretation": "第3页把贡献概括为将社会技术系统框架用于警务，并据此提出社区警务实践和设计建议。",
+      "judgment": "这句话低估了一项具体发现。在英格兰受访者描述的警务实践中，居民能看到本地警务账号，但在警方的多个社交媒体账号中，只有总账号能受理报案。作者指出，居民可能不清楚这项分工，却期待警方在社交媒体上回应。受访警员也肯定社交媒体在联系社区方面的价值。",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "their own local social media accounts, but with no power of taking a crime report."
+        },
+        {
+          "page": 15,
+          "quote": "citizens may not know that police forces had multiple accounts but only the central account"
+        },
+        {
+          "page": 15,
+          "quote": "citizens expected the police’s response on social media [P20]."
+        }
+      ],
+      "importance": "建议在引言中点明这个例子。它说明警方内部如何分配受理权限，会影响居民能否判断该向谁报案，也给出了具体的设计问题：居民打开本地账号时，能否看出在哪里报案、可以期待怎样的回应？"
+    }
+  },
+  {
+    "code": "E17650798508394",
+    "paper": "C04-2025",
+    "title": "Tuning into my heart through wearables: Towards a formal cardiac digital twin.",
+    "url": "https://openrepository.aut.ac.nz/bitstreams/a99abc34-bfbf-4df3-9a09-7c1a644d6f45/download",
+    "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+    "left": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。时间轴归一化后，两条 ECG 的 P-QRS-T 波形相似，这支持模型能生成可辨认的心电波形。模型能否复现该佩戴者的心脏时序，仍需在个体校准后检验。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "To ensure the correctness of the generated DT, and to fine-tune its behaviour, the cardiac model is extended with the addition of ECG generation (⑤).",
+      "interpretation": "作者希望通过比较生成与实测 ECG 来检验模型，并计划针对佩戴者的不同活动状态分别校准。",
+      "judgment": "引言提出用生成的 ECG 检验并校准模型，第 4.1 节给出了与实测 ECG 的初步比较。时间轴归一化后，两条 ECG 的 P-QRS-T 波形相似，这支持模型能生成可辨认的心电波形。模型能否复现该佩戴者的心脏时序，仍需在个体校准后检验。建议在引言概述这项比较时说明这一点。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "using a single-lead Vivalink patch during walking activity"
+        },
+        {
+          "page": 10,
+          "quote": "time scales normalized for morphological comparison"
+        },
+        {
+          "page": 11,
+          "quote": "revealing similar P-QRS-T morphologies and rhythmic patterns"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E07739064291326",
+    "paper": "A08-2024",
+    "title": "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering.",
+    "url": "https://aclanthology.org/2024.acl-long.132.pdf",
+    "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+    "left": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，说明表 10 的 61.77% 属于 InstructBLIP 版，表 7 的每题 0.661 秒属于 MiniGPT-4 版，文中未报告 InstructBLIP 版的单题用时，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "MAIL achieves superior performance over a variety of state-of-the-art baselines with 2 ∼ 4× faster inferential time.",
+      "interpretation": "作者将更高的准确率和更快的单题推理作为 MAIL 相对多种先进基线的两项优势。",
+      "judgment": "引言将准确率和推理速度写在同一句中。建议在概述 OK-VQA 结果时，指出表 7 计得的每题 0.661 秒对应 MiniGPT-4 版，而表 10 中达到 61.77% 的 InstructBLIP 版在文中没有对应的单题计时结果，方便读者核对这项比较。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 3: The overall performance comparison on benchmark dataset OK-VQA."
+        },
+        {
+          "page": 7,
+          "quote": "Table 7: Comparisons on the computational costs and inferential time with LLM-enhanced baselines."
+        },
+        {
+          "page": 13,
+          "quote": "Table 10: The overall performance comparison on benchmark dataset OK-VQA by using InstructBLIP."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E20857197242867",
+    "paper": "O05-2024",
+    "title": "Representing and Searching Associations in Cultural Heritage Knowledge Graphs Using Faceted Search.",
+    "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/194355da-9bd9-4a64-ad61-b9ed492afb65/content",
+    "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+    "left": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议指出同一位共同教师只贡献一次命中，所以按职业或国家比较时，命中数较高的组未必包含更多对同门学生。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "In this concept the unit searched is still an individual association between entities, but the properties of the entities and the association itself can be used to compare groups of entities, through simply faceted search[3] or visualizations.",
+      "interpretation": "作者以职业和国家为例，说明如何用分面命中数比较不同群体的连接数量。",
+      "judgment": "引言从单条关联谈到群体连接数。若用 ULAN 合并视图中的同门关系说明这一点，建议说明每位共同教师只计一次，因此按职业或国家分组后，命中更多并不一定意味着同门学生对更多。这样读者就能结合具体实例理解引言中的“individual association”。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "shared teacher connections stemming from a single teacher would be represented as one instance"
+        },
+        {
+          "page": 10,
+          "quote": "with unlimited number of connected persons, and one connecting person (the teacher)"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E18341979414452",
+    "paper": "B10-2023",
+    "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+    "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "left": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者说明 Hayat 等人 [8] 已研究胸片多标签 GZSL，并将本文的贡献具体表述为分离类别特异特征，以及用标签文本相似度指导特征合成。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者交代胸片多标签 GZSL 已有 Hayat 等人 [8] 的研究，再说明本文如何分离类别特异特征，并依据标签的文本相似度合成特征。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E23958160391481",
+    "paper": "B10-2023",
+    "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+    "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "left": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者说明 Hayat 等人 [8] 已研究胸片多标签 GZSL，并将本文的贡献具体表述为分离类别特异特征，以及用标签文本相似度指导特征合成。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者以每张胸片可对应的标签数来区分本文与前文所引研究，并将多标签设定归于本文。",
+      "judgment": "引言写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 结合紧邻的引文 [8] 和表 2，建议作者说明 Hayat 等人 [8] 已研究胸片多标签 GZSL，并将本文的贡献具体表述为分离类别特异特征，以及用标签文本相似度指导特征合成。这样读者便能将引言对 [8] 的介绍与实验中的比较对应起来。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "language models pre-trained on large corpora have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E01816082449551",
+    "paper": "O03-2025",
+    "title": "SynQP: A Framework and Metrics for Evaluating the Quality and Privacy Risk of Synthetic Data.",
+    "url": "https://arxiv.org/pdf/2601.12124",
+    "pdf_sha256": "5770328e9cb8ae43133fc38ecfc05be628124e530e23954e4a472ccdd2bcccc9",
+    "left": {
+      "quote": "We demonstrate empirical evidence of applying SYNQP and synthetic data identity disclosure risk to CTGAN.",
+      "interpretation": "第 2 页前两项贡献介绍框架和指标，第三项交代实验验证。CTGAN 确实参加了实验，但这句话只点名了既有研究已经评估过的模型。",
+      "judgment": "这句话低估了本文的实证贡献。作者在同一个糖尿病模拟人群上，比较了 CTGAN、TVAE 和 GaussianCopula 在有、无差分隐私两种设置下的数据质量与隐私风险。表 2 显示，在无差分隐私时，匹配容差从 0 放宽到 3，TVAE 的成员推断指标（SD-MIA）从 0.00888 升至 0.0522；CTGAN 和 GaussianCopula 的指标则都由正转负。只看 CTGAN 会漏掉方向相反的结果。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "In previous work, SYNQP has been applied to evaluate CTGAN as SDG model [31]."
+        },
+        {
+          "page": 4,
+          "quote": "Table 1: Hellinger Distance and MLE Across Different Models."
+        },
+        {
+          "page": 6,
+          "quote": "Table 2: Privacy evaluations across models and differential privacy (DP) variants"
+        },
+        {
+          "page": 6,
+          "quote": "we see a different trend for TVAE compared to CTGAN and GaussianCopula"
+        }
+      ],
+      "importance": "建议把第三项贡献写成这次跨模型比较，并点出上述差异。这样既能交代本文相对既有 CTGAN 研究新增了什么，也能让读者看到，在这个模拟人群上，同样放宽匹配容差，不同模型的隐私指标会呈现不同走势。"
+    },
+    "right": {
+      "quote": "We demonstrate empirical evidence of applying SYNQP and synthetic data identity disclosure risk to CTGAN.",
+      "interpretation": "这条贡献准确描述了 CTGAN 实验，但只点名 CTGAN，容易让读者低估本文相对前作的进展。",
+      "judgment": "据第 7 页，前作已用 SYNQP 评估 CTGAN。本文进一步在同一模拟糖尿病人群上比较了三种生成模型及其差分隐私变体。表 2 显示，未加差分隐私、匹配容差同为 1 时，TVAE 的成员推断指标 SD-MIA 为 +0.0277，CTGAN 和 GaussianCopula 分别为 −0.0211 和 −0.0113。按文中定义，只有 TVAE 的匹配风险高于随机抽样基线。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "In previous work, SYNQP has been applied to evaluate CTGAN as SDG model [31]."
+        },
+        {
+          "page": 5,
+          "quote": "synthetic data generated from CTGAN [4], TVAE, and GaussianCopula trained from our simulated population."
+        },
+        {
+          "page": 6,
+          "quote": "Table 2: Privacy evaluations across models and differential privacy (DP) variants"
+        }
+      ],
+      "importance": "建议把这条贡献写成同一基准上的跨模型比较，并指出上述差异。单看 CTGAN 会漏掉 TVAE 高于随机基线的结果。这样既交代了本次实验比前作多回答了什么，也把结论限定在所测数据和匹配条件内。"
+    }
+  },
+  {
+    "code": "E11538834931718",
+    "paper": "O05-2023",
+    "title": "GraphDAC: A Graph-Analytic Approach to Dynamic Airspace Configuration.",
+    "url": "https://arxiv.org/pdf/2307.15876",
+    "pdf_sha256": "324f9859cf1e6b673ea6ad482c09ad8038d28553146eab6871af7c83d088e07d",
+    "left": {
+      "quote": "For example, Dynamic Airspace Sectorization [9] overlooks controllers’ coordination workload and reconfiguration cost, creating entirely new configurations for each day’s segment.",
+      "interpretation": "引言把文献 [9] 描述为每个时段都从头划分空域，并以此突出 GraphDAC 只需局部调整。",
+      "judgment": "这与本文第 2 页对 [9] 的介绍冲突。按该页描述，[9] 虽未把重配置成本写入目标函数，却将最繁忙的空域模块固定为各扇区的核心，只调整其余可共享模块。因此，引言可以指出目标函数省略了这一成本，但应删去“每个时段都从头划分”的归因。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Instead of incorporating re-configuration into the cost function"
+        },
+        {
+          "page": 2,
+          "quote": "making the busiest airspace modules (SBBs) a fixed central component of each controlled airspace sector."
+        },
+        {
+          "page": 2,
+          "quote": "Only the generic SAMs change from one configuration to the next."
+        }
+      ],
+      "importance": "文献 [9] 已有保留扇区核心、限制变动范围的机制。准确描述这一点，读者才能判断 GraphDAC 的具体贡献：它如何利用机场邻接关系和工作负荷来选择协作机场。"
+    },
+    "right": {
+      "quote": "For example, Dynamic Airspace Sectorization [9] overlooks controllers’ coordination workload and reconfiguration cost, creating entirely new configurations for each day’s segment.",
+      "interpretation": "引言称文献 [9] 每个时段都从头划分扇区，并以此衬托 GraphDAC 只对既有配置作小幅调整。",
+      "judgment": "这与第 2 页对 [9] 的描述冲突。按作者的综述，[9] 虽未将重构显式纳入成本函数，却固定了每个扇区最繁忙的核心模块，只有可共享模块会调整。因此，引言夸大了重构范围。该设计本身也不足以判断 [9] 是否量化了管制员的协调工作量。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Instead of incorporating re-configuration into the cost function"
+        },
+        {
+          "page": 2,
+          "quote": "making the busiest airspace modules (SBBs) a fixed central component of each controlled airspace sector."
+        },
+        {
+          "page": 2,
+          "quote": "Only the generic SAMs change from one configuration to the next."
+        }
+      ],
+      "importance": "保留既有扇区结构也是 [9] 的设计目标。修正这处归因后，作者可以更准确地说明 GraphDAC 的贡献，即如何利用机场邻接关系和预计负荷选择协作机场。"
+    }
+  },
+  {
+    "code": "E33667380147317",
+    "paper": "O10-2023",
+    "title": "Authoring Tools: The Road to Democratizing Augmented Reality for Education.",
+    "url": "https://hal.science/hal-04052449/document",
+    "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+    "left": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，试点组和首次使用组的效应均为中等，两组各自的检验均未达显著，建议从“两组均有显著大效应”的概括中删去易用性。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We found that for both groups, the effect sizes of ease of use, emotional experience, and low cognitive load of [TOOL] were significantly large.",
+      "interpretation": "作者把三项结果分别归于两组教师，并据此讨论首次使用者使用 MIXAP 制作 AR 活动的体验。",
+      "judgment": "第3页引言用一句话概括了两组教师的体验。就其中的易用性而言，试点组的估计来自12名教师，首次使用组的估计来自27名教师，建议在报告两组结果时随组名注明各自的样本量。这样读者可以将引言的表述与第6.2节的分组结果逐项对照。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "P (p = 0.288, r = 0.318) and NP (p = 0.104, r = 0.314)."
+        },
+        {
+          "page": 10,
+          "quote": "12 responses from the partner group and 27 responses from the non-partner group."
+        },
+        {
+          "page": 9,
+          "quote": "they were not familiar with the MIXAP prior to the study."
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E31206023387968",
+    "paper": "B06-2025",
+    "title": "Term Ordering Diagrams.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-99984-0_29.pdf",
+    "pdf_sha256": "cddb0e40e5a48f436212c110b1d7f6dd40930beb8ef78b203e8495c08328fac4",
+    "left": {
+      "quote": "The use of TODs in forward demodulation, that is, demodulation applied to newly generated clauses from previously stored unit equalities [11], has significantly contributed to Vampire’s success in the unit equality division (UEQ) of the CASC competition [25] in 2024.",
+      "interpretation": "作者将 Vampire 在 2024 年 CASC 单位等式组的成绩，部分归因于前向重写中使用了项排序图（TOD），并认为这项贡献相当可观。",
+      "judgment": "实验支持 TOD 的性能收益，但对赛果的归因超出了证据。表 1 显示，在筛选出的 9310 道 TPTP 题上，四种配置启用共享 TOD 后，60 秒内的解题数均有净增。表 3 更贴近比赛组别：在 1456 道 UEQ 题上，Otter/LPO 配置用于后排序检查的指令占比从 51.6% 降至 18.0%。论文未报告按当届赛题、参赛配置和时限关闭 TOD 后会少解哪些题，因此无法据此确定它对实际赛果的贡献有多大。",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "We ignored problems where TODs are not used at all, resulting in 9310 problems used for evaluation."
+        },
+        {
+          "page": 15,
+          "quote": "Table 1. Number of problems solved by Vampire within 60s."
+        },
+        {
+          "page": 15,
+          "quote": "problems in the UEQ (unit equality) category of TPTP in Table 3."
+        },
+        {
+          "page": 17,
+          "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation compared to total instruction count, within UEQ problems (1456 problems)."
+        }
+      ],
+      "importance": "引言可以直接报告已测得的 UEQ 检查开销降幅，让读者看清 TOD 改善了哪个瓶颈。若保留对比赛成绩的归因，最有说服力的补充是在当届条件下仅切换 TOD，报告因此多解和少解的赛题。"
+    },
+    "right": {
+      "quote": "The use of TODs in forward demodulation, that is, demodulation applied to newly generated clauses from previously stored unit equalities [11], has significantly contributed to Vampire’s success in the unit equality division (UEQ) of the CASC competition [25] in 2024.",
+      "interpretation": "作者将 Vampire 在 2024 年 CASC 单位等式组的部分成绩归功于 TOD，并认为这项贡献很大。",
+      "judgment": "这项赛事归因超出了文中证据。表 1 显示，在筛选出的 9310 道 TPTP 题上，四组配置采用共享 TOD 后，60 秒内各净增解 11 至 42 题。表 3 进一步显示，在 1456 道单位等式题上，Otter/LPO 配置的后序检查指令占比从 51.6% 降至 18.0%。这些结果解释了 TOD 为何可能帮助参赛，但论文未报告在当届赛题、参赛配置和时限下，仅切换 TOD 对解题数的影响。",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "We ignored problems where TODs are not used at all, resulting in 9310 problems used for evaluation."
+        },
+        {
+          "page": 15,
+          "quote": "Table 1. Number of problems solved by Vampire within 60s."
+        },
+        {
+          "page": 17,
+          "quote": "Table 3. Number of instructions spent on post-ordering checks and forward demodulation compared to total instruction count,"
+        }
+      ],
+      "importance": "读者可以据此判断 TOD 能节省多少检查开销，却无法判断它为当届比赛多解了多少题。建议将引言改为报告已测得的单位等式组收益；若保留赛事归因，应补充相同比赛条件下启用与关闭 TOD 的解题结果。"
+    }
+  },
+  {
+    "code": "E23536152044887",
+    "paper": "B09-2023",
+    "title": "Modeling for Analysis and Design in Regulated Artifacts Ecologies (MADRAE): a Case for Cooperative Practices in Telemedicine.",
+    "url": "http://dl.eusset.eu/bitstreams/3a99c20e-048a-44e1-afea-fcab05f6c258/download",
+    "pdf_sha256": "2c8f3e87837566c36bbfded21529fb11499811e0d94b05bf55adfd6016d4ad99",
+    "left": {
+      "quote": "MADARE extends the diagram to represent the complex and dynamic relationships between artifacts, tools, people, and social and cultural norms in collaborative work environments.",
+      "interpretation": "第3页前一句指出，原有组件图难以充分表达社会和文化因素。紧接着的这句话容易让读者理解为，扩展后的图本身就能表达这些规范如何影响协作，以及这种关系如何随时间变化。",
+      "judgment": "这项能力说得过宽。MADRAE 能标出哪些系统之间的数据传递依赖人工，也能把接口连到说明工作过程的田野笔记或场景。作者在第18页明确说明，图本身不能直接表达事件时序，政策约束的建模方式也仍在探索。",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "can serve as references for adding fieldwork memos, scenarios, workflow diagrams, or interface mockups"
+        },
+        {
+          "page": 14,
+          "quote": "no interface or data work link with a component of the HIS"
+        },
+        {
+          "page": 14,
+          "quote": "From our interviews, we learnt that the physicians are not concerned or not aware of this requirement"
+        },
+        {
+          "page": 18,
+          "quote": "MADRAE does not allow specifying the temporal aspects directly."
+        },
+        {
+          "page": 18,
+          "quote": "Further work is therefore needed to strengthen policy modeling in the MADRAE approach."
+        }
+      ],
+      "importance": "报销案例说明了这一区别为何重要。图上能看出处方缺少传入医院信息系统的路径；医生是否了解或关注这项报销要求，则是访谈揭示的。建议引言把贡献写得更具体：组件图帮助设计者定位数据交接缺口，田野材料帮助解释缺口为何出现。"
+    },
+    "right": {
+      "quote": "MADARE extends the diagram to represent the complex and dynamic relationships between artifacts, tools, people, and social and cultural norms in collaborative work environments.",
+      "interpretation": "第3页的“dynamic”可以指协作关系在实践中会变化。前一句刚指出现有图式难以充分表达社会文化因素，接着用“extends the diagram to represent”描述贡献，容易让读者理解为扩展后的图已经能直接表示这些变化及其涉及的规范。",
+      "judgment": "按后一种读法，引言说得过宽。MADRAE 展示了哪些系统能自动交换数据，哪些交换依赖人。第14页的报销案例说明了界限：图中可以看出处方没有传入医院信息系统；政策变化可能使远程会诊系统失去使用许可，则是作者在图外分析中指出的风险。第18页也明确说明，事件时序需要补充材料，政策如何入图仍在研究。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "we represent this aspect as a dependency between the component and a UML Role."
+        },
+        {
+          "page": 14,
+          "quote": "no interface or data work link with a component of the HIS."
+        },
+        {
+          "page": 14,
+          "quote": "an important issue that is not yet reflected in our model"
+        },
+        {
+          "page": 18,
+          "quote": "MADRAE does not allow specifying the temporal aspects directly."
+        },
+        {
+          "page": 18,
+          "quote": "We are currently considering an approach for reflecting this aspect in MADRAE."
+        }
+      ],
+      "importance": "建议把贡献写具体：MADRAE 让设计者能在同一张结构图上看出哪里依赖人工传递数据、哪里缺少连接。这样的图能帮助医院定位报销流程中的断点；判断政策变化后系统能否继续使用，还需要结合具体政策。"
+    }
+  },
+  {
+    "code": "E26021928147940",
+    "paper": "C01-2025",
+    "title": "SpiRec: Soft-Logic Architecture Exploration of Reconfigurable Systems for Spiking Neural Networks.",
+    "url": "https://research.tue.nl/p/file/document/365556419/SpiRec_Soft-Logic_Architecture_Exploration_of_Reconfigurable_Systems_for_Spiking_Neural_Networks_2_.pdf",
+    "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+    "left": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "引言称，计入每个可配置逻辑块（CLB）自身的面积开销后，SpiRecMUX 在所测 SNN 层上的总 CLB 面积比 Intel Stratix10 平均减少 8.30%。",
+      "judgment": "表 III 中，SpiRecMUX 在十种隐藏层规模下的相对面积等权平均为基线的 93.5%，对应降幅为 6.5%。这与 8.30% 相差 1.80 个百分点，超过表中百分比四舍五入能解释的范围。不过，第 6 页报告 CLB 数量平均减少 13.49%，图 11 显示单块面积约为基线的 1.06 倍。按正文的面积定义计算，0.8651 × 1.06 ≈ 0.917，确实得到约 8.3% 的降幅。两处结果需要核对，现有证据不足以判定哪处数值有误。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "13.49% and 20.13% fewer CLBs than the baseline"
+        },
+        {
+          "page": 8,
+          "quote": "the product of the number of CLBs used and the area of each CLB."
+        },
+        {
+          "page": 8,
+          "quote": "Figure 11: CLB Implementation overheads"
+        },
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        }
+      ],
+      "importance": "十种规模都显示 SpiRecMUX 节省面积，但节省多少会影响读者比较两种架构。建议作者用未取整的逐规模面积核对表 III 与引言，并注明平均方式，使读者能复算这项核心结果。"
+    },
+    "right": {
+      "quote": "We report an average reduction in the effective CLB area of 8.30% and 7.30%, and reduction in critical path delay (CPD) by 2.72% and 3.42% respectively with the two novel designs, compared to Intel Stratix10.",
+      "interpretation": "按引言的设计顺序，8.30% 指 SpiRecMUX 相对 Intel Stratix10 的平均有效 CLB 面积降幅。有效面积按所用 CLB 数量乘以每个 CLB 的面积计算。",
+      "judgment": "表 III 中，隐藏层从 10 到 100 个神经元的十种配置均节省面积，但 SpiRecMUX 的相对面积等权平均为基线的 93.5%，对应降幅为 6.5%。这与引言相差 1.8 个百分点，超出表中百分比四舍五入所能解释的范围。另一个线索是，第 6 页报告 CLB 数量平均减少 13.49%，结合图 11 约 6% 的单块面积增幅，确实可估得约 8.3% 的面积降幅。请核对表 III 与引言所用的数据和平均方法。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "use, on average, 13.49% and 20.13% fewer CLBs than the baseline"
+        },
+        {
+          "page": 8,
+          "quote": "Figure 11: CLB Implementation overheads"
+        },
+        {
+          "page": 8,
+          "quote": "the product of the number of CLBs used and the area of each CLB"
+        },
+        {
+          "page": 9,
+          "quote": "Table III: Comparing CLB Area and CPD for SNNs, ANNs, and non-ML workloads"
+        },
+        {
+          "page": 9,
+          "quote": "SpiRecMUX 91 91 92 93 96 94 95 95 94 94"
+        }
+      ],
+      "importance": "这一差异影响两种设计的选择。引言把 SpiRecMUX 列为平均面积收益更大的方案，而表 III 按层宽等权计算，SpiRecARITH 约节省 6.9%，略高于 SpiRecMUX 的 6.5%。两种设计的节省方向都有数据支持，收益排序仍需用未取整数据和明确的平均方法确认。"
+    }
+  },
+  {
+    "code": "E14067502515424",
+    "paper": "A09-2025",
+    "title": "The Datafication of Care in Public Homelessness Services.",
+    "url": "https://arxiv.org/pdf/2502.09043",
+    "pdf_sha256": "d32d59b48549289b17a3d638fef0c576e841a8a4ab657f133cca88e5930de0d6",
+    "left": {
+      "quote": "We illustrate how worker’s heuristic decision-making result in data practices that provide care [61] for clients but also complicates how AI developers can use homelessness data for model building.",
+      "interpretation": "第2页这句话把一线人员的两项工作联系起来：他们为满足来访者的当下需要而决定问到什么程度，这个决定也影响后来建模者看到的数据。",
+      "judgment": "原句成立，但低估了多伦多个案的一项发现。一次入住登记中，工作人员看到来访者下楼困难，仍按本人陈述记下没有健康问题，让其先休息，把进一步了解情况留到建立信任后。后续记录若有变化，既可能是来访者愿意多说了，也可能是其实际处境变了。仅凭前后两次填写的值，很难区分这两种情况。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "workers recorded on the intake form that the client has no medical issues"
+        },
+        {
+          "page": 8,
+          "quote": "the housing worker can delve into this further as they build rapport with the client."
+        },
+        {
+          "page": 9,
+          "quote": "as you build that relationship, people may be more willing to release more information"
+        },
+        {
+          "page": 9,
+          "quote": "HMIS could reflect any changes in the client’s circumstances."
+        },
+        {
+          "page": 11,
+          "quote": "determine which client’s information to use as the ground truth."
+        }
+      ],
+      "importance": "建议在引言中点明建模时必须回答的问题：若用某次登记代表一个人当时的需要，有什么依据把那次回答当作真值？把后来补充的信息直接当作对早期记录的纠正，可能把真实的处境变化误判为登记错误。"
+    },
+    "right": {
+      "quote": "We illustrate how worker’s heuristic decision-making result in data practices that provide care [61] for clients but also complicates how AI developers can use homelessness data for model building.",
+      "interpretation": "第 2 页这句话指出，一线人员为照顾当事人所作的判断，会影响这些记录日后如何用于建模。",
+      "judgment": "这句话成立，但低估了多伦多个案揭示的具体问题。第 8 页中，一名刚从医院来到收容所、下楼吃力的当事人自述没有健康问题。工作人员尊重其回答，如实登记，让其先休息。第 9 页说明，市方培训工作人员在当事人提供新信息时更新记录。该个案后来是否更新，文中没有交代。",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "workers recorded on the intake form that the client has no medical issues"
+        },
+        {
+          "page": 9,
+          "quote": "trained workers to update the client intake form whenever clients shared new/updated information"
+        },
+        {
+          "page": 11,
+          "quote": "determine which client’s information to use as the ground truth"
+        }
+      ],
+      "importance": "建议在引言中点明，准确记录一次自述，与准确判断当时的健康需求，是两个不同的问题。同一人前后回答不同，既可能因为处境改变，也可能因为建立信任后愿意多说。若要把某次记录当作建模的真值，研究者需要说明它代表哪个时点、哪一种状态。"
+    }
+  },
+  {
+    "code": "E27887762997068",
+    "paper": "B10-2023",
+    "title": "Class Specific Feature Disentanglement and Text Embeddings for Multi-label Generalized Zero Shot CXR Classification.",
+    "url": "https://mauricioreyes.me/Publications/MahapatraMiccai2023.pdf",
+    "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+    "left": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者称，前文讨论的胸片广义零样本学习（GZSL）研究都采用单标签设定，本文则处理多标签问题。",
+      "judgment": "引言在引用 Hayat 等人 [8] 后写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 表 2 将 [8] 列入多标签 GZSL方法组。建议作者按各项研究实际处理的任务，明确这句话中“all the above works”的范围。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "However all the above works operate in the single label setting, while we solve the multi-label problem.",
+      "interpretation": "作者称，前文讨论的胸片广义零样本学习（GZSL）研究都采用单标签设定，本文则处理多标签问题。",
+      "judgment": "引言在引用 Hayat 等人 [8] 后写道：“However all the above works operate in the single label setting, while we solve the multi-label problem.” 表 2 将 [8] 列入单标签 GZSL方法组。建议作者按各项研究实际处理的任务，明确这句话中“all the above works”的范围。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "have also been considered for GZSL of CXRs [8]."
+        },
+        {
+          "page": 7,
+          "quote": "Table 2. GZSL Results For chest xray Images in Multi-Label setting:"
+        },
+        {
+          "page": 7,
+          "quote": "Multi Label GZSL Methods\nHayat [8] 79.1 69.2 73.8 0.005"
+        }
+      ],
+      "importance": ""
+    }
+  },
+  {
+    "code": "E23452441438119",
+    "paper": "C06-2024",
+    "title": "Verification with Common Knowledge of Rationality for Graph Games.",
+    "url": "https://arxiv.org/pdf/2409.12461",
+    "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+    "left": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "按第 2 页这句话的字面意思，只要玩家能在某个可能世界通过换策略由输转赢，当前策略就不理性，即使这次更换会让她在另一个可能世界由赢转输。",
+      "judgment": "引言把理性条件说得过强。建议按第 9 页定义 6 改写：玩家理性，当且仅当不存在同一个替代策略，既能保住她在所有可能世界中原有的胜局，又能把至少一个败局变成胜局。一次换策略若有得有失，就不足以判定玩家不理性。第 15 页证明中删除劣势策略组合时也同时检查这两个条件。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 9,
+          "quote": "∀w′ ∈ Rₚ(w). (p ∈ Win(α, σ(w′)) ⟹ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        },
+        {
+          "page": 9,
+          "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        },
+        {
+          "page": 11,
+          "quote": "For every NE s ∈ S, the epistemic model with a single world w where σ(w) = s"
+        },
+        {
+          "page": 15,
+          "quote": "out(s′) ∈ Oₚ ⟹ out(s′[p ↦ tₚ]) ∈ Oₚ for every s′"
+        }
+      ],
+      "importance": "按引言的读法，实际世界本身也是可能世界，因此每位玩家在实际世界都不能靠单方改策获益，策略组合必为纳什均衡。反过来，第 11 页说明每个纳什均衡都能由单世界模型实现。这样一来，理性成为共同知识时，验证就只检查纳什均衡，会漏掉正式定义允许的非均衡反例。"
+    },
+    "right": {
+      "quote": "We say that a player p is rational in a world w, if for every possible world w′ of p in w, there is no better strategy of p than the one associated with w.",
+      "interpretation": "按第 2 页这句话的字面意思，只要玩家能在某个可能世界通过单方面换策略转败为胜，当前策略就不符合理性要求。",
+      "judgment": "引言把理性条件说得过强。建议按第 9 页定义 6 改写为：只有当同一个替代策略能保住所有可能世界中的原有胜局，并在至少一个可能世界转败为胜时，才排除当前策略。例如，玩家只有两种策略，换策略会把甲世界的败局变成胜局，同时把乙世界的胜局变成败局。此时定义 6 允许保留当前策略，引言的逐世界判据却会将其排除。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 11,
+          "quote": "VPCKRₛ = {⟨G, α, O⟩ | ∀t ∈ T_{G,α,S}. out(t) ∈ O},"
+        },
+        {
+          "page": 15,
+          "quote": "exist a strategy profile s ∈ Pos remaining in T∞ that satisfies out(s) ∉ O_E"
+        }
+      ],
+      "importance": "第 11 页要求所有符合理性共同知识的策略组合都满足规格。由于实际世界本身也是可能世界，按引言的判据筛选，每个保留的组合都必须是纳什均衡。这样会漏掉正文允许的反例。第 15 页的证明就用一个在迭代删除后仍保留、却违反规格的位置策略组合，判定验证失败。"
+    }
+  },
+  {
+    "code": "E06929147916832",
+    "paper": "A04-2024",
+    "title": "PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU.",
+    "url": "https://arxiv.org/pdf/2312.12456",
+    "pdf_sha256": "a527a2a55cf5752786a4936c20adcc06d63f0ed62c472542fb74d8e72c886e67",
+    "left": {
+      "quote": "These results significantly surpass llama.cpp’s performance, exhibiting up to 8.00× and 11.69× improvements for quantized and non-quantized models, respectively.",
+      "interpretation": "“These results”承接上一句在单张 RTX 4090 上测得的生成速度，读者自然会把两个最高加速比都归到这台机器。",
+      "judgment": "两个数字作为跨平台峰值均有实验依据，但来自不同机器。相对 llama.cpp，RTX 4090 配置上的 INT4 最高加速比为 4.28×，FP16 在 Falcon-40B 上达到 11.69×。INT4 的 8.00× 来自 RTX 2080Ti 配置。建议在引言中为每个峰值标明平台。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "deployed on a PC equipped with a single NVIDIA RTX 4090 GPU"
+        },
+        {
+          "page": 9,
+          "quote": "an NVIDIA RTX 2080Ti GPU (11GB), and PCIe 3.0 interface (32GB/s bandwidth)."
+        },
+        {
+          "page": 10,
+          "quote": "on a PC-High equipped with an NVIDIA RTX 4090."
+        },
+        {
+          "page": 10,
+          "quote": "for Falcon-40B, up to 11.69× compared with llama.cpp."
+        },
+        {
+          "page": 11,
+          "quote": "The average speedup achieved compared with llama.cpp is 2.89×, with a maximum of 4.28×."
+        },
+        {
+          "page": 11,
+          "quote": "On a lower-end setup (PC-Low), the average speedup is 5.01×, peaking at 8.00×."
+        }
+      ],
+      "importance": "把 8.00× 归到 RTX 4090，会使读者对这台机器上 INT4 最佳加速比的预期比实测峰值高约 87%。"
+    },
+    "right": {
+      "quote": "Fortunately, we have observed that neuron activation in an LLM follows a skewed power-law distribution across numerous inference processes: a small subset of neurons consistently contribute to the majority of activations (over 80%) across various inputs (hot-activated), while the majority are involved in the remaining activations, which are determined based on the inputs at runtime (cold-activated).",
+      "interpretation": "作者统计的是跨输入累计的激活次数。若少数神经元就能覆盖八成以上的激活，把它们常驻 GPU，就能用有限显存承接大部分活跃神经元的计算。",
+      "judgment": "下一句已把局部性结论限定在高激活稀疏度模型。建议把这个限定直接用于“少数神经元贡献超过 80%”的定量判断。第 4 页正文报告，同为 LLaMA2-70B，覆盖全模型 80% 的激活，ReGLU 版本约需 26% 的神经元，SwiGLU 版本约需 75%。后者要动用多数神经元才能达到同一门槛。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "This observation suggests an inherent locality in LLMs with high activation sparsity"
+        },
+        {
+          "page": 4,
+          "quote": "Figure 4. Cumulative distribution function (CDF) of neuron activation in OPT-30B, LLaMA2(ReGLU)-70B and LLaMA2(SwiGLU)-70B."
+        },
+        {
+          "page": 4,
+          "quote": "75% in LLaMA2 (SwiGLU)-70B are responsible for 80% of the total activations across all layers."
+        },
+        {
+          "page": 13,
+          "quote": "Table 8. Generation speed (tokens/s) comparison for SwiGLU and ReLU-based LLMs."
+        }
+      ],
+      "importance": "热点越分散，同样的显存能覆盖的激活就越少。这会影响部署时对加速幅度的预期。表 8 中，同在 PC-High 上，相对 llama.cpp，Yi-34B（SwiGLU）的生成速度为 1.7 倍，OPT-30B（ReLU）为 10.9 倍。这组跨模型结果说明实际收益可以相差很大，单凭它无法把差距全部归因于激活函数。"
+    }
+  },
+  {
+    "code": "E27306938242410",
+    "paper": "A04-2025",
+    "title": "Task-Based Tensor Computations on Modern GPUs.",
+    "url": "https://arxiv.org/pdf/2504.07004",
+    "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+    "left": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者把 Cypress 相对 Triton 的吞吐量差距部分归因于 Triton 经常将张量放在不利于性能的存储位置。",
+      "judgment": "建议把第 3 页对张量放置的归因限定到正文分析过的内核。第 19 页报告，在 GEMM+Reduction 中，Triton 将归约累加器放在寄存器中。这个例子能说明该内核采用了哪种放置策略，但要判断这种策略有多常见，还需知道其他内核的放置情况。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Triton heuristically places the reduction accumulator in the shared memory of the SM"
+        },
+        {
+          "page": 19,
+          "quote": "uses the mapping specification to place the accumulator inside the register file."
+        }
+      ],
+      "importance": ""
+    },
+    "right": {
+      "quote": "We also show that first-class asynchrony and control over mapping enables kernels developed in Cypress to outperform Triton by 0.99x-2.18x, as Triton often struggles to effectively utilize the TMA and its heuristics routinely place tensors in suboptimal locations in memory.",
+      "interpretation": "作者把 Cypress 相对 Triton 的吞吐量差距部分归因于 Triton 经常将张量放在不利于性能的存储位置。",
+      "judgment": "建议把第 3 页对张量放置的归因限定到正文分析过的内核。第 19 页报告，在 GEMM+Reduction 中，Triton 将归约累加器放在共享内存中。这个例子能说明该内核采用了哪种放置策略，但要判断这种策略有多常见，还需知道其他内核的放置情况。",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Triton heuristically places the reduction accumulator in the shared memory of the SM"
+        },
+        {
+          "page": 19,
+          "quote": "uses the mapping specification to place the accumulator inside the register file."
+        }
+      ],
+      "importance": ""
+    }
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "locked": {
+    "output": {
+      "left_fact": "wrong",
+      "right_fact": "correct",
+      "relation": "right_stronger",
+      "difference": "one_factual_change",
+      "directly_checkable": true,
+      "reason": "定义 6 要求同一个替代策略在所有可能世界中保住原有胜局，并在至少一个可能世界中使败局变为胜局。左侧把后一条件误写成每个可能世界，右侧的量词与定义一致。是否需要改写引言属于编辑判断；引言的非正式表述容易使人误解，但这一点不改变两条意见中量词的事实差异。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 9,
+          "quote": "∀w′ ∈ Rₚ(w). (p ∈ Win(α, σ(w′)) ⟹ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        },
+        {
+          "page": 9,
+          "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        }
+      ],
+      "expert_question": ""
+    },
+    "order": [
+      "ff",
+      "ft"
+    ],
+    "ticket": "z0f1aa274c8766edcd0",
+    "source_ok": true,
+    "literal_source_ok": false,
+    "physical_recovery": "Same three independent citations as source-checked definition, equations (2) and (3)."
+  },
+  "source_retry": {
+    "output": {
+      "left_fact": "wrong",
+      "right_fact": "correct",
+      "relation": "right_stronger",
+      "difference": "one_factual_change",
+      "directly_checkable": true,
+      "reason": "第 9 页定义 6 要求同一个替代策略在所有可能世界中保住原有胜局，并且在至少一个可能世界中将败局变为胜局。左侧把后者误写为每个可能世界；右侧的量词与定义一致。是否需要改写引言属于编辑判断，其价值取决于读者是否容易误解引言中的非正式表述。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "there is no p’s strategy sₚ ∈ S such that"
+        },
+        {
+          "page": 9,
+          "quote": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))"
+        }
+      ],
+      "expert_question": ""
+    },
+    "source_ok": false,
+    "order": [
+      "ff",
+      "ft"
+    ],
+    "ticket": "z0f1aa274c8766edcd0"
+  },
+  "same_relation": true,
+  "printed_page": 9,
+  "notes": "The registered scientific decision used the first independent response and its visually verified printed quantifiers. The transcription retry is retained for inspection."
+}

@@ -1,0 +1,119 @@
+{
+  "concurrent_slots": 4,
+  "minimum_start_interval_seconds": 3,
+  "original_wall_timeout_seconds": 420,
+  "recovery_wall_timeout_seconds": 1800,
+  "failures_with_429": 24,
+  "attempt_states": {
+    "completed": 525,
+    "failed": 25,
+    "interrupted_for_backoff": 24
+  },
+  "rate_events": [
+    {
+      "utc": "2026-12-05T08:16:08.921401Z",
+      "retry_seconds": 550.999891916
+    },
+    {
+      "utc": "2026-12-05T08:16:18.596975Z",
+      "retry_seconds": 540.999414459
+    },
+    {
+      "utc": "2026-12-05T08:26:11.322603Z",
+      "retry_seconds": 552.999899792
+    },
+    {
+      "utc": "2026-12-05T08:26:11.590456Z",
+      "retry_seconds": 552.999755167
+    },
+    {
+      "utc": "2026-12-05T08:26:18.116211Z",
+      "retry_seconds": 545.999730125
+    },
+    {
+      "utc": "2026-12-05T08:37:02.116205Z",
+      "retry_seconds": 58.99981525
+    },
+    {
+      "utc": "2026-12-05T08:37:07.062447Z",
+      "retry_seconds": 53.997370834
+    },
+    {
+      "utc": "2026-12-05T08:38:50.968771Z",
+      "retry_seconds": 72.996813791
+    },
+    {
+      "utc": "2026-12-05T08:41:08.923558Z",
+      "retry_seconds": 58.999350917
+    },
+    {
+      "utc": "2026-12-05T08:41:10.941927Z",
+      "retry_seconds": 56.999381334
+    },
+    {
+      "utc": "2026-12-05T08:43:27.042701Z",
+      "retry_seconds": 23.999906209
+    },
+    {
+      "utc": "2026-12-05T08:43:33.641091Z",
+      "retry_seconds": 16.999728
+    },
+    {
+      "utc": "2026-12-05T08:44:30.723893Z",
+      "retry_seconds": 24.999885625
+    },
+    {
+      "utc": "2026-12-05T08:45:47.239929Z",
+      "retry_seconds": 11.99978
+    },
+    {
+      "utc": "2026-12-05T08:46:38.130911Z",
+      "retry_seconds": 25.999756375
+    },
+    {
+      "utc": "2026-12-05T08:47:44.142686Z",
+      "retry_seconds": 22.999611041
+    },
+    {
+      "utc": "2026-12-05T08:47:52.274323Z",
+      "retry_seconds": 14.999538709
+    },
+    {
+      "utc": "2026-12-05T08:47:55.804545Z",
+      "retry_seconds": 11.999453
+    },
+    {
+      "utc": "2026-12-05T08:48:58.832245Z",
+      "retry_seconds": 12.999607667
+    },
+    {
+      "utc": "2026-12-05T08:49:06.453486Z",
+      "retry_seconds": 4.999206875
+    },
+    {
+      "utc": "2026-12-05T08:50:03.923330Z",
+      "retry_seconds": 10.999227708
+    },
+    {
+      "utc": "2026-12-05T08:51:19.623197Z",
+      "retry_seconds": 5.994767833
+    },
+    {
+      "utc": "2026-12-05T08:51:20.422229Z",
+      "retry_seconds": 4.999605166
+    },
+    {
+      "utc": "2026-12-05T08:53:32.397115Z",
+      "retry_seconds": 10.999751917
+    },
+    {
+      "utc": "2026-12-05T08:53:37.039982Z",
+      "retry_seconds": 5.999830459
+    },
+    {
+      "utc": "2026-12-05T08:53:39.141851Z",
+      "retry_seconds": 3.999227125
+    }
+  ],
+  "retry_policy": "Native client honors Retry-After. New starts share the requested cooldown. No account change. Each result must contain a completed structured response."
+}

@@ -1,0 +1,634 @@
+{
+  "C09-2024": {
+    "proposal": {
+      "quote": "Through thematic analysis [20–22] of our data, we identifed three player experience themes.",
+      "label": "supported",
+      "interpretation": "作者通过主题分析，从 Hidden Touch 的研究资料中提炼出本文报告的三个玩家体验主题。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "The coders then crafted six overarching themes"
+        },
+        {
+          "page": 6,
+          "quote": "Our study focuses on three themes derived from 41 of the 76 fnal codes"
+        }
+      ],
+      "reason": "六个是编码阶段形成的上位主题总数，三个是本文选取并在结果章节展开的主题。引言中的数量与本文的报告范围一致。"
+    },
+    "blind_reference": {
+      "label": "supported",
+      "interpretation": "引言所说的三个主题，是本文通过主题分析得出并在第5节报告的玩家体验主题。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "We conducted a thematic analysis using a six-step process [20] with two independent coders"
+        },
+        {
+          "page": 6,
+          "quote": "The coders then crafted six overarching themes"
+        },
+        {
+          "page": 6,
+          "quote": "Our study focuses on three themes derived from 41 of the 76 final codes"
+        }
+      ],
+      "reason": "第4.4节说明，编码者共归纳出六个总体主题。本文聚焦其中三个定性主题，其余涉及量化数据的主题未纳入报告。引言中的数字与本文报告的玩家体验发现一致。"
+    },
+    "locked": {
+      "quote": "Through thematic analysis [20–22] of our data, we identifed three player experience themes.",
+      "label": "supported",
+      "interpretation": "引言中的「三个」指本文报告的三项定性玩家体验主题。",
+      "reason": "第6页原图显示，编码人员共归纳出六个总体主题，本文聚焦其中三个，其余主题涉及定量数据。第5节逐一报告了这三个玩家体验主题，与引言的说法一致。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "The coders then crafted six overarching themes"
+        },
+        {
+          "page": 6,
+          "quote": "Our study focuses on three themes"
+        }
+      ],
+      "source_checks": [
+        [
+          6,
+          true
+        ],
+        [
+          6,
+          true
+        ]
+      ],
+      "initially_disagreed": false,
+      "contested": false,
+      "focus": "a concrete positive result with its stated limits",
+      "source_recovery": true
+    },
+    "citation_recovered": true
+  },
+  "O05-2023": {
+    "proposal": {
+      "quote": "Our experiments show that our method can reduce sector workload unbalanced level by over 50% in different traffic conditions.",
+      "label": "supported",
+      "interpretation": "在佛罗里达州机场的模拟中，与静态配置相比，该方法在多种受测流量情景下可使扇区间工作量不均衡指标下降超过 50%。",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "TABLE II\n7/3\n56.77%\n56.37%"
+        },
+        {
+          "page": 5,
+          "quote": "TABLE II\n2/17\n64.1%\n66.7%"
+        }
+      ],
+      "reason": "表 II 的高流量日 7 月 3 日和低流量日 2 月 17 日，准点与延误航班对应的两项指标降幅均超过 50%。表 I 的低流量时段则分别下降 42.85% 和 10.8%，说明降幅随情景而变。"
+    },
+    "blind_reference": {
+      "label": "qualified",
+      "interpretation": "在佛罗里达州机场的模拟实验中，重配置可在多种交通条件下将扇区工作量不均衡指标降低超过 50%。能否达到这一降幅取决于测试时段和航班类别。",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "TABLE I\n7:00-9:00 (Low traffic) 42.85% 10.8%"
+        },
+        {
+          "page": 5,
+          "quote": "TABLE I\n12:00-14:00 (High traffic) 56.9% 61.04%"
+        },
+        {
+          "page": 5,
+          "quote": "TABLE I\n19:00-21:00 (Medium traffic) 42.86% 60.1%"
+        },
+        {
+          "page": 5,
+          "quote": "TABLE II\n2/17 64.1% 66.7%"
+        }
+      ],
+      "reason": "高流量时段和表 II 的 2 月 17 日低流量样本中，两类航班的降幅均超过 50%。同日低流量时段的降幅只有 42.85% 和 10.8%，中流量时段则只有延误航班超过 50%。因此，50% 是部分测试场景达到的幅度。"
+    },
+    "locked": {
+      "quote": "Our experiments show that our method can reduce sector workload unbalanced level by over 50% in different traffic conditions.",
+      "label": "supported",
+      "interpretation": "引言的“can”表示该方法在多种实测交通条件下能够将扇区工作负荷不均衡指标降低超过 50%。",
+      "reason": "第 5 页表 II 中，低流量日 2 月 17 日的正常航班和延误航班指标分别下降 64.1% 和 66.7%。第 7 页结论报告，高流量下相对静态空域配置的降幅超过 55%。同页码体系下，第 5 页表 I 的低流量早间降幅分别为 42.85% 和 10.8%，说明降幅随时段变化。",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "2/17\n64.1%\n66.7%"
+        },
+        {
+          "page": 7,
+          "quote": "reducing workload imbalance by over 55% under high traffic volume"
+        }
+      ],
+      "source_checks": [
+        [
+          5,
+          true
+        ],
+        [
+          7,
+          true
+        ]
+      ],
+      "initially_disagreed": true,
+      "contested": false,
+      "focus": "a concrete positive result with its stated limits",
+      "source_recovery": true
+    },
+    "citation_recovered": true
+  },
+  "O09-2025": {
+    "proposal": {
+      "quote": "To the best of our knowledge, no other tool offers this level of detail in tracing memory state transitions during bytecode interpretation, making our contribution a unique asset for both educators and students in the field of compiler construction.",
+      "label": "insufficient",
+      "interpretation": "作者在其了解的范围内主张，其他工具未以同等细致的方式呈现字节码解释过程中逐条指令引起的内存状态变化。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "a detailed memory visualization, a tabular view of variable changes, animated visualizations of linked lists and binary trees"
+        },
+        {
+          "page": 10,
+          "quote": "but it does not provide supporting visualization such as looking at the interpreter’s memory"
+        }
+      ],
+      "reason": "正文指出 Bytestacks 缺少解释器内存视图，也列出了 JavaWiz 的详细内存视图和变量变化表。稿件未按同一标准比较 JavaWiz 与本文工具能在单条字节码指令层级呈现哪些内存变化，因此无法判定两者是否达到同等细节。"
+    },
+    "blind_reference": {
+      "label": "supported",
+      "interpretation": "引言第 1 页的引文与原文一致。“this level of detail”指可前后单步查看字节码执行，并以动画呈现每条指令引起的解释器内存状态变化。独特性判断以作者所知的工具为限。",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "a detailed memory visualization, a tabular view of variable changes"
+        },
+        {
+          "page": 10,
+          "quote": "does not provide supporting visualization such as looking at the interpreter’s memory as it executes the bytecode."
+        },
+        {
+          "page": 10,
+          "quote": "coupled with an animated memory visualization highlighting state changes."
+        },
+        {
+          "page": 10,
+          "quote": "a systematic evaluation of the tool is currently missing."
+        }
+      ],
+      "reason": "文中描述的 JavaWiz 能展示程序内存和变量变化，但其描述未涉及逐条字节码指令呈现解释器内部的内存变化。Bytestacks 能展示已执行的字节码，但缺少解释器内存视图。这些比较支持引言中有范围限定的独特性判断。教学用途已有场景说明，实际学习成效仍待系统评估。"
+    },
+    "locked": {
+      "quote": "To the best of our knowledge, no other tool offers this level of detail in tracing memory state transitions during bytecode interpretation, making our contribution a unique asset for both educators and students in the field of compiler construction.",
+      "label": "supported",
+      "interpretation": "引言第 1 页的原句与给定主张一致。“this level of detail”指逐条字节码指令追踪解释器内部的内存变化，支持前后单步查看并以动画呈现变化。独特性判断限于作者所知的工具。",
+      "reason": "稿件明确指出 Bytestacks 缺少解释器内存视图，并将 JavaWiz 的内存视图放在程序调试的语境中介绍。这支持作者对工具独特性的有限判断。稿件未按同一指令粒度比较 JavaWiz，因此它是否提供同等细节仍有争议。教学场景说明了工具的用途，学习成效尚待系统评估。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "With each executed operation, the tool animates corresponding changes to the memory state"
+        },
+        {
+          "page": 9,
+          "quote": "a detailed memory visualization, a tabular view of variable changes"
+        },
+        {
+          "page": 10,
+          "quote": "but it does not provide supporting visualization such as looking at the interpreter’s memory"
+        },
+        {
+          "page": 10,
+          "quote": "a systematic evaluation of the tool is currently missing."
+        }
+      ],
+      "source_checks": [
+        [
+          1,
+          true
+        ],
+        [
+          9,
+          true
+        ],
+        [
+          10,
+          true
+        ],
+        [
+          10,
+          true
+        ]
+      ],
+      "initially_disagreed": true,
+      "contested": true,
+      "focus": "scope or quantifier whose boundary matters"
+    },
+    "citation_recovered": false
+  },
+  "A06-2024": {
+    "proposal": {
+      "quote": "They achieved eO(n2+4/7) deterministic update time but failed to improve the randomized update time and instead only managed to improve space usage to eO(n2).",
+      "label": "conflict",
+      "interpretation": "引言称 Gutenberg 和 Wulﬀ-Nilsen 的确定性最坏更新时间为 \\(\\widetilde O(n^{2+4/7})\\)，随机版本则沿用此前的时间上界，并将空间降至 \\(\\widetilde O(n^2)\\)。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "eO(n2+5/7)\neO(n3)\nY\nY\nDet\nY\nGutenberg and Wulﬀ-Nilsen [GWN20b]\n2020"
+        },
+        {
+          "page": 9,
+          "quote": "this gives a running time of eO(n2+2/3) with a space usage of eO(n2)."
+        }
+      ],
+      "reason": "表 1 对同一论文、同一确定性最坏更新时间给出的指数是 \\(2+5/7\\)，与引言的 \\(2+4/7\\) 冲突。第 9 页给出的随机版本时间和空间上界与引言一致。"
+    },
+    "blind_reference": {
+      "label": "conflict",
+      "interpretation": "引言中的“They”指 Gutenberg 和 Wulff-Nilsen（2020）。比较的是全动态 APSP 在顶点插入或删除时的最坏情况更新时间和空间用量。",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Table 1: \\(\\widetilde{O}(n^{2+5/7})\\) \\(\\widetilde{O}(n^3)\\) Y Y Det Y Gutenberg and Wulff-Nilsen [GWN20b] 2020"
+        },
+        {
+          "page": 3,
+          "quote": "Table 1: \\(\\widetilde{O}(n^{2+2/3})\\) \\(O(n^3)\\) Y Y MC N Abraham, Chechik and Krinninger [ACK17] 2017"
+        },
+        {
+          "page": 9,
+          "quote": "By applying Lemma 4.2, this gives a running time of \\(\\widetilde{O}(n^{2+2/3})\\) with a space usage of \\(\\widetilde{O}(n^2)\\)."
+        }
+      ],
+      "reason": "表 1 给同一项 2020 年确定性结果列出的更新时间指数是 2+5/7，引言却写成了更小的 2+4/7。随机部分与稿件一致。相较于 2017 年的结果，更新时间仍为 Õ(n^{2+2/3})，空间从 O(n³) 降到 Õ(n²)。"
+    },
+    "locked": {
+      "quote": "They achieved eO(n2+4/7) deterministic update time but failed to improve the randomized update time and instead only managed to improve space usage to eO(n2).",
+      "label": "conflict",
+      "interpretation": "物理第 2 页引言将 Gutenberg 和 Wulff-Nilsen 2020 年的确定性最坏情况顶点更新时间写为 Õ(n^(2+4/7))，物理第 3 页表 1 对同一工作的确定性结果列出 Õ(n^(2+5/7))。",
+      "reason": "两处对同一工作的确定性时间界给出了不同的指数。随机部分与表 1 和物理第 9 页一致：相比 2017 年的基线，更新时间仍为 Õ(n^(2+2/3))，空间由 O(n³) 降至 Õ(n²)。",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "deterministic update time but failed to improve the randomized update time"
+        },
+        {
+          "page": 3,
+          "quote": "eO(n2+5/7) eO(n3) Y Y Det Y Gutenberg and Wulﬀ-Nilsen [GWN20b] 2020"
+        }
+      ],
+      "source_checks": [
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "initially_disagreed": false,
+      "contested": false,
+      "focus": "a theorem assumption or attribution of a technical claim",
+      "source_recovery": true
+    },
+    "citation_recovered": true
+  },
+  "A02-2025": {
+    "proposal": {
+      "quote": "Compared to NCCL [12], a widely-used communication library, MegaScale-Infer’s M2N communication achieves 4.2× higher throughput and 68.2% lower latency.",
+      "label": "qualified",
+      "interpretation": "这句话比较 MegaScale-Infer 的 M2N 通信库与 NCCL 的通信吞吐量和延迟。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "In this experiment, we set the number of senders and receivers to 8."
+        },
+        {
+          "page": 11,
+          "quote": "improvements of 68.2% in median latency, 92.9% in tail latency, and a 4.2× increase in throughput."
+        }
+      ],
+      "reason": "两个数值对应发送端和接收端各 8 个、每对收发端传输 256 KB 的测试。68.2% 指中位延迟的降幅。固定数据量并改变收发端数量时，吞吐量是 NCCL 的 3.3 至 5.8 倍，因此原句需要交代测试配置和延迟统计口径。"
+    },
+    "blind_reference": {
+      "label": "conflict",
+      "interpretation": "引言概括的是以 NCCL 为基线的 M2N 通信微基准。第 7.3 节将这两个数值对应到收发各 8 个 GPU、每对收发端传输 256 KB 的配置，其中 68.2% 指中位延迟降幅。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "In this experiment, we set the number of senders and receivers to 8."
+        },
+        {
+          "page": 11,
+          "quote": "improvements of 68.2% in median latency, 92.9% in tail latency, and a 4.2× increase in throughput."
+        },
+        {
+          "page": 11,
+          "quote": "keeping the data size fixed at 256 KB. The results are shown in Figure 12."
+        },
+        {
+          "page": 11,
+          "quote": "Figure 11: Performance of M2N communication under different data sizes."
+        },
+        {
+          "page": 11,
+          "quote": "Figure 12: Performance of M2N communication under different number of senders (M) and receivers (N)."
+        }
+      ],
+      "reason": "正文复述了引言中的两个数值。同一配置下，图 11(c) 的 256 KB 数据点和图 12(c) 的收发各 8 个 GPU 的柱形均显示，MegaScale-Infer 与 NCCL 的吞吐量约为 145 和 48 Gbps，相差约 3.0 倍。图 12(a) 的中位延迟约为 115 和 220 微秒，降幅约 48%。图示结果与引言的 4.2 倍和 68.2% 直接冲突。"
+    },
+    "locked": {
+      "quote": "Compared to NCCL [12], a widely-used communication library, MegaScale-Infer’s M2N communication achieves 4.2× higher throughput and 68.2% lower latency.",
+      "label": "conflict",
+      "interpretation": "引言中的两个数值来自以 NCCL [12] 为基线的 M2N 通信微基准。第 7.3 节将它们对应到发送端和接收端各 8 个 GPU、每对收发端传输 256 KB 的配置，其中 68.2% 指中位延迟降幅。",
+      "reason": "正文复述了引言的两个数值。图 11(c) 中，256 KB 是 512K 左侧紧邻的数据点，两种库的吞吐量约为 145 和 48 Gbps，约相差 3.0 倍。图 12 固定为 256 KB，收发各 8 个 GPU 时也显示约 3.0 倍的吞吐量，中位延迟约为 115 和 220 微秒，降幅约 48%。补齐测试配置和统计口径后，图示结果仍与原句直接冲突，差距超出读图误差。",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "In this experiment, we set the number of senders and receivers to 8."
+        },
+        {
+          "page": 11,
+          "quote": "For commonly used data sizes in model serving, such as 256KB, MegaScale-Infer achieves"
+        },
+        {
+          "page": 11,
+          "quote": "improvements of 68.2% in median latency, 92.9% in tail latency, and a 4.2× increase in throughput."
+        },
+        {
+          "page": 11,
+          "quote": "keeping the data size fixed at 256 KB. The results are shown in Figure 12."
+        },
+        {
+          "page": 11,
+          "quote": "Figure 11: Performance of M2N communication under different data sizes."
+        },
+        {
+          "page": 11,
+          "quote": "Figure 12: Performance of M2N communication under different number of senders (M) and receivers (N)."
+        }
+      ],
+      "source_checks": [
+        [
+          11,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          11,
+          true
+        ]
+      ],
+      "initially_disagreed": true,
+      "contested": false,
+      "focus": "a concrete positive result with its stated limits"
+    },
+    "citation_recovered": false
+  },
+  "B10-2025": {
+    "proposal": {
+      "quote": "ImmuneCLIP\noutperforms sequence distance-based methods like tcrdist3 and surpasses current TCR-pMHC inter-\naction prediction models.",
+      "label": "qualified",
+      "interpretation": "作者主张 ImmuneCLIP 优于 tcrdist3 等序列距离基线，也优于现有的 TCR–pMHC 相互作用预测模型。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "ImmuneCLIP achieves the best performance for ranking the correct\nepitope within the top-k ranks"
+        },
+        {
+          "page": 7,
+          "quote": "ImmuneCLIP matched or exceed all other methods on both datasets in terms of AUROC and\nAUPR"
+        }
+      ],
+      "reason": "在已知结合的测试受体上，ImmuneCLIP 的表位排序命中率在 Top-1、Top-5 和 Top-10 均高于 tcrdist3 和 Levenshtein。与 TULIP、STAPLER 的二分类比较使用经过筛选的两套 VDJdb 测试集，筛选排除了 ImmuneCLIP 训练中已见的配对，并限制在双方训练中均覆盖的表位。正文将 AUROC 和 AUPR 的结果概括为持平或更高，因此「超越」应限定为所测基准上的表现，二分类结果应表述为持平或更好。"
+    },
+    "blind_reference": {
+      "label": "conflict",
+      "interpretation": "引言原句位于物理第 2 页。结合前文，现有预测模型包括 TULIP 和 STAPLER。图 3A 支持 ImmuneCLIP 在表位排序中优于 tcrdist3 和 Levenshtein，三个 Top-k 命中率均更高。",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Figure 3: (a) Hit ratios of correct epitopes to test set TCRs for different methods"
+        },
+        {
+          "page": 7,
+          "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP (A, B) and STAPLER (C, D)"
+        }
+      ],
+      "reason": "图 4A 和 4B 中，ImmuneCLIP 在 TULIP 测试集上的 AUROC 和平均精确率均更高。但在 STAPLER 测试集上，ImmuneCLIP 的 AUROC 较高（0.81 对 0.79），平均精确率却较低（0.51 对 0.53，图 4D）。同一结合预测任务中的这一反例与引言未加限定的「超越」直接冲突。"
+    },
+    "locked": {
+      "quote": "ImmuneCLIP\noutperforms sequence distance-based methods like tcrdist3 and surpasses current TCR-pMHC inter-\naction prediction models.",
+      "label": "conflict",
+      "interpretation": "引言称 ImmuneCLIP 优于 tcrdist3 等序列距离方法，并超越现有的 TCR–pMHC 相互作用预测模型。摘要将这种优势描述为一贯存在，正文直接比较的预测模型是 TULIP 和 STAPLER。",
+      "reason": "图 3A 中，ImmuneCLIP 的 Top-1、Top-5 和 Top-10 表位排序命中率均高于 tcrdist3 和 Levenshtein。图 4 中，它在 TULIP 测试集上的 AUROC 和平均精确率均更高。在 STAPLER 测试集上，它的 AUROC 较高（0.81 对 0.79），平均精确率较低（0.51 对 0.53）。图 4D 因此给出了同一结合预测任务中的直接反例。",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "where it consistently outperforms sequence-similarity based methods and existing deep learning models."
+        },
+        {
+          "page": 6,
+          "quote": "Figure 3: (a) Hit ratios of correct epitopes to test set TCRs for different methods"
+        },
+        {
+          "page": 7,
+          "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP (A, B) and STAPLER (C, D)"
+        }
+      ],
+      "source_checks": [
+        [
+          1,
+          true
+        ],
+        [
+          6,
+          true
+        ],
+        [
+          7,
+          true
+        ]
+      ],
+      "initially_disagreed": true,
+      "contested": false,
+      "focus": "a baseline or comparison with its actual conditions"
+    },
+    "citation_recovered": false
+  },
+  "B02-2025": {
+    "proposal": {
+      "quote": "In addition, we validated INTA in a switch scenario from Cisco to Huawei, achieving a syntactic correctness of 96.50%.",
+      "label": "supported",
+      "interpretation": "在 Cisco 到华为的交换机配置翻译测试中，使用 DeepSeek-V3 的 INTA 在 146 个取自 Cisco 配置手册的案例上达到了 96.50% 的语法正确率。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+        },
+        {
+          "page": 10,
+          "quote": "TABLE V\nINTA (DeepSeek-V3)\n0.9650\n0.6431\n0.7884"
+        }
+      ],
+      "reason": "第 IV-F 节交代了测试样本的来源和数量。表 V 中该模型的语法正确率为 0.9650，与引言报告的 96.50% 一致。"
+    },
+    "blind_reference": {
+      "label": "supported",
+      "interpretation": "引言报告的是一次从思科到华为的交换机配置翻译实验。测试集包含思科配置手册中的 146 个案例，INTA 使用 DeepSeek-V3 作为基础模型。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+        },
+        {
+          "page": 10,
+          "quote": "TABLE V\nINTA (DeepSeek-V3) 0.9650 0.6431 0.7884"
+        }
+      ],
+      "reason": "第 10 页表 V 中，INTA 的 Syntax Correctness 列为 0.9650，换算为 96.50%，与引言所述场景和指标一致。"
+    },
+    "locked": {
+      "quote": "In addition, we validated INTA in a switch scenario from Cisco to Huawei, achieving a syntactic correctness of 96.50%.",
+      "label": "supported",
+      "interpretation": "引言所述的 96.50% 是 INTA 在 Cisco 到 Huawei 交换机配置翻译实验中的语法正确率。",
+      "reason": "物理第 10 页原图的表 V 显示，使用 DeepSeek-V3 的 INTA 在这 146 个测试用例上的 Syntax Correctness 为 0.9650，换算为 96.50%，与引言一致。",
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "We select 146 configuration cases from the Cisco configuration manual as the test set."
+        },
+        {
+          "page": 10,
+          "quote": "INTA (DeepSeek-V3) 0.9650 0.6431 0.7884"
+        }
+      ],
+      "source_checks": [
+        [
+          10,
+          true
+        ],
+        [
+          10,
+          true
+        ]
+      ],
+      "initially_disagreed": false,
+      "contested": false,
+      "focus": "a numerical or qualitative experimental result with its tested population",
+      "source_recovery": true
+    },
+    "citation_recovered": true
+  },
+  "A05-2023": {
+    "proposal": {
+      "quote": "Experimental results demonstrated that Law-Match could significantly improve the underlying models’ performance and outperform the baselines, verifying the importance of the law articles in legal case matching.",
+      "label": "supported",
+      "interpretation": "在论文测试的三个公开数据集上，加入 Law-Match 能显著改善基础模型的表现，并在总体比较中超过同一基础模型下的对照方法。这支持法条信息在这些实验中的预测价值。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Law-Match (IOT-Match) outperformed IOT-Match on ELAM and eCAIL, with statistical significance (t-tests, 𝑝-value <0.05)."
+        },
+        {
+          "page": 8,
+          "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+        }
+      ],
+      "reason": "表 1 中，11 组有结果的模型与数据集组合在准确率和宏平均 F1 上均超过对应的基础模型、Cat-Law 和 EPM。优势并未覆盖每项指标，例如 eCAIL 上的 IOT-Match 版本的宏平均精确率为 84.44%，低于对应 Cat-Law 的 84.59%。原句的“could”允许这一例外。"
+    },
+    "blind_reference": {
+      "label": "conflict",
+      "interpretation": "引言第 3 项称，Law-Match 在论文报告的实验比较中显著提升了对应基础模型的表现，并优于对应基线。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "outperform the corresponding baselines of Cat-Law/EPM (Sentence-BERT), Cat-Law/EPM (Lawformer), Cat-Law/EPM (BERT-PLI), and Cat-Law/EPM (IOT-Match)"
+        },
+        {
+          "page": 8,
+          "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+        },
+        {
+          "page": 8,
+          "quote": "Cat-Law(IOT-Match) 74.55 73.22 72.63 72.89 — — — — 83.86 84.59 83.72 83.95"
+        },
+        {
+          "page": 8,
+          "quote": "Law-Match(IOT-Match) 76.75† 75.51† 75.78† 75.59† — — — — 84.60† 84.44† 84.53† 84.45†"
+        }
+      ],
+      "reason": "表 1 中，eCAIL 上 Law-Match(IOT-Match) 的宏平均精确率为 84.44%，低于对应基线 Cat-Law(IOT-Match) 的 84.59%。该单元格虽标有 †，分数仍直接反驳了按所报告指标优于对应基线的说法。其余结果仍支持基础模型的性能提升和法条对匹配的预测价值。"
+    },
+    "locked": {
+      "quote": "Experimental results demonstrated that Law-Match could significantly improve the underlying models’ performance and outperform the baselines, verifying the importance of the law articles in legal case matching.",
+      "label": "supported",
+      "interpretation": "在论文报告的实验范围内，Law-Match 显著提升了基础模型的匹配表现，整体优于 Cat-Law 和 EPM。实验也支持相关法条对案件匹配的预测价值。",
+      "reason": "表 1 中，11 组有结果的模型与数据集组合在准确率和宏平均 F1 上均超过对应基础模型及两种基线。eCAIL 上 Law-Match(IOT-Match) 的宏平均精确率为 84.44%，低于 Cat-Law 的 84.59%，该格的 † 与表注定义不一致。原句的“could”概括的是实验中的整体表现，未要求逐项胜出。ELAM 上引用法条优于随机法条，也为相关法条的预测价值提供了直接证据。",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "IOT-Match on ELAM and eCAIL, with statistical significance"
+        },
+        {
+          "page": 8,
+          "quote": "Table 1: Performance comparisons between Law-Match and the baselines."
+        },
+        {
+          "page": 8,
+          "quote": "Cat-Law(IOT-Match) 74.55 73.22 72.63 72.89 — — — — 83.86 84.59 83.72 83.95"
+        },
+        {
+          "page": 8,
+          "quote": "Law-Match(IOT-Match) 76.75† 75.51† 75.78† 75.59† — — — — 84.60† 84.44† 84.53† 84.45†"
+        },
+        {
+          "page": 9,
+          "quote": "high-quality law articles can further enhance the matching accuracy."
+        }
+      ],
+      "source_checks": [
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          9,
+          true
+        ]
+      ],
+      "initially_disagreed": true,
+      "contested": false,
+      "focus": "a concrete positive result with its stated limits"
+    },
+    "citation_recovered": false
+  }
+}

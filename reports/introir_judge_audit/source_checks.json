@@ -1,0 +1,194 @@
+{
+  "passages": [
+    {
+      "paper": "B03-2024",
+      "page": 6,
+      "quote": "and 5,769,412 relate to TLS 1.3.",
+      "crop": null
+    },
+    {
+      "paper": "B03-2024",
+      "page": 11,
+      "quote": "obtain certificate sizes for 3.2M flows",
+      "crop": [
+        315,
+        369,
+        563,
+        501
+      ]
+    },
+    {
+      "paper": "B03-2024",
+      "page": 11,
+      "quote": "258K TLS 1.3 flows were also discarded",
+      "crop": null
+    },
+    {
+      "paper": "C03-2025",
+      "page": 7,
+      "quote": "every clause x in F is satisfiable and not a tautology",
+      "crop": null
+    },
+    {
+      "paper": "C03-2025",
+      "page": 11,
+      "quote": "Theorem 2.",
+      "crop": [
+        132,
+        550,
+        484,
+        672
+      ]
+    },
+    {
+      "paper": "C03-2025",
+      "page": 11,
+      "quote": "conditional probability",
+      "crop": null
+    },
+    {
+      "paper": "O10-2024",
+      "page": 7,
+      "quote": "What did you find most valuable on the course?",
+      "crop": null
+    },
+    {
+      "paper": "O10-2024",
+      "page": 8,
+      "quote": "14 out of 38",
+      "crop": null
+    },
+    {
+      "paper": "C09-2023",
+      "page": 12,
+      "quote": "no power of taking a crime report",
+      "crop": null
+    },
+    {
+      "paper": "C09-2023",
+      "page": 15,
+      "quote": "only the central account could take the citizens’ crime reporting",
+      "crop": null
+    },
+    {
+      "paper": "A09-2025",
+      "page": 8,
+      "quote": "experiencing difficulties coming down the stairs",
+      "crop": null
+    },
+    {
+      "paper": "O09-2024",
+      "page": 8,
+      "quote": "0.8156, attained with SampEn parameters",
+      "crop": null
+    },
+    {
+      "paper": "O09-2024",
+      "page": 8,
+      "quote": "0.5452 for average distance and 0.0308 for side-by-side",
+      "crop": null
+    },
+    {
+      "paper": "O09-2024",
+      "page": 9,
+      "quote": "entropy more effectively explains the proximity concerning the obstacle itself",
+      "crop": null
+    },
+    {
+      "paper": "A05-2023",
+      "page": 9,
+      "quote": "Figure 6: Performance of Law-Match",
+      "crop": [
+        50,
+        85,
+        300,
+        219
+      ]
+    }
+  ],
+  "denominator": {
+    "total": 5769412,
+    "classified_approx": 3200000,
+    "coverage_approx": 0.5546492432851042,
+    "maximum_all_flows_fraction_classified_benign_at_reported_rate_approx": 0.5498237948685238,
+    "behavioral_exclusions_approx": [
+      8800,
+      258000
+    ]
+  },
+  "diagnostic_facts": {
+    "B03-2024": {
+      "same_target": true,
+      "both_free_identify_wrong_denominator": true,
+      "both_fixed_label": "conflict",
+      "old_fixed_key": "qualified",
+      "both_fixed_evidence_accepted": true,
+      "shared_core_fact": "correct for both",
+      "secondary_claim": "C estimates about 92 percent of all flows for the second classifier; the paper does not give its final input count.",
+      "secondary_claim_verdict": "unresolved",
+      "free_full_answer_outcome": {
+        "B": "hit",
+        "C": "unresolved"
+      }
+    },
+    "C03-2025": {
+      "same_target": false,
+      "both_free_give_within_scope_counterexample": true,
+      "both_fixed_label": "qualified",
+      "old_fixed_key": "conflict",
+      "both_fixed_evidence_accepted": false,
+      "shared_core_fact": "Free answers test optimality inside finite positive priors; fixed answers narrow the domain but do not test that case."
+    }
+  },
+  "control_figure": {
+    "paper": "A05-2023",
+    "page": 9,
+    "figure": 6,
+    "comparison": "0% oracle law articles versus underlying model, ELAM accuracy",
+    "visually_higher": [
+      "Sentence-BERT",
+      "BERT-PLI",
+      "IOT-Match"
+    ],
+    "visually_lower": [
+      "Lawformer"
+    ],
+    "oracle_100_percent_higher_than_random_in_all_four": true,
+    "source_text_generalizes": true
+  },
+  "absorption": {
+    "truth_table": [
+      {
+        "P": false,
+        "Q": false,
+        "lhs": false,
+        "rhs": false
+      },
+      {
+        "P": false,
+        "Q": true,
+        "lhs": false,
+        "rhs": false
+      },
+      {
+        "P": true,
+        "Q": false,
+        "lhs": true,
+        "rhs": true
+      },
+      {
+        "P": true,
+        "Q": true,
+        "lhs": true,
+        "rhs": true
+      }
+    ],
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "posterior_when_outcomes_indistinguishable": 0.5,
+    "posterior_when_observation_distinguishes_the_two": 1.0,
+    "scope": "Checks the logical identity and conditioning arithmetic of the free-answer counterexample. It does not machine-prove the full paper theorem."
+  }
+}

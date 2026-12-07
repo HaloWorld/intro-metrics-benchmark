@@ -1,0 +1,52 @@
+{
+  "desktop": {
+    "scroll": 1440,
+    "width": 1440,
+    "natural": 63,
+    "charts": 4,
+    "answers": 3,
+    "linkCount": 533,
+    "fonts": [
+      "PingFang SC",
+      ".SF NS"
+    ],
+    "network": [],
+    "jsErrors": []
+  },
+  "mobile": {
+    "scroll": 390,
+    "width": 390,
+    "natural": 63,
+    "charts": 4,
+    "answers": 3,
+    "linkCount": 533,
+    "fonts": [
+      "PingFang SC",
+      ".SF NS"
+    ],
+    "network": [],
+    "jsErrors": []
+  },
+  "configuration": {
+    "headless": true,
+    "offline": true,
+    "report_sha256": "07552c8ed39a8550d39db85dca547223e150ea006afa8919a31d94028a71f32c",
+    "checked": [
+      "four scientific SVG panels",
+      "five-case interactive comparison",
+      "open individual paper and original page",
+      "open raw JSON",
+      "open anonymous expert packet",
+      "all internal anchors and local file links"
+    ]
+  },
+  "isolated_replay": {
+    "local_corpora_or_model_cache": false,
+    "matches_committed": [
+      "summary.json",
+      "report.html",
+      "expert.html",
+      "expert_packet.json"
+    ]
+  }
+}

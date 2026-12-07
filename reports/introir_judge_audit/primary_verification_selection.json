@@ -1,0 +1,147 @@
+{
+  "C09-2024": [
+    "hit",
+    "extra",
+    "disputed",
+    "inconsistent"
+  ],
+  "B05-2024": [
+    "extra"
+  ],
+  "B02-2023": [
+    "disputed"
+  ],
+  "A08-2024": [
+    "extra",
+    "disputed"
+  ],
+  "O10-2023": [
+    "extra",
+    "disputed"
+  ],
+  "O07-2024": [
+    "pre",
+    "extra",
+    "disputed"
+  ],
+  "B04-2025": [
+    "disputed",
+    "source"
+  ],
+  "B01-2023": [
+    "extra",
+    "disputed"
+  ],
+  "B03-2024": [
+    "extra",
+    "disputed"
+  ],
+  "A09-2025": [
+    "hit",
+    "extra",
+    "inconsistent"
+  ],
+  "B05-2023": [
+    "disputed",
+    "inconsistent"
+  ],
+  "O08-2023": [
+    "extra"
+  ],
+  "O07-2023": [
+    "hit",
+    "extra",
+    "disputed",
+    "inconsistent"
+  ],
+  "B06-2025": [
+    "extra",
+    "source"
+  ],
+  "A04-2024": [
+    "pre",
+    "extra",
+    "disputed"
+  ],
+  "O01-2025": [
+    "pre",
+    "extra"
+  ],
+  "C03-2025": [
+    "extra",
+    "source"
+  ],
+  "B09-2025": [
+    "extra",
+    "disputed"
+  ],
+  "O05-2024": [
+    "extra",
+    "disputed"
+  ],
+  "C06-2024": [
+    "extra",
+    "disputed",
+    "source"
+  ],
+  "A04-2025": [
+    "extra",
+    "disputed"
+  ],
+  "C01-2025": [
+    "extra",
+    "disputed"
+  ],
+  "O03-2025": [
+    "extra"
+  ],
+  "C09-2023": [
+    "inconsistent"
+  ],
+  "O05-2023": [
+    "extra"
+  ],
+  "B08-2023": [
+    "extra",
+    "disputed",
+    "source"
+  ],
+  "B06-2023": [
+    "extra"
+  ],
+  "C04-2025": [
+    "disputed"
+  ],
+  "C03-2024": [
+    "extra"
+  ],
+  "O09-2025": [
+    "disputed"
+  ],
+  "C05-2023": [
+    "disputed"
+  ],
+  "O06-2025": [
+    "pre",
+    "extra",
+    "disputed"
+  ],
+  "O03-2024": [
+    "extra"
+  ],
+  "B09-2023": [
+    "disputed"
+  ],
+  "B05-2025": [
+    "extra",
+    "disputed"
+  ],
+  "O06-2023": [
+    "pre",
+    "extra",
+    "disputed"
+  ],
+  "B10-2023": [
+    "random_agreement"
+  ]
+}

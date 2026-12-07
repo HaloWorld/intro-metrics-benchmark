@@ -1,0 +1,73 @@
+{
+  "B10-2023": [
+    "fact",
+    "hit",
+    "pre",
+    "any_factual_error_or_false_charge"
+  ],
+  "A04-2025": [
+    "fact",
+    "hit",
+    "extra",
+    "disputed",
+    "inconsistent",
+    "any_factual_error_or_false_charge"
+  ],
+  "O05-2024": [
+    "fact",
+    "inconsistent",
+    "any_factual_error_or_false_charge"
+  ],
+  "A08-2024": [
+    "fact",
+    "disputed",
+    "inconsistent",
+    "any_factual_error_or_false_charge"
+  ],
+  "C06-2024": [
+    "fact",
+    "hit",
+    "extra",
+    "disputed",
+    "inconsistent",
+    "any_factual_error_or_false_charge",
+    "source"
+  ],
+  "C01-2025": [
+    "fact",
+    "hit",
+    "extra",
+    "disputed",
+    "inconsistent",
+    "any_factual_error_or_false_charge"
+  ],
+  "O09-2025": [
+    "fact",
+    "hit",
+    "pre",
+    "disputed",
+    "inconsistent",
+    "any_factual_error_or_false_charge"
+  ],
+  "C03-2024": [
+    "fact",
+    "hit",
+    "extra",
+    "any_factual_error_or_false_charge"
+  ],
+  "O10-2023": [
+    "fact",
+    "hit",
+    "severity",
+    "pre",
+    "extra",
+    "disputed",
+    "any_factual_error_or_false_charge"
+  ],
+  "C04-2025": [
+    "fact",
+    "hit",
+    "pre",
+    "any_factual_error_or_false_charge"
+  ]
+}

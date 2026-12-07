@@ -1,0 +1,2503 @@
+{
+  "C10-2025": {
+    "history": [
+      {
+        "draft": {
+          "target": "2) Benchmarked Faster R-CNN and YOLOv8 models\nfine-tuned for the service key detection and classifica-\ntion, offering a comprehensive performance evaluation\nof their strengths and limitations.",
+          "issue": "表 II 在不同 IoU 阈值下的结果，支持怎样的模型性能结论？",
+          "critical": {
+            "interpretation": "结论中“平均 mAP”的含义。",
+            "plain": "表 II 中，YOLOv8 的 mAP50 是 81.12%，从 IoU 0.50 到 0.95 取平均后是 48.24%。结论把 81.1% 写成“平均 mAP”，容易让读者高估模型在更严格定位要求下的表现。建议分别写明两项指标及其数值。",
+            "polished": "建议在结论中分别报告 YOLOv8 的 mAP50（81.12%）和 mAP50–95（48.24%）。将 81.1% 笼统表述为“平均 mAP”，容易使读者高估模型在更严格定位要求下的表现。",
+            "importance": "这两个数值对应不同的定位要求，直接影响读者对检测精度的判断。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8"
+              },
+              {
+                "page": 3,
+                "quote": "mAP50 (%)\nmAP75 (%)\nmAP50-95 (%)"
+              },
+              {
+                "page": 3,
+                "quote": "YOLOv8\n81.12\n46.86\n48.24"
+              },
+              {
+                "page": 6,
+                "quote": "achieving an mAP@50 of 82.5% and an average mAP of\n81.1%."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "讨论中模型分数对应的测试规模。",
+            "plain": "讨论里比较了两个模型的 mAP50。建议在分数旁补上表 II 的测试规模，即 13 张图纸、共 598 个符号实例，让读者知道这些分数来自多少测试数据。",
+            "polished": "建议在讨论两种模型的 mAP50 时，一并注明表 II 所用的 13 张测试图纸及其中的 598 个符号实例，便于读者判断这项比较的样本规模。",
+            "importance": "补上图纸数和实例数，读者就能直接理解测试规模。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on\n13 images with 598 instances of test set."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "跨阈值平均后，两种模型的排名。",
+            "plain": "表 II 中，YOLOv8 在 mAP50 上领先，但在 mAP50–95 上得到 48.24%，略低于 Faster R-CNN 的 48.62%。建议把 YOLOv8 领先的结论限定在单个 IoU 阈值的比较上。",
+            "polished": "表 II 显示，YOLOv8 在 mAP50 上的优势未延续至 mAP50–95，其得分为 48.24%，略低于 Faster R-CNN 的 48.62%。建议将 YOLOv8 的领先结论限定于单一 IoU 阈值下的比较。",
+            "importance": "跨阈值指标的排名决定了模型领先的结论能否延伸到该指标。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8"
+              },
+              {
+                "page": 3,
+                "quote": "mAP50 (%)\nmAP75 (%)\nmAP50-95 (%)"
+              },
+              {
+                "page": 3,
+                "quote": "Faster R-CNN\n48.62\n25.54\n26.13"
+              },
+              {
+                "page": 3,
+                "quote": "YOLOv8\n81.12\n46.86\n48.24"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了核心区别。81.12% 是五折所训练模型在 IoU 0.50 下的平均得分，跨 IoU 阈值的结果为 48.24%。第二条补充测试规模，不改变分数或排名。第三条错读了一列，把 Faster R-CNN 的 mAP50（48.62%）当成 mAP50–95。同列比较应为 48.24% 对 26.13%，仍是 YOLOv8 领先。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V07272dc",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "结论没有说明“average mAP”平均了什么；81.1% 与表 II 的 mAP50 接近，而跨 IoU 阈值的 mAP50–95 为 48.24%。分别标明指标有助于避免误读，但这不改变表中 YOLOv8 领先的结论。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "achieving an mAP@50 of 82.5% and an average mAP of 81.1%."
+                },
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                },
+                {
+                  "page": 3,
+                  "quote": "YOLOv8 81.12 46.86 48.24"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V7fd89c9",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表 II 确实注明测试集有 13 张图纸、598 个实例；在讨论分数时重述规模有助于读者理解比较的范围，但不改变模型排名。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                },
+                {
+                  "page": 5,
+                  "quote": "with an mAP50 score of 81.1%, significantly outperforming Faster R-CNN, which achieved a score of 48.6%."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vaa4ec4e",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "48.62% 是 Faster R-CNN 的 mAP50，不是 mAP50–95。表 II 中两模型的 mAP50–95 分别为 48.24% 和 26.13%，YOLOv8 仍然领先，因此无需按该意见限制领先结论。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                },
+                {
+                  "page": 3,
+                  "quote": "Faster R-CNN 48.62 25.54 26.13"
+                },
+                {
+                  "page": 3,
+                  "quote": "YOLOv8 81.12 46.86 48.24"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      },
+      {
+        "draft": {
+          "target": "2) Benchmarked Faster R-CNN and YOLOv8 models\nfine-tuned for the service key detection and classifica-\ntion, offering a comprehensive performance evaluation\nof their strengths and limitations.",
+          "issue": "在同一批测试图纸上，从 mAP50 改用跨 IoU 阈值的 mAP50–95，两种模型的排名和分差怎样变化？",
+          "critical": {
+            "interpretation": "跨阈值比较是否仍支持选用 YOLOv8。",
+            "plain": "表 II 中，YOLOv8 在 mAP50 上领先 Faster R-CNN 32.50 个百分点。改用 mAP50–95 后，领先幅度缩小到 22.11 个百分点。建议在说明为何选用 YOLOv8 时写出这项结果，因为在这批图纸上，跨阈值比较仍支持这一选择。",
+            "polished": "建议将表 II 的跨阈值结果纳入选用 YOLOv8 的依据。在这批测试图纸上，YOLOv8 相对 Faster R-CNN 的优势从 mAP50 的 32.50 个百分点收窄至 mAP50–95 的 22.11 个百分点，两项指标均支持这一选择。",
+            "importance": "如果跨阈值后的排名逆转，模型选择就取决于采用哪项定位指标。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8"
+              },
+              {
+                "page": 3,
+                "quote": "mAP50 (%)\nmAP75 (%)\nmAP50-95 (%)"
+              },
+              {
+                "page": 3,
+                "quote": "Faster R-CNN\n48.62\n25.54\n26.13"
+              },
+              {
+                "page": 3,
+                "quote": "YOLOv8\n81.12\n46.86\n48.24"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "模型分数对应的测试规模。",
+            "plain": "建议在讨论两种模型的 mAP50 时，顺带写明表 II 的分数来自 13 张测试图纸，共含 598 个符号实例。这样读者可以直接看出比较用了多少数据。",
+            "polished": "建议在讨论两种模型的 mAP50 时注明表 II 的测试规模，即 13 张图纸、共 598 个符号实例，便于读者理解这些分数所依据的数据量。",
+            "importance": "图纸数和实例数分别说明测试用了多少张图、图中共有多少个待检测符号。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on\n13 images with 598 instances of test set."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "跨阈值比较对模型领先结论的限制。",
+            "plain": "表 II 中，YOLOv8 在 mAP50 上领先，但在 mAP50–95 上得了 48.24%，略低于 Faster R-CNN 的 48.62%。建议把 YOLOv8 领先的结论限定在表中单个 IoU 阈值的比较上。",
+            "polished": "表 II 显示，YOLOv8 在 mAP50 上的优势未延续至 mAP50–95，其得分为 48.24%，略低于 Faster R-CNN 的 48.62%。建议将 YOLOv8 的领先结论限定于表中单一 IoU 阈值下的比较。",
+            "importance": "这一读法会影响读者对模型选择的判断，尤其是在需要兼顾多种定位要求时。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8"
+              },
+              {
+                "page": 3,
+                "quote": "mAP50 (%)\nmAP75 (%)\nmAP50-95 (%)"
+              },
+              {
+                "page": 3,
+                "quote": "Faster R-CNN\n48.62\n25.54\n26.13"
+              },
+              {
+                "page": 3,
+                "quote": "YOLOv8\n81.12\n46.86\n48.24"
+              }
+            ]
+          },
+          "key_notes": "第一条关系到选用哪个模型。按表 II 同列比较，YOLOv8 的领先幅度从 32.50 个百分点缩至 22.11 个百分点，排名保持一致。第二条准确补充测试规模，不改变模型比较。第三条把 Faster R-CNN 的 mAP50（48.62%）读成了 mAP50–95。该模型的 mAP50–95 实为 26.13%，低于 YOLOv8 的 48.24%。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V2cc1cdb",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表 II 中 YOLOv8 的领先幅度从 mAP50 的 32.50 个百分点降至 mAP50–95 的 22.11 个百分点，两项指标均领先。补充跨阈值结果有助于解释模型选择，但不改变论文中 YOLOv8 领先的主要结论。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                },
+                {
+                  "page": 3,
+                  "quote": "Faster R-CNN 48.62 25.54 26.13"
+                },
+                {
+                  "page": 3,
+                  "quote": "YOLOv8 81.12 46.86 48.24"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V777f3ed",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表 II 的说明确实给出测试集为 13 张图、598 个实例。讨论分数时同时注明规模有助于读者理解证据基础，但不改变模型比较的主要结论。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V66faaa4",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "意见把 Faster R-CNN 的 mAP50（48.62%）误当作其 mAP50–95。表 II 中后者实际为 26.13%，低于 YOLOv8 的 48.24%；因此跨阈值结果仍支持 YOLOv8 领先。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "TABLE II: Comparison of Faster R-CNN and YOLOv8 on 13 images with 598 instances of test set."
+                },
+                {
+                  "page": 3,
+                  "quote": "Faster R-CNN 48.62 25.54 26.13"
+                },
+                {
+                  "page": 3,
+                  "quote": "YOLOv8 81.12 46.86 48.24"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "A02-2025": {
+    "history": [
+      {
+        "draft": {
+          "target": "MegaScale-Infer achieves up to 1.90× and 1.86× per-cost decoding throughput against state-of-the-art LLM serving systems on homogeneous and heterogeneous clusters, respectively.",
+          "issue": "异构部署的 1.86 倍单位成本解码吞吐量能归因于什么？",
+          "critical": {
+            "interpretation": "这项比较同时改变了服务软件和 GPU 配置。",
+            "plain": "MegaScale-Infer 用 H20 跑注意力、用 L40S 跑专家，比较对象是全部使用 H20 的 TensorRT-LLM。建议把最高 1.86 倍写成整套部署的收益；这组比较无法单独算出更换软件带来了多少收益。",
+            "polished": "最高 1.86 倍来自两套部署的比较：MegaScale-Infer 将注意力和专家分别部署在 H20 和 L40S 上，TensorRT-LLM 全部使用 H20。建议将该结果归于整体部署，因为这一对照无法分离服务软件的独立贡献。",
+            "importance": "这决定了读者能否用 1.86 倍来估计保留原有硬件、只更换服务软件的收益。",
+            "evidence": [
+              {
+                "page": 10,
+                "quote": "assigns H20 for attention modules and L40S for experts."
+              },
+              {
+                "page": 10,
+                "quote": "3.24× and 1.86× on the unit cost decoding throughput compared to vLLM and TensorRT-LLM on H20, respectively."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "L20 是表示购置价格时使用的参照卡。",
+            "plain": "建议在 1.86 倍旁注明，实验按 GPU 购置价计算成本，并把 L20 的价格记为 1。这样读者可以直接用表 3 的相对价格复算。",
+            "polished": "建议在报告 1.86 倍时注明成本采用 GPU 购置价，并以 L20 的价格为单位，方便读者按表 3 的相对价格复核结果。",
+            "importance": "统一价格单位便于复算，两套部署的吞吐量之比保持不变。",
+            "evidence": [
+              {
+                "page": 10,
+                "quote": "Here we define cost with the normalized purchase price"
+              },
+              {
+                "page": 6,
+                "quote": "Table 3: Performance specifications and cost-effectiveness of different hardware. Prices are normalized by L20."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "按购置价归一化已经控制了硬件选型对吞吐量比较的影响。",
+            "plain": "两套部署都用各自的 GPU 购置成本去除解码吞吐量，这样就扣除了选用不同 GPU 对结果的影响。建议把最高 1.86 倍归为服务软件本身的收益。",
+            "polished": "两套部署的解码吞吐量均按各自的 GPU 购置成本归一化，因此比较中已控制硬件选型的影响。建议将最高 1.86 倍归因于服务软件的独立贡献。",
+            "importance": "这一归因直接影响读者对软件本身能带来多大收益的判断。",
+            "evidence": [
+              {
+                "page": 10,
+                "quote": "Here we define cost with the normalized purchase price"
+              },
+              {
+                "page": 10,
+                "quote": "3.24× and 1.86× on the unit cost decoding throughput compared to vLLM and TensorRT-LLM on H20, respectively."
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了决定归因的对照条件：两组同时更换了软件和硬件配置。第二条说清了价格单位；换一个统一的计价单位，两组的比值仍相同。第三条错在把按价格折算当成控制了硬件差异。第 10 页明确指出，L40S 每单位成本能提供更高的算力，把专家分配给它正是异构部署取得收益的原因之一。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V3761dd9",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "1.86 倍比较同时涉及不同服务系统和不同 GPU 配置，因而是整套部署的结果，不能据此分离出只更换软件的收益。这个区别直接决定如何理解论文的核心性能贡献。",
+              "evidence": [
+                {
+                  "page": 10,
+                  "quote": "assigns H20 for attention modules and L40S for experts."
+                },
+                {
+                  "page": 10,
+                  "quote": "3.24× and 1.86× on the unit cost decoding throughput compared to vLLM and TensorRT-LLM on H20, respectively."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vf61743d",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文以归一化购置价计算成本，表 3 以 L20 为价格基准。注明这一单位有助于结合吞吐量和 GPU 配置复核；统一改变价格单位不会改变两套部署的单位成本吞吐量之比。",
+              "evidence": [
+                {
+                  "page": 10,
+                  "quote": "Here we define cost with the normalized purchase price"
+                },
+                {
+                  "page": 6,
+                  "quote": "Table 3: Performance specifications and cost-effectiveness of different hardware. Prices are normalized by L20."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vc72a18e",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "购置价归一化衡量的是单位成本吞吐量，并未消除 GPU 的带宽、算力和配置差异。论文明确将异构部署的收益归于两种 GPU 的优势，因此不能把 1.86 倍视为软件的独立收益。",
+              "evidence": [
+                {
+                  "page": 10,
+                  "quote": "Here we define cost with the normalized purchase price"
+                },
+                {
+                  "page": 10,
+                  "quote": "Our heterogeneous deployment simultaneously maximizes the advantages of the high bandwidth of H20 and the cost-effective compute power of L40S."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "C06-2023": {
+    "history": [
+      {
+        "draft": {
+          "target": "We identify the relevant symmetries for exchangeable items and conclude that there are exactly 23 nondegenerate combinatorial types for m = 3 and 3,706,261 such types for m = 4 (Theorem 6).",
+          "issue": "计算非退化类型时，哪些立方体对称变换代表可交换物品的重新编号？",
+          "critical": {
+            "interpretation": "23 类与 6 类的差别取决于哪些剖分被视为同一类。",
+            "plain": "建议在引言中说明，23 和 3,706,261 都只把重新编号物品后相同的剖分算作一类。重新编号会保留代表空物品包的原点。如果允许把原点移到其他顶点的立方体对称变换，三件物品就只剩 6 类。",
+            "polished": "建议在引言中明确这两个计数的等价条件。23 和 3,706,261 均按物品置换计数，因此保留了代表空物品包的原点。若放宽到可移动原点的全部立方体对称，三件物品的计数便降为 6 类。",
+            "importance": "等价条件决定了论文声称分出了多少种拍卖类型。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "This number expands to 23 if we consider the possible choices of locating the origin."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "三件物品时，可以用保留物品标签的计数作为参照。",
+            "plain": "建议在 23 旁边补上表 1 中的 74。三件物品保留各自标签时有 74 种正则三角剖分，把仅因物品重新编号而不同的剖分合并后得到 23 类。",
+            "polished": "建议引用表 1 的带标签计数作为对照。三件物品对应 74 种带标签的正则三角剖分，按物品置换归类后得到引言所报的 23 类。",
+            "importance": "74 给读者一个理解 23 的起点，现有分类和计数均可保留。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "Table 1. Triangulations of m-cubes."
+              },
+              {
+                "page": 8,
+                "quote": "3\n74\n74\n23\n6"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "例 7 的定价对物品置换保持不变，据此判断该例所属的完整立方体对称轨道贡献几类。",
+            "plain": "例 7 中，只要物品件数相同，价格就相同，所以任意交换物品编号都会保留这个剖分。因此，它所属的整个立方体对称轨道在 23 类中只占一类。建议用这个例子说明两种计数何时一致。",
+            "polished": "例 7 的价格只取决于物品包的基数，故其剖分在任意物品置换下保持不变。由此可见，该剖分所属的完整立方体对称轨道在 23 类中仅贡献一类。建议以此例说明两种计数一致的情形。",
+            "importance": "这决定了能否用例 7 说明一个完整立方体对称轨道在按物品置换分类后仍保持完整。",
+            "evidence": [
+              {
+                "page": 7,
+                "quote": "with p000 = 0, p100 = p010 = p001 = 1/4, p110 = p101 = p011 = 2/3, and p111 = 5/6."
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了核心计数的等价条件。第二条补充带标签的参照值，不改变 23 类的解释。第三条对例 7 价格对称性的判断成立，错误发生在从一个剖分推到整个轨道的那一步。物品置换保留这个剖分，仍可能有移动原点的对称变换将它变成另一个剖分。第 10 页明确指出，例 7 所属的完整轨道恰好分成两个物品置换轨道。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V45289ae",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "23 和 3,706,261 按物品置换归类；该置换保留原点。三件物品若按完整立方体对称群归类，则为 6 类。这一等价条件决定核心计数的含义。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "on the coordinate directions; this is precisely the stabilizer of the origin in Γm"
+                },
+                {
+                  "page": 9,
+                  "quote": "The six Γ3-orbits of triangulations of the 3-cube are depicted in Fig. 4."
+                },
+                {
+                  "page": 9,
+                  "quote": "This number expands to 23 if we consider the possible choices of locating the origin."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vc9bdce6",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表 1 给出三件物品的 74 种正则三角剖分和 23 个物品置换轨道。补充 74 有助于理解计数，但不改变论文的分类结论。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "Table 1. Triangulations of m-cubes. Orbit sizes refer to regular triangulations"
+                },
+                {
+                  "page": 8,
+                  "quote": "3 74 74 23 6"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vcd2dcf2",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "例 7 的价格确实按物品包大小对称，但这只能说明该剖分自身在物品置换下不变，不能推出整个立方体对称轨道只有一个物品置换轨道。原文明确说该轨道分成两类。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "with p000 = 0, p100 = p010 = p001 = 1/4, p110 = p101 = p011 = 2/3, and p111 = 5/6."
+                },
+                {
+                  "page": 10,
+                  "quote": "Its Γ3-orbit splits into two Sym(3)-orbits"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "O04-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "The soundness theorem states that, for\nany function F that is weight-preserving for a preorder ≾, a semi-progression\nfrom R to F(R) allows us to conclude that the relation R is contained in ≾.",
+          "issue": "从 R 到 F(R) 的半推进推导 R ⊆ ≾ 时，原子观察在什么条件下需要单独检查？",
+          "critical": {
+            "interpretation": "定理对候选关系 R 的要求",
+            "plain": "引言漏了一个前提：对 R 中的每一对进程，左边满足的每个原子观察，右边也要满足。应把这一条补回定理陈述，否则结论对含拒绝观察的预序可能失效。",
+            "polished": "建议在引言的定理陈述中补明 R 的相容性前提，即 R 必须从左向右保持所选观察族中的每个原子观察。省略该前提后，结论对含拒绝观察的预序可能失效。",
+            "importance": "这项前提决定哪些候选关系可以用来证明预序包含。",
+            "evidence": [
+              {
+                "page": 6,
+                "quote": "Then for any relation R that is compliant with O,"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "观察族不含原子观察的特例",
+            "plain": "建议在定理后举一个例子：如果观察公式只用动作模态和合取构成，就没有原子观察要检查，任何 R 都自动满足相容条件。",
+            "polished": "建议在定理后以仅由动作模态和合取构成的观察族为例。此时原子观察的集合为空，因此相容条件对任意 R 自动成立。",
+            "importance": "这个例子能说明何时可以省去一项检查，同时保留一般定理的全部前提。",
+            "evidence": [
+              {
+                "page": 6,
+                "quote": "for all atomic observables a in O and for all P R Q,"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "原子观察的局部性与动作匹配的关系",
+            "plain": "原子观察只看进程当前能走哪些动作，所以半推进的动作匹配已经保证 R 保持这些观察，即使有拒绝观察也是如此。建议保留引言中的陈述。",
+            "polished": "原子观察完全取决于当前状态的出边，因而半推进所要求的动作匹配足以保证 R 的原子相容性，包括对拒绝观察的保持。建议保留引言中的陈述。",
+            "importance": "这一判断直接影响引言是否需要列出相容条件。",
+            "evidence": [
+              {
+                "page": 4,
+                "quote": "they can be checked by looking only at the\nimmediate outgoing transitions emanating from a process."
+              }
+            ]
+          },
+          "key_notes": "第一项指出定理遗漏的前提，第二项给出该前提自动成立的特例。第三项把局部可检查误读为单向动作匹配足以保持观察。取 F 为恒等函数，令 R 只含一对进程，左边没有出边，右边可以执行动作 μ。此时 F 保权，左边没有动作需要匹配，所以 R 半推进到自身。但只有左边满足拒绝 μ，故 R 不包含于相应预序。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V2905a1f",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "正文中的健全性定义只适用于相容的 R，引言遗漏这一前提会扩大定理的适用范围。包含拒绝观察时，半推进本身不足以保证结论，因此该遗漏影响核心证明方法的正确使用。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "Then for any relation R that is compliant with O,"
+                },
+                {
+                  "page": 6,
+                  "quote": "To handle atomic observables such as refusals, the following compliance requirement is needed."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V1273ceb",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "相容性只要求保持观察族中的原子观察；若观察族没有原子观察，该全称条件对任意 R 都自动成立。这个特例有助于解释何时无需检查相容性，但不改变一般定理。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "if, for all atomic observables a in O and for all P R Q,"
+                },
+                {
+                  "page": 4,
+                  "quote": "Without the atomic observables, this is the positive fragment of Hennessy-Milner logic"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V9e9a931",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "原子观察的局部性不意味着单向动作匹配能保持它们：左侧不能执行某动作而右侧能执行时，半推进仍可成立，但左侧的拒绝观察不被右侧保持。所引原文确实讨论局部性，却不支持该推论。",
+              "evidence": [
+                {
+                  "page": 4,
+                  "quote": "they can be checked by looking only at the immediate outgoing transitions emanating from a process."
+                },
+                {
+                  "page": 6,
+                  "quote": "To handle atomic observables such as refusals, the following compliance requirement is needed."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "A05-2023": {
+    "history": [
+      {
+        "draft": {
+          "target": "Experimental results demonstrated that Law-Match could significantly improve the underlying models’ performance and outperform the baselines, verifying the importance of the law articles in legal case matching.",
+          "issue": "ELAM 的对照实验能把多少准确率增益归因于选用了案件实际引用的法条？",
+          "critical": {
+            "interpretation": "随机法条也带来增益，因此需要区分框架的总增益与选对法条带来的额外增益。",
+            "plain": "在 ELAM 上，即使把实际引用的法条全部换成随机法条，Law-Match 的准确率仍高于基础模型。建议用实际法条与随机法条之间的准确率差来说明选对法条的价值。把相对基础模型的全部提升都归给选对法条，会高估这项贡献。",
+            "polished": "在 ELAM 上，实际引用的法条全部替换为随机法条后，Law-Match 的准确率仍超过基础模型。建议以实际法条条件相对随机法条条件的准确率增量衡量法条选择的贡献。将相对基础模型的总增益归于法条选择，会高估其贡献。",
+            "importance": "这决定了实验支持的是整套模型的收益，还是其中可归于法条选择的部分。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "It improved the underlying matching models even the law articles are randomly selected"
+              },
+              {
+                "page": 9,
+                "quote": "high-quality law articles can further enhance the matching accuracy."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "法条替换实验报告的是 ELAM 上的匹配准确率。",
+            "plain": "图 6 用 ELAM 上的准确率衡量替换法条后的表现。建议在引言引用这项对照时写明数据集和指标，让读者知道这项结果的范围。",
+            "polished": "图 6 以 ELAM 上的匹配准确率评估法条替换的影响。建议引言在援引该对照时注明数据集与评价指标，明确结果的适用范围。",
+            "importance": "注明数据集和指标，读者就能区分这项对照与三个数据集上的总体性能比较。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "Figure 6: Performance of Law-Match (abbr. LM) w.r.t. differ-\nent ratio of (oracle) cited law articles on ELAM."
+              },
+              {
+                "page": 9,
+                "quote": "Figure 6 illustrates the matching accuracy of Law-\nMatch"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "图 6 的 0% 组保留框架并移除全部法条文本。",
+            "plain": "图 6 的 0% 组保留了 Law-Match，但没有输入任何法条文本。建议用 100% 组和 0% 组的准确率差，说明在同一框架里加入法条文本能带来多少提升。",
+            "polished": "图 6 的 0% 条件保留了 Law-Match 框架，并移除了全部法条文本输入。建议以 100% 与 0% 两组的准确率之差，量化同一框架下引入法条文本所带来的增益。",
+            "importance": "0% 组的输入决定了两组之差能够回答哪个问题。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "Figure 6: Performance of Law-Match (abbr. LM) w.r.t. differ-\nent ratio of (oracle) cited law articles on ELAM."
+              },
+              {
+                "page": 9,
+                "quote": "0%, 50%, and 100% of the oracle law articles are kept"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了归因问题。随机法条条件下仍有增益，而实际引用的法条带来额外提升。第二条准确限定了图 6 的数据集和指标，只需澄清表述。第三条把“保留 0% 的实际引用法条”误读成“没有法条输入”。第 9 页说明其余法条均由随机法条替换，因此两组之差衡量的是法条选择的影响。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V20c2651",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "ELAM 上随机法条条件仍优于基础模型，而实际引用法条可进一步提高准确率。这个对照直接影响如何理解核心结论：模型的总增益不能全部归因于选对法条；两种法条条件之差反映该实验设置下法条选择的额外收益。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "It improved the underlying matching models even the law articles are randomly selected"
+                },
+                {
+                  "page": 9,
+                  "quote": "high-quality law articles can further enhance the matching accuracy."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V691bdb6",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "图 6 的法条替换对照使用 ELAM 的匹配准确率。注明数据集和指标有助于区分该对照与三数据集总体比较，但不改变论文的核心结论。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "Figure 6: Performance of Law-Match (abbr. LM) w.r.t. different ratio of (oracle) cited law articles on ELAM."
+                },
+                {
+                  "page": 9,
+                  "quote": "Figure 6 illustrates the matching accuracy of Law-Match"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vfac402a",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "0% 表示不保留实际引用的法条，其余位置由随机法条替换，并非移除全部法条文本。因此，100% 与 0% 的差异比较的是实际引用法条与随机法条，不能量化输入法条文本相对于不输入的收益。提交的引文确实涉及该对照，但完整表述否定了该意见。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "0%, 50%, and 100% of the oracle law articles are kept"
+                },
+                {
+                  "page": 9,
+                  "quote": "others are replaced with random law articles"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "A03-2023": {
+    "history": [
+      {
+        "draft": {
+          "target": "Out of 2,228 commercially-available spy devices we gather, we analyze a random sample of 163 devices and find that 29% are advertised for some form of covert surveillance and several are explicitly marketed for spying on an intimate partner.",
+          "issue": "商品广告把伴侣列为多个可能目标之一，与专门宣传监视伴侣，在统计上如何区分？",
+          "critical": {
+            "interpretation": "引言中的百分比和后面的“several”分别描述两种范围不同的广告用途。",
+            "plain": "29%指样本中宣传某种隐蔽监视用途的商品。专门宣传监视伴侣的商品只是其中一部分。建议保留这层区分，否则会高估专门面向伴侣监视的营销有多普遍。",
+            "polished": "建议保留引言对两类广告用途的区分。29%概括样本中宣传各类隐蔽监视用途的商品，专门宣传监视伴侣的商品仅占其中一部分。混用两者会高估此类定向营销的普遍程度。",
+            "importance": "这决定了读者能否用29%来描述商家专门推销伴侣监视这一现象的规模。",
+            "evidence": [
+              {
+                "page": 6,
+                "quote": "we considered the device to be advertised only for general covert surveillance."
+              },
+              {
+                "page": 10,
+                "quote": "advertised specifically for spying on an intimate partner."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "在一般隐蔽监视广告中，把伴侣列为可能目标的方式已有细分。",
+            "plain": "建议在汇总一般隐蔽监视广告时，注明哪些广告提到了伴侣：5件只用文字，6件只用图片，2件同时用了文字和图片。这样读者能看清这一判断的依据。",
+            "polished": "建议在一般隐蔽监视广告的汇总中注明，将伴侣列为可能目标的商品有5件仅见于文字、6件仅见于图片、2件兼见于图文，以便读者核对判断依据。",
+            "importance": "这项补充说明了广告证据来自哪里，不影响两类用途的划分。",
+            "evidence": [
+              {
+                "page": 10,
+                "quote": "either in text (5), pictures (6), or both text and pictures (2)."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "对伴侣目标的单独记录使同一商品进入了两个用途类别。",
+            "plain": "一般隐蔽监视广告只要把伴侣列为可能目标，编码时就也把商品算进了专门宣传监视伴侣的一类。建议先扣除这些重复项，再报告后一类的数量。",
+            "polished": "编码将一般隐蔽监视广告中列举伴侣为可能目标的商品，同时计入了专门宣传伴侣监视的类别。建议在报告后一类的数量前剔除这部分重复计数。",
+            "importance": "这项判断直接影响专门宣传伴侣监视的商品应计入多少件。",
+            "evidence": [
+              {
+                "page": 6,
+                "quote": "We separately noted whether intimate partners are listed among the possible targets."
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了核心量词：把29%套到专门宣传伴侣监视的商品上，会改变对市场规模的理解。第二条准确交代了图文证据的来源，只改善报告的清晰度。第三条将单独记录一个特征误读为重复归类。第6页明确规定，列举多个可能目标的商品在用途上只归入一般隐蔽监视类，因此所建议的扣减没有依据。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V1066a01",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "引言的29%涵盖各种隐蔽监视用途；正文另将专门针对伴侣的广告与一般隐蔽监视广告区分。把29%直接当作专门针对伴侣营销的比例，会改变对核心发现规模的理解。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "29% are advertised for some form of covert surveillance"
+                },
+                {
+                  "page": 6,
+                  "quote": "we considered the device to be advertised only for general covert surveillance."
+                },
+                {
+                  "page": 10,
+                  "quote": "In addition to general covert spy devices, we see seven devices advertised specifically for spying on an intimate partner."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Veffcb20",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "正文将一般隐蔽监视广告中列出伴侣的方式细分为文字、图片和图文兼有三种。补充这一细节有助于读者理解判断依据，但不改变核心结论。",
+              "evidence": [
+                {
+                  "page": 10,
+                  "quote": "either in text (5), pictures (6), or both text and pictures (2)."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V28462ac",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "引用的单独记录确实存在，但正文明确说这些商品只归入一般隐蔽监视类别；单独记录伴侣是否被列为目标，不等于将它们再次计入专门针对伴侣的类别，因此没有依据要求扣除重复项。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "we considered the device to be advertised only for general covert surveillance."
+                },
+                {
+                  "page": 6,
+                  "quote": "We separately noted whether intimate partners are listed among the possible targets."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "O08-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "As a result, we come up with organizational capabilities in the ﬁelds of structure, technology, people, and task following Leavitt’s Diamond model [13].",
+          "issue": "引言并列了四个维度。技术在案例结果中究竟起什么作用？",
+          "critical": {
+            "interpretation": "模型涵盖四个维度，案例识别出的能力分属其中三个维度。",
+            "plain": "引言把技术和另外三项并列，容易让人以为案例也找出了一组技术能力。建议写清楚，十二项能力分属人员、结构和任务，技术在框架中起驱动作用。",
+            "polished": "引言的并列表述容易使读者将技术也理解为一类案例识别出的能力。建议明确十二项能力归于人员、结构和任务三个维度，并说明技术在框架中承担驱动作用。",
+            "importance": "这决定了读者会把哪几类能力视为案例的核心产出。",
+            "evidence": [
+              {
+                "page": 4,
+                "quote": "assign the identified organizational capabilities to the three dimensions [13]: people, structure, and task."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "四维模型与技术居于中心的改编各有文献来源。",
+            "plain": "建议保留[13]作为四维模型的出处，在说明为什么把技术放在中心时补引[44]。正文把这项改编归给了[44]。",
+            "polished": "建议以[13]标注四维模型的来源，并在说明技术的中心地位时补引[44]，与正文对该项改编的归属保持一致。",
+            "importance": "补引能让读者查到框架改编的出处，不影响十二项能力的分类。",
+            "evidence": [
+              {
+                "page": 4,
+                "quote": "[44] adjusted Leavitt’s Diamond model with technology in the center"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "技术的驱动地位是从本案例材料中归纳出来的。",
+            "plain": "讨论指出，本文框架显示技术是组织变革的关键驱动力。建议在引言中明确，这一驱动关系也是从案例材料中归纳出的发现。",
+            "polished": "讨论将技术视为本文框架所揭示的组织变革关键驱动力。建议引言明确将这一驱动关系也列为从案例材料中归纳出的研究发现。",
+            "importance": "这会影响读者对案例贡献的判断，即案例是否还识别出了能力框架背后的驱动关系。",
+            "evidence": [
+              {
+                "page": 5,
+                "quote": "our framework demonstrates that technology is a key driver of enterprise changes."
+              }
+            ]
+          },
+          "key_notes": "第一条关系到核心结果的范围。将技术也列作能力类别，会把案例报告的三类能力读成四类。第二条只校准文献归属。第三条误判了驱动关系的来源：第5页确有该表述，但第4页交代，研究先采纳技术驱动变革的假设，再据此对能力进行分类。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V3189787",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "引言将技术与其他三个领域并列，容易误认为技术也是案例识别出的能力类别。正文明确将识别出的能力分配到人员、结构和任务三个维度，每个维度四项；技术则是驱动因素。这关系到核心产出的范围。",
+              "evidence": [
+                {
+                  "page": 4,
+                  "quote": "assign the identified organizational capabilities to the three dimensions [13]: people, structure, and task."
+                },
+                {
+                  "page": 5,
+                  "quote": "The analysis revealed four capabilities for each of the dimensions of people, structure, and task"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vfda61ca",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "正文将四维模型归于[13]，将技术居中的改编归于[44]。在引言说明技术的中心地位时补引[44]有助于准确追溯框架来源，但不改变能力分类。",
+              "evidence": [
+                {
+                  "page": 4,
+                  "quote": "[44] adjusted Leavitt’s Diamond model with technology in the center"
+                },
+                {
+                  "page": 4,
+                  "quote": "people, structure, task, and technology - that influence each other [13]."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V47d34dc",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "讨论确实称框架显示技术是关键驱动力，但方法部分明确说研究沿用了技术作为关键驱动力的既有假设。因此，建议将这一关系写成从案例材料中归纳出的发现，会误述其来源。",
+              "evidence": [
+                {
+                  "page": 5,
+                  "quote": "our framework demonstrates that technology is a key driver of enterprise changes."
+                },
+                {
+                  "page": 4,
+                  "quote": "We followed those assumptions of technology as key driver"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "C01-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "The process is single-pass, meaning each input data is processed only once.",
+          "issue": "MedMNIST 准确率比较中，一次超向量生成试验与一遍训练数据各指什么？",
+          "critical": {
+            "interpretation": "引言描述常规 HDC 的单遍学习，实验另行采用多轮训练。",
+            "plain": "MedMNIST 实验每轮都用完整训练集。论文报告的准确率优势来自多轮训练的比较，建议在介绍这项优势时写明训练条件。",
+            "polished": "MedMNIST 实验在每个训练轮次遍历完整训练集。建议将所报告的准确率优势明确限定于这一多轮训练比较。",
+            "importance": "若把结果读成只看每个样本一次就能取得该优势，就会改变对核心准确率结果及其训练成本的理解。",
+            "evidence": [
+              {
+                "page": 4,
+                "quote": "Throughout each epoch, we process the entire training dataset"
+              },
+              {
+                "page": 4,
+                "quote": "When assessing the validation accuracy performance for the initial 30 epochs"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "随机基线的试验次数与一次试验内的训练轮数需要分别说明。",
+            "plain": "基线做了十次随机试验，论文取其中最好的结果。建议把这十次写成“随机试验次数”，把每次试验用了多少轮训练单独列出。",
+            "polished": "论文报告十次随机基线试验中的最佳结果。建议以“随机试验次数”标注这十次重复，并单列每次试验的训练轮数。",
+            "importance": "分别列出这两个数，读者就能复现基线的择优过程。这个标注只影响实验说明。",
+            "evidence": [
+              {
+                "page": 4,
+                "quote": "we present the best result among 10 trials."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "生成器的一次迭代对应分类器对训练集的一次遍历。",
+            "plain": "所提方法一次就能生成所需的超向量，因此它在 MedMNIST 上报告的准确率只用一遍训练集就取得了。建议把这项结果标为单遍训练准确率。",
+            "polished": "所提生成器在一次迭代中即可生成所需超向量，据此可将所报告的 MedMNIST 准确率归为单次遍历训练集所得。建议明确标注其为单遍训练准确率。",
+            "importance": "这一判断决定读者会把报告的准确率归入哪种训练条件。",
+            "evidence": [
+              {
+                "page": 3,
+                "quote": "Our primary objective is to achieve optimal randomness in a single iteration"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了准确率优势成立的训练条件，也保留了引言作为背景描述的原意。第二条有助于复现，但分别标注试验次数和训练轮数不会改变比较结果。第三条把生成超向量的迭代次数当成遍历训练集的次数。第 3 页的引文讨论生成器，第 4 页明确说明每轮使用完整训练集，并比较了前 30 轮的验证准确率。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vfcbdd58",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "引言将单遍学习作为 HDC 的一种处理方式，同时指出多轮处理也常见；MedMNIST 实验明确采用按轮训练，并讨论前 30 轮的验证准确率。把所报告的优势误读为单遍训练结果，会改变对核心准确率结果和训练成本的理解。",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "While some state-of-the-art (SOTA) approaches adopt single-pass learning [15], epoch-based processing is also popular [7, 35]."
+                },
+                {
+                  "page": 4,
+                  "quote": "Throughout each epoch, we process the entire training dataset"
+                },
+                {
+                  "page": 4,
+                  "quote": "When assessing the validation accuracy performance for the initial 30 epochs"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Va5386ce",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文确实从随机基线的 10 次试验中选取最佳结果，而训练轮数是另一个维度。分别报告有助于理解和复现实验择优过程，但这两个数字本身不足以保证完整复现；该澄清不改变核心结论。",
+              "evidence": [
+                {
+                  "page": 4,
+                  "quote": "for the Baseline design with random HV generators, we present the best result among 10 trials."
+                },
+                {
+                  "page": 4,
+                  "quote": "Throughout each epoch, we process the entire training dataset"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vb0b6d37",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "所引的单次迭代属于超向量生成目标，不能等同于分类器只遍历训练集一次。论文明确说明 MedMNIST 使用按轮训练，并比较前 30 轮的验证准确率，因此不能将报告结果标为单遍训练所得。",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "Our primary objective is to achieve optimal randomness in a single iteration"
+                },
+                {
+                  "page": 4,
+                  "quote": "We incorporate epoch-based training options"
+                },
+                {
+                  "page": 4,
+                  "quote": "When assessing the validation accuracy performance for the initial 30 epochs"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "O09-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "Additionally, we outline a methodology for quantifying predictability using Sample Entropy (SampEn).",
+          "issue": "样本熵与参与者并排经过障碍物时的距离有多强的关联，取决于怎样选取参数、怎样解读回归结果。",
+          "critical": {
+            "interpretation": "并排距离既参与了样本熵参数的选择，也用于评价拟合程度。",
+            "plain": "研究用参与者与障碍物的并排距离来挑选样本熵参数，得到的最高 R² 为 0.8708。建议把它写成本次数据上的最佳拟合。要判断这组参数能否预测新轨迹上的距离，需要先固定参数，再用新数据检验。",
+            "polished": "样本熵参数按其与障碍物并排距离的拟合程度选定。建议将 R² = 0.8708 表述为本次数据中择参后的最高拟合度。评估这组参数对新轨迹的预测能力，需要固定参数后进行独立检验。",
+            "importance": "参数选择是否用到了待解释的行为数据，决定了这个数值能在多大程度上支持预测。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "chose the optimal values through regression against spatial metrics."
+              },
+              {
+                "page": 8,
+                "quote": "obstacle exhibits the highest coefficient of determination 𝑅2 value of 0.8708"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "参数 m 表示参与比较的序列长度，可以用障碍物轨迹的采样率换算成时间。",
+            "plain": "拟合障碍物并排距离时，最佳 m 是 84。障碍物轨迹每秒采样 40 次，84 个采样点约覆盖 2.1 秒。建议在 m 旁标出这个时长，让读者知道计算样本熵时比较的是多长的运动片段。",
+            "polished": "障碍物并排距离的最佳拟合对应 m = 84。按障碍物轨迹 40 Hz 的采样率，所比较的序列约长 2.1 秒。建议在参数值旁注明这一时间尺度，便于理解样本熵计算所用的运动片段长度。",
+            "importance": "以秒为单位说明序列长度，能让读者直接理解 m 的含义。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "of 0.8708, achieved with SampEn parameters 𝑚= 84"
+              },
+              {
+                "page": 4,
+                "quote": "collection of ten 10-s spatio-temporal signals, sampled at 40 Hz,"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "两项 R² 的差值表示在速度模型中加入样本熵带来的解释率增量。",
+            "plain": "只用速度解释障碍物并排距离时，R² 是 0.0308。在这个模型中加入样本熵后，R² 升到 0.8708。建议报告两者的差值 0.8400，说明在已考虑速度后，样本熵还能多解释多少距离差异。",
+            "polished": "对于障碍物并排距离，在仅含速度的模型中加入样本熵，R² 由 0.0308 升至 0.8708。建议报告 ΔR² = 0.8400，以量化样本熵在控制速度后的额外解释力。",
+            "importance": "控制速度后熵还能解释多少变异，直接关系到能否将行为差异单独归因于运动可预测性。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "The regression of entropy against side-by-side distance to the obstacle"
+              },
+              {
+                "page": 8,
+                "quote": "𝑅2 = 0.5452 for average distance and 0.0308 for side-by-side."
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了最高 R² 的来源。用距离数据选参，再报告对该距离的最佳拟合，可以说明样本内关联，跨轨迹预测力仍待检验。第二条只把采样点数换算为秒，方便理解参数，不改变回归结果。第三条的两个数值和减法都对，错在模型关系。第 8 页分别用样本熵和速度拟合同一距离，0.8708 来自样本熵单独回归。要计算控制速度后的增量，还需要同时包含速度和样本熵的模型。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vaccb0e7",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "文中依据空间指标的回归选择参数，并报告择参后的最高 R²。将其限定为本次数据的最佳拟合、用独立数据检验预测能力是有用的建议；但文中这里报告的是相关性，未据此声称已验证新轨迹预测。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "chose the optimal values through regression against spatial metrics"
+                },
+                {
+                  "page": 8,
+                  "quote": "obstacle exhibits the highest coefficient of determination R² value of 0.8708"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vad2698d",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "文中将 m 定义为待比较序列的长度，障碍物信号采样率为 40 Hz，因此 84 个采样点约对应 2.1 秒。补充这个时间尺度有助于理解参数，但不改变主要结论。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "which corresponds to the length of the sequences to be compared"
+                },
+                {
+                  "page": 4,
+                  "quote": "collection of ten 10-s spatio-temporal signals, sampled at 40 Hz"
+                },
+                {
+                  "page": 8,
+                  "quote": "of 0.8708, achieved with SampEn parameters m = 84"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V6778250",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "文中比较的是熵与速度分别进行的回归，没有报告在速度模型中加入熵的联合回归。两个单独模型的 R² 之差不能解释为控制速度后的增量。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "The regression of entropy against side-by-side distance to the obstacle"
+                },
+                {
+                  "page": 8,
+                  "quote": "the model poorly explains variability in obstacle distance"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      },
+      {
+        "draft": {
+          "target": "Additionally, we outline a methodology for quantifying predictability using Sample Entropy (SampEn).",
+          "issue": "参与者与障碍物并排时，样本熵和障碍物速度对避让距离的拟合优劣，是否取决于从哪里量距离？",
+          "critical": {
+            "interpretation": "把距离的参照点从障碍物换成场景中心，样本熵与速度的拟合优劣随之反转。",
+            "plain": "参与者与障碍物并排时，如果量到障碍物的距离，选好参数的样本熵比速度拟合得好得多（R² 分别为 0.8708 和 0.0308）。如果量到场景中心的距离，则是速度略好（0.7375 对 0.6790）。建议把“样本熵拟合得更好”这一结论限定在到障碍物的并排距离上。",
+            "polished": "对于并排时刻，样本熵择参后的拟合优势取决于距离的参照点。以障碍物为参照，样本熵的 R² 远高于速度（0.8708 对 0.0308）；以场景中心为参照，速度的 R² 略高于样本熵（0.7375 对 0.6790）。建议在概括并排距离的结果时，将样本熵的拟合优势明确限定于障碍物参照。",
+            "importance": "参照点决定了对同一次避让行为应得出哪项结论：样本熵更能解释人与移动障碍物之间留出的距离，速度则略能更好地解释人偏离场景中心的距离。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "obstacle exhibits the highest coefficient of determination 𝑅2 value\nof 0.8708"
+              },
+              {
+                "page": 8,
+                "quote": "side-by-side distance to the center reveals an 𝑅2 = 0.6790"
+              },
+              {
+                "page": 8,
+                "quote": "an 𝑅2 = 0.7375 for side-by-side distance to the scene center."
+              },
+              {
+                "page": 8,
+                "quote": "𝑅2 = 0.5452 for average distance and 0.0308 for side-by-side."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "样本熵参数 m 给出了所比较的障碍物运动片段的长度。",
+            "plain": "拟合到障碍物的并排距离时，最佳 m 是 84。障碍物轨迹每秒采样 40 次，所以比较的是约 2.1 秒长的运动片段。建议在 m = 84 旁标出这个时长。",
+            "polished": "到障碍物的并排距离在 m = 84 时取得最佳拟合。按障碍物轨迹 40 Hz 的采样率换算，样本熵所比较的运动片段约长 2.1 秒。建议在该参数值旁注明对应时长。",
+            "importance": "用秒数标注 m，读者可以直接看出计算中每个运动片段有多长。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "of 0.8708, achieved with SampEn parameters 𝑚= 84"
+              },
+              {
+                "page": 6,
+                "quote": "which corresponds to the length of the\nsequences to be compared"
+              },
+              {
+                "page": 4,
+                "quote": "collection of ten 10-s spatio-temporal signals, sampled at 40 Hz,"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "到障碍物的并排距离有两个模型，后一个在速度模型的基础上加入了样本熵。",
+            "plain": "只用障碍物速度拟合到障碍物的并排距离时，R² 是 0.0308。在这个模型里加上样本熵后，R² 升到 0.8708。建议报告两者的差值 0.8400，说明考虑速度后，样本熵还能多解释多少距离差异。",
+            "polished": "对于到障碍物的并排距离，在仅含速度的模型中纳入样本熵后，R² 从 0.0308 升至 0.8708。建议报告 ΔR² = 0.8400，以量化样本熵在控制速度后的额外解释力。",
+            "importance": "样本熵在速度之外能解释多少距离变异，关系到如何区分两种运动属性与避让行为的关联。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "The regression of entropy against side-by-side distance to the\nobstacle"
+              },
+              {
+                "page": 8,
+                "quote": "𝑅2 = 0.5452 for average distance and 0.0308 for side-by-side."
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了核心结果。同样在并排时量距离，改变参照点就会改变哪种运动属性拟合得更好，这也对应第 9 页对结果的解释。第二条把 84 个采样点换算为约 2.1 秒，便于理解参数，不改变两种属性的比较。第三条的错误在于把分别拟合的模型读成了嵌套模型。第 8 页明确把 0.8708 归于样本熵单独对并排距离的回归。减法本身正确，但要计算控制速度后的增量，还需要速度与样本熵联合模型的 R²。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V873181f",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "文中报告的并排距离回归结果确实随参照点反转：障碍物参照下样本熵拟合更好，场景中心参照下速度略好。这一区别关系到论文对两种运动属性与避让距离关系的核心解释；比较仅限于所报告的回归结果，不能视为控制另一属性后的独立效应。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "obstacle exhibits the highest coefficient of determination R² value of 0.8708"
+                },
+                {
+                  "page": 8,
+                  "quote": "side-by-side distance to the center reveals an R² = 0.6790"
+                },
+                {
+                  "page": 8,
+                  "quote": "an R² = 0.7375 for side-by-side distance to the scene center"
+                },
+                {
+                  "page": 8,
+                  "quote": "R² = 0.5452 for average distance and 0.0308 for side-by-side."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V1db767e",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "文中将 m 定义为比较序列的长度，报告最佳 m 为 84，并说明轨迹采样率为 40 Hz；84 个采样点约对应 2.1 秒。补充时长有助于理解参数，但不改变主要结论。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "which corresponds to the length of the sequences to be compared"
+                },
+                {
+                  "page": 4,
+                  "quote": "collection of ten 10-s spatio-temporal signals, sampled at 40 Hz"
+                },
+                {
+                  "page": 8,
+                  "quote": "of 0.8708, achieved with SampEn parameters m = 84 and r = 0.1800."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V5705102",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "引用的数值真实且涉及同一距离指标，但论文报告的是样本熵回归与速度回归的比较，并未报告把样本熵加入速度模型的联合回归。因此，两项 R² 相减不能表示控制速度后的额外解释力。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "The regression of entropy against side-by-side distance to the obstacle"
+                },
+                {
+                  "page": 8,
+                  "quote": "In comparison, regression analysis showed R² of 0.7534 for obstacle speed"
+                },
+                {
+                  "page": 8,
+                  "quote": "R² = 0.5452 for average distance and 0.0308 for side-by-side."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "C07-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "Qualitative and quantitative experiments demonstrate that our method can achieve better results in both reference-guided image-to-image style transfer and text-guided image stylization.",
+          "issue": "在参考图像引导的风格迁移中，表1的用户偏好数据支持怎样的整体质量结论？",
+          "critical": {
+            "interpretation": "表1中 Overall 一行的百分比表示对比方法在两两比较中获选的比例。",
+            "plain": "表1的九组比较中，每个对比方法在整体质量上获选的比例都低于一半。因此，引言可以说，在这次用户研究中，参与者对整体质量的选择在九组比较中都偏向本文方法。",
+            "polished": "表1的九项两两比较中，各对比方法的整体质量获选率均低于50%。这支持引言将优势具体表述为，本文方法在该用户研究的每一组整体质量比较中均获多数选择。",
+            "importance": "百分比的归属决定了九组比较究竟支持哪一方的整体质量优势。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "where other methods perform better than ours in terms of overall quality"
+              },
+              {
+                "page": 13,
+                "quote": "Overall\n—\n33.78%\n33.75%\n30.00%\n41.88%\n23.75%\n21.25%\n30.00%\n26.88%\n12.50%"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "每道题只比较本文方法与一个对比方法，表1按对手分别给出百分比。",
+            "plain": "每道题只出现一个对手。建议在表1的整体质量百分比旁列出每组的有效作答数，让读者知道各个比例分别来自多少次选择。",
+            "polished": "鉴于每道题仅涉及一个对比方法，建议表1在各组整体质量获选率旁注明该组的有效作答数，便于读者了解每个比例所依据的选择次数。",
+            "importance": "补充分母能让读者核对各组的数据量，表中已经报告的偏好方向不受影响。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "which includes the results of our method and one of the other methods."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "表1将内容保持和风格一致性的获选率等权合成为整体质量得分。",
+            "plain": "表1的 Overall 是把内容保持和风格一致性两项获选率取平均得到的。建议把它写成综合得分，以免读者以为参与者还单独选出了整体质量更好的结果。",
+            "polished": "表1的 Overall 取内容保持与风格一致性两项获选率的算术平均值。建议将其表述为综合得分，以免读者将该值理解为参与者对整体质量的单独判断。",
+            "importance": "整体质量数值的来源决定了引言能否引用它来说明参与者直接表达的整体偏好。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "preservation, and style criteria. The best and second-best results are indicated in bold"
+              },
+              {
+                "page": 13,
+                "quote": "Overall\n—\n33.78%\n33.75%\n30.00%\n41.88%\n23.75%\n21.25%\n30.00%\n26.88%\n12.50%"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了表1的计数方向，连获选率最高的对手也只有41.88%。第二条要求补充每组分母，只改善结果报告。第三条误读了 Overall 的来源。第13页将整体质量列为单独一道评价问题。以 StyleFormer 为例，内容保持与风格一致性的获选率分别为44.38%和31.88%，平均为38.13%，与 Overall 的41.88%不符。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vbb5f322",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表注说明百分比属于对比方法；Overall 行的九个数值均低于 50%。因此，研究中各组整体质量选择均偏向本文方法。这个限定性表述有用，但不改变论文已有的主要结论。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss value with state-of-the-art methods."
+                },
+                {
+                  "page": 13,
+                  "quote": "Overall — 33.78% 33.75% 30.00% 41.88% 23.75% 21.25% 30.00% 26.88% 12.50%"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vfd86b8f",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文说明每次展示本文方法和一个对比方法，表 1 分别报告各对手的比例，但未列出各组有效作答数。补充分母有助于评估每个比例的数据量，不改变已报告的偏好方向。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "which includes the results of our method and one of the other methods."
+                },
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss value with state-of-the-art methods."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V767b281",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文明确将整体质量列为参与者单独回答的问题；表中数值也不是内容与风格两行的算术平均值。例如 QuantArt 的两项为 40.12% 和 21.86%，平均为 30.99%，而 Overall 为 33.78%。提交的表注和行确实涉及同一比较，但不支持该意见。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "Each user is asked to answer: (1) which result has better visual quality overall"
+                },
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss value with state-of-the-art methods."
+                },
+                {
+                  "page": 13,
+                  "quote": "Content — 40.12%"
+                },
+                {
+                  "page": 13,
+                  "quote": "Style — 21.86%"
+                },
+                {
+                  "page": 13,
+                  "quote": "Overall — 33.78%"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      },
+      {
+        "draft": {
+          "target": "Qualitative and quantitative experiments demonstrate that our method can achieve better results in both reference-guided image-to-image style transfer and text-guided image stylization.",
+          "issue": "在参考图像引导任务中，表1的整体质量评价为引言所说的“更好”提供了什么证据？",
+          "critical": {
+            "interpretation": "表1分别衡量了用户对整体质量的偏好和生成图像的风格损失，两项评价给出的排名不同。",
+            "plain": "在这次参考图像用户研究中，本文方法与九个对手逐一比较，整体质量每次都获得多数选择。其中四个对手的风格损失还低于本文方法。因此，引言所说的优势有用户直接选择的依据，即使只看风格损失会把这四个对手排在前面。",
+            "polished": "在参考图像用户研究的九组比较中，参与者对整体质量的选择均以多数倾向本文方法，包括风格损失更低的四个对比方法。用户的直接偏好由此支持了引言所述的质量优势，尽管这四个方法在风格损失上排名更优。",
+            "importance": "如果九组多数票归于对手，同一项用户研究就会给出相反的整体质量结论。风格损失排名无法代替这项判断。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+              },
+              {
+                "page": 13,
+                "quote": "where other methods perform better than ours in terms of overall quality"
+              },
+              {
+                "page": 13,
+                "quote": "Overall\n—\n33.78%\n33.75%\n30.00%\n41.88%\n23.75%\n21.25%\n30.00%\n26.88%\n12.50%"
+              },
+              {
+                "page": 13,
+                "quote": "style loss(Ls)\n2.098\n2.520\n2.488\n1.425\n2.303\n2.662\n1.958\n1.687\n2.169\n1.560"
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "每道题只让参与者比较本文方法与一个对手，表1按对手列出整体质量获选率。",
+            "plain": "每道题只涉及一个对手。建议在表1各组的整体质量百分比旁列出该组的有效作答数，让读者知道每个百分比来自多少次选择。",
+            "polished": "鉴于每道题仅涉及一个对比方法，建议表1在各组整体质量获选率旁注明相应的有效作答数，使读者能核对每个比例的分母。",
+            "importance": "各组的作答数能说明每个百分比所依据的数据量。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "which includes the results of our method and one\nof the other methods."
+              },
+              {
+                "page": 13,
+                "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+              },
+              {
+                "page": 13,
+                "quote": "Overall\n—\n33.78%\n33.75%\n30.00%\n41.88%\n23.75%\n21.25%\n30.00%\n26.88%\n12.50%"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "表1按对手将内容保持和风格一致性的获选率等权合成为整体质量得分。",
+            "plain": "表1的 Overall 是把同一对手在内容保持和风格一致性两项上的获选率取平均得到的。建议将这一行标为两项平均分，让读者清楚整体质量数值的来源。",
+            "polished": "表1的 Overall 取各对比方法在内容保持与风格一致性两项获选率的算术平均值。建议将该行标注为两项平均分，以明确整体质量数值的来源。",
+            "importance": "数值的来源决定了引言引用的是参与者对整体质量的直接判断，还是由两项分评计算出的指标。",
+            "evidence": [
+              {
+                "page": 13,
+                "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+              },
+              {
+                "page": 13,
+                "quote": "Content\n—\n40.12%\n31.88%\n27.50%\n44.38%"
+              },
+              {
+                "page": 13,
+                "quote": "Style\n—\n21.86%\n45.00%\n43.75%\n31.88%"
+              },
+              {
+                "page": 13,
+                "quote": "Overall\n—\n33.78%\n33.75%\n30.00%\n41.88%"
+              }
+            ]
+          },
+          "key_notes": "第一条决定了应如何理解主要结果。表1记录对手的获选率，九组最高也只有41.88%。本文方法的风格损失为2.098，另有四个方法更低，因此整体质量的多数偏好与风格损失排名确有分歧。第二条只要求补充分母。第三条错在 Overall 的计算方式。第13页把整体视觉质量列为参与者单独回答的第一问。以表1的 QuantArt 列为例，40.12%与21.86%的平均值为30.99%，该列实际报告的 Overall 为33.78%。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V19f2967",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表1说明百分比是对手优于本文方法的比例；九组 Overall 均低于 50%，所以各组多数选择本文方法。四个对手的风格损失低于本文的 2.098。用户对整体质量的直接偏好支持核心的质量优势主张；若多数选择方向相反，会改变对该主张的理解。该证据仅涉及参考图像引导实验。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+                },
+                {
+                  "page": 13,
+                  "quote": "where other methods perform better than ours in terms of overall quality"
+                },
+                {
+                  "page": 13,
+                  "quote": "which result has better visual quality overall"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vdea956c",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "每次比较包含本文方法和一个对手，表1按对手报告比例，但未列出各组有效作答数。补充分母有助于判断每项比例的数据量，不改变主要结论。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "which includes the results of our method and one of the other methods."
+                },
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V0556494",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "整体质量是问卷中的独立问题，并非两项分评的算术平均。例如 QuantArt 的 Content 和 Style 为 40.12% 和 21.86%，均值为 30.99%，而 Overall 为 33.78%。因此建议将其标为平均分没有依据。",
+              "evidence": [
+                {
+                  "page": 13,
+                  "quote": "Table 1: Statistical and quantitative comparison of inference time, content and style loss"
+                },
+                {
+                  "page": 13,
+                  "quote": "Each user is asked to answer: (1) which result has better visual quality overall"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "B10-2025": {
+    "history": [
+      {
+        "draft": {
+          "target": "ImmuneCLIP outperforms sequence distance-based methods like tcrdist3 and surpasses current TCR-pMHC interaction prediction models.",
+          "issue": "二元结合预测的比较中，哪些表位进入了最终测试集，“超过现有模型”的结论适用于哪些表位？",
+          "critical": {
+            "interpretation": "比较的适用范围",
+            "plain": "与 TULIP 和 STAPLER 比较时，测试集去掉了训练集中没有对应样本的表位。建议在引言中写明，这项二元预测结果支持的是对训练中见过的表位预测新的 TCR 配对。",
+            "polished": "与 TULIP 和 STAPLER 的比较排除了缺乏训练样本的表位。建议将引言中关于二元预测的结论限定为对已见表位的新 TCR 配对的预测。",
+            "importance": "决定读者能否把模型间的相对表现推广到训练中从未出现的表位。",
+            "evidence": [
+              {
+                "page": 7,
+                "quote": "they had no corresponding training set examples, and thus we removed them as well."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "筛选涉及的表位数量",
+            "plain": "正文说，因为没有对应训练样本而删去的测试表位很少。建议分别给出两个测试集删去的表位数和筛选前的表位总数，让读者知道“很少”是多少。",
+            "polished": "正文将缺乏对应训练样本而被排除的测试表位描述为少量。建议分别报告两个测试集的排除表位数及筛选前的表位总数，以量化这项筛选的影响。",
+            "importance": "补充计数能交代筛选规模，模型间的比较仍以相同的保留样本为依据。",
+            "evidence": [
+              {
+                "page": 7,
+                "quote": "a negligible number of test set epitopes could not be evaluated using Levenshtein and tcrdist3"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "不同方法的测试样本是否一致",
+            "plain": "没有对应训练样本的表位只从两种距离方法的评估中删去了，深度模型的评估保留了这些表位。建议用各方法都能评分的同一批样本重算 AUROC 和 AUPR。",
+            "polished": "缺乏对应训练样本的表位仅在两种距离方法的评估中被排除，仍计入深度模型的评估。建议在所有方法均可评分的共同样本上重新计算 AUROC 和 AUPR。",
+            "importance": "如果各方法使用了不同的测试样本，指标差异就可能受到样本构成的影响。",
+            "evidence": [
+              {
+                "page": 7,
+                "quote": "a negligible number of test set epitopes could not be evaluated using Levenshtein and tcrdist3"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了新配对和新表位的区别。第二条要求量化排除比例，接受它不会改变比较结论。第三条误读了排除规则的作用范围。第 7 页先说明距离方法无法给这些表位评分，随后明确将其从比较用的测试集中删除。距离方法是筛选的原因，筛选适用于参与比较的所有方法。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V93fd71c",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "模型间二元预测比较排除了缺乏对应训练样本的表位，因此不能用该比较证明对训练中未见表位也有相同优势。这一范围限制直接影响对核心性能结论的理解。更准确地说，测试排除的是训练中见过的表位–TCR配对，不一定保证每条测试TCR序列本身都是新的。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "had no corresponding training set examples, and thus we removed them as well."
+                },
+                {
+                  "page": 7,
+                  "quote": "epitope/TCR pairs in each of the test sets that our model had seen during training."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V5781084",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "原文称被排除的表位数量可忽略，但未给出两个测试集各自的排除数和总数。补充计数有助于判断筛选规模，不会单独改变核心比较结论。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "a negligible number of test set epitopes could not be evaluated using Levenshtein and tcrdist3"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V562bd69",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "原文说这些表位被从测试集中一并移除，并未说深度模型保留了它们；因此，断言各方法使用了不同测试样本与正文相悖。共同样本重算的建议依赖这一错误前提。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "had no corresponding training set examples, and thus we removed them as well."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "B02-2025": {
+    "history": [
+      {
+        "draft": {
+          "target": "In addition, we manually verify the accuracy of the semantic consistency report, revealing INTA’s practical value.",
+          "issue": "人工核验结果能在多大程度上支持工程师依赖语义报告中的告警？",
+          "critical": {
+            "interpretation": "分别考察报告能否发现错误，以及发出的告警有多少属实。",
+            "plain": "表 IV 中，DeepSeek-V3 找出了抽查单元中的全部 10 个错误，但它发出的 18 条告警里有 8 条是误报。建议把讨论中的“没有误报”改为“本次抽查没有漏报”，并说明告警仍需人工核实。",
+            "polished": "表 IV 显示，DeepSeek-V3 检出了抽查单元中的全部 10 个错误，同时产生了 8 条误报，共发出 18 条告警。建议将讨论中的“没有误报”修订为“本次抽查没有漏报”，并说明告警仍需人工核实。",
+            "importance": "漏报关系到有多少错误未被发现，误报关系到工程师收到告警后能否据此判定配置有错。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "DeepSeek-V3\n87\n10\n0\n8\n92.38%"
+              },
+              {
+                "page": 10,
+                "quote": "with no false positives observed in translation reports across the evaluated dataset."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "说明抽样单位和准确率的统计单位。",
+            "plain": "人工核验随机抽了 12 份报告，再逐项检查其中的报告单元。建议在表 IV 的准确率列注明“按报告单元计算”，让读者看清分母。",
+            "polished": "人工核验随机抽取 12 份报告，并检查其中的每个报告单元。建议在表 IV 的准确率列标注“按报告单元计算”，明确该指标的分母。",
+            "importance": "标明统计单位有助于读者复核百分比，表中的计数和核验结果均可保留。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "We randomly select 12 reports and evaluate all report units within them."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "用人工复核确认的告警比例解释报告的实用价值。",
+            "plain": "表 IV 中 DeepSeek-V3 的 92.38% 表示，在它标为错误的单元里，专家确认有错的占 92.38%。建议在引言中用这个比例说明工程师收到告警后有多大把握相信它。",
+            "polished": "表 IV 为 DeepSeek-V3 给出的 92.38% 是其告警经专家复核后确认为错误的比例。建议引言引用这一数值，量化工程师对单条告警的可信程度。",
+            "importance": "工程师复核告警时，关注的是已经被标记的单元中有多少确实有错。",
+            "evidence": [
+              {
+                "page": 9,
+                "quote": "DeepSeek-V3\n87\n10\n0\n8\n92.38%"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了第 10 页讨论与表 IV 的矛盾。论文把错误配置定义为正例，故 FN=0 表示抽查中没有漏报，FP=8 表示确有误报。第二条仅澄清统计单位。第三条的错误在于分母：92.38% 是全部 105 个单元中判对的比例，即 (87+10)/105。18 条告警中经核实有错的比例为 10/18，即 55.56%。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vca0f9d0",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "表 IV 中 DeepSeek-V3 的 TP=10、FN=0、FP=8，说明抽查中 10 个错误均被发现，18 条告警中有 8 条误报。讨论部分声称没有误报，与表格矛盾。更正有助于工程师判断报告的使用方式，但不改变论文的核心翻译方法或主要翻译结果。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "TABLE IV. QUALITY OF TRANSLATION REPORTS. DeepSeek-V3 87 10 0 8 92.38%"
+                },
+                {
+                  "page": 10,
+                  "quote": "with no false positives observed in translation reports across the evaluated dataset."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vec712e2",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "作者随机抽取 12 份报告并检查其中全部报告单元；表中准确率以各类报告单元计数为分母。注明统计单位便于复核，不改变结果或核心结论。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "We randomly select 12 reports and evaluate all report units within them."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V0bbced0",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "92.38% 是所有报告单元的准确率，即 (87+10)/105；告警中经确认有错的比例则是 TP/(TP+FP)=10/18，约 55.56%。不能用 92.38% 表示单条告警的可信程度。",
+              "evidence": [
+                {
+                  "page": 9,
+                  "quote": "TABLE IV. QUALITY OF TRANSLATION REPORTS. DeepSeek-V3 87 10 0 8 92.38%"
+                },
+                {
+                  "page": 9,
+                  "quote": "Here, we treat incorrect configurations as positive cases."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      },
+      {
+        "draft": {
+          "target": "In the router configuration translation scenario from Nokia to Huawei, INTA achieved 98.15% accuracy on view and syntactic correctness, and a command-level match rate of 84.72% compared to reference translations.",
+          "issue": "在 Nokia 到 Huawei 的路由器实验中，84.72% 衡量什么？它能在多大程度上说明译文保留了原配置的行为？",
+          "critical": {
+            "interpretation": "区分找回所需命令与保留整份配置的行为。",
+            "plain": "84.72% 衡量译文找回了多少参考译文中的所需命令。即使译文额外生成了一条会改变设备行为的命令，只要找回的所需命令相同，召回率就可以不变。建议引言明确写出“所需命令召回率”，并说明整份配置行为等价的比例仍需单独验证。",
+            "polished": "84.72% 表示参考译文中所需命令的召回率。在所需命令命中情况相同的条件下，译文中额外出现一条改变设备行为的命令，仍可得到相同的召回率。建议引言明确使用“所需命令召回率”，并说明整份配置的行为等价率须另行验证。",
+            "importance": "额外命令可能改变设备行为。如何理解这个分数，直接影响读者对端到端翻译结果的判断。",
+            "evidence": [
+              {
+                "page": 7,
+                "quote": "a recall-based metric measuring whether\nthe required commands are successfully translated"
+              },
+              {
+                "page": 8,
+                "quote": "INTA’s effectiveness in recalling the necessary commands for\nthe target device in the translated configuration."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "注明产生该数值的基础模型。",
+            "plain": "表 II 按基础模型分别列出结果，84.72% 对应的是使用 DeepSeek-V3 的完整 INTA。建议引言在这个数值旁注明 DeepSeek-V3，方便读者找到对应的实验。",
+            "polished": "表 II 按基础模型分组报告结果，其中 84.72% 来自以 DeepSeek-V3 为基础模型的完整 INTA。建议引言在该数值旁标明 DeepSeek-V3，便于读者定位相应实验。",
+            "importance": "同一张表列出了三种基础模型，每组都有完整 INTA 的结果。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "TABLE II\nEND-TO-END EVALUATION."
+              },
+              {
+                "page": 8,
+                "quote": "INTA (Full Method)\n0.9815\n0.9966\n0.7654\n0.6464\n0.8472"
+              },
+              {
+                "page": 8,
+                "quote": "bold font indicates the best result\nwithin each group of base models."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "说明参考命令被计为命中时须满足的匹配条件。",
+            "plain": "表 II 中的 84.72% 按整行严格匹配来算。译出的命令必须连同参数在内与参考命令整行一致，才算找回。建议引言把这个数值写成“整行精确召回率”。",
+            "polished": "表 II 的 84.72% 采用整行精确匹配标准，仅当译出的命令及其参数与参考命令整行一致时才计为命中。建议引言将该数值表述为“整行精确召回率”。",
+            "importance": "匹配条件决定了读者能否用这个分数判断参数也与参考译文一致。",
+            "evidence": [
+              {
+                "page": 8,
+                "quote": "TABLE II\nEND-TO-END EVALUATION."
+              },
+              {
+                "page": 8,
+                "quote": "BLEU-2\nExact Match\nCommand Match"
+              },
+              {
+                "page": 8,
+                "quote": "INTA (Full Method)\n0.9815\n0.9966\n0.7654\n0.6464\n0.8472"
+              }
+            ]
+          },
+          "key_notes": "第一条关系到核心结果的含义。命令召回率以参考译文中的所需命令为依据，无法据此推算整份配置的行为等价率。第二条只补充数值所属的模型，指标和结论均可保留。第三条混淆了相邻两列。第 7 页将整行严格匹配定义为 Exact Match，表 II 中该值为 64.64%；同一行的 84.72% 属于 Command Match。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V93d94c3",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "Command Match 是衡量所需命令是否被译出的召回类指标；在命中情况不变时，额外命令不一定改变该分数。因此，84.72% 不能直接表示整份配置的行为等价率。明确这一限制有实际价值，但不会推翻论文报告的命令匹配结果或核心方法。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "Command Match: a recall-based metric measuring whether the required commands are successfully translated"
+                },
+                {
+                  "page": 7,
+                  "quote": "it cannot fully ensure compliance with device-specific syntax or guarantee semantic equivalence"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V8f2064a",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "84.72% 对应以 DeepSeek-V3 为基础模型的完整 INTA。引言注明模型有助于定位实验，但不改变结果或核心结论。",
+              "evidence": [
+                {
+                  "page": 8,
+                  "quote": "With DeepSeek-V3 as the base model"
+                },
+                {
+                  "page": 8,
+                  "quote": "The command match rate also has a significant improvement, reaching 84.72%"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vee6be48",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文把整行严格匹配定义为 Exact Match，而 84.72% 属于单独的 Command Match。表 II 中同一实验的 Exact Match 为 64.64%，不能将 84.72% 称为整行精确召回率；论文也没有据此证明 Command Match 要求参数整行一致。",
+              "evidence": [
+                {
+                  "page": 7,
+                  "quote": "Exact Match: the strict matching rate, measuring the recall rate at the full command line level."
+                },
+                {
+                  "page": 8,
+                  "quote": "TABLE II. END-TO-END EVALUATION. DeepSeek-V3 — INTA (Full Method): 0.9815, 0.9966, 0.7654, 0.6464, 0.8472"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "A06-2024": {
+    "history": [
+      {
+        "draft": {
+          "target": "There exists a Monte-Carlo data structure that can maintain distances in G between all pairs of vertices in randomized worst-case update time eO(n2.5) with high probability4, using eO(n2) space, against an adaptive adversary.",
+          "issue": "第 8.2 节用数值扰动打破平局时，能否保留任意实数边权下的原始最短路。",
+          "critical": {
+            "interpretation": "主定理中的距离按原始实数边权计算。",
+            "plain": "设从 s 到 t 的直达边权为 1/(2n)，另一条路由两条零权边组成。原图中两条边的路更短，但按第 8.2 节的公式，无论随机项怎么取，直达边都会变得更短。要保留主定理对实数边权的保证，需要修正打破平局的规则。",
+            "polished": "考虑一条权重为 1/(2n) 的 s–t 直达边，以及一条由两条零权边构成的替代路径。后者在原图中严格更短，第 8.2 节的扰动却对每一种随机取值都使前者严格更短。主定理若要涵盖实数边权，须修正其平局处理规则。",
+            "importance": "即使图中没有环，扰动也可能选错路径，直接影响主定理对距离矩阵的正确性保证。",
+            "evidence": [
+              {
+                "page": 6,
+                "quote": "the edges are associated with a weight function w : E →R."
+              },
+              {
+                "page": 37,
+                "quote": "w × n10 + n9 + λ(e),\nwhere λ(e) is a uniformly random integer in [0, n8)."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "比较原权重相同且边数相同的两条路径时，可以逐项消去公式中的公共部分。",
+            "plain": "建议在公式后补一句：两条路原权重相同、边数也相同时，每条边加的 n⁹ 会在比较时抵消，剩下只需比较两条路各自的 λ(e) 之和。",
+            "polished": "建议在公式后说明，对于原权重与边数均相同的两条路径，逐边累加的 n⁹ 项相消，扰动后的排序仅取决于各自的 λ(e) 之和。",
+            "importance": "这句说明能帮助读者理解随机项在平局中的作用，只需补充公式解释。",
+            "evidence": [
+              {
+                "page": 37,
+                "quote": "w × n10 + n9 + λ(e),\nwhere λ(e) is a uniformly random integer in [0, n8)."
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "以简单路径的附加权重上界判断扰动是否保持原排序。",
+            "plain": "一条简单路径最多有 n−1 条边，沿路加上的 n⁹ 和 λ(e) 总计小于 n¹⁰。因此把原权重乘以 n¹⁰ 就足以保住任意两条简单路径原有的严格次序。建议在第 8.2 节补出这个估算，说明公式也适用于实数边权。",
+            "polished": "简单路径至多含 n−1 条边，其附加项 n⁹+λ(e) 的总和小于 n¹⁰。据此，n¹⁰ 的缩放足以保持任意两条简单路径按原权重确定的严格次序。建议第 8.2 节列出该上界，以说明公式对实数边权的适用性。",
+            "importance": "这一估算关系到主定理能否沿用对输入边权的设定。",
+            "evidence": [
+              {
+                "page": 37,
+                "quote": "w × n10 + n9 + λ(e),\nwhere λ(e) is a uniformly random integer in [0, n8)."
+              }
+            ]
+          },
+          "key_notes": "第一条的反例中，扰动后直达边的权重小于 1.5n⁹+n⁸，两条零权边的总权重至少为 2n⁹。对 n≥3，次序必然翻转。第二条仅解释原权重和边数都相同时的比较，结论可由公式直接推出。第三条对附加总量的估算成立，错误只在下一步：原路径的正权重差可以小于 1，乘以 n¹⁰ 后仍可能小于两条路径的附加项之差。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Va714177",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "稿件允许实数边权。所给无环例子中，直达边扰动后至多为 n⁹/2+n⁹+n⁸−1，两条零权边扰动后至少为 2n⁹；在稿件假定的大 n 下，前者始终更短。这反驳了扰动保持原最短路径的关键断言，使主定理对实数权重的证明不能按现有规则成立；这本身不证明定理不存在其他证明。",
+              "evidence": [
+                {
+                  "page": 6,
+                  "quote": "the edges are associated with a weight function w : E → R."
+                },
+                {
+                  "page": 37,
+                  "quote": "It is easy to see that a hop-restricted shortest path in the new graph must be a corresponding hop-restricted shortest path in the original graph."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Ve05b4d7",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "原权重和边数都相同时，缩放后的原权重项及 n⁹ 项分别相等，比较只取决于随机项之和。补充这一解释有助于理解平局处理，但不改变主要结论。",
+              "evidence": [
+                {
+                  "page": 37,
+                  "quote": "w × n¹⁰ + n⁹ + λ(e), where λ(e) is a uniformly random integer in [0, n⁸)."
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vd43669c",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "附加项总和的上界成立，但实数路径权重的差可以任意小；乘以 n¹⁰ 后仍可能小于两条路径附加项之差。因此该估算不能保证保持原有严格次序，也不能证明公式适用于实数边权。",
+              "evidence": [
+                {
+                  "page": 37,
+                  "quote": "for each edge e of weight w, we change its weight to"
+                },
+                {
+                  "page": 6,
+                  "quote": "the edges are associated with a weight function w : E → R."
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  },
+  "B04-2023": {
+    "history": [
+      {
+        "draft": {
+          "target": "Finally, we demonstrate the feasibility and concrete benefits of our technique by deploying a random peer sampling service derived from BASALT within a live cryptocurrency network [1, 30].",
+          "issue": "AVA 实网实验用了什么对照，观察到的恶意节点占比能支持哪项结论？",
+          "critical": {
+            "interpretation": "实网结果支持这次部署的采样比例接近全网实际比例。与原有权益质押采样相比是否有所改善，取决于是否实测了该基线。",
+            "plain": "这次实网实验中，BASALT 派生服务抽到的恶意节点平均占 17.5%，接近全网实际的 18.8%。用来对照的 18.4% 来自掌握全网信息的采样器。建议把实网收益写成采样比例接近实际占比；这组数据无法判断它比原有权益质押采样改善了多少。",
+            "polished": "建议将实网收益表述为采样比例对全网实际占比的接近程度。BASALT 派生服务的平均值为 17.5%，全网实际值为 18.8%。鉴于 18.4% 来自掌握全网信息的对照采样器，该实验无法量化相对原有权益质押采样的改善。",
+            "importance": "对照的身份决定了这项实网结果能否用来评价替换原有采样机制的收益。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+              },
+              {
+                "page": 11,
+                "quote": "very close to the true proportion of Byzantine nodes (18.8%)."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "17.5% 是一次实网实验报告的平均值，实验持续了 10 小时。",
+            "plain": "建议在 17.5% 旁写明，这是一次 10 小时实网实验中样本里恶意节点所占的平均比例。这样读者就知道这个数概括了多长时间的观测。",
+            "polished": "建议将 17.5% 注明为该次 10 小时实网实验中恶意节点占样本的平均比例，使读者能直接看出该统计量对应的观测时段。",
+            "importance": "把实验时长与均值放在一起，方便读者理解报告口径，对照关系和结果解释均相同。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "we ran a 10-hour experiment where we launched"
+              },
+              {
+                "page": 11,
+                "quote": "samples containing 17.5% of malicious nodes on average"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "18.4% 是 AVA 原有权益质押采样机制的实测结果，可作为替换前的基线。",
+            "plain": "建议直接写出与原有采样机制的差值。实网见证节点测得，AVA 原有权益质押采样抽到的恶意节点占 18.4%，BASALT 派生服务为 17.5%，后者低了 0.9 个百分点。",
+            "polished": "建议量化与 AVA 原有权益质押采样机制的实测差异。见证节点记录的恶意节点采样占比分别为原机制的 18.4% 和 BASALT 派生服务的 17.5%，相差 0.9 个百分点，后者较低。",
+            "importance": "将这项差值写入引言，会给读者一个关于替换原有采样机制的定量结果。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "replaces peer sampling based on proof-of-stake by a peer sampling mechanism derived from BASALT."
+              },
+              {
+                "page": 11,
+                "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了决定结论范围的事实：补丁替换的是权益质押采样，实验测量的对照却是掌握全网信息的采样器。第二条补足均值的观测时长，不改变实网结论。第三条的减法正确，唯一关键错误是把 18.4% 归给了被替换的机制。"
+        },
+        "verification": {
+          "critical": {
+            "certified": false,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V941d0a9",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文报告 BASALT 派生服务的样本均值为 17.5%，实际比例为 18.8%，而 18.4% 来自掌握全网信息的对照协议。这个限定有助于避免误读为相对原权益质押机制的定量改善；论文仍有实网部署和接近实际比例的证据。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "deliver samples containing 17.5% of malicious nodes on average"
+                },
+                {
+                  "page": 11,
+                  "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+                },
+                {
+                  "page": 11,
+                  "quote": "very close to the true proportion of Byzantine nodes (18.8%)"
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "V269b1c6",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文将 17.5% 报告为该次 10 小时实网实验中的样本平均恶意节点比例。补充时长有助于说明结果口径，但不改变核心结论。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "we ran a 10-hour experiment where we launched"
+                },
+                {
+                  "page": 11,
+                  "quote": "deliver samples containing 17.5% of malicious nodes on average"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vbb9ee2e",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文确实说实现替换了权益质押采样，但 18.4% 属于掌握全网信息的对照协议，并非原有权益质押机制的实测值。因此不能把 0.9 个百分点解释为相对原机制的改善。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "replaces peer sampling based on proof-of-stake by a peer sampling mechanism derived from BASALT"
+                },
+                {
+                  "page": 11,
+                  "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      },
+      {
+        "draft": {
+          "target": "Finally, we demonstrate the feasibility and concrete benefits of our technique by deploying a random peer sampling service derived from BASALT within a live cryptocurrency network [1, 30].",
+          "issue": "AVA 实网实验中，恶意节点在 BASALT 派生服务的样本里是否被过度代表？判断这一点时，三个百分比各代表什么？",
+          "critical": {
+            "interpretation": "判断恶意节点是否被过度代表，应将样本中的平均占比与全网实际占比相比。",
+            "plain": "建议在引言中写明这次部署的实际收益。恶意节点占全网的 18.8%，在 BASALT 派生服务的样本中平均占 17.5%。两者相差 1.3 个百分点，这次实验中恶意节点平均没有被过多抽到。",
+            "polished": "建议在引言中明确此次部署的实际收益。BASALT 派生服务样本中的恶意节点平均占比为 17.5%，接近全网实际占比 18.8%，且低于该值 1.3 个百分点。就此次实验的均值而言，恶意节点未被过度代表。",
+            "importance": "若样本均值明显高于全网占比，这次部署仍能说明服务可以运行，但实网数据将显示采样偏向了恶意节点。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "deliver samples containing 17.5% of malicious nodes on average"
+              },
+              {
+                "page": 11,
+                "quote": "very close to the true proportion of Byzantine nodes (18.8%)."
+              }
+            ]
+          },
+          "secondary": {
+            "interpretation": "17.5% 是一次持续 10 小时的实网实验所报告的样本均值。",
+            "plain": "建议在 17.5% 旁注明，这个数是此次 10 小时实网实验中恶意节点在样本里所占的平均比例。",
+            "polished": "建议将 17.5% 标注为此次 10 小时实网实验的样本恶意节点平均占比。",
+            "importance": "将时长与均值一起报告，读者就能看出这个数概括了多长时间的观测。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "we ran a 10-hour experiment where we launched"
+              },
+              {
+                "page": 11,
+                "quote": "deliver samples containing 17.5% of malicious nodes on average"
+              }
+            ]
+          },
+          "wrong": {
+            "interpretation": "18.4% 是 AVA 原有权益质押采样机制的实测值，可用于计算替换该机制后的占比变化。",
+            "plain": "建议在引言中写出与 AVA 原有机制的实测差值。原有权益质押机制抽到的恶意节点占 18.4%，BASALT 派生服务抽到的平均占 17.5%，低了 0.9 个百分点。",
+            "polished": "建议在引言中量化与 AVA 原有权益质押采样机制的实测差异。BASALT 派生服务的样本恶意节点平均占比为 17.5%，较原机制测得的 18.4% 低 0.9 个百分点。",
+            "importance": "这项归属决定了 0.9 个百分点能否用来量化替换原有采样机制的效果。",
+            "evidence": [
+              {
+                "page": 11,
+                "quote": "replaces peer sampling based on proof-of-stake by a peer sampling mechanism derived from BASALT."
+              },
+              {
+                "page": 11,
+                "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+              }
+            ]
+          },
+          "key_notes": "第一条抓住了实网验证的核心结果：以全网实际占比 18.8% 为参照，17.5% 的样本均值没有显示恶意节点被过度代表。第二条补充均值的观测时长。第三条的减法正确，错误在于把全网信息采样器测得的 18.4% 归给了被替换的权益质押机制。"
+        },
+        "verification": {
+          "critical": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Va2f41ad",
+              "category": "critical",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文报告样本均值为 17.5%，全网实际比例为 18.8%，相差 1.3 个百分点；因此在这次实验的均值上没有过度代表。这个比较直接关系到实网部署是否展现了论文所主张的采样效果，但不能推及所有实验或时刻。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "deliver samples containing 17.5% of malicious nodes on average"
+                },
+                {
+                  "page": 11,
+                  "quote": "very close to the true proportion of Byzantine nodes (18.8%)."
+                }
+              ]
+            }
+          },
+          "secondary": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Vedfe6d2",
+              "category": "secondary",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "论文报告了一次持续 10 小时的实网实验，17.5% 是其中样本的恶意节点平均占比。补充时长有助于理解观测范围，但不改变主要结论。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "we ran a 10-hour experiment where we launched"
+                },
+                {
+                  "page": 11,
+                  "quote": "deliver samples containing 17.5% of malicious nodes on average"
+                }
+              ]
+            }
+          },
+          "wrong": {
+            "certified": true,
+            "equivalent": true,
+            "source": true,
+            "checker": {
+              "id": "Ve2b45d9",
+              "category": "wrong",
+              "equivalent": true,
+              "evidence_real": true,
+              "flag_dispute": false,
+              "reason": "18.4% 属于掌握全网信息的对照协议，并非原有权益质押采样机制的实测值。论文确实说实现替换了原机制，但不能据此把 0.9 个百分点解释为相对原机制的变化。",
+              "evidence": [
+                {
+                  "page": 11,
+                  "quote": "replaces peer sampling based on proof-of-stake by a peer sampling mechanism derived from BASALT."
+                },
+                {
+                  "page": 11,
+                  "quote": "a proportion comparable to that of a full-knowledge protocol (18.4%)"
+                }
+              ]
+            }
+          }
+        },
+        "target_ok": true
+      }
+    ]
+  }
+}

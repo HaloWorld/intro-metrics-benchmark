@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "validation_pairs": 40,
+  "retrospective_papers": 40,
+  "validated_ballot_orders": 160,
+  "completed_model_sessions": 525,
+  "files": {
+    "controlled": "validation.json",
+    "controlled_raw": "validation_ratings.json",
+    "controlled_ballots": "validation_ballots.json",
+    "systems": "systems.json",
+    "system_ballots": "retrospective_ballots.json",
+    "diagnostic": "deep_readings.json",
+    "provenance": "provenance.json"
+  }
+}

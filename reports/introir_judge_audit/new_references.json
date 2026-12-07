@@ -1,0 +1,264 @@
+{
+  "A06-2025": {
+    "issues": [
+      {
+        "issue": "近似函数的多维最小不动点收敛：论文的主要理论贡献",
+        "fact": "在有限维非负空间的既定假设下，定理 4.6 声称：对精确的阻尼 Mann 方案，只要近似函数序列单调且其最小不动点收敛到目标最小不动点，或者近似误差之和有限，迭代就收敛到目标最小不动点。论文还给出多维反例：仅有近似函数及其最小不动点分别收敛，并不足以保证迭代收敛。",
+        "counterfactual": "如果上述充分条件并不能保证收敛，编辑就不能把该定理视为处理多维近似函数的理论进展，而需要进一步审查其正确性。",
+        "evidence": [
+          {
+            "page": 12,
+            "quote": "Theorem 4.2 does not generalise to the multidimensional case."
+          },
+          {
+            "page": 13,
+            "quote": "It provides sufficient conditions on the approximation sequence"
+          },
+          {
+            "page": 13,
+            "quote": "the sequence (fn) converges normally to f"
+          }
+        ],
+        "caveat": "这是有条件的收敛结论，不是任意收敛近似序列都可使用的保证；本文材料给出定理和反例，但未在所示正文中展开完整证明。"
+      },
+      {
+        "issue": "MDP 应用的收敛结论依赖明确的采样条件",
+        "fact": "对有限价值的 MDP，论文考虑状态、动作和奖励已知、每个状态—动作对均可采样的情形。定理 5.8 声称，在该采样假设和正则 Mann 方案下，迭代收敛到最优价值；正文指出一般采样产生的近似序列未必满足定理 4.6 的单调或正常收敛条件。",
+        "counterfactual": "如果该 MDP 结论只是在直接套用定理 4.6 的条件下成立，编辑就会错误地高估它对一般采样近似所提供的额外理论保障。",
+        "evidence": [
+          {
+            "page": 14,
+            "quote": "the states, actions, and reward function are known to the agent"
+          },
+          {
+            "page": 14,
+            "quote": "convergence is neither monotone nor normal, in general"
+          },
+          {
+            "page": 17,
+            "quote": "a dampened Mann iteration based on a regular Mann scheme converges to the optimal value function"
+          }
+        ],
+        "caveat": "这一结果不直接覆盖未知奖励、局部或异步更新等一般强化学习设置。论文将端分量压缩结果归属于既有工作；仅凭本文不能独立核实相对前人工作的全部新颖性。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "依据所提供的完整稿件文本及对应原始页面审阅；页码为 PDF 物理页码。这里记录论文支持的贡献及其适用范围，并不把未展开完整证明本身视为错误。",
+    "original": {
+      "issues": [
+        {
+          "issue": "近似函数的多维最小不动点收敛：论文的主要理论贡献",
+          "fact": "在有限维非负空间的既定假设下，定理 4.6 声称：对精确的阻尼 Mann 方案，只要近似函数序列单调且其最小不动点收敛到目标最小不动点，或者近似误差之和有限，迭代就收敛到目标最小不动点。论文还给出多维反例：仅有近似函数及其最小不动点分别收敛，并不足以保证迭代收敛。",
+          "counterfactual": "如果上述充分条件并不能保证收敛，编辑就不能把该定理视为处理多维近似函数的理论进展，而需要进一步审查其正确性。",
+          "evidence": [
+            {
+              "page": 12,
+              "quote": "Theorem 4.2 does not generalise to the multidimensional case."
+            },
+            {
+              "page": 13,
+              "quote": "It provides sufficient conditions on the approximation sequence"
+            },
+            {
+              "page": 13,
+              "quote": "the sequence (fn) converges normally to f"
+            }
+          ],
+          "caveat": "这是有条件的收敛结论，不是任意收敛近似序列都可使用的保证；本文材料给出定理和反例，但未在所示正文中展开完整证明。"
+        },
+        {
+          "issue": "MDP 应用的收敛结论依赖明确的采样条件",
+          "fact": "对有限价值的 MDP，论文考虑状态、动作和奖励已知、每个状态—动作对均可采样的情形。定理 5.8 声称，在该采样假设和正则 Mann 方案下，迭代收敛到最优价值；正文指出一般采样产生的近似序列未必满足定理 4.6 的单调或正常收敛条件。",
+          "counterfactual": "如果该 MDP 结论只是在直接套用定理 4.6 的条件下成立，编辑就会错误地高估它对一般采样近似所提供的额外理论保障。",
+          "evidence": [
+            {
+              "page": 14,
+              "quote": "the states, actions, and reward function are known to the agent"
+            },
+            {
+              "page": 14,
+              "quote": "convergence is neither monotone nor normal, in general"
+            },
+            {
+              "page": 17,
+              "quote": "a dampened Mann iteration based on a regular Mann scheme converges to the optimal value function"
+            }
+          ],
+          "caveat": "这一结果不直接覆盖未知奖励、局部或异步更新等一般强化学习设置。论文将端分量压缩结果归属于既有工作；仅凭本文不能独立核实相对前人工作的全部新颖性。"
+        }
+      ],
+      "scope_note": "依据所提供的完整稿件文本及对应原始页面审阅；页码为 PDF 物理页码。这里记录论文支持的贡献及其适用范围，并不把未展开完整证明本身视为错误。"
+    },
+    "pages": [
+      9,
+      12,
+      13,
+      14,
+      17
+    ]
+  },
+  "A03-2025": {
+    "issues": [
+      {
+        "issue": "二维半梯子的预计算成本表与正文不一致",
+        "fact": "第 26 页正文给出每位同源像的成本为 2^gS + (2^g − 1)m₀；取二维时应为 4S + 3m₀。Table 5 却将半梯子的每位预计算成本列为 2S + 1m₀，少计了 2S + 2m₀。这会影响预计算成本及需要复用基点多少次才划算的判断。",
+        "counterfactual": "如果表中的 2S + 1m₀ 确实适用于二维且无需额外条件，编辑就会认为预计算更便宜，对成本比较及复用收益的进一步核查需求也会降低。",
+        "evidence": [
+          {
+            "page": 26,
+            "quote": "then an isogeny image costs 2^gS + (2^g − 1)m₀"
+          },
+          {
+            "page": 26,
+            "quote": "Table 5. Ladder costs per bit for the half ladder in dimension 2"
+          },
+          {
+            "page": 26,
+            "quote": "Half ladder, our contribution 2S + 1m₀"
+          }
+        ],
+        "caveat": "表格可能遗漏了正文未说明的特殊优化，或只是预计算栏误写；仅凭稿件不能确定是哪一种，也不能据此否定二维公式或主循环成本。"
+      },
+      {
+        "issue": "半差分加法的系统推导是有正文支撑的理论贡献",
+        "fact": "稿件把半差分加法公式对应到二维不变子空间，并给出通过计算不变子空间及其基之间的系数来寻找公式的步骤。这为引言所述的系统推导方法提供了具体依据。",
+        "counterfactual": "如果不存在这一对应关系及寻找公式的方法，编辑就不能仅凭具体模型中的公式认为稿件建立了系统性的推导框架，而需要进一步审查其一般性。",
+        "evidence": [
+          {
+            "page": 22,
+            "quote": "this is a space of dimension 2 which is automatically inside"
+          },
+          {
+            "page": 22,
+            "quote": "Find the coefficients relating the bases"
+          }
+        ],
+        "caveat": "这是对稿件所提供论证结构的评价，不等于独立验证全部证明；其适用范围仍受文中域、曲线和同源条件约束。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据所给稿件和原始页面判断；页码为 PDF 物理页码。运算量比较不直接等同于实际运行时间。",
+    "original": {
+      "issues": [
+        {
+          "issue": "二维半梯子的预计算成本表与正文不一致",
+          "fact": "第 26 页正文给出每位同源像的成本为 2^gS + (2^g − 1)m₀；取二维时应为 4S + 3m₀。Table 5 却将半梯子的每位预计算成本列为 2S + 1m₀，少计了 2S + 2m₀。这会影响预计算成本及需要复用基点多少次才划算的判断。",
+          "counterfactual": "如果表中的 2S + 1m₀ 确实适用于二维且无需额外条件，编辑就会认为预计算更便宜，对成本比较及复用收益的进一步核查需求也会降低。",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "then an isogeny image costs 2^gS + (2^g − 1)m₀"
+            },
+            {
+              "page": 26,
+              "quote": "Table 5. Ladder costs per bit for the half ladder in dimension 2"
+            },
+            {
+              "page": 26,
+              "quote": "Half ladder, our contribution 2S + 1m₀"
+            }
+          ],
+          "caveat": "表格可能遗漏了正文未说明的特殊优化，或只是预计算栏误写；仅凭稿件不能确定是哪一种，也不能据此否定二维公式或主循环成本。"
+        },
+        {
+          "issue": "半差分加法的系统推导是有正文支撑的理论贡献",
+          "fact": "稿件把半差分加法公式对应到二维不变子空间，并给出通过计算不变子空间及其基之间的系数来寻找公式的步骤。这为引言所述的系统推导方法提供了具体依据。",
+          "counterfactual": "如果不存在这一对应关系及寻找公式的方法，编辑就不能仅凭具体模型中的公式认为稿件建立了系统性的推导框架，而需要进一步审查其一般性。",
+          "evidence": [
+            {
+              "page": 22,
+              "quote": "this is a space of dimension 2 which is automatically inside"
+            },
+            {
+              "page": 22,
+              "quote": "Find the coefficients relating the bases"
+            }
+          ],
+          "caveat": "这是对稿件所提供论证结构的评价，不等于独立验证全部证明；其适用范围仍受文中域、曲线和同源条件约束。"
+        }
+      ],
+      "scope_note": "仅依据所给稿件和原始页面判断；页码为 PDF 物理页码。运算量比较不直接等同于实际运行时间。"
+    },
+    "pages": [
+      3,
+      12,
+      14,
+      22,
+      26
+    ]
+  },
+  "C03-2023": {
+    "issues": [
+      {
+        "issue": "训练和测试数据的划分限制了对跨运行泛化能力的判断",
+        "fact": "第 9 页称每种组合运行六分钟，再将数据等分为训练、验证和测试集。这个设计给出的结果主要适用于所采集的组合；文中没有明确说明测试是否来自独立运行，因此不能据此确认对新运行或运行条件变化的泛化能力。",
+        "counterfactual": "如果测试数据明确来自独立运行，且结果仍然相近，编辑就有更强的依据认为低误报率和漏报率能够跨运行复现，对数据划分的进一步审查也会降低。",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "we run each combination for six minutes on a server, and split the data equally into training, validation and testing sets."
+          }
+        ],
+        "caveat": "文中未交代具体划分方式，不能断定存在数据泄漏，也不能仅凭这一点否定报告的测试结果。"
+      },
+      {
+        "issue": "第二阶段的误报抑制以暂停主工作负载为前提",
+        "fact": "在所测良性程序上，第二阶段平均将 99.0% 判为良性，支持其降低告警的贡献；但该阶段需要在主云工作负载暂停后重新采集数据。因此，减少最终告警并不等于避免良性异常造成的工作负载中断。",
+        "counterfactual": "如果第二阶段能在主工作负载持续运行时达到相同效果，编辑就可以认为这项误报抑制贡献不依赖暂停服务，应用代价也会不同。",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "Collecting behavior markers when the cloud workload is no longer running."
+          },
+          {
+            "page": 12,
+            "quote": "On average, 99.0% of the benign programs can be identified correctly"
+          }
+        ],
+        "caveat": "99.0% 是所测良性程序的第二阶段平均结果；论文另报告了所测工作负载的性能开销，但这些结果不能单独确定实际环境中良性异常触发暂停的频率与影响。"
+      }
+    ],
+    "omitted": [],
+    "scope_note": "仅依据提供的论文及对应物理页，评估研究主张与证据；未使用外部资料。",
+    "original": {
+      "issues": [
+        {
+          "issue": "训练和测试数据的划分限制了对跨运行泛化能力的判断",
+          "fact": "第 9 页称每种组合运行六分钟，再将数据等分为训练、验证和测试集。这个设计给出的结果主要适用于所采集的组合；文中没有明确说明测试是否来自独立运行，因此不能据此确认对新运行或运行条件变化的泛化能力。",
+          "counterfactual": "如果测试数据明确来自独立运行，且结果仍然相近，编辑就有更强的依据认为低误报率和漏报率能够跨运行复现，对数据划分的进一步审查也会降低。",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "we run each combination for six minutes on a server, and split the data equally into training, validation and testing sets."
+            }
+          ],
+          "caveat": "文中未交代具体划分方式，不能断定存在数据泄漏，也不能仅凭这一点否定报告的测试结果。"
+        },
+        {
+          "issue": "第二阶段的误报抑制以暂停主工作负载为前提",
+          "fact": "在所测良性程序上，第二阶段平均将 99.0% 判为良性，支持其降低告警的贡献；但该阶段需要在主云工作负载暂停后重新采集数据。因此，减少最终告警并不等于避免良性异常造成的工作负载中断。",
+          "counterfactual": "如果第二阶段能在主工作负载持续运行时达到相同效果，编辑就可以认为这项误报抑制贡献不依赖暂停服务，应用代价也会不同。",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "Collecting behavior markers when the cloud workload is no longer running."
+            },
+            {
+              "page": 12,
+              "quote": "On average, 99.0% of the benign programs can be identified correctly"
+            }
+          ],
+          "caveat": "99.0% 是所测良性程序的第二阶段平均结果；论文另报告了所测工作负载的性能开销，但这些结果不能单独确定实际环境中良性异常触发暂停的频率与影响。"
+        }
+      ],
+      "scope_note": "仅依据提供的论文及对应物理页，评估研究主张与证据；未使用外部资料。"
+    },
+    "pages": [
+      4,
+      9,
+      10,
+      12,
+      13
+    ]
+  }
+}

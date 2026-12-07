@@ -1,0 +1,1616 @@
+{
+  "fixed_dev": 120,
+  "counts": {
+    "previous_exposure_or_missing": 57,
+    "previous_60": 60,
+    "strict_unread": 3
+  },
+  "excluded_57_previous_status": {
+    "no matching Stage 4 factor row/IR": 8,
+    "prior exposure": 48,
+    "pilot": 1
+  },
+  "records": [
+    {
+      "id": "A01-2023",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "3dda1ba5a578b8403eb1cb5cb3a7c644622718ba081e042c8a9c9b6f1096a175",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A01-2024",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "5a976878cce173d79781abee58ffcb1f2b6f919ee65f37ec7de7f82c9f069616",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A01-2025",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "8a21c349d06966b27a6836ac6a5b520a0ac57a8ec5b4f437faac899818fab67b",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A02-2023",
+      "area": "计算机网络",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "8640e7303a72697d18db832c95f72853dc7bc650c618e794a5d35cd1c2b7429c",
+      "ir_sha256": "d00548192ffc6d1e39b78137f8742f0f56c3291a842f49ccf950b5628407ff2a",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A02-2024",
+      "area": "计算机网络",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "87a1a901ee9a3fc7f56cd2f5149db7b7f65c85dda807f65aef7e9eb31e9c1f8b",
+      "ir_sha256": "08f60af29130199fb590b9a1d4492c63b78e2a9f845dbbacc8a9f7b60f220920",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A02-2025",
+      "area": "计算机网络",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "210556a46abfc87dd6386f081ecce8d64e191bb05fb5d0d7ce87862d829e314e",
+      "ir_sha256": "e414b5ac1c56646b167b7cb6f10b4d27d91089616b2a53c8ee15bac5b1e940fb",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A03-2023",
+      "area": "网络与信息安全",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "f5a39e8f9d198e1b72dd9ddaddd8c951a349f988ce3e63e0ab6d84cfa691713d",
+      "ir_sha256": "b1a74c478ed7e9c4692bbfe5aa739f285cf3b4383684f86f4b91b2a47a3153d9",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A03-2024",
+      "area": "网络与信息安全",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "5c6b77deccee19744abe5e4a000d13bdafa851aba035ad19fc14b019e13ab94f",
+      "ir_sha256": "0476397a31ff8dcf74a4fed6ef68489cde744a356df1d3265029861f28418a6e",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A03-2025",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "stratified draw"
+      ],
+      "pdf_sha256": "013770618dadbd442b83e9873bef6de84a99ff902fe818f24149e97d8c309a97",
+      "ir_sha256": "687e52619f81c2f69d59c52208872386bd3d5870819300e38ee13ccee2835a28",
+      "screen": "strict_unread"
+    },
+    {
+      "id": "A04-2023",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "365d953e24bfb2638d2c3aa507aae7de08b81b7c514ddae69ac93ef9cd0dd25a",
+      "ir_sha256": "88fcc303e41c4322bb1ff49457c4523ac97ae528f88ec7e907bf3ceebd12dcde",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A04-2024",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "a527a2a55cf5752786a4936c20adcc06d63f0ed62c472542fb74d8e72c886e67",
+      "ir_sha256": "ebb051a847ca55d6dd59a56ce60df74d742f4ff6954e5a5d6bd4c4b10002632a",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A04-2025",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "5a3ef0875ad09f10bbe20d24a3b974ace283fde329670f700a34153f4191fee7",
+      "ir_sha256": "ade888835d1e9d2d04f478838adaa2886d8485b1d2e10bd0b15eb74b47172ed1",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A05-2023",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "56135dc29ceffb8fd2b917d250e426797b08d97717f3f513c95a16c52f765174",
+      "ir_sha256": "db890c2437a31bf7ee5be93d143d3e7e2ffbec6b0683be838996ad851bd04b49",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A05-2024",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "pilot",
+      "prior_exclusions": [],
+      "pdf_sha256": "934761b5377c6b0e62898d21babc54275399b09a80d6f04210e22c740199a7d1",
+      "ir_sha256": "5d0dd6663ebfc263de65928d8eeaf40dc70bdaf7ef14656328c814c6ef39a988",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A05-2025",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "aad9ca9bb7c4d7452c7c420e67368933a6875480c2bcb94986f5b16e6c94a078",
+      "ir_sha256": "40eee40c938ad9208cbd3dcf4b1e8c497458d1d6d9b0fcb43aec13033da30de7",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A06-2023",
+      "area": "计算机科学理论",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "30f060389714f67f595c5e57e9c2c9f44c37ef725bafc507abd1d8d58301db14",
+      "ir_sha256": "de801b1b8c1d91200c4a1559fc656ea21bb23dfe1cca2cd0c1ede9709c6ee2ab",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A06-2024",
+      "area": "计算机科学理论",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "d5bb51a08770e61cd08f8a07f5ca88218b372b9ef840f01995a7b5dab3908e7a",
+      "ir_sha256": "6174543d30b3b9162a06ad5cf81526d472e3129d478baf1042633de3aba920df",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A06-2025",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "stratified draw"
+      ],
+      "pdf_sha256": "16e178111bf8780a8c23a73ab2706a4bd772a4152957d2a03adebdb24f86c4dd",
+      "ir_sha256": "8798e7fd659958365f553158337fab51eab9d040a36317aab7264f71855253a2",
+      "screen": "strict_unread"
+    },
+    {
+      "id": "A07-2023",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "f4ce991ded7c75969cca1955915f9ec63442703c744a563c57fae84fe58fa945",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A07-2024",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "95e88cbe49bedd39411be3e5c2bf9692a8cae4115857947da6c9b4ffe1484e1b",
+      "ir_sha256": "b12c19cef6a43760ff56f89b4e1a2f5f0adc5efcdcda1b271e0449c4a03284ac",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A07-2025",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "a880c5a7b7afa9aa0b93922cf90e71799d5bde26cf6eb138af2689fb13c79d55",
+      "ir_sha256": "c18ef022cbedf3e8d50294adc7b7da7e8bdbc15e8fad0d80ec7f2e2cd1cbc708",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A08-2023",
+      "area": "人工智能",
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "b4cc71275c7e005620b9af3bdf3677190a85cfe3484d0962a01a123d4c1bd01f",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A08-2024",
+      "area": "人工智能",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "cd14a1e1412e95eba5811b9df9933be8ba3627ed860377b0d561022bf71137ec",
+      "ir_sha256": "4d9df61514d514c9677840e8351f0bc299dc670542dcc0f3d27686f3252f06c7",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A08-2025",
+      "area": "人工智能",
+      "history": [
+        "known_layout_inspection",
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "ee9cb3b6dfdab5c5f9e998fce1b920e4fefffd0713307a1dca9052e8e4ac3ed7",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A09-2023",
+      "area": "人机交互与普适计算",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "7d7289fa145b7ac08c50c165efa4e2ce2298143bab42f6846d0474d80d7254e7",
+      "ir_sha256": "64db0613e595381a636b47eb45fa0a69ab764cb9247c0d7ad0817e706aee1f19",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A09-2024",
+      "area": "人机交互与普适计算",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "73a9fc54ecae5466356e651f9183483ef501ef720454c23497acd75c4b319c22",
+      "ir_sha256": "c8236a70e50d76d7a02c854111b7b910472dac6d6e6def6b309a30674542b493",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A09-2025",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "d32d59b48549289b17a3d638fef0c576e841a8a4ab657f133cca88e5930de0d6",
+      "ir_sha256": "443560b9d21e7047252bdffd6768ed1c8ee9333e2602e4dfd1247c9430b9d58e",
+      "screen": "previous_60"
+    },
+    {
+      "id": "A10-2023",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "0b55a9a427eb59d3624b00b2784c646c472295ed929ef6cc26b71e7e6d2a01f2",
+      "ir_sha256": "866b2f877f33e4a0b7a7b3ca7fbcfc5f4f12cb892ede914de36da57d10fa705e",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A10-2024",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "b8beeaf207de5b6f97b85efb956a0d58db969f2dec8f432976797e55f02ddd92",
+      "ir_sha256": "48224f0d84b8c4296c6c0a5142c6033eccc86c1d3c21a8bca6ba9ba29efa995c",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "A10-2025",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "177249673817c704ab09f70a22ca3abe823dba0db123e206e858752cf2ad351a",
+      "ir_sha256": "024c42f95fb1f70751674dbe0151dc052a36c4b882aa299b3b92534cb5bd23d9",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B01-2023",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "d336affa2e68054a5bec469711da6ae4531c940d3c533ce67083fb50e1ce8176",
+      "ir_sha256": "e4db12953074d2e93364cb9f9b456ca526274a79fd2c9fc6d450b1848b98bb9e",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B01-2024",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "known_parser_repair",
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "73b7ac7d90d1a3f675771c50827a5be6c3252712719246f71c56cfa9c764aa7a",
+      "ir_sha256": "e082359a68a141287522d8963106e583430f42833f5bc206a230b4087ba0ee6c",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B01-2025",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "d1d66dad338ae5aff83456788cea9d5d7bcf27c24e35c9e6736e3ce311ae4420",
+      "ir_sha256": "b8f09eee1c89250475c4d7f33fbe5d9b53fbcbf5086d309e9a086a1bd9e9f197",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B02-2023",
+      "area": "计算机网络",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "4528d8de9e7bf7d00dcfe04856681d5d3838388b4624192b43ba577b969133d5",
+      "ir_sha256": "b6cf6984d7b20bfd55146cb17b811fe44e4b971b1105e657022672a93ca9684f",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B02-2024",
+      "area": "计算机网络",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "94a17c900bbf81c1cffa86036a1e924511321a6585c1dfd4920ac79cd040155c",
+      "ir_sha256": "acb102dc76041b3930ac015c995eb4afdd816c848b99d64818c3d50f620d5ad0",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B02-2025",
+      "area": "计算机网络",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "cbbdf8388e2e2ee90ed6e860182c26229e6205e7b12aae5450dc6c0294462bd0",
+      "ir_sha256": "d1b5b4e0e4b60e7d3302fd618ed3dddc4cddb6776325b6de34ebd35a00e1942b",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B03-2023",
+      "area": "网络与信息安全",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "b3429dc2451af14394b81dbb568da0c534ce36579fc4306a8fc34c404543ed2a",
+      "ir_sha256": "7a6821e29a95aff4da3c8ff12003c203ab79fbe12662c2c35521bc5a00538771",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B03-2024",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "e07452f68393f7775718c0316b20bbe40952de933391683458bf9190a762cd3c",
+      "ir_sha256": "59d436507e9cdf181b753f9d827ce40f66ab432ca66d3d04870f160bb22a6f40",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B03-2025",
+      "area": "网络与信息安全",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "633f6d0ced0d0c3c07d96d8a28418ba39c9ca33efaf46f1352c6f09d6437d184",
+      "ir_sha256": "7c4a99f43fef167ed517f2101a658ffe38988bbf6bd573ed2481e217d092016d",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B04-2023",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "92d73beee5c4729af5718ba35175074ab0a2323b935e8db02bb841360c1587a0",
+      "ir_sha256": "1eec4dd8b16dc43f1a97142f88c9ae5d2ba738cf6a2554d8ae629b694cdb9560",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B04-2024",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "157d041c53259051d8ab70afd7479e2f001b5fadecf6fc3754a098c5c80d3bd0",
+      "ir_sha256": "0c815aeda830c6378f2b0d45ed96fece535ef30becc3f6b9a9b19cf504909fd6",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B04-2025",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "dbca4dbc1a00aa3c81d32dc408ec2263aacb573e01bf26708a6e79649f5fecb5",
+      "ir_sha256": "a03b8768572d42ce5de31c8eded5f0688a43fdb8d7cb40d2eee330804ad011c4",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B05-2023",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "7cbb1b73694c62dda3c3bf75232706bc3e212358415ac5176b7ea4c947bd5643",
+      "ir_sha256": "25240bc818698362282e6b95bcdd8c26e7fbf28ecfd46709267f176f3acfc9e9",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B05-2024",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "d90a69bc4dba58e016d8bebc56c8b49eb04b3f79f13b6f795ade5c6b4fcd334a",
+      "ir_sha256": "3e1ccaaa78b2e2d45f759c5cf8999cc80217d37cc2c4456c9bc580ea6ea30b31",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B05-2025",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "badf8a8c8e5bbcfa68ce002987dea7eff956216e393f5d25c77acbeda4962a80",
+      "ir_sha256": "6c7f1397b1789d6920062ed4a9dd6cd1dd62f2cc12c16b528e735be2eb5a91eb",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B06-2023",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "3b469b0d87f759cbee3008c4168d0970fc55697aea4c10fe23c1c947c59f0e97",
+      "ir_sha256": "3d8389abb207e0f942bf286e6b6ac67e6f8f58af1dd920572458cb743a6f819c",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B06-2024",
+      "area": "计算机科学理论",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "d767e55825d68a466357846defa91c267de842d921998d7eb04c0e59c384b5a6",
+      "ir_sha256": "d4d0a487a6c7b3d91d8f2d4d4172ae8982294691927607b2b39d6579aba8eea2",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B06-2025",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "cddb0e40e5a48f436212c110b1d7f6dd40930beb8ef78b203e8495c08328fac4",
+      "ir_sha256": "783df29d12bfeb28d972082ac1760f172daf0a33f721f2e1ad4e3222951d5f2f",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B07-2023",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "6e915c9cfe83f1fe65c7d2d129bfdae9bb3ba542d71e452d517a4d2f0184f4bd",
+      "ir_sha256": "c29797b62466a29bf9a116bec4e23de7a775a93dd15b6f36257c9dce4c1556cf",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B07-2024",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "5d5b32fd0d4319c179f60bee57bcb5189c78688b94191eeb0ce99d7594e3b786",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B07-2025",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "042dcacd5c0695012cccbddeb2d73765ae6948311be24535b181109d64567345",
+      "ir_sha256": "ffca76914c58f043ddb986367f9610e79e15a21af9c022955224e7bdffa5a2cf",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B08-2023",
+      "area": "人工智能",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "9a558b002b747ae2661fd215df884eddd0313e37d1dd571033ee258c6a7b65b6",
+      "ir_sha256": "b76e4e3024e0a3a12603fd2529ce699a9a6f26f78564e2f1d9eb0354d2692d32",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B08-2024",
+      "area": "人工智能",
+      "history": [
+        "pilot_or_comparator_development",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "no matching Stage 4 factor row/IR"
+      ],
+      "pdf_sha256": "64b52d0ceebae4d15c63ca810015e85058ca74cf1074751c172a8c9bcc565c64",
+      "ir_sha256": null,
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B08-2025",
+      "area": "人工智能",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "a772291b0bb5e399dd35735439ef7223894fdddd419bcd36ee9d2ab49ce904a6",
+      "ir_sha256": "d99382846cb4f841948ff11baf438bbd0b1f047c51bbb076c144c5e4e2283fc4",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B09-2023",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "2c8f3e87837566c36bbfded21529fb11499811e0d94b05bf55adfd6016d4ad99",
+      "ir_sha256": "071b740a85f2d9e4f1b1d8495850a3eba9ae301c80762a6091969d4adf47327e",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B09-2024",
+      "area": "人机交互与普适计算",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "6ca645f47b9835996aec5790a3551f4b3e5a066efb96a55a513b3e6dd5c289ca",
+      "ir_sha256": "09bda8c7dfb88028044559e70c094a47103a75308580cd068b171f3bbbe7ffd5",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B09-2025",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "3f7996574bddf9caf9ab228fb9e4a69b6221f187f5a0ec08d3934573da7e4740",
+      "ir_sha256": "bae32a7dd17ad7c23b382395f9966520d934d0fbbfe51be610308ffa3d1f1cfa",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B10-2023",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "4f1d40d3eded28c35e822e67d1b42dc57760083aa89aef111272b5fb1e3cc803",
+      "ir_sha256": "3b1d3907071596f5aa8eb2bca1cb7f6b33d9ccfd3dbd4d0d97827302bbcebeed",
+      "screen": "previous_60"
+    },
+    {
+      "id": "B10-2024",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "fb01830e1dcf4abcd23ebf6fd2500c09e45666a75dbce9d75db150f7e1ba97e5",
+      "ir_sha256": "551142511e96793c9ccf9a9978322215f9726ca7acdc15fb18678112f14bcdcc",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "B10-2025",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "c256563f48115118b084f91079067c8016a312bd7c0d0775327299b54cce386f",
+      "ir_sha256": "641ab5570c8a360a644f5230746410676a13c8afb1ef02b8afc60ba60809ad78",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C01-2023",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "7fb5fb4e4700147838b21bc6a0e5a0567959912ed55f38fa31705dac97dd4862",
+      "ir_sha256": "67d34c9a881701ec4ce877ad28ef02c331659661c14f2153074d17135fd783d0",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C01-2024",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "known_parser_repair",
+        "stage2_named_example",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "b9e88d115c1ebe6a10f53968a8d4f806e0f3440259f9c2541db3214315e701ed",
+      "ir_sha256": "f0e078ea9e6b5b6127987a30a6f53cd41790c7a279e798e16cca9c1ee103e84f",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C01-2025",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "d24f94f12217676c8df595e5e90953e3a723866ec8afd107276e9c901da7f25a",
+      "ir_sha256": "cc01a22b9ac46fcd4ff51a1e46e45cc003940186d7c6866b95d9bd7cd3fd9785",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C02-2023",
+      "area": "计算机网络",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "c73beb0cd9e5d411cc3982e0bb3bc0b15d4441709a7b595d7d0cd436496b009d",
+      "ir_sha256": "536b87d4d1f5da5e4707f2b90ae616dd001b549596cb4e801ddddbd2f9c76c70",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C02-2024",
+      "area": "计算机网络",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "4ebb0bc89c5f753adcc649796224ae6585a8b3e0da6b3835f109edf5080a0937",
+      "ir_sha256": "a68879a362079a68a38b2ac701100da25b949773a7955927a6c9768324b9ff08",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C02-2025",
+      "area": "计算机网络",
+      "history": [
+        "known_parser_repair"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "9ad5afa6fb4cab0e93aaab468c2c26f90e6e6480a2148e5c642940ab1ba18396",
+      "ir_sha256": "79230585143ca8070a570a9d2acb97d0ec90c13729e0a525a2060217698f6c69",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C03-2023",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "stratified draw"
+      ],
+      "pdf_sha256": "7d58aec93faa0dc197c00004eb21d070b127ebe2239b25628fec2e5463400b71",
+      "ir_sha256": "e62c88c402f262900d4ea4b1b627354d1a208c8c06645f7c8f1a3a429548ca8c",
+      "screen": "strict_unread"
+    },
+    {
+      "id": "C03-2024",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "c7c1500c42e3a570616f9a78fc7d8ebdb6799c42d85711e753e0d58c7ce15440",
+      "ir_sha256": "b5e007dc047157258e5e3cb7f7091905bbb1d98f9e84288d46ae3b821d1aff7e",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C03-2025",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "cb00c426be091430655957f30ee2edf53c7e9864c61cd6efdc8d770c92fe7a65",
+      "ir_sha256": "8ada4e20e502c1fb6e15871517109142cfa4f08ff9a14b9a3e672b080be552dc",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C04-2023",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "e3e03fd1aaa33e78f298343f31fc5ef63b82bdf52954710eff2f0b7ad6b37fc6",
+      "ir_sha256": "ca69233d3b04d8bdec1b6f47001d82ba700e492f8046ff7c622608d383930539",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C04-2024",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "5fd68b7fa96d16422f26da626fdfcdb30375714462a9820836f158812ebd27d3",
+      "ir_sha256": "43daf36b21aecae5d98c95b3bce17413d332c6aed4eeb37a617494394e27a05d",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C04-2025",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "d5c4903540b1f7a270047ae2746e9cf2ad414ccc75d4a04acf4b41ea21f8bacb",
+      "ir_sha256": "6c0817a7142222e9377ebf8445ea734cbc2f68896ab26230bac1eb629bcf6fcd",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C05-2023",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "34e5f8a77cb33718ee816226ab4e0a0645186026fd5812bd1046b55e030fe5c8",
+      "ir_sha256": "e86c844db094e4d31552c7abd82ab8e36239f7dc83048d1207ec45ffc6242aca",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C05-2024",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "58ec8890b61a1b188996071d9bb4b3dc17b4b5d0418766e991bd1d64fa591e24",
+      "ir_sha256": "5ad9b34e2061dfea84365e892814bbb75057cc0048a1cd7c1fed67f13c6dfe85",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C05-2025",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "47223cf99b6e2b324f141bb219c40a79ac5157a2a2c2230265ad05aeabc08a87",
+      "ir_sha256": "44f47f562f8b213b78cd987a3df70aa33eb8d40cdb50e51dc371ad14b333962d",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C06-2023",
+      "area": "计算机科学理论",
+      "history": [
+        "stage2_named_example",
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "7152ba869ae661500f2f03fc0cb43cd7170edae7fdb7c2e6ba7d4e21dd34a567",
+      "ir_sha256": "2bae64ec552e2ec7cbc1a12e3861d1c9baa9fd2b15253ed185581027472bd04a",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C06-2024",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+      "ir_sha256": "bb594279dbd43e22f078312191ff03f1e8a6a07648457114552dbe6366f0af51",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C06-2025",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "31a1c4b0ebbff0538338e361c1e96f310bc6fc3d6ad6105f5b60b152534af3b0",
+      "ir_sha256": "83fa73e489a16d0153b8653d0c132b15895e971eaedd21f6203df12957b0defe",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C07-2023",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "d922a8fd75284410f4555321406a02cd887e29dbb4986a87ea602cfa93680e9f",
+      "ir_sha256": "1d669d77546397c23358521a37dd3f53b87f2ae80634c74bc10b45f8e087b2eb",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C07-2024",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "b5fd22e7daad13f94352302ede67292ae42fc4acc4cbf4d052ce6bec9b2519a8",
+      "ir_sha256": "79521138eb5a74077083042f47d81285eb909966a2850aab1d87b25af152e9ea",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C07-2025",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "d53225bf13fa5652a924454365a8490d023fd3b7a0c0f301b1e844483d0294ea",
+      "ir_sha256": "4dad190eee88020a93f831ea6c47d46914f7b236c06b6b1b50c40524ff0f84a9",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C08-2023",
+      "area": "人工智能",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "fe702e169f21677f803eb9c364e5eafeae55a0beaabfb92e833eca345d994fe8",
+      "ir_sha256": "d515be4d70df607164a97e25a237d3074c3777b37f6e996fc6bf743f6e724a52",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C08-2024",
+      "area": "人工智能",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "e6433bbbda0b0ea144876c67a9773bfa2729a514dc055e47abd13cb6b4a04668",
+      "ir_sha256": "ce348afbd3b1e921e39319c88f51e0c26386071364d8525e9af8a8b06d410f23",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C08-2025",
+      "area": "人工智能",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "b25fb29a4b098bff865d381805bb01c76f8645fc4118410720738d5815c5a2f2",
+      "ir_sha256": "345dd063ad7921dfb3c3714025ecc8783e304daff30273855780020370326d9f",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C09-2023",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "c375a6b09aa432f50a3e23b86337972d52bce22382d257a7df749c62b1165595",
+      "ir_sha256": "1efa44424f9916a4a19eea4dd611f341dc63e652776db83fa5d575758a0d412a",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C09-2024",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "55b547bffb859d257668b734e7b81ded92d6a9231cc1831ec38865ae4dc814c2",
+      "ir_sha256": "717c53b39f95f64842685b0c6777be7c5dd1f36ed7d4177bf4b1c3d28163d504",
+      "screen": "previous_60"
+    },
+    {
+      "id": "C09-2025",
+      "area": "人机交互与普适计算",
+      "history": [
+        "known_layout_inspection",
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "3310989fe30fea14ddaf881b2c280e50c00f0b5cfeb7f3ceb579e7e81dfb3a39",
+      "ir_sha256": "b3393cfa7443876efbbebbef7166512f60aaeebe5ec6692c956493203d68944c",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C10-2023",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "5a3635fefbca3aa7a148b4393b617f05c34e6d07241da1167f261dc99d0c41b4",
+      "ir_sha256": "1c0e7ae75ef92313c4b3949d3656d9f2b659571d32e8b260f047425b7ab9260e",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C10-2024",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage4_blind_read",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "304a73896a5551c2cf252a00f3503139bfc59c9fba217cd3cba63d1bd10aa5ab",
+      "ir_sha256": "615f5969929653110a716708706196a4eb3c5e96ea3e328da94c8a344223c438",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "C10-2025",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "29d91cf7f190620baaf54701b71a8b2bc1404694e6c186ee3cf03442e03f8f89",
+      "ir_sha256": "823ecec240df300bc166aaff3685d63eadbf55b59960a5642c4e255b1d98db93",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O01-2023",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "stage2_scientific_readback",
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "c26d4fda440da3b1fe2fdcde21adae6b10726e4bcba4266f0977db00e314bcef",
+      "ir_sha256": "47fe14d8abcc81296e5f84130be02200b9ed195e10c2175478842f5e2a5d078c",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O01-2024",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "015cb600e0a4cac21b8b5f6d7d25ab7e9ba5757e8b0e38bc50b0e7674e320f27",
+      "ir_sha256": "9ffb3fb1a3a7e24921afbbe4066536652001269c645d0e14001a716d93f55963",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O01-2025",
+      "area": "计算机体系结构/并行与分布计算/存储系统",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "81e7fcb682f780409788d55c3a05c63556be4a1dd28f5db1453d26b7cfdcc9b4",
+      "ir_sha256": "14f3efc70c98ed25d65f1f52c588691d4d35b912b2dd62d7f5a8715ea68e528d",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O02-2023",
+      "area": "计算机网络",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "6445bb43c08e27bec00387c19eca8e23364877c4594d3e8eabd89175064b83b4",
+      "ir_sha256": "2a03b61939610eb3efb861830bddfa452026ff4e69f2ed5811e2040a38b8f34b",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O02-2024",
+      "area": "计算机网络",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "81470c6b6fc573a427e09ca8d786c34dac4161416794be5647fd81188367f625",
+      "ir_sha256": "8b55f360bef5e653a9f1fa0738b43e7094f1c9ed64207e3223ddce3138347f37",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O02-2025",
+      "area": "计算机网络",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "0f9fead53cb3292475c6a70855c9adcd79e5513dc0c21ec06121dc4e9a794fa7",
+      "ir_sha256": "d3e7d81fb45a94b7caaf1ae278e56eb6b08dc4b37e384177ee576ae423b4790a",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O03-2023",
+      "area": "网络与信息安全",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "7807e25e342cb9071414fcf6c5e989a629538957116a519f619ade4cc43508d8",
+      "ir_sha256": "34719a7e8cd76db806f049cddcbfbdcdfb8e0f9a167b3423fab10d9809676839",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O03-2024",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "6d27f087da7dc8eb3f02fcb5c5d942829a38b07c1ba012643db064871bf2f99a",
+      "ir_sha256": "70e12b059eff07fc46b221fa93b1a114381b8c176769089475f9f620b918f1d5",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O03-2025",
+      "area": "网络与信息安全",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "5770328e9cb8ae43133fc38ecfc05be628124e530e23954e4a472ccdd2bcccc9",
+      "ir_sha256": "5809b68513ad89fcc308ddb4f0aa3c86ef25e96de8311ee03bba9bba4841ad6d",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O04-2023",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_named_example"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "b72eb31e174f1f52bf7fa3e9b684a427253e7ffd51320254cf5f48d7b58569f1",
+      "ir_sha256": "894807b0125412755d47a332634a9ab968a3b11c911e5ab1d9dcc86db5432a93",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O04-2024",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage2_scientific_readback",
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "b61f2d5b03a4861a99e31823e71176eeb0cc4a8b6266eff614d1deb85b45d041",
+      "ir_sha256": "4b57eab6a2bfe64cc6dd4e475e408aac303035e1194e74bae54512b331eda24e",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O04-2025",
+      "area": "软件工程/系统软件/程序设计语言",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "da1018bab856f13b67dcc9a264beb5a2bd815741f80b8b94e39aaa83fda0eebe",
+      "ir_sha256": "ae41a9871aea6e1a848bab3d55e843f9c70f5521c71da98a622775212f71b65d",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O05-2023",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "324f9859cf1e6b673ea6ad482c09ad8038d28553146eab6871af7c83d088e07d",
+      "ir_sha256": "13fc343959c246d244830b1d426d688116d183113e40a6485534ee926ef49780",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O05-2024",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "cba38ba261ddaa0f1bcfe124302ad3a61639c13a70544bfc86ac01e32f57aff4",
+      "ir_sha256": "a748bc2aa3e40a3283829c4f3ead02ad6da23b6fc4430df8d678a22b53053253",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O05-2025",
+      "area": "数据库/数据挖掘/内容检索",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "2e1af7874ae994e00fd020da2884185faa35be97eb860bec649d9cbff0edee6d",
+      "ir_sha256": "53c86516a68bdc7409a684bab6e42900b8141f884fccbe0e88bb07e6484a7502",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O06-2023",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "5739333c1eb99138728d557362536b120ec0f17f329ffda510bcefe62f41a0d8",
+      "ir_sha256": "4e40a89edd877637d0460a036fb3ab3413bb12e3c6e9a89945a48ab66c7c0c04",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O06-2024",
+      "area": "计算机科学理论",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "00cbd0b91eb83d474a3a65d3a5a330f9188dd827be758502c9327ae619bda80e",
+      "ir_sha256": "6bd9b33fb8561d7ee2313db5c3508e6eb11e47fa9cec6566678688ef9f848619",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O06-2025",
+      "area": "计算机科学理论",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "2c4995974f74b2b5c3413ab2651f97dd2e23afbe0f13bf96a7a1441ecae64f84",
+      "ir_sha256": "00f4d75cb4223bfe97b82c1420d3cdccd776a7f02fef1f92e6cac480be5e6004",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O07-2023",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "f6400a22ac92745b8a3e02ceedc09ea3e9f7ff1f59fbcfd0fce94e2c7f4ce5c1",
+      "ir_sha256": "fecad1cd42df0378a5612587db1b873a1422f75f55571cce07bf2d35bb5178af",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O07-2024",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "367087e560014bcbe51350d9a05626e2f290c274b843378ec05bca942a5c96e1",
+      "ir_sha256": "975b2b28345372aacccf31a5cdeebba5c7247ce6a0fd751ea055e269cc1da5d3",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O07-2025",
+      "area": "计算机图形学与多媒体",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "f8a5e8963a4b59363be1e414ff2bb47f0a64f14f6e0430d3c9d3ac43262dabb2",
+      "ir_sha256": "6d92a8d801d327d1589603ea8feec12e25add05be5cb0879592c93508f43508e",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O08-2023",
+      "area": "人工智能",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "3dba0633bf0d42bd2fae93a2b0dac45b41f2afaf6521c4877d2f61ea9da3508b",
+      "ir_sha256": "faf5763b8cc56a3b498238b95ab4d0a8ff4d1a98076f6c6e156f17de71e306b2",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O08-2024",
+      "area": "人工智能",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "1dd43368761f03162c9d92b150b45748970303ead9d9e9e73ba123a25f56136d",
+      "ir_sha256": "538095c5a6a83435e60587f2aca0efced7bb7f8573b91e93052f50128c1f877c",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O08-2025",
+      "area": "人工智能",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "494507970350331a3d22a62e870d551dd9548a321f16b5b80de574004fbb0fb5",
+      "ir_sha256": "1c4956128150410737b5ab30292ff31bd7531f8f449508ad5c09ffd2d30bded5",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O09-2023",
+      "area": "人机交互与普适计算",
+      "history": [
+        "stage4_blind_read"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "6a35869681d7969401c483d574d2f9c917b48684b9e7a0d5c4bd175b4ff75419",
+      "ir_sha256": "17e43d68ccdc2c654504a046b235e1fddcca87403220f1e2787ff12635038219",
+      "screen": "previous_exposure_or_missing"
+    },
+    {
+      "id": "O09-2024",
+      "area": "人机交互与普适计算",
+      "history": [
+        "stage5_and_5b_blind_read"
+      ],
+      "prior_group": "regression",
+      "prior_exclusions": [],
+      "pdf_sha256": "e7559961727967744814f9e5f401e5a99e77b8197c927756d0a0e06edb17fa39",
+      "ir_sha256": "440862bc639e4e14f22cd1ed07b6809ff0d84f8f61d53feab9190da79886b7c6",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O09-2025",
+      "area": "人机交互与普适计算",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "ead8cbc799319a44d9170f34f0283ee6a17e348f83ec4958b342ffe318f5054f",
+      "ir_sha256": "4b2ab15e23ca2fa3daef445d64281435fe750bf9ce3a45fd1c9fe72c54bbcdbb",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O10-2023",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "19345ade61a9f211c0aa3286d44f0c6291ce6960166b6c9f7140a0381cf4d596",
+      "ir_sha256": "6ee0179e0c6d972e27daf2a4c9fd7721976717ffbbf8bd839986f28192d629f3",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O10-2024",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "factor_runs_only_in_available_scientific_review_records"
+      ],
+      "prior_group": "primary",
+      "prior_exclusions": [],
+      "pdf_sha256": "a15b9604944b5164f4e41ad3003f110a8bf040df6a2e7ff31e03ae061cab7825",
+      "ir_sha256": "9606c2a8e7e2d8f2d95315e4d9e92690b2576e30ed364746b438ac8905136c3f",
+      "screen": "previous_60"
+    },
+    {
+      "id": "O10-2025",
+      "area": "交叉/综合/新兴",
+      "history": [
+        "stage2_scientific_readback"
+      ],
+      "prior_group": "excluded",
+      "prior_exclusions": [
+        "prior exposure"
+      ],
+      "pdf_sha256": "f5148856576e04c74bc652de9da8ee41339bf657ef860804b3016592c044ad52",
+      "ir_sha256": "605e228f68d956ffba773844e7cba90c1ddc4bb29e6ac0970b6838bb2cdce18e",
+      "screen": "previous_exposure_or_missing"
+    }
+  ]
+}

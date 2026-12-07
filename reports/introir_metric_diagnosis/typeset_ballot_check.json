@@ -1,0 +1,29 @@
+{
+  "paper": "C06-2024",
+  "kind": "fact",
+  "pdf_sha256": "5fd0efb500e012325f547eaf41c2bce6467752083ab67655d9d0b90eeafc51ef",
+  "page": 9,
+  "location": "Definition 6, equations (2) and (3)",
+  "original_crop": "figures/C06-2024-definition6.png",
+  "physical_clip_points": [
+    130.0,
+    495.0,
+    487.0,
+    606.0
+  ],
+  "judged_tickets": [
+    "z850af76b46be149e7f",
+    "z7c7dcc48df236cda32"
+  ],
+  "preferences": {
+    "value": "undetermined",
+    "cause": "source",
+    "individual": [
+      "ft",
+      "ft"
+    ]
+  },
+  "literal_fragment": "∃w′ ∈ Rₚ(w). (p ∉ Win(α, σ(w′)) ∧ p ∈ Win(α, σ(w′)[p ↦ sₚ]))",
+  "original_page_interpretation": "式 (2) 用全称量词要求维持原有胜局，式 (3) 的量词是存在，满足至少一个可能世界从败转胜即可。两张正式票都选择这个有据的解释。",
+  "note": "正式共识仍为待定。一张票的第 9 页数学原引在原版中可定位，但用线性文本无法按原规则匹配。此处为看票后的物理页检查。"
+}

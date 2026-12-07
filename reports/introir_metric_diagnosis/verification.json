@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-05T09:58:52.517481+00:00",
+  "verified_commit": "b7fb99931efad99ca3e1ace33dcb3a0796210032",
+  "clean_archive": true,
+  "local_corpus_or_cache_present": false,
+  "clean_replay": "Verified original raw ratings, frozen references, both ballot orders, all validation and retrospective counts.",
+  "report_sha256": "0c42d556f4cb748a5da81aaabf061aed56724070ce7d653405b1e666b5b56f67",
+  "headless_offline": {
+    "report_sha256": "0c42d556f4cb748a5da81aaabf061aed56724070ce7d653405b1e666b5b56f67",
+    "headless": true,
+    "offline": true,
+    "views": {
+      "desktop": {
+        "width": 1440,
+        "homepageFigures": 3,
+        "localLinksAndAnchors": 308,
+        "fonts": [
+          "PingFang SC",
+          ".SF NS"
+        ],
+        "expertPairs": 80,
+        "pdfNavigation": true,
+        "expertExport": true,
+        "externalRequests": [],
+        "jsErrors": []
+      },
+      "mobile": {
+        "width": 390,
+        "homepageFigures": 3,
+        "localLinksAndAnchors": 308,
+        "fonts": [
+          "PingFang SC",
+          ".SF NS"
+        ],
+        "expertPairs": 80,
+        "pdfNavigation": true,
+        "expertExport": true,
+        "externalRequests": [],
+        "jsErrors": []
+      }
+    }
+  }
+}

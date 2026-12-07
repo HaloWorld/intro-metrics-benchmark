@@ -1,0 +1,122 @@
+[
+  {
+    "paper": "A06-2024",
+    "kind": "fixed",
+    "ids": [
+      "R1",
+      "R2"
+    ],
+    "locked_decision_sha256": "9165e39cde2bf1ddaadd4af7eec0def6f1357e1b13d50a7daea982e9d684fa48",
+    "reviewer": "Codex original-page inspection, method key unopened",
+    "image_sha256": {
+      "2": "748b97b2f2ed91de58f42f0b7d6d15126ad1659db2bb89af821d0640ef1567d4",
+      "3": "c0e44ebb3e3f1b6fde4034910383303a5c2c2c04e74d08b0c278b6cd9e059206"
+    },
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "They achieved Õ(n²⁺⁴⁄⁷) deterministic update time",
+        "check": "original_page_visual",
+        "panel": "Previous Work, final paragraph"
+      },
+      {
+        "page": 3,
+        "quote": "Õ(n²⁺⁵⁄⁷)　Õ(n³)　Y　Y　Det　Y",
+        "check": "original_page_visual",
+        "panel": "Table 1, Gutenberg and Wulff-Nilsen 2020 deterministic row"
+      },
+      {
+        "page": 3,
+        "quote": "Õ(n²⁺²⁄³)　Õ(n²)　Y　Y　LV　Y",
+        "check": "original_page_visual",
+        "panel": "Table 1, 2020 randomized row"
+      }
+    ],
+    "note": "原页数学上标和软 O 符号在 PDF 文本层被展开。第 2 页的 4/7、第 3 页表 1 的 5/7 及两行随机算法的时间、空间界均可直接读出。"
+  },
+  {
+    "paper": "B04-2025",
+    "kind": "free",
+    "ids": [
+      "M2"
+    ],
+    "locked_decision_sha256": "f1b1812447e9817f5e4894d1229839da6fbad694fd82034bd6f94bf7f8b37cef",
+    "reviewer": "Codex original-page inspection, method key unopened",
+    "image_sha256": {
+      "7": "3088717ecb757fcf697c92cf9fde6840086889680fd0ad178633298487df8cff",
+      "8": "5297d1147b5ce107c690c4f0c6cb198981b3f1f0b7e143986c55be803d9eb8f8"
+    },
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "Wrong Logic 9.76 39.63 57.93 35.77 2.22 3.64",
+        "check": "text"
+      },
+      {
+        "page": 8,
+        "quote": "the inefficiencies encountered by the participants based on their experiences before seeing the taxonomy.",
+        "check": "text"
+      }
+    ],
+    "note": "表 I 的表题与数据行之间夹有表头。原页的同一行确实分别给出模型样本发生率和调查评分。将引用定位到这行。"
+  },
+  {
+    "paper": "B10-2025",
+    "kind": "fixed",
+    "ids": [
+      "R1"
+    ],
+    "locked_decision_sha256": "6215eea2780a5a5fd0c2a03c8e6a4c1d0309047f34c12a379797dddd1b043b46",
+    "reviewer": "Codex original-page inspection, method key unopened",
+    "image_sha256": {
+      "7": "b57427d8cf589942a343742f729d8e8924826d6dd695dcda632b5984a7d952e3"
+    },
+    "evidence": [
+      {
+        "page": 7,
+        "quote": "Figure 4: Performance comparison of ImmuneCLIP against TULIP (A, B) and STAPLER (C, D)",
+        "check": "text"
+      },
+      {
+        "page": 7,
+        "quote": "ImmuneCLIP (avg precision: 0.51)",
+        "check": "original_page_visual",
+        "panel": "Figure 4D, first legend entry"
+      },
+      {
+        "page": 7,
+        "quote": "STAPLER (avg precision: 0.53)",
+        "check": "original_page_visual",
+        "panel": "Figure 4D, second legend entry"
+      }
+    ],
+    "note": "图 4D 图例为位图。原页清楚显示两项平均精度，正文提取只有图题。"
+  },
+  {
+    "paper": "C09-2024",
+    "kind": "location",
+    "ids": [
+      "T1"
+    ],
+    "locked_decision_sha256": "a3cbeb7ca2014af3b88f382fded8de832af692f3f3047740a79eebf12e78469c",
+    "reviewer": "Codex original-page inspection, method key unopened",
+    "image_sha256": {
+      "3": "c5ba1ca8040918eb23f1f4829191338d9cd7ca9d801deecdbaab59857e920bb8",
+      "6": "678ec39fc9cfbd66201fbd958ffb51daba42a7fbc10b2d978167b6b32e06ff3e"
+    },
+    "evidence": [
+      {
+        "page": 3,
+        "quote": "using direct player touch to influence opponent movements",
+        "check": "original_page_visual",
+        "panel": "Section 2.3, Johann Sebastian Joust paragraph"
+      },
+      {
+        "page": 6,
+        "quote": "During this phase, groups played Hidden Touch daily for three days.",
+        "check": "text"
+      }
+    ],
+    "note": "原版第 3 页右栏有 influence，文本层丢失了连字中的 l。第 6 页原文也可定位到三天的实地体验。"
+  }
+]
