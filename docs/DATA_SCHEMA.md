@@ -84,3 +84,18 @@ diff -qr data/corpus local/replay
 `verify-corpus` 校验四张索引、正文与 IR 的 Schema、节点和图表引用，以及标注、词元、句子和量值在正文中的字符位置。`content_sha256` 用来核对 IR 对应的正文版本。
 
 入库时的通用 QA 检查词数相对基线的变化（参考范围 0.75–1.25）、可疑断段、缺失的图表或公式 LaTeX，以及按原页校正过的单元格。原因保存在 `manifest.json`。`verify-corpus --require-pass` 要求所有结果均为 `pass`，本批有两份为 `warn`。9 篇样板另有原页回归断言，运行 `python -m unittest discover -s tests` 可复查段落顺序、指定表格单元和数学符号。[样板原页断言](../tests/fixtures/page-checks.json) · [逐篇结果](PILOT.md)
+
+## 跨会议分档评测
+
+一个届次对应 `data/peer_editions/<会议-年份>/`。沿用 `work_id` / `doc_id` 和版本指纹，OpenReview 来源的 `work_id` 用 `openreview:<论坛 ID>`。跨年或跨会议的重投稿应另查相同文稿、题名和版本，已知重合需要登记。`doc_id` 绑定本次使用的版本，`source_form` 区分匿名 PDF、作者交稿时的匿名 Markdown 转录和评语公开前的 PDF 转录。原 PDF 或原稿成员指纹 `version_sha256`、已清理匿名引言指纹 `content_sha256` 各有独立用途。[可执行 Schema](../schema/peer_edition.schema.json) · [各届数据](../data/peer_editions)
+
+| 文件 | 内容与使用者 |
+|---|---|
+| `manifest.json` | 来源、抽样总体、可用档次、各文件行数及 SHA-256。每届单独解释量表、样本和日期。 |
+| `roster.jsonl.gz` | 每个抽中或登记的 ID 一行。记录匿名编号、来源定位、章节边界、文稿与引言指纹，原稿不可核验则保留原因。 |
+| `inputs.jsonl.gz` | 每个可用匿名编号配一段引言及正文指纹。读者请求只接收 `introduction` 字段。输入行拒绝未声明字段。 |
+| `outcomes.jsonl.gz` | 评测端保存原始官方标签、来源和届内有序档次。重复活动去重，冲突标记。可为 Oral/Spotlight/Poster，或对有依据的任务使用 Accept/Reject。撤稿、未公布、只有单档的情形均须单独处理。2027 放榜前此表为空。 |
+| `early_scores.jsonl.gz` | 每篇的早期评分向量、届内量表、采集时点和来源。只对已填的原始有效分取算术平均。空值有独立状态。讨论后最终评分不能填入此表。 |
+| `historical/reviews.jsonl.gz` | 规则研发专用。每行保留历史届次、正式审稿 ID、来源、文本指纹和选取的开放文字栏。引言与评语的已核实关联另存 `anchored_cases.jsonl.gz`，保留各自原句、位置及指纹。 |
+
+新接一届时，先说明评测对象和档序，核实主会、分档和答辩前评分的出处，再登记抽样总体。选稿端能看见已公开档次以便分层抽样；研发和读者端只能读取各自获准的表。未放榜的一届只依据投稿 ID 抽样。输出同时保留原稿不可得、引言边界不清、早期分缺失和读者弃权。同届档对的排对率按论文计算，跨届绝不拼成一张高低标签表。[研究登记](../reports/reviewer_criteria/design.md)

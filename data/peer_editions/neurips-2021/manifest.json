@@ -1,0 +1,40 @@
+{
+  "edition": "NeurIPS 2021",
+  "tiers": {
+    "Poster": 0,
+    "Spotlight": 1,
+    "Oral": 2
+  },
+  "frame": "Re² public main-track accepted papers",
+  "frame_counts": {
+    "Poster": 1978,
+    "Spotlight": 257,
+    "Oral": 55
+  },
+  "registered_per_tier": 40,
+  "archive_commit": "0171bacee24a9d405792a32231dabcdb3788b365",
+  "source_status": {
+    "ready": 106,
+    "unverified second-section boundary": 3,
+    "identity or decision marker": 4,
+    "unverified introduction heading": 6,
+    "anonymous original marker missing": 1
+  },
+  "native_scale": [
+    1,
+    10
+  ],
+  "review_cutoff": "initial_score.rating only",
+  "counts": {
+    "roster.jsonl.gz": 120,
+    "inputs.jsonl.gz": 106,
+    "outcomes.jsonl.gz": 120,
+    "early_scores.jsonl.gz": 120
+  },
+  "sha256": {
+    "roster.jsonl.gz": "8dec8b523a9c667e86e6e4233eef52cf9c1d1689d7b7d5af7dffb67aa1913439",
+    "inputs.jsonl.gz": "de00f4bd6829a71f781197c4ec14a71426058c21190f4c6309b368348c159d43",
+    "outcomes.jsonl.gz": "388d67325bcffb804d3938fe42cba5dd6e7994cfe102dfd17e70c7928941399f",
+    "early_scores.jsonl.gz": "154a31103aafa92eaf20a07ef2ff15a3d48615b047cfec2304f90f4134d4c1c7"
+  }
+}
