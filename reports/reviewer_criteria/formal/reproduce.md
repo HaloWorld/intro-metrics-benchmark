@@ -4,7 +4,7 @@
 
 ## 离线复算
 
-要一次核验完整交付，运行 `.venv/bin/python scripts/reviewer_criteria/verify_formal_offline.py`。本次已在只含 Git 跟踪材料的临时目录关闭 Python 外网、删除派生结果后重算，15 个文件逐字节一致。签时回执的离线核验需要 PATH 中的 `openssl` 和系统信任的 CA 证书包。
+运行 `.venv/bin/python scripts/reviewer_criteria/verify_formal_offline.py` 可核验 Benchmark V1 的完整交付。程序在只含 Git 跟踪材料的临时目录关闭 Python 外网，从原答重算 22 个派生文件，并逐字节比较。模型首答和 DigiCert 签名是原始证据，其字节通过签名与包内指纹核验。两份回执的离线核验需要 PATH 中的 `openssl` 和系统信任的 CA 证书包。
 
 以下命令对照已归档的原始答卷逐篇定位引文，再从全部登记位置重建统计。同一届的差值使用完全相同的论文。多档时每个高低档组合占相同权重。
 
@@ -20,6 +20,9 @@
 .venv/bin/python scripts/reviewer_criteria/formal_report.py iclr-2026
 .venv/bin/python scripts/reviewer_criteria/formal_report.py neurips-2021
 .venv/bin/python scripts/reviewer_criteria/seal2027.py verify
+.venv/bin/python scripts/reviewer_criteria/expand2027.py register
+.venv/bin/python scripts/reviewer_criteria/seal2027_512.py verify
+.venv/bin/python scripts/reviewer_criteria/formal_report.py iclr-2027
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py iclr-2026
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py neurips-2021
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py iclr-2027
@@ -57,19 +60,25 @@ ICLR 2026 重用旧实验从匿名 PDF 切出的原样引言，多种版本的�
 .venv/bin/python scripts/reviewer_criteria/formal.py direct neurips-2021
 .venv/bin/python scripts/reviewer_criteria/formal.py structured iclr-2027
 .venv/bin/python scripts/reviewer_criteria/formal.py direct iclr-2027
+.venv/bin/python scripts/reviewer_criteria/expand2027.py structured
+.venv/bin/python scripts/reviewer_criteria/expand2027.py direct
 .venv/bin/python scripts/reviewer_criteria/formal_audit.py --run
 ```
 
-2027 两条线完成后登记全部 128 个位置，弃权也保留。`seal2027.py issue` 只将整包 SHA-256 作为 RFC 3161 消息摘要送至时间戳服务。仓库保存可重建封包的逐文件清单、二进制签名回执和签发时间，核验使用操作系统信任的 CA。请求正文为 59 字节，含算法、32 字节摘要及协议字段。任何人都可在本地重建相同的包并核验摘要。[DigiCert 签时服务说明](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server)
+2027 保留两份独立封包。第一份覆盖位置 1–128。第二份沿用登记 `39b1ecb`，完整覆盖 1–512 位。扩容脚本的读者只接受 129–512 位中通过原有取稿规则的匿名引言，原 128 位的两套答卷分别取自旧封包。两包的逐篇预测解压后，前 128 行逐字节相同。源稿缺失、被认出、证据或格式校验失败均留在各自原位置。[逐批人数与完整预测](iclr-2027/v1-512/report.md) · [扩容登记](iclr-2027/v1-512/protocol.md)
+
+首次封存时，`seal2027_512.py prepare` 从本地客户端首答独立重建两份新增原答文件，逐篇核对实际请求指纹，再从传输回执清点每次调用。`seal2027_512.py issue` 将完整新包的 SHA-256 摘要提交给 DigiCert。请求正文为 59 字节，只有固定协议字段和 32 字节摘要。全新检出只需使用下列离线命令。已归档的原始签名可反复核验。[DigiCert 签时服务说明](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server)
 
 ```sh
 .venv/bin/python scripts/reviewer_criteria/seal2027.py tar --output /tmp/intro-2027-predictions.tar
 .venv/bin/python scripts/reviewer_criteria/seal2027.py verify
+.venv/bin/python scripts/reviewer_criteria/seal2027_512.py tar --output /tmp/intro-2027-v1-512.tar
+.venv/bin/python scripts/reviewer_criteria/seal2027_512.py verify
 ```
 
 ## 放榜后核对
 
-官方计划在 2026 年 12 月 16 日通知作者。公开日、公开录取决定和公开展示档可能不同。按发起人 12 月 7 日的决定，收到通知后才开始核对。先核验事前签名，再从只含决定的官方导出核对已登记的 128 个 ID。每条官方依据包括 `id`、`label`、`source`、`published_at`（含时区、有来源的公开时间）。状态可为 accept、reject、poster、spotlight、oral、withdrawn、desk reject、not public、conflicting。只在已有真实标签的子集算两种问题，分别给出全部 128 的覆盖情况。若能取得已核对时点的早期数值，单独导入 `--early-numbers`，保留评语隔离。[ICLR 官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines)
+官方计划在 2026 年 12 月 16 日通知作者。按发起人要求，收到通知后才手工核对。默认核验新版签名，再用只含官方决定的导出核对已登记的 512 个 ID，并报告全部 512 位的覆盖情况。若单独复算首批，使用 `--positions 128` 和该批的标签文件。每条依据包括 `id`、`label`、`source`、`published_at`（含时区、有来源的公开时间）。状态可为 accept、reject、poster、spotlight、oral、withdrawn、desk reject、not public、conflicting。只在已有真实标签的子集算录用或展示档的排对率。若能取得已核对时点的早期数值，单独导入 `--early-numbers`，保留评语隔离。[ICLR 官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines)
 
 ```sh
 .venv/bin/python scripts/reviewer_criteria/after_release.py /path/to/official-decisions.jsonl

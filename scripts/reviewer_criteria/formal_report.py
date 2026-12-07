@@ -1,9 +1,12 @@
 """Render the Chinese comparison report solely from verified local result archives."""
 
 import argparse
-from collections import Counter
 import json
+from collections import Counter
+from datetime import datetime
 from statistics import fmean
+from zoneinfo import ZoneInfo
+
 from files import read_rows, write_bytes
 from formal import OUT, folder
 from pilot import DIMS
@@ -38,9 +41,7 @@ def verdict(d):
         return "结构化评分在这批论文上胜过黑盒直读。"
     if d["ci"][1] < 0:
         return "结构化评分在这批论文上落后于黑盒直读。"
-    return (
-        "这次没有证明结构化评分能追平或超过黑盒。差值区间跨过零，实验也没有预设可接受的落后幅度。"
-    )
+    return "这次没有证明结构化评分能追平或超过黑盒。差值区间跨过零，实验也没有预设可接受的落后幅度。"
 
 
 def compare_report(edition):
@@ -230,6 +231,52 @@ def compare_report(edition):
     save(base / "report.md", out)
 
 
+def beijing(s):
+    return (
+        datetime.fromisoformat(s)
+        .astimezone(ZoneInfo("Asia/Shanghai"))
+        .strftime("%Y-%m-%d %H:%M:%S")
+    )
+
+
+def prospective_report():
+    base = folder("iclr-2027") / "v1-512"
+    pack = read(base / "sealed-package.json")
+    stamp = read(base / "timestamp.json")
+    old = read(base.parent / "timestamp.json")
+    groups = pack["coverage"]
+    out = [
+        "# Benchmark V1 · ICLR 2027 事前封存",
+        "",
+        f"从已固定的 2,048 个位置顺延到前 512 位，两套读法都有有效分数的共有 **{groups['full']['both']} 篇**。这份清单保留全部位置，放榜后的录用数和各展示档人数要等官方结果公开后才能核对。",
+        "",
+        "| 名单位置 | 登记位置 | 有匿名引言 | 四项量表有效 | 黑盒直读有效 | 两者同篇有效 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for key, title in (
+        ("first_128", "原 1–128"),
+        ("increment", "新增 129–512"),
+        ("full", "合计 1–512"),
+    ):
+        c = groups[key]
+        out.append(
+            f"| {title} | {c['positions']} | {c['readable']} | {c['structured']} | {c['direct']} | {c['both']} |"
+        )
+    out += [
+        "",
+        "两套读者分别只读同一篇匿名引言。新增名单中有 20 篇无法核实下一节边界、10 篇无法核实引言开头、2 篇无法核实匿名页眉、1 篇未通过匿名性筛查，33 个位置均保留为缺稿。完整名单逐篇保留 PDF、转录和引言的指纹，缺测原因可查。",
+        "",
+        f"首批 128 位于北京时间 {beijing(old['signed_at'])} 独立签时。扩容前登记提交为 `39b1ecb`。旧答卷原文件及签名保留，合并清单的前 128 行与旧预测逐字节相同。",
+        "",
+        f"DigiCert 在北京时间 **{beijing(stamp['signed_at'])}** 为完整 {pack['positions']} 位签时。整包 SHA-256 为 `{stamp['sha256']}`。请求的研究数据只有 32 字节摘要，独立签名可离线核验。包中含原 128 位的签名、输入、答卷与新增原答。评语和结果与预测隔离。",
+        "",
+        "放榜后收到发起人通知，再核对已公开标签。录用与否、录用后的展示档分别统计，未公开标签继续列作缺测。公开预印本是否进入过模型训练，无法逐篇核实。",
+        "",
+        "[完整位置与原稿指纹](roster-512.jsonl.gz) · [逐篇合并预测](predictions.jsonl.gz) · [新封包清单](sealed-package.json) · [新签时回执](timestamp.tsr) · [原 128 位签时记录](../timestamp.json) · [离线复算](../../reproduce.md)",
+    ]
+    save(base / "report.md", out)
+
+
 def summary():
     past = {e: read(folder(e) / "results.json") for e in ("iclr-2026", "neurips-2021")}
     iclr = past["iclr-2026"]
@@ -238,12 +285,11 @@ def summary():
     h = iclr["panels"]["all_three"]["differences"]["human-structured"]
     pair = read(folder("iclr-2026") / "pair_diagnosis.json")
     scope = read(folder("iclr-2026") / "scope_audit.json")
-    stamp = read(folder("iclr-2027") / "timestamp.json")
-    pack = read(folder("iclr-2027") / "sealed-package.json")
-    pred = read_rows(folder("iclr-2027") / "predictions.jsonl.gz")
-    common = sum(r["structured"] is not None and r["direct"] is not None for r in pred)
+    ext = folder("iclr-2027") / "v1-512"
+    stamp = read(ext / "timestamp.json")
+    full = read(ext / "sealed-package.json")["coverage"]["full"]
     out = [
-        "# 四项匿名引言量表正式盲测",
+        "# Benchmark V1 · 匿名引言同届分档盲测",
         "",
         f"ICLR 2026 同批 {main['n']} 篇，四项量表排对 {pct(main['scores']['structured']['value'])}，黑盒直读排对 {pct(main['scores']['direct']['value'])}。差值是 {pp(d['value'])} 个百分点，95% 区间 {interval(d['ci'], pp)}。{verdict(d)}",
         "",
@@ -283,7 +329,7 @@ def summary():
         "",
         "NeurIPS 2026 已离线复核 7,895 篇官方分档，113 篇 Oral、291 篇 Spotlight、7,491 篇 Poster。原始匿名投稿和早期分数的版本尚不能核实。TMLR 在讨论后才收正式推荐。[跨会数据来源与取舍](external-sources.md)",
         "",
-        f"ICLR 2027 在 42,344 篇有转录的投稿中事先抽出 2,048 个位置，前 128 个位置有 117 份引言可读。结构化有效 {pack['statuses']['structured']} 篇，黑盒有效 {pack['statuses']['direct']} 篇，两者同篇有效 {common} 篇。独立签发时间为 {stamp['signed_at']}，时间戳服务只收到整包摘要 `{stamp['sha256']}`。官方计划 12 月 16 日通知作者，收到发起人通知后再核对已公开的标签。[官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines) · [事前名单与原稿指纹](iclr-2027/input-qa.md) · [第三方时间戳](iclr-2027/timestamp.json)",
+        f"ICLR 2027 已在 2,048 个固定位置中封存前 {full['positions']} 位，两套读法共同有效 {full['both']} 篇。原 128 位继续保留，新增部分沿用相同的匿名引言规则。DigiCert 在北京时间 {beijing(stamp['signed_at'])} 为完整预测包签时。收到发起人通知后再核对已公开的标签。[512 位名单、两批分母与两份回执](iclr-2027/v1-512/report.md) · [官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines)",
         "",
         "## 怎样看这些数",
         "",
@@ -298,9 +344,13 @@ def summary():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("edition", choices=["iclr-2026", "neurips-2021", "summary"])
+    ap.add_argument(
+        "edition", choices=["iclr-2026", "neurips-2021", "iclr-2027", "summary"]
+    )
     ed = ap.parse_args().edition
     if ed == "summary":
         summary()
+    elif ed == "iclr-2027":
+        prospective_report()
     else:
         compare_report(ed)

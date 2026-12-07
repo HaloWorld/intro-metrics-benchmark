@@ -1,0 +1,9 @@
+{
+  "sha256": "9330cf1ce9f47932ed35e5bbf72f181064c62f688f0c9460f061930929c994a3",
+  "tsa": "http://timestamp.digicert.com",
+  "standard": "RFC 3161 / SHA-256",
+  "signed_at": "2026-12-07T17:12:38+00:00",
+  "signer": "DigiCert SHA256 RSA4096 Timestamp Responder 2026 1",
+  "receipt_sha256": "c7afceac89314ae1c2fcdaf7c1b3be1526a49375073e4893e87c7c6c82469650",
+  "parent_sha256": "d3ccb23df4eb13f9b4b7acd7dd25f575000b417dba2784d5a0b77fbe899f9084"
+}

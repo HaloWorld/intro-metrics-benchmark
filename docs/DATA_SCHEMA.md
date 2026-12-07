@@ -98,4 +98,6 @@ diff -qr data/corpus local/replay
 | `early_scores.jsonl.gz` | 每篇的早期评分向量、届内量表、采集时点和来源。只对已填的原始有效分取算术平均。空值有独立状态。讨论后最终评分不能填入此表。 |
 | `historical/reviews.jsonl.gz` | 规则研发专用。每行保留历史届次、正式审稿 ID、来源、文本指纹和选取的开放文字栏。引言与评语的已核实关联另存 `anchored_cases.jsonl.gz`，保留各自原句、位置及指纹。 |
 
+ICLR 2027 的源清单固定了 2,048 个储备位置，其中 `prediction_prefix: 128` 记录首次签时的范围。Benchmark V1 的扩容清单沿用同一顺序，另列前 512 位的 `position`、原稿指纹和引言指纹，逐篇预测用 `blind_id` 对应。[512 位原稿清单](../reports/reviewer_criteria/formal/iclr-2027/v1-512/roster-512.jsonl.gz) · [两批签时记录](../reports/reviewer_criteria/formal/iclr-2027/v1-512/report.md)
+
 新接一届时，先说明评测对象和档序，核实主会、分档和答辩前评分的出处，再登记抽样总体。选稿端能看见已公开档次以便分层抽样；研发和读者端只能读取各自获准的表。未放榜的一届只依据投稿 ID 抽样。输出同时保留原稿不可得、引言边界不清、早期分缺失和读者弃权。同届档对的排对率按论文计算，跨届绝不拼成一张高低标签表。[研究登记](../reports/reviewer_criteria/design.md)

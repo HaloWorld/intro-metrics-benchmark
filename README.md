@@ -4,6 +4,8 @@
 
 ## 同届论文分档回测
 
+**Benchmark V1** 固定了三条对照线，同届异档论文两两比较，同分记半。在 ICLR 2026 同一批 252 篇上，匿名引言黑盒直读排对 66.0%，四项结构化量表排对 60.8%，人类早期评审均分排对 82.3%。NeurIPS 2021 提供跨会议验证。ICLR 2027 的放榜前预测覆盖固定名单前 512 位。[V1 主报告](reports/reviewer_criteria/formal/report.md) · [2027 封存清单与两份回执](reports/reviewer_criteria/formal/iclr-2027/v1-512/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
+
 [打开中文离线报告与本地算分器](reports/peer_tier_benchmark/report.html)。回测衡量分数把同届高档稿排在低档稿前面的概率。ICLR 2026 的真实早期评审在 5,351 篇上排对 83.6%。在独立扩样的 262 篇有效稿上，匿名引言贡献分排对 66.6%，同一读者按旧卡打分排对 56.2%。报告列出缺稿的影响、跨届结果和多次筛选的误报率。[逐篇外部结果](reports/peer_tier_benchmark/papers.jsonl) · [复现与提交预测](reports/peer_tier_benchmark/reproduce.md)
 
 ## 强模型读稿与 IntroIR 对照实验

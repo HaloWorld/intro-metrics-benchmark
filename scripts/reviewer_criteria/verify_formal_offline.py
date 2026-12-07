@@ -1,15 +1,17 @@
 """Rebuild all three formal editions in an empty directory from Git-tracked files, with Python networking disabled."""
 
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
+
 from files import ROOT, checked, file_hash
 
 ED = ("iclr-2026", "neurips-2021", "iclr-2027")
 BASE = Path("reports/reviewer_criteria/formal")
+EXPANSION = BASE / "iclr-2027/v1-512"
 COMMANDS = [
     ("verify_editions.py",),
     ("program_snapshot.py",),
@@ -21,6 +23,9 @@ COMMANDS = [
     ("formal_audit.py",),
     *(("formal_report.py", ed) for ed in ED[:2]),
     ("seal2027.py", "verify"),
+    ("expand2027.py", "register"),
+    ("seal2027_512.py", "verify"),
+    ("formal_report.py", "iclr-2027"),
     ("formal_report.py", "summary"),
     *(("verify_transport.py", ed) for ed in ED),
 ]
@@ -37,12 +42,24 @@ OUTPUTS = [
         for f in ("predictions.jsonl.gz", "sealed-package.json", "timestamp.json")
     ),
     *(BASE / ed / "transport_audit.json" for ed in ED),
+    *(
+        EXPANSION / f
+        for f in (
+            "lock.json",
+            "roster-512.jsonl.gz",
+            "predictions.jsonl.gz",
+            "transport_audit.json",
+            "sealed-package.json",
+            "timestamp.json",
+            "report.md",
+        )
+    ),
 ]
 
 
 def run():
     with TemporaryDirectory(prefix="paired-intro-offline-") as td:
-        tmp = Path(td)
+        tmp = Path(td).resolve()
         paths = (
             subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
             .decode()

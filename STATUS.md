@@ -1,12 +1,14 @@
 # 项目状态
 
+**Benchmark V1 已封板。** 版本固定了黑盒直读、V1 四项引言量表、人类早期评审均分三条对照线，统一按同届异档论文的排对率评测，同分计半。ICLR 2026 和 NeurIPS 2021 的逐篇结果已归档，ICLR 2027 的 512 位事前预测已取得独立时间戳。收到发起人通知后再核对公开标签。[V1 主报告](reports/reviewer_criteria/formal/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
+
 **ICLR 2026 主对决已完成，四项量表还没有追平黑盒。** 同批 252 篇（116 Oral、136 Poster），结构化排对 60.8%，黑盒 66.0%，人类早期均分 82.3%。结构化比黑盒低 5.2 个百分点，95% 区间为低 12.2 至高 1.7 个百分点。人类比结构化高 21.5 个百分点。换用量表后，15,776 个异档配对里有 2,438 对排得更好、3,456 对排得更差。六个分歧案例能定位引言里漏估的贡献和全文才看得见的代价。③范围词独立抽查 16 篇，10 篇完整、6 篇漏圈，全部正式分数保留。[主报告](reports/reviewer_criteria/formal/report.md) · [逐篇对决与六个案例](reports/reviewer_criteria/formal/iclr-2026/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
 
-**ICLR 2027 事前预测已封存。** 2,048 个固定位置，前 128 个位置中有 117 篇可读。两套读者各交 117 份原答，结构化有效 114 篇、黑盒 116 篇、同篇 114 篇。DigiCert 在北京时间 2026-12-07 22:01:36 为整包摘要签时，签名与指纹已核验。待发起人通知再核对官方结果。[签时回执](reports/reviewer_criteria/formal/iclr-2027/timestamp.json) · [封包文件清单](reports/reviewer_criteria/formal/iclr-2027/sealed-package.json)
+**ICLR 2027 已从前 128 位扩至前 512 位。** 从原 2,048 位储备名单顺延，468 篇引言可读，结构化有效 451 篇，黑盒有效 466 篇，两者共同有效 451 篇。新增 384 个位置，两套读法各补读 351 篇，新增共同有效 337 篇。原 128 位的答卷、指纹和 12 月 7 日 22:01:36 的签名原样保留。DigiCert 在北京时间 **2026-12-08 01:12:38** 为完整新包的 SHA-256 签时。登记提交为 `39b1ecb`，全部预测在签发前已提交为 `4daac34`。[512 位清单与逐批人数](reports/reviewer_criteria/formal/iclr-2027/v1-512/report.md) · [新签时记录](reports/reviewer_criteria/formal/iclr-2027/v1-512/timestamp.json) · [原 128 位签时记录](reports/reviewer_criteria/formal/iclr-2027/timestamp.json)
 
 **跨会议对照已完成。** NeurIPS 2021 两模型同篇 70 篇，结构化 64.1%、黑盒 63.9%，配对差值 +0.2 个百分点（95% 区间 −7.8 至 +8.3）。有三条分数的 67 篇分别为 67.4%、65.1%、84.0%。[三档结果及缺测界限](reports/reviewer_criteria/formal/neurips-2021/report.md)
 
-**四项匿名引言量表已正式冻结。** 按发起人授权，直接采用第三轮 0–16 半分量表，③的范围漏句改为事后抽查。冻结提交 `aebc017` 先于正式调用。ICLR 2026 在原 316 个取稿位置上复用黑盒与人类分，NeurIPS 2021 采用每档 40 个取稿位置做外部验证。2027 依照事前登记抽取 2,048 个储备位置，对前 128 个位置发出两套独立预测。[正式登记](reports/reviewer_criteria/formal/protocol.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
+**四项匿名引言量表已正式冻结。** 按发起人授权，直接采用第三轮 0–16 半分量表，③的范围漏句改为事后抽查。冻结提交 `aebc017` 先于正式调用。ICLR 2026 在原 316 个取稿位置上复用黑盒与人类分，NeurIPS 2021 采用每档 40 个取稿位置做外部验证。2027 首次登记抽取了 2,048 个储备位置，先对前 128 位独立盲读，随后按扩容登记顺延至前 512 位。[正式登记](reports/reviewer_criteria/formal/protocol.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
 
 **半分引言量表最后一次历史体检**　24 篇新的 ICLR 2023 匿名投稿全部完成盲读，8 篇被认出，16 篇有效。①最多的是 3 分，8/16 正好达到 50% 上限，各项 4 分最多 1/16。总分有 10 个取值，9/120 对同分（7.5%）。在同一份原答上，半分拆开 9 对整数档平局并新增 3 对。324 段评分引文全部逐字回指。只看选句，63/64 个分项、34/34 个高分获支持。独立对照引言查③的范围，10 篇完整、5 篇可核实漏句、1 篇核查员的遗漏引文未能连续回指。计入这一步后，全体为 58/64（90.6%），高分为 30/34（88.2%），宽、严口径均未达到。①②④的证据各为 16/16。登记在 `c3b7033`，首次原答在 `fa8bebb` 封存。发起人已批准采用本轮定义。[本轮细则](reports/reviewer_criteria/historical_pilot3/rubric.md) · [分布、平局与两种验收口径](reports/reviewer_criteria/historical_pilot3/report.md) · [逐篇原答与离线复算](reports/reviewer_criteria/historical_pilot3/reproduce.md)
 

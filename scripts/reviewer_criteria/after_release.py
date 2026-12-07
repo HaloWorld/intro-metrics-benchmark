@@ -1,15 +1,18 @@
-"""Join official published outcomes to the 128 sealed forecasts. Runs offline after notification."""
+"""Join published outcomes to the selected signed forecast, offline and after notification."""
 
 import argparse
+import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-import json
 from urllib.parse import urlsplit
-from files import dump, jsonl, read_rows, file_hash
-from formal import DEADLINE, folder
+
 from evaluation import analyze
-from seal2027 import seal
+from expand2027 import EX, OLD_N, N
+from files import dump, file_hash, jsonl, read_rows
+from formal import DEADLINE, folder
+from seal2027 import seal as verify_original
+from seal2027_512 import seal as verify_expanded
 
 EDITION = "iclr-2027"
 BASE = folder(EDITION)
@@ -69,12 +72,19 @@ def join(pred, labels, mode, humans=None):
     return rows, result
 
 
-def run(path, early=None):
+def run(path, early=None, size=N):
     if datetime.now(timezone.utc) < DEADLINE:
         raise ValueError("outcome gate closed before planned notification")
-    seal()
-    signed = date(json.loads((BASE / "timestamp.json").read_bytes())["signed_at"])
-    pred = read_rows(BASE / "predictions.jsonl.gz")
+    if size == N:
+        verify_expanded()
+        base = EX
+    elif size == OLD_N:
+        verify_original()
+        base = BASE
+    else:
+        raise ValueError("unregistered forecast size")
+    signed = date(json.loads((base / "timestamp.json").read_bytes())["signed_at"])
+    pred = read_rows(base / "predictions.jsonl.gz")
     allowed = {r["id"] for r in pred}
     labels = {}
     for r in read_rows(path):
@@ -112,7 +122,7 @@ def run(path, early=None):
                 raise ValueError("early numeric snapshot unverified")
             human[r["id"]] = r["ratings"]
     out = (
-        BASE
+        base
         / "after-release"
         / (file_hash(path)[:16] + ("-" + file_hash(early)[:12] if early else ""))
     )
@@ -134,5 +144,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("official", type=Path)
     ap.add_argument("--early-numbers", type=Path)
+    ap.add_argument("--positions", type=int, choices=[OLD_N, N], default=N)
     a = ap.parse_args()
-    run(a.official, a.early_numbers)
+    run(a.official, a.early_numbers, a.positions)
