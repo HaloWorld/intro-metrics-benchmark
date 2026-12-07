@@ -1,0 +1,43 @@
+{
+  "local_inputs": "only registered historical inputs/protocol, original scores and quote-only audit, and the first historical pilot's inputs, lock and aggregate",
+  "network": "Python socket opens denied in replay; no model client or formal inputs present",
+  "source_frame": 1065,
+  "scoring_calls": 30,
+  "evidence_calls": 28,
+  "audited_items": 112,
+  "audit_dimensions": [
+    "advance",
+    "mechanism",
+    "support",
+    "leverage"
+  ],
+  "transport": {
+    "completed": 58
+  },
+  "preserved_first_pilot": {
+    "attempts.json": "262edd048551472dc1f3b413c247a8d979016b0a69abf780c6c8d5c136deb14f",
+    "case_review.json": "361b66c4668361f926ed91830df7377d597f97c4d0d32f01ae79bad70fc30ca0",
+    "inputs.jsonl.gz": "1768a89fd566f30befa3b4e63fc4c8a8568e0ec2ee606ee69fe8297ad1d70676",
+    "lock.json": "d1d303770d3b9d9cc8640ebe80f80cd1405f1508470215a8a3649201da34b70a",
+    "papers.jsonl.gz": "31bc688368bf723fbd72a783543a4c10d90cbe59fb776777c941b96499bb0ffa",
+    "papers.md": "63eb2b64333e2897203e41ff785afc51137d85b632ad08bc9aaaac72d8af524d",
+    "readings.jsonl.gz": "b9bf070938966911c42a3400d52ef502da5516f46ecaa428ff5d24c0fd814e75",
+    "results.json": "c6e5bf63d050b216fc5dd96125d0c892e43ce17e3027525bfbc52183fa58216b",
+    "verification.json": "d1d5f3303f1c756cd3cd8dc71e3aae547c0867c1281513d01aab7a03e2c9d929"
+  },
+  "raw": {
+    "inputs.jsonl.gz": "631ee27cb77fa8ce67feaba9f81a31ca13888dd590e171dd4ea88f851d63b527",
+    "frame.jsonl.gz": "7dbc5216886b9a27d2ee73bc4975bf2baeb77a5308e1a0ddab89f53c55fc0511",
+    "selection.json": "8324b69b8cd968132ca0e2d1a45738d07cf935b6d5130508f14cce492530d408",
+    "lock.json": "a07b67b2f92fcf594e232ea5e48906a3ea7b23e8bc23509a59348ae8e813e4e4",
+    "rubric.md": "6759d7099e455b45f766320d1dc35964e742dc888c96c7cdc363cf70da0bbef8",
+    "readings.jsonl.gz": "0885d28b6ae75e701dd951a01d081bece43b8e2f34309fc55e8179f4c11e554e",
+    "evidence.jsonl.gz": "9032d708d4a9e6c0e1416190cbdfde3e75b5c510ebe73d2f6ea6dd0bd4ac3a91",
+    "attempts.json": "c1aaf45b99000a5d8cfb208343154e2ab5d6c6fdd58776c60a680df12e613391"
+  },
+  "reproduced": {
+    "results.json": "e2719bac49c569e3efa35d64fd83e5e73355597cf10332caee1b79a76cf1ff2b",
+    "papers.jsonl.gz": "a38e2109930edeea0490a37871fde0b0093f07a09268e00999dcb13f14ac6957",
+    "report.md": "a7c55c95bd01dc3c354a2e4b8d1582abe006e3a2c76c0011f722fcc0304da678"
+  }
+}
