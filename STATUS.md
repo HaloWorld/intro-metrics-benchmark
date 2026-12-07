@@ -1,5 +1,7 @@
 # 项目状态
 
+**ICLR 2027 事前预测已封存。** 2,048 个固定位置，前 128 个位置中有 117 篇可读。两套读者各交 117 份原答，结构化有效 114 篇、黑盒 116 篇、同篇 114 篇。DigiCert 在北京时间 2026-12-07 22:01:36 为整包摘要签时，签名与指纹已核验。待发起人通知再核对官方结果。[签时回执](reports/reviewer_criteria/formal/iclr-2027/timestamp.json) · [封包文件清单](reports/reviewer_criteria/formal/iclr-2027/sealed-package.json)
+
 **跨会议对照已完成。** NeurIPS 2021 两模型同篇 70 篇，结构化 64.1%、黑盒 63.9%，配对差值 +0.2 个百分点（95% 区间 −7.8 至 +8.3）。有三条分数的 67 篇分别为 67.4%、65.1%、84.0%。[三档结果及缺测界限](reports/reviewer_criteria/formal/neurips-2021/report.md)
 
 **四项匿名引言量表已正式冻结。** 按发起人授权，直接采用第三轮 0–16 半分量表，③的范围漏句改为事后抽查。冻结提交 `aebc017` 先于正式调用。ICLR 2026 在原 316 个取稿位置上复用黑盒与人类分，NeurIPS 2021 采用每档 40 个取稿位置做外部验证。2027 依照事前登记抽取 2,048 个储备位置，对前 128 个位置发出两套独立预测。[正式登记](reports/reviewer_criteria/formal/protocol.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
