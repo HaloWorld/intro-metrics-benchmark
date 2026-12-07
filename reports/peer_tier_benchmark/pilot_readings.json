@@ -1,0 +1,1202 @@
+{
+  "rows": [
+    {
+      "id": "0WGl8PNMSA",
+      "peer_score": 67,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "generating multiple trajectories for each query-document pair and integrating their individual scores based on score similarity",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "8ef27737b567b57bee59c1bcebbeb4730debf848fee214d662b0b562977b9759",
+      "request_sha256": "23ec57682ea0f99a6ffda6ede57735d01a52c90692b244fe7b151882ee4f5d2a",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15852,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 109
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "24QKU4iqft",
+      "peer_score": 74,
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "producing physically realistic conformers while explicitly tracing reaction steps",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "1a69575d09ce958f6d06dec1551f1ac1c1e07fc0914cf4e569eec4011f8373e2",
+      "request_sha256": "6fc9f50e0f83d42aa649e01fdac01b1ff06380bc85ceda6612adaf63fe93c58b",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15530,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 128
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "31Mr6wLBeF",
+      "peer_score": 75,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "deferring stragglers to future iterations to hide tail latency without wasting partial generation",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "459f3378e010bb244f825d531dfcfa3aeec3da2a2a2993acfb383fddbd27fa59",
+      "request_sha256": "da2089c2e52c113d6be56453da73c6ce3c285ce729fa1d56733e2cda67d6a091",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15847,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 123
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "3JPAkwSVc4",
+      "peer_score": 57,
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": true,
+      "quote": "the corresponding sampling process becomes incompatible with such training strategies",
+      "grounded": true,
+      "valid": false,
+      "input_sha256": "fa0671b428d3f4e7d8b5c2af50c89e13090e21812ea01924367b8ddd0b96fa96",
+      "request_sha256": "d23d05ae4de2d0350a81c1c514a3f4784d74d434d881afa5a2d01abeb844c926",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15404,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 283,
+        "reasoning_output_tokens": 213
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "3RQ863cRbx",
+      "peer_score": 83,
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "VLMs use visual space as a content-independent scaffold to bind features and parse multi-object scenes.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "f6973c662c5da2335808d082207aa7dba84906623e428153a9554498fd3fd4a5",
+      "request_sha256": "02e71731722f2287482d0e554cf99b47311be616ad5989984571d9a6fb8a551e",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15746,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_output_tokens": 89
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "5L8uyzjn2l",
+      "peer_score": 62,
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "Given an effective topology, how can we train agents to cooperate more effectively to maximize system performance?",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "d22558c013166b34c6dcb7fd55f7ac2a8a8e5884215bda677f89652cb748629d",
+      "request_sha256": "0a629da6db6281e7da8e581c28ff33e596b0cd8352b97194c87937c81162ccbd",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15489,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 418,
+        "reasoning_output_tokens": 340
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "5PxFqpIYWC",
+      "peer_score": 77,
+      "items": [
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "RL can narrow the performance gap between different base models, but can hardly reverse the order.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "98f04772c1216cc234f470de25e2e42b721b6694cf5ac0009b485e8c567409b4",
+      "request_sha256": "738dd67fe8385f29c5ba66fd4b67fb5036bf3c244a593fec35d1784f107d718c",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15742,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 387,
+        "reasoning_output_tokens": 310
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "7bv3jLhlYZ",
+      "peer_score": 69,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "identity drift and artifacts when the conditional landmarks substantially deviate from the source in shape or position",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "8be61b31dc40e4b263fc7691b78cbe8cd361f650e33df03d1117172e415711a2",
+      "request_sha256": "cb7605d3bf3d2a1d07cee84ef2bd363d994aee54dbfb5b5e954d8c734ff7e122",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16185,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 377,
+        "reasoning_output_tokens": 299
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "80JylHgQn1",
+      "peer_score": 72,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "accurate lip movements but simple, repetitive gestures",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "ac2d9f6b61175b512aa1cf428d3a2bfb8201beb055b98599a982042daff5c494",
+      "request_sha256": "62d09cef5cad49dc1d461c1725aab0f3f4fe6245ebc011ef944c37c749b8ef30",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16014,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 167,
+        "reasoning_output_tokens": 98
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "88ZLp7xYxw",
+      "peer_score": 75,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "accurate visual stimuli reconstruction can be achieved without image-based latent representations",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "64b295575564949016d6b139b8419ed9a84174ba1ddc07d6137cf01054451a4e",
+      "request_sha256": "019f9e6ab5b4f004f398fe3999309dfc2cb7bc68d5657a415a4b919c7894b6a4",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15562,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 132
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "9C4gVbPqSy",
+      "peer_score": 75,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "dynamically adjusting reward scores based on specific free-form preferences",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "9fab948db41024acf8d15fba784dc4c727c77501162960104891fc21a98ff664",
+      "request_sha256": "d5820bd1682b5ce1caaf4a32a4e863955f939fc69434cbc8fba29789a0ca5ea2",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16656,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 222,
+        "reasoning_output_tokens": 150
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "DE5ZJtR4bg",
+      "peer_score": 67,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "nor can it separate depth changes from focal-length (zoom) changes.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "cbadfd9a100d8bdd6a64f1c0a512b5a5745e0aea13b184e1267c11abf1e47e4c",
+      "request_sha256": "cfc8ff6ed372c575c52c949efb28273d20e81a19e9dd07849aa1c030d1d852c5",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 17082,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 156,
+        "reasoning_output_tokens": 83
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "FKEHiHU4bN",
+      "peer_score": 78,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rubric": 15,
+      "recognized": false,
+      "unusable": false,
+      "quote": "guarantee sublinear regret without prior knowledge of the streaming matrix",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "510007ce9a9f259e0402cb01f1d0d6ba04fe52123e1c9517e2ebf8e0a237b182",
+      "request_sha256": "df3df165c55801dc993cdda9ab06404587e5db66126b92aa7a4db9cafdbc8dc1",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16083,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 142,
+        "reasoning_output_tokens": 69
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "FMjeC9Msws",
+      "peer_score": 85,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rubric": 15,
+      "recognized": false,
+      "unusable": false,
+      "quote": "Methods that appear superior at small compute budgets can be worse when extrapolated to large-compute regimes",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "251120a3b0b2abe99f4b98a3e67a4ae51b39190bbb42b85c15777d857661ab42",
+      "request_sha256": "e77551a19a99da3120fd5936a72338502dca3c80499d27d6128fea76e51d1001",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16111,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 122
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "Hc71kKCEFG",
+      "peer_score": 69,
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "the model receives only class names and unlabeled data for each category",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "b45a45b3f1ac29aa4c3860c0eea7000cf6b5b37f1ba4bbf2d120526b0fcd9c0d",
+      "request_sha256": "67b58ce3c1138e1f0fcb7a2ac905df863b2c8dc986749b770709dae7da4d7237",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15416,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 328,
+        "reasoning_output_tokens": 255
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "KNke6Pkq4o",
+      "peer_score": 74,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "both ViMoGen and ViMoGen-light substantially improve generalization over prior approaches.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "ec3089f921f5252b4f892dd5789b8498de6d7fbc754601f4cce1d76f16142ef1",
+      "request_sha256": "d5a7a1fd2619f0e02acb0147a848cc418269d124ad5d3be54f1f230daf93e33c",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16167,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 147,
+        "reasoning_output_tokens": 71
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "Kt9tJeOwjy",
+      "peer_score": 70,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "This balances the semantic modifications needed for fast adaptation with the required local precision for dexterous manipulation.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "33bd3879ac788f7310a939debbe06a7d1b75bfa31360f253ced9f8b2d04e64c4",
+      "request_sha256": "03fd0e79625ea3ec2bda09bd7b437ea94600cbc63d7f54450d568ce066596eb7",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15614,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 226,
+        "reasoning_output_tokens": 147
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "NHOLsaHuFv",
+      "peer_score": 63,
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "we debias the identified samples by removing the spurious subspace via an orthogonal projection.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "7264bc6629968277dd267935a8ba845ddb213fff89f5641621335ddbb0c48e3f",
+      "request_sha256": "e28ad9fa024157bf88720079b165a2ed2542839cfae1ffcfb325f3f95cd63e61",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15865,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 139
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "PJdw4VBsXD",
+      "peer_score": 70,
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "the constrained optimization problem admits a closed-form solution, enabling direct optimization without auxiliary models",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "448cc43316d4c05dc410d5d409935c8223d68c14b2d051da85cceec04ce8595e",
+      "request_sha256": "2e3ed3e634b9eaa84e06f8cc59b65bd856667ea8bdf0b41868c0c87906b5027e",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15509,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 340,
+        "reasoning_output_tokens": 264
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "SzXDuBN8M1",
+      "peer_score": 83,
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "rubric": 12,
+      "recognized": false,
+      "unusable": false,
+      "quote": "they recover a low-rank factorization of the successor measures of the trained policies",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "2fedea5e6651f3cf0b3c0c2badc831d2208c7fb86c00eab87a31302dce37802e",
+      "request_sha256": "be26c6a953e323db95ef0ec67c8ad8726e9d649ae0bd7a76372f648f018b9a2b",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15777,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 187
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "ZpQwAFhU13",
+      "peer_score": 77,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "achieves superior performance over the chain-based method while using only a quarter of the rollout budget",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "93008ebc6b838b54573cb60f8843bd8c65283232ad286d3c0eef6bfefcae92f8",
+      "request_sha256": "2376e2e15edb5e6cc67decc547e44365296542c4b24baa68008ad46df39f7c1a",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15918,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 193,
+        "reasoning_output_tokens": 115
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "ZymCPON45y",
+      "peer_score": 75,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "the model captures fine-grained visual evidence more accurately and rectifies the erroneous rationale",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "456d2d1e91dba6b966dffb0667d8a8b687f0ebe2e59ac7731dc9c34be8b54bc5",
+      "request_sha256": "50dafcfbbe853cd0418eba1d21b2b317b9b8ec4553c7d0988f3803f0819c4ef1",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16136,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 359,
+        "reasoning_output_tokens": 283
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "b7Ftp6U78i",
+      "peer_score": 68,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "global search identifies high score modes within the base distribution",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "64497bb5329c52f527b73424102b988b6bc18dfb04b82dbbe403405f8ce72a40",
+      "request_sha256": "dea7019654f48e113c4d64bf7f911c87b6e7d3c527b5c48b2349e12501eb3673",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15724,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 250,
+        "reasoning_output_tokens": 180
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "d7itDxMD1n",
+      "peer_score": 72,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "predicting shading sequence with designed lights’ set is equivalent to predicting the normal map",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "f471011e8b0a117cd979186fe2be414b6d6036271e6785dd7a8df161bbdf8c69",
+      "request_sha256": "bfeaf274a402bd96579c013537aeea8bca5bc3b2b3e782d30b4b5bf65386c4c1",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15576,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 159,
+        "reasoning_output_tokens": 83
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "dDHnO3Vhyj",
+      "peer_score": 78,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rubric": 15,
+      "recognized": false,
+      "unusable": false,
+      "quote": "cross-modal distillation alone leaves residual misalignment when trained only on narrow-domain data",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "789831afc46f9cf2f632b9dcb4210c2f6dd6063a36e76c038e20919e01581358",
+      "request_sha256": "ec55f93c809e81a1a61237a1d66dd743a7401b8cc56ff6afea0814a65ed3d1d1",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16000,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 256,
+        "reasoning_output_tokens": 180
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "fhEwTOLYNZ",
+      "peer_score": 78,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rubric": 15,
+      "recognized": false,
+      "unusable": false,
+      "quote": "provides certified robustness to affine transformations and enhances generalization to non-affine corruptions.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "6aac7f4b41b2a4a0ec4e057887547fb90860ee85c6c1d0375118eda117c2d827",
+      "request_sha256": "0d32e58cd1531837ee64c96b286390e95e097a6cd478517450f039bf05a861ce",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15514,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 280,
+        "reasoning_output_tokens": 203
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "k0Kb1ynFbt",
+      "peer_score": 78,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "reaches comparable performance using only 37% of timesteps",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "45b596cc76960e5fa19926835dabdfcd609cc41568b64b647dff020c270cbb2c",
+      "request_sha256": "e6b8daed848429313488e7ce4c8ea8378685c11fc744551016b90f7a70e8a7a9",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15802,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 232,
+        "reasoning_output_tokens": 160
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "kI27Niy4xY",
+      "peer_score": 76,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "the VAE latent space already matches the expected input of the 3D decoder well",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "e6d9c79f622a941b70e57b8cebd1ed7231ad21320152db17de854916cfd22d8e",
+      "request_sha256": "454b5fcd5fa8b8bd00b0348c4e345ab9a2c7b06e971ed8eff240e37dcb379b76",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16324,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 330,
+        "reasoning_output_tokens": 253
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "l1cLdEjESj",
+      "peer_score": 60,
+      "items": [
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "rubric": 11,
+      "recognized": false,
+      "unusable": false,
+      "quote": "jointly performs reconstruction and 3D vision–language reasoning from monocular video inputs",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "9ccf9398395055be6306cfa1b804bd0054efc6bf9eadc0bff382dca0286ff166",
+      "request_sha256": "133e90ad9457047fdbe3aac585592bc06da436f4ce300fc4f22cc147288abf5d",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15492,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 143
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "lKqE7UuMvp",
+      "peer_score": 76,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "enforcing consistency between surfel radiance and physically rendered radiance for unobserved viewpoints",
+      "grounded": false,
+      "valid": false,
+      "input_sha256": "aeb51031655294ffbbc3f6626c242f2da0ea5a09c6684afe23d6ce0a11921504",
+      "request_sha256": "f032c790a8d96f2c6772c1ba304746c4e11520749f6c08464c7a236fb21bde29",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15576,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 176,
+        "reasoning_output_tokens": 98
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "mIeKe74W43",
+      "peer_score": 72,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "IVC pairs the average velocity loss for each interval with an instantaneous velocity loss at the interval’s start point",
+      "grounded": false,
+      "valid": false,
+      "input_sha256": "b7081c86b77f5529f1757b4dbaf3fc332015e603f76828927b047e4eaee6af68",
+      "request_sha256": "c2a505dda0b0594d0ff2aaebb92c4edc2d140c8d4b67fdee1e0ac5e462740751",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15752,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 176,
+        "reasoning_output_tokens": 95
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "pfw176o1YJ",
+      "peer_score": 62,
+      "items": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "rubric": 11,
+      "recognized": false,
+      "unusable": false,
+      "quote": "visual priors can be decomposed into perceptual and reasoning components.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "60e90cdef7516d45f55ded54d437ca57ef1501ea4c3df72f31be5e671be2582d",
+      "request_sha256": "2784d7f1a3c8ab937971b2fb9014609377e846d23dc74186c4839e2a277261d3",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15655,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 315,
+        "reasoning_output_tokens": 242
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "rcb20pHmT1",
+      "peer_score": 69,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "HiPO captures these rare successful trajectories and repurposes their initial correct steps as on-policy “hints”.",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "0bc400107475c2b23cbe77b52d950eb863a91dcd75d0b4c30ce8013269ded496",
+      "request_sha256": "b2dc72bd58f6b527ebe56d50bd538e4211260c5cc0cfb63736d122ab1bf9aa94",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15922,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 491,
+        "reasoning_output_tokens": 409
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "u90rHXaBve",
+      "peer_score": 74,
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rubric": 15,
+      "recognized": false,
+      "unusable": false,
+      "quote": "distinct clusters in the embedding space, even when they represent the same underlying object",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "a3ae9409c7040296c21991a3f8fd2f20c121079f296a53cb4d0e514a742ad4aa",
+      "request_sha256": "6f7319a665cd0bec2a503342579a82c3771bb2e55aa9cc92f8873eb8298d283a",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15985,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 315,
+        "reasoning_output_tokens": 240
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "wbttgzp7MT",
+      "peer_score": 68,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "surpassing rule-based RL baselines both in reasoning quality and emotion accuracy",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "7f6f820a420d7788847cf1ee4fd7d08442a1754dc2bded43de054a6dd435470a",
+      "request_sha256": "63edf24b967051ee0a547607cba23081c9b942c82b71a81ff771cea9b80ed209",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15709,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 50
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "wsnse46kRO",
+      "peer_score": 76,
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "predicts the next visual state directly, forming a pure image trajectory without language mediation",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "25e691088e460d60896d1574c9c0fdbed7f5746eb36734274ecc256d6c516f60",
+      "request_sha256": "5989631855795b2e41dd9cae5caa8b029f70c77b87ab9da0bcba63d1dbea8712",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16088,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 164,
+        "reasoning_output_tokens": 88
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "wwPSfcf5Pj",
+      "peer_score": 72,
+      "items": [
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "rubric": 14,
+      "recognized": false,
+      "unusable": false,
+      "quote": "Models trained on all signals performed comparably to H3K27ac alone",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "8a2b3280fee655b099d1880586d44917292277b9e42f57d3e3061fe708528570",
+      "request_sha256": "4f4a8a157339cf3540ad285afb1612ec5c47457dafa6ff95cf2c142c98361d58",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 15989,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 314,
+        "reasoning_output_tokens": 239
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    },
+    {
+      "id": "xq3lza5IjN",
+      "peer_score": 58,
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "rubric": 13,
+      "recognized": false,
+      "unusable": false,
+      "quote": "distinct sparsity ratios to different projections within the same Transformer layer",
+      "grounded": true,
+      "valid": true,
+      "input_sha256": "df67e6988791ceb6a791e6deb864d7a639b37144589efd1676eac8a47ce74e96",
+      "request_sha256": "b8dc340b880f86907d3f363c9ed58a2125136f50166d6f4485a7ed2c4c8c6848",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage": {
+        "input_tokens": 16117,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 230
+      },
+      "tool_events": [
+        "agent_message"
+      ]
+    }
+  ],
+  "errors": {
+    "2VyNYUVF2k": "quarantined in input audit",
+    "1OhgEmix20": "quarantined in input audit"
+  },
+  "eligible": 40,
+  "valid": 35,
+  "by_grade": {
+    "0": [
+      18,
+      20
+    ],
+    "2": [
+      17,
+      20
+    ]
+  },
+  "technical_pass": false,
+  "coverage_route": {
+    "Nov17 frozen anonymous PDF; different Nov12 locator": 40
+  }
+}
