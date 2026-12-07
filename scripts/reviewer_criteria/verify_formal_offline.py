@@ -21,9 +21,11 @@ COMMANDS = [
     ("formal_audit.py",),
     *(("formal_report.py", ed) for ed in ED[:2]),
     ("seal2027.py", "verify"),
+    ("formal_report.py", "summary"),
     *(("verify_transport.py", ed) for ed in ED),
 ]
 OUTPUTS = [
+    BASE / "report.md",
     *(
         BASE / ed / f
         for ed in ED[:2]

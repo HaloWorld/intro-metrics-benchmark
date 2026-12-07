@@ -23,6 +23,7 @@
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py iclr-2026
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py neurips-2021
 .venv/bin/python scripts/reviewer_criteria/verify_transport.py iclr-2027
+.venv/bin/python scripts/reviewer_criteria/formal_report.py summary
 ```
 
 每届的 `lock.json` 固定全部尝试位置与可用输入。`structured.jsonl.gz`、`direct.jsonl.gz` 是模型首份原答及调用凭据，逐项引文、保留意见与半分理由均可查看。ICLR 2026 的黑盒原答来自旧报告。`paper_results.jsonl.gz` 含论文 ID、三线分数、引文定位、有效性和每篇对排序差值的贡献。`results.json` 列单线、两模型共同有效、三线共同有效、各档对、全部尝试的缺测界限与 9,999 次重抽样区间。区间以论文为单位，同篇论文涉及的所有两两比较一起抽动。[旧黑盒原答](../../peer_tier_benchmark/margin_main_readings.json) · [全届人类锚点](../../peer_tier_benchmark/results.json)
@@ -68,7 +69,7 @@ ICLR 2026 重用旧实验从匿名 PDF 切出的原样引言，多种版本的�
 
 ## 放榜后核对
 
-官方计划在 2026 年 12 月 16 日通知作者。公开日、公开录取决定和公开展示档可能不同。先核验事前签名，再从只含决定的官方导出核对已登记的 128 个 ID。每条官方依据包括 `id`、`label`、`source`、`published_at`（含时区、有来源的公开时间）。状态可为 accept、reject、poster、spotlight、oral、withdrawn、desk reject、not public、conflicting。只在已有真实标签的子集算两种问题，分别给出全部 128 的覆盖情况。若能取得已核对时点的早期数值，单独导入 `--early-numbers`，保留评语隔离。[ICLR 官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines)
+官方计划在 2026 年 12 月 16 日通知作者。公开日、公开录取决定和公开展示档可能不同。按发起人 12 月 7 日的决定，收到通知后才开始核对。先核验事前签名，再从只含决定的官方导出核对已登记的 128 个 ID。每条官方依据包括 `id`、`label`、`source`、`published_at`（含时区、有来源的公开时间）。状态可为 accept、reject、poster、spotlight、oral、withdrawn、desk reject、not public、conflicting。只在已有真实标签的子集算两种问题，分别给出全部 128 的覆盖情况。若能取得已核对时点的早期数值，单独导入 `--early-numbers`，保留评语隔离。[ICLR 官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines)
 
 ```sh
 .venv/bin/python scripts/reviewer_criteria/after_release.py /path/to/official-decisions.jsonl
