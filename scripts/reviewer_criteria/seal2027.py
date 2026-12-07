@@ -18,7 +18,8 @@ from formal import DEADLINE, FROZEN, OUT, folder
 EDITION = "iclr-2027"
 BASE = folder(EDITION)
 CERTIFICATE = "timestamp.tsr"
-TSA = "https://timestamp.digicert.com"
+# DigiCert publishes its RFC 3161 service at this HTTP endpoint. Authenticity comes from the signed reply and an independent trusted CA.
+TSA = "http://timestamp.digicert.com"
 
 
 def command(*args, data=None):
@@ -105,9 +106,10 @@ def verify_receipt(fp, receipt, ca=None):
     match = re.search(r"^Time stamp: (.+ GMT)$", decoded, re.M)
     if not match:
         raise ValueError("RFC 3161 signing time missing")
-    ts = datetime.strptime(match[1], "%b %d %H:%M:%S %Y GMT").replace(
-        tzinfo=timezone.utc
-    )
+    # Some authorities include fractional seconds in the signed generation time.
+    stamp = re.sub(r"(\.\d{6})\d+", r"\1", match[1])
+    fmt = "%b %d %H:%M:%S.%f %Y GMT" if "." in stamp else "%b %d %H:%M:%S %Y GMT"
+    ts = datetime.strptime(stamp, fmt).replace(tzinfo=timezone.utc)
     if ts >= DEADLINE or ts < datetime(2026, 12, 7, tzinfo=timezone.utc):
         raise ValueError("timestamp outside prospective window")
     root = (
