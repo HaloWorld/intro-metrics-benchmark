@@ -12,6 +12,17 @@ from originals import RemoteFile
 RE2 = "https://huggingface.co/datasets/Daoze/ReviewRebuttal/resolve/0171bacee24a9d405792a32231dabcdb3788b365/"
 WOOG = "https://huggingface.co/datasets/woog/open-text-detector-papers/resolve/b9bfffba0c81927866a747d48c6c259fb42edd76/"
 SOURCES = {
+    "iclr26-early-reviews.parquet": (
+        "https://huggingface.co/datasets/davidheineman/iclr-2026/resolve/"
+        "4722a68aee23c0cf5b3543760bbea5cee4b09ffa/data/main-00000-of-00001.parquet",
+        125599528,
+        "9b20abb220dc9275cc2257e2ac6c8c35b7f6b10a494487df30a1027471e9bc2f",
+    ),
+    "iclr27-direct.parquet": (
+        WOOG + "direct/iclr-2027.parquet",
+        1649758725,
+        "107e3d9c701e000b191297380db8ffd2672dafa00835d6b36878cee29a667a05",
+    ),
     "iclr27.parquet": (
         WOOG + "clean/iclr-2027.parquet",
         1492695999,
