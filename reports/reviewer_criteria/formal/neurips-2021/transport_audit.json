@@ -1,0 +1,23 @@
+{
+  "readers": {
+    "structured": {
+      "n": 106,
+      "events": {
+        "agent_message": 108
+      },
+      "started_first": "2026-12-07T11:10:59+00:00",
+      "started_last": "2026-12-07T12:27:32+00:00"
+    },
+    "direct": {
+      "n": 106,
+      "events": {
+        "agent_message": 106
+      },
+      "started_first": "2026-12-07T10:41:47+00:00",
+      "started_last": "2026-12-07T11:06:28+00:00"
+    }
+  },
+  "attempts": {
+    "completed": 212
+  }
+}

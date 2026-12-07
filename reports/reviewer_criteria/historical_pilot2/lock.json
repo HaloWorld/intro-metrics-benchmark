@@ -1,0 +1,184 @@
+{
+  "rubric_sha256": "6759d7099e455b45f766320d1dc35964e742dc888c96c7cdc363cf70da0bbef8",
+  "instruction_sha256": {
+    "score": "95d008641b01da215099e5dabaa93f9bf79c0c06edc43ef8a3d8976a21f5ce29",
+    "evidence": "fc7240cd48f9ed8998008815204fd8f5cd4b0d1900247960aeb7d1e9127c4555"
+  },
+  "schema_sha256": {
+    "score": "c9a605d1401a2ebf6fc4d6b1d0f172df8b726b67b073e0f99bc45369dd6989ad",
+    "evidence": "ba9354b98213e79335600f1632442454bc0ae7a7c8364af9a95220ef0306297e"
+  },
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "reader": "codex-cli 0.172.0, ephemeral, no tools or files",
+  "decisions": {
+    "scope": "30 fresh ICLR 2023 accepted historical development manuscripts only; 10 per registered historical tier. First pilot including all reserves excluded. No replacement after registration.",
+    "grade": "One sum of four unweighted integers, 0 to 16; no fitting, no official ranking calculation.",
+    "valid": "Complete format, four prior reservations, all quotations unique and verbatim, and neither recognition nor unusability. Keep the first raw grade regardless of the semantic audit.",
+    "format": "Schema, nonempty fields, reservations before judgments, with quotes and reason before level in each judgment. A flagged recognition or unusable paper must give a reason.",
+    "cohort": "Attempt all 30, no replacements. At least 20 valid for a positive diagnostic decision.",
+    "high": "At most 30% at level 4 in each dimension (valid papers only). The graders never see this threshold.",
+    "spread": "At least three distinct observed grades in each dimension and at least three distinct totals. Report all bins even if empty.",
+    "ties": "All unordered distinct valid-paper pairs. Under 15% meets the strict reference, 15% to below 18% meets the wider reference only, 18% or above misses both.",
+    "evidence": "Every returned paper's quotes must locate exactly once. A fresh isolated reader audits each valid paper's four items using only the selected quotes and assigned levels for that item. Audit packets contain one dimension from up to four different papers; other dimensions from the same paper are unavailable. Every high item must be supported, and selected cases must report their verdicts. Retain unsupported grades in all distributions.",
+    "cases": "First distinct valid paper at level 2, 3, 4 in that order, preferring leverage then advance, mechanism, support for each level; skip an absent grade. Add first distinct high-grade evidence failure, then fill to four distinct papers in registered order, preferring leverage. Show original excerpts and original reservation; no supplements."
+  },
+  "files": {
+    "inputs.jsonl.gz": "631ee27cb77fa8ce67feaba9f81a31ca13888dd590e171dd4ea88f851d63b527",
+    "frame.jsonl.gz": "7dbc5216886b9a27d2ee73bc4975bf2baeb77a5308e1a0ddab89f53c55fc0511",
+    "selection.json": "8324b69b8cd968132ca0e2d1a45738d07cf935b6d5130508f14cce492530d408"
+  },
+  "previous_lock_sha256": "d1d303770d3b9d9cc8640ebe80f80cd1405f1508470215a8a3649201da34b70a",
+  "requests": [
+    {
+      "blind_id": "0ae8d478bfcca44cd4284978",
+      "body_sha256": "9ef526acbbef0332ee56066a385e7cbe04dc534563d6c39bf61f31a2dce143ff",
+      "prompt_sha256": "a58ee802d07bb41c5b2af56a343874932166659048c3ef7681669b91d62b1032"
+    },
+    {
+      "blind_id": "069fc19af6e99db59aa2d2b8",
+      "body_sha256": "c1a4d96a3d870dd268cad216dd1dd9abff5c3a2ade15770e778e35a6fed0ddac",
+      "prompt_sha256": "d509e757df6f52db0215e980b5bc5faf588fc6b22ab01692cf04cf03c50cd4bd"
+    },
+    {
+      "blind_id": "fbabb2713ce7ab5ff71b63cd",
+      "body_sha256": "627a4c4da20d8d1ceff2ce06329a6e087d784e22c9230050cdb8593e8a3e1da1",
+      "prompt_sha256": "ed9fc067eb304700008ffdfdc41148a79654641580138b35fe8f143c8c95d622"
+    },
+    {
+      "blind_id": "4ff76d835297300f75ae0284",
+      "body_sha256": "0ecf5e8e1a9bb5de6a8ef6e1e9dd66846acc1434abd24535322d94255ba209aa",
+      "prompt_sha256": "2908d57677d94ff96bdd5814095a7f0303edc457c91ee5b3ead3438b0519d962"
+    },
+    {
+      "blind_id": "31d9c8725c3f890e42abcaf8",
+      "body_sha256": "9d36e530c2ca1d2d339a051c18e7d90c75881b8229657e5c752abc73f7acdb15",
+      "prompt_sha256": "d31eab76036fc5ea729029a4c34819fe0e474a526c3f769240b8e4a259b9581b"
+    },
+    {
+      "blind_id": "01276e510f86138fc34f9bf4",
+      "body_sha256": "9f822b896134b7dc8d231df324b688db121e28b2495e780f3621d455d5939310",
+      "prompt_sha256": "7455b146cce46c8834f7c8ee05bc3ee86ba98100d2f7d9dee4502cc9096d5af2"
+    },
+    {
+      "blind_id": "7ebbbbbac13abbaa19f7b57e",
+      "body_sha256": "6c8a062ac23cae7051030de6da0385f59c31ea50bde5852cea6bb1b831710564",
+      "prompt_sha256": "0fd1f41e19d123b60d491f2b9ff1427ecdc50266cca187c71e7146183168e6be"
+    },
+    {
+      "blind_id": "3b6eda015b6dedb4f90ddb98",
+      "body_sha256": "bc59d8bed8bf882cbe5ea63ec1690b6c52635d11d2d1dd91e6ad0131d92b0aef",
+      "prompt_sha256": "39a744cca10a07ed5208b1491e7092b085d7e865a3ebfbebb7d1c5cd288c3e22"
+    },
+    {
+      "blind_id": "36d40e2bd5df60d182e57149",
+      "body_sha256": "891cde5691cf9490fbd572255bffe0a8ed9e8f5d47ea3aa8e74d52507bd2dd80",
+      "prompt_sha256": "30e78d86c795b77d522fbf0e8041cf48f2abc44d30a3bff65a78d6610584d4c6"
+    },
+    {
+      "blind_id": "e0421ea01447f2c9350840e5",
+      "body_sha256": "98c053d809f0a0a20b5ab02a2c98ce48ea559ad78f43705f051553fc49888fcb",
+      "prompt_sha256": "59d584dadf05f9d2e610c3e3e8ec644a327d9f5f66f80e6971f43c7cda51bf16"
+    },
+    {
+      "blind_id": "e836ec041a81a2f62fafbec9",
+      "body_sha256": "499068677fea3279bda14795be5b3e9a21df877c8e9760d881e87aaa821648be",
+      "prompt_sha256": "e16bdc5a5437fc0b9f6bfa38b29187a289c181339c80f85fb04443d1148b13ea"
+    },
+    {
+      "blind_id": "384dc3062b3e625a8da5ef02",
+      "body_sha256": "a65015730686a8b07aaa3b4e8b4e49db4c7c4eadc48e593ca8cc370c39843fc8",
+      "prompt_sha256": "747a895cad55b08726687c9eb062ef982c2927cc362cd66eaabcfed6caf0a3a3"
+    },
+    {
+      "blind_id": "8adb819b9bfd99d2751092b1",
+      "body_sha256": "304f17be9b1ad70b362b381758a3d2e37acd0fd06c35204ad05868d4a48a3716",
+      "prompt_sha256": "d3972d61ffb75de3623a128fed2b55b3a6f53679469c6f3be203b8d1772db4e1"
+    },
+    {
+      "blind_id": "b36d77f84626fd07ec7e6afb",
+      "body_sha256": "603f1afe449d3b1937145e90e9fa0e47771e7afca74bf35d2c3c8ac29f05adfe",
+      "prompt_sha256": "bf98fcc6f762f869b4b8c53e4d2929e11a0b075e89d3eaa88858bc3596db1bc8"
+    },
+    {
+      "blind_id": "681adedf645ac0536d819784",
+      "body_sha256": "146bb13b7ecd4591c1874aadf519adc04c042c40d6da4d88f7ea69990426c3ba",
+      "prompt_sha256": "a06b9057e5ba34869837428e5a0437320c8ed2821402af926e4e0dbcde71ef55"
+    },
+    {
+      "blind_id": "21e28d968a0974584b5e3335",
+      "body_sha256": "720b1034d23a8234e0b61653f53a4c0e601068a731f3952730d82a1095e2f497",
+      "prompt_sha256": "415df645f7727c2184b6643ef9a0d528bb9c7ac4a785b28a20afd0ba718ba81c"
+    },
+    {
+      "blind_id": "0441367e96e8219a4952f314",
+      "body_sha256": "39d7799b5b26925d97969abc9244b05b44318061e829a59d6b882285704be6aa",
+      "prompt_sha256": "68080fbd62b9a5c9cb3e8fc2e47b03cc90366a99507a937a19622365f31141d2"
+    },
+    {
+      "blind_id": "e887f3fc8e201edc90a9dee9",
+      "body_sha256": "552c574d699f5b8c2b247b38f3e1a33d82f871a5c23917802e737024c62b1660",
+      "prompt_sha256": "50b1052679af835b3c5819168b8076929090bbed15e5fe6b318fab35d93fe173"
+    },
+    {
+      "blind_id": "de9c02c51c9c181ba5c3ba16",
+      "body_sha256": "b9e8d27dd0ded957b761f3379897970fe4641a7d2e5ecb8d862b0b0687ccc05f",
+      "prompt_sha256": "d679e246185094fd381b61f0c2877b3ec01c5d4dc599df8feae96af7c24dd993"
+    },
+    {
+      "blind_id": "9b9cf0d358a354376f481de1",
+      "body_sha256": "01aa0c28be7b8c6bbf1dccf0acbe64951a1362273448ca0b8bb8c24b32ca9407",
+      "prompt_sha256": "82e3414f8ba2f8e577fb2946f6f59e5505f6fa1983860d9b0bf51acef72535d6"
+    },
+    {
+      "blind_id": "5b91a8feb82a151d669fc23a",
+      "body_sha256": "cda00526d99719a0e3c58f82da0a94c44c69e2c5e948d7a5f79be6d8c77d935a",
+      "prompt_sha256": "821b8a3a671b033a3ba4da81fcc61d26655fd4ac807886b253584234e1731587"
+    },
+    {
+      "blind_id": "e606b75b5c63a36a20c02181",
+      "body_sha256": "e1496ad8e4845138cad69c769863ae7417d48ea1c8d591ce86327fb965c6c686",
+      "prompt_sha256": "c2a84e94c7c9fb3dfa4bb1d17b35cc66e6d2262815d6e0980748239a65b210d3"
+    },
+    {
+      "blind_id": "a34f99df1137a0041f044584",
+      "body_sha256": "2cdd38c959b159b6f3ef49bfa1d418fdcb385760b2664fb5e2ca7776d35562c1",
+      "prompt_sha256": "0344d783766454446ba3dc6d377ff100fc10539a5351a417b41530118df81690"
+    },
+    {
+      "blind_id": "1fa53303f7ac5501f9d8cf36",
+      "body_sha256": "81e18a44bff07a142f66fb632fde955308cf3a2fa01d2df960888fe7c14787a5",
+      "prompt_sha256": "3ef84c97a35f36785ce54619b48c10234fb4d72ca6ba66a75c384775969b4b72"
+    },
+    {
+      "blind_id": "549bbc69e36da35c31412ade",
+      "body_sha256": "d96cb021118467d0eaa2218b20ced6600cebb2ffccabfd3ffc0e2481284dd39b",
+      "prompt_sha256": "57f41180a6adc73e94c1cb1fcea2a947df03375535047d75735dd79c07ef39ff"
+    },
+    {
+      "blind_id": "0a85b80812e92d841899ddd2",
+      "body_sha256": "ec6c5f2f1f941530d9cd1fa3a819a554cdb90129710e8aa0e4c4b81ed26924dd",
+      "prompt_sha256": "3abbe0a112b82004876b2cc877bf8e6d006cfcc8b8f4d0b68046614d81717704"
+    },
+    {
+      "blind_id": "7f47f9f3c2aa82e2fa21713c",
+      "body_sha256": "983d106a3301925d4ad2273e0903d2f54f28e10ad21914184d9a7e357b743fb7",
+      "prompt_sha256": "d286616b6df09a9499b4a64cd32b5023629763924e0d416307754f55da611d07"
+    },
+    {
+      "blind_id": "bcbf3d9b0ea3b39bde11042f",
+      "body_sha256": "80c5d3a0efc77c0dd7ff0f9da7a485843a23e397178a375c2371aed56259615d",
+      "prompt_sha256": "2c6ef80155a7992089f2ba7e41342e05bf95cae9f8120e7d0dbb13a617659d45"
+    },
+    {
+      "blind_id": "3d1292759645a1c9d2208001",
+      "body_sha256": "adea726a92d01883a1f188ff0c3d1871d366eeabce6f342ac508eaac7818faf7",
+      "prompt_sha256": "9d52286d39ec72f89ae2829b9cc1c5baca722c6667b6eab7c38446d1cecf25ea"
+    },
+    {
+      "blind_id": "6e438dbcc6d3ea249e00ab88",
+      "body_sha256": "98c28902630b0a6e9e95c650dc23119f12df6516c73184ec5b911f5aad28d535",
+      "prompt_sha256": "67c6009cb19848679d7ac293917a44a90fcbfb3021bb9b2d9b181c197c261be5"
+    }
+  ]
+}

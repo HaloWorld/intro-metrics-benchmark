@@ -37,11 +37,16 @@ def body(key):
         f'\n[Physical PDF page {i}]\n{t}' for i,t in enumerate(pages,1))
 
 def call(key,name,model,task,schema,images=()):
-    cache=LOCAL/'calls'/key/(name+'.json')
     images=list(dict.fromkeys(images))
     files=[render(key,i) for i in images]
     prompt=(p.BASE_INSTRUCTION+'\n'+task+'\nOriginal images (in attachment order), physical pages '+
             json.dumps(images)+'.\n'+body(key))
+    return send_prompt(key,name,model,prompt,schema,images,files)
+
+def send_prompt(key,name,model,prompt,schema,images=(),files=()):
+    """Use the existing isolated transport for an already-assembled blind packet."""
+    images=list(images)
+    cache=LOCAL/'calls'/key/(name+'.json')
     hashes=[digest(f.read_bytes()) for f in files]
     fp=hashed([model,FLAGS,prompt,schema,images,hashes,'codex-cli 0.172.0'])
     if cache.exists():

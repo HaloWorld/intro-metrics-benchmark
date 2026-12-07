@@ -1,0 +1,952 @@
+{
+  "early_population": {
+    "n_input": 5351,
+    "n_common": 5351,
+    "matched_pairs": 91555,
+    "value": 0.8470864507672984,
+    "ci": [
+      0.8160220632406749,
+      0.8751695702037027
+    ],
+    "areas": {
+      "alignment, fairness, safety, privacy, and societal considerations": {
+        "poster": 403,
+        "oral": 21,
+        "pairs": 8463,
+        "rank": 0.8564338886919532
+      },
+      "applications to computer vision, audio, language, and other modalities": {
+        "poster": 719,
+        "oral": 20,
+        "pairs": 14380,
+        "rank": 0.8398817802503477
+      },
+      "applications to neuroscience & cognitive science": {
+        "poster": 111,
+        "oral": 4,
+        "pairs": 444,
+        "rank": 0.8817567567567568
+      },
+      "applications to physical sciences (physics, chemistry, biology, etc.)": {
+        "poster": 209,
+        "oral": 11,
+        "pairs": 2299,
+        "rank": 0.8386254893431927
+      },
+      "applications to robotics, autonomy, planning": {
+        "poster": 173,
+        "oral": 5,
+        "pairs": 865,
+        "rank": 0.8537572254335261
+      },
+      "causal reasoning": {
+        "poster": 45,
+        "oral": 2,
+        "pairs": 90,
+        "rank": 0.9833333333333333
+      },
+      "datasets and benchmarks": {
+        "poster": 423,
+        "oral": 18,
+        "pairs": 7614,
+        "rank": 0.8598634095087996
+      },
+      "foundation or frontier models, including LLMs": {
+        "poster": 790,
+        "oral": 40,
+        "pairs": 31600,
+        "rank": 0.8593512658227848
+      },
+      "generative models": {
+        "poster": 468,
+        "oral": 25,
+        "pairs": 11700,
+        "rank": 0.8701282051282051
+      },
+      "infrastructure, software libraries, hardware, systems, etc.": {
+        "poster": 39,
+        "oral": 3,
+        "pairs": 117,
+        "rank": 0.9572649572649573
+      },
+      "interpretability and explainable AI": {
+        "poster": 189,
+        "oral": 9,
+        "pairs": 1701,
+        "rank": 0.8824221046443269
+      },
+      "learning on graphs and other geometries & topologies": {
+        "poster": 107,
+        "oral": 5,
+        "pairs": 535,
+        "rank": 0.8037383177570093
+      },
+      "learning on time series and dynamical systems": {
+        "poster": 99,
+        "oral": 1,
+        "pairs": 99,
+        "rank": 0.8434343434343434
+      },
+      "learning theory": {
+        "poster": 177,
+        "oral": 12,
+        "pairs": 2124,
+        "rank": 0.722457627118644
+      },
+      "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)": {
+        "poster": 46,
+        "oral": 2,
+        "pairs": 92,
+        "rank": 1.0
+      },
+      "optimization": {
+        "poster": 180,
+        "oral": 10,
+        "pairs": 1800,
+        "rank": 0.7555555555555555
+      },
+      "other topics in machine learning (i.e., none of the above)": {
+        "poster": 175,
+        "oral": 7,
+        "pairs": 1225,
+        "rank": 0.6371428571428571
+      },
+      "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+        "poster": 111,
+        "oral": 5,
+        "pairs": 555,
+        "rank": 0.7747747747747747
+      },
+      "reinforcement learning": {
+        "poster": 298,
+        "oral": 8,
+        "pairs": 2384,
+        "rank": 0.798238255033557
+      },
+      "transfer learning, meta learning, and lifelong learning": {
+        "poster": 114,
+        "oral": 4,
+        "pairs": 456,
+        "rank": 0.6820175438596491
+      },
+      "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+        "poster": 251,
+        "oral": 12,
+        "pairs": 3012,
+        "rank": 0.8839641434262948
+      }
+    }
+  },
+  "pilot": {
+    "peer_score": {
+      "n_input": 35,
+      "n_common": 27,
+      "matched_pairs": 39,
+      "value": 0.5,
+      "ci": [
+        0.2948717948717949,
+        0.717948717948718
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 4,
+          "oral": 2,
+          "pairs": 8,
+          "rank": 0.5
+        },
+        "applications to neuroscience & cognitive science": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to robotics, autonomy, planning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 3,
+          "oral": 6,
+          "pairs": 18,
+          "rank": 0.2777777777777778
+        },
+        "generative models": {
+          "poster": 3,
+          "oral": 2,
+          "pairs": 6,
+          "rank": 0.6666666666666666
+        },
+        "interpretability and explainable AI": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 1.0
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "reinforcement learning": {
+          "poster": 3,
+          "oral": 2,
+          "pairs": 6,
+          "rank": 0.9166666666666666
+        },
+        "transfer learning, meta learning, and lifelong learning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        }
+      }
+    },
+    "rubric": {
+      "n_input": 35,
+      "n_common": 27,
+      "matched_pairs": 39,
+      "value": 0.4358974358974359,
+      "ci": [
+        0.23076923076923078,
+        0.6410256410256411
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 4,
+          "oral": 2,
+          "pairs": 8,
+          "rank": 0.25
+        },
+        "applications to neuroscience & cognitive science": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to robotics, autonomy, planning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 3,
+          "oral": 6,
+          "pairs": 18,
+          "rank": 0.5
+        },
+        "generative models": {
+          "poster": 3,
+          "oral": 2,
+          "pairs": 6,
+          "rank": 0.5
+        },
+        "interpretability and explainable AI": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 0.5
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "reinforcement learning": {
+          "poster": 3,
+          "oral": 2,
+          "pairs": 6,
+          "rank": 0.4166666666666667
+        },
+        "transfer learning, meta learning, and lifelong learning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        }
+      }
+    }
+  },
+  "repair_pilot": {
+    "peer_score": {
+      "n_input": 36,
+      "n_common": 25,
+      "matched_pairs": 36,
+      "value": 0.4722222222222222,
+      "ci": [
+        0.2222222222222222,
+        0.7361111111111112
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 2,
+          "oral": 2,
+          "pairs": 4,
+          "rank": 0.75
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 4,
+          "oral": 3,
+          "pairs": 12,
+          "rank": 0.5416666666666666
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 0.0
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 4,
+          "oral": 4,
+          "pairs": 16,
+          "rank": 0.375
+        },
+        "generative models": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning on graphs and other geometries & topologies": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning theory": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.75
+        },
+        "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "reinforcement learning": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        }
+      }
+    },
+    "rubric": {
+      "n_input": 36,
+      "n_common": 25,
+      "matched_pairs": 36,
+      "value": 0.625,
+      "ci": [
+        0.3888888888888889,
+        0.8472222222222222
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 2,
+          "oral": 2,
+          "pairs": 4,
+          "rank": 0.625
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 4,
+          "oral": 3,
+          "pairs": 12,
+          "rank": 0.6666666666666666
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 1.0
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 4,
+          "oral": 4,
+          "pairs": 16,
+          "rank": 0.59375
+        },
+        "generative models": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning on graphs and other geometries & topologies": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning theory": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.25
+        },
+        "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "reinforcement learning": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        }
+      }
+    }
+  },
+  "margin_pilot": {
+    "peer_score": {
+      "n_input": 40,
+      "n_common": 34,
+      "matched_pairs": 26,
+      "value": 0.5384615384615384,
+      "ci": [
+        0.4423076923076923,
+        0.6346153846153846
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 6,
+          "oral": 1,
+          "pairs": 6,
+          "rank": 0.08333333333333333
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 3,
+          "oral": 1,
+          "pairs": 3,
+          "rank": 0.0
+        },
+        "causal reasoning": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "datasets and benchmarks": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.5
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 1,
+          "oral": 4,
+          "pairs": 4,
+          "rank": 0.625
+        },
+        "generative models": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.5
+        },
+        "infrastructure, software libraries, hardware, systems, etc.": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "interpretability and explainable AI": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning on time series and dynamical systems": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "optimization": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 1.0
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 1.0
+        },
+        "reinforcement learning": {
+          "poster": 2,
+          "oral": 2,
+          "pairs": 4,
+          "rank": 1.0
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 1.0
+        }
+      }
+    },
+    "rubric": {
+      "n_input": 40,
+      "n_common": 34,
+      "matched_pairs": 26,
+      "value": 0.28846153846153844,
+      "ci": [
+        0.17307692307692307,
+        0.40384615384615385
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 0,
+          "oral": 2,
+          "pairs": 0,
+          "rank": null
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 6,
+          "oral": 1,
+          "pairs": 6,
+          "rank": 0.0
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 3,
+          "oral": 1,
+          "pairs": 3,
+          "rank": 0.5
+        },
+        "causal reasoning": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "datasets and benchmarks": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.0
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 1,
+          "oral": 4,
+          "pairs": 4,
+          "rank": 0.125
+        },
+        "generative models": {
+          "poster": 2,
+          "oral": 1,
+          "pairs": 2,
+          "rank": 0.75
+        },
+        "infrastructure, software libraries, hardware, systems, etc.": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "interpretability and explainable AI": {
+          "poster": 1,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning on time series and dynamical systems": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "optimization": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 0.0
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 0.5
+        },
+        "reinforcement learning": {
+          "poster": 2,
+          "oral": 2,
+          "pairs": 4,
+          "rank": 0.625
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 1,
+          "oral": 2,
+          "pairs": 2,
+          "rank": 0.25
+        }
+      }
+    }
+  },
+  "margin_main": {
+    "peer_score": {
+      "n_input": 262,
+      "n_common": 256,
+      "matched_pairs": 1333,
+      "value": 0.6635408852213053,
+      "ci": [
+        0.5813953488372093,
+        0.743454613653413
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 8,
+          "oral": 11,
+          "pairs": 88,
+          "rank": 0.6590909090909091
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 23,
+          "oral": 10,
+          "pairs": 230,
+          "rank": 0.7195652173913043
+        },
+        "applications to neuroscience & cognitive science": {
+          "poster": 3,
+          "oral": 3,
+          "pairs": 9,
+          "rank": 1.0
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 5,
+          "oral": 6,
+          "pairs": 30,
+          "rank": 0.85
+        },
+        "applications to robotics, autonomy, planning": {
+          "poster": 8,
+          "oral": 4,
+          "pairs": 32,
+          "rank": 0.46875
+        },
+        "causal reasoning": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "datasets and benchmarks": {
+          "poster": 13,
+          "oral": 13,
+          "pairs": 169,
+          "rank": 0.727810650887574
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 22,
+          "oral": 22,
+          "pairs": 484,
+          "rank": 0.6446280991735537
+        },
+        "generative models": {
+          "poster": 11,
+          "oral": 10,
+          "pairs": 110,
+          "rank": 0.6954545454545454
+        },
+        "infrastructure, software libraries, hardware, systems, etc.": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "interpretability and explainable AI": {
+          "poster": 8,
+          "oral": 7,
+          "pairs": 56,
+          "rank": 0.4642857142857143
+        },
+        "learning on graphs and other geometries & topologies": {
+          "poster": 2,
+          "oral": 3,
+          "pairs": 6,
+          "rank": 1.0
+        },
+        "learning on time series and dynamical systems": {
+          "poster": 3,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning theory": {
+          "poster": 3,
+          "oral": 9,
+          "pairs": 27,
+          "rank": 0.7962962962962963
+        },
+        "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 1.0
+        },
+        "optimization": {
+          "poster": 1,
+          "oral": 7,
+          "pairs": 7,
+          "rank": 0.42857142857142855
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 6,
+          "oral": 3,
+          "pairs": 18,
+          "rank": 0.5555555555555556
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 5,
+          "oral": 2,
+          "pairs": 10,
+          "rank": 0.85
+        },
+        "reinforcement learning": {
+          "poster": 6,
+          "oral": 3,
+          "pairs": 18,
+          "rank": 0.3333333333333333
+        },
+        "transfer learning, meta learning, and lifelong learning": {
+          "poster": 2,
+          "oral": 4,
+          "pairs": 8,
+          "rank": 0.75
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 6,
+          "oral": 5,
+          "pairs": 30,
+          "rank": 0.4
+        }
+      }
+    },
+    "rubric": {
+      "n_input": 262,
+      "n_common": 256,
+      "matched_pairs": 1333,
+      "value": 0.5390097524381096,
+      "ci": [
+        0.45836459114778694,
+        0.6207801950487621
+      ],
+      "areas": {
+        "alignment, fairness, safety, privacy, and societal considerations": {
+          "poster": 8,
+          "oral": 11,
+          "pairs": 88,
+          "rank": 0.5738636363636364
+        },
+        "applications to computer vision, audio, language, and other modalities": {
+          "poster": 23,
+          "oral": 10,
+          "pairs": 230,
+          "rank": 0.6456521739130435
+        },
+        "applications to neuroscience & cognitive science": {
+          "poster": 3,
+          "oral": 3,
+          "pairs": 9,
+          "rank": 1.0
+        },
+        "applications to physical sciences (physics, chemistry, biology, etc.)": {
+          "poster": 5,
+          "oral": 6,
+          "pairs": 30,
+          "rank": 0.5666666666666667
+        },
+        "applications to robotics, autonomy, planning": {
+          "poster": 8,
+          "oral": 4,
+          "pairs": 32,
+          "rank": 0.296875
+        },
+        "causal reasoning": {
+          "poster": 0,
+          "oral": 1,
+          "pairs": 0,
+          "rank": null
+        },
+        "datasets and benchmarks": {
+          "poster": 13,
+          "oral": 13,
+          "pairs": 169,
+          "rank": 0.4467455621301775
+        },
+        "foundation or frontier models, including LLMs": {
+          "poster": 22,
+          "oral": 22,
+          "pairs": 484,
+          "rank": 0.5082644628099173
+        },
+        "generative models": {
+          "poster": 11,
+          "oral": 10,
+          "pairs": 110,
+          "rank": 0.6409090909090909
+        },
+        "infrastructure, software libraries, hardware, systems, etc.": {
+          "poster": 2,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "interpretability and explainable AI": {
+          "poster": 8,
+          "oral": 7,
+          "pairs": 56,
+          "rank": 0.5625
+        },
+        "learning on graphs and other geometries & topologies": {
+          "poster": 2,
+          "oral": 3,
+          "pairs": 6,
+          "rank": 0.6666666666666666
+        },
+        "learning on time series and dynamical systems": {
+          "poster": 3,
+          "oral": 0,
+          "pairs": 0,
+          "rank": null
+        },
+        "learning theory": {
+          "poster": 3,
+          "oral": 9,
+          "pairs": 27,
+          "rank": 0.16666666666666666
+        },
+        "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)": {
+          "poster": 1,
+          "oral": 1,
+          "pairs": 1,
+          "rank": 1.0
+        },
+        "optimization": {
+          "poster": 1,
+          "oral": 7,
+          "pairs": 7,
+          "rank": 0.7142857142857143
+        },
+        "other topics in machine learning (i.e., none of the above)": {
+          "poster": 6,
+          "oral": 3,
+          "pairs": 18,
+          "rank": 0.6111111111111112
+        },
+        "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)": {
+          "poster": 5,
+          "oral": 2,
+          "pairs": 10,
+          "rank": 0.8
+        },
+        "reinforcement learning": {
+          "poster": 6,
+          "oral": 3,
+          "pairs": 18,
+          "rank": 0.4722222222222222
+        },
+        "transfer learning, meta learning, and lifelong learning": {
+          "poster": 2,
+          "oral": 4,
+          "pairs": 8,
+          "rank": 0.4375
+        },
+        "unsupervised, self-supervised, semi-supervised, and supervised representation learning": {
+          "poster": 6,
+          "oral": 5,
+          "pairs": 30,
+          "rank": 0.5
+        }
+      }
+    }
+  }
+}

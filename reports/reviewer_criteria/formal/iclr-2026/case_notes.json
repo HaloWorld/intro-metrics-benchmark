@@ -1,0 +1,68 @@
+[
+  {
+    "id": "eNvsH5Ye2V",
+    "name": "部署成本到底和谁比",
+    "visibility": "引言已有",
+    "explanation": "引言给了醒目的 5.4 倍计算成本差，也写清楚了分母是作者自己的上一代分类器。四项各得 2 分，把改进对象和结论范围都算进去了。一位早期审稿人同样指出横向比较不足。这篇 Poster 在黑盒下排得很靠前，结构化读法在更多 Oral 与它配对时排对了。",
+    "intro_quote": "previous exchange classifier by a factor of 5.4",
+    "review_id": "aoOUkGZ5i8",
+    "review_field": "weaknesses",
+    "review_quote": "the absence of comparative evaluation, undermines the claimed novelty"
+  },
+  {
+    "id": "sjnErRHXf3",
+    "name": "识别生成幻觉的可见对照",
+    "visibility": "引言已有",
+    "explanation": "作者在引言中把两种图放在一起。生成幻觉词时，注意力图看起来相近，显著性图上对先前输出的依赖却明显减弱。两位模型读者都注意到这个对照。结构化给推进和机制各 3 分，给证据 2.5 分，仍对因果解释有保留。一位审稿人也把旧读法漏掉的现象列为长处。这篇 Oral 在结构化评分下超过了更多 Poster。",
+    "intro_quote": "Attention maps remain visually similar, but saliency maps collapse",
+    "review_id": "JQbS2cKmN5",
+    "review_field": "strengths",
+    "review_quote": "that standard attention maps miss"
+  },
+  {
+    "id": "vjQnKToCnV",
+    "name": "FEM 的复杂度和实测延迟",
+    "visibility": "需要后文",
+    "explanation": "引言承诺保留底层方法的时间复杂度，量表给新增能力 4 分。实际多花多少时间，要到正文第 10 页表 5 才能查到。在论文自己的对照下，去掉四个组件的版本和完整版本做一次前向计算分别需 12 和 17 毫秒。早期审稿人专门指出这项代价。这个实测差距限定了对实用价值的判断，两位引言读者都没看到表 5。",
+    "intro_quote": "keeping causal parallelism and the time complexity of the underlying mechanism",
+    "review_id": "HMKx5rYj3Y",
+    "review_field": "weaknesses",
+    "review_quote": "Table 5 shows a significant practical latency cost",
+    "page": 10,
+    "page_quote": "FEM-SM 0.017 0.041 246.0 104.1"
+  },
+  {
+    "id": "uGai5lYHlV",
+    "name": "语音合成评测能否贴近听众",
+    "visibility": "引言已有",
+    "explanation": "引言已经比较了 16 个开源指标，给出与听众评价的一致程度。作者报告只有这一指标在每个受测情形的相关系数都超过 0.5，平均 0.67。结构化读者准确复述了这些数，但机制一项只给 1 分，总分 7/16。这篇 Oral 的贡献主要在评测覆盖与实用性。一位早期审稿人也看重它覆盖 20 个系统和多个使用场景。黑盒在这篇上排得更准。",
+    "intro_quote": "only TTSDS correlates with ρ > 0.5 in all cases,\nwith an average of 0.67.",
+    "review_id": "QmSBCL4lXJ",
+    "review_field": "strengths",
+    "review_quote": "The empirical evaluation is broad, covering 20 recent models and multiple domains"
+  },
+  {
+    "id": "UBoCMU5iYV",
+    "name": "记忆带来泛化，哪些环节真的测到了",
+    "visibility": "两者均有",
+    "explanation": "引言主动把理论限在线性设定内，量表仍给主张与证据 3.5 分。要判断实验有没有直接测到记忆，还需核对正文。第 9 页图 2 按稀有数字出现次数报告测试损失，作者据此推断模型利用了记住的样本。一位早期审稿人指出这一步是间接推断。引言里已写出的理论边界和正文才看清的测量缺口，可以分别定位。",
+    "intro_quote": "Our theoretical approach focuses on a linear setting",
+    "review_id": "gDSsohlqr6",
+    "review_field": "weaknesses",
+    "review_quote": "They inferred memorization from improved performance on rare-digit test cases",
+    "page": 9,
+    "page_quote": "good performance suggests that these models exhibit some form of compositional behavior by leveraging memorized instances of ‘9’."
+  },
+  {
+    "id": "DM0Y0oL33T",
+    "name": "视觉验证能力能迁移到哪些任务",
+    "visibility": "需要后文",
+    "explanation": "引言概括说，训练基本能力就能推广到多种任务，量表对这句承诺只给了有限认可。第 6 页图 3 和相邻结果显示，基于对齐和关系的训练可以迁移到多种任务，只训练迷宫验证时，迁移收益很小。一位早期审稿人明确把这种不对称当作核心洞见，三位审稿人都给了 8 分。只读引言无法完整复核这项跨任务对照。",
+    "intro_quote": "constructing training data for fundamental atomic skills is sufficient to\nenable wide-ranging task generalization.",
+    "review_id": "P8OJJZ1FUp",
+    "review_field": "strengths",
+    "review_quote": "the first two capabilities generalize well, while the third is task-specific",
+    "page": 6,
+    "page_quote": "training only on maze verification data exhibits minimal generalization"
+  }
+]

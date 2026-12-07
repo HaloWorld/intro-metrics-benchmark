@@ -1,0 +1,10 @@
+{
+  "program": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json",
+  "raw_sha256": "827ded26a45499df274e6e03c98744d72f8811a5988eb50dc94c02e53c1f4370",
+  "secondary": "https://github.com/papercopilot/paperlists/blob/f4fa42d0eb48ca73c479ab08979eab43ec616ed9/nips/nips2026.json",
+  "secondary_raw_sha256": "85c2e9b7f17544f79d2066e761f2d1b1d5302141544c677beba134f083b12f04",
+  "projection": {
+    "official-program-fields.jsonl.gz": "920476b2cc2f9df1c3f77c82d057fef32f2067ab943d7b1ecea7d1b0a4daf949",
+    "comparison-fields.jsonl.gz": "ad6d106ece94cf775ce900bcfe0cd97687f37a2277403b34707a4aba483602c6"
+  }
+}

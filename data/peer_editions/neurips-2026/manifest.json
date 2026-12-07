@@ -1,0 +1,37 @@
+{
+  "edition": "NeurIPS 2026",
+  "tiers": {
+    "Poster": 0,
+    "Spotlight": 1,
+    "Oral": 2
+  },
+  "frame": "2026-12-07 official main-track base events",
+  "program": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json",
+  "program_sha256": "827ded26a45499df274e6e03c98744d72f8811a5988eb50dc94c02e53c1f4370",
+  "all_events": 9275,
+  "duplicates": 3,
+  "crosscheck": {
+    "same tier": 5679,
+    "no archived match": 2215,
+    "different tier": 1
+  },
+  "crosscheck_source": "https://github.com/papercopilot/paperlists/blob/f4fa42d0eb48ca73c479ab08979eab43ec616ed9/nips/nips2026.json",
+  "label_counts": {
+    "Accept (poster)": 7491,
+    "Accept (spotlight)": 291,
+    "Accept (oral)": 113
+  },
+  "missing_inputs": "Anonymous submitted version and before-rebuttal ratings have not been verified. Final scores and camera-ready files are ineligible.",
+  "counts": {
+    "roster.jsonl.gz": 7895,
+    "inputs.jsonl.gz": 0,
+    "outcomes.jsonl.gz": 7895,
+    "early_scores.jsonl.gz": 0
+  },
+  "sha256": {
+    "roster.jsonl.gz": "114ae9954fe0f08d09332073c6240ddaeee56506e3e8f48dc2aa08f6e8f076f1",
+    "inputs.jsonl.gz": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+    "outcomes.jsonl.gz": "beb8aabc588f7ee51d60b6ef1da4ba41f14d9ad6f5d1c09cb6a185613e66ed65",
+    "early_scores.jsonl.gz": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837"
+  }
+}

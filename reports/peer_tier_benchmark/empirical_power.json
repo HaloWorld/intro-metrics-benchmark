@@ -1,0 +1,126 @@
+{
+  "positive_reference": 0.8360792129900528,
+  "designs": {
+    "full": {
+      "sizes": [
+        5127,
+        224
+      ],
+      "cutoff": 0.5325495799548609,
+      "power": {
+        "0.50": {
+          "hits": 498,
+          "n": 10000,
+          "mean": 0.49995081422929033
+        },
+        "0.55": {
+          "hits": 8054,
+          "n": 10000,
+          "mean": 0.5498202459319012
+        },
+        "0.60": {
+          "hits": 9991,
+          "n": 10000,
+          "mean": 0.5996493903076151
+        }
+      }
+    },
+    "pilot": {
+      "sizes": [
+        18,
+        17
+      ],
+      "cutoff": 0.6601307189542484,
+      "power": {
+        "0.50": {
+          "hits": 485,
+          "n": 10000,
+          "mean": 0.4997022875816993
+        },
+        "0.55": {
+          "hits": 1298,
+          "n": 10000,
+          "mean": 0.5509972222222222
+        },
+        "0.60": {
+          "hits": 2624,
+          "n": 10000,
+          "mean": 0.6000658496732026
+        }
+      }
+    },
+    "repair_pilot": {
+      "sizes": [
+        18,
+        18
+      ],
+      "cutoff": 0.6574074074074074,
+      "power": {
+        "0.50": {
+          "hits": 471,
+          "n": 10000,
+          "mean": 0.5005538580246913
+        },
+        "0.55": {
+          "hits": 1321,
+          "n": 10000,
+          "mean": 0.5502208333333334
+        },
+        "0.60": {
+          "hits": 2752,
+          "n": 10000,
+          "mean": 0.599692438271605
+        }
+      }
+    },
+    "margin_pilot": {
+      "sizes": [
+        20,
+        20
+      ],
+      "cutoff": 0.65,
+      "power": {
+        "0.50": {
+          "hits": 489,
+          "n": 10000,
+          "mean": 0.5003127500000001
+        },
+        "0.55": {
+          "hits": 1353,
+          "n": 10000,
+          "mean": 0.549387625
+        },
+        "0.60": {
+          "hits": 2905,
+          "n": 10000,
+          "mean": 0.599211375
+        }
+      }
+    },
+    "margin_main": {
+      "sizes": [
+        138,
+        124
+      ],
+      "cutoff": 0.5585846189808321,
+      "power": {
+        "0.50": {
+          "hits": 461,
+          "n": 10000,
+          "mean": 0.5000550052594671
+        },
+        "0.55": {
+          "hits": 4084,
+          "n": 10000,
+          "mean": 0.5498500146096306
+        },
+        "0.60": {
+          "hits": 8855,
+          "n": 10000,
+          "mean": 0.5999375788920056
+        }
+      }
+    }
+  },
+  "construction": "Oral = (1-lambda) Poster empirical score distribution + lambda Oral distribution. Poster distribution unchanged. Ties receive half credit. This is a designed sensitivity experiment, not the true distribution of unseen factors."
+}

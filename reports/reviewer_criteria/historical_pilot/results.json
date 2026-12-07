@@ -1,0 +1,104 @@
+{
+  "attempted": 24,
+  "returned": 24,
+  "valid": 20,
+  "recognized": 4,
+  "unusable": 4,
+  "format_pass": 24,
+  "all_quotes_pass": 24,
+  "quote_matches": 177,
+  "quotes": 177,
+  "level_counts": {
+    "advance": [
+      0,
+      0,
+      1,
+      19
+    ],
+    "mechanism": [
+      0,
+      1,
+      5,
+      14
+    ],
+    "support": [
+      0,
+      0,
+      14,
+      6
+    ],
+    "leverage": [
+      0,
+      0,
+      8,
+      12
+    ]
+  },
+  "total_histogram": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    5,
+    1,
+    9,
+    4
+  ],
+  "distinct_totals": 5,
+  "top3_count": 18,
+  "sample_sd": 1.2354415362426845,
+  "tied_pairs": 52,
+  "all_pairs": 190,
+  "tie_rate": 0.2736842105263158,
+  "cases": [
+    {
+      "id": "lJdOlWg8td",
+      "blind_id": "0b7382652b0bbdd52b1ea9c1",
+      "level": 2,
+      "quotes": [
+        "our dynamic activity-sparsity mechanism can be applied to any RNN architecture.",
+        "The sparsity of the backward-pass overcomes one of the major roadblocks in using large recurrent models, which is having enough computational resources to train them."
+      ],
+      "reason": "逐步传播全部激活值是循环模型共有的开销，稀疏反向计算让训练大型循环模型的研究者有机会降低每次参数更新的成本。",
+      "missing": "复杂度结论和实验都落在 EGRU 上，引言未说明其他循环架构在什么条件下也能让参数更新按事件数计算，或已有多大的模型因此能在给定资源下完成训练。"
+    },
+    {
+      "id": "LV_MeMS38Q9",
+      "blind_id": "819260a5b50d081672164c72",
+      "level": 3,
+      "quotes": [
+        "As a result, gradient-based MLO research built upon these libraries has been largely limited to simple bilevel optimization and small-scale setups.",
+        "users can easily try out different best-response Jacobian algorithms & system features (right) via Config in a modular manner."
+      ],
+      "reason": "手写跨层导数和反复前向、反向计算共同限制了多类梯度优化实验；同一套按依赖图求导的机制可用于不同层级结构，研究者也能只改一行代码就比较雅可比算法，引言报告了多个基准上的实际比较和 BERT-base 上的运行实例。",
+      "missing": ""
+    },
+    {
+      "id": "_-FN9mJsgg",
+      "blind_id": "f874f36512a6fa75ab7d0730",
+      "level": 2,
+      "quotes": [
+        "the object-centric representations obtained by these models do not necessarily bind to object concepts",
+        "we design zero-shot transfer learning experiments to show the generalization power of our model on unsupervised object-centric learning."
+      ],
+      "reason": "跨图像时槽与对象概念的对应关系可能改变，这会限制一类槽模型复用已学表征，而零样本迁移给出了检验这种复用能力的具体任务。",
+      "missing": "引言没有给出零样本迁移的源域、目标域和对照结果，也没有展示稳定的概念绑定如何带来迁移收益。"
+    },
+    {
+      "id": "T-qVtA3pAxG",
+      "blind_id": "331ecc7b849cd8e7b8140312",
+      "level": 3,
+      "quotes": [
+        "for applications when testing nodes are connected with the training nodes, such as semi-supervised node classification,",
+        "In Table 1, we break down the serving space requirements for three public datasets"
+      ],
+      "reason": "三个数据集的空间分解指出了共同瓶颈，尤其在 Reddit 上，仅训练节点特征就占 370.7 MB，而模型只占 7.6 MB；对需要从训练节点接收信息的在线预测服务，虚拟图使部署者能缩小必须驻留内存的数据，并沿用已有模型。",
+      "missing": ""
+    }
+  ]
+}

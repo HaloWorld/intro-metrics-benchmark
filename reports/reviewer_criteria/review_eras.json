@@ -1,0 +1,218 @@
+{
+  "2022": {
+    "Oral": {
+      "papers": 20,
+      "reviews": 71,
+      "mean_words": 313.7208333333333,
+      "mentions": {
+        "prior_art": 0.40833,
+        "mechanism": 0.34583,
+        "support_scope": 0.5,
+        "later_checks": 0.5375,
+        "generic_formula": 0.42083
+      },
+      "critical": {
+        "prior_art": 0.17083,
+        "mechanism": 0.0375,
+        "support_scope": 0.1375,
+        "later_checks": 0.04167,
+        "generic_formula": 0.0
+      },
+      "first150": {
+        "prior_art": 0.34167,
+        "mechanism": 0.21667,
+        "support_scope": 0.375,
+        "later_checks": 0.32083,
+        "generic_formula": 0.37083
+      }
+    },
+    "Poster": {
+      "papers": 20,
+      "reviews": 76,
+      "mean_words": 330.96,
+      "mentions": {
+        "prior_art": 0.62083,
+        "mechanism": 0.335,
+        "support_scope": 0.48417,
+        "later_checks": 0.52,
+        "generic_formula": 0.3475
+      },
+      "critical": {
+        "prior_art": 0.2575,
+        "mechanism": 0.0625,
+        "support_scope": 0.10583,
+        "later_checks": 0.12417,
+        "generic_formula": 0.0
+      },
+      "first150": {
+        "prior_art": 0.525,
+        "mechanism": 0.2475,
+        "support_scope": 0.32583,
+        "later_checks": 0.27417,
+        "generic_formula": 0.31833
+      }
+    }
+  },
+  "2023": {
+    "Oral": {
+      "papers": 20,
+      "reviews": 69,
+      "mean_words": 225.1375,
+      "mentions": {
+        "prior_art": 0.57083,
+        "mechanism": 0.34583,
+        "support_scope": 0.4,
+        "later_checks": 0.44167,
+        "generic_formula": 0.22917
+      },
+      "critical": {
+        "prior_art": 0.1875,
+        "mechanism": 0.0875,
+        "support_scope": 0.1125,
+        "later_checks": 0.125,
+        "generic_formula": 0.0125
+      },
+      "first150": {
+        "prior_art": 0.49583,
+        "mechanism": 0.30417,
+        "support_scope": 0.29167,
+        "later_checks": 0.31667,
+        "generic_formula": 0.22917
+      }
+    },
+    "Poster": {
+      "papers": 20,
+      "reviews": 79,
+      "mean_words": 217.8675,
+      "mentions": {
+        "prior_art": 0.37583,
+        "mechanism": 0.35083,
+        "support_scope": 0.37667,
+        "later_checks": 0.34583,
+        "generic_formula": 0.3925
+      },
+      "critical": {
+        "prior_art": 0.1575,
+        "mechanism": 0.10167,
+        "support_scope": 0.075,
+        "later_checks": 0.05,
+        "generic_formula": 0.0375
+      },
+      "first150": {
+        "prior_art": 0.29917,
+        "mechanism": 0.27833,
+        "support_scope": 0.29417,
+        "later_checks": 0.25083,
+        "generic_formula": 0.3925
+      }
+    }
+  },
+  "2024": {
+    "Oral": {
+      "papers": 20,
+      "reviews": 78,
+      "mean_words": 241.79583333333335,
+      "mentions": {
+        "prior_art": 0.5325,
+        "mechanism": 0.35417,
+        "support_scope": 0.37417,
+        "later_checks": 0.43917,
+        "generic_formula": 0.33333
+      },
+      "critical": {
+        "prior_art": 0.22333,
+        "mechanism": 0.06,
+        "support_scope": 0.10583,
+        "later_checks": 0.08333,
+        "generic_formula": 0.01667
+      },
+      "first150": {
+        "prior_art": 0.445,
+        "mechanism": 0.27583,
+        "support_scope": 0.26,
+        "later_checks": 0.31417,
+        "generic_formula": 0.32083
+      }
+    },
+    "Poster": {
+      "papers": 20,
+      "reviews": 75,
+      "mean_words": 249.17333333333335,
+      "mentions": {
+        "prior_art": 0.5725,
+        "mechanism": 0.3475,
+        "support_scope": 0.40083,
+        "later_checks": 0.47833,
+        "generic_formula": 0.425
+      },
+      "critical": {
+        "prior_art": 0.26583,
+        "mechanism": 0.05583,
+        "support_scope": 0.13,
+        "later_checks": 0.12167,
+        "generic_formula": 0.0125
+      },
+      "first150": {
+        "prior_art": 0.47333,
+        "mechanism": 0.23833,
+        "support_scope": 0.30917,
+        "later_checks": 0.30083,
+        "generic_formula": 0.425
+      }
+    }
+  },
+  "2025": {
+    "Oral": {
+      "papers": 20,
+      "reviews": 84,
+      "mean_words": 276.79833333333335,
+      "mentions": {
+        "prior_art": 0.52667,
+        "mechanism": 0.355,
+        "support_scope": 0.48667,
+        "later_checks": 0.43333,
+        "generic_formula": 0.395
+      },
+      "critical": {
+        "prior_art": 0.12,
+        "mechanism": 0.1125,
+        "support_scope": 0.1675,
+        "later_checks": 0.0925,
+        "generic_formula": 0.0125
+      },
+      "first150": {
+        "prior_art": 0.385,
+        "mechanism": 0.26167,
+        "support_scope": 0.35417,
+        "later_checks": 0.30583,
+        "generic_formula": 0.36417
+      }
+    },
+    "Poster": {
+      "papers": 20,
+      "reviews": 78,
+      "mean_words": 309.9941666666667,
+      "mentions": {
+        "prior_art": 0.48833,
+        "mechanism": 0.3575,
+        "support_scope": 0.46083,
+        "later_checks": 0.53583,
+        "generic_formula": 0.295
+      },
+      "critical": {
+        "prior_art": 0.15,
+        "mechanism": 0.08083,
+        "support_scope": 0.11,
+        "later_checks": 0.10167,
+        "generic_formula": 0.0
+      },
+      "first150": {
+        "prior_art": 0.36333,
+        "mechanism": 0.26167,
+        "support_scope": 0.33667,
+        "later_checks": 0.36583,
+        "generic_formula": 0.295
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "edition": "ICLR 2026",
+  "source_commit": "50ba653",
+  "original_input_lock": "f379430",
+  "frame": "margin_main all attempted",
+  "tiers": {
+    "Poster": 0,
+    "Spotlight": 1,
+    "Oral": 2
+  },
+  "tier_support": [
+    "Poster",
+    "Oral"
+  ],
+  "counts": {
+    "roster.jsonl.gz": 316,
+    "inputs.jsonl.gz": 266,
+    "outcomes.jsonl.gz": 316,
+    "early_scores.jsonl.gz": 316
+  },
+  "sha256": {
+    "roster.jsonl.gz": "30e7ec9239d5ba3c1221aed3242c92fccf254d256b821684e3da97e912f8aa6e",
+    "inputs.jsonl.gz": "44e74903c89c6f9929ab2949e63c6163c756cef8f79e2b636e1e55c14e4e90a5",
+    "outcomes.jsonl.gz": "de10cdfdf2ce770f8056d329ccf82a79b967f13fdf5f137104e1507916a3e264",
+    "early_scores.jsonl.gz": "bbe2f19496d0da623696f5723b6325426158a37395fdeeaeaf95075ddca04fa8"
+  }
+}

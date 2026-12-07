@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "score": 24,
+    "evidence": 16,
+    "scope": 8
+  },
+  "attempt_status": {
+    "completed": 48
+  },
+  "independent": "Network-disabled historical-only replay, exact quote matching and independent direct enumeration of all valid-paper pairs",
+  "raw_sha256": {
+    "inputs.jsonl.gz": "6fa92e33792de76e270447a35d3e741292377665c72b0bf4227a62db0a3492a0",
+    "selection.json": "26e3c0b1eb8b1a7cd3949c284899b52bca522608b86593d89f60b04bd7c4d0dc",
+    "lock.json": "d0daa4611811397144b66449dd246f14749db00eb34d207dda154b724661827b",
+    "rubric.md": "fd5de273e4603f7fd4f834e30c2371f471c9802b0d686ded527fd73d77ef423a",
+    "readings.jsonl.gz": "ca411005621a05deb4e0bc94900addaa3018abfb396a71cd25371f0f542c62c6",
+    "evidence.jsonl.gz": "976db8955bc725b5dcee3664b6588b3a1dcbf98b082175f646692ae7bb7e4244",
+    "scope_audits.jsonl.gz": "ef1809897b5f3607af4c2ce2022778f8809d9bfa13ce7352d7586efb8a4e2ea3",
+    "attempts.json": "d0b900b3a8509b1898967f9cca27fdfa59d3c6a87c5632d47f5468d518aa8810"
+  },
+  "replayed_sha256": {
+    "results.json": "89f594b0639abf5971a82ee5d5fa4708e2baefd3625d6273848af97c46a0529a",
+    "papers.jsonl.gz": "0bfb86732ceea708ea6c4528a134c070c6d51ee6db13a02cd3aa2145887cda5d",
+    "report.md": "72818d90765bb0f3880720d9d6d092327473f0fc0ed9daf5b41f4e02e6613964"
+  }
+}

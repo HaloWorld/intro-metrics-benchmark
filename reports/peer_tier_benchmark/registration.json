@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "registered_utc": "2026-12-07T05:31:00Z",
+  "base": "36eecc6d3653faf19387ab32fa2b5b3bb4b842f2",
+  "seed": 20261207,
+  "target": "同一会议、同一届、主会常规录用论文中较高的官方展示档次；论文质量的绝对单位、审稿意见的正确性和作者改稿效果需其他证据。",
+  "statistic": "Each pair of distinct ordered categories receives equal weight. Every cross-category pair of papers contributes 1 for the higher-ranked paper receiving the higher scalar score, 0.5 for a tie, otherwise 0. Keep all adjacent pairs and category denominators. Different conference-years are never compared directly. Show two-category runs separately.",
+  "cohorts": {
+    "development": "ICLR 2023, 120 previously examined papers, only for a known sanity check.",
+    "historical_replication": "Existing historical400 allowlist, main accepted ICLR 2024/2025 and NeurIPS 2024/2025, 20 per category/year. Known nonrandom prior selection and previous historical rubric analyses; retrospective. Reject excluded from the accepted-tier target.",
+    "new_external": "ICLR 2026 main-program census, official program + public status. All matched eligible papers. Use only actually observed presentation categories, no invented Spotlight. Report unmatched, ambiguous, missing and entity type. No new factor selection. No opening the 600 or historical 70."
+  },
+  "scores": {
+    "intro": "Historical 0–15 anonymous introduction-only model reader score. Primary original preassigned primary_score, verified against five integer dimensions in original reading. Report secondary and two-reader mean separately. Preserve document version and scope, no original-case promotion unless bytes verified.",
+    "reviewer_final": "Mean of identifiable official note scores per paper. Read year-appropriate numeric Recommendation (ICLR 2023) or Rating (later years); require forum, note IDs, edition and official role consistency. Later note versions can include revisions. Not an independent manuscript reader.",
+    "reviewer_early": "Mean of positive raw individual ratings in a date-stamped pre-decision snapshot. Use ICLR 2024 2023-11-10, ICLR 2025 2024-11-12, ICLR 2026 2025-11-13 02, do not use rating_avg if zero or missing. Inspect slot delimiter and check scale. Primary for temporal external checks.",
+    "null": "Two-sided uncertainty, prespecified increasing score direction. Null = exchange labels among papers within edition. Calibrate single and maximum-of-100 noise scores. Fix family size before reading output. Independently check achieved false alarm in held-back noise replicates; include positive synthetic injections for 0.55 and 0.60."
+  },
+  "uncertainty": "Paper-stratified within-category bootstrap, 9999 draws (or >=3999 for full census); 95% percentile intervals conditional on these cohorts. Strict one-sided permutation p, including equality in the upper tail, plus-one correction. Report coverage, missingness and worst-case exclusion bounds before transporting results.",
+  "data_checks": [
+    "Preserve source URLs, version, field, time, source SHA and paper identity; do not treat a presentation award as an ordered tier.",
+    "Use official program or its original archived decision, cross-check labels against a second contemporaneous entry. Disclose join method and all unmatched.",
+    "No abstract, category, authors, reviewer data, regressor fit or venue metadata as input to a claimed blind introduction assessment. A proceedings-version historical model score remains a historical proxy.",
+    "Any new original-introduction pilot is a separate sample. Use only verified pre-decision content with title/header/recognition leakage audits; without traceable matching do not declare the input-level qualification passed."
+  ],
+  "tests": [
+    "Perfect, reversed and constant scores produce 1/0/.5; grade-wise score pairs agree with independent Mann–Whitney implementation; input order immaterial.",
+    "Three-grade chance .50 has exact SD sqrt((8n+3)/(108n²)) under IID continuous balanced null. Matched null design for unbalanced real calibration.",
+    "100-candidate pure-noise selection: single-candidate cutoff compared with family-wise maximum cutoff, then independent fresh noise on the selected winner. Reassess on independent trials. Report design and seeds."
+  ],
+  "decisions": "Always show both abilities, 55% and 60%, at target power 80% with one-sided alpha .05 for a single prespecified score. Show multiplicity separately. User's choice of promotion threshold, if any, will be logged separately. Real paper-assessment reward requires an independently validated pre-decision manuscript input signal. Risk scores/LLM self-grades cannot become outcomes.",
+  "exclusions": "No fitting weights or mining factors. Do not pool accepted vs rejected, journals or awards into the primary target. Fresh independent year is not an untouched future holdout after publication of these results."
+}

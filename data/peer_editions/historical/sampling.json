@@ -1,0 +1,21 @@
+{
+  "source_frames": {
+    "2022-Poster": 315,
+    "2022-Oral": 24,
+    "2023-Poster": 40,
+    "2023-Oral": 40,
+    "2024-Poster": 20,
+    "2024-Oral": 20,
+    "2025-Poster": 20,
+    "2025-Oral": 20
+  },
+  "max_papers_per_year_tier": 20,
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "unit": "paper",
+  "n": 610
+}

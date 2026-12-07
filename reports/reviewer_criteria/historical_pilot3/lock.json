@@ -1,0 +1,165 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "client": "codex-cli 0.172.0",
+  "decisions": {
+    "sample": "24 new ICLR 2023 development manuscripts, 8 per previously registered presentation stratum. Exclude both prior pilot queues including reserves, duplicate input hashes and the historical discovery frame exclusions. No replacement after lock.",
+    "primary": "One unweighted sum of four half-step grades, size 0 to 16, computed in integer half-units. No tier performance, tuning, or alternative ranking.",
+    "valid": "Use complete, structurally valid answers with unique exact citations, prior reservations, a single specific half-step sentence on every fractional item and correctly indexed scope/result quotes for support. Exclude recognition/unusable papers. Preserve raw responses and evidence failures.",
+    "denominators": "All format/quote attempts include excluded papers; grade histograms and all distinct unordered paper pairs use valid papers. Independently check every valid item. Compare on the same denominator, keeping semantic failures in all raw counts.",
+    "concentration": "Modal individual grade share for advance <= 50%; every dimension has <= 30% at 4. Report every bin, including 3.5 and 4 separately.",
+    "ties": "Strictly <15% of all unordered pairs with the same raw sum. Also count ties induced by identical component vectors and compensating vectors.",
+    "diagnostic": "For the same answers only, take the lower fully satisfied integer anchor of each item. Report how many resulting ties are separated and how many new ties half-scores introduce. This is a resolution diagnostic, not a competing score or a new model reading.",
+    "audits": "All original excerpts must match exactly and uniquely. Grade audit sees only its item's grade and original quotes in groups of up to four separate papers. Scope audit sees at most two anonymous introductions and only their selected support scope/result quotes, with no grades or writing from either reader. No use of recovered quotes to rescue a score.",
+    "evidence_gates": "Report original quote-only and combined rates. For the combined measure, support additionally needs a covered scope audit; other items use the quote-only verdict. Broad reading: all and high (>=3) each >=95%. Strict reading: all >=95%, every high supported. If no high grade, no high-grade gate can be certified. Owner decides.",
+    "cases": "Show first valid advance half-step, first distinct item with 3.5 (then 4 if no 3.5), and first distinct support scope omission or evidence disagreement, else first remaining support half-step or remaining paper. Preserve the first raw grades and reservations."
+  },
+  "frame_size": 1035,
+  "rubric_sha256": "fd5de273e4603f7fd4f834e30c2371f471c9802b0d686ded527fd73d77ef423a",
+  "inputs_sha256": "6fa92e33792de76e270447a35d3e741292377665c72b0bf4227a62db0a3492a0",
+  "selection_sha256": "26e3c0b1eb8b1a7cd3949c284899b52bca522608b86593d89f60b04bd7c4d0dc",
+  "previous": {
+    "historical_pilot": {
+      "inputs.jsonl.gz": "1768a89fd566f30befa3b4e63fc4c8a8568e0ec2ee606ee69fe8297ad1d70676",
+      "readings.jsonl.gz": "b9bf070938966911c42a3400d52ef502da5516f46ecaa428ff5d24c0fd814e75",
+      "lock.json": "d1d303770d3b9d9cc8640ebe80f80cd1405f1508470215a8a3649201da34b70a"
+    },
+    "historical_pilot2": {
+      "inputs.jsonl.gz": "631ee27cb77fa8ce67feaba9f81a31ca13888dd590e171dd4ea88f851d63b527",
+      "readings.jsonl.gz": "0885d28b6ae75e701dd951a01d081bece43b8e2f34309fc55e8179f4c11e554e",
+      "lock.json": "a07b67b2f92fcf594e232ea5e48906a3ea7b23e8bc23509a59348ae8e813e4e4"
+    }
+  },
+  "instruction_sha256": {
+    "score": "db47cd98954baa0a83c24fa1f8808ccb4d4171cfef14363fefd5190e9aa337fb",
+    "evidence": "ebbbdbdb50e7da7c909e3a2ad4ec433416cff530e263deb432b78c0435188f98",
+    "scope": "ae53a80d61b54693b6d5b291fad28282384045ff3220d5a2000c7544464b9077"
+  },
+  "schema_sha256": {
+    "score": "a042b338061be01a4ace4d9348a6ec2b49706c316e322be6ac7fc0749294ebf3",
+    "evidence": "ba9354b98213e79335600f1632442454bc0ae7a7c8364af9a95220ef0306297e",
+    "scope": "354455d79643f976c58116f18c3509993746caa87cc02a3412cf9626d4d61bed"
+  },
+  "requests": [
+    {
+      "blind_id": "c23e293d059a34b62c983a80",
+      "body_sha256": "accbce03fd868f22f3e70ecf96bf0dd0a0c4342f5d83ac3fb80abd358fd71f25",
+      "prompt_sha256": "f73590330efcbff2a07f7f6d16c091fdd88a866f245057cd7c30e10ac78c93a1"
+    },
+    {
+      "blind_id": "f50da945d028556880f7a2f4",
+      "body_sha256": "5e6327319f8ff89b2d724001fda5fb51f0532adc52b54a61728562f4317efd94",
+      "prompt_sha256": "3e49a545b133fdbb7592acad58f1687b9bca0c3032e4a2f7e16636349eb3848f"
+    },
+    {
+      "blind_id": "62e11c361136c05462f497c2",
+      "body_sha256": "1563ec49b7977c111d2bc197231e96b018032a144d64d25ba23c17f6f28c6806",
+      "prompt_sha256": "e6a941d294fa19362f3019ecd2c7b733dd565967a1253afcb428943e30a1c3e5"
+    },
+    {
+      "blind_id": "f9638b829eba8c2889eb0ad4",
+      "body_sha256": "45d1919222d0d10f361003f7df0c3e2451b51d8b8e802495215727e46f8f8a2f",
+      "prompt_sha256": "451727a473c6bc670b2554bc413d499666cafdac201b730076fd5a63603f93d8"
+    },
+    {
+      "blind_id": "c48cc740d8726aae0b192370",
+      "body_sha256": "ef3c362cd318b1fa69fbbb8c85f189e28d5d553c95f8b112559cfb7e72bb8de2",
+      "prompt_sha256": "c119ac4088d7225e28f55957a0ebc3f05b1a89191399094eb789f8b7709640f6"
+    },
+    {
+      "blind_id": "60536c46f14773592c01d7fe",
+      "body_sha256": "ecb539be6c96dd33efe8fe783c9b769b11cc20aaa6211dcd721b7c0a7b569550",
+      "prompt_sha256": "e18abb25c1bfa1db4edb4d0c454de338d5703f25904f647d1a947c3b0da2a501"
+    },
+    {
+      "blind_id": "4705fc612d08213f07fa0dbe",
+      "body_sha256": "c6d7c81286719344006a466a129a092f5218a5b031c1a4e3dfc67ea61d7b2d3a",
+      "prompt_sha256": "9d6c62f3ed270860367926b242351624c3e6f46a12e9457f383ad75693f1cf99"
+    },
+    {
+      "blind_id": "9aa0a9b0a54dd0b4122899ab",
+      "body_sha256": "36e098cd17098ac0ff91dc6b112c937d450f964b31dbb74fe65cc254b71d461e",
+      "prompt_sha256": "7f6ab3620606ee8886a7447b121919ca56dfc27da0122e0a8b4fbf63cb102d94"
+    },
+    {
+      "blind_id": "e2d06cf1224bd229f7060cb9",
+      "body_sha256": "15a080a2f9478f5a6c94fb70c980541b3f248089f167f9e9d6d5e21bd0dbe831",
+      "prompt_sha256": "295fe5e0c55bdf001ea9142968405208fd41b469b9383d9dd9c073f4cd41117f"
+    },
+    {
+      "blind_id": "704abadd4ba5e95c97128129",
+      "body_sha256": "f42a691a909f9032844b700c4303021a1344e3d868f5f4f5ae3317f3f6a57497",
+      "prompt_sha256": "e1ee4586f4c8640ce274105b84d0ccb5a832a16c63ea448880dcf161fd3c399a"
+    },
+    {
+      "blind_id": "cd208201da5e3dfec5e72c11",
+      "body_sha256": "1f2d10a8d926c7839263cd86e3a03a7e438540c6b4027cfd119b7dd9bd47ce27",
+      "prompt_sha256": "5518e959e3eb7547c4fc33dbfb3d057c4bec489f73813ed926f4bd48cd8e0490"
+    },
+    {
+      "blind_id": "bc385933b4459235e494d5a3",
+      "body_sha256": "a58b6a1113b2d859dfdb47d9945082b7579d0a52f5816a9b3643e61edcf66b07",
+      "prompt_sha256": "eb84316d7f250df6a96fab7d9d89aa1c8708bb3c6f28b996f5d9e980661bbf88"
+    },
+    {
+      "blind_id": "9a5d595a00e3355250739cef",
+      "body_sha256": "d93b05bb4ff55b32a63a38485bfd3683531ffa263ec438a46765340c14cdcef2",
+      "prompt_sha256": "f943d4ade9d2d691e46992f476378d5e71a454b1b749b2fd16753a601f9c1295"
+    },
+    {
+      "blind_id": "fb25c46cdbe9762474d4787d",
+      "body_sha256": "01a2be7232d61d851ac5531862d8594caf0a1fd2cd58c59a7b990c35a30c1aa9",
+      "prompt_sha256": "144f2afd3dcfa182e1cd1cc9e358d3a7507f4794dda1196fc36af6f72099ba16"
+    },
+    {
+      "blind_id": "4f2092862f5cd71c7c38fcb7",
+      "body_sha256": "9993514dc44c808b5cfd429a21aaa36f54dce138b9894e40b02ebc83c8c7b8a5",
+      "prompt_sha256": "ce42ce837e62607735213bf6e7284fc53eb263c2bb57a87a0b0f9bb4ebac2046"
+    },
+    {
+      "blind_id": "2194eb86526e540ea62496b0",
+      "body_sha256": "304dbb4b4dbc42260f3b37cbe1826b523094f45aba34d7cf629b1bb5119af468",
+      "prompt_sha256": "b0caaaccaaafe50e0032b8b3dd5d2a51cb3cb99bd18f0a2ead3337b76c3a78b6"
+    },
+    {
+      "blind_id": "5912005abe2f54605b349340",
+      "body_sha256": "f480545c52214b024ecc46aa2937caaa5eb0a17a4489797619c8a37642143323",
+      "prompt_sha256": "c34724f2cedee56449d50794196569693fc27541143ef6bb62cf4d747bc2366b"
+    },
+    {
+      "blind_id": "cda1469daf4a55138c63c700",
+      "body_sha256": "b86c4339b00d8047585a66efc041cdc5a0dc89da77cbce38cf6755688f423a72",
+      "prompt_sha256": "d895033408ff65a34ac487d970c12a0736db334af09977f4966c2072ca1c51c6"
+    },
+    {
+      "blind_id": "fd493db02a6bb68e9bfda107",
+      "body_sha256": "d023749f3a0c4b2e6c89d55694c3188175ca3b5d99f9d20be3c70d534d974c13",
+      "prompt_sha256": "ccb9c10ad43ea3cbec6072f29e1241a6326fbe1def67543bd112da2efc38ad18"
+    },
+    {
+      "blind_id": "4ce7cdcd551c16152f9b924a",
+      "body_sha256": "b0498ce31da219bed0344a5bd6bcfed37086c8918008de1c712cdd535b5c8afc",
+      "prompt_sha256": "82d411e7e36bead5633f04300a9bed631f9973b3b90b9e5a5da01a06538fd8a9"
+    },
+    {
+      "blind_id": "46a2af2515f5f11855e11c53",
+      "body_sha256": "c41462cce43e2c0ffa8245d4f1264059571c329a99e482a4cf432581c7438332",
+      "prompt_sha256": "817f6b04040a81fedec3f188afed934c2c8060d51eb31e9156b70c37bd463f8f"
+    },
+    {
+      "blind_id": "1331224acc5bd0e2af18d518",
+      "body_sha256": "9790454b526f143a0a654da939698c303ac7ac393d7705dc0fc17c4d7f30801e",
+      "prompt_sha256": "97fa3bdec3f879c3c0844c4ce04ba729478555956dbba558aa5cd1d039bf0858"
+    },
+    {
+      "blind_id": "42d0fba7da660151ee99c023",
+      "body_sha256": "1cdb133f69a4a66a4520daf591bceb697cbba00528c35e344a1569c6b7fda30d",
+      "prompt_sha256": "821f9fc30d41e0882282cff9a1f70474aa4bf4628e0480b960f62f88ade2137a"
+    },
+    {
+      "blind_id": "2b84d9e5478f2a2edc4e6af1",
+      "body_sha256": "466d1364fc026fa6b39d8ebf24e717682639829064d2075711fd91fc7f3ef16b",
+      "prompt_sha256": "1c17dcb9448c3337f98d4c908ec55d8e1e5efb260b16131eb750d44c338f4217"
+    }
+  ]
+}

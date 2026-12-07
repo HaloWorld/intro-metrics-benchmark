@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "client": "codex-cli 0.172.0 isolated, no tools, per paper and reader independent",
+  "files": {
+    "reports/reviewer_criteria/historical_pilot3/rubric.md": "fd5de273e4603f7fd4f834e30c2371f471c9802b0d686ded527fd73d77ef423a",
+    "reports/reviewer_criteria/formal/protocol.md": "f65cb0ffc2c7b989c12db87cd200cd600409be2289dee9a71fec9ff1445f4177",
+    "scripts/reviewer_criteria/formal.py": "ca2e2648fcc745b29e8076bbeeff7145974e0dd2bce4b54434e6ec583c4e232a",
+    "scripts/reviewer_criteria/pilot3.py": "6c2c7fb0d82f772bc34aa93e0f057f73794baf58f418e9868904ea26209599bd",
+    "scripts/reviewer_criteria/pilot2.py": "d32c1a416913981751a1704ca93349888c202664df9be855a19fd8dc4c209b81",
+    "scripts/reviewer_criteria/pilot.py": "b44115a71e7888cb659244952f0226edcf22a88a31864fb3922f81dfad05d2bc",
+    "scripts/reviewer_criteria/files.py": "3fe745fc8696496ea2be9c4c7ee929fd2effdbc1dd48be565bf5b9f88a126359",
+    "scripts/introir_study/client.py": "80a27ddac5974da649d754a90df5a67f7f311868e5de7ffeef1b6fcd80b7309c",
+    "scripts/introir_study/design.py": "12056d74338331c6eb8fa4af1d92a10dea538a1228d749a243bc6d86308c6773",
+    "scripts/metric_diagnosis/pacing.py": "b31856d6d0a8c63b7b5ac2bed7ccee668b6a0bda638761576c4ab9f10c348bc0",
+    "scripts/peer_tier/blind_read.py": "7ba5a83727b6b67a2839fcfd1a554d5b595ac68bba35ee91827b1a7651c3a999"
+  },
+  "example_prompt_hash": {
+    "structured": "482d90fe7b1cab9bc8cc913d520169e1b3cd0a1c48b3f1eea119aa384b377451",
+    "direct": "cbb0937e6c7f19ca5c2a3504d05a9a5ca4ddd196ba284d021d8ad0c272c54997"
+  },
+  "schema_hash": {
+    "structured": "a042b338061be01a4ace4d9348a6ec2b49706c316e322be6ac7fc0749294ebf3",
+    "direct": "57ee2b5ad17c34d46a3daa5f3cd7a6650ccfd85b644d0c44370d900ebdabc799"
+  }
+}

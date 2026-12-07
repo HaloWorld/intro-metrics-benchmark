@@ -1,0 +1,1104 @@
+[
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "f3f682bc7855495760343dbabf48a06500b901333be695bf55b552b3c965ddb6",
+    "paper": "01276e510f86138fc34f9bf4",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:36:05Z",
+    "usage": {
+      "input_tokens": 16868,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2040,
+      "reasoning_output_tokens": 700
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "c3fe613f8d4e930c11f256d1697babebb885f52403a32ea0adabd68cda7d558c",
+    "paper": "0441367e96e8219a4952f314",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:39:05Z",
+    "usage": {
+      "input_tokens": 16837,
+      "cached_input_tokens": 12288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2147,
+      "reasoning_output_tokens": 579
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "a0b32216195f5e5e99c7c663cc1b415a7eb02629d5b70bd3b8060ca177568d24",
+    "paper": "069fc19af6e99db59aa2d2b8",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:35:14Z",
+    "usage": {
+      "input_tokens": 17152,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2441,
+      "reasoning_output_tokens": 235
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "76b113dd8cd7ab938cae849870283f45feea86a209236e1b3706e397969b751d",
+    "paper": "08c57292d0a870be5739458d",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:43:51Z",
+    "usage": {
+      "input_tokens": 17150,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 428,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "a16465586b1d0821a47027ebee4881d5825f4d6958d01e5d1f6a614887307437",
+    "paper": "0a85b80812e92d841899ddd2",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:41:20Z",
+    "usage": {
+      "input_tokens": 16882,
+      "cached_input_tokens": 12288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2188,
+      "reasoning_output_tokens": 486
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "0560d365bd3e2bc6680133cfbc01a5cb686ff6543bb46a365c9e820ab40f1f3a",
+    "paper": "0ae8d478bfcca44cd4284978",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:34:13Z",
+    "usage": {
+      "input_tokens": 16620,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2019,
+      "reasoning_output_tokens": 373
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "77f881e423ba32f2e3fad16128b8291fd81849c9da93780aa7deb83fdda8a488",
+    "paper": "105b466b5a78fa4284be2429",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:10Z",
+    "usage": {
+      "input_tokens": 16540,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 430,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "cdb602515975b0843ba318dedde3744929b5d28a7fd088cb2242e3cebd6fe2c5",
+    "paper": "10f59fecdafa121ac92ee623",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:33Z",
+    "usage": {
+      "input_tokens": 16833,
+      "cached_input_tokens": 12032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 402,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "e74efe8798184ced0fa94d69fda01d4c1018cf8c5acac9d2820a8df219908e6c",
+    "paper": "1b6996c978f4622573284dbd",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:07Z",
+    "usage": {
+      "input_tokens": 16531,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 467,
+      "reasoning_output_tokens": 75
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "881f9e8382fb6b209f9eba5abd0c75ee9c0a2566fd09b471201b7c38431856dc",
+    "paper": "1fa53303f7ac5501f9d8cf36",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:41:07Z",
+    "usage": {
+      "input_tokens": 16500,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 910,
+      "reasoning_output_tokens": 292
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "ef51aa9b879b725ee9744647cc35d5d78cc9ba70b11edf4d6a43902428a1bd9d",
+    "paper": "21e28d968a0974584b5e3335",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:38:58Z",
+    "usage": {
+      "input_tokens": 17644,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2319,
+      "reasoning_output_tokens": 303
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "d73af1b87402a832b8eb11a303302121436c5b81aaf9614c68becc98f1ec11eb",
+    "paper": "264f5398a847393466cbaa1d",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:48Z",
+    "usage": {
+      "input_tokens": 16772,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 420,
+      "reasoning_output_tokens": 9
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "8931b190ab4006ff81c7381d7473d0054e7dd969cc17038e31a48a7789f67358",
+    "paper": "269656ebc20f4a24c5170289",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:57Z",
+    "usage": {
+      "input_tokens": 17135,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 483,
+      "reasoning_output_tokens": 20
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "a2afe1e62c398fb2dfd7761e820e748e57c3921a393f25b32bc746f92af2d316",
+    "paper": "2d098ff721c50de06f49db41",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:18Z",
+    "usage": {
+      "input_tokens": 16643,
+      "cached_input_tokens": 12032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 813,
+      "reasoning_output_tokens": 364
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "a15a91a2f3b17877c441fcdebcb56cc0569766c5c313382e6c6f43e2036bd072",
+    "paper": "3055274fc17ad6ed328e6f1c",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:45Z",
+    "usage": {
+      "input_tokens": 16621,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 482,
+      "reasoning_output_tokens": 50
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "9e8af393cbd1da8d049a432355d75d53bba74700aef658f9818eaeba1796844f",
+    "paper": "31d9c8725c3f890e42abcaf8",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:35:14Z",
+    "usage": {
+      "input_tokens": 16855,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2699,
+      "reasoning_output_tokens": 463
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "d1d071090c58ed4acf747988d0a7245da24deceeda8fb692c67d9b807cc19a57",
+    "paper": "36d40e2bd5df60d182e57149",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:36:29Z",
+    "usage": {
+      "input_tokens": 16556,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1671,
+      "reasoning_output_tokens": 206
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "251dc6b7f9d8a15ef7e6a31c605287c7583b6d2f8519302495081bc3598c2e5e",
+    "paper": "380b37edff565af6bad9a573",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:05Z",
+    "usage": {
+      "input_tokens": 17216,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 433,
+      "reasoning_output_tokens": 33
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "d832a1a801b53e875ea18e7f3fc433edb6c542e1d7d88418feb4f3eb45661c61",
+    "paper": "384dc3062b3e625a8da5ef02",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:37:22Z",
+    "usage": {
+      "input_tokens": 17297,
+      "cached_input_tokens": 12288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2103,
+      "reasoning_output_tokens": 179
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "cd825eda9b9af43f6e81c4d9093ac6e3b45024682e1403ef24a71ad77624c26e",
+    "paper": "3b6eda015b6dedb4f90ddb98",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:36:29Z",
+    "usage": {
+      "input_tokens": 16706,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1681,
+      "reasoning_output_tokens": 226
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "acca283769cba977ecc78f29e76bbe986a3097016f32f42db10bc3199382f0bc",
+    "paper": "3d1292759645a1c9d2208001",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:42:18Z",
+    "usage": {
+      "input_tokens": 16780,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2240,
+      "reasoning_output_tokens": 375
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "3ab15ae414c5f65f32c41e2a70f96785ccb7feaf95ab0fcb51d73d589684924e",
+    "paper": "43708c77e6f7b3999e212d93",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:34Z",
+    "usage": {
+      "input_tokens": 16717,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 467,
+      "reasoning_output_tokens": 36
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "45b1cd37d690d0730c3ed09347965759a8d3e6b8e4cbd2355b4f1b2a56c99b07",
+    "paper": "4ff76d835297300f75ae0284",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:35:14Z",
+    "usage": {
+      "input_tokens": 16713,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1925,
+      "reasoning_output_tokens": 218
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "0fb6a78e99b342fb0f7fb843b7189bdce8a5e4c06e42fcef61b0494c2fa0ec07",
+    "paper": "549bbc69e36da35c31412ade",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:41:12Z",
+    "usage": {
+      "input_tokens": 16838,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2465,
+      "reasoning_output_tokens": 761
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "0b8021103eadf12ebc8c9672611555518d75f79d83c275fc86fa854ff2418a1f",
+    "paper": "57992b8656faef5df96e3ca5",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:14Z",
+    "usage": {
+      "input_tokens": 16560,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 485,
+      "reasoning_output_tokens": 40
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "1c4f1d07f84139d53ce8b07e0e1272f6df49c6a660268450641fdac185185457",
+    "paper": "5b91a8feb82a151d669fc23a",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:40:07Z",
+    "usage": {
+      "input_tokens": 16770,
+      "cached_input_tokens": 12288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2491,
+      "reasoning_output_tokens": 578
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "f89420986f305c7df5663d91e0ea1c41746ec64917288291bef45196ce94c32c",
+    "paper": "63b2073297eaf30ebd9f1d77",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:40Z",
+    "usage": {
+      "input_tokens": 16798,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 495,
+      "reasoning_output_tokens": 45
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "4f8756bf08c51c3f5a177009830e9a25100bc45326916b08da70598985447c88",
+    "paper": "681adedf645ac0536d819784",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:38:25Z",
+    "usage": {
+      "input_tokens": 16583,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1969,
+      "reasoning_output_tokens": 365
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "9425e435e9811d47dfdf326eb8cdf93ea7cc58aa9f50012b15565278812af41b",
+    "paper": "6e438dbcc6d3ea249e00ab88",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:42:23Z",
+    "usage": {
+      "input_tokens": 16651,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1964,
+      "reasoning_output_tokens": 231
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "09aa53cf1bd04e160da8f9ac51cdaca613bcf303ec113ab0626be8d712249469",
+    "paper": "7c6eac8969423efce1d343eb",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:45Z",
+    "usage": {
+      "input_tokens": 16814,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 453,
+      "reasoning_output_tokens": 48
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "7dcfe9f603bfa3b4b85f247395a8d86f98e1d5b9f0056610804d636d26ea38c1",
+    "paper": "7ebbbbbac13abbaa19f7b57e",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:36:18Z",
+    "usage": {
+      "input_tokens": 16704,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3449,
+      "reasoning_output_tokens": 980
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "bfa3600871556a3924758bc9f19f7528c29110965f135fa926099ec9b930e9ba",
+    "paper": "7f47f9f3c2aa82e2fa21713c",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:41:37Z",
+    "usage": {
+      "input_tokens": 16681,
+      "cached_input_tokens": 12288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1884,
+      "reasoning_output_tokens": 585
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "a378542ac07ea14bef56f8a16d4b06d2665af8a1ca132dbcce04508914065e8c",
+    "paper": "8adb819b9bfd99d2751092b1",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:37:47Z",
+    "usage": {
+      "input_tokens": 17174,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2971,
+      "reasoning_output_tokens": 1070
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "764c90decebe2f953569174cc51319c84a4716073d706b84ec79a7ce1dae7aab",
+    "paper": "985e1e391681558341901e9b",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:14Z",
+    "usage": {
+      "input_tokens": 16829,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 657,
+      "reasoning_output_tokens": 256
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "2c44c926e0efc381ea7672fb8309246e6871e629307f051431c9faa1b7913412",
+    "paper": "9b9cf0d358a354376f481de1",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:39:57Z",
+    "usage": {
+      "input_tokens": 16927,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2643,
+      "reasoning_output_tokens": 567
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "f5e6b1d735404f6131577ddd69daa0ff109dfc922b00771d1163f84c23508051",
+    "paper": "a12ad5d87e1d75cb9bcd2967",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:48Z",
+    "usage": {
+      "input_tokens": 16718,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 480,
+      "reasoning_output_tokens": 44
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "943e7b549b8d5e87bc0dcde1a449f165e92c96842b6361eca647860220d04c2f",
+    "paper": "a34f99df1137a0041f044584",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:40:51Z",
+    "usage": {
+      "input_tokens": 16727,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1645,
+      "reasoning_output_tokens": 192
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "9c622fc904dd6be5b3aac8e006ec02e305ffeea89b16764c26bfeca280254267",
+    "paper": "a75b2c025a45ac08024ef1e7",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:44Z",
+    "usage": {
+      "input_tokens": 16504,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 427,
+      "reasoning_output_tokens": 25
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "d3e46d04901b8802fda4c5d6a9eb3ff69a376fc488e5984497a9f0b4e91c02b8",
+    "paper": "aa90b1eb7e78632ee20f8615",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:00Z",
+    "usage": {
+      "input_tokens": 16458,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 484,
+      "reasoning_output_tokens": 36
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "e2ef0d0f9c60eea7cd838a39bd2d85e23603cbd5074a4f57308171a2d2e20991",
+    "paper": "b0cda625aa24608a66574c30",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:53Z",
+    "usage": {
+      "input_tokens": 16491,
+      "cached_input_tokens": 12032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 623,
+      "reasoning_output_tokens": 203
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "3e433de5dc538fbc70968bd4d69e03adc78204a61068e4cd1bdc6ff3db21c489",
+    "paper": "b1399bc4f15d6b94aaa903c4",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:14Z",
+    "usage": {
+      "input_tokens": 17085,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 476,
+      "reasoning_output_tokens": 36
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "25f1fe6f60496ec56627616105ad0fea3835bcb89abe57d60dcbe32e0fd2e466",
+    "paper": "b36d77f84626fd07ec7e6afb",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:38:19Z",
+    "usage": {
+      "input_tokens": 16537,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1612,
+      "reasoning_output_tokens": 211
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "efd7fb95aa8a430be55559ee0d058057c1a88c3086a65a9a2608b9a8cd8095ca",
+    "paper": "b4413f0b9f0fbb1847656384",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:24Z",
+    "usage": {
+      "input_tokens": 16762,
+      "cached_input_tokens": 12032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 425,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "6d36b848bef73ef85e4fe87c2289f4c80e4a39f035032bd94a540be5d70022d1",
+    "paper": "b99f3056be6837eecf241e0f",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:12Z",
+    "usage": {
+      "input_tokens": 16852,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 395,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "1a9a4c7ab57d02d89c166b3558b959e952cb367209a032e360517b1519ff6599",
+    "paper": "bcbf3d9b0ea3b39bde11042f",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:41:38Z",
+    "usage": {
+      "input_tokens": 16757,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1690,
+      "reasoning_output_tokens": 266
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "ed1c50a78bc32e3111e0136e5c7a72f51643369410746c8e7a19d9bea76ab9b9",
+    "paper": "dab70648ef7e74b893195f38",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:37Z",
+    "usage": {
+      "input_tokens": 16582,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 409,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "5bc7005361562368a5318b37f88be3e164e1756616424223843d08adcf202ea4",
+    "paper": "de9c02c51c9c181ba5c3ba16",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:39:28Z",
+    "usage": {
+      "input_tokens": 16921,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3067,
+      "reasoning_output_tokens": 782
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "d83fca456c5ba901a1c1b76e20a1c87c07d8c9788989f1baf761fa0bfd460d26",
+    "paper": "e0421ea01447f2c9350840e5",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:37:11Z",
+    "usage": {
+      "input_tokens": 17156,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2838,
+      "reasoning_output_tokens": 670
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "c1088fa6ff94f186e20d1e6846c05573c128694dd8993b48b6683340372784f0",
+    "paper": "e1a44cd560fdfa9df110b043",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:35Z",
+    "usage": {
+      "input_tokens": 17139,
+      "cached_input_tokens": 12032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 430,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "7c14f4b8139a8ab28c89aced2ca2dfcd6b6c6568f7148ffa215c54968b3fc134",
+    "paper": "e3fd42e40f1fdda18991d965",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:44:14Z",
+    "usage": {
+      "input_tokens": 17133,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 447,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "2df19a73efe4a6561dc3cdd1e8b7a3d95eea6348119aaa1b9bdd9a906ecb09f3",
+    "paper": "e606b75b5c63a36a20c02181",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:40:11Z",
+    "usage": {
+      "input_tokens": 17639,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2586,
+      "reasoning_output_tokens": 332
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "6e767053105a960e03646041e59ef44f4efe53e10444b4b68b72a0bb7052cb9b",
+    "paper": "e836ec041a81a2f62fafbec9",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:37:21Z",
+    "usage": {
+      "input_tokens": 17541,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4285,
+      "reasoning_output_tokens": 643
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "f8bb0564795874f17a83c95d1de3ba4f4a884edeb1304efc0d4e6bb4afd87a36",
+    "paper": "e887f3fc8e201edc90a9dee9",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:39:20Z",
+    "usage": {
+      "input_tokens": 16739,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1668,
+      "reasoning_output_tokens": 343
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "cafb628a465e2787f08dbe16d11663dfca8d297f05d6fae7ab9909fc9d737f49",
+    "paper": "e8c6c770d2d576b6450f54a0",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:57Z",
+    "usage": {
+      "input_tokens": 16570,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 483,
+      "reasoning_output_tokens": 69
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "fcb40940a5c55102bb71aba1c32eb70c27b31be63f24b5d715fc68015ae6f5b7",
+    "paper": "ed85446d9995a493c96f91e8",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:02Z",
+    "usage": {
+      "input_tokens": 16650,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 548,
+      "reasoning_output_tokens": 98
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "367c0dad6ce4ba704d7b71f6674467a85958efc8c38a6049addd22e03636b8ae",
+    "paper": "ee5afc6eb071d360d42171d8",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:46:21Z",
+    "usage": {
+      "input_tokens": 16279,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 428,
+      "reasoning_output_tokens": 0
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "2a0aaf27e87176faf2a380c825a85a0a0cb31e7996be0a8c8983920470e5b46a",
+    "paper": "f831d68d48d47ab0ef3f82ed",
+    "call": "five-level-quote-auditor-v2",
+    "started_utc": "2026-12-07T09:45:34Z",
+    "usage": {
+      "input_tokens": 16597,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 476,
+      "reasoning_output_tokens": 28
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "request_sha256": "3e005f01c216c0891141045af5b92f56a7edc4ae7a4f0979a312d35dfe480a62",
+    "paper": "fbabb2713ce7ab5ff71b63cd",
+    "call": "five-level-historical-reader-v2",
+    "started_utc": "2026-12-07T09:35:14Z",
+    "usage": {
+      "input_tokens": 17112,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2793,
+      "reasoning_output_tokens": 535
+    },
+    "client_item_types": [
+      "agent_message"
+    ],
+    "status": "completed"
+  }
+]
