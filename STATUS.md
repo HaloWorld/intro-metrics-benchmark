@@ -1,5 +1,7 @@
 # 项目状态
 
+**ICLR 2026 主对决已完成，四项量表还没有追平黑盒。** 同批 252 篇（116 Oral、136 Poster），结构化排对 60.8%，黑盒 66.0%，人类早期均分 82.3%。结构化比黑盒低 5.2 个百分点，95% 区间为低 12.2 至高 1.7 个百分点。人类比结构化高 21.5 个百分点。换用量表后，15,776 个异档配对里有 2,438 对排得更好、3,456 对排得更差。六个分歧案例能定位引言里漏估的贡献和全文才看得见的代价。③范围词独立抽查 16 篇，10 篇完整、6 篇漏圈，全部正式分数保留。[主报告](reports/reviewer_criteria/formal/report.md) · [逐篇对决与六个案例](reports/reviewer_criteria/formal/iclr-2026/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
+
 **ICLR 2027 事前预测已封存。** 2,048 个固定位置，前 128 个位置中有 117 篇可读。两套读者各交 117 份原答，结构化有效 114 篇、黑盒 116 篇、同篇 114 篇。DigiCert 在北京时间 2026-12-07 22:01:36 为整包摘要签时，签名与指纹已核验。待发起人通知再核对官方结果。[签时回执](reports/reviewer_criteria/formal/iclr-2027/timestamp.json) · [封包文件清单](reports/reviewer_criteria/formal/iclr-2027/sealed-package.json)
 
 **跨会议对照已完成。** NeurIPS 2021 两模型同篇 70 篇，结构化 64.1%、黑盒 63.9%，配对差值 +0.2 个百分点（95% 区间 −7.8 至 +8.3）。有三条分数的 67 篇分别为 67.4%、65.1%、84.0%。[三档结果及缺测界限](reports/reviewer_criteria/formal/neurips-2021/report.md)

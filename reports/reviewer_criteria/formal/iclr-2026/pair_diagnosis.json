@@ -1,0 +1,47 @@
+{
+  "worsened": {
+    "pairs": 3456,
+    "net_pair_credit": -2837.0,
+    "mean_dimension_difference": {
+      "advance": -0.2672164351851852,
+      "mechanism": -0.4010416666666667,
+      "support": -0.19140625,
+      "leverage": -0.15928819444444445
+    },
+    "mean_correct_credit": {
+      "human": 0.8310185185185185,
+      "structured": 0.13382523148148148,
+      "direct": 0.9547164351851852
+    }
+  },
+  "same": {
+    "pairs": 9882,
+    "net_pair_credit": 0.0,
+    "mean_dimension_difference": {
+      "advance": 0.2658368751264926,
+      "mechanism": 0.19343250354179317,
+      "support": 0.25875328880793363,
+      "leverage": 0.22343655130540377
+    },
+    "mean_correct_credit": {
+      "human": 0.8241752681643392,
+      "structured": 0.7040578830196317,
+      "direct": 0.7040578830196317
+    }
+  },
+  "improved": {
+    "pairs": 2438,
+    "net_pair_credit": 2019.5,
+    "mean_dimension_difference": {
+      "advance": 0.34064807219031995,
+      "mechanism": 0.3414684167350287,
+      "support": 0.11013125512715341,
+      "leverage": 0.2750205086136177
+    },
+    "mean_correct_credit": {
+      "human": 0.8063986874487284,
+      "structured": 0.8894585726004922,
+      "direct": 0.06111566858080394
+    }
+  }
+}

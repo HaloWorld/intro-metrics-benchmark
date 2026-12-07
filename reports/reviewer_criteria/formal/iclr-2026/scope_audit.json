@@ -1,0 +1,171 @@
+{
+  "n": 16,
+  "counts": {
+    "covered": 10,
+    "omitted": 6
+  },
+  "rows": [
+    {
+      "blind_id": "8ca2b7822e2d35a4f647991b",
+      "slot": 1,
+      "reason_zh": "选句已交代 L2Seg 在大规模 CVRP 和 VRPTW 上使迭代求解器获得 2 至 7 倍加速，也保留了作者对加速一致性、适用求解器、比较基线，以及跨客户分布和问题规模泛化的主张。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "88d5e7707283a6a3acd11446",
+      "slot": 2,
+      "reason_zh": "选句保留了随机试验、间接观测和探索数千个候选效应的范围，但“能够解耦并识别处理效应”省略了一个影响检验的条件：当表示未完全解耦时，即使神经元只与真实效应轻微纠缠，也可能表现出显著响应。因此，验证这项主张还需检验方法能否区分真实效应与纠缠带来的显著响应。",
+      "missing_quote": "if the SAE is not perfectly disentangled (Elhage et al., 2022), any neuron minimally entangled\nwith the true effect may appear significantly treatment-responsive, which complicates interpretation.",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        3815,
+        4011
+      ]
+    },
+    {
+      "blind_id": "9b3a3737169520defbafffdc",
+      "slot": 1,
+      "reason_zh": "选句覆盖了从图像到视频的知识迁移和编辑效果，但漏掉了作者对输入输出的明确承诺。作者声称模型可处理任意分辨率、时长和序列位置的图像或视频输入输出。检验这一范围，需要考察这些条件变化时模型能否处理相应输入和输出；总体编辑质量和迁移结果不能单独回答这个问题。",
+      "missing_quote": "This design enables the model to process image and video inputs and outputs with arbitrary\nresolution, temporal duration, and sequential position, thereby providing enhanced flexibility.",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        3177,
+        3363
+      ]
+    },
+    {
+      "blind_id": "26afcf4f0a573d387d752340",
+      "slot": 2,
+      "reason_zh": "选句已交代 FSA 面向多种 GQA 分组设置，并区分了内核、端到端训练和推理预填充三个层面的加速。相对原版 NSA 的数字均区分最高值与平均值，相对全注意力的结果只作定性表述。原文对每组查询头数量的讨论解释了原版 NSA 的效率瓶颈，没有进一步限定 FSA 的加速主张。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "62190b5ace9c07581189f2f1",
+      "slot": 1,
+      "reason_zh": "选句交代了 RULE 应对的两层噪声：实体内的实体与属性错配，以及跨图的实体对或属性对错配。选句也覆盖了训练时的属性融合与跨图对齐，以及推理时更准确识别等价实体的主张。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "ffef4a87d503d884dcc7cd9f",
+      "slot": 2,
+      "reason_zh": "选句保留了理论分析的标准假设和逐样本裁剪条件。固定超参数时，两种方法的比较取决于批次噪声和隐私预算；按预算重新调参时，两者可达到相近的渐近表现。选句也明确了推广范围：对 DP-Adam 和测试损失的结论属于定性经验结果。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "827ca9e997499f6ed29ff9af",
+      "slot": 1,
+      "reason_zh": "选句已说明，作者用累积损失衡量学习可塑性，给出的风险界不依赖具体算法，适用于有界或次高斯损失下的离线和在线持续学习。实证结论的范围也已交代：若干视觉任务上的界非空泛，线性回归任务上的 oracle 界较紧。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "5761ad2e172d0cc70a902990",
+      "slot": 2,
+      "reason_zh": "选句已保留核心条件：两个极限 Transformer 在所有长度不超过 N 的输入上一致，才能据此推出它们在任意长度输入上近似一致。有限精度单层模型的最坏误差与分布平均误差、无限精度双层模型的定量界，以及各自依赖的参数均已列明。引言中的短序列模拟论证解释了这些界如何得出。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "564a78b9ac72016224b5a9d7",
+      "slot": 1,
+      "reason_zh": "选句保留了预测的前提和转折条件：在给定训练数据量下，随着上下文变长，模型先接近贝叶斯模型，损失下降；超过最优上下文长度后，两者差距扩大，验证损失上升。图 1 的线性关系也明确限于所测模型、数据子集和特定子空间。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "b1e33b3d548a8503e7419f5a",
+      "slot": 2,
+      "reason_zh": "选句保留了“任意基于动量的优化器”这一理论主张，并明确实际构造的是 Adam 和 Muon 两种变体。节省内存同时保留优化动态、在不同秩下仍具鲁棒性，以及在预训练和微调中跨模型规模与应用场景取得相对基线的性能和秩效率优势，也都已覆盖。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "27cca7e2fc5300b9217051ff",
+      "slot": 1,
+      "reason_zh": "选句已覆盖“首次同时满足三项条件”的主张：同一模型仅凭少量标注示例适应新任务，无需后训练，可跨图域对齐，并可在没有原始数据时处理任意预编码图。结果选句也交代了少样本节点任务、对全新图域的泛化，以及向边级任务的迁移。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "cd6d359e5c331a05df897f3b",
+      "slot": 2,
+      "reason_zh": "选句保留了模型、基准、缓存占比和性能数字，但漏掉了长输出生成这一适用条件。每个输出 token 的耗时说明了测量指标，却没有交代输出长度。检验这项主张需要在长输出解码中考察压缩后的准确率和效率，仅有短输出结果不足以验证它。",
+      "missing_quote": "Since the decode stage is\nmemory-bound (Recasens et al., 2025), the KV cache becomes the central bottleneck for long-output\ncontext generation.",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        1098,
+        1241
+      ]
+    },
+    {
+      "blind_id": "2194fd5176abcf3b91a2ca71",
+      "slot": 1,
+      "reason_zh": "选句已交代两项结果的范围：RFTT 在多个数学基准上显著优于当时的先进方法，且推理时增加搜索 rollout 次数，性能继续提升。引言提到 7B、8B 模型时讨论的是训练难点，没有把这两种规模列为结果成立的条件。",
+      "missing_quote": "",
+      "verdict": "covered",
+      "effective_verdict": "covered",
+      "missing_span": null
+    },
+    {
+      "blind_id": "716c36b9c1c28c0fb2211058",
+      "slot": 2,
+      "reason_zh": "选句说明 Fed-PLoRA 能适应资源不同的客户端，但漏掉了作者对可构造秩的明确承诺。支持若干种不同的秩就足以展示异构适配；要支持原文的“任意所需秩”，还需说明模块构造为何适用于任一所需秩。这项承诺只涉及构造能力，性能比较的范围仍是文中考察的资源和数据设置。",
+      "missing_quote": "PLoRA constructs\nmodules of any desired rank by combining multiple parallel one-rank matrices.",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        3773,
+        3867
+      ]
+    },
+    {
+      "blind_id": "a2e62230d180043dbe387551",
+      "slot": 1,
+      "reason_zh": "选句写明了 MrRoPE-Pro 在两个基准上相对 YaRN 的表现，也写明它在 Infinite-Bench 上接近或有时超过专门微调的模型。图 1 还主张它在多种任务上优于其他最先进方法。要检验这项主张，需要在多种任务上与相应的先进方法比较；仅证明相对 YaRN 的优势不足以覆盖这一范围。",
+      "missing_quote": "which outperforms other SoTA methods\nacross various tasks.",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        3568,
+        3626
+      ]
+    },
+    {
+      "blind_id": "ef2f670a902aba204471d6e8",
+      "slot": 2,
+      "reason_zh": "选句说明了批大小对优化动态影响更大、邻居采样数对泛化影响更大，却漏掉了优化分析明确涵盖不规则图和使用非线性激活函数的 GNN。检验该主张时，需要核对优化定理在这些条件下是否仍然成立。选句列出的数据集和模型数量没有交代这一定理范围。",
+      "missing_quote": "extending the settings to irregular graphs and GNNs with non-linear activations",
+      "verdict": "omitted",
+      "effective_verdict": "omitted",
+      "missing_span": [
+        5252,
+        5331
+      ]
+    }
+  ]
+}

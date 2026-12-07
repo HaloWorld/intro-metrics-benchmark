@@ -1,6 +1,7 @@
 """Render the Chinese comparison report solely from verified local result archives."""
 
 import argparse
+from collections import Counter
 import json
 from statistics import fmean
 from files import read_rows, write_bytes
@@ -38,7 +39,7 @@ def verdict(d):
     if d["ci"][1] < 0:
         return "结构化评分在这批论文上落后于黑盒直读。"
     return (
-        "这批论文还分不出哪一种读法更准。没有预设可容忍的差距，也无法据此认定两者等效。"
+        "这次没有证明结构化评分能追平或超过黑盒。差值区间跨过零，实验也没有预设可接受的落后幅度。"
     )
 
 
@@ -71,7 +72,7 @@ def compare_report(edition):
     if three.get("scores"):
         h = three["differences"]["human-structured"]
         out += [
-            f"三条线共同有效 {three['n']} 篇，人类早期分排对率为 {pct(three['scores']['human']['value'])}。人类比结构化高 {pp(h['value'])} 个百分点（95% 区间 {interval(h['ci'], pp)}）。人类看过全文，评审意见也参与了最终决定。",
+            f"三条线共同有效 {three['n']} 篇，人类早期分排对率为 {pct(three['scores']['human']['value'])}。人类减结构化为 {pp(h['value'])} 个百分点（95% 区间 {interval(h['ci'], pp)}）。人类看过全文，评审意见也参与了最终决定。",
             "",
         ]
     out += [
@@ -96,7 +97,7 @@ def compare_report(edition):
             "",
             f"原全届的人类早期锚点是 {f['n']:,} 篇、{pct(f['value'])}（{interval(f['ci'])}）。旧黑盒的 66.6% 来自原扩样的 262 篇有效稿。正文里的配对差值只使用两种读法共同有效的论文。",
             "",
-            "为复现旧黑盒，本轮逐字重用了原扩样的匿名引言。266 份原稿中有 92 份来自 2025 年 11 月 17 日存档，174 份来自 12 月 16 日或 24 日存档。它们都在最终决定前留下，但与 11 月 12 日附件索引不同，无法证明是 9 月送审的首版。个案中的“引言已有”描述模型实际收到的版本。早期审稿人可能看到了更早的版本。",
+            "为复现旧黑盒，本轮逐字重用了原扩样的匿名引言。266 份原稿中有 92 份来自 2025 年 11 月 17 日存档，174 份来自 12 月 16 日或 24 日存档。它们都在最终决定前留下，但与 11 月 12 日附件索引不同，无法证明是 9 月送审的首版。个案中的“引言已有”指模型实际收到的版本。讨论于 11 月 11 日开放，个案评语取自 11 月 12 日快照，早期数值评分沿用已核验的 11 月 13 日快照。早期审稿人可能看到了更早的稿子，部分早期评论也可能已受到首日讨论影响。[数值评分来路](../../../peer_tier_benchmark/early_provenance.json) · [评语快照](../external-sources.md)",
         ]
     out += [
         "",
@@ -178,8 +179,6 @@ def compare_report(edition):
             )
         if (base / "case_notes.json").exists():
             notes = read(base / "case_notes.json")
-            from collections import Counter
-
             counts = Counter(r["visibility"] for r in notes)
             out += [
                 "",
@@ -187,16 +186,16 @@ def compare_report(edition):
                 "",
                 f"按登记规则选出 {len(notes)} 个高分歧个案。"
                 + "、".join(f"{k} {v} 篇" for k, v in counts.items())
-                + "。这些是有意选出的代表，不能把个案比例当成整段差距的占比。",
+                + "。下文的“占优”按这篇论文与其他档论文配对时的排对率判断。三种原始分数的满分不同。六个案例经过刻意选择，不能据此推算每种原因解释了多少个百分点。",
             ]
             for n, sel in zip(notes, x["case_selection"], strict=True):
                 a, b = sel["direction"].split("-")
                 paper = next(r for r in common if r["id"] == n["id"])
                 out += [
                     "",
-                    f"### {n['id']}（{TIERS[sel['grade']]}，{NAMES[a]}相对{NAMES[b]}占优）",
+                    f"### {n['name']}（{TIERS[sel['grade']]}，{NAMES[a]}相对{NAMES[b]}占优）",
                     "",
-                    f"结构化 {paper['structured']:g}/16，黑盒 {paper['direct']:g}/100，人类早期均分 {paper['human']:.2f}。四项依次为 "
+                    f"论文 `{n['id']}`。结构化 {paper['structured']:g}/16，黑盒 {paper['direct']:g}/100，人类早期均分 {paper['human']:.2f}。四项依次为 "
                     + "、".join(f"{v:g}" for v in paper["structured_check"]["levels"])
                     + "。",
                     "",
@@ -234,7 +233,11 @@ def compare_report(edition):
 def summary():
     past = {e: read(folder(e) / "results.json") for e in ("iclr-2026", "neurips-2021")}
     iclr = past["iclr-2026"]
-    d = iclr["panels"]["models"]["differences"]["structured-direct"]
+    main = iclr["panels"]["models"]
+    d = main["differences"]["structured-direct"]
+    h = iclr["panels"]["all_three"]["differences"]["human-structured"]
+    pair = read(folder("iclr-2026") / "pair_diagnosis.json")
+    scope = read(folder("iclr-2026") / "scope_audit.json")
     stamp = read(folder("iclr-2027") / "timestamp.json")
     pack = read(folder("iclr-2027") / "sealed-package.json")
     pred = read_rows(folder("iclr-2027") / "predictions.jsonl.gz")
@@ -242,36 +245,51 @@ def summary():
     out = [
         "# 四项匿名引言量表正式盲测",
         "",
-        verdict(d)
-        + f"主对决的实际差值是 {pp(d['value'])} 个百分点，95% 区间 {interval(d['ci'], pp)}。",
+        f"ICLR 2026 同批 {main['n']} 篇，四项量表排对 {pct(main['scores']['structured']['value'])}，黑盒直读排对 {pct(main['scores']['direct']['value'])}。差值是 {pp(d['value'])} 个百分点，95% 区间 {interval(d['ci'], pp)}。{verdict(d)}",
         "",
         "| 同一批共同有效论文 | 篇数 | 结构化 | 黑盒 | 人类早期 | 结构化减黑盒与 95% 区间（百分点） |",
         "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
-    for e, t in (("iclr-2026", "ICLR 2026"), ("neurips-2021", "NeurIPS 2021")):
-        p = past[e]["panels"]["all_three"]
+    for e, key, t in (
+        ("iclr-2026", "models", "ICLR 2026 主对决（同批也有人类分）"),
+        ("neurips-2021", "models", "NeurIPS 2021 两种引言读法"),
+        ("neurips-2021", "all_three", "NeurIPS 2021 三条线同篇"),
+    ):
+        p = past[e]["panels"][key]
         if p.get("scores"):
             dd = p["differences"]["structured-direct"]
+            human = p["scores"].get("human")
+            if e == "iclr-2026" and main["n"] == iclr["panels"]["all_three"]["n"]:
+                human = iclr["panels"]["all_three"]["scores"].get("human")
+            hv = pct(human["value"]) if human else "—"
             out.append(
-                f"| {t} | {p['n']} | {pct(p['scores']['structured']['value'])} | {pct(p['scores']['direct']['value'])} | {pct(p['scores']['human']['value'])} | {pp(dd['value'])}（{interval(dd['ci'], pp)}） |"
+                f"| {t} | {p['n']} | {pct(p['scores']['structured']['value'])} | {pct(p['scores']['direct']['value'])} | {hv} | {pp(dd['value'])}（{interval(dd['ci'], pp)}） |"
             )
         else:
             out.append(f"| {t} | {p['n']} | — | — | — | 共同样本缺档 |")
     out += [
         "",
-        "主对决使用两模型共同有效的样本；上表为三线共同有效。人类全届 83.6% 和旧黑盒 66.6% 都有自己的分母。论文的早期人类评分也参与了最终决定。",
+        f"ICLR 2026 原黑盒的 66.6% 来自 262 篇，人类的全届锚点 83.6% 来自 5,351 篇。改在相同 252 篇上比较，人类领先结构化 {100 * h['value']:.1f} 个百分点（95% 区间 {interval(h['ci'], pp)}）。人类看过全文，他们的评语也参与了最终决定。",
         "",
-        "## 其他两届",
+        "## 哪些判断可以改进",
+        "",
+        f"ICLR 2026 有 {sum(r['pairs'] for r in pair.values()):,} 对 Oral 与 Poster。换成四项量表后，{pair['improved']['pairs']:,} 对排得更好、{pair['worsened']['pairs']:,} 对排得更差。变差的对子里，②机制平均把 Oral 评得比 Poster 低 {abs(pair['worsened']['mean_dimension_difference']['mechanism']):.2f} 分，四项中落差最大。③的独立抽查另发现，{scope['n']} 篇中有 {scope['counts']['omitted']} 篇漏圈了限定主张范围的原句。抽查在评分结束后进行，所有原分照录。",
+        "",
+        "六个预先约定选法的分歧案例说明了两类差距。语音评测论文的引言已给出与听众评判的一致程度，结构化读者也读到了，却在机制项只给 1 分。FEM 论文的引言交代了算法复杂度，要知道实际运行慢多少，须看正文的延迟表。六个个案中，三篇在引言已有关键线索，两篇需要后文，一篇兼有两者。这些例子不足以把整段差距按比例切开。[逐篇原句、早期评语及正文出处](iclr-2026/report.md)",
+        "",
+        "建议保留四项作为可核查的逐篇诊断，黑盒继续作对照。下一轮可在新的历史研发稿上检验，能否给评测、资源型工作提供与方法论文同样清楚的贡献判据，并更稳定地圈出主张的适用范围。改动后的分档能力需要用新的留出样本验证。",
+        "",
+        "## NeurIPS 2026 与 ICLR 2027",
         "",
         "NeurIPS 2026 已离线复核 7,895 篇官方分档，113 篇 Oral、291 篇 Spotlight、7,491 篇 Poster。原始匿名投稿和早期分数的版本尚不能核实。TMLR 在讨论后才收正式推荐。[跨会数据来源与取舍](external-sources.md)",
         "",
-        f"ICLR 2027 在 42,344 篇有转录的投稿中事先抽出 2,048 个位置，前 128 个位置有 117 份引言可读。结构化有效 {pack['statuses']['structured']} 篇，黑盒有效 {pack['statuses']['direct']} 篇，两者同篇有效 {common} 篇。独立签发时间为 {stamp['signed_at']}，整包摘要为 `{stamp['sha256']}`。官方计划 12 月 16 日通知作者，收到发起人通知后再核对已公开的标签。[事前名单与原稿指纹](iclr-2027/input-qa.md) · [第三方时间戳](iclr-2027/timestamp.json)",
+        f"ICLR 2027 在 42,344 篇有转录的投稿中事先抽出 2,048 个位置，前 128 个位置有 117 份引言可读。结构化有效 {pack['statuses']['structured']} 篇，黑盒有效 {pack['statuses']['direct']} 篇，两者同篇有效 {common} 篇。独立签发时间为 {stamp['signed_at']}，时间戳服务只收到整包摘要 `{stamp['sha256']}`。官方计划 12 月 16 日通知作者，收到发起人通知后再核对已公开的标签。[官方日程](https://iclr.cc/Conferences/2027/AuthorGuidelines) · [事前名单与原稿指纹](iclr-2027/input-qa.md) · [第三方时间戳](iclr-2027/timestamp.json)",
         "",
         "## 怎样看这些数",
         "",
         "每次比较同一届的两篇异档论文，排对记 1，平局记半。NeurIPS 2021 先分别比较 Oral、Spotlight 和 Poster 的每个档对，再取平均。若旧论文被读者认出或引文核对失败，该读法记缺测。各届报告同时给出全部取稿位置的保守界限。",
         "",
-        "ICLR 2026 使用与黑盒逐字相同的匿名存档稿，不能证明是最初送审的版本。人类评语来自讨论开放次日。ICLR 2027 的论文归档早于公开评语，读者从未接收评语或决定；公开预印本是否进入过模型训练无法逐篇核实。",
+        f"ICLR 2026 登记 316 个位置、取到 266 份相同的匿名引言，其中两种读法共同有效 252 篇。把缺稿或缺分涉及的每一对分别按全错和全对计，结构化全样本的排对率界限是 {interval(main['scores']['structured']['missing_bounds'])}。两位读者看到的文本相同，但无法核实每份都是最初送审的版本。NeurIPS 2021 两种读法分别有 30 和 23 篇自报认出，旧稿的识别和缺测会影响推广。ICLR 2027 的论文归档早于公开评语，盲读输入仅含匿名引言。公开预印本是否进入过模型训练无法逐篇核实。",
         "",
         "[ICLR 2026 配对结果、逐篇案例和③抽查](iclr-2026/report.md) · [NeurIPS 2021 三档结果](neurips-2021/report.md) · [原始登记](protocol.md) · [复算命令](reproduce.md)",
     ]

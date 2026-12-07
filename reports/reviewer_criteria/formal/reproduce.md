@@ -1,10 +1,10 @@
 # 从逐篇原答复算
 
-仓库根目录使用 Python 3.12、NumPy 2.5.5、SciPy 1.18.1 和 jsonschema 4.26.0。新环境可用 `uv run --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 python` 替换命令中的 `.venv/bin/python`。源数据重建另加 `--with pyarrow==26.0.1`，逐案原 PDF 核验另加 `--with pymupdf==2.2`。本报告的读者设置、唯一候选、原稿顺序和统计口径在首次调用前登记。本地提交 `aebc017` 固定读者与回顾性名单。[登记原文](protocol.md) · [逐文件指纹](freeze.json) · [第三轮量表原文](../historical_pilot3/rubric.md)
+仓库根目录使用 Python 3.12、NumPy 2.5.5、SciPy 1.18.1 和 jsonschema 4.26.0。新环境可用 `uv run --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with jsonschema==4.26.0 python` 替换命令中的 `.venv/bin/python`。源数据重建另加 `--with pyarrow==26.0.1`，逐案原 PDF 核验另加 `--with pymupdf==2.2`。本报告的读者设置、唯一候选、原稿顺序和统计口径在首次调用前登记。本地提交 `aebc017` 固定读者与回顾性名单。[登记原文](protocol.md) · [逐文件指纹](freeze.json) · [第三轮量表原文](../historical_pilot3/rubric.md)
 
 ## 离线复算
 
-要一次核验完整交付，运行 `.venv/bin/python scripts/reviewer_criteria/verify_formal_offline.py` 会复制 Git 跟踪的材料到临时目录，关闭 Python 外网，删除派生结果再重算，并与交付的文件逐字节核对。
+要一次核验完整交付，运行 `.venv/bin/python scripts/reviewer_criteria/verify_formal_offline.py`。本次已在只含 Git 跟踪材料的临时目录关闭 Python 外网、删除派生结果后重算，15 个文件逐字节一致。签时回执的离线核验需要 PATH 中的 `openssl` 和系统信任的 CA 证书包。
 
 以下命令对照已归档的原始答卷逐篇定位引文，再从全部登记位置重建统计。同一届的差值使用完全相同的论文。多档时每个高低档组合占相同权重。
 
@@ -60,7 +60,7 @@ ICLR 2026 重用旧实验从匿名 PDF 切出的原样引言，多种版本的�
 .venv/bin/python scripts/reviewer_criteria/formal_audit.py --run
 ```
 
-2027 两条线完成后登记全部 128 个位置，弃权也保留。`seal2027.py issue` 只将整包 SHA-256 作为 RFC 3161 消息摘要送至时间戳服务。仓库保存可重建封包的逐文件清单、二进制签名回执和签发时间，签发使用 DigiCert 公布的 RFC 3161 入口，核验使用操作系统信任的 CA。请求正文为 59 字节，含算法、32 字节摘要及协议字段。[签时服务说明](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server)任何人都可在本地重建相同的包并核验摘要。
+2027 两条线完成后登记全部 128 个位置，弃权也保留。`seal2027.py issue` 只将整包 SHA-256 作为 RFC 3161 消息摘要送至时间戳服务。仓库保存可重建封包的逐文件清单、二进制签名回执和签发时间，核验使用操作系统信任的 CA。请求正文为 59 字节，含算法、32 字节摘要及协议字段。任何人都可在本地重建相同的包并核验摘要。[DigiCert 签时服务说明](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server)
 
 ```sh
 .venv/bin/python scripts/reviewer_criteria/seal2027.py tar --output /tmp/intro-2027-predictions.tar
