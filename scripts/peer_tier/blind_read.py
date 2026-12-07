@@ -32,19 +32,20 @@ def normalized(s):
     return re.sub(r"\s+"," ",s.replace("\u00ad","").replace("’","'").replace("‘","'")).strip().casefold()
 
 
-def packet(text):
-    return PROMPT+"\n\n"+(OUT/"historical_rubric.txt").read_text().strip()+"\n\n<anonymous_introduction>\n"+text+"\n</anonymous_introduction>"
+def packet(text,repair=False):
+    hint=" For the verbatim grounding fragment, prefer 6–12 words inside a single uninterrupted sentence." if repair else ""
+    return PROMPT+hint+"\n\n"+(OUT/"historical_rubric.txt").read_text().strip()+"\n\n<anonymous_introduction>\n"+text+"\n</anonymous_introduction>"
 
 
-def prepare():
+def prepare(repair=False):
     if not (OUT/"historical_rubric.txt").is_file():raise ValueError("rubric missing")
-    client.LOCAL=WORK/"blind"
+    client.LOCAL=(WORK/"repair" if repair else WORK)/"blind"
     client.LOCAL.mkdir(parents=True,exist_ok=True)
     pacing.install(client,client.LOCAL)
 
 
-def call(k,text):
-    prompt=packet(text)
+def call(k,text,repair=False):
+    prompt=packet(text,repair)
     x=client.send_prompt(k,SCORE_NAME,MODEL,prompt,SCHEMA)
     z=read(client.LOCAL/"calls"/k/(SCORE_NAME+".json"))
     quote=x["quote"]
@@ -58,30 +59,35 @@ def call(k,text):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase",choices=["smoke","pilot","main"])
-    args=parser.parse_args();prepare()
-    if args.phase=="smoke":
+    parser.add_argument("phase",choices=["smoke","pilot","main","repair_smoke","repair_pilot","repair_main"])
+    args=parser.parse_args();repair=args.phase.startswith("repair_");prepare(repair)
+    if args.phase.endswith("smoke"):
         text=(ROOT/"data/benchmark/dev/A01-2023.txt").read_text()
-        rec=call("smoke",text)
-        write(WORK/"smoke.json",rec)
+        rec=call("smoke",text,repair)
+        write((WORK/"repair" if repair else WORK)/"smoke.json",rec)
         print("non-evaluation transport & quotation",rec["grounded"],flush=True)
         return
     manifest=read(OUT/(args.phase+"_sources.json"))
     ids=[k for tier in manifest["selected"].values() for k in tier]
+    if args.phase=="repair_main" and not read(OUT/"repair_pilot_readings.json")["technical_pass"]:
+        raise ValueError("independent repair pilot did not pass")
     if args.phase=="main":
-        pilot=read(OUT/"pilot_readings.json");old={p["id"] for p in pilot["rows"]}
+        pilot=read(OUT/"pilot_readings.json")
+        old={k for tier in read(OUT/"pilot_sources.json")["selected"].values() for k in tier}
         if not pilot["technical_pass"]:raise ValueError("pilot did not pass technical audit")
         ids=[k for k in ids if k not in old]
     ids.sort(key=lambda k:hashlib.sha256(("blind-queue-v1"+k).encode()).digest())
     meta={r["id"]:r for r in manifest["attempts"] if r["status"]=="ok"}
     def run(k):
-        text=(WORK/"originals/intro"/(k+".txt")).read_text()
+        text=(WORK/("repair/intro" if repair else "originals/intro")/(k+".txt")).read_text()
         if hashlib.sha256(text.encode()).hexdigest()!=meta[k]["text_sha256"]:raise ValueError("changed blind input")
-        return call(k,text)
-    rows=[];errors={}
+        return call(k,text,repair)
+    audit=read(OUT/(args.phase+"_input_audit.json"))
+    if {a["id"] for a in audit["checks"]}!=set(ids):raise ValueError("missing input audit")
+    rows=[];errors={k:"quarantined in input audit" for k in audit["excluded"]}
     # The four-slot provider pacing and transient retry policy are shared with the last audit.
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs={pool.submit(run,k):k for k in ids}
+        jobs={pool.submit(run,k):k for k in ids if k not in errors}
         for task in as_completed(jobs):
             k=jobs[task]
             try:rows.append(task.result())
@@ -91,6 +97,7 @@ def main():
     valid={r["id"] for r in rows if r["valid"]}
     counts={g:[len(valid&set(keys)&set(ids)),len(set(keys)&set(ids))] for g,keys in manifest["selected"].items()}
     passing=bool(ids) and len(valid)/len(ids)>=.95 and all(ok>0 for ok,n in counts.values())
+    if args.phase=="repair_pilot":passing=passing and len(ids)==40
     write(OUT/(args.phase+"_readings.json"),dict(rows=rows,errors=errors,eligible=len(ids),valid=len(valid),
           by_grade=counts,technical_pass=passing,coverage_route=dict(Counter(meta[k]["evidence_route"] for k in ids))))
 
