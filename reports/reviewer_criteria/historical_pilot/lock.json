@@ -1,0 +1,146 @@
+{
+  "scope": "ICLR 2023 pre-existing development set only; excludes all papers used in current historical review coding or anchored examples",
+  "selection_salt": "review-criteria-diagnostic-v1|",
+  "eligible_before_input_qa": 39,
+  "primary": 24,
+  "reserve_max": 6,
+  "reserve_rule": "Only if primary has fewer than 20 valid papers, read the next reserve until 20 valid or 30 attempted. No replacement based on any score.",
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "reader_version": "codex-cli 0.172.0",
+  "inputs_sha256": "1768a89fd566f30befa3b4e63fc4c8a8568e0ec2ee606ee69fe8297ad1d70676",
+  "rubric_sha256": "1b828885099638d557d70145c657dcd618ed50a2170fffc4bc0912546b35798d",
+  "instruction_sha256": "76f95d4297b8d2cf4e0cbedb94fbcf90cff7f2bbc71060fc1a83e26d69beecf8",
+  "schema_sha256": "87ecac9277c28d41c313d66e412e27d161ecf388648ee3528939c0005ec01313",
+  "dimensions": [
+    "advance",
+    "mechanism",
+    "support",
+    "leverage"
+  ],
+  "total": "sum; range 0-12",
+  "ties": "all unordered pairs of distinct usable papers; identical total divided by all pairs",
+  "case_selection": "First valid paper in fixed order at each observed leverage level; fill to four using least represented levels, then fixed order. Never select on prose style or paper outcome.",
+  "attempts": [
+    [
+      "Ai8Hw3AXqks",
+      "primary"
+    ],
+    [
+      "IloMJ5rqfnt",
+      "primary"
+    ],
+    [
+      "_CDixzkzeyb",
+      "primary"
+    ],
+    [
+      "lJdOlWg8td",
+      "primary"
+    ],
+    [
+      "_-FN9mJsgg",
+      "primary"
+    ],
+    [
+      "LV_MeMS38Q9",
+      "primary"
+    ],
+    [
+      "T-qVtA3pAxG",
+      "primary"
+    ],
+    [
+      "B73niNjbPs",
+      "primary"
+    ],
+    [
+      "rmoMvptXK7M",
+      "primary"
+    ],
+    [
+      "iV9Cs8s8keU",
+      "primary"
+    ],
+    [
+      "2b2s9vd7wYv",
+      "primary"
+    ],
+    [
+      "7L2mgi0TNEP",
+      "primary"
+    ],
+    [
+      "yYEb8v65X8",
+      "primary"
+    ],
+    [
+      "CZmHHj9MgkP",
+      "primary"
+    ],
+    [
+      "dLAYGdKTi2",
+      "primary"
+    ],
+    [
+      "FeWvD0L_a4",
+      "primary"
+    ],
+    [
+      "QPtMRyk5rb",
+      "primary"
+    ],
+    [
+      "QVcDQJdFTG",
+      "primary"
+    ],
+    [
+      "S-h1oFv-mq",
+      "primary"
+    ],
+    [
+      "zKvm1ETDOq",
+      "primary"
+    ],
+    [
+      "Nc1ZkRW8Vde",
+      "primary"
+    ],
+    [
+      "9piH3Hg8QEf",
+      "primary"
+    ],
+    [
+      "sP1fo2K9DFG",
+      "primary"
+    ],
+    [
+      "JL7Va5Vy15J",
+      "primary"
+    ],
+    [
+      "ATLEl_izD87",
+      "reserve"
+    ],
+    [
+      "B_pCIsX8KL_",
+      "reserve"
+    ],
+    [
+      "zt53IDUR1U",
+      "reserve"
+    ],
+    [
+      "aKcS3xojnwY",
+      "reserve"
+    ],
+    [
+      "ZTMuZ68B1g",
+      "reserve"
+    ],
+    [
+      "SXZr8aDKia",
+      "reserve"
+    ]
+  ]
+}
