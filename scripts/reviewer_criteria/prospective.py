@@ -60,19 +60,94 @@ def select_rows(file, selected, columns):
 
 def heading(line):
     a = line.strip()
-    return 2 < len(a) <= 155 and len(re.findall(r"[A-Za-z]", a)) >= 4 and a.isupper()
+    if not 2 < len(a) <= 155 or len(re.findall(r"[A-Za-z]", a)) < 4:
+        return False
+    canonical = norm(a) in STARTS | {
+        "relatedwork",
+        "relatedworks",
+        "background",
+        "preliminaries",
+        "method",
+        "methods",
+        "methodology",
+        "experiments",
+        "results",
+        "problemformulation",
+        "problemsetup",
+    }
+    return (
+        a.isupper()
+        or canonical
+        or (a.istitle() and len(a.split()) <= 9 and not a.endswith((".", ",", "?")))
+    )
+
+
+def section_opening(lines, position, title):
+    # A chart rank "2 / GWPCA / 0.448" also resembles a numbered heading.
+    # Demand a heading shape and ensuing paragraph or numbered subsection.
+    known = {
+        "background",
+        "relatedwork",
+        "relatedworks",
+        "preliminary",
+        "preliminaries",
+        "methods",
+        "method",
+        "methodology",
+        "setup",
+        "motivation",
+        "overview",
+        "experiments",
+        "notation",
+        "framework",
+        "model",
+        "approach",
+    }
+    canonical = norm(title)
+    if "relatedwork" in canonical or canonical.startswith("preliminar"):
+        return True
+    if " " not in title.strip() and canonical not in known:
+        return False
+    for line in lines[position + 1 : position + 22]:
+        s = line.strip()
+        if (
+            not s
+            or re.fullmatch(r"\d{3,4}", s)
+            or "Under review as a conference paper" in s
+        ):
+            continue
+        if re.fullmatch(r"2(?:\.\d+)+", s):
+            return True
+        if heading(s):
+            continue
+        if re.match(r"[-+]?\d+(?:\.\d+)?(?:\s|$)", s) and len(s.split()) < 5:
+            return False
+        return len(re.findall(r"[a-zA-Z]{2,}", s)) >= 4
+    return False
 
 
 def numbered(lines, number, stop):
+    seen = set()
     for i, line in enumerate(lines[:stop]):
         s = line.strip()
-        if s == str(number) and i + 1 < len(lines):
-            title = lines[i + 1].strip()
-            if heading(title):
-                yield i + 1, title
+        if s == str(number):
+            j = i + 1
+            while j < min(i + 80, len(lines)) and (
+                not lines[j].strip()
+                or re.fullmatch(r"\d{3,4}", lines[j].strip())
+                or lines[j].strip().startswith("Under review as a conference paper at")
+            ):
+                j += 1
+            if j >= len(lines):
+                continue
+            pos, title = j, lines[j].strip()
         elif m := re.fullmatch(rf"{number}\.?\s+(.+)", s):
-            if heading(m[1]):
-                yield i, m[1]
+            pos, title = i, m[1]
+        else:
+            continue
+        if pos not in seen and heading(title):
+            seen.add(pos)
+            yield pos, title
 
 
 def section(raw, clean, key):
@@ -84,7 +159,9 @@ def section(raw, clean, key):
     start, first = starts[0]
     pre = " ".join(rr[:start])
     if not re.search(r"anonymous (?:authors?|submission)", pre, re.I) or not re.search(
-        r"under review.{0,60}ICLR 2027", pre, re.I
+        r"(?:under review.{0,60}ICLR 2027|paper under double[- ]blind review)",
+        pre,
+        re.I,
     ):
         raise ValueError("unverified original anonymous submission header")
     cb = [
@@ -98,9 +175,17 @@ def section(raw, clean, key):
     # Match a numbered section 2 in the raw PDF layer to the same printed heading in the cleaner layer.
     # A bare number in a plot or a page number cannot on its own establish a boundary.
     for end, title in numbered(rr, 2, min(start + 1900, len(rr))):
-        if end <= start:
+        if end <= start or not section_opening(rr, end, title):
             continue
-        if any(start < i < end for i, _ in numbered(rr, 3, end)):
+        if any(
+            start < i < end
+            and (
+                t.isupper()
+                or norm(t) in {"method", "results", "experiments", "background"}
+            )
+            and section_opening(rr, i, t)
+            for i, t in numbered(rr, 3, end)
+        ):
             break
         variants = [(title, 1)]
         if end + 1 < len(rr) and heading(rr[end + 1]):

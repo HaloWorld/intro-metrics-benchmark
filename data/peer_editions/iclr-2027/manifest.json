@@ -1,0 +1,76 @@
+{
+  "edition": "ICLR 2027",
+  "frame": "All unique IDs in the published October 2026 paper-only ICLR 2027 extraction",
+  "catalog_submissions": 42429,
+  "frame_rows": 42344,
+  "reserve": 2048,
+  "prediction_prefix": 128,
+  "selection": "ascending SHA-256(review-intro-v1|ICLR 2027|<OpenReview ID>); take positions before input QC",
+  "catalog_date": "2026-10-04",
+  "paper_snapshot_commit_time": "2026-10-16T00:28:18Z",
+  "planned_review_release": "2026-11-05",
+  "catalog_url": "https://huggingface.co/datasets/woog/open-text-detector-papers/blob/b9bfffba0c81927866a747d48c6c259fb42edd76/README.md",
+  "submission_schedule": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "sources": {
+    "iclr27.parquet": {
+      "url": "https://huggingface.co/datasets/woog/open-text-detector-papers/resolve/b9bfffba0c81927866a747d48c6c259fb42edd76/clean/iclr-2027.parquet",
+      "size": 1492695999,
+      "sha256": "badbcdf5340c3a48786cc44ab0fad9087b1fbfcca0ad27ffff99dbd305f94371"
+    },
+    "iclr27-direct.parquet": {
+      "url": "https://huggingface.co/datasets/woog/open-text-detector-papers/resolve/b9bfffba0c81927866a747d48c6c259fb42edd76/direct/iclr-2027.parquet",
+      "size": 1649758725,
+      "sha256": "107e3d9c701e000b191297380db8ffd2672dafa00835d6b36878cee29a667a05"
+    }
+  },
+  "raw_projection": [
+    "paper_id",
+    "openreview_id",
+    "pdf_sha256",
+    "text_sha256",
+    "text",
+    "year",
+    "conference",
+    "title"
+  ],
+  "clean_projection": [
+    "paper_id",
+    "openreview_id",
+    "pdf_sha256",
+    "text_sha256",
+    "text",
+    "year",
+    "conference",
+    "title",
+    "source_text_sha256",
+    "cleanup_version"
+  ],
+  "source_status": {
+    "ready": 1832,
+    "unverified matching numbered section 2": 125,
+    "unverified numbered introduction": 61,
+    "identity or decision marker": 7,
+    "unverified original anonymous submission header": 7,
+    "instruction-like text in manuscript": 9,
+    "clean introduction heading not uniquely located": 5,
+    "section length outside range": 2
+  },
+  "first_128_status": {
+    "ready": 117,
+    "unverified matching numbered section 2": 7,
+    "unverified numbered introduction": 4
+  },
+  "use": "Two matching text layers of the same anonymous submitted PDF; identification and boundaries checked on the raw layer. No decisions or reviews read.",
+  "counts": {
+    "roster.jsonl.gz": 2048,
+    "inputs.jsonl.gz": 1832,
+    "outcomes.jsonl.gz": 0,
+    "early_scores.jsonl.gz": 0
+  },
+  "sha256": {
+    "roster.jsonl.gz": "9dd1269bba150acdf9b556400448b0d717b2ee45776de8224113da72b71bf0c7",
+    "inputs.jsonl.gz": "d3c9e91f88875d8ec0aeeb5b52cde77f203aa84f0d4d235b4a3e9361550a60a5",
+    "outcomes.jsonl.gz": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+    "early_scores.jsonl.gz": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837"
+  }
+}
