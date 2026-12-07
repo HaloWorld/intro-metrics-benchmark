@@ -9,6 +9,7 @@
 ```sh
 .venv/bin/python scripts/reviewer_criteria/formal.py freeze
 .venv/bin/python scripts/reviewer_criteria/verify_editions.py
+.venv/bin/python scripts/reviewer_criteria/program_snapshot.py
 .venv/bin/python scripts/reviewer_criteria/evaluation.py iclr-2026
 .venv/bin/python scripts/reviewer_criteria/evaluation.py neurips-2021
 .venv/bin/python scripts/reviewer_criteria/formal_audit.py

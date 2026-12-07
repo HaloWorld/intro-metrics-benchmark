@@ -2,7 +2,8 @@
 
 import argparse
 import json
-from files import write_bytes
+from statistics import fmean
+from files import read_rows, write_bytes
 from formal import folder
 from pilot import DIMS
 
@@ -109,7 +110,24 @@ def compare_report(edition):
         out.append(
             f"| {TIERS[r['high']]} 与 {TIERS[r['low']]} | {r['observed_pairs']:,} / {r['all_pairs']:,} | {pct(r['scores']['structured']['value'])} | {pct(r['scores']['direct']['value'])} | {pp(t['value'])}（{interval(t['ci'], pp)}） |"
         )
+    common = [
+        r
+        for r in read_rows(base / "paper_results.jsonl.gz")
+        if r["status"] == "included"
+        and r["structured"] is not None
+        and r["direct"] is not None
+    ]
+    spreads = []
+    for name in ("structured", "direct"):
+        ties = fmean(
+            p["scores"][name]["ties"] / p["observed_pairs"] for p in comp["tier_pairs"]
+        )
+        spreads.append(
+            f"{NAMES[name]}分出了 {len({r[name] for r in common})} 个不同总分，异档平局率为 {pct(ties)}"
+        )
     out += [
+        "",
+        "。".join(spreads) + "。三档会议的平局率也对各档对等权平均。",
         "",
         "各档对等权，平局给半分。区间按论文在各档内配对重抽样 9,999 次。缺测界限给每个未知档对分别按全错、全对计算。在两模型同篇口径下，把缺测也计入后的差值界限为 "
         + interval(d["missing_bounds"], pp)
