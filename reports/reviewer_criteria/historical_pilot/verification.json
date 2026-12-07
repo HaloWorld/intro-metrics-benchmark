@@ -1,0 +1,16 @@
+{
+  "local_inputs": "only historical anonymous texts, pilot rule, preserved responses and four case notes",
+  "network": "Python socket operations denied in child processes",
+  "attempts": 24,
+  "unique_papers": 24,
+  "transport": {
+    "completed": 24
+  },
+  "retries": 0,
+  "outputs": {
+    "historical_pilot/papers.jsonl.gz": "31bc688368bf723fbd72a783543a4c10d90cbe59fb776777c941b96499bb0ffa",
+    "historical_pilot/results.json": "c6e5bf63d050b216fc5dd96125d0c892e43ce17e3027525bfbc52183fa58216b",
+    "historical_pilot/papers.md": "63eb2b64333e2897203e41ff785afc51137d85b632ad08bc9aaaac72d8af524d",
+    "pilot_report.md": "77f6dba1de9363997bbfa344b77d599d9f7e22a86590620563e429f82b62e577"
+  }
+}
