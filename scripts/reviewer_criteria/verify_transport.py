@@ -5,11 +5,76 @@ from collections import Counter
 from datetime import datetime
 import json
 import re
-from files import dump
+from files import LOCAL, dump, jsonl, read_rows
 from formal import EDITIONS, folder, inputs, line_names, records
 
 
-def audit(edition):
+def attempt_ledger(edition, capture=False):
+    path = folder(edition) / "reader_attempts.jsonl.gz"
+    prefix = "formal-half-v1-" + edition + "-"
+    pending = capture and not path.exists()
+    if pending:
+        raw = []
+        for name in sorted(
+            (LOCAL / "formal" / "attempts").glob("*/" + prefix + "*.json")
+        ):
+            a = json.loads(name.read_bytes())
+            raw.append(
+                {
+                    k: a.get(k)
+                    for k in (
+                        "paper",
+                        "call",
+                        "request_sha256",
+                        "started_utc",
+                        "status",
+                        "model",
+                        "effort",
+                        "client_item_types",
+                    )
+                }
+            )
+        if not raw:
+            raise ValueError("no local attempt receipts")
+        attempts = raw
+    else:
+        attempts = read_rows(path)
+    rows = inputs(edition)
+    expected = {}
+    for line in line_names(edition):
+        ans = records(edition, line, rows)
+        if len(rows) != len(ans):
+            raise ValueError("original readings are incomplete")
+        expected.update({(k, prefix + line): r["transport"] for k, r in ans.items()})
+    completed = Counter()
+    for a in attempts:
+        key = (a["paper"], a["call"])
+        tr = expected.get(key)
+        if (
+            tr is None
+            or a["request_sha256"] != tr["request_sha256"]
+            or a["model"] != tr["model"]
+            or a["effort"] != tr["effort"]
+        ):
+            raise ValueError("unregistered attempt or changed request")
+        if a["status"] == "completed":
+            if (
+                a["started_utc"] != tr["started_utc"]
+                or a["client_item_types"] != tr["client_item_types"]
+            ):
+                raise ValueError("different completed reading")
+            completed[key] += 1
+        elif a["status"] != "failed":
+            raise ValueError("unfinished attempt")
+    if completed != Counter({k: 1 for k in expected}):
+        raise ValueError("missing or multiple successful first readings")
+    if pending:
+        jsonl(path, attempts)
+    return dict(Counter(a["status"] for a in attempts))
+
+
+def audit(edition, capture=False):
+    stages = attempt_ledger(edition, capture)
     rows = inputs(edition)
     by = {r["blind_id"] for r in rows}
     out = {}
@@ -59,11 +124,13 @@ def audit(edition):
             raise ValueError(
                 "a prospective reading was started after the timestamp authority signed"
             )
-    dump(folder(edition) / "transport_audit.json", out)
+    dump(folder(edition) / "transport_audit.json", dict(readers=out, attempts=stages))
     print(edition, out)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("edition", choices=EDITIONS)
-    audit(p.parse_args().edition)
+    p.add_argument("--capture-attempts", action="store_true")
+    args = p.parse_args()
+    audit(args.edition, args.capture_attempts)

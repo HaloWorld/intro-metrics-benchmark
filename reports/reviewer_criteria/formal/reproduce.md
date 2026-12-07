@@ -4,6 +4,8 @@
 
 ## 离线复算
 
+要一次核验完整交付，运行 `.venv/bin/python scripts/reviewer_criteria/verify_formal_offline.py` 会复制 Git 跟踪的材料到临时目录，关闭 Python 外网，删除派生结果再重算，并与交付的文件逐字节核对。
+
 以下命令对照已归档的原始答卷逐篇定位引文，再从全部登记位置重建统计。同一届的差值使用完全相同的论文。多档时每个高低档组合占相同权重。
 
 ```sh

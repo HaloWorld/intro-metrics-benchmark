@@ -12,6 +12,7 @@ import tempfile
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from evaluation import forecasts
+from verify_transport import attempt_ledger
 from files import DATA, LOCAL, ROOT, checked, dump, file_hash, jsonl, write_bytes
 from formal import DEADLINE, FROZEN, OUT, folder
 
@@ -33,6 +34,7 @@ def package(dest):
         OUT / "freeze.json",
         BASE / "lock.json",
         BASE / "predictions.jsonl.gz",
+        BASE / "reader_attempts.jsonl.gz",
         BASE / "structured.jsonl.gz",
         BASE / "direct.jsonl.gz",
         ROOT / "scripts/reviewer_criteria/prospective.py",
@@ -133,6 +135,7 @@ def verify_receipt(fp, receipt, ca=None):
 
 
 def seal(issue=False):
+    attempt_ledger(EDITION, capture=issue)
     fp = manifest()["sha256"]
     receipt = BASE / CERTIFICATE
     if not receipt.exists():
