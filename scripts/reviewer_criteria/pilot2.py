@@ -186,8 +186,8 @@ def inputs():
     return rows
 
 
-def assess(row, ans):
-    validate(ans, SCORE_SCHEMA)
+def assess(row, ans, schema=SCORE_SCHEMA, item_fields=("quotes", "reason_zh", "level")):
+    validate(ans, schema)
     judgments = ans["judgments"]
     format_ok = (
         list(ans).index("reservations_zh") < list(ans).index("judgments")
@@ -195,7 +195,7 @@ def assess(row, ans):
         and all(
             ans["reservations_zh"][d].strip()
             and judgments[d]["reason_zh"].strip()
-            and list(judgments[d]) == ["quotes", "reason_zh", "level"]
+            and tuple(judgments[d]) == tuple(item_fields)
             for d in DIMS
         )
         and (
@@ -225,20 +225,25 @@ def assess(row, ans):
     )
 
 
-def records(stage, packets):
-    path = OUT / OUTPUTS[stage]
+def checked_records(path, packets, prompt_for, schema):
     rows = read_rows(path) if path.exists() else []
-    expected = {r["blind_id"]: digest(request(stage, r).encode()) for r in packets}
+    expected = {r["blind_id"]: digest(prompt_for(r).encode()) for r in packets}
     if len({r["blind_id"] for r in rows}) != len(rows) or any(
         r["blind_id"] not in expected or r["prompt_sha256"] != expected[r["blind_id"]]
         for r in rows
     ):
         raise ValueError("wrong reader output or request hash")
     for r in rows:
-        validate(r["response"], SCHEMAS[stage])
+        validate(r["response"], schema)
         if r["transport"]["model"] != MODEL or r["transport"]["effort"] != "high":
             raise ValueError("wrong reader settings")
     return {r["blind_id"]: r for r in rows}
+
+
+def records(stage, packets):
+    return checked_records(
+        OUT / OUTPUTS[stage], packets, lambda r: request(stage, r), SCHEMAS[stage]
+    )
 
 
 def eligible(rows, readings):
@@ -251,7 +256,10 @@ def eligible(rows, readings):
 
 
 def evidence_packets(rows, readings):
-    valid = eligible(rows, readings)
+    return group_quotations(eligible(rows, readings))
+
+
+def group_quotations(valid):
     packets = []
     for d in DIMS:
         for start in range(0, len(valid), 4):
@@ -284,13 +292,6 @@ def check_verdicts(packet, response):
 
 
 def run(stage):
-    import subprocess
-
-    if (
-        subprocess.check_output(["codex", "--version"], text=True).strip()
-        != "codex-cli 0.172.0"
-    ):
-        raise ValueError("reader client version changed")
     rows = inputs()
     if stage == "evidence":
         readings = records("score", rows)
@@ -302,6 +303,36 @@ def run(stage):
     else:
         packets = rows
     finished = records(stage, packets)
+    run_packets(
+        packets,
+        finished,
+        name=NAMES[stage],
+        prompt_for=lambda r: request(stage, r),
+        schema=SCHEMAS[stage],
+        cache_dir=LOCAL / "historical-pilot2",
+        output=OUT / OUTPUTS[stage],
+        check_response=check_verdicts if stage == "evidence" else None,
+    )
+
+
+def run_packets(
+    packets,
+    finished,
+    *,
+    name,
+    prompt_for,
+    schema,
+    cache_dir,
+    output,
+    check_response=None,
+):
+    import subprocess
+
+    if (
+        subprocess.check_output(["codex", "--version"], text=True).strip()
+        != "codex-cli 0.172.0"
+    ):
+        raise ValueError("reader client version changed")
     remaining = [r for r in packets if r["blind_id"] not in finished]
     if not remaining:
         return
@@ -311,17 +342,16 @@ def run(stage):
     sys.path.insert(0, str(ROOT / "scripts/metric_diagnosis"))
     import pacing
 
-    client.LOCAL = LOCAL / "historical-pilot2"
+    client.LOCAL = cache_dir
     client.LOCAL.mkdir(parents=True, exist_ok=True)
     pacing.install(client, client.LOCAL)
 
     def one(row):
         key = row["blind_id"]
-        prompt = request(stage, row)
-        name = NAMES[stage]
-        result = client.send_prompt(key, name, MODEL, prompt, SCHEMAS[stage])
-        if stage == "evidence":
-            check_verdicts(row, result)
+        prompt = prompt_for(row)
+        result = client.send_prompt(key, name, MODEL, prompt, schema)
+        if check_response:
+            check_response(row, result)
         meta = json.loads(
             (client.LOCAL / "calls" / key / (name + ".json")).read_bytes()
         )
@@ -345,10 +375,10 @@ def run(stage):
     def save(value):
         finished[value["blind_id"]] = value
         jsonl(
-            OUT / OUTPUTS[stage],
+            output,
             [finished[r["blind_id"]] for r in packets if r["blind_id"] in finished],
         )
-        print(stage, len(finished), "/", len(packets), flush=True)
+        print(name, len(finished), "/", len(packets), flush=True)
 
     # Start a single real request to catch a transport problem before fanning out.
     save(one(remaining[0]))

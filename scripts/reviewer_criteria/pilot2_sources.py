@@ -158,8 +158,7 @@ def section(raw, row, titles):
     )
 
 
-def draw():
-    rows = read_rows(OUT / "frame.jsonl.gz")
+def draw_from_frame(rows, out, per_stratum, salt, blind_prefix=None):
     # Only title metadata for old 2023 benchmark exclusions. No manuscript, score or review.
     titles = {
         norm(r["title"])
@@ -182,8 +181,10 @@ def draw():
                 attempts.append([row["id"], str(exc)])
                 continue
             attempts.append([row["id"], "included"])
+            if blind_prefix:
+                paper["blind_id"] = digest((blind_prefix + row["id"]).encode())[:24]
             chosen.append(paper)
-            if len(chosen) == 10:
+            if len(chosen) == per_stratum:
                 return chosen, attempts
         raise ValueError("insufficient qualified historical material")
 
@@ -191,21 +192,25 @@ def draw():
         strata = list(pool.map(draw_stratum, TIERS))
     chosen = sorted(
         [r for papers, _ in strata for r in papers],
-        key=lambda r: digest((SALT + r["id"]).encode()),
+        key=lambda r: digest((salt + r["id"]).encode()),
     )
-    if len({r["body_sha256"] for r in chosen}) != 30:
+    if len({r["body_sha256"] for r in chosen}) != per_stratum * len(TIERS):
         raise ValueError("duplicate manuscript text")
-    jsonl(OUT / "inputs.jsonl.gz", chosen)
+    jsonl(out / "inputs.jsonl.gz", chosen)
     dump(
-        OUT / "selection.json",
+        out / "selection.json",
         dict(
             source=ARCHIVE,
             archive_bytes=SIZE,
-            selection_salt=SALT,
+            selection_salt=salt,
             strata={tier: attempts for tier, (_, attempts) in zip(TIERS, strata)},
         ),
     )
     print("prepared", len(chosen), "new historical introductions", flush=True)
+
+
+def draw():
+    draw_from_frame(read_rows(OUT / "frame.jsonl.gz"), OUT, 10, SALT)
 
 
 if __name__ == "__main__":
