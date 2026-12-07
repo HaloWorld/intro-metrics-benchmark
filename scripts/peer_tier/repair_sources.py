@@ -1,7 +1,7 @@
 """Prepare the separately frozen, typography-checked anonymous inputs for the second pilot."""
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from collections import Counter,deque
+from concurrent.futures import FIRST_COMPLETED,ThreadPoolExecutor,wait
 from hashlib import sha1, sha256
 import re
 import unicodedata
@@ -65,17 +65,41 @@ def mask_title(body, title):
     return body, len(spans)
 
 
-def extract(doc, title):
+def line_margin(page, text_origin):
+    # ICLR blind template prints one sequential three-digit number per physical
+    # line. Only that verified column may determine a crop; body numbers stay.
+    columns = {}
+    for w in page.get_text("words"):
+        if (re.fullmatch(r"\d{3}",w[4]) and w[2]<text_origin-5 and w[2]-w[0]<25):
+            columns.setdefault(round(w[0]/2),[]).append(w)
+    for col in sorted(columns.values(),key=len,reverse=True):
+        col.sort(key=lambda w:w[1])
+        if len(col)<8:continue
+        numbers=[int(w[4]) for w in col]
+        if sum(b-a==1 for a,b in zip(numbers,numbers[1:])) < .90*(len(numbers)-1):continue
+        edge=max(w[2] for w in col)
+        return dict(left=min(w[0] for w in col),right=edge,cut=edge+1.5,count=len(col),
+                    first=numbers[0],last=numbers[-1])
+    return None
+
+
+def extract(doc, title, clean_margin=False):
     found = heads(doc)
     if found is None: return None, "unverified section boundaries"
     start, end = found
-    page_texts = []
+    page_texts = [];margins=[]
     for i in range(start[0], end[0]+1):
         page = doc[i]
         top = start[2][1]+.5 if i == start[0] else 28
         bottom = end[2][0]-.5 if i == end[0] else page.rect.height-36
         if bottom <= top:continue
-        clip = pymupdf.Rect(max(25,start[3]-30),top,page.rect.width-31,bottom)
+        x0=max(25,start[3]-30)
+        if clean_margin:
+            column=line_margin(page,start[3])
+            if not column:return None,"unresolved printed line numbers"
+            margins.append(dict(page=i+1,**column))
+            x0=column["cut"]
+        clip = pymupdf.Rect(x0,top,page.rect.width-31,bottom)
         lines = []
         for source in page.get_text("text", sort=True, clip=clip).splitlines():
             line = re.sub(r"^\s*\d{3,4}\s{2,}","",source).strip()
@@ -98,11 +122,11 @@ def extract(doc, title):
     if not 120 <= len(text.split()) <= 3500:return None,"unusable section length"
     return dict(text=text, start=[start[0]+1,start[1]],end=[end[0]+1,end[1]],
                 heading_boxes=[start[2],end[2]],pages=[i for i,_ in page_texts],words=len(text.split()),
-                title_masks=masked,line_wrap_joins=joins),None
+                title_masks=masked,line_wrap_joins=joins,**({"margins":margins} if clean_margin else {})),None
 
 
 def acquire(job):
-    key, ptr, unique, tables, repos = job
+    key, ptr, unique, tables, repos, clean_margin = job
     checkpoint=PREP/(key+".json")
     if checkpoint.is_file():
         return read_json(checkpoint)
@@ -125,7 +149,7 @@ def acquire(job):
                 if (first.norm(ptr["title"]) not in first.norm(front)
                     or not re.search(r"under review as a conference paper at ICLR 2026",front,re.I)
                     or not re.search(r"anonymous authors|paper under double.blind review",front,re.I)):continue
-                part,err=extract(doc,ptr["title"])
+                part,err=extract(doc,ptr["title"],clean_margin)
             if err:
                 rec["attempts"][-1]["input_exclusion"]=err
                 continue
@@ -145,40 +169,57 @@ def acquire(job):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("phase",choices=["repair_pilot","repair_main"])
+    global PDF,TEXT,PREP
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("phase",choices=["repair_pilot","repair_main","margin_pilot","margin_main"])
     phase=parser.parse_args().phase
+    version=phase.split("_")[0];clean_margin=version=="margin"
+    seed="intro-tier-margin-v3|" if clean_margin else SEED
+    if clean_margin:PDF,TEXT,PREP=(WORK/"margin"/n for n in ("pdf","intro","prep"))
     for p in [PDF,TEXT,PREP]:p.mkdir(parents=True,exist_ok=True)
     old=read_json(OUT/"pilot_sources.json")
     locked={k for g in old["selected"].values() for k in g}
     old_attempts={r["id"] for r in old["attempts"]}
-    if phase=="repair_main":
-        if not read_json(OUT/"repair_pilot_readings.json")["technical_pass"]:raise ValueError("second pilot did not pass")
-        prev=read_json(OUT/"repair_pilot_sources.json")
+    if clean_margin:
+        repair=read_json(OUT/"repair_pilot_sources.json")
+        locked.update(k for v in repair["selected"].values() for k in v)
+        old_attempts.update(r["id"] for r in repair["attempts"])
+    if phase.endswith("_main"):
+        if not read_json(OUT/(version+"_pilot_readings.json"))["technical_pass"]:raise ValueError("matching pilot did not pass")
+        prev=read_json(OUT/(version+"_pilot_sources.json"))
         locked.update(k for g in prev["selected"].values() for k in g)
         # Source failures already encountered during the pilot cannot be replaced by another outcome.
         locked.update(r["id"] for r in prev["attempts"] if r["status"]!="ok")
-    n=20 if phase=="repair_pilot" else 160
+    n=20 if phase.endswith("_pilot") else (140 if clean_margin else 160)
     pointers=metadata();counts=Counter(first.norm(v["title"]) for v in pointers.values())
     repos={name:SIMON for name in ["3d.zip","mllm.zip","rl.zip"]}
     repos.update(dict(sorted(december_files().items())));repos["ICLR_2026_wpdf.zip"]=PRISM
     first.ZIPS=repos;tables=first.indexes()
     rows=[r for r in load_rows() if r["edition"]=="ICLR 2026" and r["status"]=="included" and r["id"] not in locked]
-    ranks={g:sorted([r["id"] for r in rows if r["grade"]==g],key=lambda k:sha256((SEED+k).encode()).digest()) for g in [0,2]}
+    ranks={g:sorted([r["id"] for r in rows if r["grade"]==g],key=lambda k:sha256((seed+k).encode()).digest()) for g in [0,2]}
     selected={g:[] for g in ranks};pos={g:0 for g in ranks};records=[]
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    # Different downloads can finish in any order. Admission consumes each grade's
+    # queue strictly in registered order, without waiting for the other grade.
+    pending={g:deque() for g in ranks}
+    with ThreadPoolExecutor(max_workers=10) as pool:
         while True:
-            jobs=[]
             for g,ordered in ranks.items():
-                if len(selected[g])>=n:continue
-                for key in ordered[pos[g]:pos[g]+min(8,n-len(selected[g]))]:
-                    jobs.append((g,key));pos[g]+=1
-            if not jobs:break
-            batch=[(k,pointers.get(k),k in pointers and counts[first.norm(pointers[k]["title"])]==1,tables,repos) for _,k in jobs]
-            for (g,k),rec in zip(jobs,pool.map(acquire,batch)):
-                records.append(rec)
-                if rec["status"]=="ok":selected[g].append(k)
-            print(phase,"examined",pos,"verified",{g:len(v) for g,v in selected.items()},flush=True)
-    save(OUT/(phase+"_sources.json"),dict(selected=selected,attempts=records,seed=SEED,
+                width=min(10,n-len(selected[g]))
+                while len(pending[g])<width and pos[g]<len(ordered):
+                    k=ordered[pos[g]];pos[g]+=1;ptr=pointers.get(k)
+                    job=(k,ptr,bool(ptr and counts[first.norm(ptr["title"])]==1),tables,repos,clean_margin)
+                    pending[g].append((k,pool.submit(acquire,job)))
+            heads=[q[0][1] for q in pending.values() if q]
+            if not heads:break
+            wait(heads,return_when=FIRST_COMPLETED)
+            for g,queue in pending.items():
+                while queue and queue[0][1].done():
+                    k,future=queue.popleft();rec=future.result();records.append(rec)
+                    if rec["status"]=="ok":selected[g].append(k)
+            if len(records)%10==0:
+                print(phase,"examined",len(records),"verified",{g:len(v) for g,v in selected.items()},flush=True)
+    rank_index={k:(g,i) for g,ordered in ranks.items() for i,k in enumerate(ordered)}
+    records.sort(key=lambda r:rank_index[r["id"]])
+    save(OUT/(phase+"_sources.json"),dict(selected=selected,attempts=records,seed=seed,
          status_counts=Counter(r["status"] for r in records),first_pilot_source_only=[r["id"] for r in records if r["id"] in old_attempts]))
 
 

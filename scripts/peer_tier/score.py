@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "reports/peer_tier_benchmark"
 SEED = 20261207
 DRAWS = 9999
+BLIND_PHASES = ("pilot","main","repair_pilot","repair_main","margin_pilot","margin_main")
 
 
 def load_rows():
@@ -78,11 +79,16 @@ def evaluate(rows, values, name, draws=DRAWS):
     bounds=[]; point=[]
     for (low,high),b in zip(pairs,bank):
         p=float(concordance(hist[high],hist[low]))
+        ties=int(np.dot(hist[high],hist[low]))
+        wins=int(np.dot(hist[high],np.cumsum(hist[low])-hist[low]))
+        total_pairs=sizes[high]*sizes[low]
         assert abs(p-mannwhitneyu(groups[high],groups[low],method="asymptotic").statistic/(sizes[high]*sizes[low]))<1e-12
         weights=sizes[low]*sizes[high]/(total[low]*total[high])
         pair_bounds=[weights*p,weights*p+1-weights]
         result["pairs"].append(dict(high=tiers[high],low=tiers[low],n=[sizes[high],sizes[low]],
-                                    value=p,ci=ci(b),coverage_bounds=pair_bounds))
+                                    value=p,ci=ci(b),coverage_bounds=pair_bounds,
+                                    higher_wins=wins,score_ties=ties,lower_wins=total_pairs-wins-ties,
+                                    total_pairs=total_pairs))
         bounds.append(pair_bounds);point.append(p)
     avg=float(np.mean(point));bootstrap=np.mean(bank,axis=0)
     # Conditional permutation of scores across papers; preserves all observed ties.

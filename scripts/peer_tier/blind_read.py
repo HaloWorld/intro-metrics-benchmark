@@ -37,9 +37,9 @@ def packet(text,repair=False):
     return PROMPT+hint+"\n\n"+(OUT/"historical_rubric.txt").read_text().strip()+"\n\n<anonymous_introduction>\n"+text+"\n</anonymous_introduction>"
 
 
-def prepare(repair=False):
+def prepare(version=""):
     if not (OUT/"historical_rubric.txt").is_file():raise ValueError("rubric missing")
-    client.LOCAL=(WORK/"repair" if repair else WORK)/"blind"
+    client.LOCAL=WORK/version/"blind"
     client.LOCAL.mkdir(parents=True,exist_ok=True)
     pacing.install(client,client.LOCAL)
 
@@ -59,8 +59,10 @@ def call(k,text,repair=False):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase",choices=["smoke","pilot","main","repair_smoke","repair_pilot","repair_main"])
-    args=parser.parse_args();repair=args.phase.startswith("repair_");prepare(repair)
+    parser.add_argument("phase",choices=["smoke","pilot","main","repair_smoke","repair_pilot","repair_main","margin_pilot","margin_main"])
+    args=parser.parse_args()
+    version=args.phase.split("_")[0] if "_" in args.phase else ""
+    repair=bool(version);prepare(version)
     if args.phase.endswith("smoke"):
         text=(ROOT/"data/benchmark/dev/A01-2023.txt").read_text()
         rec=call("smoke",text,repair)
@@ -69,7 +71,7 @@ def main():
         return
     manifest=read(OUT/(args.phase+"_sources.json"))
     ids=[k for tier in manifest["selected"].values() for k in tier]
-    if args.phase=="repair_main" and not read(OUT/"repair_pilot_readings.json")["technical_pass"]:
+    if version and args.phase.endswith("_main") and not read(OUT/(version+"_pilot_readings.json"))["technical_pass"]:
         raise ValueError("independent repair pilot did not pass")
     if args.phase=="main":
         pilot=read(OUT/"pilot_readings.json")
@@ -79,7 +81,7 @@ def main():
     ids.sort(key=lambda k:hashlib.sha256(("blind-queue-v1"+k).encode()).digest())
     meta={r["id"]:r for r in manifest["attempts"] if r["status"]=="ok"}
     def run(k):
-        text=(WORK/("repair/intro" if repair else "originals/intro")/(k+".txt")).read_text()
+        text=(WORK/(version or "originals")/"intro"/(k+".txt")).read_text()
         if hashlib.sha256(text.encode()).hexdigest()!=meta[k]["text_sha256"]:raise ValueError("changed blind input")
         return call(k,text,repair)
     audit=read(OUT/(args.phase+"_input_audit.json"))
@@ -97,7 +99,7 @@ def main():
     valid={r["id"] for r in rows if r["valid"]}
     counts={g:[len(valid&set(keys)&set(ids)),len(set(keys)&set(ids))] for g,keys in manifest["selected"].items()}
     passing=bool(ids) and len(valid)/len(ids)>=.95 and all(ok>0 for ok,n in counts.values())
-    if args.phase=="repair_pilot":passing=passing and len(ids)==40
+    if version and args.phase.endswith("_pilot"):passing=passing and len(ids)==40
     write(OUT/(args.phase+"_readings.json"),dict(rows=rows,errors=errors,eligible=len(ids),valid=len(valid),
           by_grade=counts,technical_pass=passing,coverage_route=dict(Counter(meta[k]["evidence_route"] for k in ids))))
 

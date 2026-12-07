@@ -14,9 +14,11 @@ from prepare_readers import PDF,TEXT,OUT,norm,section,pdftotext
 def check(phase):
     manifest=read_json(OUT/(phase+"_sources.json"))
     pdf_dir,text_dir=PDF,TEXT
-    repair=phase.startswith("repair_")
+    repair=phase.startswith(("repair_","margin_"))
+    clean_margin=phase.startswith("margin_")
     if repair:
         from repair_sources import PDF as pdf_dir,TEXT as text_dir,extract
+        if clean_margin:pdf_dir,text_dir=WORK/"margin/pdf",WORK/"margin/intro"
     pointers=metadata();papers={r["id"]:r for r in manifest["attempts"]}
     ids=[k for keys in manifest["selected"].values() for k in keys]
     if phase=="main":
@@ -37,8 +39,10 @@ def check(phase):
                 "time_route":rec["evidence_route"].startswith(("Nov12","Nov17","Dec16/24"))}
         if repair:
             with pymupdf.open(path) as doc:
-                rebuilt,reason=extract(doc,pointers[k]["title"])
+                rebuilt,reason=extract(doc,pointers[k]["title"],clean_margin)
             checks["typographic_sections"]=not reason and rebuilt["text"]==text and rebuilt["end"]==rec["end"]
+            if clean_margin:checks["line_numbers_excluded"]=(not reason and rebuilt["margins"]==rec["margins"]
+                and all(m["right"]<m["cut"] and m["count"]>=8 for m in rec["margins"]))
         if not all(checks.values()):fail[k]=[n for n,v in checks.items() if not v]
         qa.append(dict(id=k,checks=checks))
     sample=sorted([r for r in qa if r["id"] not in fail],key=lambda x:sha256(("page-readback|"+x["id"]).encode()).hexdigest())[:6]
@@ -82,6 +86,6 @@ def check(phase):
     print(phase,len(qa),"quarantined",fail,"contact",curr/"contact.png")
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser();parser.add_argument("phase",choices=["main","pilot","repair_pilot","repair_main"])
+    parser=argparse.ArgumentParser();parser.add_argument("phase",choices=["main","pilot","repair_pilot","repair_main","margin_pilot","margin_main"])
     check(parser.parse_args().phase)
 
