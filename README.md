@@ -2,6 +2,10 @@
 
 目标是筛出少量值得接入 Publication System 的作者提示。每条提示要能落到真实引言的原句，并且留下它会误导作者的例子。本仓库独立运行。继续工作时先读 [STATUS.md](STATUS.md)，再打开相应轮次的预期和反例。
 
+## 同届论文分档回测
+
+[打开中文离线报告与本地算分器](reports/peer_tier_benchmark/report.html)。回测衡量分数把同届高档稿排在低档稿前面的概率。ICLR 2026 的真实早期评审在 5,351 篇上排对 83.6%。在独立扩样的 262 篇有效稿上，匿名引言贡献分排对 66.6%，同一读者按旧卡打分排对 56.2%。报告列出缺稿的影响、跨届结果和多次筛选的误报率。[逐篇外部结果](reports/peer_tier_benchmark/papers.jsonl) · [复现与提交预测](reports/peer_tier_benchmark/reproduce.md)
+
 ## 强模型读稿与 IntroIR 对照实验
 
 [打开可离线阅读的中文报告](reports/introir_vs_llm/report.html)。主实验的 40 篇论文中，直接读稿判对 37 条固定主张，加 IntroIR 判对 36 条。两组的自由审查均有 40 条意见获模型盲核认可。现有融合只在另列的 20 篇旧稿有原模型输出，两次盲核均显示强模型直接读稿交付了更多有效意见。[逐篇数据与复现](reports/introir_vs_llm/reproduce.md)

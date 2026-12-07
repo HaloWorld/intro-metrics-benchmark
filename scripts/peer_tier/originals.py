@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1, sha256
 import io
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,7 @@ def read_json(path):return json.loads(path.read_text())
 
 
 def save(path,obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(path.suffix+".tmp")
     tmp.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n");tmp.replace(path)
 
@@ -68,7 +70,7 @@ class RemoteFile(io.RawIOBase):
                     rec=f.read(b-a+1)
                 if len(rec)!=b-a:raise ValueError("truncated public range")
                 return rec
-            except (OSError,ValueError) as err:
+            except (OSError,ValueError,HTTPException) as err:
                 exc=err
                 if attempt<2:time.sleep(1+attempt)
         raise exc
@@ -128,7 +130,7 @@ def metadata():
 
 
 def catalog():
-    CACHE.mkdir(exist_ok=True)
+    CACHE.mkdir(parents=True,exist_ok=True)
     print("pointers",len(metadata()),flush=True)
     for repo,n in [(SIMON,"3d.zip"),(SIMON,"mllm.zip"),(SIMON,"rl.zip"),(PRISM,"ICLR_2026_wpdf.zip")]:
         rows=enumerate_zip(repo,n)

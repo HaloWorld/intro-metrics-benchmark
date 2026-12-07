@@ -3,8 +3,10 @@ import argparse
 from collections import Counter,deque
 from concurrent.futures import FIRST_COMPLETED,ThreadPoolExecutor,wait
 from hashlib import sha1, sha256
+from http.client import HTTPException
 import re
 import unicodedata
+import zlib
 
 import pymupdf
 
@@ -162,7 +164,7 @@ def acquire(job):
                        archived_pdf_sha1=digest,evidence_route=route,text_sha256=sha256(text.encode()).hexdigest(),
                        nov12_locator="https://openreview.net/pdf/"+ptr["sha1"]+".pdf",**part)
             break
-        except (OSError,ValueError,RuntimeError) as exc:
+        except (OSError,ValueError,RuntimeError,HTTPException,zlib.error) as exc:
             rec["attempts"].append(dict(archive=name,error=str(exc)[:160]))
     if rec["status"]!="ok" and any("error" in a for a in rec["attempts"]):rec["status"]="source retrieval failure"
     save(checkpoint,rec);return rec

@@ -1,0 +1,470 @@
+{
+  "2024": {
+    "url": "https://raw.githubusercontent.com/papercopilot/openreview/fb54aadbcae7c0395651d1f88b2d64169f4ef528/iclr/iclr2024/iclr2024.11102023.json",
+    "commit_url": "https://github.com/papercopilot/openreview/commit/fb54aadbcae7c0395651d1f88b2d64169f4ef528",
+    "archive_date": "2024-01-30",
+    "decision_date": "2024-01-15",
+    "predecision_public_git": false,
+    "n": 60,
+    "same_individual_rating_vectors": 60,
+    "sha256": "7490ed60779ca14be706e25246c875cda598c13889bce3d281f63fe2b8686073",
+    "separately_timestamped_snapshot": {
+      "url": "https://raw.githubusercontent.com/papercopilot/paperlists/d0161eba1a8fd8ec4241064a81e2e906d6a7aaf3/iclr/iclr2024.json",
+      "commit_url": "https://github.com/papercopilot/paperlists/commit/d0161eba1a8fd8ec4241064a81e2e906d6a7aaf3",
+      "archive_date": "2023-11-11",
+      "individual_ratings": {
+        "0i6Z9N5MLY": [
+          3.0,
+          5.0,
+          5.0
+        ],
+        "1CPta0bfN2": [
+          3.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "23b9KSNQTX": [
+          5.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "3xHDeA8Noi": [
+          6.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "3y2TfP966N": [
+          3.0,
+          5.0,
+          5.0,
+          6.0,
+          6.0
+        ],
+        "8ISRqgtjPc": [
+          5.0,
+          5.0,
+          5.0,
+          6.0,
+          6.0
+        ],
+        "DjeQ39QoLQ": [
+          5.0,
+          6.0,
+          6.0,
+          6.0
+        ],
+        "DjzvJCRsVf": [
+          5.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "EanCFCwAjM": [
+          5.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "FVhmnvqnsI": [
+          6.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "G32oY4Vnm8": [
+          6.0,
+          6.0,
+          8.0
+        ],
+        "GTk0AdOYLq": [
+          3.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "IGzaH538fz": [
+          5.0,
+          6.0,
+          8.0
+        ],
+        "IYxDy2jDFL": [
+          6.0,
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "KrWuDiW4Qm": [
+          5.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "L0r0GphlIL": [
+          5.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "LXVswInHOo": [
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "Lvf7GnaLru": [
+          5.0,
+          5.0,
+          5.0,
+          6.0
+        ],
+        "LzPWWPAdY4": [
+          6.0,
+          8.0,
+          8.0
+        ],
+        "My7lkRNnL9": [
+          3.0,
+          5.0,
+          8.0,
+          8.0
+        ],
+        "NW2s5XXwXU": [
+          5.0,
+          6.0,
+          6.0
+        ],
+        "P15CHILQlg": [
+          5.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "Pc8AU1aF5e": [
+          6.0,
+          6.0,
+          8.0
+        ],
+        "PudduufFLa": [
+          5.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "SNGXbZtK6Q": [
+          3.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "Sx038qxjek": [
+          5.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "UbxWjq0UO2": [
+          5.0,
+          5.0,
+          6.0
+        ],
+        "UmMa3UNDAz": [
+          6.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "UyNXMqnN3c": [
+          6.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "VtmBAGCN7o": [
+          3.0,
+          5.0,
+          8.0
+        ],
+        "WS7GuBDFa2": [
+          5.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "YEPlTU5mZC": [
+          6.0,
+          6.0,
+          8.0
+        ],
+        "Yen1lGns2o": [
+          5.0,
+          5.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "bNt7oajl2a": [
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "cc8h3I3V4E": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "eJ0dzPJq1F": [
+          3.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "fwCoLe3TAX": [
+          5.0,
+          5.0,
+          6.0,
+          10.0
+        ],
+        "h922Qhkmx1": [
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "i9wDX850jR": [
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "iAW2EQXfwb": [
+          5.0,
+          6.0,
+          6.0,
+          6.0
+        ],
+        "jNR6s6OSBT": [
+          3.0,
+          5.0,
+          8.0,
+          8.0
+        ],
+        "jd5GokdySz": [
+          5.0,
+          5.0,
+          6.0
+        ],
+        "kNjrhD67LP": [
+          5.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "o2IEmeLL9r": [
+          3.0,
+          6.0,
+          6.0
+        ],
+        "oO6FsMyDBt": [
+          6.0,
+          8.0,
+          8.0
+        ],
+        "oOGqJ6Z1sA": [
+          5.0,
+          6.0,
+          6.0
+        ],
+        "pzElnMrgSD": [
+          6.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "rHzapPnCgT": [
+          5.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "rmg0qMKYRQ": [
+          5.0,
+          6.0,
+          8.0
+        ],
+        "rulxyXjf46": [
+          3.0,
+          5.0,
+          8.0,
+          8.0
+        ],
+        "sMoifbuxjB": [
+          3.0,
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "sY5N0zY5Od": [
+          6.0,
+          6.0,
+          8.0
+        ],
+        "sllU8vvsFF": [
+          6.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "uNrFpDPMyo": [
+          5.0,
+          6.0,
+          6.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "uleDLeiaT3": [
+          3.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "wcka3bd7P4": [
+          3.0,
+          6.0,
+          6.0,
+          8.0
+        ],
+        "wprSv7ichW": [
+          6.0,
+          8.0
+        ],
+        "xt9Bu66rqv": [
+          6.0,
+          6.0,
+          8.0
+        ],
+        "xuY33XhEGR": [
+          6.0,
+          6.0,
+          8.0,
+          8.0
+        ],
+        "yrgQdA5NkI": [
+          3.0,
+          5.0,
+          8.0
+        ]
+      },
+      "n": 60,
+      "identical": 55,
+      "ranking": {
+        "total": 60,
+        "n": 60,
+        "by_grade": {
+          "0": [
+            20,
+            20
+          ],
+          "1": [
+            20,
+            20
+          ],
+          "2": [
+            20,
+            20
+          ]
+        },
+        "pairs": [
+          {
+            "high": 1,
+            "low": 0,
+            "n": [
+              20,
+              20
+            ],
+            "value": 0.74125,
+            "ci": [
+              0.57625,
+              0.8825
+            ],
+            "coverage_bounds": [
+              0.74125,
+              0.74125
+            ]
+          },
+          {
+            "high": 2,
+            "low": 0,
+            "n": [
+              20,
+              20
+            ],
+            "value": 0.82625,
+            "ci": [
+              0.68125,
+              0.94625
+            ],
+            "coverage_bounds": [
+              0.82625,
+              0.8262499999999999
+            ]
+          },
+          {
+            "high": 2,
+            "low": 1,
+            "n": [
+              20,
+              20
+            ],
+            "value": 0.7025,
+            "ci": [
+              0.52875,
+              0.86125
+            ],
+            "coverage_bounds": [
+              0.7025,
+              0.7025000000000001
+            ]
+          }
+        ],
+        "value": 0.7566666666666667,
+        "ci": [
+          0.64375,
+          0.8558541666666664
+        ],
+        "p": 0.0002,
+        "coverage_bounds": [
+          0.7566666666666667,
+          0.7566666666666667
+        ],
+        "missing": 0
+      }
+    }
+  },
+  "2025": {
+    "url": "https://raw.githubusercontent.com/papercopilot/openreview/311cb046e2412d511a8072b8dc8e71356432d73d/venues/iclr/iclr2025/iclr2025.11122024.json",
+    "commit_url": "https://github.com/papercopilot/openreview/commit/311cb046e2412d511a8072b8dc8e71356432d73d",
+    "archive_date": "2024-11-13",
+    "decision_date": "2025-01-22",
+    "predecision_public_git": true,
+    "n": 60,
+    "same_individual_rating_vectors": 60,
+    "sha256": "40e2af2c211c0eb7c8635d2ee427ac6a3f8d77fd35097cdc22ef5eaa4a6a4853"
+  },
+  "2026": {
+    "url": "https://raw.githubusercontent.com/papercopilot/openreview/8e4f103760f99693c24c2dcdd8e9732a7d482274/venues/iclr/iclr2026/iclr2026.11132025.02.json",
+    "commit_url": "https://github.com/papercopilot/openreview/commit/8e4f103760f99693c24c2dcdd8e9732a7d482274",
+    "archive_date": "2025-11-13",
+    "decision_date": "2026-01-25",
+    "predecision_public_git": true,
+    "n": 5351,
+    "same_individual_rating_vectors": 5351,
+    "sha256": "c010d5ca2f43e91aaa9f6fc5b5c3a8b4790127b096148b34689cc0f8a3ae3a5f"
+  }
+}

@@ -1,0 +1,2441 @@
+{
+  "phases": {
+    "pilot": {
+      "n": 40,
+      "valid": 35,
+      "recognized": 0,
+      "quote_failure": 2,
+      "unusable": 1,
+      "errors": 2,
+      "scores": {
+        "peer_score": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.5882352941176471,
+              "ci": [
+                0.3888888888888889,
+                0.7761437908496732
+              ],
+              "coverage_bounds": [
+                0.45,
+                0.6849999999999999
+              ],
+              "higher_wins": 175,
+              "score_ties": 10,
+              "lower_wins": 121,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.5882352941176471,
+          "ci": [
+            0.3888888888888889,
+            0.7761437908496732
+          ],
+          "p": 0.1981,
+          "coverage_bounds": [
+            0.45,
+            0.6849999999999999
+          ],
+          "missing": 5
+        },
+        "rubric": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.46078431372549017,
+              "ci": [
+                0.27941176470588236,
+                0.6486928104575164
+              ],
+              "coverage_bounds": [
+                0.3525,
+                0.5875
+              ],
+              "higher_wins": 102,
+              "score_ties": 78,
+              "lower_wins": 126,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.46078431372549017,
+          "ci": [
+            0.27941176470588236,
+            0.6486928104575164
+          ],
+          "p": 0.6521,
+          "coverage_bounds": [
+            0.3525,
+            0.5875
+          ],
+          "missing": 5
+        },
+        "early": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.9248366013071896,
+              "ci": [
+                0.8284313725490197,
+                0.9901960784313726
+              ],
+              "coverage_bounds": [
+                0.7075,
+                0.9425
+              ],
+              "higher_wins": 272,
+              "score_ties": 22,
+              "lower_wins": 12,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.9248366013071896,
+          "ci": [
+            0.8284313725490197,
+            0.9901960784313726
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7075,
+            0.9425
+          ],
+          "missing": 5
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          18,
+          17
+        ],
+        "total_by_grade": [
+          20,
+          20
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.9248366013071896,
+            "paired_gain": 0.4640522875816994,
+            "paired_ci": [
+              0.2549019607843137,
+              0.6618464052287578
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.5882352941176471,
+            "paired_gain": 0.1274509803921569,
+            "paired_ci": [
+              -0.06699346405228757,
+              0.3300653594771242
+            ],
+            "maxT_p": 0.419
+          },
+          "rubric": {
+            "rank": 0.46078431372549017,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.9255
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.7026143790849673,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      },
+      "attempted_source_frame": {
+        "n": 116,
+        "attempted_by_grade": {
+          "0": 52,
+          "2": 64
+        },
+        "known_pair_fraction": 0.09194711538461539,
+        "logical_bounds": [
+          0.054086538461538464,
+          0.9621394230769231
+        ],
+        "note": "Bounds over the examined within-tier prefixes, including papers with unavailable/oversized/unusable source files. These are identification bounds, not sampling intervals."
+      }
+    },
+    "repair_pilot": {
+      "n": 40,
+      "valid": 36,
+      "recognized": 0,
+      "quote_failure": 4,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 40,
+          "n": 36,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              18,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                18,
+                18
+              ],
+              "value": 0.5216049382716049,
+              "ci": [
+                0.3317901234567901,
+                0.7129629629629629
+              ],
+              "coverage_bounds": [
+                0.42250000000000004,
+                0.6125
+              ],
+              "higher_wins": 162,
+              "score_ties": 14,
+              "lower_wins": 148,
+              "total_pairs": 324
+            }
+          ],
+          "value": 0.5216049382716049,
+          "ci": [
+            0.3317901234567901,
+            0.7129629629629629
+          ],
+          "p": 0.4183,
+          "coverage_bounds": [
+            0.42250000000000004,
+            0.6125
+          ],
+          "missing": 4
+        },
+        "rubric": {
+          "total": 40,
+          "n": 36,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              18,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                18,
+                18
+              ],
+              "value": 0.5416666666666666,
+              "ci": [
+                0.361033950617284,
+                0.7253086419753086
+              ],
+              "coverage_bounds": [
+                0.43875,
+                0.6287499999999999
+              ],
+              "higher_wins": 140,
+              "score_ties": 71,
+              "lower_wins": 113,
+              "total_pairs": 324
+            }
+          ],
+          "value": 0.5416666666666666,
+          "ci": [
+            0.361033950617284,
+            0.7253086419753086
+          ],
+          "p": 0.3303,
+          "coverage_bounds": [
+            0.43875,
+            0.6287499999999999
+          ],
+          "missing": 4
+        },
+        "early": {
+          "total": 40,
+          "n": 36,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              18,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                18,
+                18
+              ],
+              "value": 0.7901234567901234,
+              "ci": [
+                0.6342592592592593,
+                0.9228395061728395
+              ],
+              "coverage_bounds": [
+                0.64,
+                0.8300000000000001
+              ],
+              "higher_wins": 236,
+              "score_ties": 40,
+              "lower_wins": 48,
+              "total_pairs": 324
+            }
+          ],
+          "value": 0.7901234567901234,
+          "ci": [
+            0.6342592592592593,
+            0.9228395061728395
+          ],
+          "p": 0.0007,
+          "coverage_bounds": [
+            0.64,
+            0.8300000000000001
+          ],
+          "missing": 4
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          18,
+          18
+        ],
+        "total_by_grade": [
+          20,
+          20
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.7901234567901234,
+            "paired_gain": 0.24845679012345678,
+            "paired_ci": [
+              0.015432098765432167,
+              0.48456790123456783
+            ],
+            "maxT_p": 0.00225
+          },
+          "peer_score": {
+            "rank": 0.5216049382716049,
+            "paired_gain": -0.020061728395061706,
+            "paired_ci": [
+              -0.16049382716049387,
+              0.1203703703703704
+            ],
+            "maxT_p": 0.72225
+          },
+          "rubric": {
+            "rank": 0.5416666666666666,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.6275
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.6944444444444444,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      },
+      "attempted_source_frame": {
+        "n": 42,
+        "attempted_by_grade": {
+          "0": 21,
+          "2": 21
+        },
+        "known_pair_fraction": 0.7346938775510204,
+        "logical_bounds": [
+          0.3832199546485261,
+          0.6485260770975055
+        ],
+        "note": "Bounds over the examined within-tier prefixes, including papers with unavailable/oversized/unusable source files. These are identification bounds, not sampling intervals."
+      }
+    },
+    "margin_pilot": {
+      "n": 40,
+      "valid": 40,
+      "recognized": 0,
+      "quote_failure": 0,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 40,
+          "n": 40,
+          "by_grade": {
+            "0": [
+              20,
+              20
+            ],
+            "2": [
+              20,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                20,
+                20
+              ],
+              "value": 0.62875,
+              "ci": [
+                0.4525,
+                0.795
+              ],
+              "coverage_bounds": [
+                0.62875,
+                0.6287500000000001
+              ],
+              "higher_wins": 242,
+              "score_ties": 19,
+              "lower_wins": 139,
+              "total_pairs": 400
+            }
+          ],
+          "value": 0.62875,
+          "ci": [
+            0.4525,
+            0.795
+          ],
+          "p": 0.0852,
+          "coverage_bounds": [
+            0.62875,
+            0.6287500000000001
+          ],
+          "missing": 0
+        },
+        "rubric": {
+          "total": 40,
+          "n": 40,
+          "by_grade": {
+            "0": [
+              20,
+              20
+            ],
+            "2": [
+              20,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                20,
+                20
+              ],
+              "value": 0.32875,
+              "ci": [
+                0.175,
+                0.4975
+              ],
+              "coverage_bounds": [
+                0.32875,
+                0.3287499999999999
+              ],
+              "higher_wins": 86,
+              "score_ties": 91,
+              "lower_wins": 223,
+              "total_pairs": 400
+            }
+          ],
+          "value": 0.32875,
+          "ci": [
+            0.175,
+            0.4975
+          ],
+          "p": 0.9772,
+          "coverage_bounds": [
+            0.32875,
+            0.3287499999999999
+          ],
+          "missing": 0
+        },
+        "early": {
+          "total": 40,
+          "n": 40,
+          "by_grade": {
+            "0": [
+              20,
+              20
+            ],
+            "2": [
+              20,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                20,
+                20
+              ],
+              "value": 0.785,
+              "ci": [
+                0.6375,
+                0.91125
+              ],
+              "coverage_bounds": [
+                0.785,
+                0.7850000000000001
+              ],
+              "higher_wins": 292,
+              "score_ties": 44,
+              "lower_wins": 64,
+              "total_pairs": 400
+            }
+          ],
+          "value": 0.785,
+          "ci": [
+            0.6375,
+            0.91125
+          ],
+          "p": 0.0008,
+          "coverage_bounds": [
+            0.785,
+            0.7850000000000001
+          ],
+          "missing": 0
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          20,
+          20
+        ],
+        "total_by_grade": [
+          20,
+          20
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.785,
+            "paired_gain": 0.45625000000000004,
+            "paired_ci": [
+              0.22499999999999998,
+              0.67625
+            ],
+            "maxT_p": 0.00125
+          },
+          "peer_score": {
+            "rank": 0.62875,
+            "paired_gain": 0.30000000000000004,
+            "paired_ci": [
+              0.10750000000000004,
+              0.49000000000000005
+            ],
+            "maxT_p": 0.21775
+          },
+          "rubric": {
+            "rank": 0.32875,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 1.0
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.69125,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      },
+      "attempted_source_frame": {
+        "n": 45,
+        "attempted_by_grade": {
+          "0": 23,
+          "2": 22
+        },
+        "known_pair_fraction": 0.7905138339920948,
+        "logical_bounds": [
+          0.49703557312252966,
+          0.7065217391304349
+        ],
+        "note": "Bounds over the examined within-tier prefixes, including papers with unavailable/oversized/unusable source files. These are identification bounds, not sampling intervals."
+      }
+    },
+    "margin_main": {
+      "n": 266,
+      "valid": 262,
+      "recognized": 3,
+      "quote_failure": 0,
+      "unusable": 1,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 266,
+          "n": 262,
+          "by_grade": {
+            "0": [
+              138,
+              140
+            ],
+            "2": [
+              124,
+              126
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                124,
+                138
+              ],
+              "value": 0.6661699392239364,
+              "ci": [
+                0.6001592449742871,
+                0.7315042075736325
+              ],
+              "coverage_bounds": [
+                0.6462301587301588,
+                0.6761621315192745
+              ],
+              "higher_wins": 11022,
+              "score_ties": 755,
+              "lower_wins": 5335,
+              "total_pairs": 17112
+            }
+          ],
+          "value": 0.6661699392239364,
+          "ci": [
+            0.6001592449742871,
+            0.7315042075736325
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.6462301587301588,
+            0.6761621315192745
+          ],
+          "missing": 4
+        },
+        "rubric": {
+          "total": 266,
+          "n": 262,
+          "by_grade": {
+            "0": [
+              138,
+              140
+            ],
+            "2": [
+              124,
+              126
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                124,
+                138
+              ],
+              "value": 0.5615065451145395,
+              "ci": [
+                0.49479166666666663,
+                0.6290921575502572
+              ],
+              "coverage_bounds": [
+                0.5446995464852608,
+                0.5746315192743763
+              ],
+              "higher_wins": 7601,
+              "score_ties": 4015,
+              "lower_wins": 5496,
+              "total_pairs": 17112
+            }
+          ],
+          "value": 0.5615065451145395,
+          "ci": [
+            0.49479166666666663,
+            0.6290921575502572
+          ],
+          "p": 0.0364,
+          "coverage_bounds": [
+            0.5446995464852608,
+            0.5746315192743763
+          ],
+          "missing": 4
+        },
+        "early": {
+          "total": 266,
+          "n": 262,
+          "by_grade": {
+            "0": [
+              138,
+              140
+            ],
+            "2": [
+              124,
+              126
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                124,
+                138
+              ],
+              "value": 0.8203015427769986,
+              "ci": [
+                0.7686711079943899,
+                0.8692744857410005
+              ],
+              "coverage_bounds": [
+                0.7957482993197279,
+                0.8256802721088434
+              ],
+              "higher_wins": 13311,
+              "score_ties": 1452,
+              "lower_wins": 2349,
+              "total_pairs": 17112
+            }
+          ],
+          "value": 0.8203015427769986,
+          "ci": [
+            0.7686711079943899,
+            0.8692744857410005
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7957482993197279,
+            0.8256802721088434
+          ],
+          "missing": 4
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          138,
+          124
+        ],
+        "total_by_grade": [
+          140,
+          126
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.8203015427769986,
+            "paired_gain": 0.25879499766245917,
+            "paired_ci": [
+              0.17610741000467506,
+              0.33979225105189326
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.6661699392239364,
+            "paired_gain": 0.10466339410939696,
+            "paired_ci": [
+              0.03768846423562412,
+              0.17380201028518
+            ],
+            "maxT_p": 0.00025
+          },
+          "rubric": {
+            "rank": 0.5615065451145395,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.10725
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.5748977325853203,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      },
+      "attempted_source_frame": {
+        "n": 316,
+        "attempted_by_grade": {
+          "0": 154,
+          "2": 162
+        },
+        "known_pair_fraction": 0.6859066859066859,
+        "logical_bounds": [
+          0.4569304152637486,
+          0.7710237293570626
+        ],
+        "note": "Bounds over the examined within-tier prefixes, including papers with unavailable/oversized/unusable source files. These are identification bounds, not sampling intervals."
+      }
+    },
+    "margin_combined": {
+      "n": 306,
+      "valid": 302,
+      "recognized": 3,
+      "quote_failure": 0,
+      "unusable": 1,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 306,
+          "n": 302,
+          "by_grade": {
+            "0": [
+              158,
+              160
+            ],
+            "2": [
+              144,
+              146
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                144,
+                158
+              ],
+              "value": 0.6602056962025317,
+              "ci": [
+                0.5975947169479606,
+                0.7215200861462728
+              ],
+              "coverage_bounds": [
+                0.6430222602739727,
+                0.6690496575342467
+              ],
+              "higher_wins": 14510,
+              "score_ties": 1022,
+              "lower_wins": 7220,
+              "total_pairs": 22752
+            }
+          ],
+          "value": 0.6602056962025317,
+          "ci": [
+            0.5975947169479606,
+            0.7215200861462728
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.6430222602739727,
+            0.6690496575342467
+          ],
+          "missing": 4
+        },
+        "rubric": {
+          "total": 306,
+          "n": 302,
+          "by_grade": {
+            "0": [
+              158,
+              160
+            ],
+            "2": [
+              144,
+              146
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                144,
+                158
+              ],
+              "value": 0.5315137130801688,
+              "ci": [
+                0.4670776195499297,
+                0.5941675457102672
+              ],
+              "coverage_bounds": [
+                0.517679794520548,
+                0.5437071917808219
+              ],
+              "higher_wins": 9387,
+              "score_ties": 5412,
+              "lower_wins": 7953,
+              "total_pairs": 22752
+            }
+          ],
+          "value": 0.5315137130801688,
+          "ci": [
+            0.4670776195499297,
+            0.5941675457102672
+          ],
+          "p": 0.1657,
+          "coverage_bounds": [
+            0.517679794520548,
+            0.5437071917808219
+          ],
+          "missing": 4
+        },
+        "early": {
+          "total": 306,
+          "n": 302,
+          "by_grade": {
+            "0": [
+              158,
+              160
+            ],
+            "2": [
+              144,
+              146
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                144,
+                158
+              ],
+              "value": 0.8144778481012658,
+              "ci": [
+                0.7661073751758087,
+                0.8586959388185653
+              ],
+              "coverage_bounds": [
+                0.7932791095890411,
+                0.8193065068493149
+              ],
+              "higher_wins": 17535,
+              "score_ties": 1992,
+              "lower_wins": 3225,
+              "total_pairs": 22752
+            }
+          ],
+          "value": 0.8144778481012658,
+          "ci": [
+            0.7661073751758087,
+            0.8586959388185653
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7932791095890411,
+            0.8193065068493149
+          ],
+          "missing": 4
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          158,
+          144
+        ],
+        "total_by_grade": [
+          160,
+          146
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.8144778481012658,
+            "paired_gain": 0.28296413502109696,
+            "paired_ci": [
+              0.20329091947960626,
+              0.35804324894514766
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.6602056962025317,
+            "paired_gain": 0.12869198312236285,
+            "paired_ci": [
+              0.06459871659634317,
+              0.189725079113924
+            ],
+            "maxT_p": 0.00025
+          },
+          "rubric": {
+            "rank": 0.5315137130801688,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.375
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.5692972046413503,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    }
+  },
+  "source_sensitivity": {
+    "margin_main | Dec16/24 frozen anonymous PDF; different Nov12 locator": {
+      "n": 174,
+      "valid": 172,
+      "recognized": 1,
+      "quote_failure": 0,
+      "unusable": 1,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 174,
+          "n": 172,
+          "by_grade": {
+            "0": [
+              82,
+              83
+            ],
+            "2": [
+              90,
+              91
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                90,
+                82
+              ],
+              "value": 0.6505420054200542,
+              "ci": [
+                0.5648340108401084,
+                0.7319139566395664
+              ],
+              "coverage_bounds": [
+                0.6356414669667683,
+                0.6585462730041044
+              ],
+              "higher_wins": 4640,
+              "score_ties": 322,
+              "lower_wins": 2418,
+              "total_pairs": 7380
+            }
+          ],
+          "value": 0.6505420054200542,
+          "ci": [
+            0.5648340108401084,
+            0.7319139566395664
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.6356414669667683,
+            0.6585462730041044
+          ],
+          "missing": 2
+        },
+        "rubric": {
+          "total": 174,
+          "n": 172,
+          "by_grade": {
+            "0": [
+              82,
+              83
+            ],
+            "2": [
+              90,
+              91
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                90,
+                82
+              ],
+              "value": 0.5716802168021681,
+              "ci": [
+                0.48963075880758805,
+                0.6535264227642276
+              ],
+              "coverage_bounds": [
+                0.5585859923209321,
+                0.5814907983582681
+              ],
+              "higher_wins": 3368,
+              "score_ties": 1702,
+              "lower_wins": 2310,
+              "total_pairs": 7380
+            }
+          ],
+          "value": 0.5716802168021681,
+          "ci": [
+            0.48963075880758805,
+            0.6535264227642276
+          ],
+          "p": 0.0465,
+          "coverage_bounds": [
+            0.5585859923209321,
+            0.5814907983582681
+          ],
+          "missing": 2
+        },
+        "early": {
+          "total": 174,
+          "n": 172,
+          "by_grade": {
+            "0": [
+              82,
+              83
+            ],
+            "2": [
+              90,
+              91
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                90,
+                82
+              ],
+              "value": 0.8113143631436315,
+              "ci": [
+                0.7446443089430894,
+                0.8722222222222222
+              ],
+              "coverage_bounds": [
+                0.7927313650205217,
+                0.8156361710578578
+              ],
+              "higher_wins": 5686,
+              "score_ties": 603,
+              "lower_wins": 1091,
+              "total_pairs": 7380
+            }
+          ],
+          "value": 0.8113143631436315,
+          "ci": [
+            0.7446443089430894,
+            0.8722222222222222
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7927313650205217,
+            0.8156361710578578
+          ],
+          "missing": 2
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          82,
+          90
+        ],
+        "total_by_grade": [
+          83,
+          91
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.8113143631436315,
+            "paired_gain": 0.2396341463414634,
+            "paired_ci": [
+              0.13725271002710027,
+              0.33906165311653097
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.6505420054200542,
+            "paired_gain": 0.07886178861788617,
+            "paired_ci": [
+              -0.00693089430894313,
+              0.16722222222222213
+            ],
+            "maxT_p": 0.00075
+          },
+          "rubric": {
+            "rank": 0.5716802168021681,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.13275
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.5910162601626017,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "margin_main | Nov17 frozen anonymous PDF; different Nov12 locator": {
+      "n": 92,
+      "valid": 90,
+      "recognized": 2,
+      "quote_failure": 0,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 92,
+          "n": 90,
+          "by_grade": {
+            "0": [
+              56,
+              57
+            ],
+            "2": [
+              34,
+              35
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                34,
+                56
+              ],
+              "value": 0.6848739495798319,
+              "ci": [
+                0.5693146008403361,
+                0.7925420168067226
+              ],
+              "coverage_bounds": [
+                0.6536340852130326,
+                0.6992481203007518
+              ],
+              "higher_wins": 1260,
+              "score_ties": 88,
+              "lower_wins": 556,
+              "total_pairs": 1904
+            }
+          ],
+          "value": 0.6848739495798319,
+          "ci": [
+            0.5693146008403361,
+            0.7925420168067226
+          ],
+          "p": 0.0018,
+          "coverage_bounds": [
+            0.6536340852130326,
+            0.6992481203007518
+          ],
+          "missing": 2
+        },
+        "rubric": {
+          "total": 92,
+          "n": 90,
+          "by_grade": {
+            "0": [
+              56,
+              57
+            ],
+            "2": [
+              34,
+              35
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                34,
+                56
+              ],
+              "value": 0.5525210084033614,
+              "ci": [
+                0.4330357142857143,
+                0.6714810924369747
+              ],
+              "coverage_bounds": [
+                0.5273182957393484,
+                0.5729323308270676
+              ],
+              "higher_wins": 822,
+              "score_ties": 460,
+              "lower_wins": 622,
+              "total_pairs": 1904
+            }
+          ],
+          "value": 0.5525210084033614,
+          "ci": [
+            0.4330357142857143,
+            0.6714810924369747
+          ],
+          "p": 0.1946,
+          "coverage_bounds": [
+            0.5273182957393484,
+            0.5729323308270676
+          ],
+          "missing": 2
+        },
+        "early": {
+          "total": 92,
+          "n": 90,
+          "by_grade": {
+            "0": [
+              56,
+              57
+            ],
+            "2": [
+              34,
+              35
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                34,
+                56
+              ],
+              "value": 0.8214285714285714,
+              "ci": [
+                0.726890756302521,
+                0.9020483193277311
+              ],
+              "coverage_bounds": [
+                0.7839598997493734,
+                0.8295739348370929
+              ],
+              "higher_wins": 1467,
+              "score_ties": 194,
+              "lower_wins": 243,
+              "total_pairs": 1904
+            }
+          ],
+          "value": 0.8214285714285714,
+          "ci": [
+            0.726890756302521,
+            0.9020483193277311
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7839598997493734,
+            0.8295739348370929
+          ],
+          "missing": 2
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          56,
+          34
+        ],
+        "total_by_grade": [
+          57,
+          35
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.8214285714285714,
+            "paired_gain": 0.26890756302521,
+            "paired_ci": [
+              0.1318146008403361,
+              0.4104516806722689
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.6848739495798319,
+            "paired_gain": 0.13235294117647056,
+            "paired_ci": [
+              0.018356092436974836,
+              0.24868697478991597
+            ],
+            "maxT_p": 0.005
+          },
+          "rubric": {
+            "rank": 0.5525210084033614,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.43475
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.6289653361344537,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "margin_pilot | Dec16/24 frozen anonymous PDF; different Nov12 locator": {
+      "n": 27,
+      "valid": 27,
+      "recognized": 0,
+      "quote_failure": 0,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 27,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              14,
+              14
+            ],
+            "2": [
+              13,
+              13
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                13,
+                14
+              ],
+              "value": 0.6510989010989011,
+              "ci": [
+                0.4340659340659341,
+                0.8516483516483516
+              ],
+              "coverage_bounds": [
+                0.6510989010989011,
+                0.651098901098901
+              ],
+              "higher_wins": 115,
+              "score_ties": 7,
+              "lower_wins": 60,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.6510989010989011,
+          "ci": [
+            0.4340659340659341,
+            0.8516483516483516
+          ],
+          "p": 0.0966,
+          "coverage_bounds": [
+            0.6510989010989011,
+            0.651098901098901
+          ],
+          "missing": 0
+        },
+        "rubric": {
+          "total": 27,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              14,
+              14
+            ],
+            "2": [
+              13,
+              13
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                13,
+                14
+              ],
+              "value": 0.3901098901098901,
+              "ci": [
+                0.18956043956043955,
+                0.6043956043956044
+              ],
+              "coverage_bounds": [
+                0.3901098901098901,
+                0.39010989010989006
+              ],
+              "higher_wins": 49,
+              "score_ties": 44,
+              "lower_wins": 89,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.3901098901098901,
+          "ci": [
+            0.18956043956043955,
+            0.6043956043956044
+          ],
+          "p": 0.8424,
+          "coverage_bounds": [
+            0.3901098901098901,
+            0.39010989010989006
+          ],
+          "missing": 0
+        },
+        "early": {
+          "total": 27,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              14,
+              14
+            ],
+            "2": [
+              13,
+              13
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                13,
+                14
+              ],
+              "value": 0.7912087912087912,
+              "ci": [
+                0.601510989010989,
+                0.945054945054945
+              ],
+              "coverage_bounds": [
+                0.7912087912087912,
+                0.7912087912087911
+              ],
+              "higher_wins": 136,
+              "score_ties": 16,
+              "lower_wins": 30,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.7912087912087912,
+          "ci": [
+            0.601510989010989,
+            0.945054945054945
+          ],
+          "p": 0.0041,
+          "coverage_bounds": [
+            0.7912087912087912,
+            0.7912087912087911
+          ],
+          "missing": 0
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          14,
+          13
+        ],
+        "total_by_grade": [
+          14,
+          13
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.7912087912087912,
+            "paired_gain": 0.40109890109890106,
+            "paired_ci": [
+              0.13186813186813184,
+              0.6620879120879121
+            ],
+            "maxT_p": 0.0095
+          },
+          "peer_score": {
+            "rank": 0.6510989010989011,
+            "paired_gain": 0.260989010989011,
+            "paired_ci": [
+              0.038461538461538436,
+              0.4917582417582418
+            ],
+            "maxT_p": 0.2245
+          },
+          "rubric": {
+            "rank": 0.3901098901098901,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.99025
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.7252747252747253,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "margin_pilot | Nov17 frozen anonymous PDF; different Nov12 locator": {
+      "n": 13,
+      "valid": 13,
+      "recognized": 0,
+      "quote_failure": 0,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 13,
+          "n": 13,
+          "by_grade": {
+            "0": [
+              6,
+              6
+            ],
+            "2": [
+              7,
+              7
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                7,
+                6
+              ],
+              "value": 0.5238095238095238,
+              "ci": [
+                0.21428571428571427,
+                0.8690476190476191
+              ],
+              "coverage_bounds": [
+                0.5238095238095238,
+                0.5238095238095237
+              ],
+              "higher_wins": 21,
+              "score_ties": 2,
+              "lower_wins": 19,
+              "total_pairs": 42
+            }
+          ],
+          "value": 0.5238095238095238,
+          "ci": [
+            0.21428571428571427,
+            0.8690476190476191
+          ],
+          "p": 0.4707,
+          "coverage_bounds": [
+            0.5238095238095238,
+            0.5238095238095237
+          ],
+          "missing": 0
+        },
+        "rubric": {
+          "total": 13,
+          "n": 13,
+          "by_grade": {
+            "0": [
+              6,
+              6
+            ],
+            "2": [
+              7,
+              7
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                7,
+                6
+              ],
+              "value": 0.20238095238095238,
+              "ci": [
+                0.0,
+                0.47619047619047616
+              ],
+              "coverage_bounds": [
+                0.20238095238095238,
+                0.20238095238095233
+              ],
+              "higher_wins": 5,
+              "score_ties": 7,
+              "lower_wins": 30,
+              "total_pairs": 42
+            }
+          ],
+          "value": 0.20238095238095238,
+          "ci": [
+            0.0,
+            0.47619047619047616
+          ],
+          "p": 0.9784,
+          "coverage_bounds": [
+            0.20238095238095238,
+            0.20238095238095233
+          ],
+          "missing": 0
+        },
+        "early": {
+          "total": 13,
+          "n": 13,
+          "by_grade": {
+            "0": [
+              6,
+              6
+            ],
+            "2": [
+              7,
+              7
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                7,
+                6
+              ],
+              "value": 0.7738095238095238,
+              "ci": [
+                0.4880952380952381,
+                0.9761904761904762
+              ],
+              "coverage_bounds": [
+                0.7738095238095238,
+                0.7738095238095237
+              ],
+              "higher_wins": 30,
+              "score_ties": 5,
+              "lower_wins": 7,
+              "total_pairs": 42
+            }
+          ],
+          "value": 0.7738095238095238,
+          "ci": [
+            0.4880952380952381,
+            0.9761904761904762
+          ],
+          "p": 0.0518,
+          "coverage_bounds": [
+            0.7738095238095238,
+            0.7738095238095237
+          ],
+          "missing": 0
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          6,
+          7
+        ],
+        "total_by_grade": [
+          6,
+          7
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.7738095238095238,
+            "paired_gain": 0.5714285714285714,
+            "paired_ci": [
+              0.09523809523809523,
+              0.9285714285714286
+            ],
+            "maxT_p": 0.14325
+          },
+          "peer_score": {
+            "rank": 0.5238095238095238,
+            "paired_gain": 0.32142857142857145,
+            "paired_ci": [
+              -0.0357142857142857,
+              0.7142857142857143
+            ],
+            "maxT_p": 0.86825
+          },
+          "rubric": {
+            "rank": 0.20238095238095238,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 1.0
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.8333333333333334,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "pilot | Nov17 frozen anonymous PDF; different Nov12 locator": {
+      "n": 40,
+      "valid": 35,
+      "recognized": 0,
+      "quote_failure": 2,
+      "unusable": 1,
+      "errors": 2,
+      "scores": {
+        "peer_score": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.5882352941176471,
+              "ci": [
+                0.39052287581699346,
+                0.7761437908496732
+              ],
+              "coverage_bounds": [
+                0.45,
+                0.6849999999999999
+              ],
+              "higher_wins": 175,
+              "score_ties": 10,
+              "lower_wins": 121,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.5882352941176471,
+          "ci": [
+            0.39052287581699346,
+            0.7761437908496732
+          ],
+          "p": 0.1922,
+          "coverage_bounds": [
+            0.45,
+            0.6849999999999999
+          ],
+          "missing": 5
+        },
+        "rubric": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.46078431372549017,
+              "ci": [
+                0.2777777777777778,
+                0.6503267973856209
+              ],
+              "coverage_bounds": [
+                0.3525,
+                0.5875
+              ],
+              "higher_wins": 102,
+              "score_ties": 78,
+              "lower_wins": 126,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.46078431372549017,
+          "ci": [
+            0.2777777777777778,
+            0.6503267973856209
+          ],
+          "p": 0.645,
+          "coverage_bounds": [
+            0.3525,
+            0.5875
+          ],
+          "missing": 5
+        },
+        "early": {
+          "total": 40,
+          "n": 35,
+          "by_grade": {
+            "0": [
+              18,
+              20
+            ],
+            "2": [
+              17,
+              20
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                17,
+                18
+              ],
+              "value": 0.9248366013071896,
+              "ci": [
+                0.8300653594771242,
+                0.9901960784313726
+              ],
+              "coverage_bounds": [
+                0.7075,
+                0.9425
+              ],
+              "higher_wins": 272,
+              "score_ties": 22,
+              "lower_wins": 12,
+              "total_pairs": 306
+            }
+          ],
+          "value": 0.9248366013071896,
+          "ci": [
+            0.8300653594771242,
+            0.9901960784313726
+          ],
+          "p": 0.0001,
+          "coverage_bounds": [
+            0.7075,
+            0.9425
+          ],
+          "missing": 5
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          18,
+          17
+        ],
+        "total_by_grade": [
+          20,
+          20
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.9248366013071896,
+            "paired_gain": 0.4640522875816994,
+            "paired_ci": [
+              0.2549019607843137,
+              0.6618464052287578
+            ],
+            "maxT_p": 0.00025
+          },
+          "peer_score": {
+            "rank": 0.5882352941176471,
+            "paired_gain": 0.1274509803921569,
+            "paired_ci": [
+              -0.06699346405228757,
+              0.3300653594771242
+            ],
+            "maxT_p": 0.419
+          },
+          "rubric": {
+            "rank": 0.46078431372549017,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.9255
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.7026143790849673,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "repair_pilot | Dec16/24 frozen anonymous PDF; different Nov12 locator": {
+      "n": 30,
+      "valid": 27,
+      "recognized": 0,
+      "quote_failure": 3,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 30,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              13,
+              14
+            ],
+            "2": [
+              14,
+              16
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                14,
+                13
+              ],
+              "value": 0.4642857142857143,
+              "ci": [
+                0.24725274725274726,
+                0.695054945054945
+              ],
+              "coverage_bounds": [
+                0.37723214285714285,
+                0.5647321428571428
+              ],
+              "higher_wins": 81,
+              "score_ties": 7,
+              "lower_wins": 94,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.4642857142857143,
+          "ci": [
+            0.24725274725274726,
+            0.695054945054945
+          ],
+          "p": 0.6275,
+          "coverage_bounds": [
+            0.37723214285714285,
+            0.5647321428571428
+          ],
+          "missing": 3
+        },
+        "rubric": {
+          "total": 30,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              13,
+              14
+            ],
+            "2": [
+              14,
+              16
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                14,
+                13
+              ],
+              "value": 0.5521978021978022,
+              "ci": [
+                0.33516483516483514,
+                0.7692307692307693
+              ],
+              "coverage_bounds": [
+                0.4486607142857143,
+                0.6361607142857144
+              ],
+              "higher_wins": 81,
+              "score_ties": 39,
+              "lower_wins": 62,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.5521978021978022,
+          "ci": [
+            0.33516483516483514,
+            0.7692307692307693
+          ],
+          "p": 0.3151,
+          "coverage_bounds": [
+            0.4486607142857143,
+            0.6361607142857144
+          ],
+          "missing": 3
+        },
+        "early": {
+          "total": 30,
+          "n": 27,
+          "by_grade": {
+            "0": [
+              13,
+              14
+            ],
+            "2": [
+              14,
+              16
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                14,
+                13
+              ],
+              "value": 0.804945054945055,
+              "ci": [
+                0.6153846153846154,
+                0.9532967032967034
+              ],
+              "coverage_bounds": [
+                0.6540178571428572,
+                0.8415178571428572
+              ],
+              "higher_wins": 137,
+              "score_ties": 19,
+              "lower_wins": 26,
+              "total_pairs": 182
+            }
+          ],
+          "value": 0.804945054945055,
+          "ci": [
+            0.6153846153846154,
+            0.9532967032967034
+          ],
+          "p": 0.0033,
+          "coverage_bounds": [
+            0.6540178571428572,
+            0.8415178571428572
+          ],
+          "missing": 3
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          13,
+          14
+        ],
+        "total_by_grade": [
+          14,
+          16
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.804945054945055,
+            "paired_gain": 0.25274725274725274,
+            "paired_ci": [
+              -0.035714285714285705,
+              0.5248626373626366
+            ],
+            "maxT_p": 0.00725
+          },
+          "peer_score": {
+            "rank": 0.4642857142857143,
+            "paired_gain": -0.08791208791208793,
+            "paired_ci": [
+              -0.24450549450549447,
+              0.06607142857142786
+            ],
+            "maxT_p": 0.897
+          },
+          "rubric": {
+            "rank": 0.5521978021978022,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.60175
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.728021978021978,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    },
+    "repair_pilot | Nov17 frozen anonymous PDF; different Nov12 locator": {
+      "n": 10,
+      "valid": 9,
+      "recognized": 0,
+      "quote_failure": 1,
+      "unusable": 0,
+      "errors": 0,
+      "scores": {
+        "peer_score": {
+          "total": 10,
+          "n": 9,
+          "by_grade": {
+            "0": [
+              5,
+              6
+            ],
+            "2": [
+              4,
+              4
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                4,
+                5
+              ],
+              "value": 0.725,
+              "ci": [
+                0.3,
+                1.0
+              ],
+              "coverage_bounds": [
+                0.6041666666666666,
+                0.7708333333333331
+              ],
+              "higher_wins": 14,
+              "score_ties": 1,
+              "lower_wins": 5,
+              "total_pairs": 20
+            }
+          ],
+          "value": 0.725,
+          "ci": [
+            0.3,
+            1.0
+          ],
+          "p": 0.1647,
+          "coverage_bounds": [
+            0.6041666666666666,
+            0.7708333333333331
+          ],
+          "missing": 1
+        },
+        "rubric": {
+          "total": 10,
+          "n": 9,
+          "by_grade": {
+            "0": [
+              5,
+              6
+            ],
+            "2": [
+              4,
+              4
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                4,
+                5
+              ],
+              "value": 0.45,
+              "ci": [
+                0.125,
+                0.775
+              ],
+              "coverage_bounds": [
+                0.375,
+                0.5416666666666666
+              ],
+              "higher_wins": 4,
+              "score_ties": 10,
+              "lower_wins": 6,
+              "total_pairs": 20
+            }
+          ],
+          "value": 0.45,
+          "ci": [
+            0.125,
+            0.775
+          ],
+          "p": 0.8372,
+          "coverage_bounds": [
+            0.375,
+            0.5416666666666666
+          ],
+          "missing": 1
+        },
+        "early": {
+          "total": 10,
+          "n": 9,
+          "by_grade": {
+            "0": [
+              5,
+              6
+            ],
+            "2": [
+              4,
+              4
+            ]
+          },
+          "pairs": [
+            {
+              "high": 2,
+              "low": 0,
+              "n": [
+                4,
+                5
+              ],
+              "value": 0.7,
+              "ci": [
+                0.25,
+                1.0
+              ],
+              "coverage_bounds": [
+                0.5833333333333334,
+                0.7500000000000001
+              ],
+              "higher_wins": 13,
+              "score_ties": 2,
+              "lower_wins": 5,
+              "total_pairs": 20
+            }
+          ],
+          "value": 0.7,
+          "ci": [
+            0.25,
+            1.0
+          ],
+          "p": 0.194,
+          "coverage_bounds": [
+            0.5833333333333334,
+            0.7500000000000001
+          ],
+          "missing": 1
+        }
+      },
+      "paired": {
+        "n_by_grade": [
+          5,
+          4
+        ],
+        "total_by_grade": [
+          6,
+          4
+        ],
+        "columns": {
+          "early": {
+            "rank": 0.7,
+            "paired_gain": 0.24999999999999994,
+            "paired_ci": [
+              -0.175,
+              0.675
+            ],
+            "maxT_p": 0.31125
+          },
+          "peer_score": {
+            "rank": 0.725,
+            "paired_gain": 0.27499999999999997,
+            "paired_ci": [
+              0.024999999999999994,
+              0.5
+            ],
+            "maxT_p": 0.288
+          },
+          "rubric": {
+            "rank": 0.45,
+            "paired_gain": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ],
+            "maxT_p": 0.91
+          }
+        },
+        "baseline": "rubric",
+        "draws": 3999,
+        "status": "common-paper estimates",
+        "family_cutoff": 0.9,
+        "note": "Adjusted p tests superiority to random across submitted columns. The paired interval is for the gain over the designated baseline; it is not selection adjusted. Replicate that gain on an independent edition."
+      }
+    }
+  },
+  "counts_by_route": {
+    "Nov17 frozen anonymous PDF; different Nov12 locator": 155,
+    "Dec16/24 frozen anonymous PDF; different Nov12 locator": 231
+  },
+  "registered_eligible": 386,
+  "exact_nov12": 0,
+  "portable_forecast_phase": "margin_main"
+}
