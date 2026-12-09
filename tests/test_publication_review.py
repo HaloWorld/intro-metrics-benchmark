@@ -272,6 +272,21 @@ def test_screen_before_url_mask(payload, expect):
     assert mask("Library https://example.org/a.") == "Library [URL]."
 
 
+@pytest.mark.parametrize(
+    "url,punctuation",
+    [
+        ("https://example.org/data", "。"),
+        ("www.example.org/数据?fold=1,2#结果", "，"),
+        ("example.org/data", "；"),
+    ],
+)
+def test_numbered_intro_keeps_chinese_prose_after_url(url, punctuation):
+    prefix = "我们使用第三方数据集 "
+    suffix = punctuation + "实验结果表明，新方法优于基线。"
+    src = prepare({"introduction": prefix + url + suffix}, "intro")
+    assert src.intro == {"I0001": prefix + "[URL]" + suffix}
+
+
 def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
     with patch("publication_review.reader.batch.run", side_effect=AssertionError):
         a = review(

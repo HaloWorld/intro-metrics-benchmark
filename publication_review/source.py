@@ -8,8 +8,11 @@ from urllib.parse import urlsplit
 
 from .model import TYPES, canonical, sha
 
+# Chinese punctuation can separate a URL from the next sentence without a space.
 URL = re.compile(
-    r"(?i)(?:https?://|www\.|(?<![\w.])(?:[\w-]+\.)+(?:org|com|edu|net|io|ai|co|dev|ac\.[a-z]{2}|cn|uk|de|fr)(?=/|\b))[^\s<>{}\[\]\"\\]*"
+    r"(?i)(?:https?://|www\.|(?<![\w.])(?:[\w-]+\.)+"
+    r"(?:org|com|edu|net|io|ai|co|dev|ac\.[a-z]{2}|cn|uk|de|fr)(?=/|\b))"
+    r'[^\s<>{}\[\]"\\。，、；：！？（）“”‘’「」『』《》【】…]*'
 )
 OWN = re.compile(
     r"(?i)(?:\bour (?:source code|code|repository|project(?: page| website)?|implementation|data and code)\b"
@@ -74,7 +77,7 @@ def normalized_urls(text):
 
 def mask(text):
     def hide(m):
-        clean = m[0].rstrip(".,;:!?)，。；）")
+        clean = m[0].rstrip(".,;:!?)")
         return "[URL]" + m[0][len(clean) :]
 
     return URL.sub(hide, normalized_urls(text))
