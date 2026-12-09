@@ -141,8 +141,9 @@ def body_result(source, answer, targets, evidence):
     return {"status": "ready", "reason": "", "targets": targets, "items": items}
 
 
-def run_source(source, mode, reader, citation_reader=None):
+def run_source(source, mode, reader):
     evidence = Evidence()
+    receipts = reader.receipts
     body_notes = list(source.body_check["notes"])
     if blocked(source.intro_check):
         intro = no_intro("引言未通过输入检查", source.paper_type)
@@ -158,6 +159,7 @@ def run_source(source, mode, reader, citation_reader=None):
     elif blocked(source.intro_check) or blocked(source.body_check):
         body = no_body("withheld", "引言或正文未通过输入检查")
     else:
+        citation_note = ""
         try:
             targets = targets_result(
                 source,
@@ -180,27 +182,30 @@ def run_source(source, mode, reader, citation_reader=None):
                 ],
             }
             answer = reader.read("risks", payload)
-            if citation_reader is not None:
-                if [r["stage"] for r in reader.receipts] == ["v1", "claims", "risks"]:
-                    answer, note = reselect_body_citations(
-                        answer, source.body, citation_reader
+            if len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts):
+                original_risk = receipts[-1]
+                answer, citation_note = reselect_body_citations(
+                    answer, source.body, reader
+                )
+                if citation_note:
+                    body_notes.append(citation_note)
+                if receipts[-1] is not original_risk:
+                    body_notes.append(
+                        f"沿用原正文请求 {original_risk['request_sha256']} 的评审发现。"
+                        "本次正文计费回执对应引文重选。"
                     )
-                    if note:
-                        body_notes.append(note)
-                else:
-                    body_notes.append("引文重选需要同一稿件已有的三份评审回执。")
+                    # The original risk read was cached. Report the actual selection receipt.
+                    receipts = [*receipts[:2], receipts[-1]]
+            else:
+                citation_note = (
+                    "保留稿件和缓存，重跑原命令可只重选失败引文，最多新增一次模型请求。"
+                )
             body = body_result(source, answer, targets, evidence)
         except (Unavailable, EvidenceError) as exc:
-            body = no_body("withheld", str(exc))
-    receipts = reader.receipts
-    if citation_reader is not None and citation_reader.receipts:
-        # The initial review is cache-only on a reselection run. Account for its
-        # two upstream stages and the actual risks request made on this run.
-        body_notes.append(
-            f"沿用原正文请求 {receipts[-1]['request_sha256']} 的评审发现。"
-            "本次正文计费回执对应引文重选。"
-        )
-        receipts = [*receipts[:-1], *citation_reader.receipts]
+            reason = str(exc)
+            if isinstance(exc, EvidenceError) and citation_note:
+                reason += "。" + citation_note
+            body = no_body("withheld", reason)
     result = {
         "schema_version": "1.0.1",
         "mode": mode,
@@ -225,26 +230,16 @@ def review(
     transport="sync",
     cache=None,
     offline=False,
-    reselect_citations=False,
 ):
     """Review a local path, public paper URL/ID, introduction text or manuscript dict.
 
     mode="full" also reviews body risks. anonymity="strict" screens the original
     input. offline=True uses previously saved documents and reader receipts only.
-    reselect_citations=True reuses a cached full review and asks the reader only
-    to reselect failed body citations. It can make one additional request.
+    Repeating a cached full review can make one request for failed body citations.
     """
     if mode not in ("intro", "full") or anonymity not in ("author", "strict"):
         raise ValueError("请选择有效的 mode 和 anonymity")
-    if reselect_citations and mode != "full":
-        raise ValueError("正文引文重选需要 --mode full")
     directory = cache_dir(cache)
-    cache_only = offline or reselect_citations
-    reader = Reader(directory, transport, cache_only)
-    source = prepare(
-        load_input(manuscript, mode, directory, cache_only), mode, anonymity
-    )
-    citation_reader = (
-        Reader(directory, transport, offline) if reselect_citations else None
-    )
-    return run_source(source, mode, reader, citation_reader)
+    reader = Reader(directory, transport, offline)
+    source = prepare(load_input(manuscript, mode, directory, offline), mode, anonymity)
+    return run_source(source, mode, reader)

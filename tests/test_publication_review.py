@@ -208,21 +208,21 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tm
     ):
         original = review(paper, mode="full", transport="batch", cache=tmp_path)
     assert original["body"]["status"] == "withheld"
+    assert "重跑原命令" in original["body"]["reason"]
+    assert [stage for stage, _ in requests] == ["v1", "claims", "risks"]
     paths = list((tmp_path / "answers").glob("*/receipt.json"))
     snapshots = {path: path.read_bytes() for path in paths}
     assert len(snapshots) == 3
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        pending = review(paper, mode="full", cache=tmp_path, offline=True)
+    assert pending["body"]["status"] == "withheld"
+    assert pending["quality"]["billing"]["new_usd"] == "0"
     requests.clear()
     with patch(
         "publication_review.reader.batch.run",
         side_effect=fake_transport({"risk_citations": {"R1": 1}}, requests),
     ):
-        recovered = review(
-            paper,
-            mode="full",
-            cache=tmp_path,
-            transport="batch",
-            reselect_citations=True,
-        )
+        recovered = review(paper, mode="full", transport="batch", cache=tmp_path)
     assert [k for k, _ in requests] == ["risk_citations"]
     [task] = requests[0][1]["references"]
     assert (
@@ -265,15 +265,13 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tm
     doc = tmp_path / "test.json"
     doc.write_text(json.dumps(paper))
     out = tmp_path / "recovered"
-    with patch("publication_review.reader.batch.run", side_effect=AssertionError):
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
         assert (
             main(
                 [
                     str(doc),
                     "--mode",
                     "full",
-                    "--offline",
-                    "--reselect-citations",
                     "--cache",
                     str(tmp_path),
                     "--out",
@@ -290,13 +288,11 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tm
         assert replay["quality"]["billing"]["new_usd"] == "0"
         assert (
             review(paper, mode="full", offline=True, cache=tmp_path)["body"]
-            == original["body"]
+            == recovered["body"]
         )
 
 
-def test_reselection_abstention_is_atomic_and_missing_cache_cannot_trigger_full_review(
-    tmp_path,
-):
+def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path):
     paper, replies = duplicate_citation_case()
     replies["risks"]["items"]["rigor"][0]["references"][0]["quote"] = (
         "during the listening session"
@@ -312,28 +308,41 @@ def test_reselection_abstention_is_atomic_and_missing_cache_cannot_trigger_full_
         "publication_review.reader.batch.run",
         side_effect=fake_transport({"risk_citations": {"R1": 1, "R2": 0}}, requests),
     ):
-        got = review(
-            paper,
-            mode="full",
-            transport="batch",
-            cache=tmp_path,
-            reselect_citations=True,
-        )
+        got = review(paper, mode="full", transport="batch", cache=tmp_path)
     assert len(requests) == 1 and [
         r["block"] for r in requests[0][1]["references"]
     ] == ["B0002", "B0001"]
-    assert got["body"] == original["body"] and got["intro"] == original["intro"]
-    assert any("未获读者确认" in note for note in got["quality"]["body"]["notes"])
+    assert got["body"]["status"] == "withheld" and got["body"]["items"] is None
+    assert "未获读者确认" in got["body"]["reason"] and got["intro"] == original["intro"]
     with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
-        paper["body"][0]["text"] += " The revised manuscript includes another group."
-        changed = review(paper, mode="full", cache=tmp_path, reselect_citations=True)
-        empty = review(
-            paper, mode="full", cache=tmp_path / "empty", reselect_citations=True
+        replay = review(paper, mode="full", cache=tmp_path)
+        assert (
+            replay["body"] == got["body"]
+            and replay["quality"]["billing"]["new_usd"] == "0"
         )
-    assert changed["body"]["status"] == empty["body"]["status"] == "withheld"
-    assert empty["quality"]["billing"]["new_usd"] == "0"
-    with pytest.raises(ValueError, match="full"):
-        review(paper, cache=tmp_path, reselect_citations=True)
+        empty = review(paper, mode="full", cache=tmp_path / "empty", offline=True)
+        assert (
+            empty["body"]["status"] == "withheld"
+            and empty["quality"]["billing"]["new_usd"] == "0"
+        )
+
+    paper["body"][0]["text"] += " The revised manuscript includes another group."
+    requests.clear()
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport(replies, requests),
+    ):
+        changed = review(paper, mode="full", transport="batch", cache=tmp_path)
+    assert [stage for stage, _ in requests] == ["risks"]
+    assert (
+        changed["body"]["status"] == "withheld"
+        and changed["intro"] == original["intro"]
+    )
+    assert [r["origin"] for r in changed["quality"]["billing"]["receipts"]] == [
+        "cache",
+        "cache",
+        "batch",
+    ]
 
 
 def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_path):
@@ -350,7 +359,7 @@ def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_pa
     ):
         expected = review(PAPER, mode="full", transport="batch", cache=tmp_path)
     with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
-        recovered = review(PAPER, mode="full", cache=tmp_path, reselect_citations=True)
+        recovered = review(PAPER, mode="full", cache=tmp_path)
     assert (
         recovered["body"] == expected["body"]
         and recovered["quality"]["billing"]["new_usd"] == "0"
