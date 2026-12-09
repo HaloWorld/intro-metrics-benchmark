@@ -1,6 +1,5 @@
 """Resumable OpenAI Batch transport used by the single-manuscript author reader."""
 
-import fcntl
 import json
 import re
 import time
@@ -10,10 +9,11 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
+from filelock import FileLock
 from jsonschema import Draft202012Validator
-from scripts.reviewer_criteria.files import ROOT, digest, dump
 
-DOTENV = ROOT / ".env"
+from .storage import api_key, digest, dump
+
 ORIGIN = "https://api.openai.com/v1/"
 
 
@@ -21,19 +21,8 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
-def _project_key():
-    values = []
-    if DOTENV.is_file():
-        for line in DOTENV.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.partition("=")
-            if sep and name.strip() == "OPENAI_API_KEY":
-                value = value.strip()
-                if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-                    value = value[1:-1]
-                values.append(value)
-    if len(values) != 1 or not values[0] or not all("!" <= c <= "~" for c in values[0]):
-        raise RuntimeError("Set one OPENAI_API_KEY in the repository's .env")
-    return values[0]
+class NotSubmitted(RuntimeError):
+    """Local setup or an explicit provider rejection prevented this call."""
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -74,12 +63,12 @@ def _usage(response):
     try:
         usage = response["usage"]
         details = usage["input_tokens_details"]
-        counts = dict(
-            input_tokens=usage["input_tokens"],
-            cached_input_tokens=details["cached_tokens"],
-            cache_write_tokens=details.get("cache_write_tokens", 0),
-            output_tokens=usage["output_tokens"],
-        )
+        counts = {
+            "input_tokens": usage["input_tokens"],
+            "cached_input_tokens": details["cached_tokens"],
+            "cache_write_tokens": details.get("cache_write_tokens", 0),
+            "output_tokens": usage["output_tokens"],
+        }
     except (KeyError, TypeError, AttributeError):
         raise ValueError("Missing token usage") from None
     if any(type(n) is not int or n < 0 for n in counts.values()):
@@ -128,7 +117,10 @@ def request(
     idempotency=None,
     raw=False,
 ):
-    key = _project_key()
+    try:
+        key = api_key()
+    except RuntimeError as exc:
+        raise NotSubmitted(str(exc)) from None
     if data and key.encode() in data:
         raise ValueError("Credential present in upload")
     req = Request(
@@ -152,12 +144,22 @@ def request(
             if isinstance(message, str) and re.fullmatch(r"[a-z_]{1,45}", message)
             else "request"
         )
-        raise RuntimeError(f"OpenAI HTTP {code} ({label})") from None
+        error = (
+            NotSubmitted
+            if code in (400, 401, 403, 404, 413, 422, 429)
+            else RuntimeError
+        )
+        raise error(f"OpenAI HTTP {code} ({label})") from None
     except OSError:
         raise RuntimeError("OpenAI connection interrupted") from None
     if key.encode() in body:
         raise ValueError("Invalid provider response")
-    return body if raw else json.loads(body)
+    if raw:
+        return body
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise RuntimeError("OpenAI 返回了不可读的回执") from None
 
 
 def reconcile(tag):
@@ -189,8 +191,7 @@ def run(rows, cache):
     directory = cache / tag
     directory.mkdir(parents=True, exist_ok=True)
     state_path = directory / "state.json"
-    with (directory / "lock").open("ab") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with FileLock(directory / "lock"):
         state = (
             json.loads(state_path.read_bytes())
             if state_path.exists()
@@ -225,12 +226,12 @@ def run(rows, cache):
                     "POST",
                     "batches",
                     _json(
-                        dict(
-                            input_file_id=state["file_id"],
-                            endpoint="/v1/responses",
-                            completion_window="24h",
-                            metadata={"input_sha": tag},
-                        )
+                        {
+                            "input_file_id": state["file_id"],
+                            "endpoint": "/v1/responses",
+                            "completion_window": "24h",
+                            "metadata": {"input_sha": tag},
+                        }
                     ).encode(),
                     idempotency="create-" + tag,
                 )
@@ -273,16 +274,16 @@ def run(rows, cache):
                     raise ValueError("Unmatched or duplicated batch response")
                 wire = item.get("response") or {}
                 body = wire.get("body") or {}
-                receipt = dict(
-                    fingerprint=k,
-                    route="Batch",
-                    model=body.get("model"),
-                    response_id=body.get("id"),
-                    usage=None,
-                    cost_usd=None,
-                    status="provider_failure",
-                    answer=None,
-                )
+                receipt = {
+                    "fingerprint": k,
+                    "route": "Batch",
+                    "model": body.get("model"),
+                    "response_id": body.get("id"),
+                    "usage": None,
+                    "cost_usd": None,
+                    "status": "provider_failure",
+                    "answer": None,
+                }
                 if body.get("usage") is not None:
                     if body.get("model") != MODEL:
                         raise ValueError("Unexpected billed model")
@@ -312,14 +313,14 @@ def run(rows, cache):
                 + str(state["validation_codes"])
             )
         for k in by_id.keys() - records.keys():
-            records[k] = dict(
-                fingerprint=k,
-                route="Batch",
-                model=None,
-                response_id=None,
-                usage=None,
-                cost_usd=None,
-                status="missing",
-                answer=None,
-            )
+            records[k] = {
+                "fingerprint": k,
+                "route": "Batch",
+                "model": None,
+                "response_id": None,
+                "usage": None,
+                "cost_usd": None,
+                "status": "missing",
+                "answer": None,
+            }
         return records

@@ -1,0 +1,14 @@
+{
+  "standard": "numbered-introduction-v1",
+  "version": "1.0.0",
+  "report_schema": "1.0.1",
+  "source_commit": "b81ac28c4f40f3ee981146215a6865e8e6483604",
+  "sha256": {
+    "reference_profiles.json": "0e27a23fceef7a7cd2ba84a7e57fafb68cc4b39e1590a939483268f241cc5331",
+    "report-1.0.0.schema.json": "63c047943da96010beeed72b01187766416cae0427cdd9cd59d36de94472d35f",
+    "report.schema.json": "a011dfb1bc5769d5be4a65623d7d57ade028fb89418bf72211fb98b3d5ed6422",
+    "rubric.md": "fd5de273e4603f7fd4f834e30c2371f471c9802b0d686ded527fd73d77ef423a",
+    "scoring.json": "07cad162de0333a4d56a0853eab916e9e7658dfed777b4b52b4b17af80c4ba9c",
+    "validation.json": "d617ec97706cda70fecc83fcd9f5e108885ebd0511494e27b55f1d72bd8e6136"
+  }
+}

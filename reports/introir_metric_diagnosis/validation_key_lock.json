@@ -1,8 +1,0 @@
-{
-  "utc": "2026-12-05T08:01:59+00:00",
-  "sha256": {
-    "controlled.json": "391b64df228fc9145c861dbee9dbd4173d02c20ee9220d5621fb1629fc20695f",
-    "reference_keys.json": "ac4fc9948b97ee5009b07b58103970252d2fd8b12afc8beee5b869e7242eeae2",
-    "physical_fact_checks.json": "18e08bf75d4c4f59cc5545e10a0e89b93c25b98fad4e26b70cb74a925833acb8"
-  }
-}

@@ -1,9 +1,0 @@
-<!-- TABLE I: A comparative overview of typical rendering pipelines. The rendering speed is measured in FPS for executing the corresponding implementation with state-of-the-art accuracy vs. efficiency trade-offs [17, 72, 87, 40] on the challenging Unbounded-360 dataset [8], using an edge GPU Orin NX [76], with a rendering resolution of 1280$\times$720 [88, 51]. The rendering quality and storage efficiency are cited from the corresponding works, which are measured by Peak Signal-to-Noise Ratio (PSNR) and required storage in megabytes (MB), respectively, across seven publicly accessible scenes from the Unbounded-360 dataset [8]. The CG toolchain compatibility is assessed based on integration support in prevalent CG tools [30, 18, 23, 7]. -->
-
-| Dominant Scene Representation | Rendering Technique | Rendering Speed | Rendering Quality | Storage Efficiency | CG Toolchain Compatibility | Representative Works |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mesh | Rasterization | Very High ($\leq$ 20 FPS on [76]) | Low ($\leq$ 28 PSNR) | Medium ($\leq$ 700 MB) | Very High (✔Unity ✔Blender ✔UE ✔Maya) | [17, 113, 100, 54] |
-| MLP | Volume Rendering | Low ($\leq$ 0.2 FPS on [76]) | Very High ($\leq$ 33 PSNR) | Very High ($\leq$ 40 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [67, 105, 99, 104] |
-| Low-Rank Decomposed Grid | Volume Rendering | High ($\leq$ 10 FPS on [76]) | Medium ($\leq$ 29 PSNR) | High ($\leq$ 160 MB) | Low (✔Unity ✘Blender ✘UE ✘Maya) | [14, 88, 15, 107] |
-| Hash Grid | Volume Rendering | Medium ($\leq$ 1 FPS on [76]) | Medium ($\leq$ 30 PSNR) | High ($\leq$ 110 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [72, 9, 43, 78] |
-| 3D Gaussian | Splat-Based Rasterization | High ($\leq$ 5 FPS on [76]) | Very High ($\leq$ 32 PSNR) | Medium ($\leq$ 600 MB) | High (✔Unity ✔Blender ✔UE ✘Maya) | [40, 59, 112, 41] |

@@ -1,55 +1,64 @@
-"""python -m publication_review --input paper.md --mode full --out reports/my-paper"""
+"""Command line for the single-manuscript review."""
 
 import argparse
-import os
 import sys
 from pathlib import Path
 
 from jsonschema import ValidationError
-from .archive import SAMPLES, sample
-from .review import review
-from .render import save
-from .source import load_input
+
+from . import review, save
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="从单篇匿名稿生成作者报告")
-    group = p.add_mutually_exclusive_group(required=True)
-    group.add_argument(
-        "--input", type=Path, help="单篇 UTF-8 Markdown、TXT 引言或 JSON"
-    )
-    group.add_argument("--sample", choices=SAMPLES, help="离线核对并重建一个历史样板")
-    p.add_argument("--mode", choices=("intro", "full"), default="intro")
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--cache", type=Path, help="产品 Batch 回执缓存")
-    p.add_argument("--offline", action="store_true", help="只准使用已有回执")
-    p.add_argument(
-        "--source-cache",
-        type=Path,
-        default=os.environ.get("PUBLICATION_SOURCE_CACHE"),
-        help="历史原稿 local 目录，仅用于 --sample",
+    p = argparse.ArgumentParser(
+        prog="publication-review", description="单篇论文投稿前诊断"
     )
     p.add_argument(
-        "--archive-root",
-        type=Path,
-        help="原答所在的本地 reports/reviewer_criteria 目录，与 --source-cache 合用",
+        "manuscript",
+        nargs="?",
+        help="本地 PDF、Markdown、TXT、JSON，或论文链接、arXiv/OpenReview ID",
     )
+    p.add_argument("--input", dest="input_option", help=argparse.SUPPRESS)
+    p.add_argument(
+        "--mode",
+        choices=("intro", "full"),
+        default="intro",
+        help="只评引言（默认），或同时检查正文",
+    )
+    p.add_argument(
+        "--anonymity",
+        choices=("author", "strict"),
+        default="author",
+        help="作者自查（默认），或严格双盲拦截",
+    )
+    p.add_argument(
+        "--transport",
+        choices=("sync", "batch"),
+        default="sync",
+        help="同步请求（默认），或低成本 Batch",
+    )
+    p.add_argument(
+        "--out",
+        type=Path,
+        default=Path("publication-review-report"),
+        help="报告输出目录",
+    )
+    p.add_argument("--cache", type=Path, help="覆盖用户缓存目录")
+    p.add_argument(
+        "--offline", action="store_true", help="只读本地稿件或已缓存的下载与回执"
+    )
+    p.add_argument("--version", action="version", version="%(prog)s 1.0.0")
     args = p.parse_args(argv)
+    if bool(args.manuscript) == bool(args.input_option):
+        p.error("请提供一篇稿件")
     try:
-        result = (
-            sample(
-                args.sample,
-                mode=args.mode,
-                source_cache=args.source_cache,
-                archive_root=args.archive_root,
-            )
-            if args.sample
-            else review(
-                load_input(args.input, args.mode),
-                mode=args.mode,
-                cache=args.cache,
-                offline=args.offline,
-            )
+        result = review(
+            args.manuscript or args.input_option,
+            mode=args.mode,
+            anonymity=args.anonymity,
+            transport=args.transport,
+            cache=args.cache,
+            offline=args.offline,
         )
         save(result, args.out)
     except (ValueError, OSError, ValidationError) as exc:
@@ -59,7 +68,10 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 2
-    print(args.out / "report.json")
+    print(args.out / "report.html")
+    for module in ("intro", "body"):
+        if result[module]["status"] == "withheld":
+            print(f"{module} 缺测。{result[module]['reason']}", file=sys.stderr)
     return (
         0
         if result["intro"]["status"] == "ready"

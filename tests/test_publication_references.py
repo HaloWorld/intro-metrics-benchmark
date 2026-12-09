@@ -7,12 +7,10 @@ from html.parser import HTMLParser
 
 import pytest
 
+from examples.publication_review.reproduce import sample
 from publication_review import references
-from publication_review.archive import sample
 from publication_review.batch import BATCH
-from publication_review.model import ROOT
 from publication_review.render import html_report
-from scripts.publication_reference_study import MANIFEST, dev_papers
 
 
 def test_measured_populations_and_ties():
@@ -41,10 +39,9 @@ def test_measured_populations_and_ties():
     below, tied, n = references.standing(9.5, accepted)
     assert below < 0.9 * n <= below + tied and accepted["total_quantiles"]["90"] == 9.5
     receipt = data["dev_measurement"]
-    assert receipt["manifest_sha256"] == MANIFEST and receipt["attempted"] == 120
+    assert receipt["attempted"] == 120
     assert all(sum(grade.values()) == 30 for grade in receipt["by_group"].values())
     assert BATCH.cost(receipt["usage"]) == Decimal(receipt["usd"])
-    assert len(list(dev_papers(ROOT))) == 120
 
 
 def test_extra_profile_needs_only_configuration(tmp_path, monkeypatch):
@@ -130,7 +127,9 @@ def test_report_details_summary_and_priority(key, high):
         x in document
         for x in ("编号 V1", "V3", "引言立靶", "Schema v", "tokens", "正文四项")
     )
-    short = html_report(sample(key, mode="intro"))
+    from publication_review import review
+
+    short = html_report(review({"introduction": ""}, offline=True))
     assert (
         'class="priority"' not in short
         and 'id="body-heading"' not in short

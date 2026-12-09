@@ -1,9 +1,7 @@
 """Read one local text manuscript and prepare separate, numbered views."""
 
-import json
 import re
 from dataclasses import dataclass
-from pathlib import Path
 from urllib.parse import urlsplit
 
 from .model import TYPES, canonical, sha
@@ -71,6 +69,58 @@ def excerpts(text):
     return spans
 
 
+PRIVATE = re.compile(
+    r"(?i)^(?:acknowledg(?:e)?ments?|references(?: and notes)?|bibliography|"
+    r"funding(?: statement)?|author (?:contributions?|information|affiliations?)|"
+    r"conflicts? of interest|competing interests|致[谢謝]|参[考攷]文献|參考文獻|作者贡献|资助声明)\s*[.:：]?$"
+)
+EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
+STAMP = re.compile(
+    r"(?i)\barxiv\s*:\s*(?:\d{4}\.\d{4,5}|[a-z.-]+/\d{7})(?:v\d+)?(?:\s+\[[^\]\n]+\])?"
+)
+AUTHOR_NOTE = "作者自查已在本机排除首页、致谢和文献表，并处理可识别的联系方式、署名线索和网址。引文位置对应处理后的文本。"
+
+
+def private_section(title):
+    return bool(PRIVATE.fullmatch(clean_title(title.strip().lstrip("#").strip())))
+
+
+def identity_pattern(name):
+    # Chinese names and institutions commonly adjoin Han characters without spaces.
+    if re.search(r"[\u3400-\u9fff]", name):
+        return re.escape(name)
+    return r"(?<!\w)" + re.escape(name) + r"(?!\w)"
+
+
+def redact(text, identities):
+    lines = []
+    for line in text.splitlines():
+        if private_section(line):
+            break
+        # A standalone byline identifies its author even after the name is masked.
+        if re.match(r"(?i)^\s*(?:authors?|affiliations?|作者|单位)\s*[:：]", line):
+            continue
+        line = EMAIL.sub("[redacted]", line)
+        line = STAMP.sub("[redacted]", line)
+        for name in sorted(identities, key=len, reverse=True):
+            line = re.sub(
+                identity_pattern(name), "[redacted]", line, flags=re.IGNORECASE
+            )
+        line = mask(line)
+        # Drop identifying boilerplate, keeping the adjacent scientific sentences.
+        parts = re.split(r"(?<=[.!?。！？])(?=\s|[^\x00-\x7f])", line)
+        lines.append(
+            "".join(
+                part
+                for part in parts
+                if not any(
+                    re.search(pattern, part, re.IGNORECASE) for pattern, _ in MARKERS
+                )
+            )
+        )
+    return "\n".join(lines).strip()
+
+
 def normalized_urls(text):
     return re.sub(r"(?i)(https?)\s*:\s*/\s*/\s*", r"\1://", text)
 
@@ -84,10 +134,10 @@ def mask(text):
 
 
 def reasons(text, identities, own_urls):
-    result = [label for pattern, label in MARKERS if re.search(pattern, text, re.I)]
-    if any(
-        re.search(r"(?<!\w)" + re.escape(v) + r"(?!\w)", text, re.I) for v in identities
-    ):
+    result = [
+        label for pattern, label in MARKERS if re.search(pattern, text, re.IGNORECASE)
+    ]
+    if any(re.search(identity_pattern(v), text, re.IGNORECASE) for v in identities):
         result.append("命中本稿声明的作者或单位")
     clean = normalized_urls(text)
     for link in URL.finditer(clean):
@@ -114,7 +164,9 @@ def reasons(text, identities, own_urls):
 
 def clean_title(s):
     return re.sub(
-        r"^\s*(?:\d+(?:\.\d+)*[.)]?\s+|[一二三四五六七八九十]+[、.]\s*)", "", s
+        r"^\s*(?:(?:\d+(?:\.\d+)*|[IVX]+)[.)]?\s+|[一二三四五六七八九十]+[、.]\s*)",
+        "",
+        s,
     ).strip()
 
 
@@ -137,6 +189,7 @@ def markdown(text, mode):
             for i in range(idx + 1, len(matches))
             if len(matches[i][1]) <= len(m[1])
             or main_heading(clean_title(matches[i][2]))
+            or private_section(matches[i][2])
         ),
         len(matches),
     )
@@ -144,24 +197,25 @@ def markdown(text, mode):
     paper = {"front": text[: m.start()], "introduction": text[m.end() : stop].strip()}
     if mode == "full":
         paper["body"] = []
+        hierarchy = {}
         for i in range(end, len(matches)):
             h = matches[i]
+            depth = len(h[1])
+            hierarchy = {
+                level: title for level, title in hierarchy.items() if level < depth
+            }
+            hierarchy[depth] = h[2]
+            title = next(
+                (name for name in hierarchy.values() if private_section(name)), None
+            )
+            title = title or " / ".join(hierarchy.values())
             content = text[
                 h.end() : matches[i + 1].start() if i + 1 < len(matches) else len(text)
             ].strip()
             for paragraph in re.split(r"\n\s*\n", content):
                 if paragraph.strip():
-                    paper["body"].append({"section": h[2], "text": paragraph.strip()})
+                    paper["body"].append({"section": title, "text": paragraph.strip()})
     return paper
-
-
-def load_input(path, mode):
-    path = Path(path)
-    if path.suffix.lower() == ".json":
-        return json.loads(path.read_text(encoding="utf-8"))
-    if path.suffix.lower() not in (".md", ".txt"):
-        raise ValueError("支持 UTF-8 JSON、Markdown 或仅含引言的 TXT")
-    return markdown(path.read_text(encoding="utf-8"), mode)
 
 
 def text_problem(s):
@@ -193,17 +247,17 @@ def foreign_intro_heading(line):
 
 def check(raw, identities, urls, limitations):
     identity = reasons(raw, identities, urls)
-    return dict(
-        anonymity="blocked" if identity else "screened",
-        completeness="blocked" if limitations else "screened",
-        notes=identity
+    return {
+        "anonymity": "blocked" if identity else "screened",
+        "completeness": "blocked" if limitations else "screened",
+        "notes": identity
         + limitations
         + ["筛查范围为所给文字、显式身份标记和已提供的身份线索。"],
-    )
+    }
 
 
 def off():
-    return dict(anonymity="not_requested", completeness="not_requested", notes=[])
+    return {"anonymity": "not_requested", "completeness": "not_requested", "notes": []}
 
 
 def blocked(checks):
@@ -222,7 +276,9 @@ class Source:
     body_check: dict
 
 
-def prepare(paper, mode):
+def prepare(paper, mode, anonymity="author"):
+    if anonymity not in ("author", "strict"):
+        raise ValueError("anonymity 需要是 author 或 strict")
     if mode not in ("intro", "full"):
         raise ValueError("mode 需要是 intro 或 full")
     permitted = {
@@ -247,18 +303,27 @@ def prepare(paper, mode):
         for v in (identities, urls)
     ):
         raise ValueError("known_identities 和 own_urls 须为非空字符串的列表")
+    front_for_check = front if anonymity == "strict" else ""
+    if anonymity == "author":
+        intro = redact(intro, identities)
     problem = text_problem(intro)
     limitations = [problem] if problem else []
     if any(foreign_intro_heading(line) for line in intro.splitlines()):
         limitations.append("引言字段含其他主文章节标题，请划清引言边界")
     if re.search(
         r"(?m)^[A-Z][a-zA-Z'’-]+(?:[ \t]+[A-Z]\.)?[ \t]+[A-Z][a-zA-Z'’-]+(?:\s*[,¹²*†]|[ \t]*$)",
-        front,
+        "\n".join(
+            line
+            for line in front_for_check.splitlines()
+            if not re.search(r"(?i)\banonymous\b|匿名", line)
+        ),
     ):
         limitations_front = ["首页有疑似实名署名行"]
     else:
         limitations_front = []
-    ic = check(front + "\n" + intro, identities, urls, limitations)
+    ic = check(front_for_check + "\n" + intro, identities, urls, limitations)
+    if anonymity == "author":
+        ic["notes"].append(AUTHOR_NOTE)
     if limitations_front:
         ic["anonymity"] = "blocked"
         ic["notes"].extend(limitations_front)
@@ -284,9 +349,22 @@ def prepare(paper, mode):
                 continue
             k = f"B{i:04d}"
             raw.append(row["section"] + "\n" + row["text"])
-            body[k] = mask(row["text"])
-            sections[k] = mask(row["section"])
-        joined = "\n\n".join(raw)
+            if private_section(row["section"]):
+                continue
+            if anonymity == "author":
+                text = redact(row["text"], identities)
+                if not text.strip() and row["text"].strip():
+                    continue
+                body[k] = text
+                sections[k] = redact(row["section"], identities)
+            else:
+                body[k] = mask(row["text"])
+                sections[k] = mask(row["section"])
+        joined = (
+            "\n\n".join(raw)
+            if anonymity == "strict"
+            else "\n".join(sections[k] + "\n" + v for k, v in body.items())
+        )
         problem = text_problem("\n".join(body.values()))
         lim = [problem] if problem else []
         if malformed:
@@ -314,7 +392,9 @@ def prepare(paper, mode):
             if rows_table and len({len(cells) for cells in rows_table}) > 1:
                 lim.append("表格列数不一致，须用可核对的原表替换")
                 break
-        bc = check(front + "\n" + joined, identities, urls, lim)
+        bc = check(front_for_check + "\n" + joined, identities, urls, lim)
+        if anonymity == "author":
+            bc["notes"].append(AUTHOR_NOTE)
         bc["notes"].append(
             "核查可读正文、表格和随文附录文本。图片、外部附件与证明正确性需另行核对。"
         )
