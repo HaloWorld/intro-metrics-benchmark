@@ -211,6 +211,185 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
     assert got["intro"]["total"] is None and got["body"]["status"] == "ready"
 
 
+def duplicate_citation_case():
+    paper, replies = deepcopy(PAPER), answers()
+    repeated = "during the listening session"
+    paper["body"][0]["text"] += f" The assessor stayed silent {repeated}."
+    paper["body"][1]["text"] += f" Only one environment was available {repeated}."
+    finding = replies["risks"]["items"]["robustness"][0]
+    finding["references"].append({"block": "B0002", "quote": repeated})
+    return paper, replies
+
+
+def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tmp_path):
+    from publication_review.__main__ import main
+
+    paper, replies = duplicate_citation_case()
+    requests = []
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport(replies, requests),
+    ):
+        original = review(paper, mode="full", transport="batch", cache=tmp_path)
+    assert original["body"]["status"] == "withheld"
+    assert "重跑原命令" in original["body"]["reason"]
+    assert [stage for stage, _ in requests] == ["v1", "claims", "risks"]
+    paths = list((tmp_path / "answers").glob("*/receipt.json"))
+    snapshots = {path: path.read_bytes() for path in paths}
+    assert len(snapshots) == 3
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        pending = review(paper, mode="full", cache=tmp_path, offline=True)
+    assert pending["body"]["status"] == "withheld"
+    assert pending["quality"]["billing"]["new_usd"] == "0"
+    requests.clear()
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport({"risk_citations": {"R1": 1}}, requests),
+    ):
+        recovered = review(paper, mode="full", transport="batch", cache=tmp_path)
+    assert [k for k, _ in requests] == ["risk_citations"]
+    [task] = requests[0][1]["references"]
+    assert (
+        task["block"] == "B0002"
+        and task["original_quote"] == "during the listening session"
+    )
+    source = prepare(paper, "full")
+    for choice in task["choices"]:
+        assert task["original_quote"] in choice
+        Evidence().locate(source.body, "B0002", choice)
+    assert INTRO_TEXT not in str(requests) and "assessor stayed silent" not in str(
+        requests
+    )
+    assert all(path.read_bytes() == raw for path, raw in snapshots.items())
+    assert (
+        original["intro"] == recovered["intro"]
+        and recovered["body"]["status"] == "ready"
+    )
+    assert recovered["quality"]["citations"]["failed"] == 0
+    for axis, findings in recovered["body"]["items"].items():
+        f, expected = findings[0], replies["risks"]["items"][axis][0]
+        assert all(f[k] == expected[k] for k in ("level", "question", "action"))
+        original_ref = expected["references"][0]
+        assert f["citations"][0] == Evidence().locate(
+            source.body, original_ref["block"], original_ref["quote"]
+        )
+    assert (
+        recovered["body"]["items"]["robustness"][0]["citations"][1]["quote"]
+        == task["choices"][0]
+    )
+    costs = recovered["quality"]["billing"]
+    assert [r["origin"] for r in costs["receipts"]] == ["cache", "cache", "batch"]
+    assert (
+        costs["new_usd"] == costs["receipts"][-1]["usd"]
+        and costs["new_input_tokens"] == 100
+    )
+    original_risk = original["quality"]["billing"]["receipts"][-1]["request_sha256"]
+    assert original_risk in str(recovered["quality"]["body"]["notes"])
+
+    doc = tmp_path / "test.json"
+    doc.write_text(json.dumps(paper))
+    out = tmp_path / "recovered"
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        assert (
+            main(
+                [
+                    str(doc),
+                    "--mode",
+                    "full",
+                    "--cache",
+                    str(tmp_path),
+                    "--out",
+                    str(out),
+                ]
+            )
+            == 0
+        )
+        replay = json.loads((out / "report.json").read_bytes())
+        assert (
+            replay["intro"] == recovered["intro"]
+            and replay["body"] == recovered["body"]
+        )
+        assert replay["quality"]["billing"]["new_usd"] == "0"
+        assert (
+            review(paper, mode="full", offline=True, cache=tmp_path)["body"]
+            == recovered["body"]
+        )
+
+
+def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path):
+    paper, replies = duplicate_citation_case()
+    replies["risks"]["items"]["rigor"][0]["references"][0]["quote"] = (
+        "during the listening session"
+    )
+    requests = []
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport(replies, requests),
+    ):
+        original = review(paper, mode="full", transport="batch", cache=tmp_path)
+    requests.clear()
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport({"risk_citations": {"R1": 1, "R2": 0}}, requests),
+    ):
+        got = review(paper, mode="full", transport="batch", cache=tmp_path)
+    assert len(requests) == 1 and [
+        r["block"] for r in requests[0][1]["references"]
+    ] == ["B0002", "B0001"]
+    assert got["body"]["status"] == "withheld" and got["body"]["items"] is None
+    assert "未获读者确认" in got["body"]["reason"] and got["intro"] == original["intro"]
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        replay = review(paper, mode="full", cache=tmp_path)
+        assert (
+            replay["body"] == got["body"]
+            and replay["quality"]["billing"]["new_usd"] == "0"
+        )
+        empty = review(paper, mode="full", cache=tmp_path / "empty", offline=True)
+        assert (
+            empty["body"]["status"] == "withheld"
+            and empty["quality"]["billing"]["new_usd"] == "0"
+        )
+
+    paper["body"][0]["text"] += " The revised manuscript includes another group."
+    requests.clear()
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport(replies, requests),
+    ):
+        changed = review(paper, mode="full", transport="batch", cache=tmp_path)
+    assert [stage for stage, _ in requests] == ["risks"]
+    assert (
+        changed["body"]["status"] == "withheld"
+        and changed["intro"] == original["intro"]
+    )
+    assert [r["origin"] for r in changed["quality"]["billing"]["receipts"]] == [
+        "cache",
+        "cache",
+        "batch",
+    ]
+
+
+def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_path):
+    from publication_review.citations import quote_choices
+
+    assert not quote_choices({"B1": "Repeated.", "B2": "Repeated."}, "B1", "Repeated")
+    assert not quote_choices({"B1": "A [redacted] identity."}, "B1", "[redacted]")
+    assert not quote_choices({"B1": "Some words."}, "B2", "words")
+    assert quote_choices(
+        {"B1": "A matched budget controls the run."}, "B1", "matched budgets"
+    )
+    with patch(
+        "publication_review.reader.batch.run", side_effect=fake_transport(answers(), [])
+    ):
+        expected = review(PAPER, mode="full", transport="batch", cache=tmp_path)
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        recovered = review(PAPER, mode="full", cache=tmp_path)
+    assert (
+        recovered["body"] == expected["body"]
+        and recovered["quality"]["billing"]["new_usd"] == "0"
+    )
+
+
 def test_schema_rejects_body_scores_and_illegal_grades(tmp_path):
     Draft202012Validator.check_schema(json.loads(SCHEMA_PATH.read_text()))
     with patch(

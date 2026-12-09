@@ -1,6 +1,7 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
 from . import rubric
+from .citations import reselect_body_citations
 from .inputs import load_input
 from .model import (
     AXES,
@@ -142,6 +143,8 @@ def body_result(source, answer, targets, evidence):
 
 def run_source(source, mode, reader):
     evidence = Evidence()
+    receipts = reader.receipts
+    body_notes = list(source.body_check["notes"])
     if blocked(source.intro_check):
         intro = no_intro("引言未通过输入检查", source.paper_type)
     else:
@@ -156,6 +159,7 @@ def run_source(source, mode, reader):
     elif blocked(source.intro_check) or blocked(source.body_check):
         body = no_body("withheld", "引言或正文未通过输入检查")
     else:
+        citation_note = ""
         try:
             targets = targets_result(
                 source,
@@ -177,9 +181,31 @@ def run_source(source, mode, reader):
                     for k, v in source.body.items()
                 ],
             }
-            body = body_result(source, reader.read("risks", payload), targets, evidence)
+            answer = reader.read("risks", payload)
+            if len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts):
+                original_risk = receipts[-1]
+                answer, citation_note = reselect_body_citations(
+                    answer, source.body, reader
+                )
+                if citation_note:
+                    body_notes.append(citation_note)
+                if receipts[-1] is not original_risk:
+                    body_notes.append(
+                        f"沿用原正文请求 {original_risk['request_sha256']} 的评审发现。"
+                        "本次正文计费回执对应引文重选。"
+                    )
+                    # The original risk read was cached. Report the actual selection receipt.
+                    receipts = [*receipts[:2], receipts[-1]]
+            else:
+                citation_note = (
+                    "保留稿件和缓存，重跑原命令可只重选失败引文，最多新增一次模型请求。"
+                )
+            body = body_result(source, answer, targets, evidence)
         except (Unavailable, EvidenceError) as exc:
-            body = no_body("withheld", str(exc))
+            reason = str(exc)
+            if isinstance(exc, EvidenceError) and citation_note:
+                reason += "。" + citation_note
+            body = no_body("withheld", reason)
     result = {
         "schema_version": "1.0.1",
         "mode": mode,
@@ -188,9 +214,9 @@ def run_source(source, mode, reader):
         "body": body,
         "quality": {
             "introduction": source.intro_check,
-            "body": source.body_check,
+            "body": {**source.body_check, "notes": body_notes},
             "citations": evidence.result(),
-            "billing": billing(reader.receipts),
+            "billing": billing(receipts),
         },
     }
     return validate(result)
@@ -209,6 +235,7 @@ def review(
 
     mode="full" also reviews body risks. anonymity="strict" screens the original
     input. offline=True uses previously saved documents and reader receipts only.
+    Repeating a cached full review can make one request for failed body citations.
     """
     if mode not in ("intro", "full") or anonymity not in ("author", "strict"):
         raise ValueError("请选择有效的 mode 和 anonymity")
