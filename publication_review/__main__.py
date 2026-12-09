@@ -47,7 +47,7 @@ def main(argv=None):
     p.add_argument(
         "--offline", action="store_true", help="只读本地稿件或已缓存的下载与回执"
     )
-    p.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    p.add_argument("--version", action="version", version="%(prog)s 1.0.1")
     args = p.parse_args(argv)
     if bool(args.manuscript) == bool(args.input_option):
         p.error("请提供一篇稿件")
