@@ -1,0 +1,762 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>作者改稿报告</title><style>* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #1c3031;
+  --sub: #4b6063;
+  --teal: #0d5c63;
+  --line: #d5dfdf;
+  --bg: #f6f7f9;
+  --paper: #fff;
+  --tint: #edf5f4;
+  --warm: #faf6ed;
+  --high: #a03c37;
+  --minor: #946018;
+  --external: #315f91;
+  --clear: #346749;
+  font: 16px/1.62 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 2.1rem 1.3rem 4rem;
+}
+
+h1,h2,h3,p,ul,ol,figure,blockquote {
+  margin: 0;
+}
+
+h1,h2,h3 {
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(1.7rem,4vw,2.55rem);
+  letter-spacing: -.055em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.38rem;
+  letter-spacing: -.035em;
+}
+
+h3 {
+  font-size: 1.02rem;
+}
+
+p+p {
+  margin-top: .45rem;
+}
+
+button,input,summary {
+  font: inherit;
+}
+
+button,summary,label.switch {
+  cursor: pointer;
+}
+
+button {
+  color: var(--teal);
+  background: none;
+  border: 0;
+}
+
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {
+  outline: 3px solid #247d85;
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: .22em;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.mast,.section-head,.score-head,.heading-meta,.item-head,.citation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+
+.mast {
+  align-items: flex-start;
+  margin-bottom: 1.1rem;
+}
+
+.caption,.muted,.delta,.receipt,.rubric-note {
+  color: var(--sub);
+  font-size: .82rem;
+}
+
+.caption {
+  margin-top: .36rem;
+  letter-spacing: .015em;
+}
+
+.info,.quiet {
+  font-size: .85rem;
+  font-weight: 600;
+  padding: .4rem .7rem;
+}
+
+.info {
+  border: 1px solid #acbfbe;
+  border-radius: 1.5rem;
+}
+
+.info:hover,.quiet:hover {
+  background: var(--tint);
+}
+
+.quiet {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.hero,.panel,.risk,.audit {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+
+.hero {
+  padding: 1.45rem 1.6rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 2rem;
+}
+
+.hero-summary {
+  border-left: 1px solid var(--line);
+  padding-left: 1.6rem;
+  align-content: center;
+  min-width: 0;
+}
+
+.score-head {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.score {
+  color: var(--teal);
+  font-size: 2.65rem;
+  line-height: 1;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+}
+
+.score small {
+  font-size: 1.02rem;
+  color: var(--sub);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.standing {
+  font-size: .86rem;
+  color: var(--sub);
+  margin-top: .4rem;
+}
+
+.standing b {
+  color: var(--teal);
+}
+
+.radar {
+  width: 100%;
+  max-width: 22rem;
+  display: block;
+  margin: .1rem auto;
+  height: auto;
+}
+
+.radar text,.bars text {
+  font-family: inherit;
+  fill: var(--sub);
+}
+
+.radar .axis-label {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.hero-summary h2 {
+  font-size: .88rem;
+  color: var(--teal);
+  letter-spacing: .03em;
+}
+
+.claim {
+  margin-top: .48rem;
+  line-height: 1.72;
+  font-size: 1.02rem;
+  font-weight: 520;
+}
+
+.counts,.refs-badges {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+
+.counts {
+  margin: .8rem 0;
+}
+
+.count,.level {
+  border-radius: 1rem;
+  font-size: .77rem;
+  font-weight: 630;
+  padding: .12rem .52rem;
+}
+
+.high {
+  --tone: var(--high);
+  --fill: #fbefed;
+}
+
+.minor {
+  --tone: var(--minor);
+  --fill: #fff5e4;
+}
+
+.external {
+  --tone: var(--external);
+  --fill: #edf4fb;
+}
+
+.clear {
+  --tone: var(--clear);
+  --fill: #edf5ee;
+}
+
+.count,.level {
+  color: var(--tone);
+  background: var(--fill);
+}
+
+.priority {
+  display: block;
+  padding: .72rem .85rem;
+  border-left: 3px solid var(--high);
+  background: #fbf3f1;
+  border-radius: .2rem .5rem .5rem .2rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .88rem;
+}
+
+.priority strong {
+  display: block;
+  color: var(--high);
+  margin-bottom: .24rem;
+}
+
+.priority:hover strong {
+  text-decoration: underline;
+}
+
+.profile-controls {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+  margin-top: .55rem;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.switches {
+  display: flex;
+  align-items: center;
+  gap: .14rem .68rem;
+  flex-wrap: wrap;
+}
+
+.switch,.self-key {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  font-size: .77rem;
+  white-space: nowrap;
+  min-height: 2rem;
+}
+
+.switch input {
+  width: .92rem;
+  height: .92rem;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.swatch {
+  width: 1.3rem;
+  height: .65rem;
+  flex-shrink: 0;
+}
+
+.self-key {
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.source-notes {
+  list-style: none;
+  padding: 0;
+  color: var(--sub);
+  font-size: .75rem;
+  line-height: 1.6;
+  margin-top: .1rem;
+}
+
+.source-notes li {
+  display: inline;
+}
+
+.source-notes li:not([hidden]) {
+  display: block;
+}
+
+[hidden],.radar [hidden] {
+  display: none!important;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section-head {
+  margin: 2rem 0 .8rem;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .75rem;
+}
+
+.panel,.risk {
+  padding: 1.05rem 1.15rem;
+}
+
+.item-head {
+  align-items: baseline;
+}
+
+.item-head h3 {
+  flex: 1;
+}
+
+.grade {
+  color: var(--teal);
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.grade small {
+  font-weight: 450;
+  color: var(--sub);
+}
+
+.delta {
+  margin: .15rem 0 .7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: block;
+  font-size: .77rem;
+  font-weight: 650;
+  color: var(--sub);
+  margin-bottom: .13rem;
+}
+
+.action {
+  background: var(--tint);
+  color: #19494b;
+  border-radius: .48rem;
+  padding: .55rem .72rem;
+  margin: .65rem 0;
+}
+
+.action .label {
+  color: var(--teal);
+}
+
+.tip {
+  font-size: .82rem;
+  color: var(--sub);
+  margin: .5rem 0;
+}
+
+.drawer,.targets {
+  border-top: 1px solid var(--line);
+  margin-top: .45rem;
+}
+
+.drawer summary,.targets summary,.audit summary {
+  color: var(--teal);
+  font-size: .86rem;
+  font-weight: 580;
+  padding: .42rem 0;
+}
+
+.citation {
+  margin: .28rem 0 .45rem;
+  background: var(--warm);
+  border-radius: .45rem;
+  padding: .54rem .7rem;
+}
+
+.citation-head {
+  justify-content: flex-start;
+  font-size: .72rem;
+  color: #635d4f;
+  gap: .3rem .6rem;
+}
+
+.citation blockquote {
+  font-size: .88rem;
+  white-space: pre-wrap;
+  margin-top: .24rem;
+  line-height: 1.55;
+}
+
+.block {
+  font: 600 .76rem/1.35 ui-monospace,monospace;
+  color: #354e50;
+}
+
+.rubric {
+  list-style: none;
+  padding: 0;
+}
+
+.rubric li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: .36rem;
+  font-size: .82rem;
+  padding: .32rem .4rem;
+  border-bottom: 1px solid #e5ebea;
+}
+
+.rubric li.current {
+  background: var(--tint);
+  border-radius: .3rem;
+  color: #154b4b;
+}
+
+.rubric .current b:after {
+  content: "本稿";
+  display: block;
+  font-size: .7rem;
+}
+
+.rubric-note {
+  margin: .45rem 0;
+}
+
+.targets {
+  margin: -.1rem 0 .7rem;
+  border: 0;
+}
+
+.targets ol {
+  padding-left: 1.3rem;
+}
+
+.targets li {
+  padding: .35rem 0;
+}
+
+.risk-list {
+  display: grid;
+  gap: .62rem;
+}
+
+.risk {
+  border-left: 4px solid var(--tone);
+  scroll-margin: 1rem;
+}
+
+.risk:target {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+
+.risk .heading-meta {
+  justify-content: flex-start;
+}
+
+.refs-badges .block {
+  padding: .08rem .32rem;
+  border-radius: .25rem;
+  background: #f0f3f2;
+}
+
+.risk h3 {
+  font-weight: 600;
+  margin: .6rem 0 .34rem;
+}
+
+.risk-action {
+  color: #29474a;
+}
+
+.risk-action b {
+  color: var(--teal);
+  font-size: .84rem;
+}
+
+.risk .drawer {
+  margin-top: .55rem;
+}
+
+.audit {
+  padding: .3rem 1.1rem;
+  margin-top: 1.6rem;
+}
+
+.audit summary {
+  color: var(--sub);
+}
+
+.audit[open] {
+  padding-bottom: .9rem;
+}
+
+.receipt {
+  margin: .25rem 0;
+}
+
+dialog {
+  color: var(--ink);
+  border: 1px solid #bccdcc;
+  border-radius: .9rem;
+  padding: 0;
+  width: min(42rem,calc(100% - 2rem));
+  max-height: 85dvh;
+  background: var(--paper);
+  box-shadow: 0 16px 70px #182c3433;
+}
+
+dialog::backdrop {
+  background: #102e35a8;
+}
+
+.modal-open {
+  overflow: hidden;
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 1rem 1.35rem .7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+
+.modal-body {
+  padding: .9rem 1.35rem 1.25rem;
+}
+
+.modal-body h3 {
+  margin: 1rem 0 .35rem;
+}
+
+.modal-body p,.modal-body li {
+  font-size: .88rem;
+}
+
+.modal-body ul {
+  padding-left: 1.25rem;
+}
+
+.modal-close {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: .25rem .65rem;
+}
+
+.bars {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 34rem;
+  margin: .45rem auto;
+}
+
+.figure-note {
+  font-size: .78rem!important;
+  color: var(--sub);
+}
+
+.no-data {
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+@media(max-width:680px) {
+  main {
+    padding: 1.1rem .75rem 2.5rem;
+  }
+  .mast {
+    gap: .4rem;
+  }
+  .info {
+    font-size: .76rem;
+    padding: .35rem .5rem;
+  }
+  .hero {
+    padding: 1rem;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: .4rem;
+  }
+  .hero-summary {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: .75rem 0 .25rem;
+  }
+  .radar {
+    max-width: 17rem;
+  }
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-head {
+    margin: 1.5rem 0 .6rem;
+  }
+  .panel,.risk {
+    padding: .85rem .9rem;
+  }
+  .risk {
+    border-left-width: 4px;
+  }
+  .claim {
+    font-size: .95rem;
+  }
+  .modal-head,.modal-body {
+    padding-left: .9rem;
+    padding-right: .9rem;
+  }
+  .score {
+    font-size: 2.3rem;
+  }
+  .switch {
+    min-height: 2.15rem;
+  }
+}
+
+@media print {
+  body,main {
+    background: #fff;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .info,.quiet,.modal-close,dialog,.profile-controls fieldset {
+    display: none!important;
+  }
+  .hero,.panel,.risk {
+    break-inside: avoid;
+  }
+  .section-head {
+    break-after: avoid;
+  }
+  .intro-grid {
+    display: block;
+  }
+  .panel {
+    margin: .5rem 0;
+  }
+  a {
+    color: inherit;
+  }
+}
+</style></head><body><main><header class="mast"><div><h1>作者改稿报告</h1><p class="caption">I=引言段 · B=正文段</p></div><button type="button" class="info" data-standards aria-haspopup="dialog" aria-controls="standards">公开评分标准与实证依据</button></header><section class="hero" aria-label="本稿总览"><div class="hero-grid"><div><div class="score-head"><span class="score">6.5 <small>/ 16</small></span><span class="muted">引言总分</span></div><p class="standing">高于 <b>13.8%</b> 的顶会录用样本（35/254 篇，另有 12 篇同分）。</p><svg class="radar" viewBox="0 0 340 210" role="img" aria-labelledby="radar-title radar-desc"><title id="radar-title">引言四项得分与所选实测均值</title><desc id="radar-desc">各轴从中心的 0 分到外圈的 4 分，从上顺时针依次为前作推进、作用机制、证据匹配、问题分量。各参考线的四维均值列在图下。</desc><polygon points="170.00,89.00 188.00,107.00 170.00,125.00 152.00,107.00" fill="none" stroke="#d6e0e0"/><polygon points="170.00,71.00 206.00,107.00 170.00,143.00 134.00,107.00" fill="none" stroke="#d6e0e0"/><polygon points="170.00,53.00 224.00,107.00 170.00,161.00 116.00,107.00" fill="none" stroke="#d6e0e0"/><polygon points="170.00,35.00 242.00,107.00 170.00,179.00 98.00,107.00" fill="none" stroke="#d6e0e0"/><path d="M170 35V179 M98 107H242" fill="none" stroke="#d6e0e0"/><text class="axis-label" x="170" y="19" text-anchor="middle" font-size="13">前作推进</text><text class="axis-label" x="276" y="111" text-anchor="middle" font-size="13">作用机制</text><text class="axis-label" x="170" y="201" text-anchor="middle" font-size="13">证据匹配</text><text class="axis-label" x="64" y="111" text-anchor="middle" font-size="13">问题分量</text><text x="175" y="103" font-size="10">0</text><text x="175" y="39" font-size="10">4</text><g id="line-accepted" class="ref-layer"><title>顶会录用均值</title><polygon points="170.00,67.31 203.66,107.00 170.00,139.49 134.35,107.00" fill="none" stroke="#527199" stroke-width="2.25" stroke-dasharray="7 3"/></g><g id="line-rejected" class="ref-layer"><title>顶会拒稿均值</title><polygon points="170.00,73.08 199.08,107.00 170.00,132.62 136.54,107.00" fill="none" stroke="#966144" stroke-width="2.25" stroke-dasharray="2 3"/></g><g id="line-A" class="ref-layer" hidden><title>CCF-A</title><polygon points="170.00,68.33 207.67,107.00 170.00,144.00 135.00,107.00" fill="none" stroke="#8656a4" stroke-width="2.25" stroke-dasharray="9 3"/></g><g id="line-B" class="ref-layer" hidden><title>CCF-B</title><polygon points="170.00,67.59 204.14,107.00 170.00,134.93 132.76,107.00" fill="none" stroke="#687d32" stroke-width="2.25" stroke-dasharray="4 3"/></g><g id="line-C" class="ref-layer" hidden><title>CCF-C</title><polygon points="170.00,70.69 204.76,107.00 170.00,130.59 135.24,107.00" fill="none" stroke="#b24d68" stroke-width="2.25" stroke-dasharray="9 3 2 3"/></g><g id="line-outside" class="ref-layer" hidden><title>目录外</title><polygon points="170.00,77.75 197.00,107.00 170.00,127.57 135.93,107.00" fill="none" stroke="#516f77" stroke-width="2.25" stroke-dasharray="1 4"/></g><polygon points="170.00,62.00 188.00,107.00 170.00,143.00 152.00,107.00" fill="#0d5c63" fill-opacity=".12" stroke="#0d5c63" stroke-width="3"/><circle cx="170" cy="62" r="3.3" fill="white" stroke="#0d5c63" stroke-width="2"/><circle cx="188" cy="107" r="3.3" fill="white" stroke="#0d5c63" stroke-width="2"/><circle cx="170" cy="143" r="3.3" fill="white" stroke="#0d5c63" stroke-width="2"/><circle cx="152" cy="107" r="3.3" fill="white" stroke="#0d5c63" stroke-width="2"/></svg></div><div class="hero-summary"><h2>核心主张</h2><p class="claim">在近收敛、使用权重衰减的小批量 SGD 训练中，深层 ReLU 网络的权重矩阵具有低秩偏置，而且批量越小，学到的矩阵的秩倾向于越低。</p><div class="counts" aria-label="正文核查发现数"><span class="count high">高风险 1</span><span class="count minor">次要提醒 3</span></div><a class="priority" href="#risk-promise_match-1"><strong>⚡ 优先核查</strong>相邻训练轮的权重位移能否说明固定权重时小批量噪声仍存在？若两者不同，引言的渐近噪声承诺缺少直接测量。</a></div></div><div class="profile-controls"><fieldset><legend class="sr">雷达图参考线，多选</legend><div class="switches"><span class="self-key"><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#0d5c63" stroke-width="2.7" stroke-dasharray="none"/></svg>本稿</span><label class="switch"><input type="checkbox" data-profile="accepted" aria-controls="line-accepted note-accepted" checked><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#527199" stroke-width="2.7" stroke-dasharray="7 3"/></svg>顶会录用均值</label><label class="switch"><input type="checkbox" data-profile="rejected" aria-controls="line-rejected note-rejected" checked><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#966144" stroke-width="2.7" stroke-dasharray="2 3"/></svg>顶会拒稿均值</label><label class="switch"><input type="checkbox" data-profile="A" aria-controls="line-A note-A"><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#8656a4" stroke-width="2.7" stroke-dasharray="9 3"/></svg>CCF-A</label><label class="switch"><input type="checkbox" data-profile="B" aria-controls="line-B note-B"><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#687d32" stroke-width="2.7" stroke-dasharray="4 3"/></svg>CCF-B</label><label class="switch"><input type="checkbox" data-profile="C" aria-controls="line-C note-C"><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#b24d68" stroke-width="2.7" stroke-dasharray="9 3 2 3"/></svg>CCF-C</label><label class="switch"><input type="checkbox" data-profile="outside" aria-controls="line-outside note-outside"><svg class="swatch" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H23" stroke="#516f77" stroke-width="2.7" stroke-dasharray="1 4"/></svg>目录外</label></div></fieldset><ul class="source-notes" aria-live="polite" aria-label="已选参考线的样本及均值"><li id="note-accepted"><b>顶会录用均值</b> · 254 篇 · 顺时针四项 2.20 / 1.87 / 1.81 / 1.98 · 总分均值 7.86。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的录用稿。</li><li id="note-rejected"><b>顶会拒稿均值</b> · 78 篇 · 顺时针四项 1.88 / 1.62 / 1.42 / 1.86 · 总分均值 6.78。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的拒稿。</li><li id="note-A" hidden><b>CCF-A</b> · 27 篇 · 顺时针四项 2.15 / 2.09 / 2.06 / 1.94 · 总分均值 8.24。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 27 篇。</li><li id="note-B" hidden><b>CCF-B</b> · 29 篇 · 顺时针四项 2.19 / 1.90 / 1.55 / 2.07 · 总分均值 7.71。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。</li><li id="note-C" hidden><b>CCF-C</b> · 29 篇 · 顺时针四项 2.02 / 1.93 / 1.31 / 1.93 · 总分均值 7.19。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。</li><li id="note-outside" hidden><b>目录外</b> · 28 篇 · 顺时针四项 1.62 / 1.50 / 1.14 / 1.89 · 总分均值 6.16。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 28 篇。</li></ul><p id="no-comparison" class="muted" hidden>当前仅显示本稿。</p></div></section><section aria-labelledby="intro-heading"><div class="section-head"><h2 id="intro-heading">引言四项改稿建议</h2></div><div class="intro-grid"><article class="panel"><div class="item-head"><h3>① 相对最接近前作的推进</h3><span class="grade">2.5 <small>/ 4</small></span></div><p class="delta">与顶会录用均值 2.20 相差 +0.30 分</p><p><span class="label">主要保留</span>引言把低秩分析从网络顶部的线性层扩展到全网各层，但新旧结果分别针对带权重衰减的 SGD 和无正则化的梯度流，缺少可比条件下跨越旧边界的直接结果。</p><p class="action"><span class="label">改写建议</span>把顶部线性层与全网各层能覆盖的情形并列，写出比较两项结果需要的训练条件。</p><details class="drawer grading"><summary>本项 0–4 分判定标准</summary><ul class="rubric"><li><b>0 分</b><span>只有新颖性口号，或所称新增能力与引言自己的陈述矛盾。</span></li><li><b>1 分</b><span>知道作者改了什么，但最近的有关方法或同条件下的差异缺一环。</span></li><li><b>2 分</b><span>与相关前作在可比设定下说清楚具体变化。同范式的常规改进、组件替换、只提高局部指标或效率，一律止于 2 分。</span></li><li class="current" aria-current="true"><b>2.5 分</b><span>已满足 2 分条件，且原句有进一步的证据；距 3 分还差一个能具体指出的环节。</span></li><li><b>3 分</b><span>引文同时交代可辨认的前作、它完成任务必须依赖的硬前提或根本代价（或它实质做不到的任务）、以及本文在可比设定下实际去掉该条件或代价、或完成了这件事的结果。新的内部步骤、同一任务跑得更好或更快，都不能单独满足这一级。</span></li><li><b>4 分</b><span>交代此前一类方案的共同边界、适用条件以及新旧在可比条件下的结果；跨过该边界后，有原来不可行的一类能力、被推翻的一般结论或量级上的可行性变化。</span></li></ul><p class="rubric-note">半分须有超过低一档的原句证据，并指出上档尚缺的一环。</p></details><details class="drawer citations"><summary>查看原文依据（4 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">I0047</span><span>字符 0–119</span></figcaption><blockquote>A recent paper (Le &amp; Jegelka, 2022) analyzes low-rank bias in neural networks trained with GF (without regularization).</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0049</span><span>字符 0–234</span></figcaption><blockquote>As a result, their analysis is only applicable under very specific conditions, such as when the data is linearly separable, and their low-rank analysis is limited to a set of linear layers aggregated at the top of the trained network.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0046</span><span>字符 0–191</span></figcaption><blockquote>It is not directly related to the mechanism described in this paper, which applies to all layers in the network but only in the presence of regularization and SGD unlike (Timor et al., 2022).</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0015</span><span>字符 0–137</span></figcaption><blockquote>1, we demonstrate that training neural networks with mini-batch SGD and weight decay results in a low-rank bias in their weight matrices.</blockquote></figure></details></article><article class="panel"><div class="item-head"><h3>② 机制为何解决限制</h3><span class="grade">1 <small>/ 4</small></span></div><p class="delta">与顶会录用均值 1.87 相差 -0.87 分</p><p><span class="label">主要保留</span>引言给出了近收敛条件和批量大小所对应的秩趋势，却没有解释随机更新与权重衰减如何共同产生这一趋势，也没有区分替代解释。</p><p class="action"><span class="label">改写建议</span>在“小批量带来低秩偏置”后补上中间一步，说明哪个梯度量发生变化、怎样进入权重近似界。</p><p class="tip">②项可用评测设计怎样区分备选解释、定理依靠什么条件或观测怎样排除混杂来说明。请勿为了提高这一项而虚构新机制。</p><details class="drawer grading"><summary>本项 0–4 分判定标准</summary><ul class="rubric"><li><b>0 分</b><span>只有模块名、目标或口号，或所述作用方向与主张相冲突。</span></li><li class="current" aria-current="true"><b>1 分</b><span>改动和预期效果都提到了，连接两者的关键环节仍空着。</span></li><li><b>2 分</b><span>旧限制、改变的环节和预期作用能连成一条链；常规机制把设计解释通顺即可。</span></li><li><b>3 分</b><span>说全旧限制如何产生、所改环节、作用结果。还须解释为何这条链绕开一项具体的核心权衡，或给出能把所称机制与一个具体替代解释区分开的关键对照。</span></li><li><b>4 分</b><span>具备 3 分的机制链，进一步点明偏离常规预期的关键原因；再用能区分两种解释的结果、必要性论证或反例说明为什么偏偏这个环节决定结果。</span></li></ul><p class="rubric-note">半分须有超过低一档的原句证据，并指出上档尚缺的一环。</p></details><details class="drawer citations"><summary>查看原文依据（4 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">I0010</span><span>字符 0–147</span></figcaption><blockquote>This setting considers the case where SGD reaches a point in training where the expected update is small in comparison to the actual weights’ norm.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0011</span><span>字符 0–182</span></figcaption><blockquote>Our analysis is fairly generic: we consider deep ReLU networks trained with mini- batch SGD for minimizing a differentiable loss function with L2 regularization (i.e., weight decay).</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0015</span><span>字符 0–137</span></figcaption><blockquote>1, we demonstrate that training neural networks with mini-batch SGD and weight decay results in a low-rank bias in their weight matrices.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0016</span><span>字符 0–127</span></figcaption><blockquote>We theoretically demonstrate that when train- ing with smaller batch sizes, the rank of the learned matrices tends to decrease.</blockquote></figure></details></article><article class="panel"><div class="item-head"><h3>③ 核心主张与证据的匹配</h3><span class="grade">2 <small>/ 4</small></span></div><p class="delta">与顶会录用均值 1.81 相差 +0.19 分</p><p><span class="label">主要保留</span>引言预告了有条件的理论结果和跨架构经验验证，但未说明“秩倾向于降低”的精确定义，也未报告足以隔离批量大小效应的关键对照。</p><p class="action"><span class="label">改写建议</span>给出数值秩的定义，并区分定理保证的近似距离与实验中观察到的平均秩。</p><details class="drawer grading"><summary>本项 0–4 分判定标准</summary><ul class="rubric"><li><b>0 分</b><span>没有可核查的发现，或所举结果直接抵触核心主张。</span></li><li><b>1 分</b><span>有观察、数字或定理名，但对象、比较或条件缺到无法判断是否支撑核心主张。</span></li><li class="current" aria-current="true"><b>2 分</b><span>引言里的结果或命题能支撑限定场景中的常规结论；主要比较清楚，重要对照或外推范围仍有限。</span></li><li><b>3 分</b><span>主张的范围、匹配的比较或命题和结果均明确。引文还须给出应对一个主要混淆的有区分力对照、明确的适用边界或一项能检验核心结论的反例。</span></li><li><b>4 分</b><span>实际主张范围和限制明示，且能排除最有力的替代解释。可以是具区分力的关键对照加一个实质不同设置的独立印证，也可以是显式假设下的结论加紧界、必要条件或反例。结论的边界须与这些证据一致。</span></li></ul><p class="rubric-note">半分须有超过低一档的原句证据，并指出上档尚缺的一环。</p></details><details class="drawer citations"><summary>查看原文依据（4 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">I0010</span><span>字符 0–147</span></figcaption><blockquote>This setting considers the case where SGD reaches a point in training where the expected update is small in comparison to the actual weights’ norm.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0011</span><span>字符 0–182</span></figcaption><blockquote>Our analysis is fairly generic: we consider deep ReLU networks trained with mini- batch SGD for minimizing a differentiable loss function with L2 regularization (i.e., weight decay).</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0015</span><span>字符 0–137</span></figcaption><blockquote>1, we demonstrate that training neural networks with mini-batch SGD and weight decay results in a low-rank bias in their weight matrices.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0016</span><span>字符 0–127</span></figcaption><blockquote>We theoretically demonstrate that when train- ing with smaller batch sizes, the rank of the learned matrices tends to decrease.</blockquote></figure></details></article><article class="panel"><div class="item-head"><h3>④ 问题分量与推进杠杆</h3><span class="grade">1 <small>/ 4</small></span></div><p class="delta">与顶会录用均值 1.98 相差 -0.98 分</p><p><span class="label">主要保留</span>结果直接推进了对非线性网络训练偏置的理解，但引言没有显示低秩偏置已改善泛化，或使原先不可行的下游工作变得可行。</p><p class="action"><span class="label">改写建议</span>说明哪一种训练现象因此可解释；若尚未检验泛化收益，就把主张收在训练偏置内。</p><details class="drawer grading"><summary>本项 0–4 分判定标准</summary><ul class="rubric"><li><b>0 分</b><span>只有重要性、首创或榜单口号，看不到谁受到什么限制。</span></li><li class="current" aria-current="true"><b>1 分</b><span>说出具体不便，谁被卡住、后果或改善怎样传到使用者，至少一环仍只靠猜。</span></li><li><b>2 分</b><span>具体痛点、受影响对象和直接改善连得起来；收益局限于当前任务、实现或一组相近条件。</span></li><li><b>3 分</b><span>选句合起来须交代哪类不同问题或使用者反复受到同一个具体瓶颈限制，以及推进后哪个可核查的下游结果已得到，或哪条明确的一般条件保证可以做到什么。列用途、预计会受益、同一任务上提分均不够。</span></li><li><b>4 分</b><span>具备 3 分的两环。还要在引文中同时给出旧约束曾使哪类有意义的下游工作不可行，如今为何或在什么条件下可行，以及实质不同场景的兑现或一条边界明确、能迁移到一类问题的保证。领域很大、提高幅度很大都不能单独成立。</span></li></ul><p class="rubric-note">半分须有超过低一档的原句证据，并指出上档尚缺的一环。</p></details><details class="drawer citations"><summary>查看原文依据（4 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">I0026</span><span>字符 0–200</span></figcaption><blockquote>A prominent thread in the recent literature revolves around characterizing the implicit regularization of gradient-based optimization in the belief that this is key to generalization in deep learning.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0043</span><span>字符 0–74</span></figcaption><blockquote>(2022) showed that for ReLU networks, GF generally does not minimize rank.</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0046</span><span>字符 0–191</span></figcaption><blockquote>It is not directly related to the mechanism described in this paper, which applies to all layers in the network but only in the presence of regularization and SGD unlike (Timor et al., 2022).</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">I0015</span><span>字符 0–137</span></figcaption><blockquote>1, we demonstrate that training neural networks with mini-batch SGD and weight decay results in a low-rank bias in their weight matrices.</blockquote></figure></details></article></div></section><section aria-labelledby="body-heading"><div class="section-head"><h2 id="body-heading">正文风险自查清单</h2><button type="button" class="quiet" data-standards aria-haspopup="dialog" aria-controls="standards">为什么正文风险不扣总分？</button></div><details class="targets"><summary>查看正文核查所依据的 3 条引言承诺</summary><ol><li>Near convergence, mini-batch SGD with weight decay biases learned weight matrices toward low rank.<figure class="citation"><figcaption class="citation-head"><span class="block">A003</span><span>归档引言段 · 字符 549–600</span></figcaption><blockquote>results in a low-rank bias in their weight matrices</blockquote></figure></li><li>Smaller mini-batches tend to produce lower-rank learned weight matrices; the introduction promises both a theoretical explanation and empirical validation.<figure class="citation"><figcaption class="citation-head"><span class="block">A004</span><span>归档引言段 · 字符 50–126</span></figcaption><blockquote>with smaller batch sizes, the rank of the learned matrices tends to decrease</blockquote></figure></li><li>Mini-batch update noise can persist even when the expected update is near zero: the introduction claims persistence under specified conditions for convolutional networks and even asymptotically for fully connected networks with weight decay and a batch size below the dataset size.<figure class="citation"><figcaption class="citation-head"><span class="block">A005</span><span>归档引言段 · 字符 84–137</span></figcaption><blockquote>SGD noise must always be present, even asymptotically</blockquote></figure></li></ol></details><div class="risk-list"><article class="risk high" id="risk-promise_match-1" data-level="high" tabindex="-1"><div class="heading-meta"><span class="level" title="高风险（可能动摇核心主张，须重点核实）">高风险</span><span class="muted">证据与承诺匹配度</span><span class="refs-badges"><span class="block">B0365</span><span class="block">B0145</span></span></div><h3>相邻训练轮的权重位移能否说明固定权重时小批量噪声仍存在？若两者不同，引言的渐近噪声承诺缺少直接测量。</h3><p class="risk-action"><b>→ 核查动作</b>　在同一检查点固定权重，分别报告跨批次的更新均值和方差；若已有证据只覆盖轮间位移，就据此改写主张。</p><details class="drawer citations" open><summary>查看原文依据（2 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">B0365</span><span>字符 0–147</span></figcaption><blockquote>Figure 4: Convergence of MLP-5-2000 trained on CIFAR10. In (a) we plot the averaged distance
+between the weight matrices at epoch t and epoch t + 1</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">B0145</span><span>字符 108–169</span></figcaption><blockquote>any convergence point of SGD corresponds to the zero function</blockquote></figure></details></article><article class="risk minor" id="risk-robustness-1" data-level="minor" tabindex="-1"><div class="heading-meta"><span class="level" title="次要提醒（行文澄清或笔误修补即可）">次要提醒</span><span class="muted">跨设置与消融</span><span class="refs-badges"><span class="block">B0607</span></span></div><h3>低秩趋势跨了多种架构，但噪声实验换数据时是否也换了架构和批量大小？</h3><p class="risk-action"><b>→ 核查动作</b>　列出每组实验实际交叉了哪些数据和架构，将可外推范围写在结论旁。</p><details class="drawer citations"><summary>查看原文依据（1 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">B0607</span><span>字符 26–89</span></figcaption><blockquote>We repeated the experiment in Fig. 4 for training the models on</blockquote></figure></details></article><article class="risk minor" id="risk-rigor-1" data-level="minor" tabindex="-1"><div class="heading-meta"><span class="level" title="次要提醒（行文澄清或笔误修补即可）">次要提醒</span><span class="muted">推导与设计严谨性</span><span class="refs-badges"><span class="block">B0079</span></span></div><h3>定理给的是权重到低秩矩阵的距离上界。哪些训练时刻满足使上界有意义的条件？</h3><p class="risk-action"><b>→ 核查动作</b>　在定理后写明近收敛假设；给一个训练检查点的梯度范数和对应距离，或收窄经验解释。</p><details class="drawer citations"><summary>查看原文依据（1 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">B0079</span><span>字符 0–130</span></figcaption><blockquote>The following theorem provides an upper bound on the minimal distance between the network’s
+weight matrices and low-rank matrices.</blockquote></figure></details></article><article class="risk minor" id="risk-comparators_cost-1" data-level="minor" tabindex="-1"><div class="heading-meta"><span class="level" title="次要提醒（行文澄清或笔误修补即可）">次要提醒</span><span class="muted">基线公平性与隐性代价</span><span class="refs-badges"><span class="block">B0368</span><span class="block">B0608</span></span></div><h3>固定其他超参数、按相同轮数结束，是否让不同批量大小经历了不同数量的更新？</h3><p class="risk-action"><b>→ 核查动作</b>　在比较表列出轮数和更新步数，把训练预算与训练拟合程度分开交代。</p><details class="drawer citations"><summary>查看原文依据（2 处）</summary><figure class="citation"><figcaption class="citation-head"><span class="block">B0368</span><span>字符 97–143</span></figcaption><blockquote>and leaving the other hyperparameters constant</blockquote></figure><figure class="citation"><figcaption class="citation-head"><span class="block">B0608</span><span>字符 280–353</span></figcaption><blockquote>in each setting to ensure that all models fit the training data perfectly</blockquote></figure></details></article></div></section><details class="audit"><summary>技术审计与回执</summary><p class="receipt">稿件 cebdba6ce62733ab532db9b9 · Schema v1.0.0</p><p class="receipt">引言匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。</p><p class="receipt">已绑定归档匿名稿与材料门禁。分项及保留意见取自原答；样板的中文改写建议和核查问句由编辑整理。</p><p class="receipt">正文匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。</p><p class="receipt">同版全文及其配图已通过历史材料门禁。本次按原正文块号复核。逐字定位与判断是否正确分别核算。</p><p class="receipt">唯一回指　25 次文字引用通过，0 次图像引用按图块及文件指纹通过，0 次未通过。多项共用一处时分别计次。</p><p class="receipt">本次新增　输入 0 tokens，输出 0 tokens，费用 $0。</p><p class="receipt">编号 V1 · 历史回执 · gpt-6.2-sol Batch / medium　输入 5093（含缓存读 3729、写 1361），输出 1317 tokens，用量折合 $0.0084757。</p><p class="receipt">V3 引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 1664（含缓存读 0、写 1661），输出 480 tokens，用量折合 $0.00447925。</p><p class="receipt">V3 正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 88160（含缓存读 1658、写 86499），输出 1993 tokens，用量折合 $0.11817465。</p></details></main><dialog id="standards" aria-labelledby="standards-title"><div class="modal-head"><h2 id="standards-title">公开评分标准与实证依据</h2><button type="button" class="modal-close" data-close autofocus aria-label="关闭评分标准">关闭</button></div><div class="modal-body"><h3>引言总分怎样算</h3><p>四项围绕同一条主张，各取 0–4 分，只凭引言原句作证。四项等权相加，满分 16。每张卡片都能展开查看本项分档及本稿命中档。</p><h3>为什么正文风险不扣总分？</h3><p>同批匿名稿上，按四项正文核查加总后，区分录用与拒稿的表现更弱。正文疑点单独列给作者核实，避免一个可修笔误拖低整稿分数。</p><svg class="bars" viewBox="0 0 430 160" role="img" aria-label="匿名顶会录拒排对率"><title>匿名顶会录拒排对率</title><text x="1" y="23" font-size="13">引言四项</text><rect x="142" y="12" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="12" width="159.06" height="11" rx="3" fill="#0d5c63"/><text x="374" y="23" font-size="13">72.3%</text><text x="1" y="53" font-size="13">全文直读</text><rect x="142" y="42" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="42" width="156.64" height="11" rx="3" fill="#789493"/><text x="374" y="53" font-size="13">71.2%</text><text x="1" y="83" font-size="13">引言直读</text><rect x="142" y="72" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="72" width="147.18" height="11" rx="3" fill="#789493"/><text x="374" y="83" font-size="13">66.9%</text><text x="1" y="113" font-size="13">旧正文扣分（已弃用）</text><rect x="142" y="102" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="102" width="143.88" height="11" rx="3" fill="#789493"/><text x="374" y="113" font-size="13">65.4%</text><path d="M252.0 3V134" stroke="#5b5854" stroke-dasharray="3 3"/><text x="252.0" y="152" text-anchor="middle" font-size="11">50% 随机</text></svg><p class="figure-note">111 篇共同有效历史稿；420 对同届录用和拒稿稿件，同分计半。65.4% 对应四项正文核查加总。另一种正文综合打分为 67.1%。</p><h3>引文对判断的支持率</h3><svg class="bars" viewBox="0 0 430 130" role="img" aria-label="引文证据独立复核支持率"><title>引文证据独立复核支持率</title><text x="1" y="23" font-size="13">引言分项原句</text><rect x="142" y="12" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="12" width="199.32" height="11" rx="3" fill="#0d5c63"/><text x="374" y="23" font-size="13">90.6%</text><text x="1" y="53" font-size="13">正文核查引用</text><rect x="142" y="42" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="42" width="195.8" height="11" rx="3" fill="#789493"/><text x="374" y="53" font-size="13">89.0%</text><text x="1" y="83" font-size="13">直接读引言（黑盒）</text><rect x="142" y="72" width="220" height="11" rx="3" fill="#edf1f0"/><rect x="142" y="72" width="27.5" height="11" rx="3" fill="#789493"/><text x="374" y="83" font-size="13">12.5%</text></svg><p class="figure-note">独立模型请求复核。引言分项 174/192，正文核查 170/191，直接读引言 6/48。抽查对象和分母不同，支持率衡量引用能否支撑该次判断。</p><h3>雷达图的参考样本</h3><ul><li>顶会录用均值 · 254 篇 · gpt-6.2-sol。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的录用稿。</li><li>顶会拒稿均值 · 78 篇 · gpt-6.2-sol。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的拒稿。</li><li>CCF-A · 27 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 27 篇。</li><li>CCF-B · 29 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。</li><li>CCF-C · 29 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。</li><li>目录外 · 28 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 28 篇。</li></ul><p>录用样本总分第 90 百分位为 9.5/16，同分稿可能跨过前 10% 的边界。首屏比例按严格低于本稿的篇数计算。开发集的分档按发表场所划分，每档送评 30 篇，均值只用有效评分。各档跨学科、样本较小，差异也受抽样构成影响。</p><h3>适用边界</h3><p>区分录用和拒稿，比区分录用稿内部档次容易。另一模型 gpt-6.2-astra 在 ICLR 2026 的 252 篇共同有效稿上，区分 Oral 与 Poster 的实测排对率为 60.8%。这些群体结果不能换算成单篇录用概率。</p><p>评测、资源或理论稿在②作用机制项可能被低估。正文高风险也可能放大可修的符号问题，请结合出处和核查动作判断。</p></div></dialog><script type="text/javascript">(() => {
+  const toggles = document.querySelectorAll("input[data-profile]");
+  const update = () => {
+    let selected = 0;
+    for (const toggle of toggles) {
+      const id = toggle.dataset.profile;
+      document.getElementById("line-" + id).toggleAttribute("hidden", !toggle.checked);
+      document.getElementById("note-" + id).hidden = !toggle.checked;
+      if (toggle.checked) selected++;
+    }
+    const empty = document.getElementById("no-comparison");
+    if (empty) empty.hidden = selected > 0;
+  };
+  toggles.forEach(toggle => toggle.addEventListener("change", update));
+  update();
+
+  const modal = document.getElementById("standards");
+  let opener, previousX, previousY;
+  for (const button of document.querySelectorAll("[data-standards]")) {
+    button.addEventListener("click", () => {
+      opener = button;
+      previousX = window.scrollX;
+      previousY = window.scrollY;
+      modal.showModal();
+      modal.scrollTop = 0;
+      document.documentElement.classList.add("modal-open");
+    });
+  }
+  modal.querySelector("[data-close]").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", event => {
+    if (event.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
+  });
+  modal.addEventListener("close", () => {
+    document.documentElement.classList.remove("modal-open");
+    if (opener) {
+      opener.focus({preventScroll: true});
+      window.scrollTo(previousX, previousY);
+    }
+  });
+})();
+</script></body></html>

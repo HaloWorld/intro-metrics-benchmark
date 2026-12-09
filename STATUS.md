@@ -1,5 +1,7 @@
 # 项目状态
 
+**作者工具已提供 CLI 和 Python 接口。** 编号 V1 的四项引言分相加，是唯一排序分。V3 提供可回看正文出处的四类风险及改稿动作。三份样板可离线打开或重新渲染。[作者工具](README.md#publication-system-作者工具) · [模块约定](docs/SYSTEM_ARCHITECTURE.md)
+
 **Benchmark V1 已封板。** 版本固定了黑盒直读、V1 四项引言量表、人类早期评审均分三条对照线，统一按同届异档论文的排对率评测，同分计半。ICLR 2026 和 NeurIPS 2021 的逐篇结果已归档，ICLR 2027 的 512 位事前预测已取得独立时间戳。收到发起人通知后再核对公开标签。[V1 主报告](reports/reviewer_criteria/formal/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)
 
 **ICLR 2026 主对决已完成，四项量表还没有追平黑盒。** 同批 252 篇（116 Oral、136 Poster），结构化排对 60.8%，黑盒 66.0%，人类早期均分 82.3%。结构化比黑盒低 5.2 个百分点，95% 区间为低 12.2 至高 1.7 个百分点。人类比结构化高 21.5 个百分点。换用量表后，15,776 个异档配对里有 2,438 对排得更好、3,456 对排得更差。六个分歧案例能定位引言里漏估的贡献和全文才看得见的代价。③范围词独立抽查 16 篇，10 篇完整、6 篇漏圈，全部正式分数保留。[主报告](reports/reviewer_criteria/formal/report.md) · [逐篇对决与六个案例](reports/reviewer_criteria/formal/iclr-2026/report.md) · [离线复算](reports/reviewer_criteria/formal/reproduce.md)

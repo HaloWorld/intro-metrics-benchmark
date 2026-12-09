@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "full",
+  "source_id": "6a0e7009973d6159266fffd6",
+  "intro": {
+    "status": "ready",
+    "reason": "",
+    "claim": "即使未知分布由标准高斯经单隐藏层 ReLU 网络推送得到，且每个输出坐标只使用对数级数量的 ReLU、权重受多项式界约束，也存在多项式时间统计查询（SQ）算法无法学习的最坏情形。",
+    "paper_type": "theory",
+    "total": 10.5,
+    "mechanism_tip": "②项可用评测设计怎样区分备选解释、定理依靠什么条件或观测怎样排除混杂来说明。请勿为了提高这一项而虚构新机制。",
+    "items": {
+      "advance": {
+        "score": 3,
+        "reservation": "引言把已知的 SQ 困难实例推进到了更浅、更小的网络，但没有刻画困难性从何种深度和规模开始出现，也没有证明这一推进适用于 SQ 之外的算法。",
+        "revision": "用相同的输入维数、网络深度和权重限制，把前作下界与本文下界并排说明。",
+        "citations": [
+          {
+            "block": "I0081",
+            "kind": "text",
+            "quote": "When $x$ is Gaussian, the aforementioned work of [CGKM22] derives hardness for learning two-hidden-layer networks with polynomial size for all SQ algorithms, as well as under cryptographic assumptions (see also [DV21]).",
+            "source_sha256": "54342fc69a0f1b5d20ba45404acff6f323c3e788a86d3e27cededeb860d3a802",
+            "start": 0,
+            "end": 219
+          },
+          {
+            "block": "I0082",
+            "kind": "text",
+            "quote": "It is not hard to show (see supplement) that this lower bound immediately implies a lower bound for the unsupervised problem.",
+            "source_sha256": "bae4ba9b257cb1a7493e7cab376843e6ccead912f79b2c830bcf3a3b56612395",
+            "start": 0,
+            "end": 125
+          },
+          {
+            "block": "I0026",
+            "kind": "text",
+            "quote": "We show there is no polynomial-time statistical query (SQ) algorithm which can learn the distribution of $f\\left( g\\right)$ , when $g \\sim \\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.",
+            "source_sha256": "1d58d8ac42baa11439efedfe02936d115c757147ba820659b884b7770665b2aa",
+            "start": 0,
+            "end": 282
+          },
+          {
+            "block": "I0034",
+            "kind": "text",
+            "quote": "- Any ${SQ}$ algorithm which can distinguish between ${D}_{f}$ and $\\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left( 1\\right) }$ time and/or samples.",
+            "source_sha256": "f60b6d4b2259a07cb26f95ba7b83f1e6e83f71bc1d8a09023b0e1c0964bc4182",
+            "start": 0,
+            "end": 223
+          }
+        ]
+      },
+      "mechanism": {
+        "score": 2.5,
+        "reservation": "引言说明了如何在压低权重的同时保持低阶矩，但所选证据没有接全从一维矩匹配到保持小规模的高维困难实例这一环。",
+        "revision": "在保持低阶矩的构造后补一句，交代怎样嵌入高维网络而仍满足规模限制。",
+        "citations": [
+          {
+            "block": "I0049",
+            "kind": "text",
+            "quote": "[DKS17] showed that if $D$ ’s moments match those of $\\mathcal{N}\\left( {0,1}\\right)$ up to some degree $m$ , then under mild conditions, any SQ algorithm for this task requires at least ${d}^{\\Omega \\left( m\\right) }$ queries (Lemma 3.3).",
+            "source_sha256": "f2661b0a88a680e1f3d8095e936e27e863f50872b4b8106f00726d5aca6619f1",
+            "start": 0,
+            "end": 239
+          },
+          {
+            "block": "I0061",
+            "kind": "text",
+            "quote": "It is not hard to ensure the existence of such $f$ with essentially infinite weights (Corollary 4.2 and Lemma 4.4).",
+            "source_sha256": "b9ba2e105060a058bdbe1d0bdc00b2a9136125cd78ecdd70236b31524801ca82",
+            "start": 0,
+            "end": 115
+          },
+          {
+            "block": "I0063",
+            "kind": "text",
+            "quote": "We design and analyze a certain ODE which defines a one-parameter family of perturbations to $f$ , such that the low-degree moments of the corresponding pushforwards remain unchanged over time.",
+            "source_sha256": "ffbaa6970f4ad6504a2e375aaa303fd93b7ea9fbdab55f876df8923eaea5c99c",
+            "start": 0,
+            "end": 193
+          },
+          {
+            "block": "I0064",
+            "kind": "text",
+            "quote": "By evolving along this family over an inverse-polynomial time scale, we obtain a network with polynomially bounded weights whose pushforward matches the low-degree moments of $\\mathcal{N}\\left( {0,1}\\right)$ .",
+            "source_sha256": "2822aee08471d869404d20079124c925ced5a20225f7ade6e0013d296cc31edf",
+            "start": 0,
+            "end": 209
+          }
+        ]
+      },
+      "support": {
+        "score": 3,
+        "reservation": "结果支持的是 SQ 模型中存在困难族的最坏情形结论，不支持一般计算不可解，也没有给出与下界匹配的上界。",
+        "revision": "分别写出学习下界与高斯检验结论所需的输出维数和误差条件，给出对应定理编号。",
+        "citations": [
+          {
+            "block": "I0026",
+            "kind": "text",
+            "quote": "We show there is no polynomial-time statistical query (SQ) algorithm which can learn the distribution of $f\\left( g\\right)$ , when $g \\sim \\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.",
+            "source_sha256": "1d58d8ac42baa11439efedfe02936d115c757147ba820659b884b7770665b2aa",
+            "start": 0,
+            "end": 282
+          },
+          {
+            "block": "I0032",
+            "kind": "text",
+            "quote": "- For all $f \\in \\mathcal{F},{\\mathrm{d}}_{\\mathrm{{TV}}}\\left( {\\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right) ,{D}_{f}}\\right) = \\Omega \\left( 1\\right) ,{}^{1}$",
+            "source_sha256": "8f8c6a484ed8cd8e50aacdb775de8f7eb8413bdf968593d4bcf72b691406d604",
+            "start": 0,
+            "end": 158
+          },
+          {
+            "block": "I0033",
+            "kind": "text",
+            "quote": "- Every output coordinate of $f$ is a sum of $O\\left( {\\log d/\\log \\log d}\\right)$ ReLUs, with poly(d)-bounded weights.",
+            "source_sha256": "10675f64a905536b86c7eaff64e527598d89d49760ce6fa5c0448af7cc857d44",
+            "start": 0,
+            "end": 119
+          },
+          {
+            "block": "I0034",
+            "kind": "text",
+            "quote": "- Any ${SQ}$ algorithm which can distinguish between ${D}_{f}$ and $\\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left( 1\\right) }$ time and/or samples.",
+            "source_sha256": "f60b6d4b2259a07cb26f95ba7b83f1e6e83f71bc1d8a09023b0e1c0964bc4182",
+            "start": 0,
+            "end": 223
+          }
+        ]
+      },
+      "leverage": {
+        "score": 2,
+        "reservation": "下界说明允许输出任意近似分布也不能绕开这一 SQ 障碍，但引言没有展示它如何在不同任务中产生可核查的下游结果。",
+        "revision": "说明下界排除了哪一类统计查询学习器，并写出这些学习器可用的精度与查询预算。",
+        "citations": [
+          {
+            "block": "I0009",
+            "kind": "text",
+            "quote": "The learner is given $n$ samples from $D$ , and their goal is to output the description of some distribution which is close to $D$ .",
+            "source_sha256": "be11cf3050312c4252dd5d99783be378394cfdeac00c58273b9093848de66ae0",
+            "start": 0,
+            "end": 132
+          },
+          {
+            "block": "I0026",
+            "kind": "text",
+            "quote": "We show there is no polynomial-time statistical query (SQ) algorithm which can learn the distribution of $f\\left( g\\right)$ , when $g \\sim \\mathcal{N}\\left( {0,\\mathrm{{Id}}}\\right)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.",
+            "source_sha256": "1d58d8ac42baa11439efedfe02936d115c757147ba820659b884b7770665b2aa",
+            "start": 0,
+            "end": 282
+          },
+          {
+            "block": "I0036",
+            "kind": "text",
+            "quote": "Note this implies hardness even of improperly learning such pushforwards: not only is it hard to recover the parameters of the network or output a network close to the underlying distribution ${D}_{f}$ , but it is hard to learn any distribution close",
+            "source_sha256": "66228ad0831cd574f62166a0ba1d219c78db49c7226cac6e05c887b5728c7e39",
+            "start": 0,
+            "end": 250
+          },
+          {
+            "block": "I0037",
+            "kind": "text",
+            "quote": "to ${D}_{f}$ .",
+            "source_sha256": "6a011d4f001b300cb5773422eed31b6254ec44db3564feafd654308b20fc7f68",
+            "start": 0,
+            "end": 14
+          }
+        ]
+      }
+    }
+  },
+  "body": {
+    "status": "ready",
+    "reason": "",
+    "targets": [
+      {
+        "claim": "There is a family of small, one-hidden-layer ReLU Gaussian pushforwards that are a constant total variation distance from a standard Gaussian, yet no efficient statistical query (SQ) algorithm can distinguish all members from that Gaussian.",
+        "citation": {
+          "block": "A009",
+          "kind": "text",
+          "quote": "yet no efficient SQ algorithm can distinguish them from a Gaussian",
+          "source_sha256": "36ad73ed51fedc2a955c2d858744c5c887f3563b866461cfe4ffdbc5a42d8487",
+          "start": 387,
+          "end": 453
+        }
+      },
+      {
+        "claim": "The distinguishing lower bound also rules out efficient improper learning in the SQ model: allowing the learner to output a distribution outside the network class does not avoid the lower bound.",
+        "citation": {
+          "block": "A010",
+          "kind": "text",
+          "quote": "this implies hardness even of improperly learning such pushforwards",
+          "source_sha256": "e3ac554a9633e8ae551d220bf9290661d1c1b0f9c423fc988a36673ef086d7b4",
+          "start": 5,
+          "end": 72
+        }
+      },
+      {
+        "claim": "A finite-time ODE perturbation yields a ReLU network with polynomially bounded weights while preserving the low-degree moments of its Gaussian pushforward.",
+        "citation": {
+          "block": "A016",
+          "kind": "text",
+          "quote": "the low-degree moments of the corresponding pushforwards remain unchanged over time",
+          "source_sha256": "22984222eb0aa1255db2d9f994d7d4868db07a933d6f1bea39ad80884aa9b441",
+          "start": 239,
+          "end": 322
+        }
+      }
+    ],
+    "items": {
+      "robustness": [
+        {
+          "level": "minor",
+          "question": "平滑后仍能分离的结论在哪些噪声尺度和矩阶上成立？",
+          "action": "把噪声尺度随矩阶变化的条件写进界中，并列出固定尺度下能得到的结论。",
+          "citations": [
+            {
+              "block": "B0132",
+              "kind": "text",
+              "quote": "we convolve a suitable scaling of the pushforward by a thin Gaussian",
+              "source_sha256": "9558842a2fd1ee0bce2ac29115233d4e8c439194585e26c4def966aa9b53a7b2",
+              "start": 12,
+              "end": 80
+            }
+          ]
+        }
+      ],
+      "rigor": [
+        {
+          "level": "minor",
+          "question": "式（2）改写时，对角因子的次序可能写反。现有文字只够定位这个疑点。",
+          "action": "从同一行约束重新代入简化后的速度式，并核对初值。若是排印次序问题，给出更正及其不影响后续界的理由。",
+          "citations": [
+            {
+              "block": "B0107",
+              "kind": "text",
+              "quote": "Then (2) is equivalent to",
+              "source_sha256": "10c9ce291c57acf0e8c71efc26e6c2eb0ec0657258d460e093759d6544367d3c",
+              "start": 228,
+              "end": 253
+            }
+          ]
+        },
+        {
+          "level": "external",
+          "question": "可逆性和连续性的辅助推导指向补充证明，主文未展开该步。",
+          "action": "给出附件的引理号，并在主文写明调用它所需的条件。",
+          "citations": [
+            {
+              "block": "B0116",
+              "kind": "text",
+              "quote": "Fact 2.1, see supplement",
+              "source_sha256": "ddafc05a7374aa30ce1dd5dc35e811a2af1beae1d3c602d89e23107c193844d9",
+              "start": 458,
+              "end": 482
+            }
+          ]
+        }
+      ],
+      "comparators_cost": [
+        {
+          "level": "external",
+          "question": "与先前两隐层结果比较时，从监督到无监督下界的传递步骤指向补充材料。",
+          "action": "标明该归约的位置，并并列列出两种设定的网络大小与查询精度。",
+          "citations": [
+            {
+              "block": "B0030",
+              "kind": "text",
+              "quote": "(see supplement) that this lower bound immediately implies a lower bound for the unsupervised problem",
+              "source_sha256": "f6825f9e6630e845efea12231f03bfb3065b4749b1b16db49f9f34928855feed",
+              "start": 659,
+              "end": 760
+            }
+          ]
+        }
+      ],
+      "promise_match": [
+        {
+          "level": "high",
+          "question": "用复制输出坐标扩大维数后，是否仍能得到引言所称的高斯不可区分性？若这种扩维改变了检验问题，较高维的承诺需要另外论证。",
+          "action": "把学习下界与对高维高斯的检验结论分开陈述，检验复制坐标后的联合分布是否仍满足后者假设。",
+          "citations": [
+            {
+              "block": "B0056",
+              "kind": "text",
+              "quote": "by a padding argument (i.e. by duplicating output coordinates)",
+              "source_sha256": "9feb4915f878979cf66a802db199c1996149cb563b61c2181b2dd8032f83fd62",
+              "start": 1549,
+              "end": 1611
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quality": {
+    "introduction": {
+      "anonymity": "archive_verified",
+      "completeness": "archive_verified",
+      "notes": [
+        "已绑定归档匿名稿与材料门禁。分项及保留意见取自原答；样板的中文改写建议和核查问句由编辑整理。"
+      ]
+    },
+    "body": {
+      "anonymity": "archive_verified",
+      "completeness": "archive_verified",
+      "notes": [
+        "同版全文及其配图已通过历史材料门禁。本次按原正文块号复核。逐字定位与判断是否正确分别核算。"
+      ]
+    },
+    "citations": {
+      "text_verified": 24,
+      "figure_verified": 0,
+      "failed": 0,
+      "issues": []
+    },
+    "billing": {
+      "status": "known",
+      "new_input_tokens": 0,
+      "new_output_tokens": 0,
+      "new_usd": "0",
+      "receipts": [
+        {
+          "stage": "v1",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "e78d3e03bed01eaeae2062634070676c12010181ebc2d3b7f5e255e675bb0804",
+          "response_id": "resp_07b49e32993ed36b016b17d04eaaf487d2844eaaacaf990825",
+          "usage": {
+            "input_tokens": 7624,
+            "cached_input_tokens": 3729,
+            "cache_write_tokens": 3892,
+            "output_tokens": 1271
+          },
+          "usd": "0.01140945"
+        },
+        {
+          "stage": "claims",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "36c0b3ec41afdd45e58d6ba9471ede64bebe08eae3c146fe27f772995a1c8cbf",
+          "response_id": "resp_0a8d5100d5398004016b18d8e2f7d887d1a249f43eb5be2109",
+          "usage": {
+            "input_tokens": 3978,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 3975,
+            "output_tokens": 491
+          },
+          "usd": "0.00742675"
+        },
+        {
+          "stage": "risks",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "b2c0ad4e172e262b3c587125ddadbba89114f5d32f0e0bb5a16606d1be367dc4",
+          "response_id": "resp_04d9270d08e21c51016b18db5eb2bc87d18d32f7946127ae6a",
+          "usage": {
+            "input_tokens": 24317,
+            "cached_input_tokens": 1658,
+            "cache_write_tokens": 22656,
+            "output_tokens": 2103
+          },
+          "usd": "0.0389209"
+        }
+      ]
+    }
+  }
+}
