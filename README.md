@@ -41,6 +41,7 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 | `--out 目录` | `./publication-review-report/` | 写入本次报告的三个文件。 |
 | `--cache 目录` | `PUBLICATION_REVIEW_CACHE`，未设时用系统用户缓存目录 | 指定下载和读稿回执的缓存位置。 |
 | `--offline` | 关闭 | 只用本地稿件、已缓存的下载和回执。 |
+| `--reselect-citations` | 关闭 | 配合 `--mode full`，复用同一稿件的三份原回执，只让读者重新选取未通过核验的正文短引。最多新增一次请求，可与 `--offline` 合用。 |
 | `--version` | 关闭 | 显示工具版本后退出。 |
 | `-h`、`--help` | 关闭 | 显示帮助后退出。 |
 
@@ -55,6 +56,8 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 JSON 顶层有六个字段。`schema_version` 标记契约版本，`mode` 记录本次模式，`source_id` 标识编号后的引言。`intro` 含四项及总分（缺测时 `total` 为 `null`），`body` 含正文发现及状态（`ready`、`withheld` 或 `not_requested`），`quality` 记录输入筛查、引文核验和计费。[完整 JSON 样板](examples/publication_review/6a0e7009/report.json) · [报告 Schema](publication_review/standards/v1/report.schema.json)
 
 退出码 `0` 表示所选模块均已完成，`1` 表示报告已保存但有模块缺测，`2` 表示输入、下载或输出失败。缺测原因见终端和报告。
+
+若正文仅因短引无法逐字唯一定位而缺测，保留原稿与缓存，运行 `publication-review paper.pdf --mode full --reselect-citations --out recovered-review`。Python 对应 `review(path, mode="full", reselect_citations=True)`。读者只收到失败引用的疑点和原编号块内的候选片段。每条必须重新通过原有核验，读者弃选或仍无法定位时正文继续缺测。新报告保留引言分和原评审发现，技术审计列出原正文请求指纹和本次重选的费用。重选命中缓存时新增费用为零。
 
 | 离线样板 | 引言分 | 文件（HTML 下载后本地打开） |
 |---|---:|---|

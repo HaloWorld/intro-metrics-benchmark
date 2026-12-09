@@ -1,6 +1,7 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
 from . import rubric
+from .citations import reselect_body_citations
 from .inputs import load_input
 from .model import (
     AXES,
@@ -140,8 +141,9 @@ def body_result(source, answer, targets, evidence):
     return {"status": "ready", "reason": "", "targets": targets, "items": items}
 
 
-def run_source(source, mode, reader):
+def run_source(source, mode, reader, citation_reader=None):
     evidence = Evidence()
+    body_notes = list(source.body_check["notes"])
     if blocked(source.intro_check):
         intro = no_intro("引言未通过输入检查", source.paper_type)
     else:
@@ -177,9 +179,28 @@ def run_source(source, mode, reader):
                     for k, v in source.body.items()
                 ],
             }
-            body = body_result(source, reader.read("risks", payload), targets, evidence)
+            answer = reader.read("risks", payload)
+            if citation_reader is not None:
+                if [r["stage"] for r in reader.receipts] == ["v1", "claims", "risks"]:
+                    answer, note = reselect_body_citations(
+                        answer, source.body, citation_reader
+                    )
+                    if note:
+                        body_notes.append(note)
+                else:
+                    body_notes.append("引文重选需要同一稿件已有的三份评审回执。")
+            body = body_result(source, answer, targets, evidence)
         except (Unavailable, EvidenceError) as exc:
             body = no_body("withheld", str(exc))
+    receipts = reader.receipts
+    if citation_reader is not None and citation_reader.receipts:
+        # The initial review is cache-only on a reselection run. Account for its
+        # two upstream stages and the actual risks request made on this run.
+        body_notes.append(
+            f"沿用原正文请求 {receipts[-1]['request_sha256']} 的评审发现。"
+            "本次正文计费回执对应引文重选。"
+        )
+        receipts = [*receipts[:-1], *citation_reader.receipts]
     result = {
         "schema_version": "1.0.1",
         "mode": mode,
@@ -188,9 +209,9 @@ def run_source(source, mode, reader):
         "body": body,
         "quality": {
             "introduction": source.intro_check,
-            "body": source.body_check,
+            "body": {**source.body_check, "notes": body_notes},
             "citations": evidence.result(),
-            "billing": billing(reader.receipts),
+            "billing": billing(receipts),
         },
     }
     return validate(result)
@@ -204,15 +225,26 @@ def review(
     transport="sync",
     cache=None,
     offline=False,
+    reselect_citations=False,
 ):
     """Review a local path, public paper URL/ID, introduction text or manuscript dict.
 
     mode="full" also reviews body risks. anonymity="strict" screens the original
     input. offline=True uses previously saved documents and reader receipts only.
+    reselect_citations=True reuses a cached full review and asks the reader only
+    to reselect failed body citations. It can make one additional request.
     """
     if mode not in ("intro", "full") or anonymity not in ("author", "strict"):
         raise ValueError("请选择有效的 mode 和 anonymity")
+    if reselect_citations and mode != "full":
+        raise ValueError("正文引文重选需要 --mode full")
     directory = cache_dir(cache)
-    reader = Reader(directory, transport, offline)
-    source = prepare(load_input(manuscript, mode, directory, offline), mode, anonymity)
-    return run_source(source, mode, reader)
+    cache_only = offline or reselect_citations
+    reader = Reader(directory, transport, cache_only)
+    source = prepare(
+        load_input(manuscript, mode, directory, cache_only), mode, anonymity
+    )
+    citation_reader = (
+        Reader(directory, transport, offline) if reselect_citations else None
+    )
+    return run_source(source, mode, reader, citation_reader)
