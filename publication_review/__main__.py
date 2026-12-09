@@ -16,7 +16,7 @@ def main(argv=None):
     p.add_argument(
         "manuscript",
         nargs="?",
-        help="本地 PDF、Markdown、TXT、JSON，或论文链接、arXiv/OpenReview ID",
+        help="本地 PDF、LaTeX 主文件 (.tex)、Markdown、TXT、JSON，或论文链接、arXiv/OpenReview ID",
     )
     p.add_argument("--input", dest="input_option", help=argparse.SUPPRESS)
     p.add_argument(

@@ -12,6 +12,7 @@ dependencies = [
     "filelock>=3.13,<5",
     "jsonschema>=4.21,<5",
     "platformdirs>=4,<6",
+    "pylatexenc>=2.11,<3",
     "pypdf[fonts]>=6,<8",
     "python-dotenv>=1,<2",
 ]

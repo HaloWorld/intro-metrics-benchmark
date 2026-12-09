@@ -156,6 +156,30 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
     assert all(x in markdown(c) and x in html_report(c) for x in LEVELS.values())
 
 
+def test_latex_full_report_matches_structured_input(tmp_path):
+    with patch(
+        "publication_review.reader.batch.run",
+        side_effect=fake_transport(answers(), []),
+    ):
+        expected = review(PAPER, mode="full", transport="batch", cache=tmp_path)
+    # Identical scientific text must be eligible for the same evidence and receipts.
+    tex = tmp_path / "main.tex"
+    tex.write_text(
+        r"\author{Test Author}\section{Introduction}"
+        + INTRO_TEXT
+        + "\n"
+        + "\n".join(
+            r"\section{" + row["section"] + "}" + row["text"] for row in PAPER["body"]
+        )
+    )
+    actual = review(tex, mode="full", transport="batch", cache=tmp_path, offline=True)
+    assert all(actual[k] == expected[k] for k in ("source_id", "intro", "body"))
+    assert actual["intro"]["total"] == 8 and actual["body"]["status"] == "ready"
+    assert actual["quality"]["citations"] == expected["quality"]["citations"]
+    assert actual["quality"]["billing"]["new_usd"] == "0"
+    assert all(r["origin"] == "cache" for r in actual["quality"]["billing"]["receipts"])
+
+
 def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_risks(
     tmp_path,
 ):
