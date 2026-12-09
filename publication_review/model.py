@@ -2,12 +2,13 @@
 
 import hashlib
 import json
-from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = ROOT / "schema/publication-review-v1.schema.json"
+from .rubric import STANDARD
+
+SCHEMA_PATH = STANDARD / "report.schema.json"
+_SCHEMA = Draft202012Validator(json.loads(SCHEMA_PATH.read_bytes()))
 INTRO = {
     "advance": "相对最接近前作的推进",
     "mechanism": "机制为何解决限制",
@@ -28,12 +29,6 @@ LEVELS = {
 }
 TYPES = ("method", "theory", "resource", "empirical", "unknown")
 TIP = "②项可用评测设计怎样区分备选解释、定理依靠什么条件或观测怎样排除混杂来说明。请勿为了提高这一项而虚构新机制。"
-TOKEN_KEYS = (
-    "input_tokens",
-    "output_tokens",
-    "cached_input_tokens",
-    "cache_write_tokens",
-)
 
 
 def sha(text):
@@ -51,7 +46,7 @@ def canonical(value):
 
 
 def validate(report):
-    Draft202012Validator(json.loads(SCHEMA_PATH.read_text())).validate(report)
+    _SCHEMA.validate(report)
     a = report["intro"]
     if a["status"] == "ready" and a["total"] != sum(
         item["score"] for item in a["items"].values()
@@ -69,7 +64,6 @@ class EvidenceError(ValueError):
 class Evidence:
     def __init__(self):
         self.text_count = 0
-        self.figure_count = 0
         self.errors = []
 
     def fail(self, message):
@@ -79,6 +73,8 @@ class Evidence:
     def locate(self, blocks, block_id, quote):
         if block_id not in blocks or not isinstance(quote, str) or not quote.strip():
             self.fail(f"{block_id} 缺少可核的原文或编号")
+        if "[redacted]" in quote or "[URL]" in quote:
+            self.fail(f"{block_id} 的短引含脱敏替换，无法逐字核对原稿")
         text = blocks[block_id]
         start = text.find(quote)
         if (
@@ -88,31 +84,19 @@ class Evidence:
         ):
             self.fail(f"{block_id} 的短引未能逐字唯一定位")
         self.text_count += 1
-        return dict(
-            block=block_id,
-            kind="text",
-            quote=quote,
-            source_sha256=sha(text),
-            start=start,
-            end=start + len(quote),
-        )
-
-    def figure(self, block_id, label, image_sha):
-        # The archive adapter has verified the original image bytes, unique block and label ruling.
-        self.figure_count += 1
-        return dict(
-            block=block_id,
-            kind="figure",
-            quote=label,
-            source_sha256=image_sha,
-            start=None,
-            end=None,
-        )
+        return {
+            "block": block_id,
+            "kind": "text",
+            "quote": quote,
+            "source_sha256": sha(text),
+            "start": start,
+            "end": start + len(quote),
+        }
 
     def result(self):
-        return dict(
-            text_verified=self.text_count,
-            figure_verified=self.figure_count,
-            failed=len(self.errors),
-            issues=self.errors,
-        )
+        return {
+            "text_verified": self.text_count,
+            "figure_verified": 0,
+            "failed": len(self.errors),
+            "issues": self.errors,
+        }

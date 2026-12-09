@@ -3,12 +3,11 @@
 import json
 import math
 import re
-from pathlib import Path
 
 from .model import INTRO
-from .rubric import pilot3
+from .rubric import RUBRIC, STANDARD
 
-PROFILE_PATH = Path(__file__).with_name("reference_profiles.json")
+PROFILE_PATH = STANDARD / "reference_profiles.json"
 
 
 def finite_number(value):
@@ -67,7 +66,7 @@ def standing(total, accepted):
 
 def rubric_cells():
     rows = []
-    for line in pilot3.RUBRIC.read_text(encoding="utf-8").splitlines():
+    for line in RUBRIC.read_text(encoding="utf-8").splitlines():
         if re.match(r"^\| \*\*[0-4]\*\* \|", line):
             cells = [c.strip().replace("**", "") for c in line.strip("|").split("|")]
             if cells[0] != str(len(rows)) or len(cells) != 5:

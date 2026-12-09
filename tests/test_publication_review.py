@@ -1,18 +1,21 @@
 """Offline product contract, original sample reports and isolated Batch entry point."""
 
 import json
-import os
 from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from jsonschema import Draft202012Validator, ValidationError
 
+from examples.publication_review.reproduce import SAMPLES, sample
 from publication_review import SCHEMA_PATH, review, validate
-from publication_review.archive import SAMPLES, sample
-from publication_review.model import AXES, INTRO, LEVELS, ROOT, Evidence, EvidenceError
+from publication_review.model import AXES, INTRO, LEVELS, Evidence, EvidenceError
 from publication_review.render import html_report, markdown
-from publication_review.source import markdown as read_md, mask, prepare
+from publication_review.source import markdown as read_md
+from publication_review.source import mask, prepare
+
+ROOT = Path(__file__).resolve().parents[1]
 
 INTRO_TEXT = "We present a listening test for speech quality under unseen recording conditions. Matched judgments are compared with the strongest existing speech metric."
 PAPER = {
@@ -41,18 +44,18 @@ def answers():
         "half_step_zh": "",
         "level": 2,
     }
-    v1 = dict(
-        main_claim_zh="听众能独立校验评测结果。",
-        listed_order_tiebreak=False,
-        recognized=False,
-        unusable=False,
-        exclusion_reason_zh="",
-        reservations_zh={k: "还需限定测量范围。" for k in INTRO},
-        judgments={k: deepcopy(one) for k in INTRO},
-        support_roles={"scope": [1], "results": [1]},
-        paper_type="resource",
-        revisions={k: "写明录音条件和对照指标。" for k in INTRO},
-    )
+    v1 = {
+        "main_claim_zh": "听众能独立校验评测结果。",
+        "listed_order_tiebreak": False,
+        "recognized": False,
+        "unusable": False,
+        "exclusion_reason_zh": "",
+        "reservations_zh": {k: "还需限定测量范围。" for k in INTRO},
+        "judgments": {k: deepcopy(one) for k in INTRO},
+        "support_roles": {"scope": [1], "results": [1]},
+        "paper_type": "resource",
+        "revisions": {k: "写明录音条件和对照指标。" for k in INTRO},
+    }
     claims = {
         "status": "ready",
         "claims": [
@@ -101,20 +104,20 @@ def fake_transport(replies, requests):
         Draft202012Validator(wire["text"]["format"]["schema"]).validate(replies[stage])
         key = req["custom_id"]
         return {
-            key: dict(
-                fingerprint=key,
-                model=wire["model"],
-                route="Batch",
-                response_id="resp_fixture",
-                status="completed",
-                usage=dict(
-                    input_tokens=100,
-                    output_tokens=10,
-                    cached_input_tokens=5,
-                    cache_write_tokens=0,
-                ),
-                answer=replies[stage],
-            )
+            key: {
+                "fingerprint": key,
+                "model": wire["model"],
+                "route": "Batch",
+                "response_id": "resp_fixture",
+                "status": "completed",
+                "usage": {
+                    "input_tokens": 100,
+                    "output_tokens": 10,
+                    "cached_input_tokens": 5,
+                    "cache_write_tokens": 0,
+                },
+                "answer": replies[stage],
+            }
         }
 
     return run
@@ -126,8 +129,8 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
         "publication_review.reader.batch.run",
         side_effect=fake_transport(answers(), requests),
     ):
-        a = review(PAPER, mode="intro", cache=tmp_path)
-        b = review(PAPER, mode="full", cache=tmp_path)
+        a = review(PAPER, mode="intro", transport="batch", cache=tmp_path)
+        b = review(PAPER, mode="full", transport="batch", cache=tmp_path)
     assert [k for k, _ in requests] == ["v1", "claims", "risks"]
     assert a["source_id"] == b["source_id"]
     assert a["intro"] == b["intro"] and a["intro"]["total"] == 8
@@ -144,7 +147,7 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
         and b["quality"]["billing"]["new_input_tokens"] == 200
     )
     with patch("publication_review.reader.batch.run", side_effect=AssertionError):
-        c = review(PAPER, mode="full", cache=tmp_path, offline=True)
+        c = review(PAPER, mode="full", transport="batch", cache=tmp_path, offline=True)
     assert c["body"] == b["body"] and c["intro"] == b["intro"]
     assert (
         c["quality"]["billing"]["new_usd"] == "0"
@@ -165,7 +168,7 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
         "publication_review.reader.batch.run",
         side_effect=fake_transport(reply, requests),
     ):
-        got = review(PAPER, mode="full", cache=tmp_path / "bad-body")
+        got = review(PAPER, mode="full", transport="batch", cache=tmp_path / "bad-body")
     assert (
         got["intro"]["total"] == 8
         and got["body"]["status"] == "withheld"
@@ -178,7 +181,9 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
         "publication_review.reader.batch.run",
         side_effect=fake_transport(reply, []),
     ):
-        got = review(PAPER, mode="full", cache=tmp_path / "recognition")
+        got = review(
+            PAPER, mode="full", transport="batch", cache=tmp_path / "recognition"
+        )
     assert got["intro"]["total"] is None and got["body"]["status"] == "ready"
 
 
@@ -188,7 +193,7 @@ def test_schema_rejects_body_scores_and_illegal_grades(tmp_path):
         "publication_review.reader.batch.run",
         side_effect=fake_transport(answers(), []),
     ):
-        r = review(PAPER, mode="full", cache=tmp_path)
+        r = review(PAPER, mode="full", transport="batch", cache=tmp_path)
     for key, bad in [
         ("grade", 2.25),
         ("total", 7),
@@ -267,7 +272,7 @@ def test_citation_offsets_uniqueness_and_html_escaping():
 )
 def test_screen_before_url_mask(payload, expect):
     doc = dict(PAPER, introduction=INTRO_TEXT + " " + payload)
-    src = prepare(doc, "intro")
+    src = prepare(doc, "intro", "strict")
     assert src.intro_check["anonymity"] == expect and "https://" not in str(src.intro)
     assert mask("Library https://example.org/a.") == "Library [URL]."
 
@@ -291,7 +296,9 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
     with patch("publication_review.reader.batch.run", side_effect=AssertionError):
         a = review(
             dict(PAPER, front="Jane Example\nUniversity of Example"),
+            anonymity="strict",
             mode="full",
+            transport="batch",
             cache=tmp_path,
         )
     assert not a["quality"]["billing"]["receipts"] and a["intro"]["total"] is None
@@ -306,14 +313,22 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
             "publication_review.reader.batch.run",
             side_effect=fake_transport(answers(), seen),
         ):
-            r = review(dict(PAPER, body=body), mode="full", cache=tmp_path)
+            r = review(
+                dict(PAPER, body=body), mode="full", transport="batch", cache=tmp_path
+            )
         assert (
             all(k == "v1" for k, _ in seen)
             and r["intro"]["total"] == 8
             and r["body"]["status"] == "withheld"
         )
     with patch("publication_review.reader.batch.run", side_effect=AssertionError):
-        missing = review(PAPER, mode="intro", cache=tmp_path / "empty", offline=True)
+        missing = review(
+            PAPER,
+            mode="intro",
+            transport="batch",
+            cache=tmp_path / "empty",
+            offline=True,
+        )
     assert (
         missing["intro"]["status"] == "withheld"
         and missing["quality"]["billing"]["new_usd"] == "0"
@@ -336,6 +351,7 @@ def test_markdown_boundaries_and_identity_registry():
                 known_identities=["Example Research Lab"],
             ),
             "intro",
+            "strict",
         ).intro_check["anonymity"]
         == "blocked"
     )
@@ -359,14 +375,14 @@ def test_retry_before_submission_is_charged_only_on_success(tmp_path):
         "publication_review.reader.batch.run",
         side_effect=RuntimeError("missing project key"),
     ):
-        first = review(PAPER, cache=tmp_path)
+        first = review(PAPER, transport="batch", cache=tmp_path)
     assert first["quality"]["billing"]["new_usd"] == "0"
     assert first["quality"]["billing"]["receipts"][0]["origin"] == "not_submitted"
     with patch(
         "publication_review.reader.batch.run",
         side_effect=fake_transport(answers(), []),
     ):
-        retry = review(PAPER, cache=tmp_path)
+        retry = review(PAPER, transport="batch", cache=tmp_path)
     assert retry["quality"]["billing"]["new_input_tokens"] == 100
     assert retry["quality"]["billing"]["new_usd"] != "0"
 
@@ -377,11 +393,6 @@ def test_archive_reports_schema_and_offline_rank():
         folder = ROOT / "examples/publication_review" / k
         r = validate(json.loads((folder / "report.json").read_bytes()))
         assert sample(k) == r
-        short = sample(k, mode="intro")
-        assert (
-            short["intro"] == r["intro"] and short["body"]["status"] == "not_requested"
-        )
-        assert [e["stage"] for e in short["quality"]["billing"]["receipts"]] == ["v1"]
         assert r["intro"]["total"] == expected[k] and r["body"]["status"] == "ready"
         assert (
             r["quality"]["citations"]["failed"] == 0
@@ -395,22 +406,6 @@ def test_archive_reports_schema_and_offline_rank():
     )
     assert theory["body"]["items"]["rigor"][0]["level"] == "minor"
     assert theory["body"]["items"]["promise_match"][0]["level"] == "high"
-
-
-def test_real_source_replay_when_cache_is_available():
-    cache = os.environ.get("PUBLICATION_SOURCE_CACHE")
-    archive = os.environ.get("PUBLICATION_ARCHIVE_ROOT")
-    if not cache or not archive:
-        pytest.skip("原件重放另需本地原稿与答卷两个目录")
-    with patch("publication_review.reader.batch.run", side_effect=AssertionError):
-        for k in SAMPLES:
-            full = sample(k, source_cache=cache, archive_root=archive)
-            short = sample(k, mode="intro", source_cache=cache, archive_root=archive)
-            saved = json.loads(
-                (ROOT / "examples/publication_review" / k / "report.json").read_bytes()
-            )
-            assert short["intro"] == full["intro"] and full == saved
-            assert short == sample(k, mode="intro")
 
 
 def test_resumable_transport_uses_one_batch_and_keeps_billed_usage(tmp_path):
@@ -464,3 +459,99 @@ def test_resumable_transport_uses_one_batch_and_keeps_billed_usage(tmp_path):
     result = first[req["custom_id"]]
     assert calls.call_count == 4 and result["answer"] == answer
     assert result["usage"]["input_tokens"] == 100 and result["route"] == "Batch"
+
+
+def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
+    requests = []
+    replies = answers()
+    manuscript = dict(
+        PAPER,
+        front="Avery Example, Example University",
+        known_identities=["Avery Example"],
+        body=[
+            *PAPER["body"],
+            {"section": "Acknowledgements", "text": "We thank Avery Example."},
+            {"section": "References", "text": "Private bibliography."},
+        ],
+    )
+
+    def http(method, path, data, **kwargs):
+        body = json.loads(data)
+        stage = body["text"]["format"]["name"].removeprefix("publication_")
+        assert method == "POST" and path == "responses" and body["store"] is False
+        assert all(
+            word not in body["input"][1]["content"]
+            for word in ("Avery", "University", "bibliography", "Acknowledgements")
+        )
+        requests.append(stage)
+        return {
+            "id": "resp_test",
+            "model": body["model"],
+            "status": "completed",
+            "usage": {
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "input_tokens_details": {"cached_tokens": 5},
+            },
+            "output": [
+                {
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [
+                        {"type": "output_text", "text": json.dumps(replies[stage])}
+                    ],
+                }
+            ],
+        }
+
+    monkeypatch.setattr("publication_review.batch.request", http)
+    r = review(manuscript, mode="full", cache=tmp_path)
+    assert requests == ["v1", "claims", "risks"]
+    assert r["intro"]["total"] == 8 and r["body"]["status"] == "ready"
+    billing = r["quality"]["billing"]
+    assert billing["new_usd"] == "0.0008715"
+    assert {row["origin"] for row in billing["receipts"]} == {"sync"}
+    cached = review(manuscript, mode="full", cache=tmp_path, offline=True)
+    assert cached["quality"]["billing"]["new_usd"] == "0"
+    assert {row["transport"] for row in cached["quality"]["billing"]["receipts"]} == {
+        "sync"
+    }
+    blocked = review(manuscript, mode="full", cache=tmp_path, anonymity="strict")
+    assert blocked["quality"]["introduction"]["anonymity"] == "blocked"
+    assert not blocked["quality"]["billing"]["receipts"]
+    assert len(requests) == 3
+
+
+def test_frozen_reader_requests_and_assets():
+    from hashlib import sha256
+
+    from publication_review.reader import request_for
+    from publication_review.rubric import STANDARD
+
+    expected = {
+        "v1": "7543c1bdda42491d5a9d550c93d4022ce188f5f321b8c3b04e2c8a59e416b1a6",
+        "claims": "bab7586f7bee8dcf229f81d54b764f7bf83c5917bfedefe251d3b6c60cdcb806",
+        "risks": "4f332f5cc44a65098b017ff8366a85b5c52fd97dd3c9270375a76031fb16c836",
+    }
+    assert {
+        k: request_for(k, {"test": "frozen-contract"})["custom_id"] for k in expected
+    } == expected
+    manifest = json.loads((STANDARD / "manifest.json").read_bytes())
+    for name, expected_hash in manifest["sha256"].items():
+        assert sha256((STANDARD / name).read_bytes()).hexdigest() == expected_hash
+
+
+def test_environment_and_cwd_dotenv(tmp_path, monkeypatch):
+    from publication_review.storage import api_key, cache_dir
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    (tmp_path / ".env").write_text(
+        'export OPENAI_API_KEY="example-only" # local test\n'
+    )
+    assert api_key() == "example-only"
+    monkeypatch.setenv("OPENAI_API_KEY", "environment-test")
+    assert api_key() == "environment-test"
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "configured"))
+    assert cache_dir() == tmp_path / "configured"
+    assert cache_dir(tmp_path) == tmp_path

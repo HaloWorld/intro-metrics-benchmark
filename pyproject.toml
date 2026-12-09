@@ -1,21 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "intro-metrics-benchmark"
-version = "0.1.0"
-requires-python = ">=3.12,<3.13"
-dependencies = ["jsonschema==4.26.0"]
-
-[project.optional-dependencies]
-ingest = [
-    "docling==2.156.0",
-    "pymupdf==2.2",
-    "pillow>=10",
-]
-syntax = [
-    "spacy==3.8.18",
-    "thinc>=8.3.4,<8.4",
-    "spacy-curated-transformers>=0.3.0,<0.4",
-    "en-core-web-trf @ https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl",
+name = "publication-review"
+version = "1.0.0"
+description = "Single-manuscript, evidence-linked pre-submission review"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "filelock>=3.13,<5",
+    "jsonschema>=4.21,<5",
+    "platformdirs>=4,<6",
+    "pypdf[fonts]>=6,<8",
+    "python-dotenv>=1,<2",
 ]
 
-[tool.uv]
-package = false
+[project.scripts]
+publication-review = "publication_review.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/HaloWorld/intro-metrics-benchmark"
+Releases = "https://github.com/HaloWorld/intro-metrics-benchmark/releases"
+
+[tool.setuptools]
+packages = ["publication_review"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+publication_review = ["report.css", "report.js", "standards/v1/*.json", "standards/v1/*.md"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

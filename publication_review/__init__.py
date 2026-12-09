@@ -1,6 +1,7 @@
-"""Publication System author review, schema version 1.0.0."""
+"""Evidence-linked pre-submission review for a single manuscript."""
 
-from .review import review
 from .model import SCHEMA_PATH, validate
+from .render import save
+from .review import review
 
-__all__ = ["review", "validate", "SCHEMA_PATH"]
+__all__ = ["SCHEMA_PATH", "review", "save", "validate"]

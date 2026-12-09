@@ -1,0 +1,3 @@
+include publication_review/report.css publication_review/report.js
+recursive-include publication_review/standards/v1 *.md *.json
+prune tests

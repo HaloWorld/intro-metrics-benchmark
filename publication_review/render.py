@@ -6,10 +6,10 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from scripts.reviewer_criteria.files import write_bytes
-
 from .model import AXES, INTRO, LEVELS, validate
 from .references import read_profiles, rubric_cells, standing
+from .rubric import STANDARD
+from .storage import write_bytes
 
 CHECK_LABEL = {
     "screened": "已对输入文字做规则筛查",
@@ -21,6 +21,7 @@ STAGE = {"v1": "编号 V1", "claims": "V3 引言立靶", "risks": "V3 正文四�
 ORIGIN = {
     "archive": "历史回执",
     "batch": "本次提交",
+    "sync": "本次同步提交",
     "cache": "本地缓存",
     "resumed": "续接已有请求",
     "not_submitted": "未提交评分请求",
@@ -133,7 +134,7 @@ def content(r):
         rows.append(
             (
                 "p",
-                f"{STAGE[c['stage']]} · {ORIGIN[c['origin']]} · {c['model']} Batch / medium　{detail}。",
+                f"{STAGE[c['stage']]} · {ORIGIN[c['origin']]} · {c['model']} {c.get('transport', 'batch').title()} / medium　{detail}。",
             )
         )
     return sections
@@ -469,6 +470,7 @@ def bar_chart(title, rows, random=False):
 
 
 def standards(profiles, accepted):
+    evidence = json.loads((STANDARD / "validation.json").read_bytes())
     source = "".join(
         f"<li>{esc(p['label'])} · {p['n']} 篇 · {esc(p['model'])}。{esc(p['source_note'])}</li>"
         for p in profiles
@@ -487,26 +489,14 @@ def standards(profiles, accepted):
             "<h3>引言总分怎样算</h3><p>四项围绕同一条主张，各取 0–4 分，只凭引言原句作证。四项等权相加，满分 16。每张卡片都能展开查看本项分档及本稿命中档。</p>",
             "<h3>为什么正文风险不扣总分？</h3><p>同批匿名稿上，按四项正文核查加总后，区分录用与拒稿的表现更弱。正文疑点单独列给作者核实，避免一个可修笔误拖低整稿分数。</p>",
             bar_chart(
-                "匿名顶会录拒排对率",
-                [
-                    ("引言四项", 72.3),
-                    ("全文直读", 71.2),
-                    ("引言直读", 66.9),
-                    ("旧正文扣分（已弃用）", 65.4),
-                ],
-                True,
+                evidence["outcomes"]["title"], evidence["outcomes"]["series"], True
             ),
-            '<p class="figure-note">111 篇共同有效历史稿；420 对同届录用和拒稿稿件，同分计半。65.4% 对应四项正文核查加总。另一种正文综合打分为 67.1%。</p>',
+            '<p class="figure-note">' + esc(evidence["outcomes"]["note"]) + "</p>",
             "<h3>引文对判断的支持率</h3>",
             bar_chart(
-                "引文证据独立复核支持率",
-                [
-                    ("引言分项原句", 90.6),
-                    ("正文核查引用", 89.0),
-                    ("直接读引言（黑盒）", 12.5),
-                ],
+                evidence["quote_support"]["title"], evidence["quote_support"]["series"]
             ),
-            '<p class="figure-note">独立模型请求复核。引言分项 174/192，正文核查 170/191，直接读引言 6/48。抽查对象和分母不同，支持率衡量引用能否支撑该次判断。</p>',
+            '<p class="figure-note">' + esc(evidence["quote_support"]["note"]) + "</p>",
             "<h3>雷达图的参考样本</h3><ul>",
             source,
             "</ul>",

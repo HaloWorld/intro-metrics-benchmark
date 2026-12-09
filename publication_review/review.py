@@ -1,37 +1,36 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
-import os
-
-from .rubric import pilot3
+from . import rubric
+from .inputs import load_input
 from .model import (
     AXES,
     INTRO,
-    ROOT,
+    LEVELS,
     TIP,
     TYPES,
-    LEVELS,
     Evidence,
     EvidenceError,
     validate,
 )
-from .reader import BatchReader, Unavailable, billing
+from .reader import Reader, Unavailable, billing
 from .source import blocked, prepare
+from .storage import cache_dir
 
 
 def no_intro(why, typ):
-    return dict(
-        status="withheld",
-        reason=why,
-        claim="",
-        total=None,
-        paper_type=typ,
-        mechanism_tip="",
-        items=None,
-    )
+    return {
+        "status": "withheld",
+        "reason": why,
+        "claim": "",
+        "total": None,
+        "paper_type": typ,
+        "mechanism_tip": "",
+        "items": None,
+    }
 
 
 def no_body(status, why):
-    return dict(status=status, reason=why, targets=[], items=None)
+    return {"status": status, "reason": why, "targets": [], "items": None}
 
 
 def intro_result(source, answer, evidence):
@@ -71,26 +70,24 @@ def intro_result(source, answer, evidence):
             "half_step_zh": raw["half_step_zh"],
             "level": raw["level"],
         }
-        items[dim] = dict(
-            score=raw["level"],
-            reservation=answer["reservations_zh"][dim],
-            revision=answer["revisions"][dim],
-            citations=cites,
-        )
+        items[dim] = {
+            "score": raw["level"],
+            "reservation": answer["reservations_zh"][dim],
+            "revision": answer["revisions"][dim],
+            "citations": cites,
+        }
     # Use the original half-step, main-claim, scope/result and unique-quote acceptance rules.
-    if not pilot3.assess({"body": "\n\n".join(source.intro.values())}, original)[
-        "valid"
-    ]:
+    if not rubric.accepts("\n\n".join(source.intro.values()), original):
         raise Unavailable("编号 V1 原量表的半分、范围或选句检查未通过")
-    return dict(
-        status="ready",
-        reason="",
-        claim=answer["main_claim_zh"],
-        paper_type=typ,
-        total=sum(v["score"] for v in items.values()),
-        mechanism_tip=TIP if typ != "method" else "",
-        items=items,
-    )
+    return {
+        "status": "ready",
+        "reason": "",
+        "claim": answer["main_claim_zh"],
+        "paper_type": typ,
+        "total": sum(v["score"] for v in items.values()),
+        "mechanism_tip": TIP if typ != "method" else "",
+        "items": items,
+    }
 
 
 def targets_result(source, answer, evidence):
@@ -101,15 +98,15 @@ def targets_result(source, answer, evidence):
         if not c["claim"].strip():
             raise Unavailable("引言承诺内容为空")
         targets.append(
-            dict(
-                claim=c["claim"],
-                citation=evidence.locate(source.targets, c["block"], c["quote"]),
-            )
+            {
+                "claim": c["claim"],
+                "citation": evidence.locate(source.targets, c["block"], c["quote"]),
+            }
         )
     return targets
 
 
-def body_result(source, answer, targets, evidence, visuals):
+def body_result(source, answer, targets, evidence):
     if answer["status"] != "ready" or not isinstance(answer["items"], dict):
         raise Unavailable("读者无法完成正文自查")
     if set(answer["items"]) != set(AXES):
@@ -118,20 +115,10 @@ def body_result(source, answer, targets, evidence, visuals):
     for axis in AXES:
         findings = []
         for f in answer["items"][axis]:
-            cites = []
-            for ref in f["references"]:
-                if (ref["block"], ref["quote"]) in visuals:
-                    cites.append(
-                        evidence.figure(
-                            ref["block"],
-                            ref["quote"],
-                            visuals[ref["block"], ref["quote"]],
-                        )
-                    )
-                else:
-                    cites.append(
-                        evidence.locate(source.body, ref["block"], ref["quote"])
-                    )
+            cites = [
+                evidence.locate(source.body, ref["block"], ref["quote"])
+                for ref in f["references"]
+            ]
             if (
                 f["level"] not in LEVELS
                 or not cites
@@ -140,20 +127,20 @@ def body_result(source, answer, targets, evidence, visuals):
             ):
                 raise Unavailable("正文分级、行动或证据缺失")
             findings.append(
-                dict(
-                    level=f["level"],
-                    question=f["question"],
-                    action=f["action"],
-                    citations=cites,
-                )
+                {
+                    "level": f["level"],
+                    "question": f["question"],
+                    "action": f["action"],
+                    "citations": cites,
+                }
             )
         if not findings:
             raise Unavailable("正文核查缺项")
         items[axis] = findings
-    return dict(status="ready", reason="", targets=targets, items=items)
+    return {"status": "ready", "reason": "", "targets": targets, "items": items}
 
 
-def run_source(source, mode, reader, visuals=None):
+def run_source(source, mode, reader):
     evidence = Evidence()
     if blocked(source.intro_check):
         intro = no_intro("引言未通过输入检查", source.paper_type)
@@ -186,39 +173,46 @@ def run_source(source, mode, reader, visuals=None):
                     for v in targets
                 ],
                 "body": [
-                    dict(block=k, section=source.sections.get(k, ""), text=v)
+                    {"block": k, "section": source.sections.get(k, ""), "text": v}
                     for k, v in source.body.items()
                 ],
             }
-            body = body_result(
-                source, reader.read("risks", payload), targets, evidence, visuals or {}
-            )
+            body = body_result(source, reader.read("risks", payload), targets, evidence)
         except (Unavailable, EvidenceError) as exc:
             body = no_body("withheld", str(exc))
-    result = dict(
-        schema_version="1.0.0",
-        mode=mode,
-        source_id=source.ident,
-        intro=intro,
-        body=body,
-        quality=dict(
-            introduction=source.intro_check,
-            body=source.body_check,
-            citations=evidence.result(),
-            billing=billing(reader.receipts),
-        ),
-    )
+    result = {
+        "schema_version": "1.0.1",
+        "mode": mode,
+        "source_id": source.ident,
+        "intro": intro,
+        "body": body,
+        "quality": {
+            "introduction": source.intro_check,
+            "body": source.body_check,
+            "citations": evidence.result(),
+            "billing": billing(reader.receipts),
+        },
+    }
     return validate(result)
 
 
-def review(manuscript, *, mode="intro", cache=None, offline=False):
-    """Review one parsed JSON manuscript. offline=True only reads saved Batch answers."""
-    source = prepare(manuscript, mode)
-    reader = BatchReader(
-        cache
-        or os.environ.get(
-            "PUBLICATION_REVIEW_CACHE", ROOT / "local/publication-review"
-        ),
-        offline,
-    )
+def review(
+    manuscript,
+    *,
+    mode="intro",
+    anonymity="author",
+    transport="sync",
+    cache=None,
+    offline=False,
+):
+    """Review a local path, public paper URL/ID, introduction text or manuscript dict.
+
+    mode="full" also reviews body risks. anonymity="strict" screens the original
+    input. offline=True uses previously saved documents and reader receipts only.
+    """
+    if mode not in ("intro", "full") or anonymity not in ("author", "strict"):
+        raise ValueError("请选择有效的 mode 和 anonymity")
+    directory = cache_dir(cache)
+    reader = Reader(directory, transport, offline)
+    source = prepare(load_input(manuscript, mode, directory, offline), mode, anonymity)
     return run_source(source, mode, reader)
