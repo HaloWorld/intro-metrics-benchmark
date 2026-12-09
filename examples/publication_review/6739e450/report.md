@@ -2,7 +2,7 @@
 
 稿件 6739e450e2e711dd08d124c8
 
-## 引言四项诊断
+## 引言四项改稿建议
 
 ### 引言排序分　8.5 / 16
 
@@ -66,7 +66,7 @@
 
 > **I0017 · 字符 0–234**　We demonstrate empirically that, across many synthetic and real-world functions, our method outperforms the aforementioned prior realization of this framework and is competitive against other, significantly more complicated baselines.
 
-## 正文四大风险自查清单
+## 正文风险自查清单
 
 以下问题供作者和编辑回查原稿。高风险项列出需要验证的条件，排序分只取自引言。
 
@@ -130,7 +130,7 @@
 
 > **B0105 · 原图 579926d31fa8**　33D Hopper
 
-## 自动质检摘要
+<details><summary>技术审计与回执</summary>
 
 引言匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。
 
@@ -146,6 +146,8 @@
 
 编号 V1 · 历史回执 · gpt-6.2-sol Batch / medium　输入 4299（含缓存读 3729、写 567），输出 1201 tokens，用量折合 $0.0069032。
 
-引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 983（含缓存读 0、写 0），输出 468 tokens，用量折合 $0.003323。
+V3 引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 983（含缓存读 0、写 0），输出 468 tokens，用量折合 $0.003323。
 
-正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 16935（含缓存读 1658、写 15274），输出 1802 tokens，用量折合 $0.0281884。
+V3 正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 16935（含缓存读 1658、写 15274），输出 1802 tokens，用量折合 $0.0281884。
+
+</details>

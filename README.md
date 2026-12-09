@@ -45,6 +45,10 @@ save(report, "out/full")
 | 局部贝叶斯优化 `6739e450` | 8.5 / 16 | [Markdown](examples/publication_review/6739e450/report.md) · [HTML](examples/publication_review/6739e450/report.html) |
 | 理论下界 `6a0e7009` | 10.5 / 16 | [Markdown](examples/publication_review/6a0e7009/report.md) · [HTML](examples/publication_review/6a0e7009/report.html) |
 
+HTML 自带图表、样式和交互。可多选雷达图对照线，点开评分标准、分档依据或正文引文。默认显示 254 篇顶会录用稿与 78 篇拒稿的均值；录用稿总分第 90 百分位是 9.5/16。首屏显示严格低于本稿的比例，同分另列。
+
+CCF 开发集各档送评 30 篇，A、B、C、目录外分别有 27、29、29、28 篇有效。120 次 Batch 回执合计 $0.93158255。参考配置保存四维均值、总分直方图、分位与来源，附带独立复算所需的输入和回执指纹。未来新增实测参考线，在 `profiles` 列表追加相同格式的一条记录即可。维度顺序是前作推进、作用机制、证据匹配、问题分量。[实测参考配置](publication_review/reference_profiles.json) · [离线复算脚本](scripts/publication_reference_study.py)
+
 只带本仓库也能重绘三份样板。下列命令只读取选定样板已保存的核验结果，本次新增费用为零。
 
 ```sh

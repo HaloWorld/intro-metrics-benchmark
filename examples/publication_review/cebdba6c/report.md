@@ -2,7 +2,7 @@
 
 稿件 cebdba6ce62733ab532db9b9
 
-## 引言四项诊断
+## 引言四项改稿建议
 
 ### 引言排序分　6.5 / 16
 
@@ -68,7 +68,7 @@
 
 > **I0015 · 字符 0–137**　1, we demonstrate that training neural networks with mini-batch SGD and weight decay results in a low-rank bias in their weight matrices.
 
-## 正文四大风险自查清单
+## 正文风险自查清单
 
 以下问题供作者和编辑回查原稿。高风险项列出需要验证的条件，排序分只取自引言。
 
@@ -128,7 +128,7 @@
 
 > **B0145 · 字符 108–169**　any convergence point of SGD corresponds to the zero function
 
-## 自动质检摘要
+<details><summary>技术审计与回执</summary>
 
 引言匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。
 
@@ -144,6 +144,8 @@
 
 编号 V1 · 历史回执 · gpt-6.2-sol Batch / medium　输入 5093（含缓存读 3729、写 1361），输出 1317 tokens，用量折合 $0.0084757。
 
-引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 1664（含缓存读 0、写 1661），输出 480 tokens，用量折合 $0.00447925。
+V3 引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 1664（含缓存读 0、写 1661），输出 480 tokens，用量折合 $0.00447925。
 
-正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 88160（含缓存读 1658、写 86499），输出 1993 tokens，用量折合 $0.11817465。
+V3 正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 88160（含缓存读 1658、写 86499），输出 1993 tokens，用量折合 $0.11817465。
+
+</details>
