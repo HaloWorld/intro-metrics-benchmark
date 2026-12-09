@@ -251,6 +251,73 @@ The path length does not affect the result.
     assert prepare(paper, "full", "strict").intro_check["anonymity"] == "blocked"
 
 
+@pytest.mark.parametrize(
+    ("opening", "closing"),
+    [
+        ("{", "}"),
+        (r"\begin{quotation}", r"\end{quotation}"),
+        (r"\textbf{", "}"),
+        ("$", "$"),
+        (r"\begingroup", r"\endgroup"),
+    ],
+)
+def test_local_switch_selects_the_final_claim_after_group(tmp_path, opening, closing):
+    tex = (
+        r"\newif\ifdraft\draftfalse\section{Introduction}"
+        + opening
+        + r"\input{turn-on}\ifdraft Local claim.\else Wrong local claim.\fi"
+        + r"{\draftfalse\ifdraft Wrong nested claim.\else Nested claim.\fi}"
+        + r"\ifdraft Restored local claim.\else Wrong restored claim.\fi"
+        + closing
+        + r"\ifdraft Draft claim.\else Final claim.\fi"
+    )
+    write(tmp_path / "turn-on.tex", r"\drafttrue")
+    paper = load_input(write(tmp_path / "main.tex", tex), "intro", tmp_path, True)
+    intro = paper["introduction"]
+    assert all(
+        s in intro
+        for s in (
+            "Local claim.",
+            "Nested claim.",
+            "Restored local claim.",
+            "Final claim.",
+        )
+    )
+    assert "Draft claim." not in intro and "Wrong" not in intro
+
+
+def test_preamble_group_restores_switch_but_explicit_global_survives(tmp_path):
+    tex = r"""\documentclass{article}
+\newif\ifdraft\draftfalse{\drafttrue}
+\begin{document}\section{Introduction}
+\ifdraft Wrong version.\else Initially final.\fi
+\begin{quote}\draftfalse{\global% an intervening comment
+\drafttrue}\end{quote}
+\ifdraft Globally changed.\else Wrong version.\fi
+\end{document}"""
+    paper = load_input(write(tmp_path / "main.tex", tex), "intro", tmp_path, True)
+    intro = paper["introduction"]
+    assert "Initially final." in intro and "Globally changed." in intro
+    assert "Wrong version." not in intro
+
+
+def test_input_can_open_a_group_that_ends_in_the_main_file(tmp_path):
+    tex = r"""\newif\ifdraft\section{Introduction}
+\input{part}\ifdraft Inside group.\else Wrong version.\fi\egroup
+\ifdraft Wrong version.\else After group.\fi"""
+    write(tmp_path / "part.tex", r"\bgroup\drafttrue")
+    path = write(tmp_path / "main.tex", tex)
+    intro = load_input(path, "intro", tmp_path, True)["introduction"]
+    assert (
+        "Inside group." in intro
+        and "After group." in intro
+        and "Wrong version." not in intro
+    )
+    write(path, tex.replace(r"\egroup", ""))
+    with pytest.raises(ValueError, match="分组边界"):
+        load_input(path, "intro", tmp_path, True)
+
+
 def test_layout_alternatives_keep_captions_and_surrounding_text(tmp_path):
     tex = r"""\section{Introduction}We count both endpoints of each finite path independently.
 \section{Results}Both counters agree on all paths.
@@ -298,6 +365,7 @@ def test_grouped_preamble_identity_and_unresolved_version(tmp_path):
         r"\newcommand{\hiddenmethod}{\section{Methods}}\hiddenmethod",
         r"\ifreviewversion Draft text.\else Final text.\fi",
         r"\includeonly{main}",
+        r"{\newif\iflocal\localtrue}\iflocal Hidden material.\fi",
     ],
 )
 def test_ambiguous_structure_has_an_actionable_error(tmp_path, extra):

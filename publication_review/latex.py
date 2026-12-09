@@ -301,7 +301,8 @@ class Manuscript:
         self.in_figure = False
         self.structural_macros = set()
         self.theorems = THEOREMS.copy()
-        self.switches = {"iftrue": True, "iffalse": False}
+        # Each frame holds its explicit closing command (if any) and switch values.
+        self.switch_scopes = [(None, {"iftrue": True, "iffalse": False})]
         self.inline = LatexNodes2Text(math_mode="verbatim")
 
     def read(self, path, parents=(), preamble=False, math=False):
@@ -330,7 +331,7 @@ class Manuscript:
             node = chunk[0]
             if getattr(node, "environmentname", None) == "document":
                 self.render(nodes, chain, preamble=True)
-                return self.render(node.nodelist, chain, preamble=preamble)
+                return self.render_group(node.nodelist, chain, preamble=preamble)
             nodes.extend(chunk)
         if any(getattr(n, "macroname", None) == "documentclass" for n in nodes):
             raise ValueError("无法定位 LaTeX 主文档，请提供主 .tex 文件或 PDF")
@@ -428,7 +429,7 @@ class Manuscript:
         previous_figure = self.in_figure
         self.in_figure = self.in_figure or env.rstrip("*") in ("figure", "subfigure")
         try:
-            content = self.render(node.nodelist, chain, math=math or math_env)
+            content = self.render_group(node.nodelist, chain, math=math or math_env)
         finally:
             self.in_figure = previous_figure
         if env in self.theorems:
@@ -454,14 +455,21 @@ class Manuscript:
 
     def active_nodes(self, nodes, preamble):
         active = [True]
+        global_prefix = False
         for n in nodes:
             name = getattr(n, "macroname", "")
+            expected_end, switches = self.switch_scopes[-1]
+            global_assignment = global_prefix
+            if not isinstance(n, lw.LatexCommentNode) and not (
+                isinstance(n, lw.LatexCharsNode) and not n.chars.strip()
+            ):
+                global_prefix = name == "global" and active[-1] is True
             if name == "newif":
                 if active[-1] is True:
-                    self.switches[literal(argument(n)).strip().lstrip("\\")] = False
+                    switches[literal(argument(n)).strip().lstrip("\\")] = False
                 continue
             if name.startswith("if") and name not in ("iff", "ifthenelse"):
-                active.append(active[-1] and self.switches.get(name))
+                active.append(active[-1] and switches.get(name))
                 continue
             if name in ("else", "fi") and len(active) == 1:
                 raise ValueError("LaTeX 条件分支未配对，请检查源稿或提供 PDF")
@@ -484,15 +492,46 @@ class Manuscript:
                 raise ValueError(
                     "LaTeX 稿件含需要编译才能确定的条件分支，请提供对应版本的 PDF"
                 )
+            if name in ("begingroup", "bgroup"):
+                closer = "endgroup" if name == "begingroup" else "egroup"
+                self.switch_scopes.append((closer, switches.copy()))
+                continue
+            if name in ("endgroup", "egroup"):
+                if expected_end != name:
+                    raise ValueError("LaTeX 分组边界无法配对，请提供编译好的 PDF")
+                self.switch_scopes.pop()
+                continue
+            if name == "global":
+                continue
             toggle = re.fullmatch(r"(.+?)(true|false)", name)
-            if toggle and "if" + toggle[1] in self.switches:
-                self.switches["if" + toggle[1]] = toggle[2] == "true"
+            if toggle and "if" + toggle[1] in switches:
+                # A global assignment supersedes any enclosing local overrides.
+                scopes = (
+                    self.switch_scopes if global_assignment else self.switch_scopes[-1:]
+                )
+                for _, scope in scopes:
+                    scope["if" + toggle[1]] = toggle[2] == "true"
                 continue
             if name == "endinput":
                 break
             yield n
         if len(active) != 1:
             raise ValueError("LaTeX 条件分支未闭合，请检查源稿或提供 PDF")
+
+    def check_group_end(self):
+        if self.switch_scopes[-1][0] is not None:
+            raise ValueError("LaTeX 分组边界无法配对，请提供编译好的 PDF")
+
+    def render_group(self, nodes, chain, preamble=False, math=False):
+        # Includes render in their caller's scope. Only a TeX group adds a frame.
+        depth = len(self.switch_scopes)
+        self.switch_scopes.append((None, self.switch_scopes[-1][1].copy()))
+        try:
+            content = self.render(nodes, chain, preamble=preamble, math=math)
+            self.check_group_end()
+            return content
+        finally:
+            del self.switch_scopes[depth:]
 
     def render(self, nodes, chain, preamble=False, math=False):
         out = []
@@ -531,7 +570,7 @@ class Manuscript:
                 and isinstance(n, (lw.LatexGroupNode, lw.LatexEnvironmentNode))
                 and getattr(n, "environmentname", "") not in OPAQUE
             ):
-                self.render(n.nodelist, chain, preamble=True)
+                self.render_group(n.nodelist, chain, preamble=True)
             elif (
                 preamble
                 or isinstance(n, lw.LatexCommentNode)
@@ -566,7 +605,7 @@ class Manuscript:
                 out.append(
                     literal(address)
                     + " ("
-                    + self.render(getattr(label, "nodelist", [label]), chain)
+                    + self.render_group(getattr(label, "nodelist", [label]), chain)
                     + ")"
                 )
             elif name == "url":
@@ -574,7 +613,7 @@ class Manuscript:
             elif (name in FORMATTING or name == "paragraph") and not math:
                 arg = argument(n)
                 out.append(
-                    self.render(arg.nodelist, chain)
+                    self.render_group(arg.nodelist, chain)
                     if isinstance(arg, lw.LatexGroupNode)
                     else literal(arg)
                 )
@@ -583,13 +622,13 @@ class Manuscript:
             elif isinstance(n, lw.LatexGroupNode):
                 out.append(
                     n.delimiters[0]
-                    + self.render(n.nodelist, chain, math=math)
+                    + self.render_group(n.nodelist, chain, math=math)
                     + n.delimiters[1]
                 )
             elif isinstance(n, lw.LatexMathNode):
                 out.append(
                     n.delimiters[0]
-                    + self.render(n.nodelist, chain, math=True)
+                    + self.render_group(n.nodelist, chain, math=True)
                     + n.delimiters[1]
                 )
             elif not math and name in ("par", "\\", "item"):
@@ -622,6 +661,7 @@ def latex_paper(path, mode, limit):
     reader = Manuscript(resolved(path.parent), limit)
     try:
         text = reader.read(resolved(path))
+        reader.check_group_end()
     except UnicodeDecodeError:
         raise ValueError("LaTeX 源文件需要使用 UTF-8 编码") from None
     except (lw.LatexWalkerError, RecursionError):
