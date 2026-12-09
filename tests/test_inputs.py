@@ -13,8 +13,7 @@ from publication_review.inputs import document_url, load_input, sectioned_text
 from publication_review.source import prepare
 
 
-@pytest.fixture
-def pdf():
+def pdf_bytes(lines):
     writer = PdfWriter()
     page = writer.add_blank_page(612, 792)
     face = DictionaryObject(
@@ -27,24 +26,6 @@ def pdf():
     page[NameObject("/Resources")] = DictionaryObject(
         {NameObject("/Font"): DictionaryObject({NameObject("/F1"): face})}
     )
-    lines = [
-        "Anonymous comparison of recorders",
-        "Nina Example",
-        "nina@example.com",
-        "1 Introduction",
-        "The two recorders have different precision under low light and we measure their errors.",
-        "2 Methods",
-        "Two sensors observed the same calibrated target during independent exposures.",
-        "3 Results",
-        "3.1 Low light",
-        "The lower noise instrument recorded fewer outliers in these trials.",
-        "4 Discussion",
-        "The result applies to instruments with the same readout mode.",
-        "Acknowledgments",
-        "We thank Private Person.",
-        "References",
-        "Private Bibliography.",
-    ]
     stream = DecodedStreamObject()
     stream.set_data(
         (
@@ -58,6 +39,138 @@ def pdf():
     output = io.BytesIO()
     writer.write(output)
     return output.getvalue()
+
+
+@pytest.fixture
+def pdf():
+    return pdf_bytes(
+        [
+            "Anonymous comparison of recorders",
+            "Nina Example",
+            "nina@example.com",
+            "1 Introduction",
+            "The two recorders have different precision under low light and we measure their errors.",
+            "2 Methods",
+            "Two sensors observed the same calibrated target during independent exposures.",
+            "3 Results",
+            "3.1 Low light",
+            "The lower noise instrument recorded fewer outliers in these trials.",
+            "4 Discussion",
+            "The result applies to instruments with the same readout mode.",
+            "Acknowledgments",
+            "We thank Private Person.",
+            "References",
+            "Private Bibliography.",
+        ]
+    )
+
+
+SETUP = (
+    "Consider a finite path with each internal vertex incident to exactly two edges."
+)
+STATEMENT = "Theorem 1. Every nontrivial finite path has exactly two endpoints."
+ARGUMENT = "Following the edges in order visits every internal vertex twice and each terminal vertex once."
+
+
+def test_theory_pdf_with_separate_proof_heading(tmp_path):
+    path = tmp_path / "theory.pdf"
+    path.write_bytes(
+        pdf_bytes(
+            [
+                "1 Introduction",
+                "We determine the number of endpoints by counting incidences along a finite path.",
+                "2 Preliminaries",
+                SETUP,
+                "3 Ladders",
+                STATEMENT,
+                "4 Proof of Theorem 1",
+                ARGUMENT,
+                "This completes the proof.",
+            ]
+        )
+    )
+    paper = load_input(path, "full", tmp_path, True)
+    full = prepare(paper, "full")
+    assert full.body_check["completeness"] == full.body_check["anonymity"] == "screened"
+    assert (full.ident, full.intro) == (
+        prepare(paper, "intro").ident,
+        {"I0001": paper["introduction"]},
+    )
+    assert ARGUMENT in "\n".join(full.body.values())
+    assert prepare(paper, "full", "strict").intro_check["anonymity"] == "blocked"
+
+
+def test_theory_with_bibliography_checks_original_identity():
+    paper = {
+        "introduction": SETUP,
+        "body": [
+            {"section": "Preliminaries", "text": SETUP},
+            {"section": "Ladders", "text": STATEMENT + "\nProof. " + ARGUMENT + " ⊓⊔"},
+            {
+                "section": "Ladders",
+                "text": "The construction also covers a path with a single edge.",
+            },
+            {"section": "References", "text": "Correspondence: author@example.com"},
+        ],
+    }
+    author = prepare(paper, "full")
+    strict = prepare(paper, "full", "strict")
+    assert (
+        author.body_check["completeness"]
+        == strict.body_check["completeness"]
+        == "screened"
+    )
+    assert (
+        author.body_check["anonymity"] == strict.intro_check["anonymity"] == "screened"
+    )
+    assert strict.body_check["anonymity"] == "blocked"
+    assert author.body == strict.body and len(author.body) == 3
+
+
+@pytest.mark.parametrize(
+    "material",
+    [
+        [("Proof Outline", "We will give the proof of Theorem 1 in the full version.")],
+        [
+            ("Ladders", STATEMENT),
+            ("Proof Outline", "The argument continues in a separate document."),
+        ],
+        [
+            (
+                "Ladders",
+                STATEMENT
+                + "\nProof. See the appendix for a full proof and a discussion of all boundary cases. □",
+            )
+        ],
+        [("Ladders", STATEMENT + "\nProof. " + ARGUMENT)],
+        [("Ladders", STATEMENT + "\nProof. □")],
+        [
+            (
+                "Ladders",
+                STATEMENT
+                + "\nProof. "
+                + ARGUMENT
+                + " □\nTheorem 2. For the general case we still need to",
+            )
+        ],
+        [
+            ("Background", STATEMENT + "\nProof. " + ARGUMENT + " ∎"),
+            ("References", "Earlier work."),
+        ],
+        [("Ladders", STATEMENT), ("References", "Proof. " + ARGUMENT + " ∎")],
+        [("Ladders", STATEMENT + "\nProof. " + ARGUMENT + " Q.E.D."), ("Data", "")],
+    ],
+)
+def test_incomplete_theory_material_is_withheld(material):
+    rows = [("Preliminaries", SETUP), *material]
+    paper = {
+        "introduction": SETUP,
+        "paper_type": "theory",
+        "body": [{"section": section, "text": text} for section, text in rows],
+    }
+    source = prepare(paper, "full")
+    assert source.intro_check["completeness"] == "screened"
+    assert source.body_check["completeness"] == "blocked"
 
 
 @pytest.mark.parametrize(

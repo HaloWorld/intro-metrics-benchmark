@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass
+from itertools import groupby, islice
 from urllib.parse import urlsplit
 
 from .model import TYPES, canonical, sha
@@ -46,6 +47,33 @@ EVIDENCE_SECTION = re.compile(
 )
 END_SECTION = re.compile(
     r"(?i)conclu|discussion|limitation|summary|结论|总结|讨论|局限"
+)
+RESULT_SECTION = re.compile(
+    r"(?i)result|experiment|empirical|proof|theorem|derivation|analysis|finding|evaluation|实验|结果|定理|推导|证明|分析|评测"
+)
+BIBLIOGRAPHY = re.compile(
+    r"(?i)references(?: and notes)?|bibliography|参[考攷]文献|參考文獻"
+)
+BACKGROUND_SECTION = re.compile(
+    r"(?i)^(?:preliminaries|background|related work|notation)\b|^(?:预备知识|背景|相关工作)"
+)
+RESULT_START = re.compile(
+    r"(?im)^[ \t]*(?:theorem|lemma|proposition|corollary|claim|定理|引理|命题|推论)"
+    r"[ \t]*(?:(?:\d+|[A-Z])(?:\.\d+)*[ \t]*)?(?=[.(:：（。]|$)"
+)
+PROOF_START = re.compile(
+    r"(?im)(?:^|(?<=[.。]))[ \t]*(?:proof(?: (?:sketch|outline))?(?: of (?:the )?"
+    r"(?:theorem|lemma|proposition|corollary|claim)(?: [\w.-]+)?)?|证明)"
+    r"[ \t]*(?:[.:：。]|$)"
+)
+PROOF_END = re.compile(
+    r"(?i)[□∎◻■]|⊓[ \t]*⊔|\bQ\.?E\.?D\b\.?|证毕[。.]?|\bas (?:claimed|desired)\.|"
+    r"\b(?:(?:completes|finishes) (?:the|our) proof|proves (?:the (?:claim|bound|theorem|lemma)|"
+    r"(?:theorem|lemma) \d+(?:\.\d+)*))(?: of (?:theorem|lemma) \d+(?:\.\d+)*)?[.!]"
+)
+DEFERRED_PROOF = re.compile(
+    r"(?i)^(?:see (?:the )?(?:appendix|supplement|full version)|we (?:omit|defer|refer)\b|"
+    r"(?:the )?(?:proof|details) (?:is |are )?(?:omitted|deferred)|(?:证明)?(?:略去|见附录))"
 )
 
 
@@ -228,6 +256,51 @@ def text_problem(s):
     return ""
 
 
+def complete_theory_body(body, sections, bibliography_at):
+    """Look for a stated result and a finished argument in the scientific text."""
+    tail = next(reversed(body.values()), "").rstrip()
+    # Without a following bibliography, an earlier lemma cannot vouch for a cut-off ending.
+    ends_in_proof = any(m.end() == len(tail) for m in PROOF_END.finditer(tail))
+    keys = islice(body, len(body) if ends_in_proof else bibliography_at)
+    grouped = [
+        (title, "\n".join(body[k] for k in group))
+        for title, group in groupby(keys, key=sections.__getitem__)
+    ]
+    readable_titles = {
+        title for title, text in grouped if title.strip() and not text_problem(text)
+    }
+    if len(readable_titles) < 2:
+        return False
+
+    previous = ""
+    for title, text in grouped:
+        headings = [clean_title(h) for h in title.split(" / ")]
+        if any(BACKGROUND_SECTION.search(h) or private_section(h) for h in headings):
+            previous = ""
+            continue
+        # A PDF or Markdown heading can put the proof in the next section.
+        section = headings[-1] + "\n" + text
+        context = (
+            previous + "\n" + section
+            if PROOF_START.fullmatch(headings[-1])
+            else section
+        )
+        previous = section
+        for result in RESULT_START.split(context)[1:]:
+            parts = PROOF_START.split(result, maxsplit=2)
+            if len(parts) < 2 or len(parts[0].strip()) < 16:
+                continue
+            proof = parts[1].strip()
+            end = PROOF_END.search(proof)
+            if (
+                end
+                and not text_problem(proof[: end.start()])
+                and not DEFERRED_PROOF.match(proof)
+            ):
+                return True
+    return False
+
+
 def main_heading(s):
     return bool(
         re.match(
@@ -339,6 +412,7 @@ def prepare(paper, mode, anonymity="author"):
             rows = []
             malformed = True
         raw = []
+        bibliography_at = 0
         for i, row in enumerate(rows, 1):
             if (
                 not isinstance(row, dict)
@@ -350,6 +424,8 @@ def prepare(paper, mode, anonymity="author"):
             k = f"B{i:04d}"
             raw.append(row["section"] + "\n" + row["text"])
             if private_section(row["section"]):
+                if BIBLIOGRAPHY.search(row["section"]) and row["text"].strip():
+                    bibliography_at = len(body)
                 continue
             if anonymity == "author":
                 text = redact(row["text"], identities)
@@ -369,20 +445,16 @@ def prepare(paper, mode, anonymity="author"):
         lim = [problem] if problem else []
         if malformed:
             lim.append("每个正文块需要 section 与 text 两个字符串")
-        if not any(
-            re.search(
-                r"(?i)result|experiment|empirical|proof|theorem|derivation|analysis|finding|evaluation|实验|结果|定理|推导|证明|分析|评测",
-                s,
-            )
-            for s in sections.values()
+        if any(not x.strip() for x in body.values()):
+            lim.append("正文含空白材料块")
+        usual_sections = all(
+            any(pattern.search(h) for h in sections.values())
+            for pattern in (RESULT_SECTION, EVIDENCE_SECTION, END_SECTION)
+        )
+        if not usual_sections and not complete_theory_body(
+            body, sections, bibliography_at
         ):
-            lim.append("缺少可辨认的实验、评测、理论结果或证明章节")
-        if (
-            any(not x.strip() for x in body.values())
-            or not any(EVIDENCE_SECTION.search(h) for h in sections.values())
-            or not any(END_SECTION.search(h) for h in sections.values())
-        ):
-            lim.append("正文需要可读的方法、理论或实证材料，以及结论或讨论章节")
+            lim.append("正文需要可辨认的结果与结论或讨论，或有明确收尾的理论陈述与证明")
         for s in body.values():
             rows_table = [
                 line.strip().strip("|").split("|")
