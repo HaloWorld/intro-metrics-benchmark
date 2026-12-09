@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "full",
+  "source_id": "6739e450e2e711dd08d124c8",
+  "intro": {
+    "status": "ready",
+    "reason": "",
+    "claim": "在基于高斯过程的局部贝叶斯优化中，直接寻找后验下最可能下降的方向，而不是先降低梯度不确定性再沿期望梯度所指示的方向更新，能在引言所测的合成与真实函数上改善优化表现。",
+    "paper_type": "method",
+    "total": 8.5,
+    "mechanism_tip": "",
+    "items": {
+      "advance": {
+        "score": 2,
+        "reservation": "闭式解使算法能直接求取后验下降概率最大的方向，但引言未表明它在可比条件下去掉了前作完成局部优化所必需的输入或根本代价。",
+        "revision": "用同一组观测说明前作怎样选方向、本文改用什么准则，以及这会在哪种后验下改变移动方向。",
+        "citations": [
+          {
+            "block": "I0007",
+            "kind": "text",
+            "quote": "[13], where a Gaussian process (GP) is used to model the objective function, and observations are designed to alternate between minimizing the uncertainty in the gradient of the objective at a given location, then moving in the direction of the expected gradient.",
+            "source_sha256": "45943036a30e65037fe233ed08ec2347a32df713d493535d1b053817fafd3975",
+            "start": 0,
+            "end": 263
+          },
+          {
+            "block": "I0010",
+            "kind": "text",
+            "quote": "Further and perhaps surprisingly, the expected gradient is not necessarily the direction maximizing the probability of descent - in fact, these directions can be nearly orthogonal.",
+            "source_sha256": "4a178b7f323912c04187b305aa02faaaa46c0df64a68cde2f49431858ed0067a",
+            "start": 0,
+            "end": 180
+          },
+          {
+            "block": "I0014",
+            "kind": "text",
+            "quote": "To this end, we derive a closed-form solution for the direction of most likely descent at a given location in the input space under a GP belief about the objective function.",
+            "source_sha256": "6c85ddf3b50a9c41c033b6905a7716be1cf974028dc1ae16f89acab070e54753",
+            "start": 0,
+            "end": 173
+          },
+          {
+            "block": "I0017",
+            "kind": "text",
+            "quote": "We demonstrate empirically that, across many synthetic and real-world functions, our method outperforms the aforementioned prior realization of this framework and is competitive against other, significantly more complicated baselines.",
+            "source_sha256": "082fa1c66e1d853b397d0169b048cebf1290e1cb23d0b5144782b43544400d7b",
+            "start": 0,
+            "end": 234
+          }
+        ]
+      },
+      "mechanism": {
+        "score": 2.5,
+        "reservation": "引言说明相同的梯度不确定性不意味着相同的下降概率，但没有用对照检验直接针对下降概率是否正是优化表现改善的原因。",
+        "revision": "把选择下降方向和挑选下一观测点分开写，各说明它改变哪个量。",
+        "citations": [
+          {
+            "block": "I0007",
+            "kind": "text",
+            "quote": "[13], where a Gaussian process (GP) is used to model the objective function, and observations are designed to alternate between minimizing the uncertainty in the gradient of the objective at a given location, then moving in the direction of the expected gradient.",
+            "source_sha256": "45943036a30e65037fe233ed08ec2347a32df713d493535d1b053817fafd3975",
+            "start": 0,
+            "end": 263
+          },
+          {
+            "block": "I0009",
+            "kind": "text",
+            "quote": "Specifically, it turns out that beliefs about the gradient with identical uncertainty may nonetheless have different probabilities of descent along the expected gradient.",
+            "source_sha256": "b5c876b51be72feea6ff2ec668ab1fbd8170fb8eb340a57942443c42f7b2136e",
+            "start": 0,
+            "end": 170
+          },
+          {
+            "block": "I0010",
+            "kind": "text",
+            "quote": "Further and perhaps surprisingly, the expected gradient is not necessarily the direction maximizing the probability of descent - in fact, these directions can be nearly orthogonal.",
+            "source_sha256": "4a178b7f323912c04187b305aa02faaaa46c0df64a68cde2f49431858ed0067a",
+            "start": 0,
+            "end": 180
+          },
+          {
+            "block": "I0012",
+            "kind": "text",
+            "quote": "With this insight, we propose a scheme for local Bayesian optimization that alternates between identifying the direction of most likely descent, then moving in that direction.",
+            "source_sha256": "5e180242657578d7b88dd60338a0e1f6c60a657b4c7303152fa7d2b8a984bb49",
+            "start": 0,
+            "end": 175
+          }
+        ]
+      },
+      "support": {
+        "score": 2,
+        "reservation": "引言报告了合成与真实函数上的比较结果，但没有交代函数范围、评估预算或噪声条件，也没有说明一步下降概率的上界何时足以代表实际局部优化表现。",
+        "revision": "把“表现更好”落实到具体任务与查询预算，并点明至少一个曲线落后的情形。",
+        "citations": [
+          {
+            "block": "I0007",
+            "kind": "text",
+            "quote": "[13], where a Gaussian process (GP) is used to model the objective function, and observations are designed to alternate between minimizing the uncertainty in the gradient of the objective at a given location, then moving in the direction of the expected gradient.",
+            "source_sha256": "45943036a30e65037fe233ed08ec2347a32df713d493535d1b053817fafd3975",
+            "start": 0,
+            "end": 263
+          },
+          {
+            "block": "I0014",
+            "kind": "text",
+            "quote": "To this end, we derive a closed-form solution for the direction of most likely descent at a given location in the input space under a GP belief about the objective function.",
+            "source_sha256": "6c85ddf3b50a9c41c033b6905a7716be1cf974028dc1ae16f89acab070e54753",
+            "start": 0,
+            "end": 173
+          },
+          {
+            "block": "I0015",
+            "kind": "text",
+            "quote": "We then design a corresponding closed-form acquisition function that optimizes (an upper bound of) the one-step maximum descent probability.",
+            "source_sha256": "3a8af855ab4dd95a44a5e84bcc29020c0f6269f6a62ee22ed268198b1cded949",
+            "start": 0,
+            "end": 140
+          },
+          {
+            "block": "I0017",
+            "kind": "text",
+            "quote": "We demonstrate empirically that, across many synthetic and real-world functions, our method outperforms the aforementioned prior realization of this framework and is competitive against other, significantly more complicated baselines.",
+            "source_sha256": "082fa1c66e1d853b397d0169b048cebf1290e1cb23d0b5144782b43544400d7b",
+            "start": 0,
+            "end": 234
+          }
+        ]
+      },
+      "leverage": {
+        "score": 2,
+        "reservation": "引言列举了多类昂贵黑箱优化任务，但只报告函数上的相对优化表现，没有展示此前不可行的下游工作如今在何种条件下可行。",
+        "revision": "说明哪些昂贵的目标函数受查询次数限制，以及在这些任务上节省了何种评估。",
+        "citations": [
+          {
+            "block": "I0001",
+            "kind": "text",
+            "quote": "The optimization of expensive-to-evaluate, high-dimensional black-box functions is ubiquitous in machine learning, science, engineering, and beyond; examples range from hyperparameter tuning [16] and policy search in reinforcement learning [2, 6], to configuring physics simulations [10].",
+            "source_sha256": "8ce84df64ff19967498ca8c15552ae5820c44926731fc293d8a6ad5a225a932c",
+            "start": 0,
+            "end": 288
+          },
+          {
+            "block": "I0002",
+            "kind": "text",
+            "quote": "High-dimensional global optimization faces an inherent difficulty stemming from the curse of dimensionality, as a thorough exploration of the search space becomes exponentially more expensive.",
+            "source_sha256": "59f3c0226dbf04eca2b5152164e5674b1965816c2d54547e8f857c64933508f9",
+            "start": 0,
+            "end": 192
+          },
+          {
+            "block": "I0003",
+            "kind": "text",
+            "quote": "It is more feasible to seek to locally optimize these high-dimensional objective functions, as we can then sidestep this inherent burden.",
+            "source_sha256": "2569ad12452f5c2d8395843eabf0219c3679d2404c4084109df664cd5a68a4d3",
+            "start": 0,
+            "end": 137
+          },
+          {
+            "block": "I0017",
+            "kind": "text",
+            "quote": "We demonstrate empirically that, across many synthetic and real-world functions, our method outperforms the aforementioned prior realization of this framework and is competitive against other, significantly more complicated baselines.",
+            "source_sha256": "082fa1c66e1d853b397d0169b048cebf1290e1cb23d0b5144782b43544400d7b",
+            "start": 0,
+            "end": 234
+          }
+        ]
+      }
+    }
+  },
+  "body": {
+    "status": "ready",
+    "reason": "",
+    "targets": [
+      {
+        "claim": "The posterior expected gradient need not align with the direction that maximizes the probability of descent; the two directions can be nearly orthogonal.",
+        "citation": {
+          "block": "A004",
+          "kind": "text",
+          "quote": "the expected gradient is not necessarily the direction maximizing the probability of descent",
+          "source_sha256": "986f64d98a5df01310ff1a3113a9aa03a48938cddb0bf055ed4cffffadc66d0c",
+          "start": 34,
+          "end": 126
+        }
+      },
+      {
+        "claim": "The proposed optimizer has a closed-form direction of most likely descent and a closed-form acquisition function that optimizes an upper bound on the one-step maximum descent probability.",
+        "citation": {
+          "block": "A005",
+          "kind": "text",
+          "quote": "a corresponding closed-form acquisition function that optimizes (an upper bound of) the one-step maximum descent probability",
+          "source_sha256": "0ee589b7691a52541328c0c32474edc3618a4131e9475622fc08917a83322c36",
+          "start": 189,
+          "end": 313
+        }
+      },
+      {
+        "claim": "The method outperforms the prior local Bayesian optimizer and is competitive with more complicated baselines.",
+        "citation": {
+          "block": "A005",
+          "kind": "text",
+          "quote": "our method outperforms the aforementioned prior realization of this framework",
+          "source_sha256": "0ee589b7691a52541328c0c32474edc3618a4131e9475622fc08917a83322c36",
+          "start": 484,
+          "end": 561
+        }
+      }
+    ],
+    "items": {
+      "robustness": [
+        {
+          "level": "minor",
+          "question": "消融的三个任务都选自完整方法胜过 GIBO 的情形。落后时两个组件各起什么作用？",
+          "action": "交代选任务的规则；可在一个落后任务重复消融，或明确消融结论仅覆盖优势任务。",
+          "citations": [
+            {
+              "block": "B0117",
+              "kind": "text",
+              "quote": "on three tasks that MPD outperforms GIBO",
+              "source_sha256": "9eb84f2364d960a96adbdb4c16db574dacf1b60e7e188315e34a8e356ac955bc",
+              "start": 73,
+              "end": 113
+            }
+          ]
+        }
+      ],
+      "rigor": [
+        {
+          "level": "minor",
+          "question": "最可能下降方向的唯一性是否要求梯度均值非零？",
+          "action": "在命题旁写明均值和协方差条件，再单列零均值时方向并列的边界情形。",
+          "citations": [
+            {
+              "block": "B0045",
+              "kind": "text",
+              "quote": "the unique (up to scaling) most likely descent direction",
+              "source_sha256": "4c0263d13e7cfd3cd2f9cac3aaab52551f9b5191376b350afa4c156428f8d0c2",
+              "start": 315,
+              "end": 371
+            }
+          ]
+        }
+      ],
+      "comparators_cost": [
+        {
+          "level": "clear",
+          "question": "每种算法是否从同一组起点重复运行？正文明确说明各算法共享起点，重复十次。",
+          "action": "保留这条设置；在主要比较表的说明中指回该段。",
+          "citations": [
+            {
+              "block": "B0098",
+              "kind": "text",
+              "quote": "we run each algorithm ten times from the same set of starting points",
+              "source_sha256": "bc390906753118087977433e450207269b391d8c6464ab7c1266a99397e4514e",
+              "start": 476,
+              "end": 544
+            }
+          ]
+        },
+        {
+          "level": "external",
+          "question": "主文把复现实验的代码、数据和说明指向补充材料。仅从本文还无法复核全部调参流程。",
+          "action": "标出补充材料内的文件名及参数表，分别列出各方法调参预算与单次查询开销。",
+          "citations": [
+            {
+              "block": "B0154",
+              "kind": "text",
+              "quote": "instructions needed to reproduce the main experimental results (either in the supplemental material or as a URL)?",
+              "source_sha256": "6ea43b53ce01aa19c6fd4e22850068f43b7e74505ae6d0cb36ad44ff419e3f5a",
+              "start": 40,
+              "end": 153
+            }
+          ]
+        }
+      ],
+      "promise_match": [
+        {
+          "level": "minor",
+          "question": "33D Hopper 图中后段蓝线低于多条基线。引言的比较是否限定了任务和预算？",
+          "action": "分别报告早期查询收益与最终回报，并以 Hopper 标出优势的适用边界。",
+          "citations": [
+            {
+              "block": "B0105",
+              "kind": "figure",
+              "quote": "33D Hopper",
+              "source_sha256": "579926d31fa8f06b61c138f0538c8019fda410ee3050ae69acaece05564430a7",
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quality": {
+    "introduction": {
+      "anonymity": "archive_verified",
+      "completeness": "archive_verified",
+      "notes": [
+        "已绑定归档匿名稿与材料门禁。分项及保留意见取自原答；样板的中文改写建议和核查问句由编辑整理。"
+      ]
+    },
+    "body": {
+      "anonymity": "archive_verified",
+      "completeness": "archive_verified",
+      "notes": [
+        "同版全文及其配图已通过历史材料门禁。本次按原正文块号复核。逐字定位与判断是否正确分别核算。"
+      ]
+    },
+    "citations": {
+      "text_verified": 23,
+      "figure_verified": 1,
+      "failed": 0,
+      "issues": []
+    },
+    "billing": {
+      "status": "known",
+      "new_input_tokens": 0,
+      "new_output_tokens": 0,
+      "new_usd": "0",
+      "receipts": [
+        {
+          "stage": "v1",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "1d59f795ad9c1a9520a986c11e8d3be8d9e2b5a5b1591d695d2dc8f3c3de610a",
+          "response_id": "resp_04a1b6c0a000f419016b17d0556a1887d28c485326f27ea432",
+          "usage": {
+            "input_tokens": 4299,
+            "cached_input_tokens": 3729,
+            "cache_write_tokens": 567,
+            "output_tokens": 1201
+          },
+          "usd": "0.0069032"
+        },
+        {
+          "stage": "claims",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "22f11812ce1bcdd8728be8eb4568d98f1ee250e69fc1785b44d2783cba9d668f",
+          "response_id": "resp_05c0f2c7c0b3d438016b18d730733487d1b322dd2905676dfd",
+          "usage": {
+            "input_tokens": 983,
+            "cached_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 468
+          },
+          "usd": "0.003323"
+        },
+        {
+          "stage": "risks",
+          "origin": "archive",
+          "model": "gpt-6.2-sol",
+          "request_sha256": "9de48f0e99e8ef419afce54336ecfb1dc0a27b935db9bddbda67e82b198f0cdf",
+          "response_id": "resp_00f43d8164a170cb016b18dc0f987887d195d8f51fd74ac566",
+          "usage": {
+            "input_tokens": 16935,
+            "cached_input_tokens": 1658,
+            "cache_write_tokens": 15274,
+            "output_tokens": 1802
+          },
+          "usd": "0.0281884"
+        }
+      ]
+    }
+  }
+}
