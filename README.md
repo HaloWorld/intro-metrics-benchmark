@@ -13,11 +13,11 @@ Publication Review 是 `intro-metrics-benchmark` 从论文评测中做出的投�
 
 需要 Python 3.10 或更高版本，以及**有权调用 `gpt-6.2-sol` 的 `OPENAI_API_KEY`**。在运行目录的 `.env` 中填写 `OPENAI_API_KEY=你的密钥`，或设置同名环境变量，环境变量优先。浏览离线样板无需密钥。
 
-本仓库为私有仓库。有访问权限的用户可以下载已发布的 wheel，也可以在源码检出中运行 `python -m pip install .`。以下命令用已登录的 GitHub CLI 安装当前发布版。[V1.0 下载页](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.0.0)
+本仓库为私有仓库。有访问权限的用户可以下载已发布的 wheel，也可以在源码检出中运行 `python -m pip install .`。以下命令用已登录的 GitHub CLI 安装当前发布版。[V1.0.1 下载页](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.0.1)
 
 ```sh
-gh release download v1.0.0 --repo HaloWorld/intro-metrics-benchmark --pattern publication_review-1.0.0-py3-none-any.whl
-python -m pip install ./publication_review-1.0.0-py3-none-any.whl
+gh release download v1.0.1 --repo HaloWorld/intro-metrics-benchmark --pattern publication_review-1.0.1-py3-none-any.whl
+python -m pip install ./publication_review-1.0.1-py3-none-any.whl
 publication-review --version
 ```
 
