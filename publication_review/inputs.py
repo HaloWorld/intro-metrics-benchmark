@@ -263,6 +263,12 @@ def parse_document(raw, suffix, kind, mode):
         raise ValueError("单篇文件超过 48 MiB")
     if raw.lstrip()[:5] == b"%PDF-" or suffix == ".pdf" or kind == "application/pdf":
         return pdf_paper(raw, mode)
+    if suffix == ".tex" or kind in (
+        "text/x-tex",
+        "application/x-tex",
+        "application/x-latex",
+    ):
+        raise ValueError("请下载 LaTeX 工程，在本地传入主 .tex 文件")
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -278,7 +284,7 @@ def parse_document(raw, suffix, kind, mode):
         "text/markdown",
     ):
         return sectioned_text(text, mode)
-    raise ValueError("支持 PDF、UTF-8 Markdown、TXT 和结构化 JSON")
+    raise ValueError("支持 PDF、本地 LaTeX、UTF-8 Markdown、TXT 和结构化 JSON")
 
 
 def load_input(value, mode, cache, offline):
@@ -325,9 +331,14 @@ def load_input(value, mode, cache, offline):
         if (
             not local
             and re.search(r"\s", literal)
-            and path.suffix.lower() not in (".pdf", ".json", ".md", ".txt", ".markdown")
+            and path.suffix.lower()
+            not in (".pdf", ".tex", ".json", ".md", ".txt", ".markdown")
         ):
             return sectioned_text(literal, mode)
+    if path.suffix.lower() == ".tex":
+        from .latex import latex_paper
+
+        return latex_paper(path, mode, LIMIT)
     if path.stat().st_size > LIMIT:
         raise ValueError("单篇文件超过 48 MiB")
     with path.open("rb") as handle:
