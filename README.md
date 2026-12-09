@@ -39,7 +39,7 @@ save(report, "out/full")
 
 `--offline` 禁用联网，缺少已有回执会标记缺测。命令退出码 0 表示所选模块均产出，1 表示已保存含缺测说明的报告，2 表示输入或归档错误。`--cache` 或 `PUBLICATION_REVIEW_CACHE` 可指定 API 回执目录。
 
-[观看 36 秒作者改稿报告演示](https://github.com/user-attachments/assets/03619e20-3e0e-4500-9abd-d469bc378023)
+[观看 36 秒作者改稿报告演示](https://github.com/user-attachments/assets/03619e20-3e0e-4500-9abd-d469bc378023)（低秩学习样例）
 
 | 离线作者样板 | 引言分 | 打开报告 |
 |---|---:|---|
