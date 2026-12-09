@@ -21,7 +21,7 @@ python -m pip install ./publication_review-1.0.1-py3-none-any.whl
 publication-review --version
 ```
 
-**传入完整 PDF 或论文链接时，默认仍是 `--mode intro`，只评引言。要核查正文，请显式加 `--mode full`。**
+**传入完整 PDF、LaTeX 稿件或论文链接时，默认仍是 `--mode intro`，只评引言。要核查正文，请显式加 `--mode full`。**
 
 ```sh
 publication-review paper.pdf
@@ -67,8 +67,11 @@ JSON 顶层有六个字段。`schema_version` 标记契约版本，`mode` 记录
 ## 准备稿件
 
 - **PDF 和论文链接**　支持含文本层的本地 PDF、arXiv 的新旧编号和版本号、OpenReview 的 forum/pdf 链接与 `openreview:ID`、HTTP(S) 文档直链。OpenReview 在需要登录或人工验证的网络可能返回 403，此时请用浏览器下载有权访问的 PDF，再传本地路径。
+- **本地 LaTeX**　从当前源码安装后，可运行 `publication-review main.tex --mode full`，或在 Python 中调用 `review("main.tex", mode="full")`。此入口晚于已发布的 v1.0.1 wheel。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
 - **文本和 JSON**　纯文本可只写引言。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
 - **提取与匿名**　PDF 需能定位引言和下一节。扫描件请先做 OCR。复杂分栏、公式、表格、嵌入图像和附件应对照原稿核实，必要时改传校对过的 Markdown 或 JSON。单份文档上限 48 MiB，PDF 上限 300 页。作者模式会排除首页、致谢和文献表，处理可识别的邮箱、项目链接和已知身份。隐含自引仍可能透露身份。可用 JSON 的 `front`、`known_identities` 和 `own_urls` 提供筛查线索。
+
+LaTeX 的相对路径优先从主文件目录解析，其次从引用它的文件目录解析。缺失章节、循环引用和指向工程外的路径会报错。展开总量上限为 48 MiB、256 次文件读取、32 层包含。引文定位在提取、去敏后的编号文本中，数学公式保留 TeX 写法。依赖自定义宏、条件编译生成正文或图片才能读懂的稿件，建议提交编译好的 PDF。
 
 ## 单篇全文要多久、花多少
 

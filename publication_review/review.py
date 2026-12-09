@@ -231,7 +231,7 @@ def review(
     cache=None,
     offline=False,
 ):
-    """Review a local path, public paper URL/ID, introduction text or manuscript dict.
+    """Review a local path (including a LaTeX main file), public URL/ID, text or dict.
 
     mode="full" also reviews body risks. anonymity="strict" screens the original
     input. offline=True uses previously saved documents and reader receipts only.
