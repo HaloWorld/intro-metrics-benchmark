@@ -68,10 +68,10 @@ class EvidenceError(ValueError):
 
 SENTENCE_END = re.compile(r"[。！？.!?](?=\s|$)")
 CONTEXT_LIMIT = 400
+REDACTION = re.compile(r"\[redacted\]|\[URL\]")
 
 
-def citation_context(text, start, end):
-    """Find the surrounding sentence(s) without changing the verified source span."""
+def sentence_span(text, start, end):
     left, right = 0, len(text)
     for match in SENTENCE_END.finditer(text):
         if match.end() <= start:
@@ -83,6 +83,12 @@ def citation_context(text, start, end):
         left += 1
     while right > end and text[right - 1].isspace():
         right -= 1
+    return left, right
+
+
+def citation_context(text, start, end):
+    """Find the surrounding sentence(s) without changing the verified source span."""
+    left, right = sentence_span(text, start, end)
 
     prefix = suffix = ""
     if right - left > CONTEXT_LIMIT:
@@ -99,30 +105,106 @@ def citation_context(text, start, end):
     }
 
 
+def quote_preview(text, limit=120):
+    line = "".join(c for c in " ".join(str(text).split()) if c.isprintable())
+    return line if len(line) <= limit else line[:limit - 1] + "…"
+
+
+def block_list(blocks):
+    shown = "、".join(blocks[:5])
+    return shown if len(blocks) <= 5 else f"{shown} 等 {len(blocks)} 段"
+
+
+def distinct_span(text, start, end, alternatives):
+    """Extend an already identified occurrence using verbatim, unmasked source only."""
+    left = max(0, start - CONTEXT_LIMIT)
+    right = min(len(text), end + CONTEXT_LIMIT)
+    for marker in REDACTION.finditer(text):
+        if marker.end() <= start:
+            left = max(left, marker.end())
+        elif marker.start() >= end:
+            right = min(right, marker.start())
+            break
+        else:
+            return None
+
+    sentence = sentence_span(text, start, end)
+    spans = [sentence]
+    # An identical sentence may need its preceding or following words to distinguish it.
+    for margin in (24, 80, CONTEXT_LIMIT):
+        a, b = max(left, start - margin), min(right, end + margin)
+        spans.extend(((a, end), (start, b), (a, b)))
+    for a, b in spans:
+        if left <= a and b <= right:
+            while a < start and text[a].isspace():
+                a += 1
+            while b > end and text[b - 1].isspace():
+                b -= 1
+            candidate = text[a:b]
+            if all(candidate not in other for other in alternatives):
+                return a, b
+    return None
+
+
 class Evidence:
     def __init__(self):
         self.text_count = 0
         self.errors = []
+        self.context_notes = []
+
+    def extend(self, other):
+        self.text_count += other.text_count
+        self.errors.extend(other.errors)
+        self.context_notes.extend(other.context_notes)
 
     def fail(self, message):
         self.errors.append(message)
         raise EvidenceError(message)
 
-    def locate(self, blocks, block_id, quote):
-        if block_id not in blocks or not isinstance(quote, str) or not quote.strip():
-            self.fail(f"{block_id} 缺少可核的原文或编号")
-        if "[redacted]" in quote or "[URL]" in quote:
-            self.fail(f"{block_id} 的短引含脱敏替换，无法逐字核对原稿")
+    def raise_issues(self, since, scope):
+        issues = self.errors[since:]
+        if issues:
+            raise EvidenceError(f"{scope}有 {len(issues)} 处引文未通过核验。\n" + "\n".join(issues))
+
+    def locate(self, blocks, block_id, quote, *, expand=False):
+        if not isinstance(quote, str) or not quote.strip():
+            self.fail(f"{quote_preview(block_id)} 的引文为空，缺少可核对的原文。")
+        if REDACTION.search(quote):
+            self.fail(f"{quote_preview(block_id)} 的引文含脱敏替换符，无法核对原稿。")
+        label = f"{quote_preview(block_id)} 引文“{quote_preview(quote)}”"
+        if block_id not in blocks:
+            self.fail(f"{label} 指向的编号不存在。")
         text = blocks[block_id]
         start = text.find(quote)
-        if (
-            start < 0
-            or text.find(quote, start + 1) >= 0
-            or any(quote in other for key, other in blocks.items() if key != block_id)
-        ):
-            self.fail(f"{block_id} 的短引未能逐字唯一定位")
-        self.text_count += 1
+        others = [k for k, v in blocks.items() if k != block_id and quote in v]
+        if start < 0:
+            where = f"原文见于 {block_list(others)}。" if others else "其余编号段落也没有匹配。"
+            self.fail(f"{label} 在指定段落找不到逐字匹配。{where}")
+        elsewhere = f"相同原文还见于 {block_list(others)}。" if others else ""
+        second = text.find(quote, start + 1)
+        if second >= 0:
+            self.fail(f"{label} 在本段至少出现两次，字符起点为 {start}、{second}。" + elsewhere)
         end = start + len(quote)
+        if any(m.start() < end and start < m.end() for m in REDACTION.finditer(
+            text, max(0, start - len("[redacted]")), end + len("[redacted]")
+        )):
+            self.fail(f"{quote_preview(block_id)} 的引文覆盖了脱敏替换符，无法核对原稿。")
+        if others:
+            span = None
+            if expand:
+                span = distinct_span(text, start, end, [blocks[k] for k in others])
+            if span is None:
+                why = (
+                    f"在本段前后各 {CONTEXT_LIMIT} 个字符内，找不到避开脱敏标记的唯一引文。"
+                    if expand else ""
+                )
+                self.fail(f"{label} 在本段出现一次。{elsewhere}{why}")
+            start, end = span
+            self.context_notes.append(
+                f"{label} 在本段只出现一次，也见于 {block_list(others)}，已用本段连续原文补全并核验。"
+            )
+            quote = text[start:end]
+        self.text_count += 1
         return {
             "block": block_id,
             "kind": "text",

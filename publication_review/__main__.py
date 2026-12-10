@@ -8,6 +8,7 @@ from jsonschema import ValidationError
 
 from . import review, save
 from .model import SCHEMA_VERSION
+from .progress import cli_progress
 
 
 def main(argv=None):
@@ -22,6 +23,9 @@ def main(argv=None):
     )
     p.add_argument("--intro-only", action="store_true", help="只评引言，跳过正文检查")
     p.add_argument(
+        "-q", "--quiet", action="store_true", help="隐藏进度，仍显示缺测和错误原因"
+    )
+    p.add_argument(
         "-o",
         "--out",
         type=Path,
@@ -31,8 +35,14 @@ def main(argv=None):
     p.add_argument("--version", action="version", version=f"%(prog)s {SCHEMA_VERSION}")
     args = p.parse_args(argv)
     try:
-        result = review(args.manuscript, mode="intro" if args.intro_only else "full")
-        save(result, args.out)
+        with cli_progress(sys.stderr, args.quiet) as progress:
+            result = review(
+                args.manuscript,
+                mode="intro" if args.intro_only else "full",
+                progress=progress,
+            )
+            progress.start("写入报告")
+            save(result, args.out)
     except (ValueError, OSError, ValidationError) as exc:
         print(
             "生成失败。"

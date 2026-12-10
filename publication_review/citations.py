@@ -4,7 +4,7 @@ import re
 from copy import deepcopy
 from itertools import islice, pairwise
 
-from .model import AXES, Evidence, EvidenceError
+from .model import AXES, Evidence, EvidenceError, block_list, quote_preview
 from .reader import Unavailable
 from .source import excerpts, redact
 
@@ -56,11 +56,33 @@ def quote_choices(blocks, block, quote):
     return choices
 
 
-def reselect_body_citations(answer, blocks, reader):
+def selection_tasks(references, blocks):
+    tasks = []
+    for finding, ref in references:
+        block, quote = ref["block"], ref["quote"]
+        choices = quote_choices(blocks, block, quote)
+        if not choices:
+            return [], f"{quote_preview(block)} 没有可供重选的逐字唯一原文。"
+        context = redact(finding["question"], [])
+        if not context:
+            return [], f"{quote_preview(block)} 缺少可供重选的匿名核查问题。"
+        task = {
+            "id": f"R{len(tasks) + 1}",
+            "block": block,
+            "finding": context,
+            "choices": choices,
+        }
+        if quote in blocks[block]:
+            task["original_quote"] = quote
+        tasks.append(task)
+    return tasks, ""
+
+
+def reselect_body_citations(answer, blocks, reader, progress, *, allow_request):
     if answer["status"] != "ready" or not answer["items"]:
         return answer, ""
     updated = deepcopy(answer)
-    tasks, refs = [], []
+    pending, original_failures = [], []
     for axis in AXES:
         for finding in updated["items"][axis]:
             if not finding["question"].strip() or not finding["action"].strip():
@@ -68,34 +90,47 @@ def reselect_body_citations(answer, blocks, reader):
             for ref in finding["references"]:
                 block, quote = ref["block"], ref["quote"]
                 try:
-                    Evidence().locate(blocks, block, quote)
-                    continue
+                    cite = Evidence().locate(blocks, block, quote, expand=True)
                 except EvidenceError:
-                    choices = quote_choices(blocks, block, quote)
-                if not choices:
-                    return answer, f"{block} 没有可供重选的逐字唯一原文。"
-                context = redact(finding["question"], [])
-                if not context:
-                    return answer, f"{block} 缺少可供重选的匿名核查问题。"
-                task = {
-                    "id": f"R{len(tasks) + 1}",
-                    "block": block,
-                    "finding": context,
-                    "choices": choices,
-                }
-                if quote in blocks[block]:
-                    task["original_quote"] = quote
-                tasks.append(task)
-                refs.append(ref)
-    if not tasks:
+                    pending.append((finding, ref))
+                else:
+                    if cite["quote"] == quote:
+                        continue
+                original_failures.append((finding, ref))
+    if not pending:
         return answer, ""
+    tasks, note = selection_tasks(pending, blocks)
+    if note:
+        return answer, note
+    if not allow_request:
+        return answer, (
+            f"原段落内有候选原文。重跑原命令可只重选这 {len(tasks)} 处引文，最多新增一次模型请求。"
+        )
+    requested = pending
+    if len(original_failures) > len(pending) and not reader.has_cached(
+        "risk_citations", {"references": tasks}
+    ):
+        # Older selection receipts can also include references now resolved locally.
+        old_tasks, _ = selection_tasks(original_failures, blocks)
+        if old_tasks and reader.has_cached("risk_citations", {"references": old_tasks}):
+            tasks, requested = old_tasks, original_failures
     try:
+        progress.start("重选正文引文")
         picks = reader.read("risk_citations", {"references": tasks})
     except Unavailable as exc:
+        progress.finish("withheld")
         return answer, f"引文重选未完成。{exc}"
-    for ref, task in zip(refs, tasks):
+    needed = {(ref["block"], ref["quote"]) for _, ref in pending}
+    declined = []
+    for (_, ref), task in zip(requested, tasks):
+        if (ref["block"], ref["quote"]) not in needed:
+            continue
         pick = picks[task["id"]]
         if not pick:
-            return answer, f"{task['block']} 的候选原文未获读者确认。"
-        ref["quote"] = task["choices"][pick - 1]
-    return updated, f"读者在原编号块中重新选取了 {len(tasks)} 条正文引文。"
+            declined.append(task["block"])
+        else:
+            ref["quote"] = task["choices"][pick - 1]
+    if declined:
+        progress.finish("withheld")
+        return answer, f"{block_list(list(dict.fromkeys(declined)))} 的候选原文未获读者确认。"
+    return updated, f"读者在原编号块中重新选取了 {len(pending)} 条正文引文。"

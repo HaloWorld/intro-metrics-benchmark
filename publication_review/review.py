@@ -1,5 +1,6 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import rubric
@@ -14,8 +15,10 @@ from .model import (
     TYPES,
     Evidence,
     EvidenceError,
+    quote_preview,
     validate,
 )
+from .progress import Progress
 from .reader import Reader, Unavailable, billing
 from .source import blocked, prepare
 from .storage import cache_dir
@@ -37,7 +40,44 @@ def no_body(status, why):
     return {"status": status, "reason": why, "targets": [], "items": None}
 
 
-def intro_result(source, answer, evidence):
+def introduction_for(source, reader, stage):
+    # A saved assessment names the exact excerpts it read. Keep that request intact.
+    if (
+        source.joined_tails
+        and not reader.has_cached(stage, {"introduction": source.intro})
+        and reader.has_cached(stage, {"introduction": source.original_excerpts})
+    ):
+        return source.original_excerpts
+    return source.intro
+
+
+def selected_citations(source, blocks, ids, evidence):
+    if not ids or len(ids) != len(set(ids)):
+        evidence.fail("引言选句编号重复或缺失")
+    groups, positions = {}, []
+    for n in ids:
+        key = f"I{n:04d}"
+        if key not in blocks:
+            evidence.fail(f"{key} 缺少可核的原文或编号")
+        parent = source.joined_tails.get(key, key)
+        groups.setdefault(parent, []).append(key)
+        positions.append(parent)
+    cites = []
+    for parent, keys in groups.items():
+        # Only join material the reader actually selected. A lone ambiguous tail fails.
+        if len(keys) == 1 and keys[0] in source.joined_tails:
+            key = keys[0]
+            evidence.fail(
+                f"{key} 引文“{quote_preview(blocks[key])}”在引言中重复。"
+                f"评审只选了句尾，没有选中同一句的前半段 {parent}。"
+            )
+        quote = blocks[keys[0]] if len(keys) == 1 else source.intro[parent]
+        cites.append(evidence.locate(source.intro, parent, quote))
+    order = {parent: i for i, parent in enumerate(groups, 1)}
+    return cites, [order[parent] for parent in positions]
+
+
+def intro_result(source, blocks, answer, evidence):
     if answer["recognized"] or answer["unusable"]:
         raise Unavailable("读者认出稿件或无法可靠评定引言")
     typ = source.paper_type if source.paper_type != "unknown" else answer["paper_type"]
@@ -61,13 +101,18 @@ def intro_result(source, answer, evidence):
         raw = answer["judgments"][dim]
         if not answer["revisions"][dim].strip():
             raise Unavailable("引言改写建议缺失")
-        ids = raw["excerpt_ids"]
-        if not ids or len(ids) != len(set(ids)):
-            evidence.fail("引言选句编号重复或缺失")
-        cites = []
-        for n in ids:
-            key = f"I{n:04d}"
-            cites.append(evidence.locate(source.intro, key, source.intro.get(key, "")))
+        cites, positions = selected_citations(
+            source, blocks, raw["excerpt_ids"], evidence
+        )
+        if dim == "support" and len(cites) != len(positions):
+            roles = {}
+            for role, indices in answer["support_roles"].items():
+                if len(set(indices)) != len(indices) or any(
+                    not 1 <= i <= len(positions) for i in indices
+                ):
+                    raise Unavailable("引言证据角色的选句位置无效")
+                roles[role] = list(dict.fromkeys(positions[i - 1] for i in indices))
+            original["support_roles"] = roles
         original["judgments"][dim] = {
             "quotes": [v["quote"] for v in cites],
             "reason_zh": raw["reason_zh"],
@@ -81,7 +126,7 @@ def intro_result(source, answer, evidence):
             "citations": cites,
         }
     # Use the original half-step, main-claim, scope/result and unique-quote acceptance rules.
-    if not rubric.accepts("\n\n".join(source.intro.values()), original):
+    if not rubric.accepts(source.intro_text, original):
         raise Unavailable("编号 V1 原量表的半分、范围或选句检查未通过")
     return {
         "status": "ready",
@@ -94,19 +139,27 @@ def intro_result(source, answer, evidence):
     }
 
 
-def targets_result(source, answer, evidence):
+def targets_result(source, blocks, answer, evidence):
     if answer["status"] != "ready" or not 1 <= len(answer["claims"]) <= 3:
         raise Unavailable("未取得可核查的引言承诺")
     targets = []
+    errors_before = len(evidence.errors)
     for c in answer["claims"]:
         if not c["claim"].strip():
             raise Unavailable("引言承诺内容为空")
-        targets.append(
-            {
-                "claim": c["claim"],
-                "citation": evidence.locate(source.targets, c["block"], c["quote"]),
-            }
-        )
+        block, quote = c["block"], c["quote"]
+        parent = source.joined_tails.get(block, block)
+        try:
+            # A historical reference still has to occur inside the excerpt the reader saw.
+            if block not in blocks or quote not in blocks[block]:
+                evidence.locate(blocks, block, quote)
+            citation = evidence.locate(
+                source.intro, parent, quote, expand=blocks[block] == source.intro[parent]
+            )
+        except EvidenceError:
+            continue
+        targets.append({"claim": c["claim"], "citation": citation})
+    evidence.raise_issues(errors_before, "引言承诺")
     return targets
 
 
@@ -116,20 +169,24 @@ def body_result(source, answer, targets, evidence):
     if set(answer["items"]) != set(AXES):
         raise Unavailable("正文四项核查未齐")
     items = {}
+    errors_before = len(evidence.errors)
     for axis in AXES:
         findings = []
         for f in answer["items"][axis]:
-            cites = [
-                evidence.locate(source.body, ref["block"], ref["quote"])
-                for ref in f["references"]
-            ]
             if (
                 f["level"] not in LEVELS
-                or not cites
+                or not f["references"]
                 or not f["question"].strip()
                 or not f["action"].strip()
             ):
                 raise Unavailable("正文分级、行动或证据缺失")
+            cites = []
+            for ref in f["references"]:
+                try:
+                    cite = evidence.locate(source.body, ref["block"], ref["quote"], expand=True)
+                except EvidenceError:
+                    continue
+                cites.append(cite)
             findings.append(
                 {
                     "level": f["level"],
@@ -141,74 +198,113 @@ def body_result(source, answer, targets, evidence):
         if not findings:
             raise Unavailable("正文核查缺项")
         items[axis] = findings
+    evidence.raise_issues(errors_before, "正文")
     return {"status": "ready", "reason": "", "targets": targets, "items": items}
 
 
-def run_source(source, mode, reader):
-    evidence = Evidence()
-    receipts = reader.receipts
+def assess_intro(source, reader, evidence, progress):
+    try:
+        blocks = introduction_for(source, reader, "v1")
+        intro = intro_result(
+            source, blocks, reader.read("v1", {"introduction": blocks}), evidence
+        )
+    except (Unavailable, EvidenceError) as exc:
+        progress.finish("withheld")
+        return no_intro(str(exc), source.paper_type)
+    progress.finish("done")
+    return intro
+
+
+def read_body(source, reader, evidence, progress):
+    progress.start("提取引言承诺")
+    blocks = introduction_for(source, reader, "claims")
+    claims = reader.read("claims", {"introduction": blocks})
+    targets = targets_result(source, blocks, claims, evidence)
+    payload = {
+        "introduction": blocks,
+        "claims": claims["claims"],
+        "body": [
+            {"block": k, "section": source.sections.get(k, ""), "text": v}
+            for k, v in source.body.items()
+        ],
+    }
+    progress.start("核查正文")
+    answer = reader.read("risks", payload)
+    progress.finish("done")
+    return targets, answer
+
+
+def run_source(source, mode, reader, progress):
+    evidence, body_evidence = Evidence(), Evidence()
+    body_reader = Reader(reader.cache, reader.transport, reader.offline)
+    body_progress = progress.branch()
     body_notes = list(source.body_check["notes"])
-    if blocked(source.intro_check):
-        intro = no_intro("引言未通过输入检查", source.paper_type)
-    else:
-        try:
-            intro = intro_result(
-                source, reader.read("v1", {"introduction": source.intro}), evidence
-            )
-        except (Unavailable, EvidenceError) as exc:
-            intro = no_intro(str(exc), source.paper_type)
+    intro_ok = not blocked(source.intro_check)
+    body_ok = mode == "full" and intro_ok and not blocked(source.body_check)
+    pending_intro = None
+    answer = None
+
+    # The executor starts a thread only for a full synchronous review. Claims
+    # must pass their citation check before the dependent body request is sent.
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="review-intro") as worker:
+        if intro_ok:
+            progress.start("评估引言")
+            if body_ok and reader.transport == "sync":
+                pending_intro = worker.submit(
+                    assess_intro, source, reader, evidence, progress
+                )
+            else:
+                intro = assess_intro(source, reader, evidence, progress)
+        else:
+            intro = no_intro("引言未通过输入检查", source.paper_type)
+        if body_ok:
+            try:
+                targets, answer = read_body(
+                    source, body_reader, body_evidence, body_progress
+                )
+            except (Unavailable, EvidenceError) as exc:
+                body_progress.finish("withheld")
+                body = no_body("withheld", str(exc))
+        if pending_intro is not None:
+            intro = pending_intro.result()
+
+    # The report and cached-only citation repair consume receipts in their
+    # logical order, independently of which response arrived first.
+    receipts = reader.receipts + body_reader.receipts
     if mode == "intro":
         body = no_body("not_requested", "本次只评引言")
-    elif blocked(source.intro_check) or blocked(source.body_check):
+    elif not body_ok:
         body = no_body("withheld", "引言或正文未通过输入检查")
-    else:
+    elif answer is not None:
         citation_note = ""
         try:
-            targets = targets_result(
-                source,
-                reader.read("claims", {"introduction": source.targets}),
-                evidence,
+            cached_review = len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts)
+            old_count = len(body_reader.receipts)
+            answer, citation_note = reselect_body_citations(
+                answer, source.body, body_reader, body_progress, allow_request=cached_review
             )
-            payload = {
-                "introduction": source.targets,
-                "claims": [
-                    {
-                        "claim": v["claim"],
-                        "block": v["citation"]["block"],
-                        "quote": v["citation"]["quote"],
-                    }
-                    for v in targets
-                ],
-                "body": [
-                    {"block": k, "section": source.sections.get(k, ""), "text": v}
-                    for k, v in source.body.items()
-                ],
-            }
-            answer = reader.read("risks", payload)
-            if len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts):
-                original_risk = receipts[-1]
-                answer, citation_note = reselect_body_citations(
-                    answer, source.body, reader
+            if citation_note:
+                body_notes.append(citation_note)
+            if len(body_reader.receipts) > old_count:
+                body_notes.append(
+                    f"沿用原正文请求 {receipts[-1]['request_sha256']} 的评审发现。"
+                    "本次正文计费回执对应引文重选。"
                 )
-                if citation_note:
-                    body_notes.append(citation_note)
-                if receipts[-1] is not original_risk:
-                    body_notes.append(
-                        f"沿用原正文请求 {original_risk['request_sha256']} 的评审发现。"
-                        "本次正文计费回执对应引文重选。"
-                    )
-                    # The original risk read was cached. Report the actual selection receipt.
-                    receipts = [*receipts[:2], receipts[-1]]
-            else:
-                citation_note = (
-                    "保留稿件和缓存，重跑原命令可只重选失败引文，最多新增一次模型请求。"
-                )
-            body = body_result(source, answer, targets, evidence)
+                # Only a fully cached review can make the extra selection request.
+                receipts[-1] = body_reader.receipts[-1]
+            body_progress.start("核验正文引文")
+            body = body_result(source, answer, targets, body_evidence)
+            body_progress.finish("done")
         except (Unavailable, EvidenceError) as exc:
+            body_progress.finish("withheld")
             reason = str(exc)
             if isinstance(exc, EvidenceError) and citation_note:
-                reason += "。" + citation_note
+                reason += "\n" + citation_note
             body = no_body("withheld", reason)
+    evidence.extend(body_evidence)
+    if evidence.context_notes:
+        body_notes.extend(dict.fromkeys(evidence.context_notes))
+        progress.note(f"已用同段原文补全 {len(evidence.context_notes)} 处短引")
     result = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": date.today().isoformat(),
@@ -234,16 +330,22 @@ def review(
     transport="sync",
     cache=None,
     offline=False,
+    progress=None,
 ):
     """Review a local path (including a LaTeX main file), public URL/ID, text or dict.
 
     mode="full" also reviews body risks. anonymity="strict" screens the original
     input. offline=True uses previously saved documents and reader receipts only.
     Repeating a cached full review can make one request for failed body citations.
+    An optional progress(message) callback receives the stages that actually run.
     """
     if mode not in ("intro", "full") or anonymity not in ("author", "strict"):
         raise ValueError("请选择有效的 mode 和 anonymity")
     directory = cache_dir(cache)
     reader = Reader(directory, transport, offline)
-    source = prepare(load_input(manuscript, mode, directory, offline), mode, anonymity)
-    return run_source(source, mode, reader)
+    notify = progress if isinstance(progress, Progress) else Progress(progress)
+    notify.start("读取稿件")
+    paper = load_input(manuscript, mode, directory, offline)
+    notify.start("检查并编号原文")
+    source = prepare(paper, mode, anonymity)
+    return run_source(source, mode, reader, notify)
