@@ -8,7 +8,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import NamedTuple
 
-from . import references
+from . import batch, references
 from .model import AXES, INTRO, LEVELS, validate
 from .references import read_profiles, rubric_cells, standing
 from .rubric import STANDARD
@@ -344,8 +344,9 @@ def switches(profiles):
     )
 
 
-def open_standards(label, style):
-    return f'<button type="button" class="{style}" data-standards aria-haspopup="dialog" aria-controls="standards">{label}</button>'
+def open_standards(label, style, *, target=None):
+    jump = f' data-standards-target="{esc(target)}"' if target else ""
+    return f'<button type="button" class="{style}" data-standards{jump} aria-haspopup="dialog" aria-controls="standards">{label}</button>'
 
 
 def overview(report, profiles, accepted, records, priorities):
@@ -447,7 +448,7 @@ def body_section(body, records):
         return ""
     out = [
         '<section aria-labelledby="body-heading"><div class="section-head"><h2 id="body-heading">正文风险自查清单</h2>',
-        open_standards("为什么正文风险不扣总分？", "quiet"), "</div>",
+        open_standards("为什么正文风险不扣总分？", "quiet", target="why-body-unscored"), "</div>",
     ]
     if body["status"] != "ready":
         return "".join(out) + f'<p class="no-data">{esc(public_reason(body["reason"]))}</p></section>'
@@ -609,61 +610,118 @@ def bar_chart(title, rows, random=False, *, note="", active_rows=(0,)):
     return "".join(out) + "</figure>"
 
 
-def evidence_note(key, note, intro_rate):
-    # The frozen asset stores counts and the second body score in prose.
-    if key == "outcomes":
-        match = re.fullmatch(
-            r"(\d+) 篇共同有效历史稿；(\d+) 对同届录用和拒稿稿件，同分计半。"
-            r"([\d.]+)% 对应四项正文核查加总。另一种正文综合打分为 ([\d.]+)%。", note
-        )
-        if match:
-            papers, pairs, old, other = match.groups()
-            comparison = "，也低于引言四项" if intro_rate is not None and float(other) < intro_rate else ""
-            return (
-                f"这 {papers} 篇历史匿名稿都有四种方法的有效评分，同届录用稿与拒稿共配成 {pairs} 对。"
-                f"把四项正文风险相加的做法已弃用，排对比例为 {old}%。另一种正文综合评分排对 {other}%{comparison}。"
-            )
-    elif key == "quote_support":
-        match = re.fullmatch(
-            r"独立模型请求复核。引言分项 (\d+/\d+)，正文核查 (\d+/\d+)，直接读引言 (\d+/\d+)。"
-            r"抽查对象和分母不同，支持率衡量引用能否支撑该次判断。", note
-        )
-        if match:
-            intro, body, direct = match.groups()
-            return (
-                f"按「原句能支撑判断的条数 / 抽查条数」计，引言单项评分为 {intro}，"
-                f"正文风险判断为 {body}，直接读引言给总分为 {direct}。三组抽查的对象和样本量不同。"
-            )
-    return note
+def outcome_notes(note, rates):
+    # V1 stores the common cohort and the alternative body score in the caption.
+    match = re.fullmatch(
+        r"(\d+) 篇共同有效历史稿；(\d+) 对同届录用和拒稿稿件，同分计半。"
+        r"([\d.]+)% 对应四项正文核查加总。另一种正文综合打分为 ([\d.]+)%。", note
+    )
+    if not match:
+        return note, ""
+    papers, pairs, old, other = match.groups()
+    old_rate = rates.get("旧正文扣分（已弃用）", float(old))
+    lower = "，两者均低于引言四项" if rates.get("引言四项", 0) > max(old_rate, float(other)) else ""
+    return (
+        f"四种方法均有有效评分的历史匿名稿共 {papers} 篇，组成 {pairs} 对同届录用稿与拒稿。",
+        f"已弃用的四项正文风险加总法排对 {old_rate:.1f}%，另一种正文综合评分排对 {other}%{lower}。",
+    )
+
+
+def quote_note(note):
+    match = re.fullmatch(
+        r"独立模型请求复核。引言分项 (\d+/\d+)，正文核查 (\d+/\d+)，直接读引言 (\d+/\d+)。"
+        r"抽查对象和分母不同，支持率衡量引用能否支撑该次判断。", note
+    )
+    if not match:
+        return note
+    intro, body, direct = match.groups()
+    return (f"按「获原句支持的条数 / 抽查条数」计，引言单项评分 {intro}，正文风险判断 {body}，"
+            f"直接读引言给总分 {direct}。三组抽查对象和分母不同。")
+
+
+CCF_GROUPS = ("A", "B", "C", "outside")
+
+
+def ccf_years(profile):
+    if profile["id"] in CCF_GROUPS:
+        match = re.fullmatch(r"(\d{4}–\d{4}) 年开发集已发表论文引言；本档送评 \d+ 篇，有效 (\d+) 篇。", profile["source_note"])
+        if match and int(match[2]) == profile["n"]:
+            return match[1]
+    return None
 
 
 def profile_source(profile):
     note = profile["source_note"]
     group = {"accepted": "录用稿", "rejected": "拒稿"}.get(profile["id"])
     if group and note == f"ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的{group}。":
-        return "ICLR、NeurIPS 往届匿名初稿（合并两批历史盲测样本）。"
-    if profile["id"] in ("A", "B", "C", "outside"):
-        match = re.fullmatch(r"(\d{4}–\d{4}) 年开发集已发表论文引言；本档送评 \d+ 篇，有效 (\d+) 篇。", note)
-        if match and int(match[2]) == profile["n"]:
-            return f"{match[1]} 年已发表论文的引言。"
-    return note
+        return "ICLR、NeurIPS 往届匿名初稿（两批历史盲测合并样本）。"
+    years = ccf_years(profile)
+    return f"{years} 年已发表论文的引言。" if years else note
+
+
+def reference_trends(profiles):
+    groups = {p["id"]: p for p in profiles}
+    result = ""
+    if "accepted" in groups and "rejected" in groups:
+        accepted, rejected = groups["accepted"], groups["rejected"]
+        a, r = round(accepted["total_mean"], 2), round(rejected["total_mean"], 2)
+        if accepted["model"] == rejected["model"] and a > r:
+            result = f"同一模型评分时，顶会录用稿的均值为 {a:.2f} 分，高于拒稿的 {r:.2f} 分。"
+        else:
+            result = f"顶会录用稿和拒稿的均值分别为 {a:.2f} 分和 {r:.2f} 分。"
+    if not all(key in groups for key in CCF_GROUPS):
+        return result
+    cohorts = [groups[key] for key in CCF_GROUPS]
+    if len({p["model"] for p in cohorts}) != 1:
+        return result + "发表场所各档使用的模型不同，比较均值时请对照模型列。"
+    years = {ccf_years(p) for p in cohorts}
+    period = f"{next(iter(years))} 年" if len(years) == 1 and None not in years else ""
+    means = [round(p["total_mean"], 2) for p in cohorts]
+    descending = all(left > right for left, right in zip(means, means[1:]))
+    trend = "均值逐档降低" if descending else "各档均值如下"
+    values = " → ".join(f"{p['label']} {p['total_mean']:.2f}" for p in cohorts)
+    return result + f"{period}已发表论文按场所分档后，{trend}（{values}）。"
 
 
 def ccf_sampling():
     data = json.loads(references.PROFILE_PATH.read_bytes())
     groups = data.get("dev_measurement", {}).get("by_group", {})
-    sizes = {sum(counts.values()) for counts in groups.values()}
-    invited = f"每档送评 {next(iter(sizes))} 篇。" if len(sizes) == 1 else ""
+    sizes = {sum(groups[key].values()) for key in CCF_GROUPS if key in groups}
+    invited = f"每档送评 {next(iter(sizes))} 篇。" if len(sizes) == 1 and all(k in groups for k in CCF_GROUPS) else ""
     return (
-        f"已发表论文按发表场所分为 CCF-A、B、C 和目录外四档。{invited}"
-        "模型认出了稿件、文本异常或引文核验未通过的稿件不计入均值。各档样本较少，也跨越不同学科，"
-        "均值会随抽到的论文而变，只宜作大致参照。"
+        f"{invited}被模型认出、文本异常或引文未过核验的稿件不计入均值。"
+        "各档样本较小且跨学科，差异受抽样影响，只作大致参照。"
     )
+
+
+def reference_table(profiles, *, md):
+    shared_model = len({p["model"] for p in profiles}) == 1
+    headers = ["参考组", "有效篇数", "总分均值"]
+    if not shared_model:
+        headers.append("模型")
+    headers.append("样本来源")
+    rows = []
+    for p in profiles:
+        label = {"顶会录用均值": "顶会录用稿", "顶会拒稿均值": "顶会拒稿"}.get(p["label"], p["label"])
+        row = [label, str(p["n"]), f'{p["total_mean"]:.2f}']
+        if not shared_model:
+            row.append(p["model"])
+        rows.append([*row, profile_source(p)])
+    if not shared_model:
+        model_note = "各组按同一量表评分，所用模型见表。"
+    elif profiles[0]["model"] == batch.MODEL:
+        model_note = "各组均使用上述引言评分模型和量表。"
+    else:
+        model_note = f"各组均由 {profiles[0]['model']} 按同一量表评分。"
+    return model_note, table(headers, rows, md=md)
 
 
 def standards(profiles, accepted, *, md=False):
     evidence = json.loads((STANDARD / "validation.json").read_bytes())
-    intro_rate = dict(evidence["outcomes"]["series"]).get("引言四项")
+    outcomes = evidence["outcomes"]
+    rates = dict(outcomes["series"])
+    intro_rate = rates.get("引言四项")
+    cohort_note, body_rates = outcome_notes(outcomes["note"], rates)
     cutoff = next(
         i / 2
         for i in range(len(accepted["total_histogram"]))
@@ -671,19 +729,33 @@ def standards(profiles, accepted, *, md=False):
     )
     below, tied, n = standing(cutoff, accepted)
 
-    def heading(text):
-        return "### " + md_safe(text) if md else f"<h3>{esc(text)}</h3>"
+    def heading(text, level=3, *, anchor=None):
+        if md:
+            return "#" * level + " " + md_safe(text)
+        target = f' id="{esc(anchor)}" tabindex="-1"' if anchor else ""
+        return f"<h{level}{target}>{esc(text)}</h{level}>"
 
-    def paragraph(text):
-        return md_safe(text) if md else f"<p>{esc(text)}</p>"
+    def paragraph(text, label=None):
+        content = md_safe(text) if md else esc(text)
+        if label:
+            bold = f"**{md_safe(label)}**" if md else f"<strong>{esc(label)}</strong>"
+            content = bold + "　" + content
+        return content if md else f"<p>{content}</p>"
 
-    def chart(key, current_methods):
+    def points(entries, *, ordered=False, style=None):
+        items = [paragraph(text, label) for label, text in entries]
+        if md:
+            return "\n".join((f"{i}. " if ordered else "- ") + item for i, item in enumerate(items, 1))
+        tag = "ol" if ordered else "ul"
+        attr = f' class="{style}"' if style else ""
+        return f"<{tag}{attr}>" + "".join(f"<li>{item}</li>" for item in items) + f"</{tag}>"
+
+    def chart(key, current_methods, note):
         data = evidence[key]
         title = CHART_TITLES.get(data["title"], data["title"])
         labels = CHART_LABELS[key]
         series = data["series"]
         rows = [(labels.get(label, label), value) for label, value in series]
-        note = evidence_note(key, data["note"], intro_rate)
         random = key == "outcomes"
         if md:
             numbers = [(label, f"{v:.1f}%") for label, v in rows]
@@ -697,32 +769,32 @@ def standards(profiles, accepted, *, md=False):
             active_rows = [i for i, method in enumerate(methods) if method in current_methods]
         return bar_chart(title, rows, random, note=note, active_rows=active_rows)
 
-    def points(entries):
-        if md:
-            return "\n".join(f"- **{md_safe(label)}**　{md_safe(text)}" for label, text in entries)
-        return "<ul>" + "".join(
-            f"<li><strong>{esc(label)}</strong>　{esc(text)}</li>" for label, text in entries
-        ) + "</ul>"
+    model_note, profile_table = reference_table(profiles, md=md)
 
-    shared_model = len({p["model"] for p in profiles}) == 1
-    headers = ["参考组", "有效篇数", "总分均值"]
-    if not shared_model:
-        headers.append("模型")
-    headers.append("样本来源")
-    rows = []
-    for p in profiles:
-        label = {"顶会录用均值": "顶会录用稿", "顶会拒稿均值": "顶会拒稿"}.get(p["label"], p["label"])
-        row = [label, str(p["n"]), f'{p["total_mean"]:.2f}']
-        if not shared_model:
-            row.append(p["model"])
-        rows.append([*row, profile_source(p)])
+    comparison = f"引言四项在录用与拒稿配对中排对 {intro_rate:.1f}%。" if intro_rate is not None else ""
+    rank_lead = f"仅凭引言四项就排对 {intro_rate:.1f}%" if intro_rate is not None else None
+    ranking = "往届 ICLR、NeurIPS 的匿名初稿按同届配对，每对一篇录用稿和一篇拒稿。" if rank_lead else "每对含同届的一篇录用稿和一篇拒稿。"
+    if "全文直读" in rates and "引言直读" in rates:
+        full, intro = rates["全文直读"], rates["引言直读"]
+        lower = "，均低于引言四项" if intro_rate is not None and max(full, intro) < intro_rate else ""
+        ranking += f"同一模型直接读全文排对 {full:.1f}%，直接读引言排对 {intro:.1f}%{lower}。"
 
-    comparison = f"按引言四项评分，录用稿排在拒稿前面的配对占 {intro_rate:.1f}%。" if intro_rate is not None else ""
     support = dict(evidence["quote_support"]["series"])
     structured = ("引言分项原句", "正文核查引用")
-    caution = ""
+    support_result = ""
+    if all(label in support for label in (*structured, "直接读引言（黑盒）")):
+        support_result = (f"所引原句支持了 {support[structured[0]]:.1f}% 的引言单项评分和 {support[structured[1]]:.1f}% 的正文风险判断。"
+                          f"直接读引言给总分的一组为 {support['直接读引言（黑盒）']:.1f}%。")
     if all(label in support and round((100 - support[label]) / 10) == 1 for label in structured):
-        caution = "在引言单项评分和正文核查的抽查中，仍有约一成判断的推理可能偏牵强。"
+        support_result += "引言评分和正文核查中，仍有约一成判断的推理可能偏牵强。"
+
+    reference_notes = [
+        ("首屏“高于 XX%”与前 10% 门槛", "总分每 0.5 分一档，首屏只计严格低于本稿的录用稿，同分另列。"
+         f"第 90 百分位 {cutoff:g}/16 就是前 10% 的分数门槛。{n} 篇中有 {below} 篇严格低于它，"
+         f"另有 {tied} 篇同分，因此拿到 {cutoff:g} 分显示“高于 {100 * below / n:.1f}%”。"),
+    ]
+    if any(p["id"] in CCF_GROUPS for p in profiles):
+        reference_notes.append(("CCF 各档样本量", ccf_sampling()))
 
     title = "公开评分标准与实证依据"
     out = [
@@ -730,36 +802,56 @@ def standards(profiles, accepted, *, md=False):
             f'<dialog id="standards" aria-labelledby="standards-title"><div class="modal-head"><h2 id="standards-title">{title}</h2>'
             '<button type="button" class="modal-close" data-close autofocus aria-label="关闭评分标准">关闭</button></div><div class="modal-body">'
         ),
-        heading("引言总分怎么算？"),
-        paragraph("评分只读匿名引言，先确定主要结果要支持的那一条核心主张，再用四项量表评同一条主张。「前作推进」看比前作多做到了什么，「作用机制」看为什么能做到，「证据匹配」看原句能支撑多大范围的结论，「问题分量」看这项进展帮谁解决了什么困难。"),
-        paragraph("每项只凭引言原句给 0–4 分，以 0.5 分为一档。四项等权相加，满分 16。"),
-        paragraph(f"单项 2 分代表规范合格的常规推进，3 分需要有原句能说明的实质亮点，4 分留给突破已有边界的罕见进展。四项各得 2 分就是 8/16。作为参照，这批顶会录用稿的平均引言分为 {accepted['total_mean']:.2f}/16。"),
-        paragraph("展开每项引言建议下的「本项 0–4 分判定标准」，可以对照各档要求和本稿所在档位。半分表示原句已能支持比低一档更多的内容，距高一档还差一个能具体指出的环节。"),
-        heading("为什么正文风险不扣总分？"),
-        paragraph("历史测试中，把正文核查结果折成一个总分，区分录用稿与拒稿的表现反而更弱。一个可修的笔误也不该拉低整稿分数，因此正文疑点单列成清单，供你逐项核查。"),
-        paragraph("从同一届顶会取一篇录用稿和一篇拒稿配成一对，看哪种方法更常把录用稿排在前面。同分算对一半，随机猜测平均能排对 50%。"),
-        chart("outcomes", ("引言四项",)),
-        heading("为什么每条结论都附原文？"),
-        paragraph("报告要求先逐字摘出原句，再凭原句给引言打分或指出正文风险。相比直接通读引言给一个综合分，这样更容易查到判断落在哪句话上。另一个模型独立抽查了这些引文，逐条回答「所附原句能否支撑这条判断？」"),
-        chart("quote_support", structured),
-        paragraph(caution + "报告保留全部所引原句，请对照原文核实判断是否成立。"),
-        heading("参考样本和“高于 XX%”怎么来的？"),
-        paragraph((f"各组引言都由 {profiles[0]['model']} 按同一量表评分。" if shared_model else "各组引言按同一量表评分，使用的模型列在表中。")
-                  + "只有四项评分齐全的稿件才计入有效篇数和均值。总分采用 16 分制。"),
-        table(headers, rows, md=md),
+        heading("一、我们测什么"),
+        paragraph("本报告不评文采、排版或修辞包装，只看引言的主张和正文兑现承诺的证据。"),
+        paragraph("只凭引言原句，看同一条核心主张能否经得起推敲。", "引言四项打分（0–16 分）"),
         points([
-            ("首屏位次与前 10% 的门槛", "首屏只数引言分严格低于本稿的录用稿，同分另列。总分每 0.5 分一档，常有多篇同分。"
-             f"这批录用稿的第 90 百分位是 {cutoff:g}/16。拿到这个分数就达到前 10% 的分数门槛。"
-             f"{n} 篇中有 {below} 篇严格低于它，另有 {tied} 篇同分，所以恰得 {cutoff:g} 分的稿件首屏显示“高于 {100 * below / n:.1f}%”。同分稿可能跨在分界线两侧。"),
-            ("为什么 CCF 各档的有效篇数较少", ccf_sampling()),
-        ]),
-        heading("适用边界与注意事项"),
+            ("① 前作推进", "比最接近的前作实质多做到了什么？"),
+            ("② 作用机制", "为什么这个改动能解决旧限制？"),
+            ("③ 证据匹配", "引言给出的结果能支撑主张所说的范围吗？"),
+            ("④ 问题分量", "谁被旧限制卡住，解决后能带来多大收益？"),
+        ], style="method-dimensions"),
+        paragraph("每项 0–4 分，0.5 分一档，四项等权相加，满分 16。2 分是合格的常规推进，3 分要有原句可证的实质亮点，"
+                  f"4 分留给罕见的边界突破。四项各得 2 分即 8/16，顶会录用稿均值为 {accepted['total_mean']:.2f}/16。"),
+        paragraph("展开每项建议下的「本项 0–4 分判定标准」可对照本稿档位。半分要说清哪里超出低档、离高档还缺哪一环。"),
+        paragraph("全文模式对照引言承诺，检查" + "、".join(AXES.values()) + "。每条发现按“"
+                  + " / ".join(SHORT_LEVEL[k] for k in URGENCY) + "”分级，并给出核查动作。", "正文四轴核查（4 档风险清单，不扣总分）"),
+
+        heading("二、我们怎么评"),
         points([
-            ("不能换算成录用概率，也不擅长细分录用档次", comparison
-             + "另一项测试换用 gpt-6.2-astra，按同一量表给 ICLR 2026 的 252 篇匿名稿评分。口头报告（Oral）排在海报（Poster）前面的配对占 60.8%。"
+            ("去敏、编号，认出即弃权", "默认在本机移除首页署名与单位、致谢和参考文献，遮盖邮箱和项目链接。"
+             "只送评去敏后的编号文本（I 为引言，B 为正文）。模型自报认出特定论文时，该步骤弃权并标缺测。"),
+            ("固定配置，只读引言", f"{batch.MODEL} 使用 medium 推理强度和冻结的 V1 量表，看不到正文。"
+             "锁定一条核心主张，先写四项保留意见，再逐项选原句、写理由、定档。自称“首次”或“SOTA”、堆砌跑分都不加分。"),
+            ("独立核查正文", "另从引言提取 1–3 条核心承诺，每条绑定原句。正文读者对照承诺逐轴核查，看不到引言分数。"),
+            ("程序核验，未通过就标缺测", "每条文字引文须在去敏文本中逐字、唯一定位到编号段落和字符区间，且不含脱敏替换符。"
+             "半分须另附一句说明。③须标出主张范围的引文，得 2 分及以上还须引结果。程序核查说明格式和引文编号。"
+             "模块各自核验，失败就注明缺测原因，不补写。若引言输入未过检查，正文也无法核查。"),
+        ], ordered=True, style="method-steps"),
+
+        heading("三、凭什么认为有效"),
+        heading("1. 用匿名初稿区分顶会录用与拒稿", 4, anchor="why-body-unscored"),
+        paragraph(ranking + "录用稿在前算排对，同分算对一半，随机猜测为 50%。", rank_lead),
+        paragraph(body_rates + "可修笔误也不该拉低整稿分数，因此正文只列核查清单，不扣引言总分。"),
+        chart("outcomes", ("引言四项",), cohort_note),
+
+        heading("2. 用参考样本检验分数梯度", 4),
+        paragraph(reference_trends(profiles) + model_note + "只有四项齐全才计入篇数和均值（满分 16）。"),
+        profile_table,
+        points(reference_notes),
+
+        heading("3. 独立抽查原句能否支撑判断", 4),
+        paragraph("报告所列的文字引文全部经过程序逐字定位。另请一个独立模型抽查「单看所引原句，能否支持这条判断？」"),
+        chart("quote_support", structured, quote_note(evidence["quote_support"]["note"])),
+        paragraph(support_result + "报告保留全部所引原句，可逐条展开核实。"),
+
+        heading("四、已知边界与使用注意"),
+        points([
+            ("不能换算成录用概率，也不擅长细分录用稿内部档次", comparison
+             + "换用 gpt-6.2-astra 按同一量表评 ICLR 2026 的 252 篇匿名稿，口头报告（Oral）排在海报（Poster）前面的配对占 60.8%。"
              "两次测试的模型和比较对象不同，群体统计无法换算成单篇稿件的录用概率。"),
-            ("评测、资源或理论稿", "这几类工作往往不以提出新方法或新模块为主，「② 作用机制」的分数容易偏低。先看这项建议具体对哪一点有保留，不必因为这一项分数低就担心整篇稿件。"),
-            ("正文的“高风险”提醒", "可修的符号笔误或表述问题有时会被放大。请回到所引原文，按列出的核查动作判断它是否影响核心主张。"),
+            ("评测、资源或理论稿的「② 作用机制」容易偏低", "这几类工作往往不以提出新方法或新模块为主。先看该项具体对哪一点有保留，不必因一项低分担心整篇稿件。"),
+            ("正文“高风险”有时会放大可修问题", "符号笔误或表述瑕疵也可能被标为高风险。请回到所引原文，按核查动作判断是否影响核心主张。"),
         ]),
         "</details>" if md else "</div></dialog>",
     ]

@@ -13,6 +13,7 @@ from examples.publication_review.reproduce import sample
 from publication_review import references
 from publication_review.batch import BATCH
 from publication_review.model import AXES, INTRO
+from publication_review.reader import request_for
 from publication_review.render import (
     citation_text, delta_text, finding_text, html_report, markdown, split_title, standards, target_numbers, top_three,
 )
@@ -111,6 +112,36 @@ def highlighted_bar_labels(markup):
     ]
 
 
+def test_methodology_sections_and_reader_steps_match_across_formats():
+    profiles = references.read_profiles()
+    accepted = next(p for p in profiles if p["id"] == "accepted")
+    h, m = (standards(profiles, accepted, md=md) for md in (False, True))
+    sections = ["一、我们测什么", "二、我们怎么评", "三、凭什么认为有效", "四、已知边界与使用注意"]
+    assert re.findall(r"<h3>(.*?)</h3>", h) == re.findall(r"^### (.+)$", m, re.M) == sections
+    evidence_h = h.split("<h3>" + sections[2] + "</h3>")[1].split("<h3>")[0]
+    evidence_m = m.split("### " + sections[2])[1].split("\n### ")[0]
+    subheads = ["1. 用匿名初稿区分顶会录用与拒稿", "2. 用参考样本检验分数梯度", "3. 独立抽查原句能否支撑判断"]
+    assert re.findall(r"<h4\b[^>]*>(.*?)</h4>", evidence_h) == re.findall(r"^#### (.+)$", evidence_m, re.M) == subheads
+
+    config = request_for("v1", {"introduction": {}})["body"]
+    required = [
+        ("首页署名与单位", "致谢和参考文献", "邮箱和项目链接", "I 为引言，B 为正文", "认出特定论文", "弃权", "缺测"),
+        (config["model"], config["reasoning"]["effort"], "冻结的 V1 量表", "看不到正文", "核心主张", "保留意见", "选原句、写理由、定档", "SOTA"),
+        ("1–3 条核心承诺", "每条绑定原句", "看不到引言分数"),
+        ("逐字、唯一定位", "字符区间", "脱敏替换符", "半分须另附一句说明", "主张范围", "2 分及以上还须引结果", "引文编号", "缺测原因", "引言输入"),
+    ]
+    steps_h = h.split('<ol class="method-steps">')[1].split("</ol>")[0]
+    items = re.findall(r"<li>(.*?)</li>", steps_h)
+    steps = re.findall(r"^(\d+)\. \*\*(.+?)\*\*　(.+)$", m, re.M)
+    assert len(items) == len(steps) == len(required)
+    for i, (item, (number, label, text), facts) in enumerate(zip(items, steps, required), 1):
+        assert number == str(i) and "".join(Elements(item).text) == label + "　" + text
+        assert all(fact in label + text for fact in facts)
+    for output in (h, m):
+        assert all(name in output for name in (*AXES.values(), "高风险 / 次要提醒 / 主文未展开 / 未见缺口"))
+        assert all(name in output for name in ("① 前作推进", "② 作用机制", "③ 证据匹配", "④ 问题分量", "8/16", "本项 0–4 分判定标准"))
+
+
 def test_standards_figures_references_and_limits_agree_across_formats():
     profiles = references.read_profiles()
     accepted = next(p for p in profiles if p["id"] == "accepted")
@@ -120,7 +151,8 @@ def test_standards_figures_references_and_limits_agree_across_formats():
     assert sum(tag == "figcaption" for tag, _ in tags) == 2
     assert highlighted_bar_labels(h) == [["引言四项（本报告）"], ["引言单项评分", "正文风险判断"]]
     assert h.count('class="chance-line"') == 4 and h.count("50% 随机") == 1
-    assert h.count("<strong>") == 5 and re.search(r"\n- \*\*[^\n*]+[：。]\*\*", m) is None
+    assert h.split("<h3>四、已知边界与使用注意</h3>")[1].count("<strong>") == 3
+    assert re.search(r"\*\*[^*\n]+[：。]\*\*", m) is None
     assert "<th scope=\"col\">模型</th>" not in h and "| 模型 |" not in m
     assert all(word not in m for word in ("点图", "图中", "每张卡片"))
 
@@ -131,8 +163,9 @@ def test_standards_figures_references_and_limits_agree_across_formats():
     for output in (h, m):
         assert all(word in output for word in (
             "四种评分方法把录用稿排在前面的比例", "所引原句能支撑判断的比例",
-            "引言四项（本报告）", "正文风险加总（旧版）", "合并两批历史盲测样本",
+            "引言四项（本报告）", "正文风险加总（旧版）", "两批历史盲测合并样本",
             "111 篇", "420 对", "72.3%", "71.2%", "66.9%", "65.4%", "67.1%", "50%",
+            "顶会录用稿的均值为 7.86 分，高于拒稿的 6.78 分", "CCF-A 8.24 → CCF-B 7.71 → CCF-C 7.19 → 目录外 6.16",
             "90.6%", "174/192", "89.0%", "170/191", "12.5%", "6/48", "约一成",
             "每档送评 30 篇", "gpt-6.2-astra", "ICLR 2026", f"{iclr[1]} 篇", iclr[2], "Oral", "Poster",
             f"{accepted['total_mean']:.2f}/16", f"{accepted['total_quantiles']['90']:g}/16",
@@ -151,6 +184,8 @@ def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_p
     evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
     outcomes = evidence["outcomes"]
     outcomes["series"][0][1] = 74.8
+    outcomes["series"][1][1] = 77.4
+    outcomes["series"][3][1] = 78.6
     outcomes["series"].reverse()
     outcomes["note"] = outcomes["note"].replace("111", "123").replace("420", "456").replace("67.1", "63.7")
     evidence["quote_support"] = {
@@ -167,7 +202,48 @@ def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_p
         for expected in ("123 篇", "456 对", "63.7%", "自定义 &lt;图题&gt;", "新方法 &lt;x&gt;", "53.2%", "自定义 &lt;说明&gt;"):
             assert expected in out
         visible = out if md else " ".join(Elements(out).text)
-        assert visible.count("74.8%") == 2 and "72.3%" not in visible
+        assert "仅凭引言四项就排对 74.8%" in visible and "录用与拒稿配对中排对 74.8%" in visible
+        assert "直接读全文排对 77.4%" in visible and "正文风险加总法排对 78.6%" in visible
+        assert all(stale not in visible for stale in ("72.3%", "65.4%", "均低于引言四项", "约一成"))
+
+
+def test_methodology_describes_only_observed_reference_gradients():
+    profiles = references.read_profiles()
+    groups = {p["id"]: p for p in profiles}
+    accepted, rejected = groups["accepted"], groups["rejected"]
+    ccf_a, ccf_b = groups["A"], groups["B"]
+    ccf_a["id"], ccf_b["id"] = ccf_b["id"], ccf_a["id"]
+    ccf_a["label"], ccf_b["label"] = ccf_b["label"], ccf_a["label"]
+    rejected["model"] = "另一位读者"
+    for md in (False, True):
+        out = standards(profiles[::-1], accepted, md=md)
+        assert "顶会录用稿和拒稿的均值分别为 7.86 分和 6.78 分" in out
+        assert "CCF-A 7.71 → CCF-B 8.24" in out and "均值逐档降低" not in out
+    ccf_a["model"] = "另一位读者"
+    out = standards(profiles, accepted, md=True)
+    assert "发表场所各档使用的模型不同" in out and "均值逐档降低" not in out
+
+
+def test_methodology_keeps_custom_outcome_note_and_reads_quote_rates(tmp_path, monkeypatch):
+    from publication_review import render
+
+    evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
+    evidence["outcomes"] = {
+        "title": "排对 <比较>", "series": [["方法 <甲>", 59.0], ["方法乙", 62.0]], "note": "留出 <样本> | 附注",
+    }
+    quote = evidence["quote_support"]
+    quote["series"] = [["直接读引言（黑盒）", 20], ["正文核查引用", 50], ["引言分项原句", 75]]
+    quote["note"] = "另一次独立抽查"
+    (tmp_path / "validation.json").write_text(json.dumps(evidence))
+    monkeypatch.setattr(render, "STANDARD", tmp_path)
+    profiles = references.read_profiles()
+    accepted = next(p for p in profiles if p["id"] == "accepted")
+    h, m = (standards(profiles, accepted, md=md) for md in (False, True))
+    assert highlighted_bar_labels(h) == [["方法 &lt;甲&gt;"], ["正文风险判断", "引言单项评分"]]
+    for out in (h, m):
+        assert "留出 &lt;样本&gt;" in out and "排对 &lt;比较&gt;" in out and "另一次独立抽查" in out
+        assert "75.0% 的引言单项评分和 50.0% 的正文风险判断" in out and "直接读引言给总分的一组为 20.0%" in out
+        assert all(old not in out for old in ("72.3%", "67.1%", "111 篇", "90.6%", "174/192", "约一成"))
 
 
 @pytest.mark.parametrize(
@@ -193,6 +269,10 @@ def test_report_details_summary_and_priority(key, high):
     ) == levels.count("high")
     assert sum(a.get("aria-current") == "true" for _, a in tags) == 4
     assert len([a for tag, a in tags if tag == "dialog"]) == 1
+    openers = [a for tag, a in tags if tag == "button" and "data-standards" in a]
+    assert [a.get("data-standards-target") for a in openers] == [None, "why-body-unscored"]
+    assert all(a["aria-controls"] == "standards" for a in openers)
+    assert any(tag == "h4" and a.get("id") == "why-body-unscored" and a.get("tabindex") == "-1" for tag, a in tags)
     assert all(
         "src" not in a and ("href" not in a or a["href"].startswith("#"))
         for tag, a in tags

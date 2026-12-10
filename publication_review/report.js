@@ -69,6 +69,13 @@
       modal.showModal();
       modal.scrollTop = 0;
       document.documentElement.classList.add("modal-open");
+      const targetId = button.dataset.standardsTarget;
+      const target = targetId && document.getElementById(targetId);
+      if (target && modal.contains(target)) {
+        target.focus({preventScroll: true});
+        const header = modal.querySelector(".modal-head");
+        modal.scrollTop = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+      }
     });
   }
   modal.querySelector("[data-close]").addEventListener("click", () => modal.close());
