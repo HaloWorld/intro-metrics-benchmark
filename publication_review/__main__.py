@@ -11,55 +11,26 @@ from . import review, save
 
 def main(argv=None):
     p = argparse.ArgumentParser(
-        prog="publication-review", description="单篇论文投稿前诊断"
+        prog="publication-review",
+        description="单篇论文投稿前诊断，默认评引言并检查正文。",
+        allow_abbrev=False,
     )
     p.add_argument(
         "manuscript",
-        nargs="?",
-        help="本地 PDF、LaTeX 主文件 (.tex)、Markdown、TXT、JSON，或论文链接、arXiv/OpenReview ID",
+        help="稿件路径、论文链接、arXiv/OpenReview ID 或引言文字",
     )
-    p.add_argument("--input", dest="input_option", help=argparse.SUPPRESS)
+    p.add_argument("--intro-only", action="store_true", help="只评引言，跳过正文检查")
     p.add_argument(
-        "--mode",
-        choices=("intro", "full"),
-        default="intro",
-        help="只评引言（默认），或同时检查正文",
-    )
-    p.add_argument(
-        "--anonymity",
-        choices=("author", "strict"),
-        default="author",
-        help="作者自查（默认），或严格双盲拦截",
-    )
-    p.add_argument(
-        "--transport",
-        choices=("sync", "batch"),
-        default="sync",
-        help="同步请求（默认），或低成本 Batch",
-    )
-    p.add_argument(
+        "-o",
         "--out",
         type=Path,
         default=Path("publication-review-report"),
-        help="报告输出目录",
-    )
-    p.add_argument("--cache", type=Path, help="覆盖用户缓存目录")
-    p.add_argument(
-        "--offline", action="store_true", help="只读本地稿件或已缓存的下载与回执"
+        help="报告输出目录（默认 %(default)s）",
     )
     p.add_argument("--version", action="version", version="%(prog)s 1.0.1")
     args = p.parse_args(argv)
-    if bool(args.manuscript) == bool(args.input_option):
-        p.error("请提供一篇稿件")
     try:
-        result = review(
-            args.manuscript or args.input_option,
-            mode=args.mode,
-            anonymity=args.anonymity,
-            transport=args.transport,
-            cache=args.cache,
-            offline=args.offline,
-        )
+        result = review(args.manuscript, mode="intro" if args.intro_only else "full")
         save(result, args.out)
     except (ValueError, OSError, ValidationError) as exc:
         print(
