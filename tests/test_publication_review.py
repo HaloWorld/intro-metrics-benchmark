@@ -174,19 +174,175 @@ def test_cli_with_only_an_introduction(tmp_path, monkeypatch, capsys):
 
         assert main(["intro.txt", "--intro-only"]) == 0
         output = capsys.readouterr()
-        assert output.out.strip() == str(out / "report.html") and not output.err
+        assert output.out.strip() == str(out / "report.html")
+        assert output.err.splitlines() == ["读取稿件", "检查并编号原文", "评估引言", "写入报告"]
+        assert "\r" not in output.err and "\x1b" not in output.err
         assert (out / "report.html").is_file()
         intro = json.loads((out / "report.json").read_bytes())
         assert intro["mode"] == "intro" and intro["body"]["status"] == "not_requested"
 
         Path("excerpt.md").write_text("# Introduction\n" + INTRO_TEXT)
-        assert main(["excerpt.md"]) == 1
+        assert main(["excerpt.md", "--quiet"]) == 1
         partial = json.loads((out / "report.json").read_bytes())
         assert partial["mode"] == "full" and partial["intro"]["status"] == "ready"
         assert partial["body"]["status"] == "withheld"
         assert (
             capsys.readouterr().err.strip() == f"body 缺测。{partial['body']['reason']}"
         )
+
+
+def test_terminal_progress_keeps_colored_history_when_interrupted(monkeypatch):
+    from io import StringIO
+    from threading import Event
+
+    from publication_review.progress import cli_progress
+
+    monkeypatch.setenv("TERM", "xterm-256color")
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    redrawn = Event()
+
+    class Terminal(StringIO):
+        def isatty(self):
+            return True
+
+        def write(self, value):
+            if "核查正文" in value and "核查正文" in self.getvalue():
+                redrawn.set()
+            return super().write(value)
+
+    stream = Terminal()
+    with pytest.raises(KeyboardInterrupt):
+        with cli_progress(stream) as progress:
+            progress.start("读取稿件")
+            progress.start("核查正文")
+            assert redrawn.wait(2)
+            raise KeyboardInterrupt
+    history = [row.split("\r\033[2K")[-1] for row in stream.getvalue().split("\n") if row]
+    assert len(history) == 2 and "\033[32m✓ 完成\033[0m  读取稿件" in history[0]
+    assert "\033[33m! 中断\033[0m  核查正文" in history[1]
+    frames = [s for s in stream.getvalue().split("\r\033[2K") if "进行中" in s and "核查正文" in s]
+    assert len(frames) >= 2 and frames[0] != frames[1] and "\033[36m" in frames[0]
+
+
+def test_terminal_progress_reports_withheld_and_write_errors(tmp_path, monkeypatch):
+    import sys
+    from io import StringIO
+
+    class Terminal(StringIO):
+        def isatty(self):
+            return True
+
+    stream = Terminal()
+    monkeypatch.setattr(sys, "stderr", stream)
+    monkeypatch.setenv("TERM", "xterm-256color")
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    doc = tmp_path / "intro.txt"
+    doc.write_text(INTRO_TEXT)
+    reply = answers()["v1"]
+    reply["unusable"] = True
+    with patch("publication_review.reader.Reader.read", return_value=reply):
+        assert main([str(doc), "--intro-only", "-o", str(tmp_path / "out")]) == 1
+    history = [row.split("\r\033[2K")[-1] for row in stream.getvalue().split("\n")]
+    assert any("\033[33m! 缺测\033[0m  评估引言" in row for row in history)
+    assert any("\033[32m✓ 完成\033[0m  写入报告" in row for row in history)
+    assert not any("✓ 完成\033[0m  评估引言" in row for row in history)
+    stream.seek(0)
+    stream.truncate()
+    with patch("publication_review.reader.Reader.read", return_value=answers()["v1"]):
+        assert main([str(doc), "--intro-only", "-o", str(doc)]) == 2
+    assert "\033[31m× 失败\033[0m  写入报告" in stream.getvalue()
+
+    monkeypatch.setenv("NO_COLOR", "1")
+    stream.seek(0)
+    stream.truncate()
+    with patch("publication_review.reader.Reader.read", return_value=answers()["v1"]):
+        assert main([str(doc), "--intro-only", "-o", str(tmp_path / "out")]) == 0
+    plain = stream.getvalue()
+    assert "✓ 完成  写入报告" in plain and "进行中" in plain
+    assert "\033[36m" not in plain and "\033[32m" not in plain
+
+
+def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path):
+    from publication_review.model import sha
+    from publication_review.reader import Reader
+
+    first = " ".join(f"Term{i}" for i in range(42))
+    sentence = first + "\n  D."
+    paper = dict(PAPER, introduction=INTRO_TEXT + " " + sentence + " Both bounds use D.")
+    source = prepare(paper, "full")
+    assert source.original_excerpts["I0003"] == first
+    assert source.original_excerpts["I0004"] == "D."
+    assert source.intro["I0003"] == sentence and "I0004" not in source.intro
+    assert source.intro["I0005"] == "Both bounds use D."
+
+    replies, requests = answers(), []
+    replies["v1"]["judgments"]["advance"]["excerpt_ids"] = [3]
+    with patch(
+        "publication_review.reader.batch.run", side_effect=fake_transport(replies, requests)
+    ):
+        fresh = review(paper, mode="full", transport="batch", cache=tmp_path / "fresh")
+    assert fresh["intro"]["total"] == 8 and fresh["body"]["status"] == "ready"
+    assert [p["introduction"] for _, p in requests] == [source.intro] * 3
+    quote = fresh["intro"]["items"]["advance"]["citations"][0]
+    assert (quote["quote"], quote["start"], quote["end"], quote["source_sha256"]) == (
+        sentence, 0, len(sentence), sha(sentence)
+    )
+
+    replies["v1"]["judgments"]["advance"]["excerpt_ids"] = [3, 4]
+    replies["v1"]["judgments"]["support"]["excerpt_ids"] = [5, 4, 3]
+    replies["v1"]["support_roles"] = {"scope": [3, 2], "results": [1]}
+    claim = replies["claims"]["claims"][0]
+    claim.update(block="I0003", quote="Term40 Term41")
+    legacy = tmp_path / "legacy"
+    reader = Reader(legacy, "batch")
+    old_payload = {"introduction": source.original_excerpts}
+    with patch(
+        "publication_review.reader.batch.run", side_effect=fake_transport(replies, [])
+    ):
+        reader.read("v1", old_payload)
+        reader.read("claims", old_payload)
+        reader.read("risks", {
+            **old_payload, "claims": [claim], "body": requests[-1][1]["body"],
+        })
+    cached = review(paper, mode="full", cache=legacy, offline=True)
+    assert cached["intro"]["total"] == fresh["intro"]["total"]
+    assert cached["intro"]["items"]["advance"]["citations"] == [quote]
+    assert [c["quote"] for c in cached["intro"]["items"]["support"]["citations"]] == [
+        "Both bounds use D.", sentence
+    ]
+    assert cached["body"]["status"] == "ready"
+    target = cached["body"]["targets"][0]["citation"]
+    assert target["source_sha256"] == quote["source_sha256"]
+    assert sentence[target["start"]:target["end"]] == claim["quote"]
+    assert cached["quality"]["citations"]["failed"] == 0
+    assert cached["quality"]["billing"]["new_usd"] == "0"
+    assert [r["origin"] for r in cached["quality"]["billing"]["receipts"]] == ["cache"] * 3
+
+
+@pytest.mark.parametrize("case", ["tail_only", "repeated_sentence", "invalid_role"])
+def test_ambiguous_or_invalid_old_evidence_stays_withheld(tmp_path, case):
+    from publication_review.reader import Reader
+
+    sentence = " ".join(f"Term{i}" for i in range(42)) + " D."
+    other = sentence if case == "repeated_sentence" else "Both bounds use D."
+    paper = {"introduction": sentence + " " + other}
+    source = prepare(paper, "intro")
+    replies = answers()
+    for judgment in replies["v1"]["judgments"].values():
+        judgment["excerpt_ids"] = [2] if case == "tail_only" else [1, 2]
+    if case == "invalid_role":
+        replies["v1"]["support_roles"]["results"] = [3]
+    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+        Reader(tmp_path, "batch").read("v1", {"introduction": source.original_excerpts})
+    result = review(paper, cache=tmp_path, offline=True)
+    assert result["intro"]["status"] == "withheld" and result["intro"]["total"] is None
+    expected = {
+        "tail_only": "没有选中同一句的前半段 I0001",
+        "repeated_sentence": "相同原文还见于 I0003",
+        "invalid_role": "位置无效",
+    }
+    assert expected[case] in result["intro"]["reason"]
 
 
 def test_latex_full_report_matches_structured_input(tmp_path):
@@ -244,20 +400,129 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
     assert got["intro"]["total"] is None and got["body"]["status"] == "ready"
 
 
-def duplicate_citation_case():
+def duplicate_citation_case(*, within_block=False):
     paper, replies = deepcopy(PAPER), answers()
     repeated = "during the listening session"
     paper["body"][0]["text"] += f" The assessor stayed silent {repeated}."
     paper["body"][1]["text"] += f" Only one environment was available {repeated}."
+    if within_block:
+        paper["body"][0]["text"] += f" The microphone was calibrated {repeated}."
+        paper["body"][1]["text"] += f" The room stayed quiet {repeated}."
     finding = replies["risks"]["items"]["robustness"][0]
     finding["references"].append({"block": "B0002", "quote": repeated})
     return paper, replies
 
 
+def test_unique_local_occurrence_is_extended_on_first_read_and_replay(tmp_path):
+    from publication_review.model import sha
+
+    paper, replies = duplicate_citation_case()
+    raw = replies["risks"]["items"]["robustness"][0]["references"][-1]
+    paper["body"].append({"section": "Results", "text": "Nothing else changed " + raw["quote"] + "."})
+    requests, stages = [], []
+    with patch(
+        "publication_review.reader.batch.run", side_effect=fake_transport(replies, requests)
+    ):
+        fresh = review(paper, mode="full", cache=tmp_path, transport="batch", progress=stages.append)
+    assert [s for s, _ in requests] == ["v1", "claims", "risks"]
+    assert fresh["body"]["status"] == "ready" and fresh["quality"]["citations"]["failed"] == 0
+    assert "已用同段原文补全 1 处短引" in stages
+    cite = fresh["body"]["items"]["robustness"][0]["citations"][-1]
+    blocks = prepare(paper, "full").body
+    text = blocks[raw["block"]]
+    assert cite["block"] == raw["block"] and cite["source_sha256"] == sha(text)
+    assert text[cite["start"]:cite["end"]] == cite["quote"] == "Only one environment was available during the listening session."
+    assert sum(cite["quote"] in b for b in blocks.values()) == 1
+    notes = " ".join(fresh["quality"]["body"]["notes"])
+    assert all(word in notes for word in (raw["quote"], "B0001", "B0002", "B0004"))
+
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        cached = review(paper, mode="full", cache=tmp_path, offline=True)
+    assert cached["intro"] == fresh["intro"] and cached["body"] == fresh["body"]
+    assert cached["quality"]["billing"]["new_usd"] == "0"
+    assert len(list((tmp_path / "answers").glob("*/receipt.json"))) == 3
+
+
+def test_body_diagnostics_list_all_bad_references_in_cli_and_reports(tmp_path, monkeypatch, capsys):
+    paper, replies = duplicate_citation_case(within_block=True)
+    refs = replies["risks"]["items"]
+    refs["robustness"][0]["references"].append({"block": "B0002", "quote": "A matched budget"})
+    refs["rigor"][0]["references"] = [{"block": "B9999", "quote": "missing block"}]
+    refs["promise_match"][0]["references"] = [{"block": "B0003", "quote": "a <V3> claim never written"}]
+    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+        r = review(paper, mode="full", cache=tmp_path, transport="batch")
+    issues = r["quality"]["citations"]["issues"]
+    assert len(issues) == r["quality"]["citations"]["failed"] == 4
+    assert "B0002" in issues[0] and "至少出现两次" in issues[0] and "字符起点" in issues[0]
+    assert all(s in issues[1] for s in ("B0002", "A matched budget", "找不到逐字匹配", "B0001"))
+    assert "B9999" in issues[2] and "编号不存在" in issues[2]
+    assert "a <V3> claim never written" in issues[3] and "找不到逐字匹配" in issues[3]
+    assert all(issue in r["body"]["reason"] for issue in issues)
+    assert "重跑原命令" not in r["body"]["reason"]
+    assert r["intro"]["total"] == 8
+
+    doc = tmp_path / "paper.json"
+    doc.write_text(json.dumps(paper))
+    out = tmp_path / "report"
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path))
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        assert main([str(doc), "-q", "-o", str(out)]) == 1
+    printed = capsys.readouterr()
+    assert printed.out.strip() == str(out / "report.html")
+    assert all(issue in printed.err for issue in issues)
+    for name in ("report.html", "report.md"):
+        page = (out / name).read_text()
+        assert all(s in page for s in ("4 处引文", "B9999", "a &lt;V3&gt; claim never written"))
+
+
+def test_source_context_keeps_unique_anchor_and_stops_at_redactions():
+    blocks = {"B0001": "First trial. Repeat.", "B0002": "Other trial. Repeat."}
+    cite = Evidence().locate(blocks, "B0001", "Repeat", expand=True)
+    assert cite["quote"] in blocks["B0001"] and cite["quote"] not in blocks["B0002"]
+    assert "Repeat" in cite["quote"]
+    with pytest.raises(EvidenceError, match="B0002"):
+        Evidence().locate({"B0001": "[redacted] Repeat.", "B0002": "Other. Repeat."},
+                          "B0001", "Repeat", expand=True)
+    with pytest.raises(EvidenceError, match="至少出现两次"):
+        Evidence().locate({"B0001": "aaaa"}, "B0001", "aaa", expand=True)
+    with pytest.raises(EvidenceError, match="脱敏替换符"):
+        Evidence().locate({"B0001": "See [URL]."}, "B0001", "URL", expand=True)
+
+
+def test_old_mixed_reselection_receipt_can_complete_offline(tmp_path):
+    from publication_review.citations import quote_choices
+    from publication_review.reader import Reader
+
+    paper, replies = duplicate_citation_case()
+    repeated = "during the listening session"
+    paper["body"][0]["text"] += f" The lights stayed on {repeated}."
+    findings = replies["risks"]["items"]
+    findings["rigor"][0]["references"][0]["quote"] = repeated
+    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+        first = review(paper, mode="full", cache=tmp_path, transport="batch")
+    assert first["quality"]["citations"]["failed"] == 1
+
+    blocks = prepare(paper, "full").body
+    old_tasks = [
+        {"id": f"R{i}", "block": block, "finding": findings[axis][0]["question"],
+         "choices": quote_choices(blocks, block, repeated), "original_quote": repeated}
+        for i, (axis, block) in enumerate([("robustness", "B0002"), ("rigor", "B0001")], 1)
+    ]
+    with patch("publication_review.reader.batch.run", side_effect=fake_transport(
+        {"risk_citations": {"R1": 0, "R2": 1}}, []
+    )):
+        Reader(tmp_path, "batch").read("risk_citations", {"references": old_tasks})
+    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+        cached = review(paper, mode="full", cache=tmp_path, offline=True)
+    assert cached["body"]["status"] == "ready" and cached["quality"]["citations"]["failed"] == 0
+    assert cached["quality"]["billing"]["new_usd"] == "0"
+    assert cached["body"]["items"]["rigor"][0]["citations"][0]["quote"] == old_tasks[1]["choices"][0]
+
+
 def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
     tmp_path, monkeypatch
 ):
-    paper, replies = duplicate_citation_case()
+    paper, replies = duplicate_citation_case(within_block=True)
     requests = []
     with patch(
         "publication_review.reader.batch.run",
@@ -339,7 +604,7 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
 
 
 def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path):
-    paper, replies = duplicate_citation_case()
+    paper, replies = duplicate_citation_case(within_block=True)
     replies["risks"]["items"]["rigor"][0]["references"][0]["quote"] = (
         "during the listening session"
     )

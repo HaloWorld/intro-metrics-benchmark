@@ -35,6 +35,8 @@ ORIGIN = {
 def public_reason(reason):
     if reason.startswith(("OpenAI ", "Batch ")):
         return "读稿服务未完成这次请求，详情见技术审计。"
+    if "引文“" in reason:
+        return reason
     return (
         reason.replace("编号 V1 原量表", "引言评分标准")
         .replace("编号 V1", "引言")
@@ -47,6 +49,13 @@ def public_reason(reason):
 def md_safe(s):
     s = html.escape(s, quote=False)
     return re.sub(r"([\\\[\]()*_~\x60#!|])", r"\\\1", s).replace("\n", " ")
+
+
+def formatted_reason(reason, *, md=False):
+    lines = public_reason(reason).splitlines()
+    if md:
+        return "  \n".join(md_safe(line) for line in lines)
+    return "<br>".join(esc(line) for line in lines)
 
 
 ASSETS = Path(__file__).parent
@@ -360,7 +369,7 @@ def overview(report, profiles, accepted, records, priorities):
             dot_plot(intro["items"], profiles),
         ])
     else:
-        out.append(f'<h2>引言评分暂缺</h2><p class="no-data">{esc(public_reason(intro["reason"]))}</p>')
+        out.append(f'<h2>引言评分暂缺</h2><p class="no-data">{formatted_reason(intro["reason"])}</p>')
     out.append('</div><div class="hero-summary">')
     if intro["status"] == "ready":
         out.append(f'<h2>核心主张</h2><blockquote class="claim">{esc(intro["claim"])}</blockquote>')
@@ -451,7 +460,7 @@ def body_section(body, records):
         open_standards("为什么正文风险不扣总分？", "quiet", target="why-body-unscored"), "</div>",
     ]
     if body["status"] != "ready":
-        return "".join(out) + f'<p class="no-data">{esc(public_reason(body["reason"]))}</p></section>'
+        return "".join(out) + f'<p class="no-data">{formatted_reason(body["reason"])}</p></section>'
     targets = body["targets"]
     out.append(f'<details class="targets"><summary>本次正文核查对照的 {len(targets)} 条引言承诺</summary><ol>')
     for i, t in enumerate(targets, 1):
@@ -871,7 +880,7 @@ def md_citations(citations):
 def md_intro(intro, accepted):
     out = ["## 引言四项改稿建议"]
     if intro["status"] != "ready":
-        return [*out, "引言分暂缺。" + md_safe(public_reason(intro["reason"]))]
+        return [*out, "引言分暂缺。" + formatted_reason(intro["reason"], md=True)]
     margins = intro_margins(intro, accepted)
     weakest = min(margins, key=margins.get)
     cells = rubric_cells()
@@ -901,7 +910,7 @@ def md_body(body, records):
         return []
     out = ["## 正文风险自查清单"]
     if body["status"] != "ready":
-        return [*out, md_safe(public_reason(body["reason"]))]
+        return [*out, formatted_reason(body["reason"], md=True)]
     targets = body["targets"]
     out.append(f"<details><summary>本次正文核查对照的 {len(targets)} 条引言承诺</summary>")
     for i, target in enumerate(targets, 1):

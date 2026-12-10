@@ -77,24 +77,46 @@ DEFERRED_PROOF = re.compile(
 )
 
 
-def excerpts(text):
-    """Return character slices. Break very long sentences into 42-word pieces."""
+def excerpt_groups(text):
+    """Keep track of which 42-word pieces came from the same sentence."""
     boundaries = [
         m.end() for m in re.finditer(r'(?<=[.!?])\s+(?=[A-Z0-9“"(\[])|\n\s*\n', text)
     ]
-    spans = []
     start = 0
     for end in [*boundaries, len(text)]:
         words = list(re.finditer(r"\S+", text[start:end]))
-        for n in range(0, len(words), 42):
-            spans.append(
+        if words:
+            yield [
                 (
                     start + words[n].start(),
                     start + words[min(n + 41, len(words) - 1)].end(),
                 )
-            )
+                for n in range(0, len(words), 42)
+            ]
         start = end
-    return spans
+
+
+def excerpts(text):
+    return [span for group in excerpt_groups(text) for span in group]
+
+
+def numbered_intro(text):
+    """Join ambiguous sentence tails while preserving old excerpt IDs for replay."""
+    excerpts_by_id, blocks, tails = {}, {}, {}
+    for group in excerpt_groups(text):
+        for start, end in group:
+            key = f"I{len(excerpts_by_id) + 1:04d}"
+            excerpts_by_id[key] = blocks[key] = text[start:end]
+        if len(group) > 1:
+            start, end = group[-1]
+            tail = text[start:end]
+            if text.find(tail) != start or text.find(tail, start + 1) >= 0:
+                # Restore the cut in the original sentence, including its whitespace.
+                parent = f"I{len(excerpts_by_id) - 1:04d}"
+                tails[key] = parent
+                blocks[parent] = text[group[-2][0] : end]
+                del blocks[key]
+    return blocks, excerpts_by_id, tails
 
 
 PRIVATE = re.compile(
@@ -343,7 +365,9 @@ class Source:
     ident: str
     paper_type: str
     intro: dict
-    targets: dict
+    original_excerpts: dict
+    joined_tails: dict
+    intro_text: str
     body: dict
     sections: dict
     intro_check: dict
@@ -402,7 +426,7 @@ def prepare(paper, mode, anonymity="author"):
         ic["anonymity"] = "blocked"
         ic["notes"].extend(limitations_front)
     intro = mask(intro)
-    ib = {f"I{i:04d}": intro[a:b] for i, (a, b) in enumerate(excerpts(intro), 1)}
+    ib, original_excerpts, joined_tails = numbered_intro(intro)
     body = {}
     sections = {}
     bc = off()
@@ -473,4 +497,15 @@ def prepare(paper, mode, anonymity="author"):
         )
     # A body revision changes its reader request fingerprint, while the same
     # anonymous introduction remains joinable across the two product modes.
-    return Source(sha(canonical(ib))[:24], typ, ib, ib, body, sections, ic, bc)
+    return Source(
+        ident=sha(canonical(original_excerpts))[:24],
+        paper_type=typ,
+        intro=ib,
+        original_excerpts=original_excerpts,
+        joined_tails=joined_tails,
+        intro_text=intro,
+        body=body,
+        sections=sections,
+        intro_check=ic,
+        body_check=bc,
+    )

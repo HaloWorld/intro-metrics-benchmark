@@ -208,6 +208,10 @@ class Reader:
         self.offline = offline
         self.receipts = []
 
+    def has_cached(self, stage, payload):
+        key = request_for(stage, payload)["custom_id"]
+        return (self.cache / "answers" / key / "receipt.json").is_file()
+
     def submit(self, stage, req):
         key = req["custom_id"]
         failed = {"fingerprint": key, "route": self.transport.title()}
