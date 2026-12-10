@@ -152,6 +152,11 @@ class Evidence:
         self.errors = []
         self.context_notes = []
 
+    def extend(self, other):
+        self.text_count += other.text_count
+        self.errors.extend(other.errors)
+        self.context_notes.extend(other.context_notes)
+
     def fail(self, message):
         self.errors.append(message)
         raise EvidenceError(message)

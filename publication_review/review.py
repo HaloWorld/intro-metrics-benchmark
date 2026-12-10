@@ -1,5 +1,6 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import rubric
@@ -17,8 +18,8 @@ from .model import (
     quote_preview,
     validate,
 )
-from .reader import Reader, Unavailable, billing
 from .progress import Progress
+from .reader import Reader, Unavailable, billing
 from .source import blocked, prepare
 from .storage import cache_dir
 
@@ -201,65 +202,106 @@ def body_result(source, answer, targets, evidence):
     return {"status": "ready", "reason": "", "targets": targets, "items": items}
 
 
+def assess_intro(source, reader, evidence, progress):
+    try:
+        blocks = introduction_for(source, reader, "v1")
+        intro = intro_result(
+            source, blocks, reader.read("v1", {"introduction": blocks}), evidence
+        )
+    except (Unavailable, EvidenceError) as exc:
+        progress.finish("withheld")
+        return no_intro(str(exc), source.paper_type)
+    progress.finish("done")
+    return intro
+
+
+def read_body(source, reader, evidence, progress):
+    progress.start("提取引言承诺")
+    blocks = introduction_for(source, reader, "claims")
+    claims = reader.read("claims", {"introduction": blocks})
+    targets = targets_result(source, blocks, claims, evidence)
+    payload = {
+        "introduction": blocks,
+        "claims": claims["claims"],
+        "body": [
+            {"block": k, "section": source.sections.get(k, ""), "text": v}
+            for k, v in source.body.items()
+        ],
+    }
+    progress.start("核查正文")
+    answer = reader.read("risks", payload)
+    progress.finish("done")
+    return targets, answer
+
+
 def run_source(source, mode, reader, progress):
-    evidence = Evidence()
-    receipts = reader.receipts
+    evidence, body_evidence = Evidence(), Evidence()
+    body_reader = Reader(reader.cache, reader.transport, reader.offline)
+    body_progress = progress.branch()
     body_notes = list(source.body_check["notes"])
-    if blocked(source.intro_check):
-        intro = no_intro("引言未通过输入检查", source.paper_type)
-    else:
-        try:
+    intro_ok = not blocked(source.intro_check)
+    body_ok = mode == "full" and intro_ok and not blocked(source.body_check)
+    pending_intro = None
+    answer = None
+
+    # The executor starts a thread only for a full synchronous review. Claims
+    # must pass their citation check before the dependent body request is sent.
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="review-intro") as worker:
+        if intro_ok:
             progress.start("评估引言")
-            blocks = introduction_for(source, reader, "v1")
-            intro = intro_result(
-                source, blocks, reader.read("v1", {"introduction": blocks}), evidence
-            )
-        except (Unavailable, EvidenceError) as exc:
-            progress.finish("withheld")
-            intro = no_intro(str(exc), source.paper_type)
+            if body_ok and reader.transport == "sync":
+                pending_intro = worker.submit(
+                    assess_intro, source, reader, evidence, progress
+                )
+            else:
+                intro = assess_intro(source, reader, evidence, progress)
+        else:
+            intro = no_intro("引言未通过输入检查", source.paper_type)
+        if body_ok:
+            try:
+                targets, answer = read_body(
+                    source, body_reader, body_evidence, body_progress
+                )
+            except (Unavailable, EvidenceError) as exc:
+                body_progress.finish("withheld")
+                body = no_body("withheld", str(exc))
+        if pending_intro is not None:
+            intro = pending_intro.result()
+
+    # The report and cached-only citation repair consume receipts in their
+    # logical order, independently of which response arrived first.
+    receipts = reader.receipts + body_reader.receipts
     if mode == "intro":
         body = no_body("not_requested", "本次只评引言")
-    elif blocked(source.intro_check) or blocked(source.body_check):
+    elif not body_ok:
         body = no_body("withheld", "引言或正文未通过输入检查")
-    else:
+    elif answer is not None:
         citation_note = ""
         try:
-            progress.start("提取引言承诺")
-            blocks = introduction_for(source, reader, "claims")
-            claims = reader.read("claims", {"introduction": blocks})
-            targets = targets_result(source, blocks, claims, evidence)
-            payload = {
-                "introduction": blocks,
-                "claims": claims["claims"],
-                "body": [
-                    {"block": k, "section": source.sections.get(k, ""), "text": v}
-                    for k, v in source.body.items()
-                ],
-            }
-            progress.start("核查正文")
-            answer = reader.read("risks", payload)
             cached_review = len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts)
-            old_count = len(receipts)
+            old_count = len(body_reader.receipts)
             answer, citation_note = reselect_body_citations(
-                answer, source.body, reader, progress, allow_request=cached_review
+                answer, source.body, body_reader, body_progress, allow_request=cached_review
             )
             if citation_note:
                 body_notes.append(citation_note)
-            if len(receipts) > old_count:
+            if len(body_reader.receipts) > old_count:
                 body_notes.append(
-                    f"沿用原正文请求 {receipts[-2]['request_sha256']} 的评审发现。"
+                    f"沿用原正文请求 {receipts[-1]['request_sha256']} 的评审发现。"
                     "本次正文计费回执对应引文重选。"
                 )
                 # Only a fully cached review can make the extra selection request.
-                receipts = [*receipts[:2], receipts[-1]]
-            progress.start("核验正文引文")
-            body = body_result(source, answer, targets, evidence)
+                receipts[-1] = body_reader.receipts[-1]
+            body_progress.start("核验正文引文")
+            body = body_result(source, answer, targets, body_evidence)
+            body_progress.finish("done")
         except (Unavailable, EvidenceError) as exc:
-            progress.finish("withheld")
+            body_progress.finish("withheld")
             reason = str(exc)
             if isinstance(exc, EvidenceError) and citation_note:
                 reason += "\n" + citation_note
             body = no_body("withheld", reason)
+    evidence.extend(body_evidence)
     if evidence.context_notes:
         body_notes.extend(dict.fromkeys(evidence.context_notes))
         progress.note(f"已用同段原文补全 {len(evidence.context_notes)} 处短引")

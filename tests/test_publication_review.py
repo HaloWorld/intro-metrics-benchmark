@@ -263,6 +263,33 @@ def test_terminal_progress_reports_withheld_and_write_errors(tmp_path, monkeypat
     assert "\033[36m" not in plain and "\033[32m" not in plain
 
 
+def test_terminal_tracks_both_parallel_stages(monkeypatch):
+    import re
+    from io import StringIO
+
+    from publication_review.progress import cli_progress
+
+    class Terminal(StringIO):
+        def isatty(self):
+            return True
+
+    monkeypatch.setenv("TERM", "xterm")
+    monkeypatch.setenv("NO_COLOR", "1")
+    terminal = Terminal()
+    with cli_progress(terminal) as score:
+        body = score.branch()
+        score.start("评估引言")
+        body.start("提取引言承诺")
+        assert re.search(r"进行中  评估引言[^\n]+\n. 进行中  提取引言承诺", terminal.getvalue())
+        body.start("核查正文")
+        score.finish("withheld")
+        body.finish("done")
+    output = terminal.getvalue()
+    for line in ("✓ 完成  提取引言承诺", "! 缺测  评估引言", "✓ 完成  核查正文"):
+        assert output.count(line) == 1
+    assert "✓ 完成  评估引言" not in output
+
+
 def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path):
     from publication_review.model import sha
     from publication_review.reader import Reader
@@ -1024,8 +1051,11 @@ def test_resumable_transport_uses_one_batch_and_keeps_billed_usage(tmp_path):
 
 
 def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
+    from threading import Event
+
     requests = []
     replies = answers()
+    intro_started, risks_started = Event(), Event()
     manuscript = dict(
         PAPER,
         front="Avery Example, Example University",
@@ -1046,6 +1076,16 @@ def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
             for word in ("Avery", "University", "bibliography", "Acknowledgements")
         )
         requests.append(stage)
+        if stage == "v1":
+            intro_started.set()
+            # Both the claim extraction and the subsequent body request must
+            # be able to run while the independent intro response is pending.
+            assert risks_started.wait(5)
+        elif stage == "claims":
+            assert intro_started.wait(5)
+        elif stage == "risks":
+            assert json.loads(body["input"][1]["content"])["claims"] == replies["claims"]["claims"]
+            risks_started.set()
         return {
             "id": "resp_test",
             "model": body["model"],
@@ -1068,12 +1108,16 @@ def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
 
     monkeypatch.setattr("publication_review.batch.request", http)
     r = review(manuscript, mode="full", cache=tmp_path)
-    assert requests == ["v1", "claims", "risks"]
+    assert sorted(requests) == ["claims", "risks", "v1"]
+    assert requests.index("claims") < requests.index("risks")
     assert r["intro"]["total"] == 8 and r["body"]["status"] == "ready"
     billing = r["quality"]["billing"]
+    assert [row["stage"] for row in billing["receipts"]] == ["v1", "claims", "risks"]
     assert billing["new_usd"] == "0.0008715"
     assert {row["origin"] for row in billing["receipts"]} == {"sync"}
     cached = review(manuscript, mode="full", cache=tmp_path, offline=True)
+    assert cached["intro"] == r["intro"] and cached["body"] == r["body"]
+    assert cached["quality"]["citations"] == r["quality"]["citations"]
     assert cached["quality"]["billing"]["new_usd"] == "0"
     assert {row["transport"] for row in cached["quality"]["billing"]["receipts"]} == {
         "sync"
@@ -1082,6 +1126,24 @@ def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
     assert blocked["quality"]["introduction"]["anonymity"] == "blocked"
     assert not blocked["quality"]["billing"]["receipts"]
     assert len(requests) == 3
+
+
+def test_parallel_failures_keep_both_issues_and_skip_unverified_claims(tmp_path):
+    replies, calls = answers(), []
+    replies["v1"]["judgments"]["advance"]["excerpt_ids"] = [999]
+    replies["claims"]["claims"][0]["quote"] = "absent from the manuscript"
+
+    def sync(req):
+        record = fake_transport(replies, calls)([req], None)[req["custom_id"]]
+        return dict(record, route="Sync")
+
+    with patch("publication_review.reader.sync_request", side_effect=sync):
+        report = review(PAPER, mode="full", cache=tmp_path)
+    assert sorted(stage for stage, _ in calls) == ["claims", "v1"]
+    assert report["intro"]["status"] == report["body"]["status"] == "withheld"
+    first, second = report["quality"]["citations"]["issues"]
+    assert "I0999" in first and "absent from the manuscript" in second
+    assert [r["stage"] for r in report["quality"]["billing"]["receipts"]] == ["v1", "claims"]
 
 
 def test_frozen_reader_requests_and_assets():

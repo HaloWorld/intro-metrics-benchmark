@@ -14,10 +14,15 @@ def _ignore(_message):
 class Progress:
     """Plain callbacks receive stage names and notes. The terminal also records outcomes."""
 
-    def __init__(self, start=None, *, finish=None, note=None):
+    def __init__(self, start=None, *, finish=None, note=None, branch=None):
         self.start = start if start is not None else _ignore
         self.finish = finish if finish is not None else _ignore
         self.note = note if note is not None else self.start
+        self._branch = branch
+
+    def branch(self):
+        """Give concurrent work its own live stage in a terminal."""
+        return self._branch() if self._branch else self
 
 
 @contextmanager
@@ -39,54 +44,78 @@ def cli_progress(stream, quiet=False):
     frames = cycle("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏")
     stop = threading.Event()
     lock = threading.Lock()
-    stage = ""
-    started = 0.0
+    active = {}
 
-    def line(code, label, *, end):
+    def line(code, label, stage):
+        message, started = stage
         status = f"\033[{code}m{label}\033[0m" if use_color else label
         elapsed = time.monotonic() - started
-        print(f"\r\033[2K{status}  {stage}  {elapsed:.1f} 秒", end=end, file=stream, flush=True)
+        return f"{status}  {message}  {elapsed:.1f} 秒"
 
-    def settle(outcome):
-        nonlocal stage
-        if stage:
-            line(*outcomes[outcome], end="\n")
-            stage = ""
+    def clear():
+        if active:
+            # Only the live rows below the completed history are redrawn.
+            stream.write("\r\033[2K" + "\033[1A\r\033[2K" * (len(active) - 1))
 
-    def start(message):
-        nonlocal stage, started
-        with lock:
-            settle("done")
-            stage, started = message, time.monotonic()
-            line("36", next(frames) + " 进行中", end="")
+    def draw():
+        label = next(frames) + " 进行中"
+        stream.write("\n".join(line("36", label, stage) for stage in active.values()))
+        stream.flush()
 
-    def finish(outcome):
-        with lock:
-            settle(outcome)
+    def settle(key, outcome):
+        stage = active.pop(key, None)
+        if stage is not None:
+            print(line(*outcomes[outcome], stage), file=stream)
 
-    def note(message):
-        with lock:
-            settle("done")
-            print(f"  · {message}", file=stream, flush=True)
+    def branch():
+        key = object()
+
+        def start(message):
+            with lock:
+                clear()
+                settle(key, "done")
+                active[key] = (message, time.monotonic())
+                draw()
+
+        def finish(outcome):
+            with lock:
+                if key in active:
+                    clear()
+                    settle(key, outcome)
+                    draw()
+
+        def note(message):
+            with lock:
+                clear()
+                settle(key, "done")
+                print(f"  · {message}", file=stream)
+                draw()
+
+        return Progress(start, finish=finish, note=note, branch=branch)
 
     def animate():
         while not stop.wait(0.12):
             with lock:
-                if stage:
-                    line("36", next(frames) + " 进行中", end="")
+                if active:
+                    clear()
+                    draw()
 
     spinner = threading.Thread(target=animate, daemon=True)
     spinner.start()
+    outcome = "done"
     try:
-        yield Progress(start, finish=finish, note=note)
+        yield branch()
     except KeyboardInterrupt:
-        finish("interrupted")
+        outcome = "interrupted"
         raise
     except BaseException:
-        finish("failed")
+        outcome = "failed"
         raise
-    else:
-        finish("done")
     finally:
         stop.set()
         spinner.join()
+        with lock:
+            clear()
+            for key in list(active):
+                settle(key, outcome)
+            stream.flush()
