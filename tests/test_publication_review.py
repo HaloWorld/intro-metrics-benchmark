@@ -2,6 +2,7 @@
 
 import json
 from copy import deepcopy
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -465,6 +466,78 @@ def test_citation_offsets_uniqueness_and_html_escaping():
     assert "<script>" not in markdown(out)
 
 
+@pytest.mark.parametrize(("text", "quote", "context"), [
+    ("前句。 \n结论有条件！ 后句？", "有条件", "结论有条件！"),
+    ("First. Value 2.25 is exact. Next?", "2.25", "Value 2.25 is exact."),
+    ("Before! Start here. Next line? After.", "here. Next", "Start here. Next line?"),
+    ("Start at block edge? Last sentence", "edge?", "Start at block edge?"),
+    ("Start at block edge? Last sentence", "Last", "Last sentence"),
+])
+def test_evidence_sentence_context(text, quote, context):
+    c = Evidence().locate({"B0001": text}, "B0001", quote)
+    assert c["context"] == context
+    assert context[c["quote_start_in_context"]:c["quote_end_in_context"]] == quote
+    assert text[c["start"]:c["end"]] == quote
+
+
+def test_context_limits_and_visible_part_of_long_quote():
+    for left, quote, right in [
+        ("a" * 600, "hit", "b" * 600), ("", "hit", "z" * 600),
+        ("a" * 600, "hit", ""), ("a" * 300, "<x>" * 160, "b" * 300),
+    ]:
+        text = left + quote + right
+        c = Evidence().locate({"B0001": text}, "B0001", quote)
+        ctx = c["context"]
+        assert len(ctx) == 400 and c["quote"] == quote
+        assert ctx.startswith("…") == bool(left) and ctx.endswith("…") == bool(right)
+        marked = ctx[c["quote_start_in_context"]:c["quote_end_in_context"]]
+        if len(quote) < 400:
+            assert marked == quote
+        else:
+            assert len(marked) == 398 and marked in quote
+    for format_report in (markdown, html_report):
+        r = sample("6a0e7009")
+        r["intro"]["items"]["advance"]["citations"] = [c]
+        text = format_report(r)
+        assert "…<mark>" in text and "</mark>…" in text and "<x>" not in text
+
+
+def test_current_and_archived_report_versions(tmp_path, capsys):
+    with pytest.raises(SystemExit) as result:
+        main(["--version"])
+    assert result.value.code == 0 and capsys.readouterr().out.strip() == "publication-review 1.1.0"
+    new = review({"introduction": ""}, offline=True, cache=tmp_path)
+    assert new["schema_version"] == "1.1.0"
+    assert date.fromisoformat(new["generated_at"]) == date.today()
+    assert new["generated_at"] in html_report(new) and new["generated_at"] in markdown(new)
+    for version in ("1.0.0", "1.0.1"):
+        old = sample("6a0e7009")
+        old["schema_version"] = version
+        old_schema = SCHEMA_PATH.with_name(f"report-{version}.schema.json")
+        Draft202012Validator(json.loads(old_schema.read_bytes())).validate(old)
+        assert validate(old) and "generated_at" not in old
+        assert f"Schema v{version}" in html_report(old) and f"Schema v{version}" in markdown(old)
+
+
+def test_optional_finding_links_and_citation_markup():
+    r = sample("6a0e7009")
+    r["schema_version"] = "1.1.0"
+    finding = r["body"]["items"]["rigor"][0]
+    finding.update(title="短标题 <x>", targets=[1])
+    c = Evidence().locate({"B0001": "Before. Text <b>\n  and end. After."}, "B0001", "<b>\n  and")
+    finding["citations"] = [c]
+    for use_offsets in (True, False):
+        if not use_offsets:
+            del c["quote_start_in_context"], c["quote_end_in_context"]
+        for render in (html_report, markdown):
+            result = render(r)
+            assert "短标题 &lt;x&gt;" in result and "对应承诺 ①" in result
+            assert 'Text <mark>&lt;b&gt; and</mark> end.' in result
+    for bad_date in ("not a date", "2026-02-31"):
+        with pytest.raises(ValidationError):
+            validate(dict(r, generated_at=bad_date))
+
+
 @pytest.mark.parametrize(
     "payload,expect",
     [
@@ -760,6 +833,9 @@ def test_frozen_reader_requests_and_assets():
     assert {
         k: request_for(k, {"test": "frozen-contract"})["custom_id"] for k in expected
     } == expected
+    assert request_for("risk_citations", {"references": [
+        {"id": "R1", "choices": ["a", "b"]}
+    ]})["custom_id"] == "bfb826a74bd88310175be23f89fc3a11af587979be0f503c95cfdcf66345044f"
     manifest = json.loads((STANDARD / "manifest.json").read_bytes())
     for name, expected_hash in manifest["sha256"].items():
         assert sha256((STANDARD / name).read_bytes()).hexdigest() == expected_hash

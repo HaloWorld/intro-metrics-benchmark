@@ -2,13 +2,18 @@
 
 import hashlib
 import json
+import re
 
 from jsonschema import Draft202012Validator
 
 from .rubric import STANDARD
 
 SCHEMA_PATH = STANDARD / "report.schema.json"
-_SCHEMA = Draft202012Validator(json.loads(SCHEMA_PATH.read_bytes()))
+SCHEMA_VERSION = "1.1.0"
+_SCHEMA = Draft202012Validator(
+    json.loads(SCHEMA_PATH.read_bytes()),
+    format_checker=Draft202012Validator.FORMAT_CHECKER,
+)
 INTRO = {
     "advance": "相对最接近前作的推进",
     "mechanism": "机制为何解决限制",
@@ -61,6 +66,39 @@ class EvidenceError(ValueError):
     """An answer did not identify unique evidence in the actual manuscript."""
 
 
+SENTENCE_END = re.compile(r"[。！？.!?](?=\s|$)")
+CONTEXT_LIMIT = 400
+
+
+def citation_context(text, start, end):
+    """Find the surrounding sentence(s) without changing the verified source span."""
+    left, right = 0, len(text)
+    for match in SENTENCE_END.finditer(text):
+        if match.end() <= start:
+            left = match.end()
+        if match.end() >= end:
+            right = match.end()
+            break
+    while left < start and text[left].isspace():
+        left += 1
+    while right > end and text[right - 1].isspace():
+        right -= 1
+
+    prefix = suffix = ""
+    if right - left > CONTEXT_LIMIT:
+        # Center on the hit, shifting to use spare room at either sentence edge.
+        window = max(left, min((start + end - CONTEXT_LIMIT) // 2, right - CONTEXT_LIMIT))
+        stop = window + CONTEXT_LIMIT
+        prefix = "…" if window > left else ""
+        suffix = "…" if stop < right else ""
+        left, right = window + len(prefix), stop - len(suffix)
+    return {
+        "context": prefix + text[left:right] + suffix,
+        "quote_start_in_context": len(prefix) + max(start, left) - left,
+        "quote_end_in_context": len(prefix) + min(end, right) - left,
+    }
+
+
 class Evidence:
     def __init__(self):
         self.text_count = 0
@@ -84,13 +122,15 @@ class Evidence:
         ):
             self.fail(f"{block_id} 的短引未能逐字唯一定位")
         self.text_count += 1
+        end = start + len(quote)
         return {
             "block": block_id,
             "kind": "text",
             "quote": quote,
             "source_sha256": sha(text),
             "start": start,
-            "end": start + len(quote),
+            "end": end,
+            **citation_context(text, start, end),
         }
 
     def result(self):
