@@ -13,20 +13,20 @@ Publication Review 是 `intro-metrics-benchmark` 从论文评测中做出的投�
 
 需要 Python 3.10 或更高版本，以及**有权调用 `gpt-6.2-sol` 的 `OPENAI_API_KEY`**。在运行目录的 `.env` 中填写 `OPENAI_API_KEY=你的密钥`，或设置同名环境变量，环境变量优先。浏览离线样板无需密钥。
 
-本仓库为私有仓库。有访问权限的用户可以下载已发布的 wheel，也可以在源码检出中运行 `python -m pip install .`。以下命令用已登录的 GitHub CLI 安装当前发布版。[V1.0.1 下载页](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.0.1)
+本仓库为私有仓库。下文的命令示例使用当前源码版，请在仓库根目录安装。已发布的 v1.0.1 wheel 使用旧版命令行。[V1.0.1 下载页](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.0.1)
 
 ```sh
-gh release download v1.0.1 --repo HaloWorld/intro-metrics-benchmark --pattern publication_review-1.0.1-py3-none-any.whl
-python -m pip install ./publication_review-1.0.1-py3-none-any.whl
+python -m pip install .
 publication-review --version
 ```
 
-**传入完整 PDF、LaTeX 稿件或论文链接时，默认仍是 `--mode intro`，只评引言。要核查正文，请显式加 `--mode full`。**
+命令行默认评引言并检查正文。只评引言时加 `--intro-only`。
 
 ```sh
 publication-review paper.pdf
-publication-review paper.pdf --mode full --out my-review
-publication-review arXiv:1706.03762v7 --mode full
+publication-review paper.pdf -o my-review
+publication-review intro.txt --intro-only
+publication-review arXiv:1706.03762v7
 publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview-review
 ```
 
@@ -34,15 +34,13 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 
 | 参数 | 默认值 | 作用 |
 |---|---|---|
-| `manuscript` 或 `--input 稿件` | 必填其一 | 一篇稿件的路径、链接、ID 或引言文字。`--input` 是兼容写法。 |
-| `--mode {intro,full}` | **`intro`** | `intro` 只评引言，`full` 增查正文四轴。 |
-| `--anonymity {author,strict}` | `author` | 作者自查先在本机去敏。严格双盲模式在原稿中筛查身份线索，命中时拦截相应模块。 |
-| `--transport {sync,batch}` | `sync` | 同步等候单篇结果，或提交低单价 Batch 并等待完成。 |
-| `--out 目录` | `./publication-review-report/` | 写入本次报告的三个文件。 |
-| `--cache 目录` | `PUBLICATION_REVIEW_CACHE`，未设时用系统用户缓存目录 | 指定下载和读稿回执的缓存位置。 |
-| `--offline` | 关闭 | 只用本地稿件、已缓存的下载和回执。 |
-| `--version` | 关闭 | 显示工具版本后退出。 |
-| `-h`、`--help` | 关闭 | 显示帮助后退出。 |
+| `manuscript` | 必填 | 一篇稿件的路径、链接、ID 或引言文字。 |
+| `--intro-only` | 关闭 | 只评引言，跳过正文检查。 |
+| `-o OUT`、`--out OUT` | `publication-review-report` | 将三个报告文件写入指定目录。 |
+| `--version` | — | 显示工具版本后退出。 |
+| `-h`、`--help` | — | 显示帮助后退出。 |
+
+下载的稿件和读稿回执默认存入系统用户缓存目录，可通过环境变量 `PUBLICATION_REVIEW_CACHE` 指定其他目录。
 
 ### 阅读与保存报告
 
@@ -67,8 +65,8 @@ JSON 顶层有六个字段。`schema_version` 标记契约版本，`mode` 记录
 ## 准备稿件
 
 - **PDF 和论文链接**　支持含文本层的本地 PDF、arXiv 的新旧编号和版本号、OpenReview 的 forum/pdf 链接与 `openreview:ID`、HTTP(S) 文档直链。OpenReview 在需要登录或人工验证的网络可能返回 403，此时请用浏览器下载有权访问的 PDF，再传本地路径。
-- **本地 LaTeX**　从当前源码安装后，可运行 `publication-review main.tex --mode full`，或在 Python 中调用 `review("main.tex", mode="full")`。此入口晚于已发布的 v1.0.1 wheel。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
-- **文本和 JSON**　纯文本可只写引言。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
+- **本地 LaTeX**　从当前源码安装后，可运行 `publication-review main.tex`，或在 Python 中调用 `review("main.tex", mode="full")`。此入口晚于已发布的 v1.0.1 wheel。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
+- **文本和 JSON**　只有引言的纯文本无需标题，运行 `publication-review intro.txt --intro-only` 即可。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
 - **提取与匿名**　PDF 需能定位引言和下一节。扫描件请先做 OCR。复杂分栏、公式、表格、嵌入图像和附件应对照原稿核实，必要时改传校对过的 Markdown 或 JSON。单份文档上限 48 MiB，PDF 上限 300 页。作者模式会排除首页、致谢和文献表，处理可识别的邮箱、项目链接和已知身份。隐含自引仍可能透露身份。可用 JSON 的 `front`、`known_identities` 和 `own_urls` 提供筛查线索。
 
 LaTeX 的相对路径优先从主文件目录解析，其次从引用它的文件目录解析。缺失章节、循环引用和指向工程外的路径会报错。展开总量上限为 48 MiB、256 次文件读取、32 层包含。引文定位在提取、去敏后的编号文本中，数学公式保留 TeX 写法。依赖自定义宏、条件编译生成正文或图片才能读懂的稿件，建议提交编译好的 PDF。
@@ -86,6 +84,8 @@ LaTeX 的相对路径优先从主文件目录解析，其次从引用它的文�
 
 ## Python API
 
+`review()` 默认只评引言（`mode="intro"`）。可用 `mode="full"` 开启正文检查，用 `anonymity="strict"` 启用严格双盲筛查，用 `transport="batch"` 提交批处理。离线复用本地稿件或已缓存的下载与回执时传 `offline=True`，单次调用的缓存目录可用 `cache` 指定。
+
 ```python
 from publication_review import review, save
 
@@ -94,15 +94,20 @@ save(report, "my-review")
 print(report["intro"]["total"])  # 缺测为 None
 
 # 已有结构化稿件时，直接传入字典
-report = review({
-    "introduction": intro_text,
-    "paper_type": "empirical",
-    "body": [
-        {"section": "Methods", "text": method_text},
-        {"section": "Results", "text": result_text},
-        {"section": "Discussion", "text": discussion_text},
-    ],
-}, mode="full", anonymity="strict", transport="batch")
+report = review(
+    {
+        "introduction": intro_text,
+        "paper_type": "empirical",
+        "body": [
+            {"section": "Methods", "text": method_text},
+            {"section": "Results", "text": result_text},
+            {"section": "Discussion", "text": discussion_text},
+        ],
+    },
+    mode="full",
+    anonymity="strict",
+    transport="batch",
+)
 ```
 
 `review()` 接收路径、链接、ID、引言文字或稿件字典。可选的 `paper_type` 为 `method`、`theory`、`resource`、`empirical` 或 `unknown`。从 `publication_review` 导入 `validate` 即可校验报告，`SCHEMA_PATH` 指向随包安装的 Schema。

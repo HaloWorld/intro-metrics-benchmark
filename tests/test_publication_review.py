@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator, ValidationError
 
 from examples.publication_review.reproduce import SAMPLES, sample
 from publication_review import SCHEMA_PATH, review, validate
+from publication_review.__main__ import main
 from publication_review.model import AXES, INTRO, LEVELS, Evidence, EvidenceError
 from publication_review.render import html_report, markdown
 from publication_review.source import markdown as read_md
@@ -129,7 +130,7 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
         "publication_review.reader.batch.run",
         side_effect=fake_transport(answers(), requests),
     ):
-        a = review(PAPER, mode="intro", transport="batch", cache=tmp_path)
+        a = review(PAPER, transport="batch", cache=tmp_path)
         b = review(PAPER, mode="full", transport="batch", cache=tmp_path)
     assert [k for k, _ in requests] == ["v1", "claims", "risks"]
     assert a["source_id"] == b["source_id"]
@@ -154,6 +155,37 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
         and c["quality"]["billing"]["new_output_tokens"] == 0
     )
     assert all(x in markdown(c) and x in html_report(c) for x in LEVELS.values())
+
+
+def test_cli_with_only_an_introduction(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    Path("intro.txt").write_text(INTRO_TEXT)
+    out = Path("publication-review-report")
+    with patch(
+        "publication_review.reader.Reader.read", return_value=answers()["v1"]
+    ) as read:
+        assert main(["intro.txt"]) == 2
+        error = capsys.readouterr()
+        assert not error.out and "--intro-only" in error.err
+        read.assert_not_called()
+        assert not out.exists()
+
+        assert main(["intro.txt", "--intro-only"]) == 0
+        output = capsys.readouterr()
+        assert output.out.strip() == str(out / "report.html") and not output.err
+        assert (out / "report.html").is_file()
+        intro = json.loads((out / "report.json").read_bytes())
+        assert intro["mode"] == "intro" and intro["body"]["status"] == "not_requested"
+
+        Path("excerpt.md").write_text("# Introduction\n" + INTRO_TEXT)
+        assert main(["excerpt.md"]) == 1
+        partial = json.loads((out / "report.json").read_bytes())
+        assert partial["mode"] == "full" and partial["intro"]["status"] == "ready"
+        assert partial["body"]["status"] == "withheld"
+        assert (
+            capsys.readouterr().err.strip() == f"body 缺测。{partial['body']['reason']}"
+        )
 
 
 def test_latex_full_report_matches_structured_input(tmp_path):
@@ -221,9 +253,9 @@ def duplicate_citation_case():
     return paper, replies
 
 
-def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tmp_path):
-    from publication_review.__main__ import main
-
+def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
+    tmp_path, monkeypatch
+):
     paper, replies = duplicate_citation_case()
     requests = []
     with patch(
@@ -289,22 +321,11 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(tm
     doc = tmp_path / "test.json"
     doc.write_text(json.dumps(paper))
     out = tmp_path / "recovered"
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path))
     with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
-        assert (
-            main(
-                [
-                    str(doc),
-                    "--mode",
-                    "full",
-                    "--cache",
-                    str(tmp_path),
-                    "--out",
-                    str(out),
-                ]
-            )
-            == 0
-        )
+        assert main([str(doc), "--out", str(out)]) == 0
         replay = json.loads((out / "report.json").read_bytes())
+        assert replay["mode"] == "full"
         assert (
             replay["intro"] == recovered["intro"]
             and replay["body"] == recovered["body"]

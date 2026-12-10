@@ -206,9 +206,10 @@ def markdown(text, mode):
     )
     if idx is None:
         if mode == "full" or matches:
-            raise ValueError(
-                "请用 Markdown 标题标明 Introduction / 引言，或用 JSON 显式提供 introduction"
-            )
+            message = "请用 Markdown 标题标明 Introduction / 引言，或用 JSON 显式提供 introduction"
+            if not matches:
+                message += "。若只提交引言文字，命令行可加 --intro-only"
+            raise ValueError(message)
         return {"introduction": text}
     m = matches[idx]
     end = next(

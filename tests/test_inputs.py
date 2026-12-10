@@ -246,11 +246,35 @@ def test_text_paths_raw_json_and_missing_pdf(tmp_path, monkeypatch):
         )
         == 1
     )
-    assert main(["missing.pdf", "--offline"]) == 2
-    assert main(["--input", "intro.txt", "--offline", "--out", "output"]) == 1
-    assert Path("output/report.html").is_file()
+    assert main(["missing.pdf"]) == 2
     with pytest.raises(ValueError):
         document_url("https://openreview.net/forum?id=first&id=second")
+
+
+def test_cli_requires_manuscript(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([])
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert "manuscript" in error and "[manuscript]" not in error
+
+
+@pytest.mark.parametrize(
+    "option",
+    [
+        ["--mode", "full"],
+        ["--anonymity", "strict"],
+        ["--transport", "batch"],
+        ["--cache", "cache"],
+        ["--offline"],
+        ["--input"],
+    ],
+)
+def test_cli_rejects_removed_options(option, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([*option, "paper.md"])
+    assert exc.value.code == 2
+    assert option[0] in capsys.readouterr().err
 
 
 def test_provider_access_denied_and_unreadable_pdf(tmp_path, monkeypatch):

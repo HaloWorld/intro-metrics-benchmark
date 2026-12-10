@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -74,10 +75,11 @@ def test_single_and_split_project_match_in_both_modes(tmp_path, monkeypatch):
                 Evidence().locate(right.body, "B0002", "exactly two endpoints")
         else:
             assert not right.body
-    assert (
-        main([str(project), "--offline", "--cache", "cache", "--out", "intro-review"])
-        == 1
-    )
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    with patch(
+        "publication_review.reader.sync_request", side_effect=RuntimeError("模型不可用")
+    ):
+        assert main([str(project), "--intro-only", "-o", "intro-review"]) == 1
     r = json.loads(Path("intro-review/report.json").read_bytes())
     assert r["mode"] == "intro" and r["body"]["status"] == "not_requested"
 
@@ -388,7 +390,4 @@ def test_short_and_accented_names_are_removed_from_author_view(tmp_path):
 def test_symbolic_link_loop_is_reported_as_an_input_error(tmp_path):
     write(tmp_path / "main.tex", r"\section{Introduction}" + INTRO + r"\input{loop}")
     (tmp_path / "loop.tex").symlink_to("loop.tex")
-    assert (
-        main([str(tmp_path / "main.tex"), "--offline", "--out", str(tmp_path / "out")])
-        == 2
-    )
+    assert main([str(tmp_path / "main.tex"), "--out", str(tmp_path / "out")]) == 2
