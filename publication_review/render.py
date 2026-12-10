@@ -575,22 +575,27 @@ CHART_TITLES = {
     "引文证据独立复核支持率": "抽查中，所引原句能支撑判断的比例",
 }
 CHART_LABELS = {
-    "引言四项": "按四项量表评引言",
-    "全文直读": "直接读全文打分",
-    "引言直读": "直接读引言打分",
-    "旧正文扣分（已弃用）": "四项正文风险加总",
-    "引言分项原句": "引言单项评分",
-    "正文核查引用": "正文风险判断",
-    "直接读引言（黑盒）": "直接读引言给总分",
+    "outcomes": {
+        "引言四项": "引言四项（本报告）",
+        "全文直读": "直接读全文打分",
+        "引言直读": "直接读引言打分",
+        "旧正文扣分（已弃用）": "正文风险加总（旧版）",
+    },
+    "quote_support": {
+        "引言分项原句": "引言单项评分",
+        "正文核查引用": "正文风险判断",
+        "直接读引言（黑盒）": "直接读引言给总分",
+    },
 }
 
 
-def bar_chart(title, rows, random=False, *, note=""):
+def bar_chart(title, rows, random=False, *, note="", active_rows=(0,)):
     out = [f'<figure class="evidence-chart"><figcaption>{esc(title)}</figcaption><div class="bars">']
     marker = '<line x1="50%" x2="50%" y1="0" y2="100%" class="chance-line"/>' if random else ""
-    for label, value in rows:
+    for index, (label, value) in enumerate(rows):
+        row_class = "bar-row active" if index in active_rows else "bar-row"
         out.append(
-            f'<div class="bar-row"><span class="bar-label">{esc(label)}</span>'
+            f'<div class="{row_class}"><span class="bar-label">{esc(label)}</span>'
             '<svg class="bar-track" aria-hidden="true" focusable="false">'
             '<rect class="bar-bg" y="32%" width="100%" height="36%" rx="3"/>'
             f'<rect class="bar-fill" y="32%" width="{value:g}%" height="36%" rx="3"/>{marker}</svg>'
@@ -615,9 +620,8 @@ def evidence_note(key, note, intro_rate):
             papers, pairs, old, other = match.groups()
             comparison = "，也低于引言四项" if intro_rate is not None and float(other) < intro_rate else ""
             return (
-                f"这次比较只纳入四种方法都得到有效评分的 {papers} 篇历史匿名稿。"
-                f"录用稿与拒稿在同一届会议内配成 {pairs} 对，同分的一对按半对计。四项正文风险加总的旧方法排对 {old}%，现已弃用。"
-                f"另一种正文综合评分排对 {other}%{comparison}。"
+                f"这 {papers} 篇历史匿名稿都有四种方法的有效评分，同届录用稿与拒稿共配成 {pairs} 对。"
+                f"把四项正文风险相加的做法已弃用，排对比例为 {old}%。另一种正文综合评分排对 {other}%{comparison}。"
             )
     elif key == "quote_support":
         match = re.fullmatch(
@@ -637,7 +641,7 @@ def profile_source(profile):
     note = profile["source_note"]
     group = {"accepted": "录用稿", "rejected": "拒稿"}.get(profile["id"])
     if group and note == f"ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的{group}。":
-        return "ICLR、NeurIPS 往届匿名初稿，来自初次评分和另行核对的两批稿件。"
+        return "ICLR、NeurIPS 往届匿名初稿（合并两批历史盲测样本）。"
     if profile["id"] in ("A", "B", "C", "outside"):
         match = re.fullmatch(r"(\d{4}–\d{4}) 年开发集已发表论文引言；本档送评 \d+ 篇，有效 (\d+) 篇。", note)
         if match and int(match[2]) == profile["n"]:
@@ -673,10 +677,12 @@ def standards(profiles, accepted, *, md=False):
     def paragraph(text):
         return md_safe(text) if md else f"<p>{esc(text)}</p>"
 
-    def chart(key):
+    def chart(key, current_methods):
         data = evidence[key]
         title = CHART_TITLES.get(data["title"], data["title"])
-        rows = [(CHART_LABELS.get(label, label), value) for label, value in data["series"]]
+        labels = CHART_LABELS[key]
+        series = data["series"]
+        rows = [(labels.get(label, label), value) for label, value in series]
         note = evidence_note(key, data["note"], intro_rate)
         random = key == "outcomes"
         if md:
@@ -685,7 +691,11 @@ def standards(profiles, accepted, *, md=False):
                 numbers.append(("随机猜测", "50%"))
             headers = ("评分方法", "排对比例") if random else ("判断来源", "获原句支持的比例")
             return f"**{md_safe(title)}**\n\n{table(headers, numbers, md=True)}\n\n{md_safe(note)}"
-        return bar_chart(title, rows, random, note=note)
+        methods = [label for label, _ in series]
+        active_rows = (0,)
+        if sorted(methods) == sorted(labels):
+            active_rows = [i for i, method in enumerate(methods) if method in current_methods]
+        return bar_chart(title, rows, random, note=note, active_rows=active_rows)
 
     def points(entries):
         if md:
@@ -707,7 +717,7 @@ def standards(profiles, accepted, *, md=False):
             row.append(p["model"])
         rows.append([*row, profile_source(p)])
 
-    comparison = f"前面的录用稿与拒稿配对中，引言四项排对 {intro_rate:.1f}%。" if intro_rate is not None else ""
+    comparison = f"按引言四项评分，录用稿排在拒稿前面的配对占 {intro_rate:.1f}%。" if intro_rate is not None else ""
     support = dict(evidence["quote_support"]["series"])
     structured = ("引言分项原句", "正文核查引用")
     caution = ""
@@ -728,10 +738,10 @@ def standards(profiles, accepted, *, md=False):
         heading("为什么正文风险不扣总分？"),
         paragraph("历史测试中，把正文核查结果折成一个总分，区分录用稿与拒稿的表现反而更弱。一个可修的笔误也不该拉低整稿分数，因此正文疑点单列成清单，供你逐项核查。"),
         paragraph("从同一届顶会取一篇录用稿和一篇拒稿配成一对，看哪种方法更常把录用稿排在前面。同分算对一半，随机猜测平均能排对 50%。"),
-        chart("outcomes"),
+        chart("outcomes", ("引言四项",)),
         heading("为什么每条结论都附原文？"),
         paragraph("报告要求先逐字摘出原句，再凭原句给引言打分或指出正文风险。相比直接通读引言给一个综合分，这样更容易查到判断落在哪句话上。另一个模型独立抽查了这些引文，逐条回答「所附原句能否支撑这条判断？」"),
-        chart("quote_support"),
+        chart("quote_support", structured),
         paragraph(caution + "报告保留全部所引原句，请对照原文核实判断是否成立。"),
         heading("参考样本和“高于 XX%”怎么来的？"),
         paragraph((f"各组引言都由 {profiles[0]['model']} 按同一量表评分。" if shared_model else "各组引言按同一量表评分，使用的模型列在表中。")
@@ -745,8 +755,10 @@ def standards(profiles, accepted, *, md=False):
         ]),
         heading("适用边界与注意事项"),
         points([
-            ("录用概率与录用稿内的排序", comparison + "另一项测试比较了 ICLR 2026 的 252 篇匿名稿，各种读法都对这批稿件给出了有效结果。gpt-6.2-astra 用同一量表评分时，把口头报告（Oral）排在海报（Poster）前面的配对占 60.8%。区分录用稿内部档次更难。两次测试的模型和比较对象不同，群体统计也无法换算成单篇稿件的录用概率。"),
-            ("评测、资源或理论稿", "这几类稿件在「② 作用机制」上容易被低估。请结合评测怎样区分备选解释、定理依赖哪些条件，或观察怎样排除混杂来理解分数。"),
+            ("不能换算成录用概率，也不擅长细分录用档次", comparison
+             + "另一项测试换用 gpt-6.2-astra，按同一量表给 ICLR 2026 的 252 篇匿名稿评分。口头报告（Oral）排在海报（Poster）前面的配对占 60.8%。"
+             "两次测试的模型和比较对象不同，群体统计无法换算成单篇稿件的录用概率。"),
+            ("评测、资源或理论稿", "这几类工作往往不以提出新方法或新模块为主，「② 作用机制」的分数容易偏低。先看这项建议具体对哪一点有保留，不必因为这一项分数低就担心整篇稿件。"),
             ("正文的“高风险”提醒", "可修的符号笔误或表述问题有时会被放大。请回到所引原文，按列出的核查动作判断它是否影响核心主张。"),
         ]),
         "</details>" if md else "</div></dialog>",

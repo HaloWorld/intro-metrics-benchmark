@@ -103,6 +103,14 @@ class Elements(HTMLParser):
         self.text.append(data)
 
 
+def highlighted_bar_labels(markup):
+    figures = re.findall(r'<figure class="evidence-chart">.*?</figure>', markup, re.S)
+    return [
+        re.findall(r'<div class="bar-row active"><span class="bar-label">([^<]*)</span>', figure)
+        for figure in figures
+    ]
+
+
 def test_standards_figures_references_and_limits_agree_across_formats():
     profiles = references.read_profiles()
     accepted = next(p for p in profiles if p["id"] == "accepted")
@@ -110,6 +118,7 @@ def test_standards_figures_references_and_limits_agree_across_formats():
     tags = Elements(h).tags
     assert sum(tag == "figure" and a.get("class") == "evidence-chart" for tag, a in tags) == 2
     assert sum(tag == "figcaption" for tag, _ in tags) == 2
+    assert highlighted_bar_labels(h) == [["引言四项（本报告）"], ["引言单项评分", "正文风险判断"]]
     assert h.count('class="chance-line"') == 4 and h.count("50% 随机") == 1
     assert h.count("<strong>") == 5 and re.search(r"\n- \*\*[^\n*]+[：。]\*\*", m) is None
     assert "<th scope=\"col\">模型</th>" not in h and "| 模型 |" not in m
@@ -122,6 +131,7 @@ def test_standards_figures_references_and_limits_agree_across_formats():
     for output in (h, m):
         assert all(word in output for word in (
             "四种评分方法把录用稿排在前面的比例", "所引原句能支撑判断的比例",
+            "引言四项（本报告）", "正文风险加总（旧版）", "合并两批历史盲测样本",
             "111 篇", "420 对", "72.3%", "71.2%", "66.9%", "65.4%", "67.1%", "50%",
             "90.6%", "174/192", "89.0%", "170/191", "12.5%", "6/48", "约一成",
             "每档送评 30 篇", "gpt-6.2-astra", "ICLR 2026", f"{iclr[1]} 篇", iclr[2], "Oral", "Poster",
@@ -141,9 +151,10 @@ def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_p
     evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
     outcomes = evidence["outcomes"]
     outcomes["series"][0][1] = 74.8
+    outcomes["series"].reverse()
     outcomes["note"] = outcomes["note"].replace("111", "123").replace("420", "456").replace("67.1", "63.7")
     evidence["quote_support"] = {
-        "title": "自定义 <图题>", "series": [["新方法 <x>", 53.2]], "note": "自定义 <说明>",
+        "title": "自定义 <图题>", "series": [["新方法 <x>", 53.2], ["正文核查引用", 64.8]], "note": "自定义 <说明>",
     }
     (tmp_path / "validation.json").write_text(json.dumps(evidence))
     monkeypatch.setattr(render, "STANDARD", tmp_path)
@@ -151,6 +162,8 @@ def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_p
     accepted = next(p for p in profiles if p["id"] == "accepted")
     for md in (False, True):
         out = standards(profiles, accepted, md=md)
+        if not md:
+            assert highlighted_bar_labels(out) == [["引言四项（本报告）"], ["新方法 &lt;x&gt;"]]
         for expected in ("123 篇", "456 对", "63.7%", "自定义 &lt;图题&gt;", "新方法 &lt;x&gt;", "53.2%", "自定义 &lt;说明&gt;"):
             assert expected in out
         visible = out if md else " ".join(Elements(out).text)

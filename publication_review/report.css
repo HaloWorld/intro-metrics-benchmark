@@ -713,7 +713,7 @@ dialog::backdrop {
 
 .bar-bg { fill: var(--line); }
 .bar-fill { fill: #728f90; }
-.bar-row:first-child .bar-fill { fill: var(--teal); }
+.bar-row.active .bar-fill { fill: var(--teal); }
 .chance-line { stroke: var(--ink); stroke-dasharray: 3 3; }
 
 .bar-value {
