@@ -1,5 +1,7 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
+from datetime import date
+
 from . import rubric
 from .citations import reselect_body_citations
 from .inputs import load_input
@@ -7,6 +9,7 @@ from .model import (
     AXES,
     INTRO,
     LEVELS,
+    SCHEMA_VERSION,
     TIP,
     TYPES,
     Evidence,
@@ -207,7 +210,8 @@ def run_source(source, mode, reader):
                 reason += "。" + citation_note
             body = no_body("withheld", reason)
     result = {
-        "schema_version": "1.0.1",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": date.today().isoformat(),
         "mode": mode,
         "source_id": source.ident,
         "intro": intro,

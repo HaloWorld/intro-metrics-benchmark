@@ -10,7 +10,10 @@ import pytest
 from examples.publication_review.reproduce import sample
 from publication_review import references
 from publication_review.batch import BATCH
-from publication_review.render import html_report
+from publication_review.model import AXES, INTRO
+from publication_review.render import (
+    citation_text, delta_text, finding_text, html_report, markdown, split_title, target_numbers, top_three,
+)
 
 
 def test_measured_populations_and_ties():
@@ -78,10 +81,14 @@ class Elements(HTMLParser):
     def __init__(self, markup):
         super().__init__()
         self.tags = []
+        self.text = []
         self.feed(markup)
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        self.text.append(data)
 
 
 @pytest.mark.parametrize(
@@ -95,13 +102,13 @@ def test_report_details_summary_and_priority(key, high):
         a["data-level"] for tag, a in tags if tag == "article" and "data-level" in a
     ]
     assert levels == sorted(levels, key=("high", "minor", "external", "clear").index)
-    urgent = [a["href"] for tag, a in tags if a.get("class") == "priority"]
-    assert len(urgent) == int(high)
-    if high:
-        assert any(
-            a.get("id") == urgent[0][1:] and a.get("data-level") == "high"
-            for _, a in tags
-        )
+    priority = h.split('<ol class="priorities">')[1].split("</ol>")[0]
+    urgent = [a["href"][1:] for tag, a in Elements(priority).tags if tag == "a"]
+    assert len(urgent) == 3
+    assert all(any(a.get("id") == target for _, a in tags) for target in urgent)
+    assert urgent[0].startswith("risk-" if high else "intro-")
+    assert not any(a.get("data-level") == "clear" for tag, a in tags if tag == "article")
+    assert h.count('class="mini-plot"') == 4 and h.count('class="weak-label"') == 1
     assert sum(
         a.get("class") == "drawer citations" and "open" in a for _, a in tags
     ) == levels.count("high")
@@ -122,7 +129,9 @@ def test_report_details_summary_and_priority(key, high):
             "60.8%",
         )
     )
-    document = h.split('<details class="audit">')[0].split("<main>")[-1]
+    assert f'<title>作者改稿报告 · {full["source_id"][:8]}</title>' in h
+    assert "Schema v" in h.split("</header>")[0] and "雷达图" not in h
+    document = " ".join(Elements(h.split("</nav>")[1].split('<details class="audit"')[0]).text)
     assert not any(
         x in document
         for x in ("编号 V1", "V3", "引言立靶", "Schema v", "tokens", "正文四项")
@@ -131,7 +140,7 @@ def test_report_details_summary_and_priority(key, high):
 
     short = html_report(review({"introduction": ""}, offline=True))
     assert (
-        'class="priority"' not in short
+        'id="priorities"' in short and "正文未检查" in short
         and 'id="body-heading"' not in short
         and 'class="counts"' not in short
     )
@@ -147,3 +156,159 @@ def test_report_details_summary_and_priority(key, high):
         "mechanism_tip": "",
     }
     assert 'class="score"' not in html_report(no_grade)
+
+
+# Anonymous questions from the full theory report, independent of local report files.
+THEORY_CASES = [
+    (
+        'robustness',
+        'clear',
+        'I0085 的高置信等价是否同时覆盖两种噪声模型和两种停止成本？所给证明分别处理了完整停止记录和在确定上限处截断的记录，从而给出高斯期望成本与停止分位数的下界；条件次高斯验证器给出两种鲁棒成本的上界。两侧使用同一准确度和失败概率。',
+        'I0085 的高置信等价是否同时覆盖两种噪声模型和两种停止成本？',
+    ),
+    (
+        'robustness',
+        'clear',
+        'I0114 的失真下界是否靠在不同置信度更换参考矩阵才成立？附录 C.2 在同一矩阵上固定 M=k、ε=σ=1，只改变 L；两端点对任意仿射函数在中点的插值施加约束。上界则适用于所有交互秩至多为 r 的参考矩阵，两者的量词一致。',
+        'I0114 的失真下界是否靠在不同置信度更换参考矩阵才成立？',
+    ),
+    (
+        'rigor',
+        'minor',
+        'Theorem 2.2 的信息量上界推导有一处不等号方向的文字错误：去掉失效条件会扩大事件，非负信息量乘以事件指示后的期望只能增大，而不是减小。后续计算确实使用了扩大事件来取上界，因此这里是描述与计算不一致。',
+        'Theorem 2.2 的信息量上界推导有一处不等号方向的文字错误',
+    ),
+    (
+        'rigor',
+        'clear',
+        'I0106 的两个成本项是否分别有下界，又能由同一个整数设计同时实现？附录 A.1 用未采样活跃单元无法排除的违例建立覆盖下界，用行列偏移建立精度下界；上界把各偏离的分配相加后，在每个活跃单元只取整一次。因此下包络不是把两个独立优化的最小值相加。',
+        'I0106 的两个成本项是否分别有下界，又能由同一个整数设计同时实现？',
+    ),
+    (
+        'comparators_cost',
+        'minor',
+        '固定证书与自适应策略是在同一全局正确性要求下比较的，但验证器的候选对和阈值可针对参考矩阵预先设定。若把结果读成未知实例上的端到端算法保证，就会漏掉发现证书的查询成本和求解证书的计算成本。',
+        None,
+    ),
+    (
+        'comparators_cost',
+        'clear',
+        '随机静态设计是否构成在相同实际错误保证下更便宜的基线？两行例子对比的是似然加权松弛的目标值与鲁棒策略成本；前者在有界成本下可行，并不意味着它能以该成本运行一个全局 δ 正确的策略。',
+        '随机静态设计是否构成在相同实际错误保证下更便宜的基线？',
+    ),
+    (
+        'promise_match',
+        'minor',
+        '附录 F 的实验支持哪些引言主张？单个 5×5 高斯实例、单个 δ 下，表中的参考矩阵查询数与第一阶段计数一致，说明两种预设策略对的验证成本可明显不同。但没有改变 δ，也没有估计最优自适应成本；所用 δ=1/16 还高于该维度下 Theorem 1.1 的 J⁻² 门槛。因此实验并未检验置信度切换或高置信等价，不过也不与理论结论冲突。',
+        '附录 F 的实验支持哪些引言主张？',
+    ),
+    (
+        'promise_match',
+        'minor',
+        '“Θ(1+r) 的乘性失真”在文中指允许整体缩放后的上下包络常数之比 c+/c−，不是单个对称乘性误差。附录说明在对称定义下最坏因子是 Θ(√(1+r))；只读结论中的“因子”可能会误读所承诺的指数。',
+        None,
+    ),
+]
+
+
+@pytest.mark.parametrize("axis,level,question,title", THEORY_CASES)
+def test_theory_question_titles(axis, level, question, title):
+    actual, rest = split_title(question)
+    assert actual == title
+    if title is None:
+        assert rest == question
+        assert finding_text(axis, {"question": question}) == (AXES[axis], question)
+    else:
+        assert rest == question[len(title):].removeprefix("：")
+        assert finding_text(axis, {"question": question}) == (title, rest)
+
+
+@pytest.mark.parametrize(("question", "expected"), [
+    ("说明。接下文", ("说明", "接下文")),
+    ("先问？随后：再述。", ("先问？", "随后：再述。")),
+    ("甲" * 39 + "？正文", ("甲" * 39 + "？", "正文")),
+    ("甲" * 40 + "？正文", (None, "甲" * 40 + "？正文")),
+    ("没有切点", (None, "没有切点")),
+])
+def test_title_boundary(question, expected):
+    assert split_title(question) == expected
+    assert finding_text("rigor", {"title": "作者给定的标题", "question": question}) == ("作者给定的标题", question)
+
+
+def test_top_three_fixed_rules_and_ties():
+    accepted = references.read_profiles()[0]
+    intro = {"status": "ready", "items": {d: {"score": n} for d, n in zip(INTRO, (3, 2.5, 3, 2))}}
+    body = {"status": "ready", "items": {axis: [] for axis in AXES}}
+    for axis, level, question, _ in THEORY_CASES:
+        body["items"][axis].append({"level": level, "question": question, "action": ""})
+    first, second, third = top_three(intro, body, accepted)
+    assert (first.anchor, first.title, first.basis) == ("intro-leverage", "④ 问题分量 2/4", "比录用均值高 0.02")
+    assert (second.anchor, second.title, second.basis) == ("risk-rigor-1", THEORY_CASES[2][3], "次要提醒 · 推导与设计严谨性")
+    assert (third.title, third.basis) == ("② 作用机制 2.5/4", "比录用均值高 0.63")
+    body["items"]["rigor"][1]["level"] = "high"
+    assert [r.anchor for r in top_three(intro, body, accepted)] == ["risk-rigor-2", "intro-leverage", "intro-mechanism"]
+    for fs in body["items"].values():
+        for f in fs:
+            f["level"] = "high"
+    assert [r.anchor for r in top_three(intro, body, accepted)] == ["risk-robustness-1", "risk-robustness-2", "risk-rigor-1"]
+    for fs in body["items"].values():
+        for f in fs:
+            f["level"] = "external"
+    body["items"]["rigor"][0]["level"] = "minor"
+    assert [r.anchor for r in top_three({"status": "withheld"}, body, accepted)] == ["risk-rigor-1"]
+    tied = {"dims": [3, 2.5, 3, 2]}
+    for status in ("not_requested", "withheld"):
+        assert [r.anchor for r in top_three(intro, {"status": status}, tied)] == ["intro-advance", "intro-mechanism", "intro-support"]
+        assert not top_three({"status": "withheld"}, {"status": status}, tied)
+    assert [delta_text(Decimal(x)) for x in ("-0.30", "0.00499", "-0.005", "0.80")] == [
+        "比录用均值低 0.30", "与录用均值持平", "比录用均值低 0.01", "比录用均值高 0.80",
+    ]
+
+
+def test_target_links_match_whole_block_or_explicit_targets():
+    targets = [{"citation": {"block": k}} for k in ("I0085", "I0106", "I0114")]
+    finding = {"question": "见I0085和 I01140", "action": "保留 I0106；另见 XI0114。"}
+    assert target_numbers(finding, targets) == [1, 2]
+    assert target_numbers(dict(finding, targets=[]), targets) == []
+    assert target_numbers(dict(finding, targets=["I0114", 1]), targets) == [1, 3]
+
+
+def test_audit_parity_offsets_and_exact_fees():
+    r = sample("6a0e7009")
+    shared = "共同检查一句。"
+    r["quality"]["introduction"]["notes"] = [shared + "引言说明。"]
+    r["quality"]["body"]["notes"] = ["正文说明。" + shared, shared]
+    c = r["intro"]["items"]["advance"]["citations"][0]
+    c.update(kind="text", quote="line one  \n  line two", start=1047, end=1068)
+    bill = r["quality"]["billing"]
+    bill["receipts"][0]["usd"] = "0.004123"
+    bill.update(status="incomplete", new_usd=None)
+    h, m = html_report(r), markdown(r)
+    for text in (h, m):
+        assert text.count(shared) == 1
+        assert text.index(shared) < text.index("正文说明。")
+        assert "line one line two" in text and "金额待核" in text
+        assert 'title="$0.004123"' in text and "&lt;$0.01" in text
+    assert "<th" in h and "| 阶段 | 来源 | 模型 | 输入 tokens | 输出 tokens | 费用 |" in m
+    assert 'title="字符 1047–1068"' in h and "字符 1047" not in m
+    block_type = {"A": "归档引言段", "I": "引言段", "B": "正文段"}[c["block"][0]]
+    assert f'title="{block_type}"' in h
+
+
+def test_fold_whitespace_across_highlight_boundaries():
+    context = "before  \n   hit  \n after"
+    quote = " hit "
+    assert citation_text({"context": context, "quote": quote}, str) == "before<mark> hit </mark>after"
+
+
+def test_priority_summary_and_navigation_when_body_withheld():
+    r = sample("6739e450")
+    r["body"] = {"status": "withheld", "reason": "未能核对正文引文", "items": None, "targets": []}
+    h = html_report(r)
+    for rendered in (h, markdown(r)):
+        assert "正文核查未完成" in rendered and "正文未发现高风险问题" not in rendered
+        assert "未能核对正文引文" in rendered
+    nav = h.split('<nav class="section-nav"')[1].split("</nav>")[0]
+    assert '#body-heading' not in nav
+    priorities = h.split('<ol class="priorities">')[1].split("</ol>")[0]
+    assert priorities.count('href="#intro-') == 3

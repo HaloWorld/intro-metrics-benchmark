@@ -7,6 +7,7 @@ from pathlib import Path
 from jsonschema import ValidationError
 
 from . import review, save
+from .model import SCHEMA_VERSION
 
 
 def main(argv=None):
@@ -27,7 +28,7 @@ def main(argv=None):
         default=Path("publication-review-report"),
         help="报告输出目录（默认 %(default)s）",
     )
-    p.add_argument("--version", action="version", version="%(prog)s 1.0.1")
+    p.add_argument("--version", action="version", version=f"%(prog)s {SCHEMA_VERSION}")
     args = p.parse_args(argv)
     try:
         result = review(args.manuscript, mode="intro" if args.intro_only else "full")

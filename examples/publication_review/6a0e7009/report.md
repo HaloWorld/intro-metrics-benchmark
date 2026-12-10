@@ -1,155 +1,369 @@
 # 作者改稿报告
 
-稿件 6a0e7009973d6159266fffd6
+稿件 6a0e7009 · Schema v1.0.0 · 全文
+
+**引言总分　10.5 / 16**
+
+高于 95.7% 的顶会录用样本（243/254 篇，另有 5 篇同分）。
+
+这是本稿引言分在录用样本中的位置，不是录用概率。
+
+## 核心主张
+
+> 即使未知分布由标准高斯经单隐藏层 ReLU 网络推送得到，且每个输出坐标只使用对数级数量的 ReLU、权重受多项式界约束，也存在多项式时间统计查询（SQ）算法无法学习的最坏情形。
+
+## 优先改动 Top 3
+
+正文发现 1 项高风险问题，请先核实
+
+高风险 1 · 次要提醒 2 · 主文未展开 2
+
+1. [用复制输出坐标扩大维数后，是否仍能得到引言所称的高斯不可区分性？](#risk-promise_match-1)　高风险 · 证据与承诺匹配度
+2. [④ 问题分量 2/4](#intro-leverage)　比录用均值高 0.02
+3. [② 作用机制 2.5/4](#intro-mechanism)　比录用均值高 0.63
+
+<details><summary>引言四项得分与参考均值</summary>
+
+| 参考组 | 篇数 | 前作推进 | 作用机制 | 证据匹配 | 问题分量 | 总分 |
+|---|---|---|---|---|---|---|
+| 本稿 | 1 | 3 | 2.5 | 3 | 2 | 10.5 |
+| 顶会录用均值 | 254 | 2.20 | 1.87 | 1.81 | 1.98 | 7.86 |
+| 顶会拒稿均值 | 78 | 1.88 | 1.62 | 1.42 | 1.86 | 6.78 |
+| CCF-A | 27 | 2.15 | 2.09 | 2.06 | 1.94 | 8.24 |
+| CCF-B | 29 | 2.19 | 1.90 | 1.55 | 2.07 | 7.71 |
+| CCF-C | 29 | 2.02 | 1.93 | 1.31 | 1.93 | 7.19 |
+| 目录外 | 28 | 1.62 | 1.50 | 1.14 | 1.89 | 6.16 |
+
+</details>
 
 ## 引言四项改稿建议
 
-### 引言排序分　10.5 / 16
+<a id="intro-advance"></a>
 
-四项原分等权相加。
+### ① 相对最接近前作的推进　3 / 4
 
-核心主张　即使未知分布由标准高斯经单隐藏层 ReLU 网络推送得到，且每个输出坐标只使用对数级数量的 ReLU、权重受多项式界约束，也存在多项式时间统计查询（SQ）算法无法学习的最坏情形。
+比录用均值高 0.80
 
-### 1. 相对最接近前作的推进　3 / 4
+**主要保留**　引言把已知的 SQ 困难实例推进到了更浅、更小的网络，但没有刻画困难性从何种深度和规模开始出现，也没有证明这一推进适用于 SQ 之外的算法。
 
-保留意见　引言把已知的 SQ 困难实例推进到了更浅、更小的网络，但没有刻画困难性从何种深度和规模开始出现，也没有证明这一推进适用于 SQ 之外的算法。
+**改写建议**　用相同的输入维数、网络深度和权重限制，把前作下界与本文下界并排说明。
 
-改写建议　用相同的输入维数、网络深度和权重限制，把前作下界与本文下界并排说明。
+<details><summary>本项 0–4 分判定标准</summary>
 
-> **I0081 · 字符 0–219**　When $x$ is Gaussian, the aforementioned work of \[CGKM22\] derives hardness for learning two-hidden-layer networks with polynomial size for all SQ algorithms, as well as under cryptographic assumptions \(see also \[DV21\]\).
+| 分档 | 标准 |
+|---|---|
+| 0 分 | 只有新颖性口号，或所称新增能力与引言自己的陈述矛盾。 |
+| 1 分 | 知道作者改了什么，但最近的有关方法或同条件下的差异缺一环。 |
+| 2 分 | 与相关前作在可比设定下说清楚具体变化。同范式的常规改进、组件替换、只提高局部指标或效率，一律止于 2 分。 |
+| 3 分（本稿） | 引文同时交代可辨认的前作、它完成任务必须依赖的硬前提或根本代价（或它实质做不到的任务）、以及本文在可比设定下实际去掉该条件或代价、或完成了这件事的结果。新的内部步骤、同一任务跑得更好或更快，都不能单独满足这一级。 |
+| 4 分 | 交代此前一类方案的共同边界、适用条件以及新旧在可比条件下的结果；跨过该边界后，有原来不可行的一类能力、被推翻的一般结论或量级上的可行性变化。 |
 
-> **I0082 · 字符 0–125**　It is not hard to show \(see supplement\) that this lower bound immediately implies a lower bound for the unsupervised problem.
+半分须有超过低一档的原句证据，并指出上档尚缺的一环。
 
-> **I0026 · 字符 0–282**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
+</details>
 
-> **I0034 · 字符 0–223**　- Any ${SQ}$ algorithm which can distinguish between ${D}\_{f}$ and $\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left\( 1\\right\) }$ time and/or samples.
+<details><summary>查看原文依据</summary>
 
-### 2. 机制为何解决限制　2.5 / 4
+> **I0081**　When $x$ is Gaussian, the aforementioned work of \[CGKM22\] derives hardness for learning two-hidden-layer networks with polynomial size for all SQ algorithms, as well as under cryptographic assumptions \(see also \[DV21\]\).
 
-保留意见　引言说明了如何在压低权重的同时保持低阶矩，但所选证据没有接全从一维矩匹配到保持小规模的高维困难实例这一环。
+> **I0082**　It is not hard to show \(see supplement\) that this lower bound immediately implies a lower bound for the unsupervised problem.
 
-改写建议　在保持低阶矩的构造后补一句，交代怎样嵌入高维网络而仍满足规模限制。
+> **I0026**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
 
-②项参考　②项可用评测设计怎样区分备选解释、定理依靠什么条件或观测怎样排除混杂来说明。请勿为了提高这一项而虚构新机制。
+> **I0034**　- Any ${SQ}$ algorithm which can distinguish between ${D}\_{f}$ and $\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left\( 1\\right\) }$ time and/or samples.
 
-> **I0049 · 字符 0–239**　\[DKS17\] showed that if $D$ ’s moments match those of $\\mathcal{N}\\left\( {0,1}\\right\)$ up to some degree $m$ , then under mild conditions, any SQ algorithm for this task requires at least ${d}^{\\Omega \\left\( m\\right\) }$ queries \(Lemma 3.3\).
+I=引言段 · B=正文段 · A=归档引言段
 
-> **I0061 · 字符 0–115**　It is not hard to ensure the existence of such $f$ with essentially infinite weights \(Corollary 4.2 and Lemma 4.4\).
+</details>
 
-> **I0063 · 字符 0–193**　We design and analyze a certain ODE which defines a one-parameter family of perturbations to $f$ , such that the low-degree moments of the corresponding pushforwards remain unchanged over time.
+<a id="intro-mechanism"></a>
 
-> **I0064 · 字符 0–209**　By evolving along this family over an inverse-polynomial time scale, we obtain a network with polynomially bounded weights whose pushforward matches the low-degree moments of $\\mathcal{N}\\left\( {0,1}\\right\)$ .
+### ② 机制为何解决限制　2.5 / 4
 
-### 3. 核心主张与证据的匹配　3 / 4
+比录用均值高 0.63
 
-保留意见　结果支持的是 SQ 模型中存在困难族的最坏情形结论，不支持一般计算不可解，也没有给出与下界匹配的上界。
+**主要保留**　引言说明了如何在压低权重的同时保持低阶矩，但所选证据没有接全从一维矩匹配到保持小规模的高维困难实例这一环。
 
-改写建议　分别写出学习下界与高斯检验结论所需的输出维数和误差条件，给出对应定理编号。
+**改写建议**　在保持低阶矩的构造后补一句，交代怎样嵌入高维网络而仍满足规模限制。
 
-> **I0026 · 字符 0–282**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
+②项可用评测设计怎样区分备选解释、定理依靠什么条件或观测怎样排除混杂来说明。请勿为了提高这一项而虚构新机制。
 
-> **I0032 · 字符 0–158**　- For all $f \\in \\mathcal{F},{\\mathrm{d}}\_{\\mathrm{{TV}}}\\left\( {\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\) ,{D}\_{f}}\\right\) = \\Omega \\left\( 1\\right\) ,{}^{1}$
+<details><summary>本项 0–4 分判定标准</summary>
 
-> **I0033 · 字符 0–119**　- Every output coordinate of $f$ is a sum of $O\\left\( {\\log d/\\log \\log d}\\right\)$ ReLUs, with poly\(d\)-bounded weights.
+| 分档 | 标准 |
+|---|---|
+| 0 分 | 只有模块名、目标或口号，或所述作用方向与主张相冲突。 |
+| 1 分 | 改动和预期效果都提到了，连接两者的关键环节仍空着。 |
+| 2 分 | 旧限制、改变的环节和预期作用能连成一条链；常规机制把设计解释通顺即可。 |
+| 2.5 分（本稿） | 已满足 2 分条件，且原句有进一步的证据；距 3 分还差一个能具体指出的环节。 |
+| 3 分 | 说全旧限制如何产生、所改环节、作用结果。还须解释为何这条链绕开一项具体的核心权衡，或给出能把所称机制与一个具体替代解释区分开的关键对照。 |
+| 4 分 | 具备 3 分的机制链，进一步点明偏离常规预期的关键原因；再用能区分两种解释的结果、必要性论证或反例说明为什么偏偏这个环节决定结果。 |
 
-> **I0034 · 字符 0–223**　- Any ${SQ}$ algorithm which can distinguish between ${D}\_{f}$ and $\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left\( 1\\right\) }$ time and/or samples.
+半分须有超过低一档的原句证据，并指出上档尚缺的一环。
 
-### 4. 问题分量与推进杠杆　2 / 4
+</details>
 
-保留意见　下界说明允许输出任意近似分布也不能绕开这一 SQ 障碍，但引言没有展示它如何在不同任务中产生可核查的下游结果。
+<details><summary>查看原文依据</summary>
 
-改写建议　说明下界排除了哪一类统计查询学习器，并写出这些学习器可用的精度与查询预算。
+> **I0049**　\[DKS17\] showed that if $D$ ’s moments match those of $\\mathcal{N}\\left\( {0,1}\\right\)$ up to some degree $m$ , then under mild conditions, any SQ algorithm for this task requires at least ${d}^{\\Omega \\left\( m\\right\) }$ queries \(Lemma 3.3\).
 
-> **I0009 · 字符 0–132**　The learner is given $n$ samples from $D$ , and their goal is to output the description of some distribution which is close to $D$ .
+> **I0061**　It is not hard to ensure the existence of such $f$ with essentially infinite weights \(Corollary 4.2 and Lemma 4.4\).
 
-> **I0026 · 字符 0–282**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
+> **I0063**　We design and analyze a certain ODE which defines a one-parameter family of perturbations to $f$ , such that the low-degree moments of the corresponding pushforwards remain unchanged over time.
 
-> **I0036 · 字符 0–250**　Note this implies hardness even of improperly learning such pushforwards: not only is it hard to recover the parameters of the network or output a network close to the underlying distribution ${D}\_{f}$ , but it is hard to learn any distribution close
+> **I0064**　By evolving along this family over an inverse-polynomial time scale, we obtain a network with polynomially bounded weights whose pushforward matches the low-degree moments of $\\mathcal{N}\\left\( {0,1}\\right\)$ .
 
-> **I0037 · 字符 0–14**　to ${D}\_{f}$ .
+I=引言段 · B=正文段 · A=归档引言段
+
+</details>
+
+<a id="intro-support"></a>
+
+### ③ 核心主张与证据的匹配　3 / 4
+
+比录用均值高 1.19
+
+**主要保留**　结果支持的是 SQ 模型中存在困难族的最坏情形结论，不支持一般计算不可解，也没有给出与下界匹配的上界。
+
+**改写建议**　分别写出学习下界与高斯检验结论所需的输出维数和误差条件，给出对应定理编号。
+
+<details><summary>本项 0–4 分判定标准</summary>
+
+| 分档 | 标准 |
+|---|---|
+| 0 分 | 没有可核查的发现，或所举结果直接抵触核心主张。 |
+| 1 分 | 有观察、数字或定理名，但对象、比较或条件缺到无法判断是否支撑核心主张。 |
+| 2 分 | 引言里的结果或命题能支撑限定场景中的常规结论；主要比较清楚，重要对照或外推范围仍有限。 |
+| 3 分（本稿） | 主张的范围、匹配的比较或命题和结果均明确。引文还须给出应对一个主要混淆的有区分力对照、明确的适用边界或一项能检验核心结论的反例。 |
+| 4 分 | 实际主张范围和限制明示，且能排除最有力的替代解释。可以是具区分力的关键对照加一个实质不同设置的独立印证，也可以是显式假设下的结论加紧界、必要条件或反例。结论的边界须与这些证据一致。 |
+
+半分须有超过低一档的原句证据，并指出上档尚缺的一环。
+
+</details>
+
+<details><summary>查看原文依据</summary>
+
+> **I0026**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
+
+> **I0032**　- For all $f \\in \\mathcal{F},{\\mathrm{d}}\_{\\mathrm{{TV}}}\\left\( {\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\) ,{D}\_{f}}\\right\) = \\Omega \\left\( 1\\right\) ,{}^{1}$
+
+> **I0033**　- Every output coordinate of $f$ is a sum of $O\\left\( {\\log d/\\log \\log d}\\right\)$ ReLUs, with poly\(d\)-bounded weights.
+
+> **I0034**　- Any ${SQ}$ algorithm which can distinguish between ${D}\_{f}$ and $\\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ with high probability for all $f \\in \\mathcal{F}$ requires ${d}^{\\omega \\left\( 1\\right\) }$ time and/or samples.
+
+I=引言段 · B=正文段 · A=归档引言段
+
+</details>
+
+<a id="intro-leverage"></a>
+
+### ④ 问题分量与推进杠杆　2 / 4
+
+**最弱项** · 比录用均值高 0.02
+
+**主要保留**　下界说明允许输出任意近似分布也不能绕开这一 SQ 障碍，但引言没有展示它如何在不同任务中产生可核查的下游结果。
+
+**改写建议**　说明下界排除了哪一类统计查询学习器，并写出这些学习器可用的精度与查询预算。
+
+<details><summary>本项 0–4 分判定标准</summary>
+
+| 分档 | 标准 |
+|---|---|
+| 0 分 | 只有重要性、首创或榜单口号，看不到谁受到什么限制。 |
+| 1 分 | 说出具体不便，谁被卡住、后果或改善怎样传到使用者，至少一环仍只靠猜。 |
+| 2 分（本稿） | 具体痛点、受影响对象和直接改善连得起来；收益局限于当前任务、实现或一组相近条件。 |
+| 3 分 | 选句合起来须交代哪类不同问题或使用者反复受到同一个具体瓶颈限制，以及推进后哪个可核查的下游结果已得到，或哪条明确的一般条件保证可以做到什么。列用途、预计会受益、同一任务上提分均不够。 |
+| 4 分 | 具备 3 分的两环。还要在引文中同时给出旧约束曾使哪类有意义的下游工作不可行，如今为何或在什么条件下可行，以及实质不同场景的兑现或一条边界明确、能迁移到一类问题的保证。领域很大、提高幅度很大都不能单独成立。 |
+
+半分须有超过低一档的原句证据，并指出上档尚缺的一环。
+
+</details>
+
+<details><summary>查看原文依据</summary>
+
+> **I0009**　The learner is given $n$ samples from $D$ , and their goal is to output the description of some distribution which is close to $D$ .
+
+> **I0026**　We show there is no polynomial-time statistical query \(SQ\) algorithm which can learn the distribution of $f\\left\( g\\right\)$ , when $g \\sim \\mathcal{N}\\left\( {0,\\mathrm{{Id}}}\\right\)$ and each output coordinate of $f$ is a one-hidden-layer neural networks of logarithmic hidden size.
+
+> **I0036**　Note this implies hardness even of improperly learning such pushforwards: not only is it hard to recover the parameters of the network or output a network close to the underlying distribution ${D}\_{f}$ , but it is hard to learn any distribution close
+
+> **I0037**　to ${D}\_{f}$ .
+
+I=引言段 · B=正文段 · A=归档引言段
+
+</details>
 
 ## 正文风险自查清单
 
-以下问题供作者和编辑回查原稿。高风险项列出需要验证的条件，排序分只取自引言。
+<details><summary>本次正文核查对照的 3 条引言承诺</summary>
 
-引言承诺　There is a family of small, one-hidden-layer ReLU Gaussian pushforwards that are a constant total variation distance from a standard Gaussian, yet no efficient statistical query \(SQ\) algorithm can distinguish all members from that Gaussian.
+<a id="target-1"></a>
 
-> **A009 · 字符 387–453**　yet no efficient SQ algorithm can distinguish them from a Gaussian
+① There is a family of small, one-hidden-layer ReLU Gaussian pushforwards that are a constant total variation distance from a standard Gaussian, yet no efficient statistical query \(SQ\) algorithm can distinguish all members from that Gaussian.
 
-引言承诺　The distinguishing lower bound also rules out efficient improper learning in the SQ model: allowing the learner to output a distribution outside the network class does not avoid the lower bound.
+> **A009**　yet no efficient SQ algorithm can distinguish them from a Gaussian
 
-> **A010 · 字符 5–72**　this implies hardness even of improperly learning such pushforwards
+I=引言段 · B=正文段 · A=归档引言段
 
-引言承诺　A finite-time ODE perturbation yields a ReLU network with polynomially bounded weights while preserving the low-degree moments of its Gaussian pushforward.
+<a id="target-2"></a>
 
-> **A016 · 字符 239–322**　the low-degree moments of the corresponding pushforwards remain unchanged over time
+② The distinguishing lower bound also rules out efficient improper learning in the SQ model: allowing the learner to output a distribution outside the network class does not avoid the lower bound.
 
-### 跨设置与消融
+> **A010**　this implies hardness even of improperly learning such pushforwards
 
-**次要提醒（行文澄清或笔误修补即可）**
+I=引言段 · B=正文段 · A=归档引言段
 
-平滑后仍能分离的结论在哪些噪声尺度和矩阶上成立？
+<a id="target-3"></a>
 
-核查动作　把噪声尺度随矩阶变化的条件写进界中，并列出固定尺度下能得到的结论。
+③ A finite-time ODE perturbation yields a ReLU network with polynomially bounded weights while preserving the low-degree moments of its Gaussian pushforward.
 
-> **B0132 · 字符 12–80**　we convolve a suitable scaling of the pushforward by a thin Gaussian
+> **A016**　the low-degree moments of the corresponding pushforwards remain unchanged over time
 
-### 推导与设计严谨性
+I=引言段 · B=正文段 · A=归档引言段
 
-**次要提醒（行文澄清或笔误修补即可）**
+</details>
 
-式（2）改写时，对角因子的次序可能写反。现有文字只够定位这个疑点。
+<a id="risk-promise_match-1"></a>
 
-核查动作　从同一行约束重新代入简化后的速度式，并核对初值。若是排印次序问题，给出更正及其不影响后续界的理由。
+### 用复制输出坐标扩大维数后，是否仍能得到引言所称的高斯不可区分性？
 
-> **B0107 · 字符 228–253**　Then \(2\) is equivalent to
+高风险（可能动摇核心主张，须重点核实） · 证据与承诺匹配度
 
-**主文未展开该补充细节**
+若这种扩维改变了检验问题，较高维的承诺需要另外论证。
 
-可逆性和连续性的辅助推导指向补充证明，主文未展开该步。
+**核查动作**　把学习下界与对高维高斯的检验结论分开陈述，检验复制坐标后的联合分布是否仍满足后者假设。
 
-核查动作　给出附件的引理号，并在主文写明调用它所需的条件。
+> **B0056**　by a padding argument \(i.e. by duplicating output coordinates\)
 
-> **B0116 · 字符 458–482**　Fact 2.1, see supplement
+I=引言段 · B=正文段 · A=归档引言段
 
-### 基线公平性与隐性代价
+<a id="risk-robustness-1"></a>
 
-**主文未展开该补充细节**
+### 平滑后仍能分离的结论在哪些噪声尺度和矩阶上成立？
 
-与先前两隐层结果比较时，从监督到无监督下界的传递步骤指向补充材料。
+次要提醒（行文澄清或笔误修补即可） · 跨设置与消融
 
-核查动作　标明该归约的位置，并并列列出两种设定的网络大小与查询精度。
+**核查动作**　把噪声尺度随矩阶变化的条件写进界中，并列出固定尺度下能得到的结论。
 
-> **B0030 · 字符 659–760**　\(see supplement\) that this lower bound immediately implies a lower bound for the unsupervised problem
+> **B0132**　we convolve a suitable scaling of the pushforward by a thin Gaussian
 
-### 证据与承诺匹配度
+I=引言段 · B=正文段 · A=归档引言段
 
-**高风险（可能动摇核心主张，须重点核实）**
+<a id="risk-rigor-1"></a>
 
-用复制输出坐标扩大维数后，是否仍能得到引言所称的高斯不可区分性？若这种扩维改变了检验问题，较高维的承诺需要另外论证。
+### 式（2）改写时，对角因子的次序可能写反
 
-核查动作　把学习下界与对高维高斯的检验结论分开陈述，检验复制坐标后的联合分布是否仍满足后者假设。
+次要提醒（行文澄清或笔误修补即可） · 推导与设计严谨性
 
-> **B0056 · 字符 1549–1611**　by a padding argument \(i.e. by duplicating output coordinates\)
+现有文字只够定位这个疑点。
+
+**核查动作**　从同一行约束重新代入简化后的速度式，并核对初值。若是排印次序问题，给出更正及其不影响后续界的理由。
+
+> **B0107**　Then \(2\) is equivalent to
+
+I=引言段 · B=正文段 · A=归档引言段
+
+<a id="risk-rigor-2"></a>
+
+### 可逆性和连续性的辅助推导指向补充证明，主文未展开该步
+
+主文未展开该补充细节 · 推导与设计严谨性
+
+**核查动作**　给出附件的引理号，并在主文写明调用它所需的条件。
+
+> **B0116**　Fact 2.1, see supplement
+
+I=引言段 · B=正文段 · A=归档引言段
+
+<a id="risk-comparators_cost-1"></a>
+
+### 与先前两隐层结果比较时，从监督到无监督下界的传递步骤指向补充材料
+
+主文未展开该补充细节 · 基线公平性与隐性代价
+
+**核查动作**　标明该归约的位置，并并列列出两种设定的网络大小与查询精度。
+
+> **B0030**　\(see supplement\) that this lower bound immediately implies a lower bound for the unsupervised problem
+
+I=引言段 · B=正文段 · A=归档引言段
 
 <details><summary>技术审计与回执</summary>
 
-引言匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。
+稿件 6a0e7009973d6159266fffd6
 
-已绑定归档匿名稿与材料门禁。分项及保留意见取自原答；样板的中文改写建议和核查问句由编辑整理。
+| 范围 | 匿名检查 | 完整度检查 |
+|---|---|---|
+| 引言 | 已核对归档门禁与来源 | 已核对归档门禁与来源 |
+| 正文 | 已核对归档门禁与来源 | 已核对归档门禁与来源 |
 
-正文匿名检查　已核对归档门禁与来源。完整度　已核对归档门禁与来源。
+引言　已绑定归档匿名稿与材料门禁。
 
-同版全文及其配图已通过历史材料门禁。本次按原正文块号复核。逐字定位与判断是否正确分别核算。
+引言　分项及保留意见取自原答；样板的中文改写建议和核查问句由编辑整理。
+
+正文　同版全文及其配图已通过历史材料门禁。
+
+正文　本次按原正文块号复核。
+
+正文　逐字定位与判断是否正确分别核算。
 
 唯一回指　24 次文字引用通过，0 次图像引用按图块及文件指纹通过，0 次未通过。多项共用一处时分别计次。
 
-本次新增　输入 0 tokens，输出 0 tokens，费用 $0。
+各行列出原回执的用量和费用。合计只计入本次新增。
 
-编号 V1 · 历史回执 · gpt-6.2-sol Batch / medium　输入 7624（含缓存读 3729、写 3892），输出 1271 tokens，用量折合 $0.01140945。
+| 阶段 | 来源 | 模型 | 输入 tokens | 输出 tokens | 费用 |
+|---|---|---|---|---|---|
+| 编号 V1 | 历史回执 · Batch | gpt-6.2-sol / medium | 7624（缓存读 3729、写 3892） | 1271 | <span title="$0.01140945">$0.01</span> |
+| V3 引言立靶 | 历史回执 · Batch | gpt-6.2-sol / medium | 3978（缓存读 0、写 3975） | 491 | <span title="$0.00742675">&lt;$0.01</span> |
+| V3 正文四项 | 历史回执 · Batch | gpt-6.2-sol / medium | 24317（缓存读 1658、写 22656） | 2103 | <span title="$0.0389209">$0.04</span> |
+| 合计（本次新增） | — | — | 0（缓存读 0、写 0） | 0 | <span title="$0">&lt;$0.01</span> |
 
-V3 引言立靶 · 历史回执 · gpt-6.2-sol Batch / medium　输入 3978（含缓存读 0、写 3975），输出 491 tokens，用量折合 $0.00742675。
+</details>
 
-V3 正文四项 · 历史回执 · gpt-6.2-sol Batch / medium　输入 24317（含缓存读 1658、写 22656），输出 2103 tokens，用量折合 $0.0389209。
+<details><summary>公开评分标准与实证依据</summary>
+
+### 引言总分怎样算
+
+四项围绕同一条主张，各取 0–4 分，只凭引言原句作证。四项等权相加，满分 16。每张卡片都能展开查看本项分档及本稿命中档。
+
+### 为什么正文风险不扣总分？
+
+同批匿名稿上，按四项正文核查加总后，区分录用与拒稿的表现更弱。正文疑点单独列给作者核实，避免一个可修笔误拖低整稿分数。
+
+| 比较 | 匿名顶会录拒排对率 |
+|---|---|
+| 引言四项 | 72.3% |
+| 全文直读 | 71.2% |
+| 引言直读 | 66.9% |
+| 旧正文扣分（已弃用） | 65.4% |
+| 随机 | 50% |
+
+111 篇共同有效历史稿；420 对同届录用和拒稿稿件，同分计半。65.4% 对应四项正文核查加总。另一种正文综合打分为 67.1%。
+
+### 引文对判断的支持率
+
+| 比较 | 引文证据独立复核支持率 |
+|---|---|
+| 引言分项原句 | 90.6% |
+| 正文核查引用 | 89.0% |
+| 直接读引言（黑盒） | 12.5% |
+
+独立模型请求复核。引言分项 174/192，正文核查 170/191，直接读引言 6/48。抽查对象和分母不同，支持率衡量引用能否支撑该次判断。
+
+### 点图的参考样本
+
+- 顶会录用均值 · 254 篇 · gpt-6.2-sol。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的录用稿。
+- 顶会拒稿均值 · 78 篇 · gpt-6.2-sol。ICLR、NeurIPS 历史匿名初稿；筛查与独立复核中具有有效引言四项分的拒稿。
+- CCF-A · 27 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 27 篇。
+- CCF-B · 29 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。
+- CCF-C · 29 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 29 篇。
+- 目录外 · 28 篇 · gpt-6.2-sol。2023–2025 年开发集已发表论文引言；本档送评 30 篇，有效 28 篇。
+
+录用样本总分第 90 百分位为 9.5/16，同分稿可能跨过前 10% 的边界。首屏比例按严格低于本稿的篇数计算。开发集的分档按发表场所划分，每档送评 30 篇，均值只用有效评分。各档跨学科、样本较小，差异也受抽样构成影响。
+
+### 适用边界
+
+区分录用和拒稿，比区分录用稿内部档次容易。另一模型 gpt-6.2-astra 在 ICLR 2026 的 252 篇共同有效稿上，区分 Oral 与 Poster 的实测排对率为 60.8%。这些群体结果不能换算成单篇录用概率。
+
+评测、资源或理论稿在②作用机制项可能被低估。正文高风险也可能放大可修的符号问题，请结合出处和核查动作判断。
 
 </details>

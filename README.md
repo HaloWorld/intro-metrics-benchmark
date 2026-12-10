@@ -50,7 +50,7 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 | `report.md` | 在编辑器中对照修改，把建议发给合作者或存入版本库。 |
 | `report.json` | 接入脚本，读取分数、正文风险、引文位置和费用回执。 |
 
-JSON 顶层有六个字段。`schema_version` 标记契约版本，`mode` 记录本次模式，`source_id` 标识编号后的引言。`intro` 含四项及总分（缺测时 `total` 为 `null`），`body` 含正文发现及状态（`ready`、`withheld` 或 `not_requested`），`quality` 记录输入筛查、引文核验和计费。[完整 JSON 样板](examples/publication_review/6a0e7009/report.json) · [报告 Schema](publication_review/standards/v1/report.schema.json)
+JSON 顶层有六个必填字段。`schema_version` 标记契约版本，`mode` 记录本次模式，`source_id` 标识编号后的引言。`intro` 含四项及总分（缺测时 `total` 为 `null`），`body` 含正文发现及状态（`ready`、`withheld` 或 `not_requested`），`quality` 记录输入筛查、引文核验和计费。1.1.0 生成的报告另有日期 `generated_at`，文字引文可带最多 400 字的上下文。旧版报告仍可直接打开和渲染。[完整 JSON 样板](examples/publication_review/6a0e7009/report.json) · [报告 Schema](publication_review/standards/v1/report.schema.json)
 
 退出码 `0` 表示所选模块均已完成，`1` 表示报告已保存但有模块缺测，`2` 表示输入、下载或输出失败。缺测原因见终端和报告。
 
