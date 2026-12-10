@@ -1,9 +1,11 @@
 """Offline author-facing comparisons, calibration and local evidence controls."""
 
 import json
+import re
 from copy import deepcopy
 from decimal import Decimal
 from html.parser import HTMLParser
+from pathlib import Path
 
 import pytest
 
@@ -12,7 +14,7 @@ from publication_review import references
 from publication_review.batch import BATCH
 from publication_review.model import AXES, INTRO
 from publication_review.render import (
-    citation_text, delta_text, finding_text, html_report, markdown, split_title, target_numbers, top_three,
+    citation_text, delta_text, finding_text, html_report, markdown, split_title, standards, target_numbers, top_three,
 )
 
 
@@ -53,12 +55,14 @@ def test_extra_profile_needs_only_configuration(tmp_path, monkeypatch):
         **data["profiles"][2],
         "id": "added-profile",
         "label": "追加参考 <实例>",
-        "source_note": "本地测试用同一实测分布",
+        "source_note": "本地 <测试> | *实测*",
+        "model": "reader<2>|v",
         "default_on": False,
     }
     extra.pop("total_histogram")
     extra.pop("total_quantiles")
     data["profiles"].append(extra)
+    data["profiles"][0]["source_note"] = "单独提供的录用稿来源 <甲>"
     path = tmp_path / "profiles.json"
     path.write_text(json.dumps(data))
     monkeypatch.setattr(references, "PROFILE_PATH", path)
@@ -71,6 +75,14 @@ def test_extra_profile_needs_only_configuration(tmp_path, monkeypatch):
         'id="note-added-profile" hidden' in rendered
         and "追加参考 &lt;实例&gt;" in rendered
     )
+    dialog = rendered.split('<dialog id="standards"')[1].split("</dialog>")[0]
+    folded = markdown(sample("6a0e7009")).split("<summary>公开评分标准与实证依据</summary>")[1]
+    assert '<th scope="col">模型</th>' in dialog
+    assert "| 参考组 | 有效篇数 | 总分均值 | 模型 | 样本来源 |" in folded
+    assert "reader&lt;2&gt;|v" in dialog and r"reader&lt;2&gt;\|v" in folded
+    assert "本地 &lt;测试&gt; | *实测*" in dialog and r"本地 &lt;测试&gt; \| \*实测\*" in folded
+    for output in (dialog, folded):
+        assert "单独提供的录用稿来源 &lt;甲&gt;" in output
     data["profiles"][-1]["id"] = 'bad" onclick="alert(1)'
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError):
@@ -89,6 +101,60 @@ class Elements(HTMLParser):
 
     def handle_data(self, data):
         self.text.append(data)
+
+
+def test_standards_figures_references_and_limits_agree_across_formats():
+    profiles = references.read_profiles()
+    accepted = next(p for p in profiles if p["id"] == "accepted")
+    h, m = (standards(profiles, accepted, md=md) for md in (False, True))
+    tags = Elements(h).tags
+    assert sum(tag == "figure" and a.get("class") == "evidence-chart" for tag, a in tags) == 2
+    assert sum(tag == "figcaption" for tag, _ in tags) == 2
+    assert h.count('class="chance-line"') == 4 and h.count("50% 随机") == 1
+    assert h.count("<strong>") == 5 and re.search(r"\n- \*\*[^\n*]+[：。]\*\*", m) is None
+    assert "<th scope=\"col\">模型</th>" not in h and "| 模型 |" not in m
+    assert all(word not in m for word in ("点图", "图中", "每张卡片"))
+
+    evidence_doc = (Path(__file__).resolve().parents[1] / "docs" / "evidence.md").read_text()
+    iclr = re.search(r"^\| ICLR 2026，(\d+) 篇 \| ([\d.]+%) \|", evidence_doc, re.M)
+    assert iclr, "The ICLR cohort and rubric result must be verifiable in docs/evidence.md"
+    below, ties, n = references.standing(accepted["total_quantiles"]["90"], accepted)
+    for output in (h, m):
+        assert all(word in output for word in (
+            "四种评分方法把录用稿排在前面的比例", "所引原句能支撑判断的比例",
+            "111 篇", "420 对", "72.3%", "71.2%", "66.9%", "65.4%", "67.1%", "50%",
+            "90.6%", "174/192", "89.0%", "170/191", "12.5%", "6/48", "约一成",
+            "每档送评 30 篇", "gpt-6.2-astra", "ICLR 2026", f"{iclr[1]} 篇", iclr[2], "Oral", "Poster",
+            f"{accepted['total_mean']:.2f}/16", f"{accepted['total_quantiles']['90']:g}/16",
+            f"{n} 篇中有 {below} 篇", f"{ties} 篇同分", f"高于 {100 * below / n:.1f}%",
+        ))
+        assert output.count("gpt-6.2-sol") == 1
+        assert "开发集" not in output and "独立模型请求复核" not in output
+    for p in profiles:
+        assert f"<td>{p['n']}</td><td>{p['total_mean']:.2f}</td>" in h
+        assert f"| {p['n']} | {p['total_mean']:.2f} |" in m
+
+
+def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_path, monkeypatch):
+    from publication_review import render
+
+    evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
+    outcomes = evidence["outcomes"]
+    outcomes["series"][0][1] = 74.8
+    outcomes["note"] = outcomes["note"].replace("111", "123").replace("420", "456").replace("67.1", "63.7")
+    evidence["quote_support"] = {
+        "title": "自定义 <图题>", "series": [["新方法 <x>", 53.2]], "note": "自定义 <说明>",
+    }
+    (tmp_path / "validation.json").write_text(json.dumps(evidence))
+    monkeypatch.setattr(render, "STANDARD", tmp_path)
+    profiles = references.read_profiles()
+    accepted = next(p for p in profiles if p["id"] == "accepted")
+    for md in (False, True):
+        out = standards(profiles, accepted, md=md)
+        for expected in ("123 篇", "456 对", "63.7%", "自定义 &lt;图题&gt;", "新方法 &lt;x&gt;", "53.2%", "自定义 &lt;说明&gt;"):
+            assert expected in out
+        visible = out if md else " ".join(Elements(out).text)
+        assert visible.count("74.8%") == 2 and "72.3%" not in visible
 
 
 @pytest.mark.parametrize(
