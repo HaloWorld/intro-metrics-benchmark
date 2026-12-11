@@ -26,8 +26,9 @@ def api_key():
 def cache_dir(explicit=None):
     target = (
         explicit
+        or os.environ.get("PREBUTTAL_CACHE")
         or os.environ.get("PUBLICATION_REVIEW_CACHE")
-        or user_cache_path("publication-review", appauthor=False)
+        or user_cache_path("prebuttal", appauthor=False)
     )
     return Path(target).expanduser()
 

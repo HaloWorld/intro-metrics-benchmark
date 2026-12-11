@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from publication_review import save, validate
+from prebuttal import save, validate
 
 SAMPLES = ("cebdba6c", "6739e450", "6a0e7009")
 SOURCE = Path(__file__).resolve().parent

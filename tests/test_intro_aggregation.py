@@ -2,12 +2,12 @@
 
 import pytest
 
-from publication_review.aggregation import summarize
-from publication_review.model import INTRO, Evidence, EvidenceError
-from publication_review.references import standing
-from publication_review.render import score_text
-from publication_review.review import selected_citations
-from publication_review.source import prepare
+from prebuttal.aggregation import summarize
+from prebuttal.model import INTRO, Evidence, EvidenceError
+from prebuttal.references import standing
+from prebuttal.render import score_text
+from prebuttal.review import selected_citations
+from prebuttal.source import prepare
 
 
 def test_half_ticks_boundary_and_earliest_tied_medoid():

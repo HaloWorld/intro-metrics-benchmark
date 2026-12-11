@@ -10,14 +10,14 @@ from unittest.mock import patch
 import pytest
 from jsonschema import Draft202012Validator, ValidationError
 
-from examples.publication_review.reproduce import SAMPLES, sample
-from publication_review import SCHEMA_PATH, review, validate
-from publication_review.__main__ import main
-from publication_review.model import AXES, INTRO, LEVELS, Evidence, EvidenceError
-from publication_review.reader import IntroRead
-from publication_review.render import html_report, markdown
-from publication_review.source import markdown as read_md
-from publication_review.source import mask, prepare
+from examples.prebuttal.reproduce import SAMPLES, sample
+from prebuttal import SCHEMA_PATH, review, validate
+from prebuttal.__main__ import main
+from prebuttal.model import AXES, INTRO, LEVELS, Evidence, EvidenceError
+from prebuttal.reader import IntroRead
+from prebuttal.render import html_report, markdown
+from prebuttal.source import markdown as read_md
+from prebuttal.source import mask, prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -150,12 +150,12 @@ def varied_intro_batch(rows, cache):
 
 
 def test_batch_wire_identity_cache_paths_and_representative_evidence(tmp_path):
-    from publication_review.reader import request_for
+    from prebuttal.reader import request_for
 
     source = prepare(PAPER, "intro")
     frozen = request_for("v1", {"introduction": source.intro})
     key = frozen["custom_id"]
-    with patch("publication_review.reader.batch.run", side_effect=varied_intro_batch) as submit:
+    with patch("prebuttal.reader.batch.run", side_effect=varied_intro_batch) as submit:
         report = review(PAPER, transport="batch", cache=tmp_path)
     [call] = submit.call_args_list
     rows = call.args[0]
@@ -210,7 +210,7 @@ def test_one_failed_read_still_scores_and_is_audited(tmp_path, problem, why):
         return records
 
     stages = []
-    with patch("publication_review.reader.batch.run", side_effect=submit):
+    with patch("prebuttal.reader.batch.run", side_effect=submit):
         report = review(PAPER, cache=tmp_path, transport="batch", progress=stages.append)
     intro = report["intro"]
     agg = intro["aggregation"]
@@ -236,7 +236,7 @@ def test_two_survivors_withhold_scores_and_explain_both_failures(tmp_path):
         records[rows[1]["custom_id"]].update(status="provider_failure", response_id=None)
         return records
 
-    with patch("publication_review.reader.batch.run", side_effect=submit):
+    with patch("prebuttal.reader.batch.run", side_effect=submit):
         intro = review(PAPER, cache=tmp_path, transport="batch")["intro"]
     assert intro["status"] == "withheld" and intro["total"] is None and intro["items"] is None
     assert "认出" in intro["reason"] and "API" in intro["reason"]
@@ -248,8 +248,8 @@ def test_two_survivors_withhold_scores_and_explain_both_failures(tmp_path):
 
 
 def test_interrupted_batch_keeps_original_members_even_on_sync_resume(tmp_path):
-    from publication_review import reader
-    from publication_review.storage import digest, dump
+    from prebuttal import reader
+    from prebuttal.storage import digest, dump
 
     batches = []
 
@@ -277,9 +277,9 @@ def test_interrupted_batch_keeps_original_members_even_on_sync_resume(tmp_path):
 
 
 def test_unreadable_batch_state_preserves_unknown_spend_without_resubmission(tmp_path):
-    from publication_review import batch
-    from publication_review.reader import request_for
-    from publication_review.storage import digest, dump
+    from prebuttal import batch
+    from prebuttal.reader import request_for
+    from prebuttal.storage import digest, dump
 
     base = request_for("v1", {"introduction": prepare(PAPER, "intro").intro})
     key = base["custom_id"]
@@ -298,7 +298,7 @@ def test_unreadable_batch_state_preserves_unknown_spend_without_resubmission(tmp
 def test_public_entry_and_local_receipt_replay(tmp_path):
     requests = []
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(answers(), requests),
     ):
         a = review(PAPER, transport="batch", cache=tmp_path)
@@ -318,7 +318,7 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
         b["quality"]["billing"]["receipts"][0]["origin"] == "cache"
         and b["quality"]["billing"]["new_input_tokens"] == 200
     )
-    with patch("publication_review.reader.batch.run", side_effect=AssertionError):
+    with patch("prebuttal.reader.batch.run", side_effect=AssertionError):
         c = review(PAPER, mode="full", transport="batch", cache=tmp_path, offline=True)
     assert c["body"] == b["body"] and c["intro"] == b["intro"]
     assert (
@@ -330,11 +330,11 @@ def test_public_entry_and_local_receipt_replay(tmp_path):
 
 def test_cli_with_only_an_introduction(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path / "cache"))
     Path("intro.txt").write_text(INTRO_TEXT)
-    out = Path("publication-review-report")
+    out = Path("prebuttal-report")
     with patch(
-        "publication_review.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])
+        "prebuttal.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])
     ) as read:
         assert main(["intro.txt"]) == 2
         error = capsys.readouterr()
@@ -365,7 +365,7 @@ def test_terminal_progress_keeps_colored_history_when_interrupted(monkeypatch):
     from io import StringIO
     from threading import Event
 
-    from publication_review.progress import cli_progress
+    from prebuttal.progress import cli_progress
 
     monkeypatch.setenv("TERM", "xterm-256color")
     monkeypatch.delenv("NO_COLOR", raising=False)
@@ -406,12 +406,12 @@ def test_terminal_progress_reports_withheld_and_write_errors(tmp_path, monkeypat
     monkeypatch.setattr(sys, "stderr", stream)
     monkeypatch.setenv("TERM", "xterm-256color")
     monkeypatch.delenv("NO_COLOR", raising=False)
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path / "cache"))
     doc = tmp_path / "intro.txt"
     doc.write_text(INTRO_TEXT)
     reply = answers()["v1"]
     reply["unusable"] = True
-    with patch("publication_review.reader.Reader.read_intro", return_value=intro_reads(reply)):
+    with patch("prebuttal.reader.Reader.read_intro", return_value=intro_reads(reply)):
         assert main([str(doc), "--intro-only", "-o", str(tmp_path / "out")]) == 1
     history = [row.split("\r\033[2K")[-1] for row in stream.getvalue().split("\n")]
     assert any("\033[33m! 缺测\033[0m  评估引言" in row for row in history)
@@ -419,14 +419,14 @@ def test_terminal_progress_reports_withheld_and_write_errors(tmp_path, monkeypat
     assert not any("✓ 完成\033[0m  评估引言" in row for row in history)
     stream.seek(0)
     stream.truncate()
-    with patch("publication_review.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])):
+    with patch("prebuttal.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])):
         assert main([str(doc), "--intro-only", "-o", str(doc)]) == 2
     assert "\033[31m× 失败\033[0m  写入报告" in stream.getvalue()
 
     monkeypatch.setenv("NO_COLOR", "1")
     stream.seek(0)
     stream.truncate()
-    with patch("publication_review.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])):
+    with patch("prebuttal.reader.Reader.read_intro", return_value=intro_reads(answers()["v1"])):
         assert main([str(doc), "--intro-only", "-o", str(tmp_path / "out")]) == 0
     plain = stream.getvalue()
     assert "✓ 完成  写入报告" in plain and "进行中" in plain
@@ -437,7 +437,7 @@ def test_terminal_tracks_both_parallel_stages(monkeypatch):
     import re
     from io import StringIO
 
-    from publication_review.progress import cli_progress
+    from prebuttal.progress import cli_progress
 
     class Terminal(StringIO):
         def isatty(self):
@@ -461,8 +461,8 @@ def test_terminal_tracks_both_parallel_stages(monkeypatch):
 
 
 def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path):
-    from publication_review.model import sha
-    from publication_review.reader import Reader
+    from prebuttal.model import sha
+    from prebuttal.reader import Reader
 
     first = " ".join(f"Term{i}" for i in range(42))
     sentence = first + "\n  D."
@@ -476,7 +476,7 @@ def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path
     replies, requests = answers(), []
     replies["v1"]["judgments"]["advance"]["excerpt_ids"] = [3]
     with patch(
-        "publication_review.reader.batch.run", side_effect=fake_transport(replies, requests)
+        "prebuttal.reader.batch.run", side_effect=fake_transport(replies, requests)
     ):
         fresh = review(paper, mode="full", transport="batch", cache=tmp_path / "fresh")
     assert fresh["intro"]["total"] == 8 and fresh["body"]["status"] == "ready"
@@ -495,7 +495,7 @@ def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path
     reader = Reader(legacy, "batch")
     old_payload = {"introduction": source.original_excerpts}
     with patch(
-        "publication_review.reader.batch.run", side_effect=fake_transport(replies, [])
+        "prebuttal.reader.batch.run", side_effect=fake_transport(replies, [])
     ):
         reader.read("v1", old_payload)
         reader.read("claims", old_payload)
@@ -504,7 +504,7 @@ def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path
         })
     partial = review(paper, mode="full", cache=legacy, offline=True)
     assert partial["intro"]["status"] == "withheld" and partial["intro"]["aggregation"]["valid_runs"] == 1
-    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])) as submit:
+    with patch("prebuttal.reader.batch.run", side_effect=fake_transport(replies, [])) as submit:
         filled = review(paper, mode="full", cache=legacy, transport="batch")
     [call] = submit.call_args_list
     assert [row["custom_id"].split("#")[-1] for row in call.args[0]] == ["r2", "r3", "r4"]
@@ -526,7 +526,7 @@ def test_split_sentence_uses_verbatim_source_and_replays_old_selections(tmp_path
 
 @pytest.mark.parametrize("case", ["tail_only", "repeated_sentence", "invalid_role"])
 def test_ambiguous_or_invalid_old_evidence_stays_withheld(tmp_path, case):
-    from publication_review.reader import Reader
+    from prebuttal.reader import Reader
 
     sentence = " ".join(f"Term{i}" for i in range(42)) + " D."
     other = sentence if case == "repeated_sentence" else "Both bounds use D."
@@ -537,7 +537,7 @@ def test_ambiguous_or_invalid_old_evidence_stays_withheld(tmp_path, case):
         judgment["excerpt_ids"] = [2] if case == "tail_only" else [1, 2]
     if case == "invalid_role":
         replies["v1"]["support_roles"]["results"] = [3]
-    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+    with patch("prebuttal.reader.batch.run", side_effect=fake_transport(replies, [])):
         Reader(tmp_path, "batch").read("v1", {"introduction": source.original_excerpts})
     result = review(paper, cache=tmp_path, offline=True)
     assert result["intro"]["status"] == "withheld" and result["intro"]["total"] is None
@@ -551,7 +551,7 @@ def test_ambiguous_or_invalid_old_evidence_stays_withheld(tmp_path, case):
 
 def test_latex_full_report_matches_structured_input(tmp_path):
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(answers(), []),
     ):
         expected = review(PAPER, mode="full", transport="batch", cache=tmp_path)
@@ -582,7 +582,7 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
         "words not present in manuscript"
     )
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(reply, requests),
     ):
         got = review(PAPER, mode="full", transport="batch", cache=tmp_path / "bad-body")
@@ -595,7 +595,7 @@ def test_body_errors_do_not_change_intro_and_intro_abstention_does_not_drive_ris
     reply["v1"]["recognized"] = True
     reply["v1"]["exclusion_reason_zh"] = "读者认出稿件。"
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(reply, []),
     ):
         got = review(
@@ -618,14 +618,14 @@ def duplicate_citation_case(*, within_block=False):
 
 
 def test_unique_local_occurrence_is_extended_on_first_read_and_replay(tmp_path):
-    from publication_review.model import sha
+    from prebuttal.model import sha
 
     paper, replies = duplicate_citation_case()
     raw = replies["risks"]["items"]["robustness"][0]["references"][-1]
     paper["body"].append({"section": "Results", "text": "Nothing else changed " + raw["quote"] + "."})
     requests, stages = [], []
     with patch(
-        "publication_review.reader.batch.run", side_effect=fake_transport(replies, requests)
+        "prebuttal.reader.batch.run", side_effect=fake_transport(replies, requests)
     ):
         fresh = review(paper, mode="full", cache=tmp_path, transport="batch", progress=stages.append)
     assert [s for s, _ in requests] == ["v1"] * 4 + ["claims", "risks"]
@@ -640,7 +640,7 @@ def test_unique_local_occurrence_is_extended_on_first_read_and_replay(tmp_path):
     notes = " ".join(fresh["quality"]["body"]["notes"])
     assert all(word in notes for word in (raw["quote"], "B0001", "B0002", "B0004"))
 
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         cached = review(paper, mode="full", cache=tmp_path, offline=True)
     assert cached["intro"] == fresh["intro"] and cached["body"] == fresh["body"]
     assert cached["quality"]["billing"]["new_usd"] == "0"
@@ -653,7 +653,7 @@ def test_body_diagnostics_list_all_bad_references_in_cli_and_reports(tmp_path, m
     refs["robustness"][0]["references"].append({"block": "B0002", "quote": "A matched budget"})
     refs["rigor"][0]["references"] = [{"block": "B9999", "quote": "missing block"}]
     refs["promise_match"][0]["references"] = [{"block": "B0003", "quote": "a <V3> claim never written"}]
-    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+    with patch("prebuttal.reader.batch.run", side_effect=fake_transport(replies, [])):
         r = review(paper, mode="full", cache=tmp_path, transport="batch")
     issues = r["quality"]["citations"]["issues"]
     assert len(issues) == r["quality"]["citations"]["failed"] == 4
@@ -668,8 +668,8 @@ def test_body_diagnostics_list_all_bad_references_in_cli_and_reports(tmp_path, m
     doc = tmp_path / "paper.json"
     doc.write_text(json.dumps(paper))
     out = tmp_path / "report"
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path))
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path))
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         assert main([str(doc), "-q", "-o", str(out)]) == 1
     printed = capsys.readouterr()
     assert printed.out.strip() == str(out / "report.html")
@@ -694,15 +694,15 @@ def test_source_context_keeps_unique_anchor_and_stops_at_redactions():
 
 
 def test_old_mixed_reselection_receipt_can_complete_offline(tmp_path):
-    from publication_review.citations import quote_choices
-    from publication_review.reader import Reader
+    from prebuttal.citations import quote_choices
+    from prebuttal.reader import Reader
 
     paper, replies = duplicate_citation_case()
     repeated = "during the listening session"
     paper["body"][0]["text"] += f" The lights stayed on {repeated}."
     findings = replies["risks"]["items"]
     findings["rigor"][0]["references"][0]["quote"] = repeated
-    with patch("publication_review.reader.batch.run", side_effect=fake_transport(replies, [])):
+    with patch("prebuttal.reader.batch.run", side_effect=fake_transport(replies, [])):
         first = review(paper, mode="full", cache=tmp_path, transport="batch")
     assert first["quality"]["citations"]["failed"] == 1
 
@@ -712,11 +712,11 @@ def test_old_mixed_reselection_receipt_can_complete_offline(tmp_path):
          "choices": quote_choices(blocks, block, repeated), "original_quote": repeated}
         for i, (axis, block) in enumerate([("robustness", "B0002"), ("rigor", "B0001")], 1)
     ]
-    with patch("publication_review.reader.batch.run", side_effect=fake_transport(
+    with patch("prebuttal.reader.batch.run", side_effect=fake_transport(
         {"risk_citations": {"R1": 0, "R2": 1}}, []
     )):
         Reader(tmp_path, "batch").read("risk_citations", {"references": old_tasks})
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         cached = review(paper, mode="full", cache=tmp_path, offline=True)
     assert cached["body"]["status"] == "ready" and cached["quality"]["citations"]["failed"] == 0
     assert cached["quality"]["billing"]["new_usd"] == "0"
@@ -729,7 +729,7 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
     paper, replies = duplicate_citation_case(within_block=True)
     requests = []
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(replies, requests),
     ):
         original = review(paper, mode="full", transport="batch", cache=tmp_path)
@@ -739,13 +739,13 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
     paths = list((tmp_path / "answers").rglob("*.json"))
     snapshots = {path: path.read_bytes() for path in paths}
     assert len(snapshots) == 6
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         pending = review(paper, mode="full", cache=tmp_path, offline=True)
     assert pending["body"]["status"] == "withheld"
     assert pending["quality"]["billing"]["new_usd"] == "0"
     requests.clear()
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport({"risk_citations": {"R1": 1}}, requests),
     ):
         recovered = review(paper, mode="full", transport="batch", cache=tmp_path)
@@ -791,8 +791,8 @@ def test_reselects_only_failed_body_reference_and_preserves_original_receipts(
     doc = tmp_path / "test.json"
     doc.write_text(json.dumps(paper))
     out = tmp_path / "recovered"
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path))
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path))
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         assert main([str(doc), "--out", str(out)]) == 0
         replay = json.loads((out / "report.json").read_bytes())
         assert replay["mode"] == "full"
@@ -814,13 +814,13 @@ def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path
     )
     requests = []
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(replies, requests),
     ):
         original = review(paper, mode="full", transport="batch", cache=tmp_path)
     requests.clear()
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport({"risk_citations": {"R1": 1, "R2": 0}}, requests),
     ):
         got = review(paper, mode="full", transport="batch", cache=tmp_path)
@@ -829,7 +829,7 @@ def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path
     ] == ["B0002", "B0001"]
     assert got["body"]["status"] == "withheld" and got["body"]["items"] is None
     assert "未获读者确认" in got["body"]["reason"] and got["intro"] == original["intro"]
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         replay = review(paper, mode="full", cache=tmp_path)
         assert (
             replay["body"] == got["body"]
@@ -844,7 +844,7 @@ def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path
     paper["body"][0]["text"] += " The revised manuscript includes another group."
     requests.clear()
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(replies, requests),
     ):
         changed = review(paper, mode="full", transport="batch", cache=tmp_path)
@@ -857,7 +857,7 @@ def test_cached_abstention_is_atomic_and_revised_body_gets_a_fresh_read(tmp_path
 
 
 def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_path):
-    from publication_review.citations import quote_choices
+    from prebuttal.citations import quote_choices
 
     assert not quote_choices({"B1": "Repeated.", "B2": "Repeated."}, "B1", "Repeated")
     assert not quote_choices({"B1": "A [redacted] identity."}, "B1", "[redacted]")
@@ -866,10 +866,10 @@ def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_pa
         {"B1": "A matched budget controls the run."}, "B1", "matched budgets"
     )
     with patch(
-        "publication_review.reader.batch.run", side_effect=fake_transport(answers(), [])
+        "prebuttal.reader.batch.run", side_effect=fake_transport(answers(), [])
     ):
         expected = review(PAPER, mode="full", transport="batch", cache=tmp_path)
-    with patch("publication_review.reader.Reader.submit", side_effect=AssertionError):
+    with patch("prebuttal.reader.Reader.submit", side_effect=AssertionError):
         recovered = review(PAPER, mode="full", cache=tmp_path)
     assert (
         recovered["body"] == expected["body"]
@@ -880,7 +880,7 @@ def test_no_reselection_when_citations_pass_or_there_is_no_safe_candidate(tmp_pa
 def test_schema_rejects_body_scores_and_illegal_grades(tmp_path):
     Draft202012Validator.check_schema(json.loads(SCHEMA_PATH.read_text()))
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(answers(), []),
     ):
         r = review(PAPER, mode="full", transport="batch", cache=tmp_path)
@@ -924,7 +924,7 @@ def test_citation_offsets_uniqueness_and_html_escaping():
     with pytest.raises(EvidenceError):
         e.locate({"B0001": "repeat repeat"}, "B0001", "repeat")
     out = json.loads(
-        (ROOT / "examples/publication_review/6a0e7009/report.json").read_bytes()
+        (ROOT / "examples/prebuttal/6a0e7009/report.json").read_bytes()
     )
     out["intro"]["claim"] = "<script>alert(1)</script>"
     assert "<script>" not in html_report(out) and "&lt;script&gt;" in html_report(out)
@@ -970,7 +970,7 @@ def test_context_limits_and_visible_part_of_long_quote():
 def test_current_and_archived_report_versions(tmp_path, capsys):
     with pytest.raises(SystemExit) as result:
         main(["--version"])
-    assert result.value.code == 0 and capsys.readouterr().out.strip() == "publication-review 1.2.0"
+    assert result.value.code == 0 and capsys.readouterr().out.strip() == "prebuttal 1.2.0"
     new = review({"introduction": ""}, offline=True, cache=tmp_path)
     assert new["schema_version"] == "1.2.0"
     assert date.fromisoformat(new["generated_at"]) == date.today()
@@ -1055,7 +1055,7 @@ def test_numbered_intro_keeps_chinese_prose_after_url(url, punctuation):
 
 
 def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
-    with patch("publication_review.reader.batch.run", side_effect=AssertionError):
+    with patch("prebuttal.reader.batch.run", side_effect=AssertionError):
         a = review(
             dict(PAPER, front="Jane Example\nUniversity of Example"),
             anonymity="strict",
@@ -1077,7 +1077,7 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
     ):
         seen = []
         with patch(
-            "publication_review.reader.batch.run",
+            "prebuttal.reader.batch.run",
             side_effect=fake_transport(answers(), seen),
         ):
             r = review(
@@ -1092,7 +1092,7 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
 
 @pytest.mark.parametrize("transport,existing_folder", [("sync", False), ("batch", True)])
 def test_offline_intro_without_any_receipts_leaves_cache_untouched(tmp_path, transport, existing_folder):
-    from publication_review.reader import request_for
+    from prebuttal.reader import request_for
 
     cache = tmp_path / "cache"
     payload = {"introduction": prepare(PAPER, "intro").intro}
@@ -1100,8 +1100,8 @@ def test_offline_intro_without_any_receipts_leaves_cache_untouched(tmp_path, tra
     if existing_folder:
         (cache / "answers" / key).mkdir(parents=True)
     before = set(tmp_path.rglob("*"))
-    with patch("publication_review.reader.FileLock", side_effect=AssertionError), patch(
-        "publication_review.batch.request", side_effect=AssertionError
+    with patch("prebuttal.reader.FileLock", side_effect=AssertionError), patch(
+        "prebuttal.batch.request", side_effect=AssertionError
     ):
         report = review(PAPER, transport=transport, cache=cache, offline=True)
     assert set(tmp_path.rglob("*")) == before
@@ -1152,14 +1152,14 @@ def test_markdown_boundaries_and_identity_registry():
 
 def test_retry_before_submission_is_charged_only_on_success(tmp_path):
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=RuntimeError("missing project key"),
     ):
         first = review(PAPER, transport="batch", cache=tmp_path)
     assert first["quality"]["billing"]["new_usd"] == "0"
     assert first["quality"]["billing"]["receipts"][0]["origin"] == "not_submitted"
     with patch(
-        "publication_review.reader.batch.run",
+        "prebuttal.reader.batch.run",
         side_effect=fake_transport(answers(), []),
     ):
         retry = review(PAPER, transport="batch", cache=tmp_path)
@@ -1170,7 +1170,7 @@ def test_retry_before_submission_is_charged_only_on_success(tmp_path):
 def test_archive_reports_schema_and_offline_rank():
     expected = dict(cebdba6c=6.5, **{"6739e450": 8.5, "6a0e7009": 10.5})
     for k in SAMPLES:
-        folder = ROOT / "examples/publication_review" / k
+        folder = ROOT / "examples/prebuttal" / k
         r = validate(json.loads((folder / "report.json").read_bytes()))
         assert sample(k) == r
         assert r["intro"]["total"] == expected[k] and r["body"]["status"] == "ready"
@@ -1182,15 +1182,15 @@ def test_archive_reports_schema_and_offline_rank():
             folder / "report.html"
         ).read_text() == html_report(r)
     theory = json.loads(
-        (ROOT / "examples/publication_review/6a0e7009/report.json").read_bytes()
+        (ROOT / "examples/prebuttal/6a0e7009/report.json").read_bytes()
     )
     assert theory["body"]["items"]["rigor"][0]["level"] == "minor"
     assert theory["body"]["items"]["promise_match"][0]["level"] == "high"
 
 
 def test_resumable_transport_uses_one_batch_and_keeps_billed_usage(tmp_path):
-    from publication_review import batch
-    from publication_review.reader import request_for
+    from prebuttal import batch
+    from prebuttal.reader import request_for
 
     req = request_for("claims", {"introduction": {"I0001": INTRO_TEXT}})
     answer = answers()["claims"]
@@ -1300,7 +1300,7 @@ def test_sync_author_full_and_offline_replay(tmp_path, monkeypatch):
             ],
         }
 
-    monkeypatch.setattr("publication_review.batch.request", http)
+    monkeypatch.setattr("prebuttal.batch.request", http)
     r = review(manuscript, mode="full", cache=tmp_path)
     assert sorted(requests) == ["claims", "risks"] + ["v1"] * 4
     assert requests.index("claims") < requests.index("risks")
@@ -1334,7 +1334,7 @@ def test_parallel_failures_keep_both_issues_and_skip_unverified_claims(tmp_path)
         record = fake_transport(replies, calls)([req], None)[req["custom_id"]]
         return dict(record, route="Sync")
 
-    with patch("publication_review.reader.sync_request", side_effect=sync):
+    with patch("prebuttal.reader.sync_request", side_effect=sync):
         report = review(PAPER, mode="full", cache=tmp_path)
     assert sorted(stage for stage, _ in calls) == ["claims"] + ["v1"] * 4
     assert report["intro"]["status"] == report["body"]["status"] == "withheld"
@@ -1349,8 +1349,8 @@ def test_parallel_failures_keep_both_issues_and_skip_unverified_claims(tmp_path)
 def test_frozen_reader_requests_and_assets():
     from hashlib import sha256
 
-    from publication_review.reader import request_for
-    from publication_review.rubric import STANDARD
+    from prebuttal.reader import request_for
+    from prebuttal.rubric import STANDARD
 
     expected = {
         "v1": "7543c1bdda42491d5a9d550c93d4022ce188f5f321b8c3b04e2c8a59e416b1a6",
@@ -1369,7 +1369,7 @@ def test_frozen_reader_requests_and_assets():
 
 
 def test_environment_and_cwd_dotenv(tmp_path, monkeypatch):
-    from publication_review.storage import api_key, cache_dir
+    from prebuttal.storage import api_key, cache_dir
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
@@ -1379,6 +1379,11 @@ def test_environment_and_cwd_dotenv(tmp_path, monkeypatch):
     assert api_key() == "example-only"
     monkeypatch.setenv("OPENAI_API_KEY", "environment-test")
     assert api_key() == "environment-test"
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "configured"))
+    monkeypatch.delenv("PREBUTTAL_CACHE", raising=False)
+    monkeypatch.delenv("PUBLICATION_REVIEW_CACHE", raising=False)
+    assert cache_dir().name == "prebuttal"
+    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "legacy"))
+    assert cache_dir() == tmp_path / "legacy"
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path / "configured"))
     assert cache_dir() == tmp_path / "configured"
     assert cache_dir(tmp_path) == tmp_path

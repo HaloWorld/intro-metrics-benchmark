@@ -255,7 +255,7 @@ def parser_context():
     macros.extend(MacroSpec(name, InputArgs()) for name in ("input", "include"))
     context = lw.get_default_latex_context_db()
     context.add_context_category(
-        "publication-review",
+        "prebuttal",
         macros=macros,
         environments=[
             EnvironmentSpec(name, LiteralEnvironment(name)) for name in OPAQUE

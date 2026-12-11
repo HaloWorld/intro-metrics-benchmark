@@ -1,6 +1,6 @@
-# Publication Review
+# Prebuttal
 
-Publication Review 是 `intro-metrics-benchmark` 从论文评测中做出的投稿前自查工具。给它一篇论文，就能看到引言哪项需要重写、正文哪项承诺需要补证据，以及判断依据的原句。
+Prebuttal 是从论文评测中做出的投稿前自查工具（原 `intro-metrics-benchmark` / `publication-review`）：趁还没交稿，先做一次预演反驳——给它一篇论文，就能看到引言哪项需要重写、正文哪项承诺需要补证据，以及判断依据的原句。
 
 **[▶ 36 秒报告演示 · 点开引文、切换参考组、展开量表](https://github.com/user-attachments/assets/03619e20-3e0e-4500-9abd-d469bc378023)**
 
@@ -15,21 +15,21 @@ Publication Review 是 `intro-metrics-benchmark` 从论文评测中做出的投�
 
 需要 Python 3.10 或更高版本，以及**有权调用 `gpt-6.2-sol` 的 `OPENAI_API_KEY`**。在运行目录的 `.env` 中填写 `OPENAI_API_KEY=你的密钥`，或设置同名环境变量，环境变量优先。浏览离线样板无需密钥。
 
-本仓库为私有仓库。下载 v1.2.0 的 wheel 后，可在下载目录运行 `python -m pip install publication_review-1.2.0-py3-none-any.whl`。如从源码安装，请在仓库根目录运行下方命令。[v1.2.0 发布说明与下载](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.2.0)
+本仓库为私有仓库。下载对应版本的 wheel 后，可在下载目录运行 `python -m pip install prebuttal-1.2.0-py3-none-any.whl`。如从源码安装，请在仓库根目录运行下方命令。[发布说明与下载](https://github.com/HaloWorld/prebuttal/releases)
 
 ```sh
 python -m pip install .
-publication-review --version
+prebuttal --version
 ```
 
 命令行默认评引言并检查正文。只评引言时加 `--intro-only`。交互终端用青色动画显示当前步骤。每个结束的步骤保留一行，绿色 ✓ 表示完成，黄色 ! 表示缺测或中断，红色 × 表示失败。每行显示该步骤的耗时。设置 `NO_COLOR=1` 可关闭颜色。重定向标准错误时，每个步骤单独占一行，标准输出仍只给出 HTML 报告路径。
 
 ```sh
-publication-review paper.pdf
-publication-review paper.pdf -o my-review
-publication-review intro.txt --intro-only
-publication-review arXiv:1706.03762v7
-publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview-review
+prebuttal paper.pdf
+prebuttal paper.pdf -o my-review
+prebuttal intro.txt --intro-only
+prebuttal arXiv:1706.03762v7
+prebuttal 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview-review
 ```
 
 ### CLI 参数速查
@@ -39,11 +39,11 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 | `manuscript` | 必填 | 一篇稿件的路径、链接、ID 或引言文字。 |
 | `--intro-only` | 关闭 | 只评引言，跳过正文检查。 |
 | `-q`、`--quiet` | 关闭 | 隐藏进度，仍输出报告路径、缺测原因和错误。 |
-| `-o OUT`、`--out OUT` | `publication-review-report` | 将三个报告文件写入指定目录。 |
+| `-o OUT`、`--out OUT` | `prebuttal-report` | 将三个报告文件写入指定目录。 |
 | `--version` | — | 显示工具版本后退出。 |
 | `-h`、`--help` | — | 显示帮助后退出。 |
 
-下载的稿件和读稿回执默认存入系统用户缓存目录，可通过 `PUBLICATION_REVIEW_CACHE` 指定其他目录。旧版的单轮回执可作第 1 轮，新版只补缺少的轮次。四份回执齐备后，可离线复现均分和原句。重新独立评阅同一引言仍可能得到不同分数。
+下载的稿件和读稿回执默认存入系统用户缓存目录，可通过 `PREBUTTAL_CACHE` 指定其他目录（亦兼容旧环境变量 `PUBLICATION_REVIEW_CACHE`）。旧版的单轮回执可作第 1 轮，新版只补缺少的轮次。四份回执齐备后，可离线复现均分和原句。重新独立评阅同一引言仍可能得到不同分数。
 
 ### 阅读与保存报告
 
@@ -53,7 +53,7 @@ publication-review 'https://openreview.net/forum?id=Bkg6RiCqY7' --out openreview
 | `report.md` | 在编辑器中对照修改，把建议发给合作者或存入版本库。 |
 | `report.json` | 接入脚本，读取分数、正文风险、引文位置和费用回执。 |
 
-JSON 顶层有六个必填字段。`schema_version` 标记契约版本，`mode` 记录本次模式，`source_id` 标识编号后的引言。`intro` 含四项及总分（缺测时 `total` 为 `null`），`body` 含正文发现及状态（`ready`、`withheld` 或 `not_requested`），`quality` 记录输入筛查、引文核验和计费。1.1.0 生成的报告另有日期 `generated_at`，文字引文可带最多 400 字的上下文。旧版报告仍可直接打开和渲染。[完整 JSON 样板](examples/publication_review/6a0e7009/report.json) · [报告 Schema](publication_review/standards/v1/report.schema.json)
+JSON 顶层有六个必填字段。`schema_version` 标记契约版本，`mode` 记录本次模式，`source_id` 标识编号后的引言。`intro` 含四项及总分（缺测时 `total` 为 `null`），`body` 含正文发现及状态（`ready`、`withheld` 或 `not_requested`），`quality` 记录输入筛查、引文核验和计费。1.1.0 生成的报告另有日期 `generated_at`，文字引文可带最多 400 字的上下文。旧版报告仍可直接打开和渲染。[完整 JSON 样板](examples/prebuttal/6a0e7009/report.json) · [报告 Schema](prebuttal/standards/v1/report.schema.json)
 
 在 v1.2.0 中，`intro.aggregation` 记录四轮的有效数、各轮总分和代表轮。报告选取四维得分最接近均值的一轮展示主张、原句和改写建议。某项在有效轮之间跨过 2 分线（既有低于 2 分也有至少 2 分），或最高与最低相差至少 1 分时，报告会列出各轮分数供作者复核。下方三个离线样板来自早期单轮报告。
 
@@ -69,15 +69,15 @@ JSON 顶层有六个必填字段。`schema_version` 标记契约版本，`mode` 
 
 | 离线样板 | 引言分 | 文件（HTML 下载后本地打开） |
 |---|---:|---|
-| 低秩学习 | 6.5 / 16 | [HTML](examples/publication_review/cebdba6c/report.html) · [Markdown](examples/publication_review/cebdba6c/report.md) |
-| 局部贝叶斯优化 | 8.5 / 16 | [HTML](examples/publication_review/6739e450/report.html) · [Markdown](examples/publication_review/6739e450/report.md) |
-| 理论下界 | 10.5 / 16 | [HTML](examples/publication_review/6a0e7009/report.html) · [Markdown](examples/publication_review/6a0e7009/report.md) |
+| 低秩学习 | 6.5 / 16 | [HTML](examples/prebuttal/cebdba6c/report.html) · [Markdown](examples/prebuttal/cebdba6c/report.md) |
+| 局部贝叶斯优化 | 8.5 / 16 | [HTML](examples/prebuttal/6739e450/report.html) · [Markdown](examples/prebuttal/6739e450/report.md) |
+| 理论下界 | 10.5 / 16 | [HTML](examples/prebuttal/6a0e7009/report.html) · [Markdown](examples/prebuttal/6a0e7009/report.md) |
 
 ## 准备稿件
 
 - **PDF 和论文链接**　支持含文本层的本地 PDF、arXiv 的新旧编号和版本号、OpenReview 的 forum/pdf 链接与 `openreview:ID`、HTTP(S) 文档直链。OpenReview 在需要登录或人工验证的网络可能返回 403，此时请用浏览器下载有权访问的 PDF，再传本地路径。
-- **本地 LaTeX**　v1.2.0 的 wheel 和源码版都支持直接运行 `publication-review main.tex`，或在 Python 中调用 `review("main.tex", mode="full")`。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
-- **文本和 JSON**　只有引言的纯文本无需标题，运行 `publication-review intro.txt --intro-only` 即可。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
+- **本地 LaTeX**　v1.2.0 的 wheel 和源码版都支持直接运行 `prebuttal main.tex`，或在 Python 中调用 `review("main.tex", mode="full")`。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
+- **文本和 JSON**　只有引言的纯文本无需标题，运行 `prebuttal intro.txt --intro-only` 即可。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
 - **提取与匿名**　PDF 需能定位引言和下一节。扫描件请先做 OCR。复杂分栏、公式、表格、嵌入图像和附件应对照原稿核实，必要时改传校对过的 Markdown 或 JSON。单份文档上限 48 MiB，PDF 上限 300 页。作者模式会排除首页、致谢和文献表，处理可识别的邮箱、项目链接和已知身份。隐含自引仍可能透露身份。可用 JSON 的 `front`、`known_identities` 和 `own_urls` 提供筛查线索。
 
 LaTeX 的相对路径优先从主文件目录解析，其次从引用它的文件目录解析。缺失章节、循环引用和指向工程外的路径会报错。展开总量上限为 48 MiB、256 次文件读取、32 层包含。引文定位在提取、去敏后的编号文本中，数学公式保留 TeX 写法。依赖自定义宏、条件编译生成正文或图片才能读懂的稿件，建议提交编译好的 PDF。
@@ -93,7 +93,7 @@ LaTeX 的相对路径优先从主文件目录解析，其次从引用它的文�
 `review()` 默认只评引言（`mode="intro"`）。可用 `mode="full"` 开启正文检查，用 `anonymity="strict"` 启用严格双盲筛查，用 `transport="batch"` 提交批处理。离线复用本地稿件或已缓存的下载与回执时传 `offline=True`，单次调用的缓存目录可用 `cache` 指定。
 
 ```python
-from publication_review import review, save
+from prebuttal import review, save
 
 report = review("paper.pdf", mode="full")
 save(report, "my-review")
@@ -116,12 +116,12 @@ report = review(
 )
 ```
 
-`review()` 接收路径、链接、ID、引言文字或稿件字典。可选的 `paper_type` 为 `method`、`theory`、`resource`、`empirical` 或 `unknown`。从 `publication_review` 导入 `validate` 即可校验报告，`SCHEMA_PATH` 指向随包安装的 Schema。
+`review()` 接收路径、链接、ID、引言文字或稿件字典。可选的 `paper_type` 为 `method`、`theory`、`resource`、`empirical` 或 `unknown`。从 `prebuttal` 导入 `validate` 即可校验报告，`SCHEMA_PATH` 指向随包安装的 Schema。
 
 ## 仓库地图
 
 | 入口 | 用途 |
 |---|---|
-| [`publication_review/`](publication_review/) | 可独立安装的 CLI 和 Python 工具。使用随包发布的冻结标准资产。[V1 量表、参考线与契约](publication_review/standards/v1/manifest.json)。 |
+| [`prebuttal/`](prebuttal/) | 可独立安装的 CLI 和 Python 工具。使用随包发布的冻结标准资产。[V1 量表、参考线与契约](prebuttal/standards/v1/manifest.json)。 |
 | [`evaluation/`](evaluation/README.md) | 持续评测区，维护 Benchmark V1、参考线标定和 ICLR 2027 前 512 位封存预测的放榜后核验。 |
-| [`archive/pre-v1-research`](https://github.com/HaloWorld/intro-metrics-benchmark/tree/b81ac28c4f40f3ee981146215a6865e8e6483604) | 指向清理前完整仓库及其提交历史的 Git 标签。 |
+| [`archive/pre-v1-research`](https://github.com/HaloWorld/prebuttal/tree/b81ac28c4f40f3ee981146215a6865e8e6483604) | 指向清理前完整仓库及其提交历史的 Git 标签。 |
