@@ -314,14 +314,15 @@ class Reader:
         # Use the legacy lock for r1. Fixed lock order also serializes concurrent
         # Sync and Batch readers of this manuscript while each network slot runs independently.
         with ExitStack() as stack:
-            replicas.mkdir(parents=True, exist_ok=True)
-            for r, path in paths.items():
-                stack.enter_context(FileLock(folder / "lock" if r == 1 else path.with_suffix(".lock")))
-                if path.is_file():
-                    try:
-                        slots[r] = json.loads(path.read_bytes()), "cache", ""
-                    except (ValueError, OSError):
-                        slots[r] = {}, "cache", "无法读取本地原答回执"
+            if not self.offline or any(path.is_file() for path in paths.values()):
+                replicas.mkdir(parents=True, exist_ok=True)
+                for r, path in paths.items():
+                    stack.enter_context(FileLock(folder / "lock" if r == 1 else path.with_suffix(".lock")))
+                    if path.is_file():
+                        try:
+                            slots[r] = json.loads(path.read_bytes()), "cache", ""
+                        except (ValueError, OSError):
+                            slots[r] = {}, "cache", "无法读取本地原答回执"
             self._fill_intro_slots(requests, paths, slots, replicas / "pending-batch.json")
         reads = []
         for r, req in requests.items():

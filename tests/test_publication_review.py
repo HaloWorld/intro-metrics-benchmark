@@ -1064,6 +1064,11 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
             cache=tmp_path,
         )
     assert not a["quality"]["billing"]["receipts"] and a["intro"]["total"] is None
+    assert "run_issues" not in a["intro"]["aggregation"]
+    for render in (html_report, markdown):
+        output = render(a)
+        assert a["intro"]["reason"] in output
+        assert "4 轮独立复评（有效 0/4 轮）" not in output
     for body in (
         [],
         [{"section": "Methods", "text": "missing results"}],
@@ -1083,18 +1088,31 @@ def test_no_call_on_contaminated_or_incomplete_input(tmp_path):
             and r["intro"]["total"] == 8
             and r["body"]["status"] == "withheld"
         )
-    with patch("publication_review.reader.batch.run", side_effect=AssertionError):
-        missing = review(
-            PAPER,
-            mode="intro",
-            transport="batch",
-            cache=tmp_path / "empty",
-            offline=True,
-        )
-    assert (
-        missing["intro"]["status"] == "withheld"
-        and missing["quality"]["billing"]["new_usd"] == "0"
-    )
+
+
+@pytest.mark.parametrize("transport,existing_folder", [("sync", False), ("batch", True)])
+def test_offline_intro_without_any_receipts_leaves_cache_untouched(tmp_path, transport, existing_folder):
+    from publication_review.reader import request_for
+
+    cache = tmp_path / "cache"
+    payload = {"introduction": prepare(PAPER, "intro").intro}
+    key = request_for("v1", payload)["custom_id"]
+    if existing_folder:
+        (cache / "answers" / key).mkdir(parents=True)
+    before = set(tmp_path.rglob("*"))
+    with patch("publication_review.reader.FileLock", side_effect=AssertionError), patch(
+        "publication_review.batch.request", side_effect=AssertionError
+    ):
+        report = review(PAPER, transport=transport, cache=cache, offline=True)
+    assert set(tmp_path.rglob("*")) == before
+    intro, billing = report["intro"], report["quality"]["billing"]
+    assert intro["status"] == "withheld" and intro["aggregation"]["valid_runs"] == 0
+    assert intro["aggregation"]["run_issues"] == ["离线缓存缺少本次请求的原答"] * 4
+    assert billing["new_usd"] == "0"
+    assert [(r["replicate"], r["origin"]) for r in billing["receipts"]] == [
+        (r, "not_submitted") for r in range(1, 5)
+    ]
+    assert all("4 轮独立复评（有效 0/4 轮）" in render(report) for render in (html_report, markdown))
 
 
 def test_markdown_boundaries_and_identity_registry():

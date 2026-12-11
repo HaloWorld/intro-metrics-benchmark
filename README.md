@@ -15,7 +15,7 @@ Publication Review 是 `intro-metrics-benchmark` 从论文评测中做出的投�
 
 需要 Python 3.10 或更高版本，以及**有权调用 `gpt-6.2-sol` 的 `OPENAI_API_KEY`**。在运行目录的 `.env` 中填写 `OPENAI_API_KEY=你的密钥`，或设置同名环境变量，环境变量优先。浏览离线样板无需密钥。
 
-本仓库为私有仓库。下文的命令示例使用当前源码版，请在仓库根目录安装。已发布的 v1.0.1 wheel 使用旧版命令行。[V1.0.1 下载页](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.0.1)
+本仓库为私有仓库。下载 v1.2.0 的 wheel 后，可在下载目录运行 `python -m pip install publication_review-1.2.0-py3-none-any.whl`。如从源码安装，请在仓库根目录运行下方命令。[v1.2.0 发布说明与下载](https://github.com/HaloWorld/intro-metrics-benchmark/releases/tag/v1.2.0)
 
 ```sh
 python -m pip install .
@@ -76,7 +76,7 @@ JSON 顶层有六个必填字段。`schema_version` 标记契约版本，`mode` 
 ## 准备稿件
 
 - **PDF 和论文链接**　支持含文本层的本地 PDF、arXiv 的新旧编号和版本号、OpenReview 的 forum/pdf 链接与 `openreview:ID`、HTTP(S) 文档直链。OpenReview 在需要登录或人工验证的网络可能返回 403，此时请用浏览器下载有权访问的 PDF，再传本地路径。
-- **本地 LaTeX**　从当前源码安装后，可运行 `publication-review main.tex`，或在 Python 中调用 `review("main.tex", mode="full")`。此入口晚于已发布的 v1.0.1 wheel。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
+- **本地 LaTeX**　v1.2.0 的 wheel 和源码版都支持直接运行 `publication-review main.tex`，或在 Python 中调用 `review("main.tex", mode="full")`。使用 UTF-8 源稿，通过 `\section{Introduction}` 或 `\section{引言}` 标出引言。拆分工程只需传主文件，工具按顺序读取工程内 `\input` 和 `\include` 指向的 `.tex` 章节，无需安装 TeX 编译器。
 - **文本和 JSON**　只有引言的纯文本无需标题，运行 `publication-review intro.txt --intro-only` 即可。全文 Markdown 用标题标出 Introduction / 引言及各正文章节。理论稿可保留自己的章节名，正文须有可辨认的结果陈述、证明过程和收尾。JSON 使用下方 Python 示例中的字段。
 - **提取与匿名**　PDF 需能定位引言和下一节。扫描件请先做 OCR。复杂分栏、公式、表格、嵌入图像和附件应对照原稿核实，必要时改传校对过的 Markdown 或 JSON。单份文档上限 48 MiB，PDF 上限 300 页。作者模式会排除首页、致谢和文献表，处理可识别的邮箱、项目链接和已知身份。隐含自引仍可能透露身份。可用 JSON 的 `front`、`known_identities` 和 `own_urls` 提供筛查线索。
 

@@ -132,7 +132,7 @@ def score_text(value):
 
 def aggregation_note(intro):
     agg = intro.get("aggregation")
-    if not agg:
+    if not agg or (agg["valid_runs"] == 0 and "run_issues" not in agg):
         return ""
     if agg["medoid_run"] is None:
         return f"4 轮独立复评（有效 {agg['valid_runs']}/4 轮）。至少 3 轮有效才显示均分。"
