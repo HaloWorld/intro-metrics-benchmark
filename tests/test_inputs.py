@@ -7,10 +7,10 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
-from publication_review import review
-from publication_review.__main__ import main
-from publication_review.inputs import document_url, load_input, sectioned_text
-from publication_review.source import prepare
+from prebuttal import review
+from prebuttal.__main__ import main
+from prebuttal.inputs import document_url, load_input, sectioned_text
+from prebuttal.source import prepare
 
 
 def pdf_bytes(lines):
@@ -204,7 +204,7 @@ def test_pdf_sources_and_document_cache(tmp_path, pdf, monkeypatch, source, targ
         calls.append(url)
         return pdf, "application/pdf"
 
-    monkeypatch.setattr("publication_review.inputs.fetch", fetch)
+    monkeypatch.setattr("prebuttal.inputs.fetch", fetch)
     local = tmp_path / "paper.pdf"
     local.write_bytes(pdf)
     parsed = load_input(source, "full", tmp_path, False)
@@ -283,7 +283,7 @@ def test_provider_access_denied_and_unreadable_pdf(tmp_path, monkeypatch):
             raise HTTPError(req.full_url, 403, "Forbidden", {}, None)
 
     monkeypatch.setattr(
-        "publication_review.inputs.build_opener", lambda *args: Denied()
+        "prebuttal.inputs.build_opener", lambda *args: Denied()
     )
     with pytest.raises(ValueError, match="403"):
         review("openreview:Bkg6RiCqY7", cache=tmp_path)

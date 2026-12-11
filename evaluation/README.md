@@ -32,7 +32,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 从仓库根目录执行。用仓库内材料复算仅需 Python 标准库，会核对 120 篇开发引言的原文指纹，从分组的匿名四维分数重建六条参考线，包括逐维均值、总分直方图及分位数，并与指定冻结版本完整比较。
 
 ```sh
-python evaluation/calibration/recompute.py publication_review/standards/v1/reference_profiles.json
+python evaluation/calibration/recompute.py prebuttal/standards/v1/reference_profiles.json
 ```
 
 `calibration/grades.json.gz` 包含逐篇四项分数、分母、缺测计数和汇总来源指纹。拥有原始计费回执和研究检出（`c5cece92e2ddd1c73f823cb6eac4a5f9d8fbc7fc`）的维护者可以用原件再生成。私有原答和密钥由资料持有人保管。只有明确选择 `submit-dev` 才会提交新的付费请求。
@@ -45,8 +45,8 @@ python evaluation/calibration/study.py aggregate \
 
 ## 下一版标准
 
-为新一轮研究建立单独目录，登记量表、读者、样本和缺测处理，然后在新留出稿上评测。标准定稿时导出新的版本目录，记录各资产指纹，并显式升级产品所用版本。冻结的 V1 包和已签时预测继续按原版本复算。[产品 V1 资产清单](../publication_review/standards/v1/manifest.json)
+为新一轮研究建立单独目录，登记量表、读者、样本和缺测处理，然后在新留出稿上评测。标准定稿时导出新的版本目录，记录各资产指纹，并显式升级产品所用版本。冻结的 V1 包和已签时预测继续按原版本复算。[产品 V1 资产清单](../prebuttal/standards/v1/manifest.json)
 
 ## 样板与历史
 
-在产品已安装的环境，从仓库根目录运行 `python examples/publication_review/reproduce.py /tmp/author-reports`，即可从三份已核验 JSON 重绘并核对九个文件。完整原件重放的旧工具及说明保存在 Git 归档。归档包含清理前主干及其全部祖先提交。[Git 归档快照](https://github.com/HaloWorld/intro-metrics-benchmark/tree/b81ac28c4f40f3ee981146215a6865e8e6483604)
+在产品已安装的环境，从仓库根目录运行 `python examples/prebuttal/reproduce.py /tmp/author-reports`，即可从三份已核验 JSON 重绘并核对九个文件。完整原件重放的旧工具及说明保存在 Git 归档。归档包含清理前主干及其全部祖先提交。[Git 归档快照](https://github.com/HaloWorld/prebuttal/tree/b81ac28c4f40f3ee981146215a6865e8e6483604)

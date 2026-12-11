@@ -86,7 +86,7 @@ def document_url(value):
 def fetch(url):
     request = Request(
         url,
-        headers={"User-Agent": "publication-review/1.0", "Accept-Encoding": "identity"},
+        headers={"User-Agent": "prebuttal/1.0", "Accept-Encoding": "identity"},
     )
     try:
         with build_opener(WebRedirects).open(request, timeout=45) as response:

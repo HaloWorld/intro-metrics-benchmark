@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "publication-review"
+name = "prebuttal"
 version = "1.2.0"
 description = "Single-manuscript, evidence-linked pre-submission review"
 readme = "README.md"
@@ -18,18 +18,18 @@ dependencies = [
 ]
 
 [project.scripts]
-publication-review = "publication_review.__main__:main"
+prebuttal = "prebuttal.__main__:main"
 
 [project.urls]
-Repository = "https://github.com/HaloWorld/intro-metrics-benchmark"
-Releases = "https://github.com/HaloWorld/intro-metrics-benchmark/releases"
+Repository = "https://github.com/HaloWorld/prebuttal"
+Releases = "https://github.com/HaloWorld/prebuttal/releases"
 
 [tool.setuptools]
-packages = ["publication_review"]
+packages = ["prebuttal"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-publication_review = ["report.css", "report.js", "standards/v1/*.json", "standards/v1/*.md"]
+prebuttal = ["report.css", "report.js", "standards/v1/*.json", "standards/v1/*.md"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

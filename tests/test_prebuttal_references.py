@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from examples.publication_review.reproduce import sample
-from publication_review import references
-from publication_review.batch import BATCH
-from publication_review.model import AXES, INTRO
-from publication_review.reader import request_for
-from publication_review.render import (
+from examples.prebuttal.reproduce import sample
+from prebuttal import references
+from prebuttal.batch import BATCH
+from prebuttal.model import AXES, INTRO
+from prebuttal.reader import request_for
+from prebuttal.render import (
     citation_text, delta_text, finding_text, html_report, markdown, split_title, standards, target_numbers, top_three,
 )
 
@@ -179,7 +179,7 @@ def test_standards_figures_references_and_limits_agree_across_formats():
 
 
 def test_standards_reads_updated_chart_values_and_preserves_unknown_labels(tmp_path, monkeypatch):
-    from publication_review import render
+    from prebuttal import render
 
     evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
     outcomes = evidence["outcomes"]
@@ -225,7 +225,7 @@ def test_methodology_describes_only_observed_reference_gradients():
 
 
 def test_methodology_keeps_custom_outcome_note_and_reads_quote_rates(tmp_path, monkeypatch):
-    from publication_review import render
+    from prebuttal import render
 
     evidence = json.loads((render.STANDARD / "validation.json").read_bytes())
     evidence["outcomes"] = {
@@ -295,7 +295,7 @@ def test_report_details_summary_and_priority(key, high):
         x in document
         for x in ("编号 V1", "V3", "引言立靶", "Schema v", "tokens", "正文四项")
     )
-    from publication_review import review
+    from prebuttal import review
 
     short = html_report(review({"introduction": ""}, offline=True))
     assert (

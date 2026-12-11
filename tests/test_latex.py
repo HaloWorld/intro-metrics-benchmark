@@ -4,11 +4,11 @@ from unittest.mock import patch
 
 import pytest
 
-from publication_review.__main__ import main
-from publication_review.inputs import load_input
-from publication_review.latex import latex_paper
-from publication_review.model import Evidence, EvidenceError
-from publication_review.source import prepare
+from prebuttal.__main__ import main
+from prebuttal.inputs import load_input
+from prebuttal.latex import latex_paper
+from prebuttal.model import Evidence, EvidenceError
+from prebuttal.source import prepare
 
 INTRO = "We count the endpoints of finite paths and compare two independent counters."
 METHOD = "Each interior vertex contributes two incidences to the path count."
@@ -75,9 +75,9 @@ def test_single_and_split_project_match_in_both_modes(tmp_path, monkeypatch):
                 Evidence().locate(right.body, "B0002", "exactly two endpoints")
         else:
             assert not right.body
-    monkeypatch.setenv("PUBLICATION_REVIEW_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("PREBUTTAL_CACHE", str(tmp_path / "cache"))
     with patch(
-        "publication_review.reader.sync_request", side_effect=RuntimeError("模型不可用")
+        "prebuttal.reader.sync_request", side_effect=RuntimeError("模型不可用")
     ):
         assert main([str(project), "--intro-only", "-o", "intro-review"]) == 1
     r = json.loads(Path("intro-review/report.json").read_bytes())
@@ -230,7 +230,7 @@ def test_remote_tex_cannot_resolve_files_from_local_directory(tmp_path, monkeypa
     monkeypatch.chdir(tmp_path)
     write(tmp_path / "local.tex", r"\section{Introduction}" + INTRO)
     monkeypatch.setattr(
-        "publication_review.inputs.fetch", lambda _: (rb"\input{local}", "text/plain")
+        "prebuttal.inputs.fetch", lambda _: (rb"\input{local}", "text/plain")
     )
     with pytest.raises(ValueError, match="本地"):
         load_input("https://example.org/main.tex", "full", tmp_path, False)

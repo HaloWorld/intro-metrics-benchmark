@@ -46,13 +46,13 @@
 .venv/bin/python scripts/reviewer_criteria/fetch.py iclr26-early-reviews.parquet
 ```
 
-ICLR 2026 重用旧实验从匿名 PDF 切出的原样引言，多种版本的核验路径逐篇保留。NeurIPS 2021 对照保留原生三档，原稿和答辩前分数各有单独来路。2027 的 10 月归档只含论文，先锁 ID，再以同一 PDF 的原始文本核对匿名页眉、引言和有编号的下一节。从清理版截取两节之间的正文。原 PDF、两份转录及最终提供给读者的引言各有指纹。论文文本层可以离线复算，原 PDF 文件本身仍由原始来源提供。[跨会议数据说明](https://github.com/HaloWorld/intro-metrics-benchmark/blob/b81ac28c4f40f3ee981146215a6865e8e6483604/docs/DATA_SCHEMA.md) · [2027 来源说明](https://huggingface.co/datasets/woog/open-text-detector-papers/blob/b9bfffba0c81927866a747d48c6c259fb42edd76/README.md)
+ICLR 2026 重用旧实验从匿名 PDF 切出的原样引言，多种版本的核验路径逐篇保留。NeurIPS 2021 对照保留原生三档，原稿和答辩前分数各有单独来路。2027 的 10 月归档只含论文，先锁 ID，再以同一 PDF 的原始文本核对匿名页眉、引言和有编号的下一节。从清理版截取两节之间的正文。原 PDF、两份转录及最终提供给读者的引言各有指纹。论文文本层可以离线复算，原 PDF 文件本身仍由原始来源提供。[跨会议数据说明](https://github.com/HaloWorld/prebuttal/blob/b81ac28c4f40f3ee981146215a6865e8e6483604/docs/DATA_SCHEMA.md) · [2027 来源说明](https://huggingface.co/datasets/woog/open-text-detector-papers/blob/b9bfffba0c81927866a747d48c6c259fb42edd76/README.md)
 
 如有原稿缓存及固定的早期评语快照，运行 `diagnose.py prepare` 后再运行 `diagnose.py verify-source`，可以将每个案例的引言、评语和正文引句重新定位到完整来源；离线报告本身只需仓库内的逐篇档案。
 
 ## 独立复读与事前封存
 
-复算和放榜后核验使用已有原答。若需用原客户端重新发起独立的付费实验，清理前快照保留了完整的历史客户端及其依赖。新调用的结果独立留存。[原客户端与复读命令](https://github.com/HaloWorld/intro-metrics-benchmark/blob/b81ac28c4f40f3ee981146215a6865e8e6483604/reports/reviewer_criteria/formal/reproduce.md#独立复读与事前封存)
+复算和放榜后核验使用已有原答。若需用原客户端重新发起独立的付费实验，清理前快照保留了完整的历史客户端及其依赖。新调用的结果独立留存。[原客户端与复读命令](https://github.com/HaloWorld/prebuttal/blob/b81ac28c4f40f3ee981146215a6865e8e6483604/reports/reviewer_criteria/formal/reproduce.md#独立复读与事前封存)
 
 2027 保留两份独立封包。第一份覆盖位置 1–128。第二份沿用登记 `39b1ecb`，完整覆盖 1–512 位。扩容脚本的读者只接受 129–512 位中通过原有取稿规则的匿名引言，原 128 位的两套答卷分别取自旧封包。两包的逐篇预测解压后，前 128 行逐字节相同。源稿缺失、被认出、证据或格式校验失败均留在各自原位置。[逐批人数与完整预测](iclr-2027/v1-512/report.md) · [扩容登记](iclr-2027/v1-512/protocol.md)
 

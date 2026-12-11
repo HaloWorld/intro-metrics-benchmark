@@ -13,7 +13,7 @@ from .progress import cli_progress
 
 def main(argv=None):
     p = argparse.ArgumentParser(
-        prog="publication-review",
+        prog="prebuttal",
         description="单篇论文投稿前诊断，默认评引言并检查正文。",
         allow_abbrev=False,
     )
@@ -29,7 +29,7 @@ def main(argv=None):
         "-o",
         "--out",
         type=Path,
-        default=Path("publication-review-report"),
+        default=Path("prebuttal-report"),
         help="报告输出目录（默认 %(default)s）",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {SCHEMA_VERSION}")

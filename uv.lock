@@ -291,7 +291,7 @@ wheels = [
 ]
 
 [[package]]
-name = "publication-review"
+name = "prebuttal"
 version = "1.2.0"
 source = { editable = "." }
 dependencies = [
