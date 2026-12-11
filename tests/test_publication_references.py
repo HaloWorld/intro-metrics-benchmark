@@ -151,7 +151,7 @@ def test_standards_figures_references_and_limits_agree_across_formats():
     assert sum(tag == "figcaption" for tag, _ in tags) == 2
     assert highlighted_bar_labels(h) == [["引言四项（本报告）"], ["引言单项评分", "正文风险判断"]]
     assert h.count('class="chance-line"') == 4 and h.count("50% 随机") == 1
-    assert h.split("<h3>四、已知边界与使用注意</h3>")[1].count("<strong>") == 3
+    assert h.split("<h3>四、已知边界与使用注意</h3>")[1].count("<strong>") == 5
     assert re.search(r"\*\*[^*\n]+[：。]\*\*", m) is None
     assert "<th scope=\"col\">模型</th>" not in h and "| 模型 |" not in m
     assert all(word not in m for word in ("点图", "图中", "每张卡片"))

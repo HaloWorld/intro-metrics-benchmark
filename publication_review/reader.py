@@ -1,17 +1,21 @@
 """Score anonymous source blocks, verify provider receipts and reuse completed requests."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
+from typing import NamedTuple
 
 from filelock import FileLock
 from jsonschema import Draft202012Validator
 
 from . import batch, rubric
+from .aggregation import INTRO_RUNS
 from .batch import ModelRates, _json
 from .model import AXES, INTRO, LEVELS, TYPES, canonical, sha
-from .storage import dump
+from .storage import digest, dump
 
 
 def obj(**props):
@@ -131,6 +135,12 @@ class Unavailable(RuntimeError):
     """No usable reader result for this module."""
 
 
+class IntroRead(NamedTuple):
+    answer: dict | None
+    response_id: str | None
+    issue: str
+
+
 BATCH_LONG = ModelRates(batch.MODEL, "2", ".10", "2.50", "7.50")
 SYNC = ModelRates(batch.MODEL, "2", ".10", "2.50", "10")
 SYNC_LONG = ModelRates(batch.MODEL, "4", ".20", "5", "15")
@@ -168,7 +178,7 @@ def sync_request(req):
         "POST",
         "responses",
         _json(dict(req["body"], service_tier="default")).encode(),
-        idempotency="publication-sync-" + key,
+        idempotency="publication-sync-" + key.replace("#r", "-r"),
     )
     if not isinstance(body, dict) or body.get("model") != batch.MODEL:
         raise RuntimeError("同步回执缺少预期模型")
@@ -193,10 +203,38 @@ def sync_request(req):
 
 
 def batch_origin(state_path):
-    state = json.loads(state_path.read_bytes()) if state_path.is_file() else {}
+    try:
+        state = json.loads(state_path.read_bytes()) if state_path.is_file() else {}
+        if not isinstance(state, dict):
+            raise ValueError
+    except (OSError, ValueError):
+        raise Unavailable("无法读取本地批次状态") from None
     if state.get("job_id"):
         return "resumed"
     return "unconfirmed_submission" if state.get("creating") else "batch"
+
+
+def checked_answer(req, record):
+    if not isinstance(record, dict) or record.get("fingerprint") != req["custom_id"]:
+        raise Unavailable("缓存原答与本稿请求不符")
+    if record.get("status") in ("provider_failure", "missing"):
+        raise Unavailable("API 未返回评分回执")
+    if record.get("status") != "completed" or not record.get("answer"):
+        raise Unavailable("未收到通过格式检查的原答")
+    schema = req["body"]["text"]["format"]["schema"]
+    if not Draft202012Validator(schema).is_valid(record["answer"]):
+        raise Unavailable("原答不符合本次请求的结构约定")
+    return record["answer"]
+
+
+def sync_slot(req, path):
+    try:
+        record = sync_request(req)
+    except (ValueError, RuntimeError) as exc:
+        origin = "not_submitted" if isinstance(exc, batch.NotSubmitted) else "unconfirmed_submission"
+        return {}, origin, "API 请求失败：" + str(exc)
+    dump(path, record)
+    return record, "sync", ""
 
 
 class Reader:
@@ -227,7 +265,7 @@ class Reader:
                 self.receipts.append(receipt(stage, failed, origin))
                 raise Unavailable(str(exc)) from None
         jobs = self.cache / "transport"
-        state_path = jobs / sha(_json(req) + "\n") / "state.json"
+        state_path = jobs / digest(batch.encoded_rows([req])) / "state.json"
         origin = batch_origin(state_path)
         try:
             return batch.run([req], jobs)[key], origin
@@ -260,12 +298,126 @@ class Reader:
         if not isinstance(record, dict) or record.get("fingerprint") != key:
             raise Unavailable("缓存原答与本稿请求不符")
         self.receipts.append(receipt(stage, record, origin))
-        if record.get("status") != "completed" or not record.get("answer"):
-            raise Unavailable("未收到通过格式检查的原答")
-        schema = req["body"]["text"]["format"]["schema"]
-        if not Draft202012Validator(schema).is_valid(record["answer"]):
-            raise Unavailable("原答不符合本次请求的结构约定")
-        return record["answer"]
+        return checked_answer(req, record)
+
+    def read_intro(self, payload):
+        base = request_for("v1", payload)
+        key = base["custom_id"]
+        folder = self.cache / "answers" / key
+        replicas = folder / "replicates"
+        requests = {
+            r: dict(base, custom_id=key if r == 1 else f"{key}#r{r}")
+            for r in range(1, INTRO_RUNS + 1)
+        }
+        paths = {r: folder / "receipt.json" if r == 1 else replicas / f"r{r}.json" for r in requests}
+        slots = {}
+        # Use the legacy lock for r1. Fixed lock order also serializes concurrent
+        # Sync and Batch readers of this manuscript while each network slot runs independently.
+        with ExitStack() as stack:
+            replicas.mkdir(parents=True, exist_ok=True)
+            for r, path in paths.items():
+                stack.enter_context(FileLock(folder / "lock" if r == 1 else path.with_suffix(".lock")))
+                if path.is_file():
+                    try:
+                        slots[r] = json.loads(path.read_bytes()), "cache", ""
+                    except (ValueError, OSError):
+                        slots[r] = {}, "cache", "无法读取本地原答回执"
+            self._fill_intro_slots(requests, paths, slots, replicas / "pending-batch.json")
+        reads = []
+        for r, req in requests.items():
+            raw, origin, issue = slots[r]
+            record = raw if isinstance(raw, dict) and raw.get("fingerprint") == req["custom_id"] else {}
+            if not record and not issue:
+                issue = "缓存原答与本稿请求不符"
+            # Legacy Batch receipts predate the route field. Replay at the original rate.
+            audit_record = dict(record or {"route": self.transport.title()}, fingerprint=key)
+            try:
+                entry = receipt("v1", audit_record, origin)
+            except (ValueError, KeyError, TypeError, ArithmeticError):
+                entry = receipt("v1", {"route": self.transport.title(), "fingerprint": key}, origin)
+                issue = "API 回执的模型或用量不符"
+            response_id = entry["response_id"]
+            if not isinstance(response_id, str) or not response_id.strip():
+                response_id = entry["response_id"] = None
+            self.receipts.append({**entry, "replicate": r})
+            answer = None
+            if not issue:
+                try:
+                    answer = checked_answer(req, record)
+                    if response_id is None:
+                        raise Unavailable("API 回执缺少独立 response_id")
+                except Unavailable as exc:
+                    issue = str(exc)
+            reads.append(IntroRead(answer, response_id, issue))
+        return reads
+
+    def _fill_intro_slots(self, requests, paths, slots, pending):
+        missing = [r for r in requests if r not in slots]
+        if not missing or self.offline:
+            for r in missing:
+                slots[r] = {}, "not_submitted", "离线缓存缺少本次请求的原答"
+            return
+        if pending.exists():
+            try:
+                members = json.loads(pending.read_bytes())
+                if not (isinstance(members, list) and members
+                        and all(type(r) is int and r in requests for r in members)
+                        and len(set(members)) == len(members)):
+                    raise ValueError
+            except (ValueError, OSError):
+                # The provider may already have billed this batch. Preserve its intent.
+                for r in missing:
+                    record = {"route": "Batch", "fingerprint": requests[r]["custom_id"]}
+                    slots[r] = record, "unconfirmed_submission", "无法核对未结算批次的轮次"
+                return
+            if any(r not in slots for r in members):
+                self._intro_batch(members, requests, paths, slots, pending)
+            else:
+                pending.unlink()
+            missing = [r for r in missing if r not in slots]
+        if not missing:
+            return
+        if pending.exists():
+            for r in missing:
+                slots[r] = {}, "not_submitted", "先前批次等待恢复"
+        elif self.transport == "batch":
+            dump(pending, missing)
+            self._intro_batch(missing, requests, paths, slots, pending)
+        else:
+            with ThreadPoolExecutor(max_workers=len(missing), thread_name_prefix="v1") as pool:
+                futures = {r: pool.submit(sync_slot, requests[r], paths[r]) for r in missing}
+                slots.update((r, f.result()) for r, f in futures.items())
+
+    def _intro_batch(self, members, requests, paths, slots, pending):
+        # Persist the member list until all individual receipts are on disk. A crash
+        # after writing some receipts must resume the original batch, not submit a subset.
+        rows = [requests[r] for r in members]
+        jobs = self.cache / "transport"
+        state = jobs / digest(batch.encoded_rows(rows)) / "state.json"
+        origin = "unconfirmed_submission"
+        try:
+            origin = batch_origin(state)
+            records = batch.run(rows, jobs)
+        except (RuntimeError, ValueError) as exc:
+            try:
+                current = batch_origin(state)
+            except Unavailable:
+                current = "unconfirmed_submission"
+            if current == "batch":
+                origin = "not_submitted"
+                pending.unlink()
+            elif origin == "batch":
+                origin = "unconfirmed_submission"
+            for r in members:
+                record = {"route": "Batch", "fingerprint": requests[r]["custom_id"]}
+                slots.setdefault(r, (record, origin, "API 批次失败：" + str(exc)))
+            return
+        for r in members:
+            if r not in slots:
+                record = records[requests[r]["custom_id"]]
+                dump(paths[r], record)
+                slots[r] = record, origin, ""
+        pending.unlink()
 
 
 def billing(receipts):

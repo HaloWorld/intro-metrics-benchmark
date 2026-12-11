@@ -1,9 +1,11 @@
 """Public, single-manuscript API. Only the numbered introduction can produce a rank."""
 
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 from datetime import date
 
 from . import rubric
+from .aggregation import INTRO_RUNS, summarize
 from .citations import reselect_body_citations
 from .inputs import load_input
 from .model import (
@@ -33,6 +35,7 @@ def no_intro(why, typ):
         "paper_type": typ,
         "mechanism_tip": "",
         "items": None,
+        "aggregation": summarize([None] * INTRO_RUNS, INTRO)[0],
     }
 
 
@@ -72,14 +75,16 @@ def selected_citations(source, blocks, ids, evidence):
                 f"评审只选了句尾，没有选中同一句的前半段 {parent}。"
             )
         quote = blocks[keys[0]] if len(keys) == 1 else source.intro[parent]
-        cites.append(evidence.locate(source.intro, parent, quote))
+        cites.append(evidence.locate(source.intro, parent, quote, allow_redacted_block=True))
     order = {parent: i for i, parent in enumerate(groups, 1)}
     return cites, [order[parent] for parent in positions]
 
 
 def intro_result(source, blocks, answer, evidence):
-    if answer["recognized"] or answer["unusable"]:
-        raise Unavailable("读者认出稿件或无法可靠评定引言")
+    if answer["recognized"]:
+        raise Unavailable("读者认出稿件")
+    if answer["unusable"]:
+        raise Unavailable("读者无法可靠评定引言")
     typ = source.paper_type if source.paper_type != "unknown" else answer["paper_type"]
     if typ not in TYPES:
         raise ValueError("无效稿件类型")
@@ -203,15 +208,43 @@ def body_result(source, answer, targets, evidence):
 
 
 def assess_intro(source, reader, evidence, progress):
-    try:
-        blocks = introduction_for(source, reader, "v1")
-        intro = intro_result(
-            source, blocks, reader.read("v1", {"introduction": blocks}), evidence
-        )
-    except (Unavailable, EvidenceError) as exc:
-        progress.finish("withheld")
-        return no_intro(str(exc), source.paper_type)
-    progress.finish("done")
+    blocks = introduction_for(source, reader, "v1")
+    reads = reader.read_intro({"introduction": blocks})
+    runs, issues, checks = [], [], []
+    seen = set()
+    for number, read in enumerate(reads, 1):
+        local = Evidence()
+        result, issue = None, read.issue
+        if not issue:
+            try:
+                result = intro_result(source, blocks, read.answer, local)
+            except (Unavailable, EvidenceError, ValueError) as exc:
+                issue = str(exc)
+        if read.response_id:
+            if read.response_id in seen:
+                issue = "重复 response_id" + (f"。{issue}" if issue else "")
+            seen.add(read.response_id)
+        checks.append({"verified": local.text_count, "failed": len(local.errors)})
+        local.errors = [f"引言第 {number} 轮　{message}" for message in local.errors]
+        evidence.extend(local)
+        issues.append(issue or None)
+        runs.append(None if issue else result)
+    scores = [[r["items"][d]["score"] for d in INTRO] if r else None for r in runs]
+    aggregation, total, items = summarize(scores, INTRO)
+    aggregation.update(run_issues=issues, citation_checks=checks)
+    valid = aggregation["valid_runs"]
+    if items is None:
+        counts = Counter(issue for issue in issues if issue)
+        why = "、".join(f"{count} 轮{reason}" for reason, count in counts.items())
+        intro = no_intro(f"有效 {valid}/{INTRO_RUNS} 轮，未达到 3 轮出分要求。{why}", source.paper_type)
+    else:
+        intro = runs[aggregation["medoid_run"] - 1]
+        intro["total"] = total
+        for dim in INTRO:
+            intro["items"][dim].update(items[dim])
+    intro["aggregation"] = aggregation
+    progress.finish("done" if items is not None else "withheld")
+    progress.note(f"引言有效 {valid}/{INTRO_RUNS} 轮")
     return intro
 
 
@@ -248,7 +281,7 @@ def run_source(source, mode, reader, progress):
     # must pass their citation check before the dependent body request is sent.
     with ThreadPoolExecutor(max_workers=1, thread_name_prefix="review-intro") as worker:
         if intro_ok:
-            progress.start("评估引言")
+            progress.start("评估引言（4 轮独立复评）")
             if body_ok and reader.transport == "sync":
                 pending_intro = worker.submit(
                     assess_intro, source, reader, evidence, progress
@@ -278,7 +311,9 @@ def run_source(source, mode, reader, progress):
     elif answer is not None:
         citation_note = ""
         try:
-            cached_review = len(receipts) == 3 and all(r["origin"] == "cache" for r in receipts)
+            cached_review = any(r["stage"] == "risks" for r in receipts) and all(
+                r["origin"] == "cache" for r in receipts
+            )
             old_count = len(body_reader.receipts)
             answer, citation_note = reselect_body_citations(
                 answer, source.body, body_reader, body_progress, allow_request=cached_review

@@ -2,14 +2,16 @@
 
 import hashlib
 import json
+import math
 import re
 
 from jsonschema import Draft202012Validator
 
+from .aggregation import MIN_VALID_INTRO_RUNS, summarize
 from .rubric import STANDARD
 
 SCHEMA_PATH = STANDARD / "report.schema.json"
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 _SCHEMA = Draft202012Validator(
     json.loads(SCHEMA_PATH.read_bytes()),
     format_checker=Draft202012Validator.FORMAT_CHECKER,
@@ -53,13 +55,33 @@ def canonical(value):
 def validate(report):
     _SCHEMA.validate(report)
     a = report["intro"]
-    if a["status"] == "ready" and a["total"] != sum(
-        item["score"] for item in a["items"].values()
-    ):
-        raise ValueError("引言总分与四项之和不符")
+    if a["status"] == "ready":
+        summed = sum(item["score"] for item in a["items"].values())
+        if not math.isclose(a["total"], summed, rel_tol=0, abs_tol=0.001):
+            raise ValueError("引言总分与四项之和不符")
+    if report["schema_version"] == SCHEMA_VERSION:
+        check_aggregation(a)
     if (report["mode"] == "intro") != (report["body"]["status"] == "not_requested"):
         raise ValueError("正文状态与模式不符")
     return report
+
+
+def check_aggregation(intro):
+    agg = intro["aggregation"]
+    mask = [v is not None for v in agg["run_totals"]]
+    if sum(mask) != agg["valid_runs"] or (sum(mask) >= MIN_VALID_INTRO_RUNS) != (intro["status"] == "ready"):
+        raise ValueError("引言有效轮数与出分状态不符")
+    if intro["status"] == "withheld":
+        return
+    items = intro["items"]
+    by_run = list(zip(*(items[d]["run_scores"] for d in INTRO)))
+    if any(any((v is not None) != valid for v in row) for row, valid in zip(by_run, mask)):
+        raise ValueError("引言各维的有效轮次不一致")
+    summary, total, stats = summarize([r if ok else None for r, ok in zip(by_run, mask)], INTRO)
+    if any(agg[k] != value for k, value in summary.items()) or total != intro["total"]:
+        raise ValueError("引言聚合结果与各轮分数不符")
+    if any(items[d][k] != value for d in INTRO for k, value in stats[d].items()):
+        raise ValueError("引言分项与各轮分数不符")
 
 
 class EvidenceError(ValueError):
@@ -166,10 +188,15 @@ class Evidence:
         if issues:
             raise EvidenceError(f"{scope}有 {len(issues)} 处引文未通过核验。\n" + "\n".join(issues))
 
-    def locate(self, blocks, block_id, quote, *, expand=False):
+    def locate(self, blocks, block_id, quote, *, expand=False, allow_redacted_block=False):
         if not isinstance(quote, str) or not quote.strip():
             self.fail(f"{quote_preview(block_id)} 的引文为空，缺少可核对的原文。")
-        if REDACTION.search(quote):
+        whole_intro = (
+            allow_redacted_block and not expand and re.fullmatch(r"I[0-9]{4,}", block_id)
+            and blocks.get(block_id) == quote
+            and any(c.isalnum() for c in REDACTION.sub("", quote))
+        )
+        if REDACTION.search(quote) and not whole_intro:
             self.fail(f"{quote_preview(block_id)} 的引文含脱敏替换符，无法核对原稿。")
         label = f"{quote_preview(block_id)} 引文“{quote_preview(quote)}”"
         if block_id not in blocks:
@@ -185,7 +212,7 @@ class Evidence:
         if second >= 0:
             self.fail(f"{label} 在本段至少出现两次，字符起点为 {start}、{second}。" + elsewhere)
         end = start + len(quote)
-        if any(m.start() < end and start < m.end() for m in REDACTION.finditer(
+        if not whole_intro and any(m.start() < end and start < m.end() for m in REDACTION.finditer(
             text, max(0, start - len("[redacted]")), end + len("[redacted]")
         )):
             self.fail(f"{quote_preview(block_id)} 的引文覆盖了脱敏替换符，无法核对原稿。")

@@ -126,6 +126,33 @@ def intro_margins(intro, accepted):
     }
 
 
+def score_text(value):
+    return format(Decimal(str(value)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP), "f").rstrip("0").rstrip(".")
+
+
+def aggregation_note(intro):
+    agg = intro.get("aggregation")
+    if not agg:
+        return ""
+    if agg["medoid_run"] is None:
+        return f"4 轮独立复评（有效 {agg['valid_runs']}/4 轮）。至少 3 轮有效才显示均分。"
+    return (f"4 轮独立均分（有效 {agg['valid_runs']}/4 轮）。"
+            f"单轮总分范围 {score_text(agg['total_min'])}–{score_text(agg['total_max'])}。"
+            f"第 {agg['medoid_run']} 轮最接近四维均值（总分 {score_text(agg['medoid_total'])}），"
+            "下方主张、原句和改写建议来自这一代表轮。")
+
+
+def boundary_note(item):
+    if not item.get("boundary_warning"):
+        return ""
+    scores = " / ".join(score_text(n) if n is not None else "缺测" for n in item["run_scores"])
+    return f"边界波动　四轮得分依次为 {scores}。请结合代表轮原句复核该项。"
+
+
+def medoid_note(item):
+    return f"代表轮对应 {score_text(item['medoid_score'])} 分档，本项均分为 {score_text(item['score'])} 分。"
+
+
 def delta_text(margin):
     if abs(margin) < Decimal(".005"):
         return "与录用均值持平"
@@ -156,7 +183,7 @@ def top_three(intro, body, accepted):
     intro_rows = [
         Priority(
             f"intro-{dim}",
-            f"{NUMBERS[list(INTRO).index(dim)]} {SHORT_INTRO[dim]} {intro['items'][dim]['score']:g}/4",
+            f"{NUMBERS[list(INTRO).index(dim)]} {SHORT_INTRO[dim]} {score_text(intro['items'][dim]['score'])}/4",
             delta_text(margins[dim]),
         )
         for dim in sorted(margins, key=margins.get)
@@ -252,12 +279,14 @@ def grade_rows(cells, index, score):
             yield score, f"已满足 {point} 分条件，且原句有进一步的证据；距 {point + 1} 分还差一个能具体指出的环节。"
 
 
-def score_drawer(cells, index, score):
+def score_drawer(cells, index, item):
+    score = item.get("medoid_score", item["score"])
     out = ['<details class="drawer grading"><summary>本项 0–4 分判定标准</summary><ul class="rubric">']
     for point, text in grade_rows(cells, index, score):
         hit = ' class="current" aria-current="true"' if score == point else ""
         out.append(f"<li{hit}><b>{point:g} 分</b><span>{esc(text)}</span></li>")
-    out.append(f'</ul><p class="rubric-note">{RUBRIC_NOTE}</p></details>')
+    note = medoid_note(item) + " " if "medoid_score" in item else ""
+    out.append(f'</ul><p class="rubric-note">{note}{RUBRIC_NOTE}</p></details>')
     return "".join(out)
 
 
@@ -278,7 +307,7 @@ def dot_plot(items, profiles, *, dimension=None):
     desc = []
     for dim, i in zip(dims, indices):
         refs = "，".join(f"{p['label']} {p['dims'][i]:.2f}" for p in profiles)
-        desc.append(f"{SHORT_INTRO[dim]}：本稿 {items[dim]['score']:g}，{refs}。")
+        desc.append(f"{SHORT_INTRO[dim]}：本稿 {score_text(items[dim]['score'])}，{refs}。")
     out = [
         f'<svg class="{"mini-plot" if mini else "dot-plot"}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="{ident}-title {ident}-desc">',
         f'<title id="{ident}-title">{SHORT_INTRO[dimension] if mini else "引言四项"}得分与参考均值</title>',
@@ -312,7 +341,7 @@ def dot_plot(items, profiles, *, dimension=None):
         at = x(score)
         out.append(f'<circle class="plot-point" cx="{at:g}" cy="{y}" r="{3.6 if mini else 4.5}"/>')
         if not mini:
-            out.append(f'<text class="point-label" x="{at+8:g}" y="{y+5}">{score:g}</text>')
+            out.append(f'<text class="point-label" x="{at+8:g}" y="{y+5}">{score_text(score)}</text>')
     return "".join(out) + "</svg>"
 
 
@@ -364,12 +393,14 @@ def overview(report, profiles, accepted, records, priorities):
     out = ['<section class="hero" id="overview" aria-label="本稿总览"><div class="hero-grid"><div class="hero-score">']
     if intro["status"] == "ready":
         out.extend([
-            f'<div class="score-head"><span class="score">{intro["total"]:g} <small>/ 16</small></span><span class="muted">引言总分</span></div>',
+            f'<div class="score-head"><span class="score">{score_text(intro["total"])} <small>/ 16</small></span><span class="muted">引言总分</span></div>',
             f'<p class="standing">{standing_text(intro, accepted)}</p><p class="standing-note">{STANDING_NOTE}</p>',
             dot_plot(intro["items"], profiles),
         ])
     else:
         out.append(f'<h2>引言评分暂缺</h2><p class="no-data">{formatted_reason(intro["reason"])}</p>')
+    if note := aggregation_note(intro):
+        out.append(f'<p class="aggregation-note">{esc(note)}</p>')
     out.append('</div><div class="hero-summary">')
     if intro["status"] == "ready":
         out.append(f'<h2>核心主张</h2><blockquote class="claim">{esc(intro["claim"])}</blockquote>')
@@ -396,7 +427,8 @@ def score_units(score):
     cells = []
     for n in range(4):
         state = "full" if score >= n + 1 else "half" if score > n else "empty"
-        cells.append(f'<i class="{state}"></i>')
+        fill = f' style="--fill:{100 * (score - n):.2f}%"' if state == "half" else ""
+        cells.append(f'<i class="{state}"{fill}></i>')
     return '<span class="score-units" aria-hidden="true">' + "".join(cells) + "</span>"
 
 
@@ -415,15 +447,17 @@ def intro_section(intro, profiles, accepted):
         tag = '<span class="weak-label">最弱项</span>' if weak else ""
         out.extend([
             f'<article class="panel{" weakest" if weak else ""}" id="intro-{dim}" tabindex="-1"><div class="item-head"><h3>{NUMBERS[i]} {name}</h3>{tag}</div>',
-            f'<div class="score-row"><div><span class="grade">{score:g} <small>/ 4</small></span>{score_units(score)}</div>',
+            f'<div class="score-row"><div><span class="grade">{score_text(score)} <small>/ 4</small></span>{score_units(score)}</div>',
             dot_plot(intro["items"], profiles, dimension=dim),
             f'</div><p class="delta">{delta_text(margins[dim])}</p>',
             f'<p><span class="label">主要保留</span>{esc(item["reservation"])}</p>',
             f'<p class="action"><span class="label">改写建议</span>{esc(item["revision"])}</p>',
         ])
+        if note := boundary_note(item):
+            out.append(f'<p class="boundary-warning">{esc(note)}</p>')
         if dim == "mechanism" and intro["mechanism_tip"]:
             out.append(f'<p class="tip">{esc(intro["mechanism_tip"])}</p>')
-        out.extend([score_drawer(cells, i, score), quote_drawer(item["citations"]), "</article>"])
+        out.extend([score_drawer(cells, i, item), quote_drawer(item["citations"]), "</article>"])
     return "".join(out) + "</div></section>"
 
 
@@ -537,7 +571,7 @@ def receipt_rows(billing):
                 new_read += read
                 new_written += written
         yield (
-            STAGE[receipt["stage"]],
+            STAGE[receipt["stage"]] + (f" 第 {receipt['replicate']} 轮" if "replicate" in receipt else ""),
             ORIGIN[receipt["origin"]] + " · " + receipt.get("transport", "batch").title(),
             receipt["model"] + " / medium", in_tokens, out_tokens, receipt["usd"],
         )
@@ -572,6 +606,12 @@ def audit(report, *, md=False):
     )
     for issue in cs["issues"]:
         paragraph(issue)
+    agg = report["intro"].get("aggregation", {})
+    if "citation_checks" in agg:
+        paragraph("引言统计四轮实际核验的选句，含未出分轮次。正文另计承诺及最终正文引文。报告展示代表轮的引言原句。")
+        for r, checks in enumerate(agg["citation_checks"], 1):
+            issue = agg.get("run_issues", [None] * 4)[r - 1]
+            paragraph(f"引言第 {r} 轮　引文通过 {checks['verified']} 次，失败 {checks['failed']} 次。" + (f"本轮缺测。{issue}" if issue else ""))
     paragraph("各行列出原回执的用量和费用。合计只计入本次新增。")
     out.append(table(
         ("阶段", "来源", "模型", "输入 tokens", "输出 tokens", "费用"),
@@ -798,7 +838,7 @@ def standards(profiles, accepted, *, md=False):
         support_result += "引言评分和正文核查中，仍有约一成判断的推理可能偏牵强。"
 
     reference_notes = [
-        ("首屏“高于 XX%”与前 10% 门槛", "总分每 0.5 分一档，首屏只计严格低于本稿的录用稿，同分另列。"
+        ("首屏“高于 XX%”与前 10% 门槛", "历史参考组单轮总分每 0.5 分一档，首屏按本稿实际总分统计严格低于它的录用稿，同分另列。"
          f"第 90 百分位 {cutoff:g}/16 就是前 10% 的分数门槛。{n} 篇中有 {below} 篇严格低于它，"
          f"另有 {tied} 篇同分，因此拿到 {cutoff:g} 分显示“高于 {100 * below / n:.1f}%”。"),
     ]
@@ -820,7 +860,7 @@ def standards(profiles, accepted, *, md=False):
             ("③ 证据匹配", "引言给出的结果能支撑主张所说的范围吗？"),
             ("④ 问题分量", "谁被旧限制卡住，解决后能带来多大收益？"),
         ], style="method-dimensions"),
-        paragraph("每项 0–4 分，0.5 分一档，四项等权相加，满分 16。2 分是合格的常规推进，3 分要有原句可证的实质亮点，"
+        paragraph("单轮每项 0–4 分，0.5 分一档，四项等权相加，满分 16。2 分是合格的常规推进，3 分要有原句可证的实质亮点，"
                   f"4 分留给罕见的边界突破。四项各得 2 分即 8/16，顶会录用稿均值为 {accepted['total_mean']:.2f}/16。"),
         paragraph("展开每项建议下的「本项 0–4 分判定标准」可对照本稿档位。半分要说清哪里超出低档、离高档还缺哪一环。"),
         paragraph("全文模式对照引言承诺，检查" + "、".join(AXES.values()) + "。每条发现按“"
@@ -829,11 +869,14 @@ def standards(profiles, accepted, *, md=False):
         heading("二、我们怎么评"),
         points([
             ("去敏、编号，认出即弃权", "默认在本机移除首页署名与单位、致谢和参考文献，遮盖邮箱和项目链接。"
-             "只送评去敏后的编号文本（I 为引言，B 为正文）。模型自报认出特定论文时，该步骤弃权并标缺测。"),
+             "只送评去敏后的编号文本（I 为引言，B 为正文）。模型自报认出特定论文时，该轮弃权并标缺测。"),
             ("固定配置，只读引言", f"{batch.MODEL} 使用 medium 推理强度和冻结的 V1 量表，看不到正文。"
-             "锁定一条核心主张，先写四项保留意见，再逐项选原句、写理由、定档。自称“首次”或“SOTA”、堆砌跑分都不加分。"),
+             "每轮锁定一条核心主张，先写四项保留意见，再逐项选原句、写理由、定档。自称“首次”或“SOTA”、堆砌跑分都不加分。"
+             "v1.2.0 独立评 4 轮，至少 3 轮有效才取均值，否则标记缺测。"
+             "代表轮是四维距均值最近的一轮，提供原句与改写建议。某维跨 2 分线或极差 ≥1 分时显示边界提示。旧版报告保留其单轮分数。"),
             ("独立核查正文", "另从引言提取 1–3 条核心承诺，每条绑定原句。正文读者对照承诺逐轴核查，看不到引言分数。"),
-            ("程序核验，未通过就标缺测", "每条文字引文须在去敏文本中逐字、唯一定位到编号段落和字符区间，且不含脱敏替换符。"
+            ("程序核验，未通过就标缺测", "每条文字引文须在去敏文本中逐字、唯一定位到编号段落和字符区间。引言整段选句可含脱敏替换符，去掉标记后仍须有正文文字。"
+             "引言承诺及正文自由短引（含扩展）须避开脱敏替换符。"
              "半分须另附一句说明。③须标出主张范围的引文，得 2 分及以上还须引结果。程序核查说明格式和引文编号。"
              "模块各自核验，失败就注明缺测原因，不补写。若引言输入未过检查，正文也无法核查。"),
         ], ordered=True, style="method-steps"),
@@ -856,6 +899,10 @@ def standards(profiles, accepted, *, md=False):
 
         heading("四、已知边界与使用注意"),
         points([
+            ("四轮复评仍须回看原句", "200 篇独立留出初稿上，95% 单篇总分误差半宽从单轮 1.09 分降至四轮 0.47 分，跳分 ≥1 分从 26.2% 降至 1.7%。"
+             "约半数稿件至少一维触发边界提示，两组四轮均分的三档硬伤建议仍有 14.2% 翻转，补稿档次须由作者结合原句复核。"),
+            ("适用于引言写作结构自查与改稿线索", "留出集同届录拒排对率 64.4%，高于随机。Oral 与 Poster 的排对率为 43.0%，未能区分两档。"
+             "与早期人类审稿均分的届内相关为 −0.011。仅凭引言无法核查正文实验强度、推导假设或外部新颖性，也不能预测录用或替代全文评审。"),
             ("不能换算成录用概率，也不擅长细分录用稿内部档次", comparison
              + "换用 gpt-6.2-astra 按同一量表评 ICLR 2026 的 252 篇匿名稿，口头报告（Oral）排在海报（Poster）前面的配对占 60.8%。"
              "两次测试的模型和比较对象不同，群体统计无法换算成单篇稿件的录用概率。"),
@@ -888,18 +935,22 @@ def md_intro(intro, accepted):
         item = intro["items"][dim]
         score = item["score"]
         out.extend([
-            f'<a id="intro-{dim}"></a>', f"### {NUMBERS[i]} {name}　{score:g} / 4",
+            f'<a id="intro-{dim}"></a>', f"### {NUMBERS[i]} {name}　{score_text(score)} / 4",
             ("**最弱项** · " if dim == weakest else "") + delta_text(margins[dim]),
             "**主要保留**　" + md_safe(item["reservation"]), "**改写建议**　" + md_safe(item["revision"]),
         ])
+        if note := boundary_note(item):
+            out.append("**" + note + "**")
         if dim == "mechanism" and intro["mechanism_tip"]:
             out.append(md_safe(intro["mechanism_tip"]))
+        grade = item.get("medoid_score", score)
+        marker = "（代表轮）" if "medoid_score" in item else "（本稿）"
         out.extend([
             "<details><summary>本项 0–4 分判定标准</summary>",
             table(("分档", "标准"), [
-                (f"{point:g} 分" + ("（本稿）" if point == score else ""), text)
-                for point, text in grade_rows(cells, i, score)
-            ], md=True), RUBRIC_NOTE, "</details>",
+                (f"{point:g} 分" + (marker if point == grade else ""), text)
+                for point, text in grade_rows(cells, i, grade)
+            ], md=True), (medoid_note(item) + " " if "medoid_score" in item else "") + RUBRIC_NOTE, "</details>",
             "<details><summary>查看原文依据</summary>", md_citations(item["citations"]), "</details>",
         ])
     return out
@@ -944,9 +995,11 @@ def markdown(r):
     records = risk_list(body)
     counts = Counter(f["level"] for _, _, f in records)
     out = ["# 作者改稿报告", metadata(r)]
+    if note := aggregation_note(intro):
+        out.append(note)
     if intro["status"] == "ready":
         out.extend([
-            f'**引言总分　{intro["total"]:g} / 16**', standing_text(intro, accepted), STANDING_NOTE,
+            f'**引言总分　{score_text(intro["total"])} / 16**', standing_text(intro, accepted), STANDING_NOTE,
             "## 核心主张", "> " + md_safe(intro["claim"]),
         ])
     out.extend(["## 优先改动 Top 3", body_summary(body, counts)])
@@ -961,7 +1014,7 @@ def markdown(r):
         out.extend([
             "<details><summary>引言四项得分与参考均值</summary>",
             table(("参考组", "篇数", *SHORT_INTRO.values(), "总分"), [
-                ("本稿", "1", *(f"{intro['items'][d]['score']:g}" for d in INTRO), f"{intro['total']:g}"),
+                ("本稿", "1", *(score_text(intro['items'][d]['score']) for d in INTRO), score_text(intro['total'])),
                 *((p["label"], str(p["n"]), *(f"{x:.2f}" for x in p["dims"]), f"{p['total_mean']:.2f}") for p in profiles),
             ], md=True), "</details>",
         ])

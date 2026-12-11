@@ -126,8 +126,7 @@
         "score": {
           "type": "number",
           "minimum": 0,
-          "maximum": 4,
-          "multipleOf": 0.5
+          "maximum": 4
         },
         "reservation": {
           "type": "string",
@@ -144,6 +143,33 @@
           },
           "minItems": 1,
           "maxItems": 4
+        },
+        "medoid_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4,
+          "multipleOf": 0.5
+        },
+        "run_scores": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "boundary_warning": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -338,6 +364,11 @@
             "sync",
             "batch"
           ]
+        },
+        "replicate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
         }
       },
       "required": [
@@ -350,6 +381,249 @@
         "usd"
       ],
       "additionalProperties": false
+    },
+    "aggregation": {
+      "type": "object",
+      "properties": {
+        "planned_runs": {
+          "const": 4
+        },
+        "valid_runs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "min_valid_runs": {
+          "const": 3
+        },
+        "run_totals": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "medoid_run": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "medoid_total": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16,
+              "multipleOf": 0.5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_min": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16,
+              "multipleOf": 0.5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_max": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16,
+              "multipleOf": 0.5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "below_two_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boundary_dimensions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "advance",
+                  "mechanism",
+                  "support",
+                  "leverage"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_issues": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "citation_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "verified": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "verified",
+              "failed"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "planned_runs",
+        "valid_runs",
+        "min_valid_runs",
+        "run_totals",
+        "medoid_run",
+        "medoid_total",
+        "total_min",
+        "total_max",
+        "below_two_count",
+        "boundary_dimensions"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "valid_runs": {
+            "minimum": 3
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "medoid_run": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "medoid_total": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16,
+            "multipleOf": 0.5
+          },
+          "total_min": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16,
+            "multipleOf": 0.5
+          },
+          "total_max": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16,
+            "multipleOf": 0.5
+          },
+          "below_two_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "boundary_dimensions": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "advance",
+                "mechanism",
+                "support",
+                "leverage"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "medoid_run": {
+            "type": "null"
+          },
+          "medoid_total": {
+            "type": "null"
+          },
+          "total_min": {
+            "type": "null"
+          },
+          "total_max": {
+            "type": "null"
+          },
+          "below_two_count": {
+            "type": "null"
+          },
+          "boundary_dimensions": {
+            "type": "null"
+          }
+        }
+      }
     }
   },
   "type": "object",
@@ -358,7 +632,8 @@
       "enum": [
         "1.0.0",
         "1.0.1",
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ]
     },
     "mode": {
@@ -391,8 +666,7 @@
             {
               "type": "number",
               "minimum": 0,
-              "maximum": 16,
-              "multipleOf": 0.5
+              "maximum": 16
             },
             {
               "type": "null"
@@ -441,6 +715,9 @@
               "type": "null"
             }
           ]
+        },
+        "aggregation": {
+          "$ref": "#/$defs/aggregation"
         }
       },
       "required": [
@@ -695,7 +972,7 @@
                 "$ref": "#/$defs/receipt"
               },
               "minItems": 0,
-              "maxItems": 3
+              "maxItems": 6
             }
           },
           "required": [
@@ -760,6 +1037,62 @@
                   "ready",
                   "withheld"
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.2.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "intro": {
+            "required": [
+              "aggregation"
+            ],
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ready"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "aggregation": {
+                  "properties": {
+                    "valid_runs": {
+                      "minimum": 3
+                    }
+                  }
+                },
+                "items": {
+                  "additionalProperties": {
+                    "required": [
+                      "medoid_score",
+                      "run_scores",
+                      "boundary_warning"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "aggregation": {
+                  "properties": {
+                    "valid_runs": {
+                      "maximum": 2
+                    }
+                  }
+                }
               }
             }
           }

@@ -60,8 +60,9 @@ def read_profiles(path=None):
 
 def standing(total, accepted):
     hist = accepted["total_histogram"]
-    at = int(total * 2)
-    return sum(hist[:at]), hist[at], sum(hist)
+    lower = sum(n for tick, n in enumerate(hist) if tick < total * 2)
+    ties = sum(n for tick, n in enumerate(hist) if tick == total * 2)
+    return lower, ties, sum(hist)
 
 
 def rubric_cells():

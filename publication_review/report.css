@@ -463,6 +463,18 @@ fieldset {
   margin: .5rem 0;
 }
 
+.aggregation-note {
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.boundary-warning {
+  border-inline-start: 3px solid #ae6d20;
+  padding: .35rem .65rem;
+  color: #654419;
+  background: #fff7e8;
+}
+
 .drawer,.targets {
   border-top: 1px solid var(--line);
   margin-top: .45rem;
@@ -874,7 +886,8 @@ h1,h2,h3,b,strong,th {
 .score-units .half::before {
   content: "";
   position: absolute;
-  inset: 0 50% 0 0;
+  inset: 0 auto 0 0;
+  width: var(--fill,50%);
 }
 
 .risk-explanation,.clear-entry p {
