@@ -180,13 +180,17 @@ def reconcile(tag):
         cursor = page["last_id"]
 
 
+def encoded_rows(rows):
+    return b"".join(_json(row).encode() + b"\n" for row in sorted(rows, key=lambda r: r["custom_id"]))
+
+
 def run(rows, cache):
     if not rows:
         return {}
     by_id = {r["custom_id"]: r for r in rows}
     if len(by_id) != len(rows):
         raise ValueError("Duplicate request fingerprint")
-    encoded = b"".join(_json(by_id[k]).encode() + b"\n" for k in sorted(by_id))
+    encoded = encoded_rows(rows)
     tag = digest(encoded)
     directory = cache / tag
     directory.mkdir(parents=True, exist_ok=True)
