@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem in the reader, evaluation code or documentation.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      description: Give the release or commit, operating system and Python version if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal command or documentation link. Use a synthetic example and remove credentials, private manuscript text, review text, IDs and raw receipts.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed behavior
+      description: Include the exit code or a short sanitized error when available.
+    validations:
+      required: true
