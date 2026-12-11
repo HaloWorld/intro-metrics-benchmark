@@ -1,0 +1,10 @@
+{
+  "primary_auc": "mean of independent per-round total AUCs on four-valid papers, within edition",
+  "auc_rules": ["point", "ci_zero", "ci_minus_003"],
+  "floor_rules": ["at_least_7_and_support", "all_8", "both"],
+  "leverage_modal_strictly_below": 0.65,
+  "icc_delta_minimum": 0,
+  "noise_ratio_delta_strictly_below": 0,
+  "alternative_floor_delta_upper_95_strictly_below": 0,
+  "missing_delta_lower_95_at_most": 0
+}
