@@ -1,0 +1,3 @@
+{"pair_id":"pair-001","paper_id":"paper-001","paper_type":"theory","pair_kind":"real_revision","format":"tex","old_source":"sources/paper-001/old/main.tex","new_source":"sources/paper-001/new/main.tex"}
+{"pair_id":"pair-002","paper_id":"paper-002","paper_type":"method","pair_kind":"paraphrase_null","format":"txt","old_source":"sources/paper-002/original.txt","new_source":"sources/paper-002/wording.txt"}
+{"pair_id":"pair-003","paper_id":"paper-003","paper_type":"empirical","pair_kind":"exact_same_null","format":"pdf","old_source":"sources/paper-003/manuscript.pdf","new_source":"sources/paper-003/manuscript.pdf"}

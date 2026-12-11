@@ -1,0 +1,9 @@
+{
+  "id":"permanent-confirmation-original-v1-eight-independent-runs",
+  "bootstrap_draws":10000,"seed":20261211,"strata":["edition","tier"],
+  "minimum_valid":{"1":1,"2":2,"3":3,"4":3,"4_complete":4},
+  "cutoff":2.0,"warning_range":1.0,"halfwidth_multiplier":1.96,
+  "halfwidth_upper_exclusive":0.5,"auc_null":0.5,"auc_delta_floor":0,
+  "primary":"independent A/B product K4; within-edition AUC; paired intersections per contrast",
+  "decision":{"jump_exact_upper_max":0.03,"flip_ci_upper_exclusive":0.06,"availability_minimum_each":0.95,"sem_upper_exclusive":0.255,"auc_lower95_exclusive":0.5,"k4_minus_k1_auc_minimum":0.0}
+}

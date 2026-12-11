@@ -1,0 +1,171 @@
+{
+  "type": "object",
+  "properties": {
+    "recognized": {
+      "type": "boolean"
+    },
+    "unusable": {
+      "type": "boolean"
+    },
+    "exclusion_reason_zh": {
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/verdict"
+    },
+    "magnitude": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "slight",
+        "none"
+      ]
+    },
+    "change_classification": {
+      "type": "string",
+      "enum": [
+        "substantive_evidence_or_scope",
+        "wording_only",
+        "mixed",
+        "none"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "advance": {
+          "$ref": "#/$defs/verdict"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/verdict"
+        },
+        "support": {
+          "$ref": "#/$defs/verdict"
+        },
+        "leverage": {
+          "$ref": "#/$defs/verdict"
+        }
+      },
+      "required": [
+        "advance",
+        "mechanism",
+        "support",
+        "leverage"
+      ],
+      "additionalProperties": false
+    },
+    "key_differences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/difference"
+      }
+    },
+    "remaining_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gap"
+      }
+    }
+  },
+  "required": [
+    "recognized",
+    "unusable",
+    "exclusion_reason_zh",
+    "verdict",
+    "magnitude",
+    "change_classification",
+    "dimensions",
+    "key_differences",
+    "remaining_gaps"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "X_better",
+        "Y_better",
+        "indistinguishable"
+      ]
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^I[0-9]{4,}$"
+      }
+    },
+    "difference": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "advance",
+            "mechanism",
+            "support",
+            "leverage"
+          ]
+        },
+        "x_excerpt_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "y_excerpt_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "explanation_zh": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "substantive_evidence_or_scope",
+            "wording_only"
+          ]
+        },
+        "favors": {
+          "$ref": "#/$defs/verdict"
+        }
+      },
+      "required": [
+        "dimension",
+        "x_excerpt_ids",
+        "y_excerpt_ids",
+        "explanation_zh",
+        "basis",
+        "favors"
+      ],
+      "additionalProperties": false
+    },
+    "gap": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "advance",
+            "mechanism",
+            "support",
+            "leverage"
+          ]
+        },
+        "x_excerpt_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "y_excerpt_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "explanation_zh": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "x_excerpt_ids",
+        "y_excerpt_ids",
+        "explanation_zh"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

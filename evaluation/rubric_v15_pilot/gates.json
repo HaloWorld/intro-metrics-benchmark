@@ -1,0 +1,9 @@
+{
+  "primary_hotspot_rule": null,
+  "hotspot_rules": ["sum_decreases", "none_increases", "each_decreases"],
+  "hotspots": ["advance 1.5↔2", "advance 2↔2.5", "support 1.5↔2", "mechanism 1.5↔2"],
+  "sem_maximum_delta": 0,
+  "icc_minimum_delta": 0,
+  "auc_minimum_delta": -0.02,
+  "missing_delta_lower95_maximum": 0
+}
