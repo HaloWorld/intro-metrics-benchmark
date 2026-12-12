@@ -1,0 +1,62 @@
+name: Experiment proposal
+description: Register one change to an evaluation protocol and the evidence needed to adopt it.
+title: "[Experiment] "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Target metric and single-variable hypothesis
+      description: Name the primary endpoint (for example ρ_mean, ρ_one, AUC, SEM, ICC or USD per paper), the one change and the mechanism. What observation would falsify it?
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Frozen baseline and controls
+      description: Link the baseline commit or protocol hash. List the inputs, prompts, model, effort, schema, cohorts, repeats and scoring rules held fixed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cohort
+    attributes:
+      label: Cohort and anti-leakage checklist
+      options:
+        - label: I will use the development pool only and keep the permanent 600-paper vault sealed.
+          required: true
+        - label: I will compare the same papers within edition and carrier, balance contribution types and report any companion cohort separately.
+          required: true
+        - label: I will mask identities, require recognition abstention and bind early ratings to the reviewed version before the author response.
+          required: true
+        - label: I will keep missing and abstaining papers in the enrolled denominator and report conservative bounds or a justified sensitivity analysis.
+          required: true
+        - label: Any retrieval will use only verified pre-submission versions and cutoff-specific term statistics, excluding the target family, target citations and later outcomes.
+          required: true
+  - type: textarea
+    id: promotion
+    attributes:
+      label: Pre-registered go / no-go promotion gate
+      description: Set numerical requirements for paired Δρ and ΔAUC, their stratified 95% intervals, repeatability, abstention and cost. Identify the primary untrained rule. Archive a missed gate as a Negative Result.
+      placeholder: State the direction and threshold for each gate, the common-paper population, and how you will handle an interval spanning zero.
+    validations:
+      required: true
+  - type: textarea
+    id: budget
+    attributes:
+      label: Sample size, budget and canary fuse
+      description: Give papers by cohort, repeat pairs, total requests including shared steps, expected USD, the hard USD cap and canary size. Specify the free input-count check and the canary stop thresholds.
+    validations:
+      required: true
+  - type: textarea
+    id: replay
+    attributes:
+      label: Reproducibility and verification plan
+      description: Give the independent code directory, protocol and input hashes to lock, unit tests and exact offline replay command. Describe how to verify citations and reconcile receipts without publishing private material.
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Post-run quantified verdict
+      description: Complete after the run. Report actual USD, scored/enrolled counts, paired effects and 95% intervals, repeatability, quote checks and the verdict (Promote or Reject & Archive).
+    validations:
+      required: false

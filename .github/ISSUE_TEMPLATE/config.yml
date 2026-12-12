@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Evaluation methodology
+    url: https://github.com/HaloWorld/prebuttal/blob/main/docs/methodology.md
+    about: Read the cohort rules, scorecard and promotion gates before proposing an experiment.
+  - name: Evidence for the scores
+    url: https://github.com/HaloWorld/prebuttal/blob/main/docs/evidence.md
+    about: Check which results apply to the released reader and which come from development cohorts.

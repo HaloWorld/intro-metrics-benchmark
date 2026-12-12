@@ -4,6 +4,8 @@
 
 All results below are from development. The separate **600-paper permanent test set remains unopened**. The archive contains research code, synthetic test fixtures and aggregate results. Manuscripts, human reviews, identity joins, case notes, literature cards, requests and receipts stay in the Git-ignored `local/` directory.
 
+The [evaluation methodology](../../docs/methodology.md) explains how to interpret these comparisons. The [product evidence](../../docs/evidence.md) covers the released introduction score.
+
 ## Cohorts and human reference
 
 The main cohort contains 100 ICLR 2023 submissions in the same initial Markdown/TeX format (`initial_md_tex`). The 50 accepted and 50 rejected papers have exactly the same contribution-type distribution. Each group contains 36 method, 8 theory, 5 empirical and 1 resource paper. Every paper has at least two version-bound early human ratings. The independent native-PDF cohort contains 17 papers, four from ICLR 2023 and 13 from ICLR 2025. The repeatability sample contains 40 main-cohort papers, stratified by decision and type, with 20 accepts and 20 rejects. Each received two independent reads.

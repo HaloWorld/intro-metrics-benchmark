@@ -1,36 +1,53 @@
-# 如何解读引言分
+# Evidence for the scores
 
-四项依次衡量相对最接近前作的推进、机制怎样解决限制、主张与所给证据是否匹配，以及问题及其推进的分量。单轮每项 0–4 分，步长 0.5。半分需要说明比低档多做到什么，以及到高档仍缺哪一环。证据匹配项要能标出主张范围和相应结果。v1.2.0 用冻结 V1 独立评 4 轮，至少 3 轮有效才出分。总分取有效轮四项等权之和的均值。四维距均值最近的一轮提供主张、原句和改写建议，同距时取较早轮次。[冻结量表](../prebuttal/standards/v1/rubric.md)
+The released introduction score helps authors locate writing and evidence gaps. Its strongest result is improved repeatability on a single paper. The experimental full-text score has a different scale, reader protocol and development population. The tables below identify the population behind each comparison. [Evaluation methodology](methodology.md)
 
-## 四轮均分在独立留出集上的表现
+## Four independent introduction reads
 
-200 篇匿名顶会初稿各做两组独立的四轮复评。按每组至少 3 轮有效出分，A 组有 182 篇，B 组有 177 篇，两组均有分的为 176 篇。实测单篇总分的 95% 误差半宽从单轮 1.09 分降至四轮均分 0.47 分，两组相差至少 1 分的比例从 26.2% 降到 1.7%。
+Frozen V1 scores the advance over the closest prior work, the mechanism that addresses a limitation, the fit between the claim and its evidence, and the importance and impact of the advance. Each ranges from 0 to 4 in half-point steps. A half point requires an explanation of what exceeds the lower grade and what is still missing for the higher grade. Claim support requires a passage defining scope and a corresponding result.
 
-某一维跨 2 分线或极差达到 1 分就显示边界提示。两组各有约半数稿件至少一维触发。按均分低于 2 分的项数分成 0 处、1 处、至少 2 处三档，两组建议有 25/176 篇翻转（14.2%，95% 区间 9.3%–19.3%）。作者应结合代表轮原句核对需要补充的条件和证据。
+In v1.2.0 at least three of four independent reads must be valid. The total is the mean of their equal-weight four-dimension sums, out of 16. The round closest to the four-dimensional mean supplies the claim, quotes and revision advice. A tie selects the earlier round. [Frozen V1 rubric](../prebuttal/standards/v1/rubric.md)
 
-留出集同届录用与拒稿排对率为 64.4%（95% 区间 50.9%–76.9%），高于随机。Oral 与 Poster 的排对率为 43.0%，未能区分两档。与人类早期审稿均分的届内相关为 −0.011。引言分适合写作结构自查、寻找改稿线索。只读引言无法核查正文实验强度、推导假设与外部新颖性，不能用来预测录用或替代全文评审。
+### Independent confirmation on 200 manuscripts
 
-技术审计累计各轮实际核验的选句，并标明失败轮次。整段引言去掉 `[URL]`、`[redacted]` 后仍有实质文字、且整段逐字唯一时可引用。提取引言承诺、正文核查使用的自由短引及扩展必须避开脱敏标记。
+Two separate groups of four reads, A and B, scored each of 200 anonymous initial conference submissions. Group A returned scores for 182 papers, group B for 177, and both groups for 176. This historical introduction confirmation cohort is separate from the 600-paper full-text vault.
 
-## 能区分论文到什么程度
+| Measurement | Result |
+| --- | --- |
+| Single-paper 95% error half-width | 1.09 points for one read, 0.47 for a four-read mean |
+| Absolute difference of at least one point | 26.2% for single reads, 1.7% for independent four-read means |
+| Revision category changed between A and B | 25/176 (14.2%, 95% interval 9.3%–19.3%) |
+| Same-edition accept vs reject | AUC 0.644 (95% interval 0.509–0.769) |
+| Same-edition Oral vs Poster | AUC 0.430 |
+| Agreement with early human mean ratings | Within-edition Pearson −0.011 and Spearman −0.014 (Spearman 95% interval −0.160 to 0.136) |
 
-Benchmark V1 比较同届不同档次的论文，两篇顺序判对记 1，同分记 0.5。下列每行只比较各条读法共同有效的同一批论文。
+A dimension raises a boundary flag when it straddles 2 or its valid scores span at least 1 point. About half the papers in each group triggered at least one flag. The revision category records whether zero, one or at least two dimension means fall below 2. Read the representative passages before acting on a flag. The accept–reject interval lay above chance, while the Oral–Poster comparison and agreement with human means did not support finer ranking. Strong experiments, valid derivations and external novelty require evidence beyond the introduction. [Confirmation protocol and analysis](../evaluation/heldout_k4_confirmation/README.md)
 
-| 会议与样本 | 四项量表 | 直接读引言 | 人类早期评审 |
-|---|---:|---:|---:|
+The technical audit counts selections actually checked in each round and identifies failed rounds. An entire numbered introduction block remains citable if it is verbatim, unique and has substantive text after removing `[URL]` or `[redacted]`. Free quotations used to extract claims or verify the body, including any extensions, must avoid those markers.
+
+## Historical tier discrimination
+
+Benchmark V1 asks whether two papers from different tiers of the same edition are ordered correctly. A correct order earns 1 and a tie earns 0.5. Each row uses the papers valid for all three readers. The ICLR row retains the cohort label from the Chinese v1.2.0 report (252 papers).
+
+| Edition and common sample | Four-dimension rubric | Direct introduction read | Early human reviews |
+| --- | ---: | ---: | ---: |
 | ICLR 2026，252 篇 | 60.8% | 66.0% | 82.3% |
-| NeurIPS 2021，67 篇 | 67.4% | 65.1% | 84.0% |
+| NeurIPS 2021, 67 papers | 67.4% | 65.1% | 84.0% |
 
-ICLR 的量表与直接读引言的差值为 −5.2 个百分点，95% 区间为 −12.2 至 +1.7；NeurIPS 三线同批的区间也跨过零。现有结果不足以证明量表能追平直接阅读。人类评审可以阅读全文，评语也参与最终决定。历史评测用 Astra 的 high 设置，产品用 Sol 的 medium 设置。这些数字衡量冻结标准在登记读者下的排序表现，不能当作本产品对任一篇稿件的预测准确率。[Benchmark V1 结果与原答](../evaluation/benchmark_v1/reports/reviewer_criteria/formal/report.md)
+At ICLR the rubric minus the direct read was −5.2 percentage points (95% interval −12.2 to +1.7). The corresponding NeurIPS interval also crossed zero. These results do not establish parity with direct reading. Human reviewers could read the full paper and contributed to the decisions. The historical benchmark used Astra at high reasoning effort. The product uses Sol at medium effort. These pairwise rates describe the registered reader and population and do not give an individual paper an acceptance probability. [Benchmark V1 results and original answers](../evaluation/benchmark_v1/reports/reviewer_criteria/formal/report.md)
 
-## 产品读者的历史核查
+## Checks on the product reader
 
-在 111 篇共同有效的匿名历史稿中，420 对同届录用稿与拒稿的比较里，Sol 编号引言四项排对 72.3%，全文直接读为 71.2%，引言直接读为 66.9%。把四项正文风险加总时为 65.4%。这组样本比较录用与拒稿，与上表的同届展示档任务不同。
+On 111 common, valid, anonymous historical manuscripts, there were 420 comparable within-edition accept–reject pairs. The Sol reader ordered 72.3% correctly with the numbered four-part introduction rubric, 71.2% with a direct full-text read, 66.9% with a direct introduction read and 65.4% with the sum of four body-risk axes. The endpoint here is the accept–reject decision. The preceding table uses presentation tiers.
 
-独立模型复核了另一批引用。引言分项有 174/192 条得到所引原句支持，正文风险有 170/191 条。逐字定位和解释是否成立是两件事，这也是报告保留原文、请作者逐条核实的原因。三份展示样板的中文改稿建议由编辑依据已核验原答整理。[冻结的产品验证数据](../prebuttal/standards/v1/validation.json)
+On a separate sample, an independent model judged 174/192 introduction assessments and 170/191 body-risk findings to be supported by the cited passage. An exact string match identifies the evidence. Whether that evidence warrants the interpretation requires a separate judgment. The Chinese revision advice in the three display examples was edited from verified original answers. [Frozen product validation data](../prebuttal/standards/v1/validation.json)
 
-## 报告中的参考线
+## Reference groups in the report
 
-产品读者的历史参考组有 254 篇录用稿和 78 篇拒稿。报告展示各维均值，以及录用组中分数严格低于本稿和与本稿同分的篇数。该组总分的第 90 百分位为 9.5/16。另有四档已发表开发集，每档送评 30 篇，A、B、C、目录外各有 27、29、29、28 篇有效。参考组来自特定会议、年份和可用稿件，读者设置、样本选择和缺测都会影响分布。[参考线与逐组复算](../evaluation/README.md#参考线标定)
+The historical product-reader reference comprises 254 accepted papers and 78 rejected papers. The report shows per-dimension means and, among accepted papers, counts strictly below the current score and tied with it. The 90th percentile of total score was 9.5/16. A second development reference submitted 30 published papers in each of four CCF categories. A, B, C and outside the list had 27, 29, 29 and 28 valid papers, respectively. Venue, year, availability, reader settings and missing scores all affect these distributions. [Reference calibration and replay](../evaluation/README.md#reference-calibration)
 
-正文读者独立标记风险和需核对的条件。正文、附件或模型回执缺失，报告会说明原因。文字引用的位置以提取、去敏和编号后的块为准。逐字核验能确认读者引用了哪句话，作者仍需判断解释、推导和实验结论是否成立。
+Body checks independently report risks and conditions to verify. The report records missing bodies, attachments or receipts and the reason. Locations refer to the extracted, anonymized and numbered text. Authors should check the interpretation, derivation and experimental conclusion against the paper.
+
+## Full-text development
+
+Stage 1B Arm B scored 99/100 ICLR 2023 papers in one carrier format. Its seven-dimension mean had ρ_mean 0.335, ρ_one 0.212 and accept–reject AUC 0.676. On that cohort the human split-half and pairwise references were 0.222 and 0.143, and single-human AUC was 0.746. Agreement on the separate native-PDF companion was much lower (16/17 scored, ρ_mean −0.089). The permanent 600-paper test set remains sealed. [Full-text results, intervals, repeats and costs](../evaluation/fulltext_ruler/README.md)
